@@ -327,3 +327,4 @@ st06_room_reset = 0x801006B8; // type:func
 st06_room_script = 0x80100764; // type:func
 st06_room_script_tbl = 0x80122610;
 st06_first_script_tbl = 0x80122650;
+st06_entry_set = 0x80103ED0; // type:func

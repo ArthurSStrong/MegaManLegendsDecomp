@@ -957,7 +957,7 @@ void func_801024A8(void)
     pl->eyes_169                 = face->shape_3;
 }
 
-void func_80102590(uint8 arg0)
+void st1a_entry_set(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356E = 0x1A;
@@ -1187,7 +1187,7 @@ void func_80102CC8(ST1A_ROOM_FX *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80102590(0xE);
+        st1a_entry_set(0xE);
         Map_layer_tbl[0].flags_0 = 3;
         D_800BBA9E               = 0xE0;
         D_800BBA9C               = 0;
@@ -1310,7 +1310,7 @@ void func_801030A8(STAGE_ROOM *wp)
     {
         Close_WORK_50(wp->child_28);
         D_800BBB00 = 0;
-        func_80102590(10);
+        st1a_entry_set(10);
     }
 }
 
@@ -1320,7 +1320,7 @@ void func_801030EC(ST1A_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80102590(0xD);
+        st1a_entry_set(0xD);
         D_800BBB38 = 3;
         Sce_slot_open(&D_8012F808[0]);
         Sce_slot_open(&D_8012F808[1]);
@@ -1357,7 +1357,7 @@ void func_801031C8(STAGE_ROOM *wp)
             Close_EM_WORK(wp->child_34);
             Close_EM_WORK(wp->child_38);
             Close_EM_WORK(wp->child_3C);
-            func_80102590(0xF);
+            st1a_entry_set(0xF);
             wp->child_24->flags_0 |= 2;
             wp->child_24->routine_1  = 0;
             wp->child_24->position.y = -0x15;
@@ -1440,7 +1440,7 @@ void func_80103448(STAGE_ROOM *wp)
             pl->flags_0 &= ~2;
             Obj_work_flag_change(0x17E, 0x80);
             Sce_camera_start(0, 0, 0);
-            func_80102590(2);
+            st1a_entry_set(2);
             Sce_script_timer_clear();
             D_800BC7F0  = D_8012F894;
             wp->tbl_A4  = D_8012FE48;

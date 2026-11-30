@@ -493,7 +493,7 @@ void func_8010B394(STAGE_OBJ *wp);
 
 void func_80114F54(STAGE_OBJ *wp);
 
-void func_80101E2C(uint8 arg0);
+void st0b_entry_set(uint8 arg0);
 
 void func_80100D10(STAGE_ROOM *wp);
 
@@ -1224,7 +1224,7 @@ extern uint8 D_80120214[];
 extern uint8 D_80120114[];
 extern STAGE_ROOM2_FUNC D_80120324[];
 extern STAGE_SCRIPT_ENTRY D_801200D8[];
-void func_80118C34(STAGE_ROOM *wp);
+void st0b_event_init(STAGE_ROOM *wp);
 
 // The control block func_8010C060 and func_8010C1EC take with their slot: flags, an angle, a
 // bobbing counter, the last hit (func_8010BAFC) and a tracking block for Search_Player_Ang/Search_Player.

@@ -621,7 +621,7 @@ void func_80129B7C(STAGE_OBJ *wp);
 void func_80129EC4(STAGE_FX *wp);
 void func_80129E68(STAGE_OBJ *wp);
 
-void func_80102590(uint8 arg0);
+void st1a_entry_set(uint8 arg0);
 
 void func_80126288(STAGE_FX *wp);
 

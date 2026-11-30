@@ -155,7 +155,7 @@ sint32 st12_first_script(void)
     return 0;
 }
 
-void func_80100828(uint8 arg0)
+void st12_entry_set(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356E = 0xC;
@@ -177,7 +177,7 @@ void func_80100880(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100828(1);
+        st12_entry_set(1);
     }
     if (wp->frame_10 == 0xB)
     {
@@ -202,7 +202,7 @@ void func_80100910(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100828(2);
+        st12_entry_set(2);
         child = wp->child_2C;
         child->flags_0 |= 6;
         child = wp->child_30;
@@ -258,7 +258,7 @@ void func_80100A84(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100828(3);
+        st12_entry_set(3);
         child          = wp->child_2C;
         child->flags_0 = 0;
         child          = wp->child_30;
@@ -299,7 +299,7 @@ void func_80100B60(STAGE_ROOM *wp)
         {
             Map_obj_model_swap(Scr_map_cell_get(0, &D_80108AC0[i]), D_80108AE0[i]);
         }
-        func_80100828(0);
+        st12_entry_set(0);
     }
 }
 
@@ -309,7 +309,7 @@ void func_80100BF8(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100828(4);
+        st12_entry_set(4);
         child = wp->child_48;
         child->flags_0 |= 6;
         child = wp->child_4C;
@@ -337,7 +337,7 @@ void func_80100C7C(STAGE_ROOM *wp)
     }
 }
 
-void func_80100CC4(STAGE_ROOM *wp)
+void st12_event_init(STAGE_ROOM *wp)
 {
     sint32 i;
 
@@ -358,7 +358,7 @@ void st12_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100D88(STAGE_ROOM *wp)
+void st12_event_run(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -400,7 +400,7 @@ void func_80100D88(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 5:
-            func_80100CC4(wp);
+            st12_event_init(wp);
             wp->routine_4++;
             // fall through
         case 6:

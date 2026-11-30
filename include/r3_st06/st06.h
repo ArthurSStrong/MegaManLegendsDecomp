@@ -511,7 +511,7 @@ void func_8011448C(STAGE_OBJ *wp);
 
 void func_80100ADC(STAGE_ROOM *wp);
 
-void func_80103ED0(uint8 arg0);
+void st06_entry_set(uint8 arg0);
 
 void func_8010C2B4(STAGE_OBJ *wp);
 

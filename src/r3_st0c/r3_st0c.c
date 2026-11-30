@@ -531,7 +531,7 @@ sint32 func_80101330(void)
     return 0;
 }
 
-void func_80101350(uint8 arg0)
+void st0c_entry_set(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356F = arg0;
@@ -618,14 +618,14 @@ void func_8010151C(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_80101350(2);
+            st0c_entry_set(2);
             STAGE_PL.fixed_428.x = 0xFE000000;
             STAGE_PL.fixed_428.z = 0xFE000000;
             STAGE_PL.fixed_428.y = 0xFEFF0000;
         }
         else
         {
-            func_80101350(0);
+            st0c_entry_set(0);
             STAGE_PL.fixed_428.x = 0xC000000;
             STAGE_PL.fixed_428.z = 0x14000000;
             STAGE_PL.fixed_428.y = 0xFFFF0000;
@@ -648,11 +648,11 @@ void func_801015E0(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_80101350(6);
+            st0c_entry_set(6);
         }
         else
         {
-            func_80101350(1);
+            st0c_entry_set(1);
         }
         child          = wp->child_24;
         child->flags_0 = (uint8)child->flags_0 | 2;
@@ -693,11 +693,11 @@ void func_801016DC(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_80101350(2);
+            st0c_entry_set(2);
         }
         else
         {
-            func_80101350(0);
+            st0c_entry_set(0);
         }
         wp->child_24->flags_0 &= ~2;
         pl->routine_C = 3;
@@ -724,11 +724,11 @@ void func_801017A0(STAGE_ROOM *wp)
         wp->child_2C->flags_0 = (uint8)wp->child_2C->flags_0 | 2;
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_80101350(7);
+            st0c_entry_set(7);
         }
         else
         {
-            func_80101350(2);
+            st0c_entry_set(2);
         }
         pl->fixed_428.x = 0;
         pl->fixed_428.z = 0;
@@ -748,7 +748,7 @@ void func_801017A0(STAGE_ROOM *wp)
     }
 }
 
-void func_8010189C(STAGE_ROOM *wp)
+void st0c_event_init(STAGE_ROOM *wp)
 {
     sint32 i;
 
@@ -780,7 +780,7 @@ void st0c_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801019A8(STAGE_ROOM *wp)
+void st0c_event_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -814,7 +814,7 @@ void func_801019A8(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            func_8010189C(wp);
+            st0c_event_init(wp);
             wp->routine_4++;
             // fall through
         case 4:

@@ -143,3 +143,4 @@ st0d_room_reset = 0x80100358; // type:func
 st0d_room_init = 0x801001EC; // type:func
 st0d_room_script = 0x801003A4; // type:func
 st0d_room_script_tbl = 0x8010C3FC;
+st0d_entry_set = 0x80101E04; // type:func

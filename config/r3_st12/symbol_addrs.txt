@@ -214,3 +214,6 @@ st12_room_script = 0x801003C8; // type:func
 st12_room_script_tbl = 0x801083D0;
 st12_first_script_tbl = 0x80108410;
 st12_first_script = 0x801007B4; // type:func
+st12_event_init = 0x80100CC4; // type:func
+st12_event_run = 0x80100D88; // type:func
+st12_entry_set = 0x80100828; // type:func

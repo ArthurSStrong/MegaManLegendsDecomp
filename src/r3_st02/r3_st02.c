@@ -59,8 +59,8 @@ void func_80100238(void)
     }
 }
 
-// Sets the script camera.
-void func_801002C8(uint8 mode)
+// Sets the room-entry request (D_800C3558): this stage's room `mode`, at the origin.
+void st02_entry_set(uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 2;
@@ -202,7 +202,7 @@ void func_80100728(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         Obj_work_flag_change(0x40, 0x80);
         temp_v1                  = wp->child_24;
         temp_v1->flags_0         = (uint8)temp_v1->flags_0 | 2;
@@ -365,7 +365,7 @@ void func_80100A28(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_801002C8(0);
+        st02_entry_set(0);
         ST02_MODEL_TBL[7].flags_0   = 3;
         ST02_MODEL_TBL[10].flags_0  = 3;
         ST02_MODEL_TBL[1].flags_0   = 0;
@@ -395,7 +395,7 @@ void func_80100B6C(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         ST02_MODEL_TBL[10].flags_0 = 0;
         child                      = wp->child_2C;
         child->flags_0 |= 2;
@@ -423,7 +423,7 @@ void func_80100C90(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(0);
+        st02_entry_set(0);
         child      = wp->child_2C;
         D_8010A5E4 = 0;
         child->flags_0 &= 0xFD;
@@ -450,7 +450,7 @@ void func_80100D78(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         STAGE_MODEL_TBL[1].flags_0  = 3;
         STAGE_MODEL_TBL[0].flags_0  = 3;
         STAGE_MODEL_TBL[10].flags_0 = 0;
@@ -534,7 +534,7 @@ void func_80100F88(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(0);
+        st02_entry_set(0);
         child                      = wp->child_30;
         child->routine_1           = 1;
         child->position_fixed.v.x  = 0;
@@ -638,7 +638,7 @@ void func_801012E8(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         wp->child_2C->flags_0 |= 2;
         Obj_work_flag_change(0x40, 0x80);
         pos.x = -0x7DA;
@@ -732,7 +732,7 @@ void func_801015B0(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(0);
+        st02_entry_set(0);
         ST02_MODEL_TBL[4].flags_0  = 3;
         ST02_MODEL_TBL[4].value_4  = 0x01400000;
         ST02_MODEL_TBL[5].value_4  = 0x01400000;
@@ -785,7 +785,7 @@ void func_8010176C(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(2);
+        st02_entry_set(2);
         Map_layer_tbl[6].flags_0  = 3;
         Map_layer_tbl[4].flags_0  = 0;
         Map_layer_tbl[5].flags_0  = 0;
@@ -807,7 +807,7 @@ void func_80101800(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         child            = wp->child_24;
         child->routine_1 = 8;
         child->routine_2 = 0;
@@ -856,7 +856,7 @@ void func_801018DC(STAGE_ROOM *wp)
         pos.y = -400;
         pos.z = 0x1900;
         func_80104448(&pos, 0x30, 1, 0x1E, -2, 1);
-        func_801002C8(3);
+        st02_entry_set(3);
     }
     if (wp->frame_10 == 0x3B)
     {
@@ -871,7 +871,7 @@ void func_801019DC(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002C8(1);
+        st02_entry_set(1);
         child                     = wp->child_2C;
         child->routine_1          = 2;
         child->position_fixed.v.x = -0x07980000;
@@ -898,7 +898,7 @@ void func_801019DC(STAGE_ROOM *wp)
     D_8010A5F4                           = 2;
 }
 
-void func_80101B2C(STAGE_ROOM *wp)
+void st02_event_init(STAGE_ROOM *wp)
 {
     // Never used; it reserves retail's frame.
     STAGE_XYZ unused;
@@ -955,7 +955,7 @@ void st02_event_step_call(STAGE_ROOM *wp)
     }
 }
 
-void func_80101CC0(STAGE_ROOM *wp)
+void st02_event_run(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -988,7 +988,7 @@ void func_80101CC0(STAGE_ROOM *wp)
             }
             break;
         case 4:
-            func_80101B2C(wp);
+            st02_event_init(wp);
             wp->routine_4++;
             // fall through
         case 5:

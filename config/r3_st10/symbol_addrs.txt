@@ -378,3 +378,5 @@ st10_room_reset = 0x801006B0; // type:func
 st10_room_script = 0x801006FC; // type:func
 st10_room_script_tbl = 0x8010FA04;
 st10_first_script_tbl = 0x8010FA44;
+st10_event_init = 0x801010C8; // type:func
+st10_event_run = 0x801011B8; // type:func

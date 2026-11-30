@@ -278,3 +278,5 @@ st19_room_reset = 0x80100780; // type:func
 st19_room_init = 0x801005CC; // type:func
 st19_room_script = 0x801007CC; // type:func
 st19_room_script_tbl = 0x80116C20;
+st19_event_init = 0x80112BD8; // type:func
+st19_event_run = 0x80112D00; // type:func

@@ -335,3 +335,4 @@ st1a_room_init = 0x80100768; // type:func
 st1a_room_reset = 0x8010097C; // type:func
 st1a_room_script = 0x8010098C; // type:func
 st1a_room_script_tbl = 0x8012E8DC;
+st1a_entry_set = 0x80102590; // type:func

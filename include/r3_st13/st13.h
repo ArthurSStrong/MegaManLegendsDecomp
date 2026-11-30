@@ -710,7 +710,7 @@ typedef struct
 
 sint32 func_801134E4(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80113958(STAGE_ROOM *wp);
+void st13_event_init(STAGE_ROOM *wp);
 void st13_event_step_call(STAGE_ROOM_WORK *wp);
 
 #endif

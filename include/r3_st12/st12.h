@@ -49,7 +49,7 @@ extern STAGE_SLOT_FUNC D_80108050[];
 void st12_slot_tbl_set(void);
 void st12_event_step_call(STAGE_ROOM_WORK *wp);
 
-void func_80100828(uint8 arg0);
+void st12_entry_set(uint8 arg0);
 
 void func_80100C7C(STAGE_ROOM *wp);
 
@@ -86,7 +86,7 @@ void st12_room_script(void);
 sint32 st12_first_script(void);
 void func_80100880(STAGE_ROOM *wp);
 void func_80100B60(STAGE_ROOM *wp);
-void func_80100CC4(STAGE_ROOM *wp);
+void st12_event_init(STAGE_ROOM *wp);
 
 extern STCOM_SVECTOR D_801087C0[];
 extern uint32 D_801087E0[];

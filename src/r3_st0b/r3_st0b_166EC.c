@@ -1367,7 +1367,7 @@ void func_80118B38(STAGE_ROOM *wp)
     }
 }
 
-void func_80118C34(STAGE_ROOM *wp)
+void st0b_event_init(STAGE_ROOM *wp)
 {
     sint32 i;
 
@@ -1433,7 +1433,7 @@ void func_80118D40(STAGE_ROOM_WORK *wp)
             }
             break;
         case 3:
-            func_80118C34((STAGE_ROOM *)wp);
+            st0b_event_init((STAGE_ROOM *)wp);
             wp->routine_4++;
             // fall through
         case 4:

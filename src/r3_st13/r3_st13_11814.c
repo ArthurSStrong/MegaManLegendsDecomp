@@ -1079,7 +1079,7 @@ void func_80113910(STAGE_ROOM *wp)
     func_801137D0();
 }
 
-void func_80113958(STAGE_ROOM *wp)
+void st13_event_init(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
     D_800BC7F0 = D_8011862C;
@@ -1094,7 +1094,7 @@ void st13_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801139E8(STAGE_ROOM *wp)
+void st13_event_run(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -1136,7 +1136,7 @@ void func_801139E8(STAGE_ROOM *wp)
             break;
         case 4:
             Fade_start(3);
-            func_80113958(wp);
+            st13_event_init(wp);
             wp->routine_4++;
             // fall through
         case 5:

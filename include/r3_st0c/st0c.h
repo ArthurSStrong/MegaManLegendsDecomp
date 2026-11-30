@@ -469,7 +469,7 @@ void Sce_slot_open_list(uint8 *);
 void func_80100F58(STAGE_ROOM *wp);
 void func_80100FAC(STAGE_ROOM *wp);
 sint32 func_80101330(void);
-void func_80101350(uint8 arg0);
+void st0c_entry_set(uint8 arg0);
 void func_80101398(ST0C_OBJ *wp);
 void func_801013C0(ST0C_OBJ *wp);
 void func_8010143C(ST0C_OBJ *wp);

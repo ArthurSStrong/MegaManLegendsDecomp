@@ -1583,7 +1583,7 @@ void func_801179C0(STAGE_ROOM *wp)
     }
 }
 
-// Sets the script camera.
+// Sets the room-entry request (D_800C3558): this stage's room `mode`, at the origin.
 void func_80117A40(sint32 unused, uint8 mode)
 {
     D_800C356C = -1;
@@ -2079,7 +2079,7 @@ void func_8011892C(STAGE_OBJ *wp)
     }
 }
 
-// Sets the script camera on the player.
+// Sets the room-entry request (D_800C3558): stage 0x17, room `mode`, at the player's position.
 void func_8011896C(void *camera, uint8 mode)
 {
     D_800C356F = mode;

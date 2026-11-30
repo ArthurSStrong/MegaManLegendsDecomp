@@ -62,8 +62,8 @@ void func_801002B0(void)
 {
 }
 
-// Sets the script camera.
-void func_801002B8(uint8 mode)
+// Sets the room-entry request (D_800C3558): this stage's room `mode`, at the origin.
+void st15_entry_set(uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 0x15;
@@ -83,7 +83,7 @@ void func_8010031C(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002B8(1);
+        st15_entry_set(1);
         child = wp->child_34;
         child->flags_0 |= 2;
         child = wp->child_2C;
@@ -100,7 +100,7 @@ void func_801003A0(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002B8(0);
+        st15_entry_set(0);
         child = wp->child_34;
         child->flags_0 &= ~2;
         child = wp->child_2C;
@@ -183,7 +183,7 @@ void func_8010055C(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002B8(1);
+        st15_entry_set(1);
         child = wp->child_24;
         child->flags_0 &= ~2;
         child = wp->child_28;
@@ -203,7 +203,7 @@ void func_80100610(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002B8(0);
+        st15_entry_set(0);
         child            = wp->child_24;
         child->routine_1 = 5;
         child->routine_2 = 0;
@@ -279,7 +279,7 @@ void func_801007E0(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_801002B8(1);
+        st15_entry_set(1);
         child = wp->child_24;
         child->flags_0 &= ~2;
         child = wp->child_28;
@@ -357,7 +357,7 @@ void func_801008BC(STAGE_ROOM_WORK *wp)
     wp->timer_C++;
 }
 
-void func_80100A84(STAGE_ROOM_WORK *wp)
+void st15_event_init(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
@@ -377,7 +377,7 @@ void st15_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100B34(STAGE_ROOM_WORK *wp)
+void st15_event_run(STAGE_ROOM_WORK *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -407,7 +407,7 @@ void func_80100B34(STAGE_ROOM_WORK *wp)
             }
             break;
         case 3:
-            func_80100A84(wp);
+            st15_event_init(wp);
             wp->routine_4++;
             // fall through
         case 4:

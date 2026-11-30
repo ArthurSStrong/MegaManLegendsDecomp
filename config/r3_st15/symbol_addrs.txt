@@ -21,3 +21,6 @@ st15_room_init = 0x8010009C; // type:func
 st15_room_reset = 0x80100200; // type:func
 st15_room_script = 0x80100210; // type:func
 st15_room_script_tbl = 0x80102778;
+st15_event_init = 0x80100A84; // type:func
+st15_event_run = 0x80100B34; // type:func
+st15_entry_set = 0x801002B8; // type:func

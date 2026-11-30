@@ -34,3 +34,6 @@ st1e_room_init = 0x8010011C; // type:func
 st1e_room_reset = 0x8010028C; // type:func
 st1e_room_script = 0x8010029C; // type:func
 st1e_room_script_tbl = 0x8010440C;
+st1e_event_init = 0x80101078; // type:func
+st1e_event_run = 0x80101158; // type:func
+st1e_entry_set = 0x8010033C; // type:func

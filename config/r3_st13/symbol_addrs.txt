@@ -451,3 +451,5 @@ st13_room_reset = 0x801004D8; // type:func
 st13_room_script = 0x8010051C; // type:func
 st13_room_script_tbl = 0x80117314;
 st13_first_script_tbl = 0x80117354;
+st13_event_init = 0x80113958; // type:func
+st13_event_run = 0x801139E8; // type:func

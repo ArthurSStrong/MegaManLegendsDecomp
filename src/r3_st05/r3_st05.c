@@ -578,12 +578,12 @@ void func_80101C24(STAGE_ROOM *wp)
                 {
                     break;
                 }
-                func_801028D0(1);
+                st05_entry_set(1);
                 Fade_start(2);
             }
             else
             {
-                func_801028D0(1);
+                st05_entry_set(1);
                 Cd_subcmd(0, 1, 0);
             }
             wp->routine_6++;
@@ -695,7 +695,7 @@ void func_80101FC0(STAGE_ROOM *wp)
     child = wp->child_2C;
     if (wp->frame_10 == 0)
     {
-        func_801028D0(3);
+        st05_entry_set(3);
         child->routine_1             = 0;
         *(uint16 *)&child->routine_2 = 0;
         D_80137DBC                   = 0;
@@ -713,7 +713,7 @@ void func_80102008(STAGE_ROOM *wp)
     c = wp->child_3C;
     if (wp->frame_10 == 0)
     {
-        func_801028D0(1);
+        st05_entry_set(1);
         *(uint16 *)&a->routine_2 = 2;
         *(uint16 *)&b->routine_2 = 2;
         *(uint16 *)&c->routine_2 = 2;
@@ -740,7 +740,7 @@ void func_801020B4(STAGE_ROOM *wp)
     d = wp->child_2C;
     if (wp->frame_10 == 0)
     {
-        func_801028D0(3);
+        st05_entry_set(3);
         a->routine_0             = 2;
         b->routine_0             = 2;
         c->routine_0             = 2;
@@ -795,7 +795,7 @@ void func_80102188(STAGE_ROOM *wp)
         other->flags_0 &= ~2;
         child->routine_1             = 1;
         *(uint16 *)&child->routine_2 = 0;
-        func_801028D0(1);
+        st05_entry_set(1);
     }
 }
 
@@ -1099,7 +1099,7 @@ void func_801028B8(void)
     STAGE_PL.value_169 = 0;
 }
 
-void func_801028D0(uint8 arg0)
+void st05_entry_set(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356E = 5;

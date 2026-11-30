@@ -532,7 +532,7 @@ void func_80101270(STAGE_ROOM *wp)
             *(uint32 *)&wp->timer_C = 0;
             D_800BC7F0              = D_80119DDC;
             wp->tbl_A4              = D_8011A238;
-            func_80101E2C(4);
+            st0b_entry_set(4);
             Cd_read_comb(0x7F);
             wp->routine_5++;
             break;
@@ -776,7 +776,7 @@ void func_80101914(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_3C);
         Sce_slot_open(&D_80119D14[3]);
         wp->child_24->routine_1 = 2;
-        func_80101E2C(5);
+        st0b_entry_set(5);
     }
     if (wp->frame_10 == 0x46)
     {
@@ -843,7 +843,7 @@ void func_801019B0(STAGE_ROOM *wp)
                 Close_EM_WORK(wp->child_3C);
                 Close_SHL_WORK(wp->child_38);
                 Sce_slot_open(D_80119D14);
-                func_80101E2C(1);
+                st0b_entry_set(1);
             }
             break;
     }
@@ -886,7 +886,7 @@ void func_80101C54(STAGE_ROOM *wp)
         Sce_slot_open(&D_80119D14[4]);
         Sce_slot_open(&D_80119D14[2]);
         Sce_slot_open(&D_80119D14[9]);
-        func_80101E2C(5);
+        st0b_entry_set(5);
     }
 }
 
@@ -899,7 +899,7 @@ void func_80101CC8(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_24);
         Sce_slot_open(&D_80119D14[0]);
         Sce_slot_open(&D_80119D14[1]);
-        func_80101E2C(1);
+        st0b_entry_set(1);
     }
 }
 
@@ -936,11 +936,11 @@ void func_80101D98(STAGE_ROOM *wp)
         {
             Sce_slot_open(&D_80119D14[4 + i]);
         }
-        func_80101E2C(5);
+        st0b_entry_set(5);
     }
 }
 
-void func_80101E2C(uint8 arg0)
+void st0b_entry_set(uint8 arg0)
 {
     D_800C356E = 0xB;
     D_800C356C = -1;

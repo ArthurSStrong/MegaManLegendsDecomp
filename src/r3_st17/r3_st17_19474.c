@@ -149,7 +149,7 @@ void func_80119778(STAGE_ROOM *wp)
     }
 }
 
-// Sets the script camera on the player.
+// Sets the room-entry request (D_800C3558): stage 0x17, room `mode`, at the player's position.
 void func_80119838(void *camera, uint8 mode)
 {
     D_800C356F = mode;
@@ -211,7 +211,7 @@ void func_8011992C(void)
     pl->eyes_169                 = face->shape_3;
 }
 
-void func_80119A14(uint8 value)
+void st17_entry_set(uint8 value)
 {
     D_800C356C = -1;
     D_800C356E = 0x17;
@@ -276,7 +276,7 @@ void func_80119BDC(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            func_80119A14(0);
+            st17_entry_set(0);
             wp->child_24->flags_0 &= ~2;
             wp->child_24->routine_0++;
             Sce_slot_open(D_801226F0);
@@ -339,7 +339,7 @@ void func_80119EB8(STAGE_ROOM *wp)
     {
         case 0:
             Close_WORK_5A4(wp->child_30);
-            func_80119A14(3);
+            st17_entry_set(3);
             wp->child_24->flags_0 |= 2;
             wp->child_24->routine_0++;
             Obj_work_flag_change(0x60, 0x80);

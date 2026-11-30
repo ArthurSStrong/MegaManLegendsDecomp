@@ -62,7 +62,7 @@ void func_801002F0(STAGE_ROOM *wp)
 }
 
 // Sets the script camera.
-void func_8010033C(uint8 mode)
+void st1e_entry_set(uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 0x1E;
@@ -83,7 +83,7 @@ void func_801003A0(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(3);
+        st1e_entry_set(3);
         child                     = wp->child_24;
         child->position_fixed.v.z = 0x6500000;
         child->position_fixed.v.x = 0;
@@ -105,7 +105,7 @@ void func_8010043C(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(1);
+        st1e_entry_set(1);
         child            = wp->child_28;
         child->routine_1 = 0;
         child->routine_2 = 0;
@@ -296,7 +296,7 @@ void func_801007B8(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(2);
+        st1e_entry_set(2);
         child                     = wp->child_24;
         child->routine_1          = 1;
         child->position_fixed.v.x = 0xEC780000;
@@ -426,7 +426,7 @@ void func_80100A90(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(1);
+        st1e_entry_set(1);
         child_34 = wp->child_34;
         child_34->flags_0 &= ~2;
         child_38 = wp->child_38;
@@ -551,7 +551,7 @@ void func_80100D84(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(5);
+        st1e_entry_set(5);
         child = wp->child_2C;
         child->flags_0 &= ~2;
         child = wp->child_28;
@@ -582,7 +582,7 @@ void func_80100E60(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_8010033C(3);
+        st1e_entry_set(3);
         child_24                     = wp->child_24;
         child_24->routine_1          = 2;
         child_24->scale.v.z          = 0x200;
@@ -663,7 +663,7 @@ void func_80100ED4(STAGE_ROOM *wp)
     }
 }
 
-void func_80101078(STAGE_ROOM *wp)
+void st1e_event_init(STAGE_ROOM *wp)
 {
     STAGE_SCRIPT_ENTRY *entry;
     STAGE_EV *ep;
@@ -693,7 +693,7 @@ void st1e_event_step_call(STAGE_ROOM *wp)
     }
 }
 
-void func_80101158(STAGE_ROOM *wp)
+void st1e_event_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -720,7 +720,7 @@ void func_80101158(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            func_80101078(wp);
+            st1e_event_init(wp);
             wp->routine_4++;
             // fall through
         case 4:

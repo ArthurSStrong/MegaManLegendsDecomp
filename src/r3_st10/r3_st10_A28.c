@@ -220,7 +220,7 @@ void func_80101068(ST10_PL *wp)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-void func_801010C8(STAGE_ROOM *wp)
+void st10_event_init(STAGE_ROOM *wp)
 {
     STAGE_OBJ *slot;
 
@@ -244,14 +244,14 @@ void st10_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801011B8(STAGE_ROOM *wp)
+void st10_event_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
         case 0:
             if (Player_control_off(&Player_work) != 0)
             {
-                func_801010C8(wp);
+                st10_event_init(wp);
                 Sce_camera_script_exec();
                 wp->routine_4++;
             }

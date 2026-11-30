@@ -215,7 +215,7 @@ void func_8010FAA0(STAGE_OBJ *wp);
 
 void func_8011892C(STAGE_OBJ *wp);
 
-void func_80119A14(uint8 value);
+void st17_entry_set(uint8 value);
 
 extern uint8 D_8011C264[]; // sprite u, v pairs
 extern uint8 D_8011C265[];

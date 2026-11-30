@@ -73,3 +73,4 @@ st17_room_init = 0x8010059C; // type:func
 st17_room_reset = 0x80100704; // type:func
 st17_room_script = 0x8010070C; // type:func
 st17_room_script_tbl = 0x8011AEA4;
+st17_entry_set = 0x80119A14; // type:func

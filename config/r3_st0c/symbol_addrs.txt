@@ -275,3 +275,6 @@ st0c_room_init = 0x80100C18; // type:func
 st0c_room_script = 0x80100E34; // type:func
 st0c_room_script_tbl = 0x8010C848;
 st0c_first_script_tbl = 0x8010C888;
+st0c_event_init = 0x8010189C; // type:func
+st0c_event_run = 0x801019A8; // type:func
+st0c_entry_set = 0x80101350; // type:func

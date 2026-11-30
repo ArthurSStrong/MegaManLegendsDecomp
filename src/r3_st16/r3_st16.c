@@ -76,7 +76,7 @@ void func_80100328(STAGE_ROOM_WORK *wp)
     }
 }
 
-// Sets the script camera.
+// Sets the room-entry request (D_800C3558): stage 0x10, room `mode`, at the origin.
 void func_80100374(uint8 mode)
 {
     D_800C356C = -1;
@@ -279,7 +279,7 @@ void func_801006A8(STAGE_ROOM_WORK *wp)
     }
 }
 
-// Sets the script camera.
+// Sets the room-entry request (D_800C3558): stage 0xA, room `mode`, at the origin.
 void func_80100970(uint8 mode)
 {
     D_800C356C = -1;

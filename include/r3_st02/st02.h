@@ -116,9 +116,9 @@ extern STAGE_LIP_CUES D_8010A608;
 extern STAGE_MOUTH_CUE D_80107644[];
 extern STAGE_MOUTH_CUE D_80107688[];
 void func_80100204(void);
-void func_801002C8(uint8 mode);
+void st02_entry_set(uint8 mode);
 void func_80100204(void);
-void func_801002C8(uint8 mode);
+void st02_entry_set(uint8 mode);
 void func_80102830(STAGE_OBJ *wp);
 void func_801032B8(STAGE_OBJ *wp);
 void func_80102C44(STAGE_OBJ *wp);
@@ -203,7 +203,7 @@ void func_80103D8C(STAGE_OBJ *wp);
 void func_8010652C(STAGE_EV *wp);
 void func_801015B0(STAGE_ROOM *wp);
 void func_8010469C(STAGE_OBJ *wp);
-void func_80101CC0(STAGE_ROOM *wp);
+void st02_event_run(STAGE_ROOM *wp);
 
 extern sint16 D_800BBAB0;
 extern sint32 D_800BBA98;
@@ -408,9 +408,9 @@ extern sint16 D_801074B4[]; // the vertical shake, by frame & 3
 extern sint16 D_801074BC[]; // the horizontal shake, by frame & 1
 extern sint32 D_800BC7D0;   // the screen shake offsets (16.16)
 extern sint32 D_800BC7D4;
-void func_80101B2C(STAGE_ROOM *wp);
+void st02_event_init(STAGE_ROOM *wp);
 void st02_event_step_call(STAGE_ROOM *wp);
-// ROCK_NEO's Cd_subcmd as func_80101CC0 called it: with two arguments (stage.h has three; retail
+// ROCK_NEO's Cd_subcmd as st02_event_run called it: with two arguments (stage.h has three; retail
 // leaves a2 unset).
 void func_8001D494_2(sint32 arg0, sint32 arg1) __asm__("Cd_subcmd");
 

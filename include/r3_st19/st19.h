@@ -1631,7 +1631,7 @@ void func_8010FCD4(ST19_TRAIL *wp);
 
 void func_80106CF4(ST19_TURRET *wp);
 
-extern uint8 D_8011F4DC; // the player's value_170 while the scene runs (func_80112D00)
+extern uint8 D_8011F4DC; // the player's value_170 while the scene runs (st19_event_run)
 
 extern uint8 D_8011F4E0; // and value_171
 

@@ -740,7 +740,7 @@ void func_80112B04(STAGE_ROOM *wp)
     }
 }
 
-void func_80112BD8(STAGE_ROOM *wp)
+void st19_event_init(STAGE_ROOM *wp)
 {
     STAGE_FX *fx;
     sint32 i;
@@ -783,7 +783,7 @@ void st19_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80112D00(STAGE_ROOM *wp)
+void st19_event_run(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -845,7 +845,7 @@ void func_80112D00(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 6:
-            func_80112BD8(wp);
+            st19_event_init(wp);
             wp->routine_4++;
             // fall through
         case 7:

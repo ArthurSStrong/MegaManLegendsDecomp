@@ -1792,7 +1792,7 @@ void func_80103998(ST06_OBJ *wp)
                 Draw_dist_far();
                 D_800A395C = 1;
                 Camera_reset();
-                func_80103ED0(2);
+                st06_entry_set(2);
                 D_800C356C = 2;
                 wp->value_5++;
                 break;
@@ -1822,7 +1822,7 @@ void func_80103A8C(STAGE_ROOM *wp)
         Map_layer_tbl[0].flags_0 = 0;
         Close_EM_WORK(wp->child_24);
         Sce_slot_open(&D_80123A08[0]);
-        func_80103ED0(3);
+        st06_entry_set(3);
     }
     if (wp->frame_10 == 1)
     {
@@ -2044,7 +2044,7 @@ void func_80103EA4(STAGE_ROOM *wp)
     }
 }
 
-void func_80103ED0(uint8 arg0)
+void st06_entry_set(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356E = 6;
