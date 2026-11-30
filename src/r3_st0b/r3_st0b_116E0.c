@@ -232,7 +232,7 @@ void st0b_lift_init(ST0B_LIFT *wp, ST0B_PATH_B *path)
     }
     origin[1]     = &wp->position;
     origin[0]     = &wp->position;
-    path->grid_28 = (ST0B_GRID_OBJ_C *)func_80109CB0((STAGE_OBJ *)wp, 2, origin[0]);
+    path->grid_28 = (ST0B_GRID_OBJ_C *)st0b_smoke_open((STAGE_OBJ *)wp, 2, origin[0]);
     wp->routine_0++;
     wp->routine_1 = 0;
 }

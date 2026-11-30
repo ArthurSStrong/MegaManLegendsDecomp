@@ -1,12 +1,13 @@
 #include "common.h"
 #include "st17.h"
 
-void func_80110C7C(STAGE_OBJ *wp)
+// The homing shot: same code as st0b_homing_shot_move and its routines, with ST17's tables.
+void st17_homing_shot_move(STAGE_OBJ *wp)
 {
-    D_8011C128[wp->routine_0](wp);
+    st17_homing_shot_tbl[wp->routine_0](wp);
 }
 
-void func_80110CB8(ST17_10C_B *wp)
+void st17_homing_shot_init(ST17_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
@@ -31,7 +32,7 @@ void func_80110CB8(ST17_10C_B *wp)
     Sound_call2(0xF0, &wp->position);
 }
 
-void func_80110DAC(ST17_10C *wp)
+void st17_homing_shot_charge(ST17_10C *wp)
 {
     wp->count_CC++;
     wp->sprite.pos_8[0] = wp->position.x;
@@ -41,16 +42,16 @@ void func_80110DAC(ST17_10C *wp)
     {
         wp->byte_C = 1;
         wp->routine_0++;
-        wp->sprite.dir_1C = func_8011134C(wp);
+        wp->sprite.dir_1C = st17_homing_shot_aim(wp);
         Sound_call2(0xF1, &wp->position);
     }
     else
     {
-        func_801114E4(wp);
+        st17_homing_shot_charge_draw(wp);
     }
 }
 
-void func_80110E58(ST17_10C_B *wp)
+void st17_homing_shot_fly(ST17_10C_B *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_SVECTOR target;
@@ -59,7 +60,7 @@ void func_80110E58(ST17_10C_B *wp)
     hit = Scr_line_check(wp);
     if (hit != 0)
     {
-        Map_obj_hit_damage(hit, D_8011C11C[wp->byte_D]);
+        Map_obj_hit_damage(hit, st17_homing_shot_damage_tbl[wp->byte_D]);
         wp->routine_3 = 0x18;
         wp->count_CC  = 0;
         wp->routine_0++;
@@ -95,7 +96,7 @@ void func_80110E58(ST17_10C_B *wp)
     }
     else
     {
-        target = func_8011134C((ST17_10C *)wp);
+        target = st17_homing_shot_aim((ST17_10C *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
         wp->sprite.dir_1C    = dir;
         wp->value_44.half[0] = (dir.x * 25) >> 2;
@@ -105,7 +106,7 @@ void func_80110E58(ST17_10C_B *wp)
         wp->position_fixed.v.y += wp->value_44.half[1] << 8;
         wp->position_fixed.v.z += wp->value_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
-        func_8011142C((ST17_TRAIL *)wp);
+        st17_homing_shot_trail_draw((ST17_TRAIL *)wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
         wp->trail_D4[4]     = wp->trail_D4[3];
         wp->trail_D4[3]     = wp->trail_D4[2];
@@ -119,12 +120,12 @@ void func_80110E58(ST17_10C_B *wp)
     if (wp->flags_0 & 1)
     {
         Set_Atari(&wp->position, 0xC0, 0, 0xA000, wp->reserved01, &wp->sprite.hit_14,
-                  D_8011C110[wp->byte_D] | 0x49000000, 0, 0x80);
+                  st17_homing_shot_atari_tbl[wp->byte_D] | 0x49000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
 }
 
-void func_80111298(ST17_10C *wp)
+void st17_homing_shot_burst(ST17_10C *wp)
 {
     uint8 c;
     uint8 g;
@@ -147,11 +148,11 @@ void func_80111298(ST17_10C *wp)
     }
     else
     {
-        func_80111780(wp);
+        st17_homing_shot_burst_draw(wp);
     }
 }
 
-STCOM_SVECTOR func_8011134C(ST17_10C *wp)
+STCOM_SVECTOR st17_homing_shot_aim(ST17_10C *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_FIXED_VECTOR d;
@@ -171,7 +172,7 @@ STCOM_SVECTOR func_8011134C(ST17_10C *wp)
 }
 
 // code, xy, uv_1C, uv_24 first; this keeps source order and the other operand order.
-void func_8011142C(ST17_TRAIL *wp)
+void st17_homing_shot_trail_draw(ST17_TRAIL *wp)
 {
     STCOM23_PACKET *p;
     uint8 i;
@@ -192,7 +193,7 @@ void func_8011142C(ST17_TRAIL *wp)
     }
 }
 
-void func_801114E4(ST17_10C *wp)
+void st17_homing_shot_charge_draw(ST17_10C *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -208,13 +209,16 @@ void func_801114E4(ST17_10C *wp)
     for (i = 0; i < 24; i++)
     {
         t = wp->count_CC;
-        if (D_8011C138[i].start_0 < t && t < D_8011C138[i].start_0 + 0x10)
+        if (st17_homing_shot_spark_tbl[i].start_0 < t &&
+            t < st17_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p      = Billboard_alloc();
-            t      = wp->count_CC - D_8011C138[i].start_0;
-            angle  = (D_8011C138[i].angle_4 + t * 24) & 0xFFF;
-            height = D_8011C138[i].height_6 - t * (D_8011C138[i].height_6 / 16);
-            radius = D_8011C138[i].radius_2 - t * (D_8011C138[i].radius_2 / 16);
+            t      = wp->count_CC - st17_homing_shot_spark_tbl[i].start_0;
+            angle  = (st17_homing_shot_spark_tbl[i].angle_4 + t * 24) & 0xFFF;
+            height = st17_homing_shot_spark_tbl[i].height_6 -
+                     t * (st17_homing_shot_spark_tbl[i].height_6 / 16);
+            radius = st17_homing_shot_spark_tbl[i].radius_2 -
+                     t * (st17_homing_shot_spark_tbl[i].radius_2 / 16);
             if (t < 8)
             {
                 r = (t + 1) * 12;
@@ -240,7 +244,7 @@ void func_801114E4(ST17_10C *wp)
             p->size_18 = 0x40;
             p->pad_20  = 0;
         }
-        if (t == D_8011C138[i].start_0 + 0x10)
+        if (t == st17_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
             wp->sprite.value_10 += 8;
@@ -248,7 +252,7 @@ void func_801114E4(ST17_10C *wp)
     }
 }
 
-void func_80111780(ST17_10C *wp)
+void st17_homing_shot_burst_draw(ST17_10C *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -263,29 +267,31 @@ void func_80111780(ST17_10C *wp)
 
     for (i = 0; i < 24; i++)
     {
-        if (wp->count_CC < D_8011C138[i].start_0 + 0x10)
+        if (wp->count_CC < st17_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p = Billboard_alloc();
-            if (wp->count_CC < D_8011C138[i].start_0)
+            if (wp->count_CC < st17_homing_shot_spark_tbl[i].start_0)
             {
                 r      = 0x60;
                 g      = 0xE0;
                 b      = 0x60;
-                angle  = D_8011C138[i].angle_4;
-                height = (D_8011C138[i].height_6 / 16) * wp->count_CC;
-                radius = (D_8011C138[i].radius_2 / 16) * wp->count_CC;
+                angle  = st17_homing_shot_spark_tbl[i].angle_4;
+                height = (st17_homing_shot_spark_tbl[i].height_6 / 16) * wp->count_CC;
+                radius = (st17_homing_shot_spark_tbl[i].radius_2 / 16) * wp->count_CC;
             }
             else
             {
-                t      = wp->count_CC - D_8011C138[i].start_0;
+                t      = wp->count_CC - st17_homing_shot_spark_tbl[i].start_0;
                 r      = 0x60 - t * 6;
                 g      = -0x20 - t * 14;
                 b      = r;
-                angle  = D_8011C138[i].angle_4;
-                height = D_8011C138[i].start_0 * (D_8011C138[i].height_6 / 16);
-                radius = D_8011C138[i].start_0 * (D_8011C138[i].radius_2 / 16);
-                height += t * (D_8011C138[i].height_6 / 32);
-                radius += t * (D_8011C138[i].radius_2 / 32);
+                angle  = st17_homing_shot_spark_tbl[i].angle_4;
+                height = st17_homing_shot_spark_tbl[i].start_0 *
+                         (st17_homing_shot_spark_tbl[i].height_6 / 16);
+                radius = st17_homing_shot_spark_tbl[i].start_0 *
+                         (st17_homing_shot_spark_tbl[i].radius_2 / 16);
+                height += t * (st17_homing_shot_spark_tbl[i].height_6 / 32);
+                radius += t * (st17_homing_shot_spark_tbl[i].radius_2 / 32);
             }
             pos.x      = wp->position.x + ((rsin(angle) * radius) >> 12);
             pos.z      = wp->position.z + ((rcos(angle) * radius) >> 12);
@@ -300,19 +306,23 @@ void func_80111780(ST17_10C *wp)
             p->size_18 = 0x30;
             p->pad_20  = 0;
         }
-        if (wp->count_CC == D_8011C138[i].start_0 + 0x10)
+        if (wp->count_CC == st17_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
         }
     }
 }
 
-void func_80111A7C(ST17_10C *wp)
+// The boss's shot (SHL kind 7, st17_boss_side_shot and st17_boss_center_shot): runs its routine
+// (st17_boss_shot_tbl).
+void st17_boss_shot_move(ST17_10C *wp)
 {
-    D_8011C1F8[wp->routine_0](wp, &wp->part_D0);
+    st17_boss_shot_tbl[wp->routine_0](wp, &wp->part_D0);
 }
 
-void func_80111AB8(ST17_10C *wp, ST17_PART_D0 *part)
+// Routine 0: variants 0 and 1 fly sideways (byte_C picks the side) to a random end point;
+// variant 2 starts with a random push by its volley index.
+void st17_boss_shot_init(ST17_10C *wp, ST17_PART_D0 *part)
 {
     uint32 r;
     sint16 r16;
@@ -399,20 +409,22 @@ void func_80111AB8(ST17_10C *wp, ST17_PART_D0 *part)
     wp->sprite.pos_8[2] = wp->position.z;
 }
 
-void func_80111D54(ST17_10C *wp, ST17_PART_D0 *part)
+// Routine 1: moves by its variant (st17_boss_shot_variant_tbl), registers its hit box, and
+// ends on a hit, a wall or its end point.
+void st17_boss_shot_main(ST17_10C *wp, ST17_PART_D0 *part)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     part->random_2          = rand();
-    D_8011C204[wp->variant_3](wp, part);
+    st17_boss_shot_variant_tbl[wp->variant_3](wp, part);
     wp->position_fixed.v.x = wp->position.x << 16;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
     wp->sprite.pos_8[0]    = wp->position.x;
     wp->sprite.pos_8[1]    = wp->position.y;
     wp->sprite.pos_8[2]    = wp->position.z;
-    func_80112748(wp, part);
+    st17_boss_shot_atari_set(wp, part);
     if (part->flags_0 & 1)
     {
         part->flags_0 &= ~1;
@@ -421,7 +433,8 @@ void func_80111D54(ST17_10C *wp, ST17_PART_D0 *part)
     }
 }
 
-void func_80111E80(ST17_10C *wp, ST17_PART_D0 *part)
+// Routine 2: leaves an explosion effect and closes.
+void st17_boss_shot_end(ST17_10C *wp, ST17_PART_D0 *part)
 {
     ST17_MARK *ep;
 
@@ -445,7 +458,8 @@ void func_80111E80(ST17_10C *wp, ST17_PART_D0 *part)
     }
 }
 
-void func_80111F2C(ST17_10C *wp, ST17_PART_D0 *part)
+// Variant 0: flies straight.
+void st17_boss_shot_straight(ST17_10C *wp, ST17_PART_D0 *part)
 {
     uint8 frame;
 
@@ -458,7 +472,8 @@ void func_80111F2C(ST17_10C *wp, ST17_PART_D0 *part)
     part->value_1++;
 }
 
-void func_80111FCC(ST17_10C *wp, ST17_PART_D0 *part)
+// Variant 1: flies straight, then past a random point curves back and drops.
+void st17_boss_shot_drop(ST17_10C *wp, ST17_PART_D0 *part)
 {
     uint8 frame;
 
@@ -514,7 +529,9 @@ void func_80111FCC(ST17_10C *wp, ST17_PART_D0 *part)
     part->value_1++;
 }
 
-void func_801121CC(ST17_10C *wp, ST17_PART_D0 *part)
+// Variant 2: slows from its push, bobs, then chases its target (the player) until it reaches
+// it or 0x100 frames pass.
+void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
 {
     sint16 d;
     uint8 index;
@@ -706,7 +723,8 @@ void func_801121CC(ST17_10C *wp, ST17_PART_D0 *part)
     }
 }
 
-void func_80112748(ST17_10C *wp, ST17_PART_D0 *part)
+// Registers its hit box, and flags it to end on a hit, a wall or past its end point.
+void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part)
 {
     sint32 flag;
     sint32 variant;

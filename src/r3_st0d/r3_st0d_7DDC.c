@@ -224,7 +224,8 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
     }
 }
 
-ST0D_GRID_OBJ *func_80108468(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin)
+// Same code as st0a_smoke_open.
+ST0D_GRID_OBJ *st0d_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin)
 {
     ST0D_GRID_OBJ *wp;
     ST0D_GRID6 *grid;
@@ -272,7 +273,8 @@ ST0D_GRID_OBJ *func_80108468(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin
     return wp;
 }
 
-ST0D_GRID_OBJ *func_801085AC(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin)
+// Same code as st0a_smoke_open_variant.
+ST0D_GRID_OBJ *st0d_smoke_open_variant(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin)
 {
     ST0D_GRID_OBJ *wp;
     ST0D_GRID6 *grid;
@@ -333,17 +335,18 @@ ST0D_GRID_OBJ *func_801085AC(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *ori
     return wp;
 }
 
-void func_80108758(uint8 *wp, sint32 value)
+void st0d_smoke_rows_set(uint8 *wp, sint32 value)
 {
     wp[0x89] = value & 0x3F;
 }
 
-void func_80108764(STAGE_OBJ *wp)
+// Same code as st0a_smoke_move, with this overlay's tables.
+void st0d_smoke_move(STAGE_OBJ *wp)
 {
-    D_8010E490[wp->variant_3](wp, &wp->model_88);
+    st0d_smoke_variant_tbl[wp->variant_3](wp, &wp->model_88);
 }
 
-void func_801087A0(STAGE_OBJ *wp, ST0D_GRID6 *grid)
+void st0d_smoke_gauge(STAGE_OBJ *wp, ST0D_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -367,7 +370,7 @@ void func_801087A0(STAGE_OBJ *wp, ST0D_GRID6 *grid)
         n = grid->count_4[i] >> 3;
         for (j = 0; j < n; j++)
         {
-            func_80108D10(grid, i, j);
+            st0d_smoke_puff_update(grid, i, j);
         }
         if (grid->count_4[i] < 0x40)
         {
@@ -376,7 +379,7 @@ void func_801087A0(STAGE_OBJ *wp, ST0D_GRID6 *grid)
     }
 }
 
-void func_801088C8(STAGE_OBJ *wp, ST0D_GRID6 *grid)
+void st0d_smoke_sides(STAGE_OBJ *wp, ST0D_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -414,7 +417,7 @@ void func_801088C8(STAGE_OBJ *wp, ST0D_GRID6 *grid)
             n = grid->count_4[i] >> 3;
             for (j = 0; j < n; j++)
             {
-                func_80108D10(grid, i, j);
+                st0d_smoke_puff_update(grid, i, j);
             }
             if (grid->count_4[i] < 0x40)
             {
@@ -435,7 +438,7 @@ void func_801088C8(STAGE_OBJ *wp, ST0D_GRID6 *grid)
     }
 }
 
-void func_80108A8C(STAGE_OBJ *wp, ST0D_GRID6 *grid)
+void st0d_smoke_rows(STAGE_OBJ *wp, ST0D_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -472,7 +475,7 @@ void func_80108A8C(STAGE_OBJ *wp, ST0D_GRID6 *grid)
             n = grid->count_4[i] >> 3;
             for (j = 0; j < n; j++)
             {
-                func_80108D10(grid, i, j);
+                st0d_smoke_puff_update(grid, i, j);
             }
             if (grid->count_4[i] < 0x40)
             {
@@ -493,7 +496,7 @@ void func_80108A8C(STAGE_OBJ *wp, ST0D_GRID6 *grid)
     }
 }
 
-void func_80108C48(STAGE_OBJ *wp, ST0D_GRID6 *grid)
+void st0d_smoke_all(STAGE_OBJ *wp, ST0D_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -504,7 +507,7 @@ void func_80108C48(STAGE_OBJ *wp, ST0D_GRID6 *grid)
         n = grid->count_4[i] >> 3;
         for (j = 0; j < n; j++)
         {
-            func_80108D10(grid, i, j);
+            st0d_smoke_puff_update(grid, i, j);
         }
         if (grid->count_4[i] < 0x40)
         {
@@ -514,19 +517,19 @@ void func_80108C48(STAGE_OBJ *wp, ST0D_GRID6 *grid)
     grid->frame_C++;
 }
 
-void func_80108D10(ST0D_GRID6 *grid, uint8 row, uint8 col)
+void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col)
 {
     ST0D_CELL *cell;
 
     cell = &grid->cell_14[row][col];
-    D_8010E4A0[grid->mode_0](grid, cell);
+    st0d_smoke_puff_tbl[grid->mode_0](grid, cell);
     if ((grid->mask_1 >> row) & 1)
     {
-        D_8010E4B4[grid->kind_B](cell, grid->value_10);
+        st0d_smoke_draw_tbl[grid->kind_B](cell, grid->value_10);
     }
 }
 
-void func_80108DBC(ST0D_GRID6 *grid, ST0D_CELL *cell)
+void st0d_smoke_puff_back(ST0D_GRID6 *grid, ST0D_CELL *cell)
 {
     sint16 r;
 
@@ -555,7 +558,7 @@ void func_80108DBC(ST0D_GRID6 *grid, ST0D_CELL *cell)
     }
 }
 
-void func_80108EC4(ST0D_GRID6 *grid, ST0D_CELL *cell)
+void st0d_smoke_puff_left(ST0D_GRID6 *grid, ST0D_CELL *cell)
 {
     sint16 r;
 
@@ -585,7 +588,7 @@ void func_80108EC4(ST0D_GRID6 *grid, ST0D_CELL *cell)
     }
 }
 
-void func_80108FEC(ST0D_GRID6 *grid, ST0D_CELL *cell)
+void st0d_smoke_puff_right(ST0D_GRID6 *grid, ST0D_CELL *cell)
 {
     sint16 r;
 
@@ -615,7 +618,7 @@ void func_80108FEC(ST0D_GRID6 *grid, ST0D_CELL *cell)
     }
 }
 
-void func_80109114(ST0D_GRID6 *grid, ST0D_CELL *cell)
+void st0d_smoke_puff_up(ST0D_GRID6 *grid, ST0D_CELL *cell)
 {
     sint16 r;
 
@@ -643,7 +646,7 @@ void func_80109114(ST0D_GRID6 *grid, ST0D_CELL *cell)
     }
 }
 
-void func_80109204(ST0D_GRID6 *grid, ST0D_CELL *cell)
+void st0d_smoke_puff_slow(ST0D_GRID6 *grid, ST0D_CELL *cell)
 {
     sint16 r;
 
@@ -677,7 +680,7 @@ void func_80109204(ST0D_GRID6 *grid, ST0D_CELL *cell)
     }
 }
 
-void func_80109324(ST0D_CELL *cell, sint32 color)
+void st0d_smoke_puff_draw(ST0D_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
 
@@ -693,12 +696,12 @@ void func_80109324(ST0D_CELL *cell, sint32 color)
     p->pad_20  = 8;
 }
 
-void func_801093C8(ST0D_CELL *cell, sint32 color)
+void st0d_smoke_puff_anim_draw(ST0D_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
     sint32 u;
 
-    u          = D_8010E4C0[cell->frame_6 >> 2];
+    u          = st0d_smoke_u_tbl[cell->frame_6 >> 2];
     p          = Billboard_alloc();
     p->code_4  = color - cell->shade_5 * 0x10101;
     p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);
@@ -711,14 +714,14 @@ void func_801093C8(ST0D_CELL *cell, sint32 color)
     p->pad_20  = 8;
 }
 
-void func_80109498(ST0D_CELL *cell, sint32 color)
+void st0d_smoke_puff_anim_draw_once(ST0D_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
     sint32 u;
 
     if (cell->state_4 < 2)
     {
-        u          = D_8010E4C0[cell->frame_6 >> 2];
+        u          = st0d_smoke_u_tbl[cell->frame_6 >> 2];
         p          = Billboard_alloc();
         p->code_4  = color - cell->shade_5 * 0x10101;
         p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);

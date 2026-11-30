@@ -33,7 +33,7 @@ extern sint8 *D_8011B978[];
 extern sint8 *D_8011BA68[];
 extern sint8 *D_8011BA90[];
 extern STAGE_OBJ_FUNC D_8011BCD4[];
-extern STAGE_OBJ_FUNC D_8011C128[];
+extern STAGE_OBJ_FUNC st17_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC D_8011C290[];
 extern STAGE_OBJ_FUNC D_8011C2B0[];
 extern STAGE_OBJ_FUNC D_8011C620[];
@@ -332,7 +332,7 @@ extern sint8 *D_8011BAEC[];
 // Routines run on a work slot and its part at +0x88.
 typedef void (*ST17_PART_FUNC)(STAGE_OBJ *wp, void *part);
 
-extern ST17_PART_FUNC D_8011AF14[];
+extern ST17_PART_FUNC st17_smoke_variant_tbl[];
 extern ST17_PART_FUNC D_8011B4FC[];
 
 extern sint16 *D_8011BC88[];
@@ -436,7 +436,7 @@ typedef struct
     uint8 reserved2C[8];    // 2C
 } ST17_SPRITE;
 
-// The state a 0x10C-byte slot keeps at +0xD0 (func_80111A7C's objects).
+// The state a 0x10C-byte slot keeps at +0xD0 (st17_boss_shot_move's objects).
 typedef struct
 {
     uint8 flags_0;          // 00: bit 0: done
@@ -449,7 +449,7 @@ typedef struct
     sint16 value_C;         // 0C
     uint8 value_E;          // 0E
     uint8 reserved0F;       // 0F
-    sint16 dx_10;           // 10: the target's offset (func_801121CC)
+    sint16 dx_10;           // 10: the target's offset (st17_boss_shot_chase)
     sint16 dy_12;           // 12
     sint16 dz_14;           // 14
     uint8 reserved16[0x26]; // 16
@@ -495,10 +495,10 @@ typedef struct
 
 typedef void (*ST17_10C_FUNC)(ST17_10C *wp, ST17_PART_D0 *part);
 
-extern ST17_10C_FUNC D_8011C1F8[];
-extern ST17_10C_FUNC D_8011C204[];
+extern ST17_10C_FUNC st17_boss_shot_tbl[];
+extern ST17_10C_FUNC st17_boss_shot_variant_tbl[];
 
-void func_80112748(ST17_10C *wp, ST17_PART_D0 *part);
+void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part);
 // The position some 0x10C-byte objects home in on, kept in the slot's count_CC word.
 #define ST17_TARGET_CC(wp) (*(STCOM_SVECTOR **)&(wp)->count_CC)
 extern uint8 D_8011C210[]; // sprite u, v pairs
@@ -585,7 +585,7 @@ typedef struct
     STAGE_XYZ *origin_0; // 00
     uint8 state_4;       // 04
     uint8 shade_5;       // 05: subtracted from each color channel
-    sint16 frame_6;      // 06: D_8011AF44[frame_6 / 4] is the texture u
+    sint16 frame_6;      // 06: st17_smoke_u_tbl[frame_6 / 4] is the texture u
     uint16 size_8;       // 08
     sint16 x_A;          // 0A
     sint16 y_C;          // 0C
@@ -610,7 +610,7 @@ typedef void (*ST17_CELL_FUNC)(ST17_CELL *cell, sint32 value);
 extern ST17_GRID_FUNC D_8011B50C[];
 extern ST17_CELL_FUNC D_8011B524[];
 void func_80106120(ST17_GRID *grid, uint8 row, uint8 col);
-extern uint8 D_8011AF44[];
+extern uint8 st17_smoke_u_tbl[];
 extern uint8 D_8011B534[];
 extern STAGE_OBJ_FUNC D_8011AEF0[];
 extern sint16 D_8011AF0C[4]; // roll steps by frame (func_801016B4)
@@ -623,25 +623,26 @@ extern STAGE_SCRIPT_ENTRY D_80121A6C[];
 extern STAGE_SCRIPT_ENTRY D_80122010[];
 extern STAGE_SCRIPT_ENTRY D_80122038[];
 void func_80104B34(STAGE_XYZ *pos);
-// A grid of 6 rows of 8 cells kept at a work slot's +0x88 (func_80101D10's objects).
+// Smoke kept at a work slot's +0x88 (st17_smoke_move): up to 6 rows of 8 puffs, each row rising
+// from one origin point.
 typedef struct
 {
-    sint8 mode_0;            // 00: D_8011AF24 handler
-    uint8 mask_1;            // 01: rows that also run D_8011AF38
+    sint8 mode_0;            // 00: st17_smoke_puff_tbl handler
+    uint8 mask_1;            // 01: rows that also run st17_smoke_draw_tbl
     uint8 reserved02;        // 02
-    uint8 rows_3;            // 03: rows func_80102038 runs
+    uint8 rows_3;            // 03: rows st17_smoke_rows runs
     uint8 count_4[6];        // 04: per row
     uint8 reserved0A;        // 0A
-    sint8 kind_B;            // 0B: D_8011AF38 handler
+    sint8 kind_B;            // 0B: st17_smoke_draw_tbl handler
     sint32 frame_C;          // 0C
     sint32 value_10;         // 10
     ST17_CELL cell_14[6][8]; // 14
 } ST17_GRID6;
 
 typedef void (*ST17_GRID6_FUNC)(ST17_GRID6 *grid, ST17_CELL *cell);
-extern ST17_GRID6_FUNC D_8011AF24[];
-extern ST17_CELL_FUNC D_8011AF38[];
-void func_801022BC(ST17_GRID6 *grid, uint8 row, uint8 col);
+extern ST17_GRID6_FUNC st17_smoke_puff_tbl[];
+extern ST17_CELL_FUNC st17_smoke_draw_tbl[];
+void st17_smoke_puff_update(ST17_GRID6 *grid, uint8 row, uint8 col);
 
 extern ST17_HIT D_80122AC8[];       // hits taken this frame (8 records)
 extern STCOM_SVECTOR D_80122A88[8]; // their hit boxes' positions
@@ -656,8 +657,8 @@ void func_80118B7C(sint32 index);
 void func_80118BB4(ST17_PL_FACE *pl);
 void func_80117AA4(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);
-void func_801114E4(ST17_10C *wp);
-// func_801114E4's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+void st17_homing_shot_charge_draw(ST17_10C *wp);
+// st17_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -666,9 +667,9 @@ typedef struct
     sint16 height_6; // 6
 } ST17_SPIRAL;
 
-extern ST17_SPIRAL D_8011C138[24];
-STCOM_SVECTOR func_8011134C(ST17_10C *wp);
-void func_80111780(ST17_10C *wp);
+extern ST17_SPIRAL st17_homing_shot_spark_tbl[24];
+STCOM_SVECTOR st17_homing_shot_aim(ST17_10C *wp);
+void st17_homing_shot_burst_draw(ST17_10C *wp);
 extern STAGE_SCRIPT_ENTRY D_80122704[];
 extern STCOM_SVECTOR D_80122A1C[];
 void func_80119A78(void);
@@ -813,8 +814,8 @@ extern ST17_RIG2_FUNC D_8011BED8[];
 extern STCOM_SVECTOR D_8011BEE8[];
 void func_8010F41C(STAGE_OBJ *wp, ST17_RIG2 *rig);
 void func_8010F600(STAGE_OBJ *wp, ST17_RIG2 *rig);
-// A 0x10C-byte work slot the boss spawns: its arms (kind 2, func_8010F0D8) and its shots
-// (kind 7, func_8010EE0C and func_8010EFC8).
+// A 0x10C-byte work slot the boss spawns: its homing shots (kind 2, st17_boss_homing_open) and its shots
+// (kind 7, st17_boss_side_shot and st17_boss_center_shot).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -850,10 +851,10 @@ typedef struct
 typedef struct
 {
     uint8 reserved00[4];      // 000
-    ST17_SHOT *arm_4;         // 004: func_8010F0D8's two objects
-    ST17_SHOT *arm_8;         // 008
+    ST17_SHOT *homing_4;      // 004: st17_boss_homing_open's two homing shots
+    ST17_SHOT *homing_8;      // 008
     STAGE_OBJ *model_C;       // 00C: func_80105A0C's model
-    STAGE_OBJ *model_10;      // 010: func_80101B58's model
+    STAGE_OBJ *model_10;      // 010: st17_smoke_open_variant's model
     uint16 flags_14;          // 014
     sint16 random_16;         // 016: rand() each frame
     sint16 timer_18;          // 018
@@ -910,14 +911,14 @@ extern ST17_BOSS_DATA **Work_5A4_param_tbl;
 extern STCOM_SVECTOR st17_boss_part_pos_tbl[16];
 extern STCOM_SVECTOR D_8011BEC0;
 extern STCOM_SVECTOR D_8011BEC8;
-extern sint8 D_8011BED0[]; // message ids, by part
+extern sint8 st17_boss_msg_tbl[]; // hint message ids, by event bit
 
 typedef void (*ST17_BOSS_FUNC)(STAGE_OBJ *wp, ST17_BOSS *ext);
 extern ST17_BOSS_FUNC st17_boss_tbl[];
 extern ST17_BOSS_FUNC st17_boss_action_tbl[];
 
-// The ribbon a kind-0x12 work slot keeps at +0x88 (func_80101A14, func_80101B58): up to six
-// strands of eight points, each strand following one position.
+// Another view of the smoke a kind-0x12 work slot keeps at +0x88 (ST17_GRID6; st17_smoke_open,
+// st17_smoke_open_variant): up to six rows (strands) of eight puffs, each rising from one position.
 typedef struct
 {
     STCOM_SVECTOR *pos_0; // 0
@@ -948,31 +949,31 @@ typedef struct
 
 #define ST17_RIBBON_OF(wp) ((ST17_RIBBON *)((uint8 *)(wp) + 0x88))
 
-STAGE_OBJ *func_80101A14(STAGE_OBJ *owner, uint8 count, STCOM_SVECTOR *pos);
-STAGE_OBJ *func_80101B58(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *pos);
+STAGE_OBJ *st17_smoke_open(STAGE_OBJ *owner, uint8 count, STCOM_SVECTOR *pos);
+STAGE_OBJ *st17_smoke_open_variant(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *pos);
 void st17_boss_main(STAGE_OBJ *wp, ST17_BOSS *ext);
 void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext);
 void st17_boss_fight(STAGE_OBJ *wp, ST17_BOSS *ext);
 void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010D04C(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010D2CC(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010D534(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010D6EC(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010D908(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010DA94(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010E164(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010E514(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010E660(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010E7F8(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010E924(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010EA58(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010EBC0(STAGE_OBJ *wp, ST17_BOSS *ext, sint16 part, sint32 color);
-void func_8010ECD4(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010EE0C(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
-void func_8010EFC8(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
-void func_8010F0D8(STAGE_OBJ *wp, ST17_BOSS *ext);
-// A 0x10C-byte slot's six screen points at +0xD4 (func_80110E58 projects them, func_8011142C
+void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_shift(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_side_fire(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_center_fire(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_homing(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_damage(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_parts_update(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_atari_set(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_msg_update(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_shift_out(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_homing_approach(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_color_set(STAGE_OBJ *wp, ST17_BOSS *ext, sint16 part, sint32 color);
+void st17_boss_spot_next(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_side_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
+void st17_boss_center_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
+void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext);
+// A 0x10C-byte slot's six screen points at +0xD4 (st17_homing_shot_fly projects them, st17_homing_shot_trail_draw
 // draws them).
 typedef struct
 {
@@ -987,7 +988,7 @@ typedef struct
     uint8 reserved104[0x8]; // 104
 } ST17_TRAIL;
 
-void func_8011142C(ST17_TRAIL *wp);
+void st17_homing_shot_trail_draw(ST17_TRAIL *wp);
 // The part func_80103520 runs on: its flags and its hit record.
 typedef struct
 {
@@ -1324,12 +1325,12 @@ typedef struct
     uint8 reserved104[8];                   // 104
 } ST17_10C_B;
 
-extern uint32 D_8011C110[]; // hit kinds, by byte_D
-extern uint32 D_8011C11C[]; // Map_obj_hit_damage's amounts, by byte_D
+extern uint32 st17_homing_shot_atari_tbl[];  // hit kinds, by byte_D
+extern uint32 st17_homing_shot_damage_tbl[]; // Map_obj_hit_damage's amounts, by byte_D
 
-void func_80110E58(ST17_10C_B *wp);
+void st17_homing_shot_fly(ST17_10C_B *wp);
 
-void func_80110CB8(ST17_10C_B *wp);
+void st17_homing_shot_init(ST17_10C_B *wp);
 
 // Called before their definitions.
 void func_80106E94(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);

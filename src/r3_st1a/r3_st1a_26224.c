@@ -102,8 +102,8 @@ void func_80126550(STAGE_OBJ *wp)
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5A))
     {
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[0]), 0x10060200);
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[5]), 0x10060300);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[0]), 0x10060200);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[5]), 0x10060300);
         wp->routine_0 = 2;
         return;
     }
@@ -119,8 +119,8 @@ void func_801265F4(STAGE_OBJ *wp)
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5B))
     {
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[1]), 0x10060200);
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[6]), 0x10060300);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[1]), 0x10060200);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[6]), 0x10060300);
         wp->routine_0 = 2;
         return;
     }
@@ -136,8 +136,8 @@ void func_80126698(STAGE_OBJ *wp)
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5C))
     {
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[2]), 0x10060200);
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[7]), 0x10060300);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[2]), 0x10060200);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[7]), 0x10060300);
         wp->routine_0 = 2;
         return;
     }
@@ -163,8 +163,8 @@ void func_80126780(STAGE_OBJ *wp)
     wp->value_44.value = 0;
     if (Sce_flag_test(0x56))
     {
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[4]), 0x10060100);
-        Map_obj_model_swap(Scr_cell_get(&D_8013361C[9]), 0x10060102);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[4]), 0x10060100);
+        Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[9]), 0x10060102);
         wp->routine_0 = 2;
         return;
     }
@@ -204,7 +204,9 @@ void func_801268D8(STAGE_OBJ *wp)
     D_801335FC[wp->variant_3](wp);
 }
 
-void func_80126914(STAGE_EV *wp)
+// Variant 0, a locked door: when touched (Game_work +0x174 bit 0) shows message 0xB; with scene
+// flag 0x5A set it opens (sounds 0x105/0x185) by swapping its two cells (st1a_door_cell_tbl).
+void st1a_locked_door_0(STAGE_EV *wp)
 {
     switch (wp->routine_1)
     {
@@ -245,8 +247,8 @@ void func_80126914(STAGE_EV *wp)
             if (--wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[0]), 0x10060200);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[0 + 5]), 0x10060300);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[0]), 0x10060200);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[0 + 5]), 0x10060300);
                 STAGE_PL_BYTE(0xBD) &= ~0x40;
                 wp->routine_0 = 2;
             }
@@ -254,7 +256,8 @@ void func_80126914(STAGE_EV *wp)
     }
 }
 
-void func_80126AF0(STAGE_EV *wp)
+// Variant 1: the same door with message 0xF, scene flag 0x5B and bit 1.
+void st1a_locked_door_1(STAGE_EV *wp)
 {
     switch (wp->routine_1)
     {
@@ -295,8 +298,8 @@ void func_80126AF0(STAGE_EV *wp)
             if (--wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[1]), 0x10060200);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[1 + 5]), 0x10060300);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[1]), 0x10060200);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[1 + 5]), 0x10060300);
                 STAGE_PL_BYTE(0xBD) &= ~0x40;
                 wp->routine_0 = 2;
             }
@@ -304,7 +307,8 @@ void func_80126AF0(STAGE_EV *wp)
     }
 }
 
-void func_80126CCC(STAGE_EV *wp)
+// Variant 2: the same door with message 0x11, scene flag 0x5C and bit 2.
+void st1a_locked_door_2(STAGE_EV *wp)
 {
     switch (wp->routine_1)
     {
@@ -345,8 +349,8 @@ void func_80126CCC(STAGE_EV *wp)
             if (--wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[2]), 0x10060200);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[2 + 5]), 0x10060300);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[2]), 0x10060200);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[2 + 5]), 0x10060300);
                 STAGE_PL_BYTE(0xBD) &= ~0x40;
                 wp->routine_0 = 2;
             }
@@ -354,7 +358,9 @@ void func_80126CCC(STAGE_EV *wp)
     }
 }
 
-void func_80126EA8(STAGE_EV *wp)
+// Variant 3: opens when touched (bit 3) and closes again once the player is away (sounds
+// 0x106/0x186).
+void st1a_auto_door(STAGE_EV *wp)
 {
     switch (wp->routine_1)
     {
@@ -373,16 +379,16 @@ void func_80126EA8(STAGE_EV *wp)
             if (wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[3]), 0x10060200);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[3 + 5]), 0x10060300);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[3]), 0x10060200);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[3 + 5]), 0x10060300);
                 wp->routine_1++;
             }
             break;
         case 2:
             if (STCOM_ABS(Player_work.position.z - 0x500) > 0x200)
             {
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[3]), 0x63200);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[3 + 5]), 0x63300);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[3]), 0x63200);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[3 + 5]), 0x63300);
                 wp->routine_1++;
             }
             break;
@@ -409,7 +415,8 @@ void func_80126EA8(STAGE_EV *wp)
     ST1A_GAME_U32(0x174) &= ~8;
 }
 
-void func_801270D4(STAGE_EV *wp)
+// Variant 4: when touched (bit 4) shows message 0x13; opens once Game_work +0x17C is 1.
+void st1a_event_door(STAGE_EV *wp)
 {
     switch (wp->routine_1)
     {
@@ -448,8 +455,8 @@ void func_801270D4(STAGE_EV *wp)
             if (--wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[4]), 0x10060100);
-                Map_obj_model_swap(Scr_cell_get(&D_8013361C[4 + 5]), 0x10060102);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[4]), 0x10060100);
+                Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[4 + 5]), 0x10060102);
                 wp->routine_0 = 2;
             }
             break;

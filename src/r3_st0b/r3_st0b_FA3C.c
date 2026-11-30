@@ -1,12 +1,14 @@
 #include "common.h"
 #include "st0b.h"
 
-void func_8010FA3C(STAGE_OBJ *wp)
+// A homing energy shot (SHL slot): runs its routine (st0b_homing_shot_tbl).
+void st0b_homing_shot_move(STAGE_OBJ *wp)
 {
-    D_8011B658[wp->routine_0](wp);
+    st0b_homing_shot_tbl[wp->routine_0](wp);
 }
 
-void func_8010FA78(ST0B_10C_B *wp)
+// Routine 0: sets up its sprite at its spawn point (sound 0xF0).
+void st0b_homing_shot_init(ST0B_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
@@ -31,7 +33,9 @@ void func_8010FA78(ST0B_10C_B *wp)
     Sound_call2(0xF0, &wp->position);
 }
 
-void func_8010FB6C(ST0B_10C_B *wp)
+// Routine 1: sparks gather into it (st0b_homing_shot_charge_draw); then it aims at the player
+// (sound 0xF1).
+void st0b_homing_shot_charge(ST0B_10C_B *wp)
 {
     wp->count_CC++;
     wp->sprite.pos_8[0] = wp->position.x;
@@ -41,16 +45,18 @@ void func_8010FB6C(ST0B_10C_B *wp)
     {
         wp->byte_C = 1;
         wp->routine_0++;
-        wp->sprite.dir_1C = func_8011010C(wp);
+        wp->sprite.dir_1C = st0b_homing_shot_aim(wp);
         Sound_call2(0xF1, &wp->position);
     }
     else
     {
-        func_801102A4(wp);
+        st0b_homing_shot_charge_draw(wp);
     }
 }
 
-void func_8010FC18(ST0B_10C_B *wp)
+// Routine 2: once launched (byte_C negative) turns toward the player and flies with a trail,
+// for a while; on hitting a wall or a target it bursts (sound 0xF2).
+void st0b_homing_shot_fly(ST0B_10C_B *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_SVECTOR target;
@@ -59,7 +65,7 @@ void func_8010FC18(ST0B_10C_B *wp)
     hit = Scr_line_check(wp);
     if (hit != 0)
     {
-        Map_obj_hit_damage(hit, D_8011B64C[wp->byte_D]);
+        Map_obj_hit_damage(hit, st0b_homing_shot_damage_tbl[wp->byte_D]);
         wp->routine_3 = 0x18;
         wp->count_CC  = 0;
         wp->routine_0++;
@@ -95,7 +101,7 @@ void func_8010FC18(ST0B_10C_B *wp)
     }
     else
     {
-        target = func_8011010C((ST0B_10C_H *)wp);
+        target = st0b_homing_shot_aim((ST0B_10C_H *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
         wp->sprite.dir_1C    = dir;
         wp->value_44.half[0] = (dir.x * 25) >> 2;
@@ -105,7 +111,7 @@ void func_8010FC18(ST0B_10C_B *wp)
         wp->position_fixed.v.y += wp->value_44.half[1] << 8;
         wp->position_fixed.v.z += wp->value_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
-        func_801101EC(wp);
+        st0b_homing_shot_trail_draw(wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
         wp->trail_D4[4]     = wp->trail_D4[3];
         wp->trail_D4[3]     = wp->trail_D4[2];
@@ -119,12 +125,13 @@ void func_8010FC18(ST0B_10C_B *wp)
     if (wp->flags_0 & 1)
     {
         Set_Atari(&wp->position, 0xC0, 0, 0xA000, wp->reserved01, &wp->sprite.hit_14,
-                  D_8011B640[wp->byte_D] | 0x49000000, 0, 0x80);
+                  st0b_homing_shot_atari_tbl[wp->byte_D] | 0x49000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
 }
 
-void func_80110058(ST0B_10C_B *wp)
+// Routine 3: fades out while its sparks spread (st0b_homing_shot_burst_draw), then closes.
+void st0b_homing_shot_burst(ST0B_10C_B *wp)
 {
     uint8 c;
     uint8 g;
@@ -147,11 +154,12 @@ void func_80110058(ST0B_10C_B *wp)
     }
     else
     {
-        func_80110540(wp);
+        st0b_homing_shot_burst_draw(wp);
     }
 }
 
-STCOM_SVECTOR func_8011010C(ST0B_10C_B *wp)
+// Returns the unit vector from the shot to the player.
+STCOM_SVECTOR st0b_homing_shot_aim(ST0B_10C_B *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_FIXED_VECTOR d;
@@ -170,7 +178,8 @@ STCOM_SVECTOR func_8011010C(ST0B_10C_B *wp)
     return dir;
 }
 
-void func_801101EC(ST0B_10C_B *wp)
+// Draws its trail: six shrinking billboards at its last positions.
+void st0b_homing_shot_trail_draw(ST0B_10C_B *wp)
 {
     STCOM23_PACKET *p;
     uint8 i;
@@ -190,7 +199,8 @@ void func_801101EC(ST0B_10C_B *wp)
     }
 }
 
-void func_801102A4(ST0B_10C_F *wp)
+// Draws the 24 sparks (st0b_homing_shot_spark_tbl) spiralling in.
+void st0b_homing_shot_charge_draw(ST0B_10C_F *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -206,13 +216,16 @@ void func_801102A4(ST0B_10C_F *wp)
     for (i = 0; i < 24; i++)
     {
         t = wp->count_CC;
-        if (D_8011B668[i].start_0 < t && t < D_8011B668[i].start_0 + 0x10)
+        if (st0b_homing_shot_spark_tbl[i].start_0 < t &&
+            t < st0b_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p      = Billboard_alloc();
-            t      = wp->count_CC - D_8011B668[i].start_0;
-            angle  = (D_8011B668[i].angle_4 + t * 24) & 0xFFF;
-            height = D_8011B668[i].height_6 - t * (D_8011B668[i].height_6 / 16);
-            radius = D_8011B668[i].radius_2 - t * (D_8011B668[i].radius_2 / 16);
+            t      = wp->count_CC - st0b_homing_shot_spark_tbl[i].start_0;
+            angle  = (st0b_homing_shot_spark_tbl[i].angle_4 + t * 24) & 0xFFF;
+            height = st0b_homing_shot_spark_tbl[i].height_6 -
+                     t * (st0b_homing_shot_spark_tbl[i].height_6 / 16);
+            radius = st0b_homing_shot_spark_tbl[i].radius_2 -
+                     t * (st0b_homing_shot_spark_tbl[i].radius_2 / 16);
             if (t < 8)
             {
                 r = (t + 1) * 12;
@@ -238,7 +251,7 @@ void func_801102A4(ST0B_10C_F *wp)
             p->size_18 = 0x40;
             p->pad_20  = 0;
         }
-        if (t == D_8011B668[i].start_0 + 0x10)
+        if (t == st0b_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
             wp->sprite.value_10 += 8;
@@ -246,7 +259,8 @@ void func_801102A4(ST0B_10C_F *wp)
     }
 }
 
-void func_80110540(ST0B_10C_G *wp)
+// Draws the 24 sparks spreading out and fading.
+void st0b_homing_shot_burst_draw(ST0B_10C_G *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -261,29 +275,31 @@ void func_80110540(ST0B_10C_G *wp)
 
     for (i = 0; i < 24; i++)
     {
-        if (wp->count_CC < D_8011B668[i].start_0 + 0x10)
+        if (wp->count_CC < st0b_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p = Billboard_alloc();
-            if (wp->count_CC < D_8011B668[i].start_0)
+            if (wp->count_CC < st0b_homing_shot_spark_tbl[i].start_0)
             {
                 r      = 0x60;
                 g      = 0xE0;
                 b      = 0x60;
-                angle  = D_8011B668[i].angle_4;
-                height = (D_8011B668[i].height_6 / 16) * wp->count_CC;
-                radius = (D_8011B668[i].radius_2 / 16) * wp->count_CC;
+                angle  = st0b_homing_shot_spark_tbl[i].angle_4;
+                height = (st0b_homing_shot_spark_tbl[i].height_6 / 16) * wp->count_CC;
+                radius = (st0b_homing_shot_spark_tbl[i].radius_2 / 16) * wp->count_CC;
             }
             else
             {
-                t      = wp->count_CC - D_8011B668[i].start_0;
+                t      = wp->count_CC - st0b_homing_shot_spark_tbl[i].start_0;
                 r      = 0x60 - t * 6;
                 g      = -0x20 - t * 14;
                 b      = r;
-                angle  = D_8011B668[i].angle_4;
-                height = D_8011B668[i].start_0 * (D_8011B668[i].height_6 / 16);
-                radius = D_8011B668[i].start_0 * (D_8011B668[i].radius_2 / 16);
-                height += t * (D_8011B668[i].height_6 / 32);
-                radius += t * (D_8011B668[i].radius_2 / 32);
+                angle  = st0b_homing_shot_spark_tbl[i].angle_4;
+                height = st0b_homing_shot_spark_tbl[i].start_0 *
+                         (st0b_homing_shot_spark_tbl[i].height_6 / 16);
+                radius = st0b_homing_shot_spark_tbl[i].start_0 *
+                         (st0b_homing_shot_spark_tbl[i].radius_2 / 16);
+                height += t * (st0b_homing_shot_spark_tbl[i].height_6 / 32);
+                radius += t * (st0b_homing_shot_spark_tbl[i].radius_2 / 32);
             }
             pos.x      = wp->position.x + ((rsin(angle) * radius) >> 12);
             pos.z      = wp->position.z + ((rcos(angle) * radius) >> 12);
@@ -298,7 +314,7 @@ void func_80110540(ST0B_10C_G *wp)
             p->size_18 = 0x30;
             p->pad_20  = 0;
         }
-        if (wp->count_CC == D_8011B668[i].start_0 + 0x10)
+        if (wp->count_CC == st0b_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
         }

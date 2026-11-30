@@ -14,7 +14,7 @@ typedef struct
     STAGE_XYZ *origin_0; // 00
     uint8 state_4;       // 04
     uint8 shade_5;       // 05: subtracted from each color channel
-    sint16 frame_6;      // 06: D_8011AF44[frame_6 / 4] is the texture u
+    sint16 frame_6;      // 06: st0d_smoke_u_tbl[frame_6 / 4] is the texture u
     uint16 size_8;       // 08
     sint16 x_A;          // 0A
     sint16 y_C;          // 0C
@@ -23,16 +23,17 @@ typedef struct
 
 // From r3_st0a (ST0A_GRID6).
 // From r3_st17 (ST17_GRID6).
-// A grid of 6 rows of 8 cells kept at a work slot's +0x88 (func_80101D10's objects).
+// Smoke kept at a work slot's +0x88 (st0d_smoke_move): up to 6 rows of 8 puffs, each row rising
+// from one origin point.
 typedef struct
 {
-    sint8 mode_0;            // 00: D_8011AF24 handler
-    uint8 mask_1;            // 01: rows that also run D_8011AF38
+    sint8 mode_0;            // 00: st0d_smoke_puff_tbl handler
+    uint8 mask_1;            // 01: rows that also run st0d_smoke_draw_tbl
     uint8 reserved02;        // 02
-    uint8 rows_3;            // 03: rows func_80102038 runs
+    uint8 rows_3;            // 03: rows st0d_smoke_rows runs
     uint8 count_4[6];        // 04: per row
     uint8 reserved0A;        // 0A
-    sint8 kind_B;            // 0B: D_8011AF38 handler
+    sint8 kind_B;            // 0B: st0d_smoke_draw_tbl handler
     sint32 frame_C;          // 0C
     sint32 value_10;         // 10
     ST0D_CELL cell_14[6][8]; // 14
@@ -126,7 +127,7 @@ typedef struct
 } ST0D_FLAMES;
 
 // From r3_st0a (ST0A_GRID_OBJ).
-// A work slot (Open_EM_WORK) that carries a ST0D_GRID6 at +0x88 (func_80108468, func_801085AC).
+// A work slot (Open_EM_WORK) that carries a ST0D_GRID6 at +0x88 (st0d_smoke_open, st0d_smoke_open_variant).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -586,15 +587,15 @@ extern sint8 *D_8010D5A8[]; // eye scripts (func_80102864)
 extern sint8 *D_8010D714[]; // mouth scripts (func_80103690)
 extern sint8 *D_8010D748[]; // eye scripts (func_801036B8)
 extern sint8 *D_8010D7B8[]; // mouth scripts (func_80103C90)
-extern STAGE_PART_FUNC D_8010E490[];
-extern uint8 D_8010E4C0[];
+extern STAGE_PART_FUNC st0d_smoke_variant_tbl[];
+extern uint8 st0d_smoke_u_tbl[];
 extern STAGE_OBJ_FUNC D_8010E4D4[];
 extern STAGE_OBJ_FUNC D_801124CC[];
 extern STAGE_OBJ_FUNC D_801124D8[];
 extern STAGE_OBJ_FUNC D_801124E4[];
 extern ST0D_TALK_FUNC D_8010D440[];
-extern ST0D_GRID6_FUNC D_8010E4A0[];
-extern ST0D_CELL_FUNC D_8010E4B4[];
+extern ST0D_GRID6_FUNC st0d_smoke_puff_tbl[];
+extern ST0D_CELL_FUNC st0d_smoke_draw_tbl[];
 extern uint8 D_8010C7A0;
 extern uint8 D_8010C7B0;
 extern uint8 D_8010C7C0;
@@ -698,7 +699,7 @@ void func_8010B27C(STAGE_OBJ *wp);
 void func_8010B508(STAGE_OBJ *wp);
 void func_8010B97C(STAGE_OBJ *wp);
 void func_80102068(STAGE_OBJ *wp);
-void func_80108D10(ST0D_GRID6 *grid, uint8 row, uint8 col);
+void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col);
 void func_80101268(STAGE_OBJ *wp);
 void func_8010146C(STAGE_ROOM *wp);
 void func_801006EC(void);
@@ -738,7 +739,7 @@ void func_8010B6E8(ST0D_FLAMES *wp, sint32 angle, sint8 frame);
 void func_8010BB48(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
 void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path);
 void st0d_lift_atari_set(ST0D_LIFT *wp, ST0D_PATH *path);
-ST0D_GRID_OBJ *func_80108468(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
+ST0D_GRID_OBJ *st0d_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 void Sce_script_timer_clear(void);

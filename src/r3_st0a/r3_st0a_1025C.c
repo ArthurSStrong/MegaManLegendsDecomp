@@ -1,12 +1,13 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_8011025C(STAGE_OBJ *wp)
+// The homing shot: same code as st0b_homing_shot_move and its routines, with ST0A's tables.
+void st0a_homing_shot_move(STAGE_OBJ *wp)
 {
-    D_80116410[wp->routine_0](wp);
+    st0a_homing_shot_tbl[wp->routine_0](wp);
 }
 
-void func_80110298(ST0A_10C_B *wp)
+void st0a_homing_shot_init(ST0A_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
@@ -31,7 +32,7 @@ void func_80110298(ST0A_10C_B *wp)
     Sound_call2(0xF0, &wp->position);
 }
 
-void func_8011038C(ST0A_10C *wp)
+void st0a_homing_shot_charge(ST0A_10C *wp)
 {
     wp->count_CC++;
     wp->sprite.pos_8[0] = wp->position.x;
@@ -41,16 +42,16 @@ void func_8011038C(ST0A_10C *wp)
     {
         wp->byte_C = 1;
         wp->routine_0++;
-        wp->sprite.dir_1C = func_8011092C(wp);
+        wp->sprite.dir_1C = st0a_homing_shot_aim(wp);
         Sound_call2(0xF1, &wp->position);
     }
     else
     {
-        func_80110AC4(wp);
+        st0a_homing_shot_charge_draw(wp);
     }
 }
 
-void func_80110438(ST0A_10C_B *wp)
+void st0a_homing_shot_fly(ST0A_10C_B *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_SVECTOR target;
@@ -59,7 +60,7 @@ void func_80110438(ST0A_10C_B *wp)
     hit = Scr_line_check(wp);
     if (hit != 0)
     {
-        Map_obj_hit_damage(hit, D_80116404[wp->byte_D]);
+        Map_obj_hit_damage(hit, st0a_homing_shot_damage_tbl[wp->byte_D]);
         wp->routine_3 = 0x18;
         wp->count_CC  = 0;
         wp->routine_0++;
@@ -95,7 +96,7 @@ void func_80110438(ST0A_10C_B *wp)
     }
     else
     {
-        target = func_8011092C((ST0A_10C *)wp);
+        target = st0a_homing_shot_aim((ST0A_10C *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
         wp->sprite.dir_1C    = dir;
         wp->value_44.half[0] = (dir.x * 25) >> 2;
@@ -105,7 +106,7 @@ void func_80110438(ST0A_10C_B *wp)
         wp->position_fixed.v.y += wp->value_44.half[1] << 8;
         wp->position_fixed.v.z += wp->value_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
-        func_80110A0C(wp);
+        st0a_homing_shot_trail_draw(wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
         wp->trail_D4[4]     = wp->trail_D4[3];
         wp->trail_D4[3]     = wp->trail_D4[2];
@@ -119,12 +120,12 @@ void func_80110438(ST0A_10C_B *wp)
     if (wp->flags_0 & 1)
     {
         Set_Atari(&wp->position, 0xC0, 0, 0xA000, wp->reserved01, &wp->sprite.hit_14,
-                      D_801163F8[wp->byte_D] | 0x49000000, 0, 0x80);
+                  st0a_homing_shot_atari_tbl[wp->byte_D] | 0x49000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
 }
 
-void func_80110878(ST0A_10C_B *wp)
+void st0a_homing_shot_burst(ST0A_10C_B *wp)
 {
     uint8 c;
     uint8 g;
@@ -147,11 +148,11 @@ void func_80110878(ST0A_10C_B *wp)
     }
     else
     {
-        func_80110D60(wp);
+        st0a_homing_shot_burst_draw(wp);
     }
 }
 
-STCOM_SVECTOR func_8011092C(ST0A_10C *wp)
+STCOM_SVECTOR st0a_homing_shot_aim(ST0A_10C *wp)
 {
     STCOM_SVECTOR dir;
     STCOM_FIXED_VECTOR d;
@@ -170,7 +171,7 @@ STCOM_SVECTOR func_8011092C(ST0A_10C *wp)
     return dir;
 }
 
-void func_80110A0C(ST0A_10C_B *wp)
+void st0a_homing_shot_trail_draw(ST0A_10C_B *wp)
 {
     STCOM23_PACKET *p;
     uint8 i;
@@ -190,7 +191,7 @@ void func_80110A0C(ST0A_10C_B *wp)
     }
 }
 
-void func_80110AC4(ST0A_10C *wp)
+void st0a_homing_shot_charge_draw(ST0A_10C *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -206,13 +207,16 @@ void func_80110AC4(ST0A_10C *wp)
     for (i = 0; i < 24; i++)
     {
         t = wp->count_CC;
-        if (D_80116420[i].start_0 < t && t < D_80116420[i].start_0 + 0x10)
+        if (st0a_homing_shot_spark_tbl[i].start_0 < t &&
+            t < st0a_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p      = Billboard_alloc();
-            t      = wp->count_CC - D_80116420[i].start_0;
-            angle  = (D_80116420[i].angle_4 + t * 24) & 0xFFF;
-            height = D_80116420[i].height_6 - t * (D_80116420[i].height_6 / 16);
-            radius = D_80116420[i].radius_2 - t * (D_80116420[i].radius_2 / 16);
+            t      = wp->count_CC - st0a_homing_shot_spark_tbl[i].start_0;
+            angle  = (st0a_homing_shot_spark_tbl[i].angle_4 + t * 24) & 0xFFF;
+            height = st0a_homing_shot_spark_tbl[i].height_6 -
+                     t * (st0a_homing_shot_spark_tbl[i].height_6 / 16);
+            radius = st0a_homing_shot_spark_tbl[i].radius_2 -
+                     t * (st0a_homing_shot_spark_tbl[i].radius_2 / 16);
             if (t < 8)
             {
                 r = (t + 1) * 12;
@@ -238,7 +242,7 @@ void func_80110AC4(ST0A_10C *wp)
             p->size_18 = 0x40;
             p->pad_20  = 0;
         }
-        if (t == D_80116420[i].start_0 + 0x10)
+        if (t == st0a_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
             wp->sprite.value_10 += 8;
@@ -246,7 +250,7 @@ void func_80110AC4(ST0A_10C *wp)
     }
 }
 
-void func_80110D60(ST0A_10C *wp)
+void st0a_homing_shot_burst_draw(ST0A_10C *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR pos;
@@ -261,29 +265,31 @@ void func_80110D60(ST0A_10C *wp)
 
     for (i = 0; i < 24; i++)
     {
-        if (wp->count_CC < D_80116420[i].start_0 + 0x10)
+        if (wp->count_CC < st0a_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             p = Billboard_alloc();
-            if (wp->count_CC < D_80116420[i].start_0)
+            if (wp->count_CC < st0a_homing_shot_spark_tbl[i].start_0)
             {
                 r      = 0x60;
                 g      = 0xE0;
                 b      = 0x60;
-                angle  = D_80116420[i].angle_4;
-                height = (D_80116420[i].height_6 / 16) * wp->count_CC;
-                radius = (D_80116420[i].radius_2 / 16) * wp->count_CC;
+                angle  = st0a_homing_shot_spark_tbl[i].angle_4;
+                height = (st0a_homing_shot_spark_tbl[i].height_6 / 16) * wp->count_CC;
+                radius = (st0a_homing_shot_spark_tbl[i].radius_2 / 16) * wp->count_CC;
             }
             else
             {
-                t      = wp->count_CC - D_80116420[i].start_0;
+                t      = wp->count_CC - st0a_homing_shot_spark_tbl[i].start_0;
                 r      = 0x60 - t * 6;
                 g      = -0x20 - t * 14;
                 b      = r;
-                angle  = D_80116420[i].angle_4;
-                height = D_80116420[i].start_0 * (D_80116420[i].height_6 / 16);
-                radius = D_80116420[i].start_0 * (D_80116420[i].radius_2 / 16);
-                height += t * (D_80116420[i].height_6 / 32);
-                radius += t * (D_80116420[i].radius_2 / 32);
+                angle  = st0a_homing_shot_spark_tbl[i].angle_4;
+                height = st0a_homing_shot_spark_tbl[i].start_0 *
+                         (st0a_homing_shot_spark_tbl[i].height_6 / 16);
+                radius = st0a_homing_shot_spark_tbl[i].start_0 *
+                         (st0a_homing_shot_spark_tbl[i].radius_2 / 16);
+                height += t * (st0a_homing_shot_spark_tbl[i].height_6 / 32);
+                radius += t * (st0a_homing_shot_spark_tbl[i].radius_2 / 32);
             }
             pos.x      = wp->position.x + ((rsin(angle) * radius) >> 12);
             pos.z      = wp->position.z + ((rcos(angle) * radius) >> 12);
@@ -298,36 +304,39 @@ void func_80110D60(ST0A_10C *wp)
             p->size_18 = 0x30;
             p->pad_20  = 0;
         }
-        if (wp->count_CC == D_80116420[i].start_0 + 0x10)
+        if (wp->count_CC == st0a_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
         }
     }
 }
 
-void func_8011105C(ST0A_PIECE *wp)
+// A flying bomb (SHL kind 3): runs its routine (st0a_drone_tbl), registers its hit box and
+// casts its shadow.
+void st0a_drone_move(ST0A_PIECE *wp)
 {
     STCOM_SVECTOR pos;
 
     if (wp->routine_0 != 0)
     {
-        func_80111788(wp);
+        st0a_drone_hit_check(wp);
     }
-    D_801164EC[wp->routine_0](wp);
-    func_80111864(wp);
+    st0a_drone_tbl[wp->routine_0](wp);
+    st0a_drone_atari_set(wp);
     wp->model.model_0 = wp->models_CC[wp->routine_2];
     pos               = wp->position;
     pos.y += 0x320;
     Pos_Shadow_Trans(&pos, 0x20, 0x200, 0);
 }
 
-void func_80111118(ST0A_PIECE *wp)
+// Routine 0: loads its four models and throws it out ahead of it (sound 0xF9).
+void st0a_drone_init(ST0A_PIECE *wp)
 {
     ST0A_MODEL *model;
     STCOM_FIXED_VECTOR scale;
     uint8 variant;
 
-    model     = &wp->model;
+    model      = &wp->model;
     wp->hit_C4 = 0;
     wp->hit_C8 = 0;
     wp->box_78 = D_801164E0;
@@ -347,22 +356,23 @@ void func_80111118(ST0A_PIECE *wp)
     RotMatrixYXZ(&wp->rotation, &model->mtx_4);
     scale.x = scale.y = scale.z = 0x200;
     ScaleMatrix(&wp->model.mtx_4, &scale);
-    wp->vx = (uint32)(-rsin(wp->rotation.y) * 5) >> 2;
-    wp->vy = 0;
-    wp->vz = (uint32)(-rcos(wp->rotation.y) * 5) >> 2;
-    wp->ax = 0;
-    wp->ay = -0x180;
-    wp->az = 0;
+    wp->vx        = (uint32)(-rsin(wp->rotation.y) * 5) >> 2;
+    wp->vy        = 0;
+    wp->vz        = (uint32)(-rcos(wp->rotation.y) * 5) >> 2;
+    wp->ax        = 0;
+    wp->ay        = -0x180;
+    wp->az        = 0;
     wp->routine_2 = 0;
     wp->routine_0++;
     wp->timer_B = (rand() & 7) + 0x14;
     wp->range_C = (rand() & 0x1F) + 0xA;
     wp->hit_7C  = 0;
-    func_80111864(wp);
+    st0a_drone_atari_set(wp);
     Sound_call2(0xF9, &wp->position);
 }
 
-void func_801112C0(ST0A_PIECE *wp)
+// Routine 1: flies out under gravity for a random 20-27 frames.
+void st0a_drone_launch(ST0A_PIECE *wp)
 {
     wp->fpos.w.x += wp->vx << 8;
     wp->fpos.w.y += wp->vy << 8;
@@ -384,7 +394,8 @@ void func_801112C0(ST0A_PIECE *wp)
     }
 }
 
-void func_801113CC(ST0A_PIECE *wp)
+// Routine 2: hovers, turning toward the player (buzzing, sound 0xFA).
+void st0a_drone_turn(ST0A_PIECE *wp)
 {
     STCOM_SVECTOR *pos;
 
@@ -394,7 +405,8 @@ void func_801113CC(ST0A_PIECE *wp)
     {
         wp->routine_0++;
         wp->timer_B = (rand() & 0x1F) + 0x64;
-        wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x800);
+        wp->rotation.y +=
+            Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x800);
     }
     if (++wp->routine_2 >= 3)
     {
@@ -406,7 +418,8 @@ void func_801113CC(ST0A_PIECE *wp)
     }
 }
 
-void func_801114D0(ST0A_PIECE *wp)
+// Routine 3: flies at the player until close or out of time, then stops (sound 0xFB).
+void st0a_drone_chase(ST0A_PIECE *wp)
 {
     STCOM_SVECTOR *pos;
     sint32 range;
@@ -422,7 +435,7 @@ void func_801114D0(ST0A_PIECE *wp)
     wp->model.pos_24.x = wp->position.x = wp->fpos.h.x;
     wp->model.pos_24.y = wp->position.y = wp->fpos.h.y;
     wp->model.pos_24.z = wp->position.z = wp->fpos.h.z;
-    range = wp->range_C * 4;
+    range                               = wp->range_C * 4;
     if (--wp->timer_B == 0 || wp->dist_80 < range * range)
     {
         wp->timer_B = 0xF0;
@@ -445,7 +458,8 @@ void func_801114D0(ST0A_PIECE *wp)
     }
 }
 
-void func_80111680(ST0A_PIECE *wp)
+// Routine 4: drops to the ground and lies there as a solid object; explodes after 0xF0 frames.
+void st0a_drone_drop(ST0A_PIECE *wp)
 {
     sint32 max;
 
@@ -465,7 +479,7 @@ void func_80111680(ST0A_PIECE *wp)
     }
     if (--wp->timer_B == 0)
     {
-        func_801118B4(wp);
+        st0a_drone_explode(wp);
         Close_SHL_WORK(wp);
         return;
     }
@@ -473,13 +487,14 @@ void func_80111680(ST0A_PIECE *wp)
     Solid_mover_set(wp);
 }
 
-void func_80111788(ST0A_PIECE *wp)
+// Explodes on a hit, a wall or a contact; otherwise keeps its previous position and matrix.
+void st0a_drone_hit_check(ST0A_PIECE *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
     if ((wp->hit_C4 & 0x1A000000) || Scr_line_check(wp) || wp->hit_7C != 0)
     {
-        func_801118B4(wp);
+        st0a_drone_explode(wp);
         Close_SHL_WORK(wp);
         return;
     }
@@ -490,12 +505,14 @@ void func_80111788(ST0A_PIECE *wp)
     ScaleMatrix(&wp->model.mtx_4, &scale);
 }
 
-void func_80111864(ST0A_PIECE *wp)
+// Registers its hit box.
+void st0a_drone_atari_set(ST0A_PIECE *wp)
 {
     Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, &wp->hit_C4, 0x4000005, 0, 0);
 }
 
-void func_801118B4(ST0A_PIECE *wp)
+// Leaves an explosion effect at its position.
+void st0a_drone_explode(ST0A_PIECE *wp)
 {
     STCOM_EFFECT *effect;
     effect = Open_EFFECT_WORK();

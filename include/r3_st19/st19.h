@@ -369,8 +369,8 @@ void func_8010E764(STAGE_SPARK *wp);
 extern STAGE_OBJ_FUNC D_801182EC[];
 void func_8010E7B8(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80118094[];
-void func_8010A0BC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_homing_shot_tbl[];
+void st19_homing_shot_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80118488[];
 void func_8010FB00(STAGE_OBJ *wp);
@@ -726,8 +726,8 @@ struct ST19_SPARK
     uint8 reserved30[0x18]; // 30
 };
 
-STCOM_SVECTOR func_8010A78C(ST19_10C_B *wp);
-void func_8010A1EC(ST19_10C_B *wp);
+STCOM_SVECTOR st19_homing_shot_aim(ST19_10C_B *wp);
+void st19_homing_shot_charge(ST19_10C_B *wp);
 void func_8010E7F4(ST19_SPARK *wp);
 
 ST19_SPARK *func_8010E99C(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count, sint32 rise,
@@ -753,11 +753,11 @@ typedef struct
 typedef void (*ST19_SOUND_CALL2_FUNC)();
 #define ST19_SOUND_CALL2 ((ST19_SOUND_CALL2_FUNC)Sound_call2)
 
-void func_8010A6D8(ST19_10C_B *wp);
+void st19_homing_shot_burst(ST19_10C_B *wp);
 
-void func_8010A86C(ST19_10C_B *wp);
+void st19_homing_shot_trail_draw(ST19_10C_B *wp);
 
-void func_8010A0F8(ST19_10C_B *wp);
+void st19_homing_shot_init(ST19_10C_B *wp);
 
 // An absolute value; the subtraction is written out again for the negative case.
 #define ST19_ABS(x) ((x) >= 0 ? (x) : -(x))
@@ -786,7 +786,8 @@ typedef struct
     sint32 hit_40;           // 388
 } ST19_HOME;
 
-// The 0x10C-byte slot (Open_SHL_WORK) a spinning car holds in front of it (func_80104124).
+// The homing shot (SHL kind 2, st19_homing_shot_move) a spinning car charges in front of it and
+// releases by setting value_C negative (func_80104124).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -813,7 +814,7 @@ typedef struct
     STCOM_SVECTOR wheel_10[2];  // 2D8: the wheels' hit points
     sint32 hit_20[3][2];        // 2E8: [0] is cleared on setup (func_801039B8)
     uint8 reserved38[0x10];     // 300
-    ST19_HELD *held_48;         // 310: the object it carries (func_80104124)
+    ST19_HELD *held_48;         // 310: the homing shot it charges (func_80104124)
     STCOM_FIXED_VECTOR step_4C; // 314: a shell's step (func_801046A0)
     STCOM_SVECTOR step_5C;      // 324: the same in halfwords
     sint16 life_64[2];          // 32C: by gun
@@ -1407,7 +1408,7 @@ typedef struct
     ST19_PART_D0_B part_D0;                 // D0
 } ST19_10C_C;
 
-// A 0x10C-byte slot's six screen points at +0xD4 (func_8010A298 projects them, func_8010A86C
+// A 0x10C-byte slot's six screen points at +0xD4 (st19_homing_shot_fly projects them, st19_homing_shot_trail_draw
 // draws them).
 typedef struct
 {
@@ -1422,7 +1423,7 @@ typedef struct
     uint8 reserved104[0x8]; // 104
 } ST19_TRAIL_B;
 
-// func_8010A924's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st19_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -1431,12 +1432,12 @@ typedef struct
     sint16 height_6; // 6
 } ST19_SPIRAL;
 
-extern uint32 D_80118088[];
-extern uint32 D_8011807C[];
-void func_8010A298(ST19_10C_B *wp);
-extern ST19_SPIRAL D_801180A4[24];
-void func_8010A924(ST19_10C_C *wp);
-void func_8010ABC0(ST19_10C_C *wp);
+extern uint32 st19_homing_shot_damage_tbl[];
+extern uint32 st19_homing_shot_atari_tbl[];
+void st19_homing_shot_fly(ST19_10C_B *wp);
+extern ST19_SPIRAL st19_homing_shot_spark_tbl[24];
+void st19_homing_shot_charge_draw(ST19_10C_C *wp);
+void st19_homing_shot_burst_draw(ST19_10C_C *wp);
 
 // A ROCK_NEO record per kind (Em_param_tbl).
 typedef struct

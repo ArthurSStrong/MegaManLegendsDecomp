@@ -69,7 +69,7 @@ void st17_boss_main(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     ext->random_16          = rand();
-    func_8010EBC0(wp, ext, 0xC, 0x4210);
+    st17_boss_color_set(wp, ext, 0xC, 0x4210);
     st17_boss_tbl[wp->routine_0](wp, ext);
     anim = wp->anim_AC;
     if (anim != wp->anim_prev_AD)
@@ -127,7 +127,7 @@ void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->life_max_B0  = life;
     wp->life_prev_B2 = life;
     wp->life_6E      = life;
-    func_8010EBC0(wp, ext, 0xC, 0x4210);
+    st17_boss_color_set(wp, ext, 0xC, 0x4210);
     for (i = 0; i < 16; i++)
     {
         pos    = &ext->pos_20[i];
@@ -137,12 +137,12 @@ void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
     ext->value_1E  = data->value_9;
     ext->model_C   = func_80105A0C(wp, 0, &ext->pos_20[0]);
-    ext->model_10  = func_80101B58(wp, 1, &ext->pos_20[3]);
+    ext->model_10  = st17_smoke_open_variant(wp, 1, &ext->pos_20[3]);
     ext->flags_14  = 2;
     ext->timer_18  = 0;
     ext->timer_1A  = 0;
-    ext->arm_4     = NULL;
-    ext->arm_8     = NULL;
+    ext->homing_4  = NULL;
+    ext->homing_8  = NULL;
     ext->phase_1F  = 0;
     ext->count_13C = 0;
     ext->count_13D = 0;
@@ -177,9 +177,9 @@ void st17_boss_fight(STAGE_OBJ *wp, ST17_BOSS *ext)
 
     if (ext->flags_14 & 2)
     {
-        func_8010DD10(wp, ext);
+        st17_boss_damage(wp, ext);
     }
-    func_8010E164(wp, ext);
+    st17_boss_parts_update(wp, ext);
     st17_boss_action_tbl[wp->routine_1](wp, ext);
     if (ext->flags_14 & 1)
     {
@@ -267,9 +267,9 @@ void st17_boss_fight(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
     if (ext->flags_14 & 2)
     {
-        func_8010E514(wp, ext);
+        st17_boss_atari_set(wp, ext);
     }
-    func_8010E660(wp, ext);
+    st17_boss_msg_update(wp, ext);
     ext->phase_1F = (ext->phase_1F + 2) & 0x1F;
 }
 
@@ -339,7 +339,8 @@ void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010D04C(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Action 0: flies in over the room and settles at the centre spot.
+void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     switch (wp->routine_2)
     {
@@ -439,7 +440,8 @@ void func_8010D04C(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010D2CC(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Actions 1 and 3: crosses from one side spot to the other (1 to +X, 3 to -X).
+void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint16 step;
     sint16 x;
@@ -534,7 +536,9 @@ void func_8010D2CC(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010D534(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Actions 2, 4, 5 and 6: moves between a side spot and the centre spot (2 and 4 to the
+// centre, 5 to the -X side, 6 to the +X side).
+void st17_boss_shift(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     if (wp->routine_2 == 0)
     {
@@ -546,11 +550,11 @@ void func_8010D534(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
     if (wp->routine_1 == 2 || wp->routine_1 == 4)
     {
-        func_8010E7F8(wp, ext);
+        st17_boss_shift_in(wp, ext);
     }
     else
     {
-        func_8010E924(wp, ext);
+        st17_boss_shift_out(wp, ext);
     }
     wp->value_44.half[0] += wp->value_4C.half[0];
     wp->value_44.half[1] += wp->value_4C.half[1];
@@ -586,7 +590,9 @@ void func_8010D534(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010D6EC(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Actions 7 and 8, at a side spot: bobs and fires two rounds of three shots from the gun parts
+// on that side, then picks the next spot; ends at once when its main parts are broken.
+void st17_boss_side_fire(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint32 shot;
     sint32 shift;
@@ -636,11 +642,11 @@ void func_8010D6EC(STAGE_OBJ *wp, ST17_BOSS *ext)
     else
     {
         ext->timer_18 = 0;
-        func_8010ECD4(wp, ext);
+        st17_boss_spot_next(wp, ext);
     }
     if (shot != -1)
     {
-        func_8010EE0C(wp, ext, shot);
+        st17_boss_side_shot(wp, ext, shot);
     }
     if (ext->timer_18 == 0xC0 && !(ext->flags_140 & 4) && ext->count_144 != 0)
     {
@@ -656,7 +662,9 @@ void func_8010D6EC(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.y = y << 16;
 }
 
-void func_8010D908(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Action 9, at the centre spot: bobs and fires eight shots at the player, then picks the next
+// spot.
+void st17_boss_center_fire(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint32 shot;
     sint32 shift;
@@ -687,11 +695,11 @@ void func_8010D908(STAGE_OBJ *wp, ST17_BOSS *ext)
     else
     {
         ext->timer_18 = 0;
-        func_8010ECD4(wp, ext);
+        st17_boss_spot_next(wp, ext);
     }
     if (shot != -1)
     {
-        func_8010EFC8(wp, ext, shot);
+        st17_boss_center_shot(wp, ext, shot);
     }
     if ((ext->flags_14 & 0x40) && !(ext->timer_18 & 0x3F))
     {
@@ -703,7 +711,9 @@ void func_8010D908(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.y = y << 16;
 }
 
-void func_8010DA94(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Action 10, once its three main parts are broken: comes forward, then charges two homing shots
+// (st17_boss_homing_open) and releases them, again and again until the core is destroyed.
+void st17_boss_homing(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint16 y;
     sint32 shift;
@@ -719,16 +729,16 @@ void func_8010DA94(STAGE_OBJ *wp, ST17_BOSS *ext)
             wp->routine_2++;
             // fall through
         case 1:
-            func_8010EA58(wp, ext);
+            st17_boss_homing_approach(wp, ext);
             break;
         case 2:
             ext->flags_140 |= 0x40;
-            func_8010F0D8(wp, ext);
+            st17_boss_homing_open(wp, ext);
             wp->routine_2++;
             break;
         case 3:
-            if ((ext->arm_4 != NULL && ext->arm_4->value_C != 0) ||
-                (ext->arm_8 != NULL && ext->arm_8->value_C != 0))
+            if ((ext->homing_4 != NULL && ext->homing_4->value_C != 0) ||
+                (ext->homing_8 != NULL && ext->homing_8->value_C != 0))
             {
                 ext->timer_18 = 0;
                 wp->routine_2++;
@@ -739,15 +749,15 @@ void func_8010DA94(STAGE_OBJ *wp, ST17_BOSS *ext)
             {
                 if (ext->timer_18 == 0)
                 {
-                    if (ext->arm_4 != NULL)
+                    if (ext->homing_4 != NULL)
                     {
-                        ext->arm_4->value_C |= 0x80;
-                        ext->arm_4 = NULL;
+                        ext->homing_4->value_C |= 0x80;
+                        ext->homing_4 = NULL;
                     }
-                    if (ext->arm_8 != NULL)
+                    if (ext->homing_8 != NULL)
                     {
-                        ext->arm_8->value_C |= 0x80;
-                        ext->arm_8 = NULL;
+                        ext->homing_8->value_C |= 0x80;
+                        ext->homing_8 = NULL;
                     }
                 }
                 ext->timer_18++;
@@ -763,31 +773,33 @@ void func_8010DA94(STAGE_OBJ *wp, ST17_BOSS *ext)
         y                      = ext->y_1C + (D_800BBCF8[ext->timer_1A & 0x3F] >> shift);
         wp->position.y         = y;
         wp->position_fixed.v.y = y << 16;
-        if (ext->arm_4 != NULL)
+        if (ext->homing_4 != NULL)
         {
-            ext->arm_4->position.y = wp->position.y + D_8011BEC8.y;
+            ext->homing_4->position.y = wp->position.y + D_8011BEC8.y;
         }
-        if (ext->arm_8 != NULL)
+        if (ext->homing_8 != NULL)
         {
-            ext->arm_8->position.y = wp->position.y + D_8011BEC8.y;
+            ext->homing_8->position.y = wp->position.y + D_8011BEC8.y;
         }
         ext->timer_1A++;
         if ((ext->flags_14 & 0x100) && !(ext->timer_1A & 0x3F))
         {
-            if (ext->arm_4 != NULL)
+            if (ext->homing_4 != NULL)
             {
-                Close_SHL_WORK(ext->arm_4);
+                Close_SHL_WORK(ext->homing_4);
             }
-            if (ext->arm_8 != NULL)
+            if (ext->homing_8 != NULL)
             {
-                Close_SHL_WORK(ext->arm_8);
+                Close_SHL_WORK(ext->homing_8);
             }
             ext->flags_14 |= 1;
         }
     }
 }
 
-void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Takes hits off each part's life (the core only in the last action); a broken part shows on
+// the models, and with the three main parts broken the last action starts.
+void st17_boss_damage(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     STCOM_SVECTOR *pos;
     sint16 i;
@@ -858,7 +870,7 @@ void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
                             }
                         }
                         Sound_call2(0xA0, pos);
-                        func_8010EBC0(wp, ext, i, 0x7FFF);
+                        st17_boss_color_set(wp, ext, i, 0x7FFF);
                         break;
                 }
             }
@@ -881,7 +893,7 @@ void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
         }
         ext->life_A0[10] = ext->life_A0[0];
         Sound_call2(0xA0, &ext->pos_20[10]);
-        func_8010EBC0(wp, ext, 0, 0x7FFF);
+        st17_boss_color_set(wp, ext, 0, 0x7FFF);
     }
     if (damage_1 != 0)
     {
@@ -895,7 +907,7 @@ void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
         }
         ext->life_A0[11] = ext->life_A0[1];
         Sound_call2(0xA0, &ext->pos_20[11]);
-        func_8010EBC0(wp, ext, 1, 0x7FFF);
+        st17_boss_color_set(wp, ext, 1, 0x7FFF);
     }
     if (damage_9 != 0)
     {
@@ -910,7 +922,7 @@ void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
                 ext->flags_141 |= 0x70;
                 ext->flags_14 |= 0x100;
             }
-            func_8010EBC0(wp, ext, 9, 0x7FFF);
+            st17_boss_color_set(wp, ext, 9, 0x7FFF);
             sound = 0xA0;
             at    = &ext->pos_20[9];
         }
@@ -934,7 +946,8 @@ void func_8010DD10(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010E164(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Explodes newly broken parts, and regrows the gun parts (3 to 8) after a while.
+void st17_boss_parts_update(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     ST17_MARK *ep;
     sint16 i;
@@ -1042,7 +1055,8 @@ void func_8010E164(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010E514(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Moves its parts with the body (st17_boss_part_pos_tbl) and registers their hit boxes.
+void st17_boss_atari_set(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint16 i;
     STCOM_SVECTOR *pos;
@@ -1066,7 +1080,8 @@ void func_8010E514(STAGE_OBJ *wp, ST17_BOSS *ext)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010E660(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Shows each hint message (st17_boss_msg_tbl) once, when its event bit is first set.
+void st17_boss_msg_update(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     switch (wp->routine_3)
     {
@@ -1089,7 +1104,7 @@ void func_8010E660(STAGE_OBJ *wp, ST17_BOSS *ext)
         case 1:
             if (!(Moji_flag & 0x800000))
             {
-                MojiTaskExec2(4, D_8011BED0[ext->value_13F]);
+                MojiTaskExec2(4, st17_boss_msg_tbl[ext->value_13F]);
                 ext->flags_141 |= 1 << ext->value_13F;
                 wp->routine_3 = 2;
             }
@@ -1109,7 +1124,8 @@ void func_8010E660(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010E7F8(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Path from a side spot to the centre (actions 2 and 4).
+void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint16 step;
 
@@ -1163,7 +1179,8 @@ void func_8010E7F8(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010E924(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Path from the centre to a side spot (actions 5 and 6).
+void st17_boss_shift_out(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint16 step;
 
@@ -1219,7 +1236,8 @@ void func_8010E924(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010EA58(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Comes forward to the front spot for the last action.
+void st17_boss_homing_approach(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     if (ext->timer_18 < 0xB0)
     {
@@ -1268,7 +1286,8 @@ void func_8010EA58(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010EBC0(STAGE_OBJ *wp, ST17_BOSS *ext, sint16 part, sint32 color)
+// Sets the palette color of a part (9: all; 12: all, blinking the broken main parts).
+void st17_boss_color_set(STAGE_OBJ *wp, ST17_BOSS *ext, sint16 part, sint32 color)
 {
     sint16 i;
 
@@ -1311,7 +1330,8 @@ void func_8010EBC0(STAGE_OBJ *wp, ST17_BOSS *ext, sint16 part, sint32 color)
     }
 }
 
-void func_8010ECD4(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Picks the next spot after a firing action: the one used least so far, sometimes the other.
+void st17_boss_spot_next(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     sint32 random;
 
@@ -1384,7 +1404,8 @@ void func_8010ECD4(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010EE0C(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
+// Fires one shot (SHL kind 7) from gun part `index` of the current side, if it is not broken.
+void st17_boss_side_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
 {
     ST17_SHOT *shot;
     ST17_MARK *ep;
@@ -1439,7 +1460,8 @@ void func_8010EE0C(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
     }
 }
 
-void func_8010EFC8(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
+// Fires shot `index` of the centre volley (SHL kind 7, variant 2), aimed at the player.
+void st17_boss_center_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
 {
     ST17_SHOT *shot;
 
@@ -1461,43 +1483,45 @@ void func_8010EFC8(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
     }
 }
 
-void func_8010F0D8(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Opens two homing shots (SHL kind 2, st17_homing_shot_move), one on each side; they charge
+// in place until released.
+void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
-    ST17_SHOT *arm;
+    ST17_SHOT *shot;
 
-    ext->arm_4 = NULL;
-    ext->arm_8 = NULL;
-    arm        = Open_SHL_WORK();
-    if (arm != NULL)
+    ext->homing_4 = NULL;
+    ext->homing_8 = NULL;
+    shot          = Open_SHL_WORK();
+    if (shot != NULL)
     {
-        ext->arm_4              = arm;
-        arm->flags_0            = 1;
-        arm->kind_2             = 2;
-        arm->value_4            = 0;
-        arm->variant_3          = 0;
-        arm->value_D            = 0;
-        arm->position.x         = wp->position.x - D_8011BEC8.x;
-        arm->position.y         = wp->position.y + D_8011BEC8.y;
-        arm->position.z         = wp->position.z + D_8011BEC8.z;
-        arm->position_fixed.v.x = arm->position.x << 16;
-        arm->position_fixed.v.y = arm->position.y << 16;
-        arm->position_fixed.v.z = arm->position.z << 16;
+        ext->homing_4            = shot;
+        shot->flags_0            = 1;
+        shot->kind_2             = 2;
+        shot->value_4            = 0;
+        shot->variant_3          = 0;
+        shot->value_D            = 0;
+        shot->position.x         = wp->position.x - D_8011BEC8.x;
+        shot->position.y         = wp->position.y + D_8011BEC8.y;
+        shot->position.z         = wp->position.z + D_8011BEC8.z;
+        shot->position_fixed.v.x = shot->position.x << 16;
+        shot->position_fixed.v.y = shot->position.y << 16;
+        shot->position_fixed.v.z = shot->position.z << 16;
     }
-    arm = Open_SHL_WORK();
-    if (arm != NULL)
+    shot = Open_SHL_WORK();
+    if (shot != NULL)
     {
-        ext->arm_8              = arm;
-        arm->flags_0            = 1;
-        arm->kind_2             = 2;
-        arm->value_4            = 0;
-        arm->variant_3          = 0;
-        arm->value_D            = 0;
-        arm->position.x         = wp->position.x + D_8011BEC8.x;
-        arm->position.y         = wp->position.y + D_8011BEC8.y;
-        arm->position.z         = wp->position.z + D_8011BEC8.z;
-        arm->position_fixed.v.x = arm->position.x << 16;
-        arm->position_fixed.v.y = arm->position.y << 16;
-        arm->position_fixed.v.z = arm->position.z << 16;
+        ext->homing_8            = shot;
+        shot->flags_0            = 1;
+        shot->kind_2             = 2;
+        shot->value_4            = 0;
+        shot->variant_3          = 0;
+        shot->value_D            = 0;
+        shot->position.x         = wp->position.x + D_8011BEC8.x;
+        shot->position.y         = wp->position.y + D_8011BEC8.y;
+        shot->position.z         = wp->position.z + D_8011BEC8.z;
+        shot->position_fixed.v.x = shot->position.x << 16;
+        shot->position_fixed.v.y = shot->position.y << 16;
+        shot->position_fixed.v.z = shot->position.z << 16;
     }
 }
 

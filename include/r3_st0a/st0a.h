@@ -136,7 +136,7 @@ typedef struct
     STAGE_XYZ *origin_0; // 00
     uint8 state_4;       // 04
     uint8 shade_5;       // 05: subtracted from each color channel
-    sint16 frame_6;      // 06: D_8011AF44[frame_6 / 4] is the texture u
+    sint16 frame_6;      // 06: st0a_smoke_u_tbl[frame_6 / 4] is the texture u
     uint16 size_8;       // 08
     sint16 x_A;          // 0A
     sint16 y_C;          // 0C
@@ -144,22 +144,23 @@ typedef struct
 } ST0A_CELL;
 
 // From r3_st17 (ST17_GRID6).
-// A grid of 6 rows of 8 cells kept at a work slot's +0x88 (func_80101D10's objects).
+// Smoke kept at a work slot's +0x88 (st0a_smoke_move): up to 6 rows of 8 puffs, each row rising
+// from one origin point.
 typedef struct
 {
-    sint8 mode_0;            // 00: D_8011AF24 handler
-    uint8 mask_1;            // 01: rows that also run D_8011AF38
+    sint8 mode_0;            // 00: st0a_smoke_puff_tbl handler
+    uint8 mask_1;            // 01: rows that also run st0a_smoke_draw_tbl
     uint8 reserved02;        // 02
-    uint8 rows_3;            // 03: rows func_80102038 runs
+    uint8 rows_3;            // 03: rows st0a_smoke_rows runs
     uint8 count_4[6];        // 04: per row
     uint8 reserved0A;        // 0A
-    sint8 kind_B;            // 0B: D_8011AF38 handler
+    sint8 kind_B;            // 0B: st0a_smoke_draw_tbl handler
     sint32 frame_C;          // 0C
     sint32 value_10;         // 10
     ST0A_CELL cell_14[6][8]; // 14
 } ST0A_GRID6;
 
-// A work slot (Open_EM_WORK) that carries a ST0A_GRID6 at +0x88 (func_80108334, func_80108478).
+// A work slot (Open_EM_WORK) that carries a ST0A_GRID6 at +0x88 (st0a_smoke_open, st0a_smoke_open_variant).
 typedef struct
 {
     uint8 flags_0;           // 00
@@ -641,8 +642,9 @@ typedef struct
     uint8 reserved30[0xC]; // 30
 } ST0A_MODEL;
 
-// A 0x10C-byte piece of debris (D_801164EC's routines): it flies off, homes in on the player
-// and drops, cycling through four models (routine_2 picks the one drawn).
+// A 0x10C-byte flying bomb (SHL kind 3, st0a_drone_tbl's routines; func_8010D6C0 releases four):
+// it is thrown out, homes in on the player buzzing and drops, cycling through four models
+// (routine_2 picks the one drawn).
 typedef struct ST0A_PIECE ST0A_PIECE;
 typedef void (*ST0A_PIECE_FUNC)(ST0A_PIECE *wp);
 
@@ -827,17 +829,17 @@ extern STAGE_SLOT_FUNC D_801148D8[];
 extern STAGE_SLOT_FUNC D_80114918[];
 extern STAGE_SLOT_FUNC D_80114950[];
 extern STAGE_ROOM2_FUNC *st0a_room_script_tbl[];
-extern STAGE_OBJ_FUNC D_80116410[];
+extern STAGE_OBJ_FUNC st0a_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC D_8011656C[];
 extern STAGE_OBJ_FUNC D_80116574[];
 extern STAGE_OBJ_FUNC D_80116594[];
 extern uint8 D_80114EE0[];
 extern STAGE_ROOM2_FUNC D_80114F50[];
-extern STAGE_PART_FUNC D_80116144[];
-extern uint8 D_80116174[];
+extern STAGE_PART_FUNC st0a_smoke_variant_tbl[];
+extern uint8 st0a_smoke_u_tbl[];
 extern STAGE_ROOM2_FUNC D_801154C0[];
-extern ST0A_GRID6_FUNC D_80116154[];
-extern ST0A_CELL_FUNC D_80116168[];
+extern ST0A_GRID6_FUNC st0a_smoke_puff_tbl[];
+extern ST0A_CELL_FUNC st0a_smoke_draw_tbl[];
 extern uint8 D_80114EE8[];
 extern uint8 D_80114EF0[][8];
 extern ST0A_HIT_FUNC D_80115948[];
@@ -880,14 +882,14 @@ extern void *D_80116334[];
 extern void *D_80116360[];
 extern void *D_8011638C[];
 extern void *D_80116398[];
-extern STCOM_SVECTOR D_801163A4[]; // the six grid origins' offsets (func_8010FBD0)
-extern uint32 D_801163F8[];        // hit kinds, by byte_D
-extern uint32 D_80116404[];        // Map_obj_hit_damage's amounts, by byte_D
+extern STCOM_SVECTOR D_801163A4[];           // the six grid origins' offsets (func_8010FBD0)
+extern uint32 st0a_homing_shot_atari_tbl[];  // hit kinds, by byte_D
+extern uint32 st0a_homing_shot_damage_tbl[]; // Map_obj_hit_damage's amounts, by byte_D
 extern sint16 D_80116422[];
 extern uint16 D_80116424[];
 extern sint16 D_80116426[];
 extern sint16 D_801164E0[]; // the pieces' hit box
-extern ST0A_PIECE_FUNC D_801164EC[];
+extern ST0A_PIECE_FUNC st0a_drone_tbl[];
 extern uint8 D_80116560[];
 extern uint8 D_8011B604;
 extern uint8 D_80164004[];
@@ -896,8 +898,8 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
 
-void func_8011025C(STAGE_OBJ *wp);
-STCOM_SVECTOR func_8011092C(ST0A_10C *wp);
+void st0a_homing_shot_move(STAGE_OBJ *wp);
+STCOM_SVECTOR st0a_homing_shot_aim(ST0A_10C *wp);
 void func_80113174(STAGE_OBJ *wp);
 void func_80113988(STAGE_SPARK *wp);
 void func_80113A14(STAGE_SPARK *wp);
@@ -918,7 +920,7 @@ void func_80100824(STAGE_ROOM *wp);
 void func_8010F0D4(STAGE_OBJ *wp);
 void func_8010FA88(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_80101178(STAGE_ROOM *wp);
-void func_80108BDC(ST0A_GRID6 *grid, uint8 row, uint8 col);
+void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col);
 void func_8010E584(STAGE_OBJ *wp);
 void func_80100DE8(STAGE_ROOM *wp);
 void func_80100E34(STAGE_ROOM *wp);
@@ -937,11 +939,11 @@ void Homing_target_clear(sint32 bit);
 sint16 Camera_pitch_get(void);
 sint32 Player_weapon_dist_calc(void *player, sint32 arg);
 void st0a_shl02_init(ST0A_SHL *wp);
-void func_80110298(ST0A_10C_B *wp);
-void func_80110878(ST0A_10C_B *wp);
-void func_80110A0C(ST0A_10C_B *wp);
+void st0a_homing_shot_init(ST0A_10C_B *wp);
+void st0a_homing_shot_burst(ST0A_10C_B *wp);
+void st0a_homing_shot_trail_draw(ST0A_10C_B *wp);
 
-// func_80110AC4's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st0a_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -950,10 +952,10 @@ typedef struct
     sint16 height_6; // 6
 } ST0A_SPIRAL;
 
-extern ST0A_SPIRAL D_80116420[24];
-void func_80110AC4(ST0A_10C *wp);
+extern ST0A_SPIRAL st0a_homing_shot_spark_tbl[24];
+void st0a_homing_shot_charge_draw(ST0A_10C *wp);
 
-void func_80110D60(ST0A_10C *wp);
+void st0a_homing_shot_burst_draw(ST0A_10C *wp);
 
 void func_8010BE60(ST0A_EM *wp);
 void func_8010BECC(ST0A_EM *wp);
@@ -978,9 +980,9 @@ sint32 func_8010EE60(ST0A_EM *wp, sint32 index);
 uint8 *Model_face_get(void *model, sint32 id);
 sint32 Player_atari_off(void);
 void Gauge_life_keep(void);
-void func_80111788(ST0A_PIECE *wp);
-void func_80111864(ST0A_PIECE *wp);
-void func_801118B4(ST0A_PIECE *wp);
+void st0a_drone_hit_check(ST0A_PIECE *wp);
+void st0a_drone_atari_set(ST0A_PIECE *wp);
+void st0a_drone_explode(ST0A_PIECE *wp);
 // A scratchpad halfword EM_World_Pos_Calc reads: the enemy's turn.
 #define ST0A_SP_182 (*(uint16 *)0x1F800182)
 void Ride_clear(void *wp);

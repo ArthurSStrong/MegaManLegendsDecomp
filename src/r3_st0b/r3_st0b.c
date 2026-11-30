@@ -2163,10 +2163,10 @@ void func_801045F8(ST0B_OBJ *wp)
         ctl->hit_10[i].value_C = 0;
         ctl->hit_68[i].hit_8   = 0;
         ctl->hit_68[i].value_C = 0;
-        ctl->hit_10[i].size_10 = ctl->hit_10[i].size_12 =
-            Work_5A4_param_tbl[wp->kind_2]->size_A << 5;
-        ctl->hit_68[i].size_10 = ctl->hit_68[i].size_12 =
-            Work_5A4_param_tbl[wp->kind_2]->size_B << 5;
+        ctl->hit_10[i].size_10 = ctl->hit_10[i].size_12 = Work_5A4_param_tbl[wp->kind_2]->size_A
+                                                          << 5;
+        ctl->hit_68[i].size_10 = ctl->hit_68[i].size_12 = Work_5A4_param_tbl[wp->kind_2]->size_B
+                                                          << 5;
     }
     life         = Work_5A4_param_tbl[wp->kind_2]->life_8 << 5;
     wp->value_78 = (sint32)D_8011AB48;
@@ -2323,12 +2323,12 @@ void func_801048FC(ST0B_OBJ *wp)
             ctl->child_D0->position       = wp->position;
             ctl->child_D0->position_fixed = wp->position_fixed;
             ctl->child_D0->rotation.y     = wp->rotation.y;
-            Obj_pos_move(&ctl->child_D0->position, &ctl->child_D0->position_fixed.v,
-                         wp->rotation.y, D_8011AB54.x * 16, D_8011AB54.y * 16, D_8011AB54.z * 16);
+            Obj_pos_move(&ctl->child_D0->position, &ctl->child_D0->position_fixed.v, wp->rotation.y,
+                         D_8011AB54.x * 16, D_8011AB54.y * 16, D_8011AB54.z * 16);
             ctl->hit_90.pos_0   = ctl->child_D0->position;
             ctl->hit_90.pos_0.y = ctl->child_D0->position.y - 0x40;
-            Set_Atari(&ctl->hit_90, 0x60, 0, 0x8000, wp->value_1, &ctl->hit_90.hit_8,
-                          0x04080000, 0, 0x80);
+            Set_Atari(&ctl->hit_90, 0x60, 0, 0x8000, wp->value_1, &ctl->hit_90.hit_8, 0x04080000, 0,
+                      0x80);
         }
         else
         {
@@ -2340,27 +2340,27 @@ void func_801048FC(ST0B_OBJ *wp)
         {
             ctl->hit_10[0].pos_0 = ST0B_OBJ_JOINT(wp)[4];
             Set_Atari(&ctl->hit_10[0], 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_10[0].hit_8,
-                          0x04080000, 0, 0);
+                      0x04080000, 0, 0);
         }
         if (ctl->flags_0 & 8)
         {
             ctl->hit_10[1].pos_0 = ST0B_OBJ_JOINT(wp)[6];
             Set_Atari(&ctl->hit_10[1], 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_10[1].hit_8,
-                          0x04080000, 0, 0);
+                      0x04080000, 0, 0);
         }
         if (ctl->flags_0 & 0x10)
         {
             ctl->hit_68[0].pos_0 = ST0B_OBJ_JOINT(wp)[8];
             ctl->hit_68[0].pos_0.y -= 0x40;
             Set_Atari(&ctl->hit_68[0], 0x60, 0, 0x8000, wp->value_1, &ctl->hit_68[0].hit_8,
-                          0x04080000, 0, 0);
+                      0x04080000, 0, 0);
         }
         if (ctl->flags_0 & 0x20)
         {
             ctl->hit_68[1].pos_0 = ST0B_OBJ_JOINT(wp)[7];
             ctl->hit_68[1].pos_0.y -= 0x40;
             Set_Atari(&ctl->hit_68[1], 0x60, 0, 0x8000, wp->value_1, &ctl->hit_68[1].hit_8,
-                          0x04080000, 0, 0);
+                      0x04080000, 0, 0);
         }
     }
     if (wp->u_E.b.byte_E != 0 && (sint32)Moji_flag >= 0)
@@ -2582,7 +2582,7 @@ void func_8010552C(ST0B_OBJ *wp)
                 func_80106C90(wp);
                 wp->routine_2++;
                 Set_Atari(&pl->position, 0x60, 0, 0x8000, wp->value_1, &wp->value_464,
-                              Work_5A4_param_tbl[wp->kind_2]->hit_E | 0x04000000, 0, 0x80);
+                          Work_5A4_param_tbl[wp->kind_2]->hit_E | 0x04000000, 0, 0x80);
             }
             break;
         case 3:
@@ -2640,9 +2640,8 @@ void func_80105790(ST0B_OBJ *wp)
             {
                 wp->value_44.half[0] += 0x10;
             }
-            wp->rotation.y = (wp->rotation.y +
-                              Muku(&wp->position, &pl->position, wp->rotation.y, 0x40)) &
-                             0xFFF;
+            wp->rotation.y =
+                (wp->rotation.y + Muku(&wp->position, &pl->position, wp->rotation.y, 0x40)) & 0xFFF;
             Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
             if (ctl->time_64 >= 0x5AB)
             {
@@ -2697,10 +2696,9 @@ void func_801058E4(ST0B_OBJ *wp)
             wp->part_F8[8].value_3 = -1;
             // fall through
         case 1:
-            ctl->path_D4   = &D_8011AB24[Game_work.value_51][ctl->index_4];
-            wp->rotation.y = (wp->rotation.y +
-                              Muku(&wp->position, ctl->path_D4, wp->rotation.y, 0x40)) &
-                             0xFFF;
+            ctl->path_D4 = &D_8011AB24[Game_work.value_51][ctl->index_4];
+            wp->rotation.y =
+                (wp->rotation.y + Muku(&wp->position, ctl->path_D4, wp->rotation.y, 0x40)) & 0xFFF;
             if (Calc_distance_xz_sq(&wp->position, &pl->position) <= 0x7FFFFF)
             {
                 if (wp->value_44.half[0] != 0)
@@ -2738,9 +2736,9 @@ void func_801058E4(ST0B_OBJ *wp)
             }
             break;
         case 2:
-            wp->rotation.y = (wp->rotation.y +
-                              Muku(&wp->position, wp->target_454, wp->rotation.y, 0x40)) &
-                             0xFFF;
+            wp->rotation.y =
+                (wp->rotation.y + Muku(&wp->position, wp->target_454, wp->rotation.y, 0x40)) &
+                0xFFF;
             if (Calc_distance_xz_sq(&wp->position, wp->target_454) <= 0x1FFFF)
             {
                 if (wp->value_44.half[0] != 0)
@@ -2828,8 +2826,8 @@ void func_80105DF4(ST0B_OBJ *wp)
                 if (((act->angle_4 + act->step_6 + 0x190) & 0xFFF) < 0x320)
                 {
                     act->angle_4 = (act->angle_4 + act->step_6) & 0xFFF;
-                    turn = Muku(&ST0B_OBJ_JOINT(wp)[8 - ctl->index_E], &pl->position,
-                                         (wp->rotation.y + act->angle_4 + 0x800) & 0xFFF, 0x800);
+                    turn         = Muku(&ST0B_OBJ_JOINT(wp)[8 - ctl->index_E], &pl->position,
+                                        (wp->rotation.y + act->angle_4 + 0x800) & 0xFFF, 0x800);
                     if (act->timer_2 == 0 && (uint16)(turn + 0x9F) < 0x7F)
                     {
                         shell = (ST0B_SHELL *)Open_SHL_WORK();
@@ -2846,7 +2844,8 @@ void func_80105DF4(ST0B_OBJ *wp)
                             shell->angle_64 = (wp->rotation.y + act->angle_4 + 0x800) & 0xFFF;
                             Obj_pos_move(&shell->position, &shell->position_fixed, shell->angle_64,
                                          D_8011ABCC.x * 16, D_8011ABCC.y * 16, D_8011ABCC.z * 16);
-                            shell->dist_9C   = Calc_distance_xz(&pl->position.x, &wp->position.x) / 24;
+                            shell->dist_9C =
+                                Calc_distance_xz(&pl->position.x, &wp->position.x) / 24;
                             shell->height_A0 = (pl->position.y - wp->position.y >= 0
                                                     ? pl->position.y - wp->position.y
                                                     : wp->position.y - pl->position.y) /
@@ -3371,7 +3370,7 @@ void func_801071D0(STAGE_OBJ *wp, ST0B_GRID_OBJ **out)
     wp->routine_2 = 0;
     wp->u_C.b.byte_D++;
     origin[0]                  = (STCOM_SVECTOR *)D_8011ABFC;
-    *out                       = func_80109CB0(wp, 3, origin[0]);
+    *out                       = st0b_smoke_open(wp, 3, origin[0]);
     *(uint8 *)&(*out)->value_C = 7;
 }
 

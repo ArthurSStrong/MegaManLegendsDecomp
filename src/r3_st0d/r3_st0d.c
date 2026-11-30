@@ -2135,7 +2135,7 @@ void st0d_lift_init(ST0D_LIFT *wp, ST0D_PATH *path)
     }
     origin[1]     = &wp->position;
     origin[0]     = &wp->position;
-    path->grid_28 = func_80108468((STAGE_OBJ *)wp, 2, origin[0]);
+    path->grid_28 = st0d_smoke_open((STAGE_OBJ *)wp, 2, origin[0]);
     wp->routine_1 = 0;
     wp->routine_0++;
 }

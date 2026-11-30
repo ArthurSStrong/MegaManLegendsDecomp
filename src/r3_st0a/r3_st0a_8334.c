@@ -1,7 +1,9 @@
 #include "common.h"
 #include "st0a.h"
 
-ST0A_GRID_OBJ *func_80108334(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin)
+// Opens a smoke emitter (EM slot, kind 0x12, variant 2) with `rows` rows of puffs, row i rising
+// from origin[i]; returns it, or NULL.
+ST0A_GRID_OBJ *st0a_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin)
 {
     ST0A_GRID_OBJ *wp;
     ST0A_GRID6 *grid;
@@ -49,7 +51,9 @@ ST0A_GRID_OBJ *func_80108334(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin
     return wp;
 }
 
-ST0A_GRID_OBJ *func_80108478(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin)
+// Opens a smoke emitter of variant 0 (3 rows), 1 or 3 (6 rows), row i rising from origin[i];
+// returns it, or NULL.
+ST0A_GRID_OBJ *st0a_smoke_open_variant(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin)
 {
     ST0A_GRID_OBJ *wp;
     ST0A_GRID6 *grid;
@@ -110,17 +114,20 @@ ST0A_GRID_OBJ *func_80108478(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *ori
     return wp;
 }
 
-void func_80108624(uint8 *wp, sint32 value)
+// Sets which rows are drawn (mask_1).
+void st0a_smoke_rows_set(uint8 *wp, sint32 value)
 {
     wp[0x89] = value & 0x3F;
 }
 
-void func_80108630(STAGE_OBJ *wp)
+// The smoke emitter (EM kind 0x12): runs its variant (st0a_smoke_variant_tbl).
+void st0a_smoke_move(STAGE_OBJ *wp)
 {
-    D_80116144[wp->variant_3](wp, &wp->model_88);
+    st0a_smoke_variant_tbl[wp->variant_3](wp, &wp->model_88);
 }
 
-void func_8010866C(STAGE_OBJ *wp, ST0A_GRID6 *grid)
+// Variant 0: smokes more rows (up to 3) the lower Game_work +0x5C falls against +0x5E.
+void st0a_smoke_gauge(STAGE_OBJ *wp, ST0A_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -144,7 +151,7 @@ void func_8010866C(STAGE_OBJ *wp, ST0A_GRID6 *grid)
         n = grid->count_4[i] >> 3;
         for (j = 0; j < n; j++)
         {
-            func_80108BDC(grid, i, j);
+            st0a_smoke_puff_update(grid, i, j);
         }
         if (grid->count_4[i] < 0x40)
         {
@@ -153,7 +160,8 @@ void func_8010866C(STAGE_OBJ *wp, ST0A_GRID6 *grid)
     }
 }
 
-void func_80108794(STAGE_OBJ *wp, ST0A_GRID6 *grid)
+// Variant 1: rows 0-2 (byte_C bits) drift one way, rows 3-5 (byte_D bits) the other.
+void st0a_smoke_sides(STAGE_OBJ *wp, ST0A_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -191,7 +199,7 @@ void func_80108794(STAGE_OBJ *wp, ST0A_GRID6 *grid)
             n = grid->count_4[i] >> 3;
             for (j = 0; j < n; j++)
             {
-                func_80108BDC(grid, i, j);
+                st0a_smoke_puff_update(grid, i, j);
             }
             if (grid->count_4[i] < 0x40)
             {
@@ -212,7 +220,8 @@ void func_80108794(STAGE_OBJ *wp, ST0A_GRID6 *grid)
     }
 }
 
-void func_80108958(STAGE_OBJ *wp, ST0A_GRID6 *grid)
+// Variant 2: smokes the rows whose byte_C bit is set; a row switched off is reset.
+void st0a_smoke_rows(STAGE_OBJ *wp, ST0A_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -249,7 +258,7 @@ void func_80108958(STAGE_OBJ *wp, ST0A_GRID6 *grid)
             n = grid->count_4[i] >> 3;
             for (j = 0; j < n; j++)
             {
-                func_80108BDC(grid, i, j);
+                st0a_smoke_puff_update(grid, i, j);
             }
             if (grid->count_4[i] < 0x40)
             {
@@ -270,7 +279,8 @@ void func_80108958(STAGE_OBJ *wp, ST0A_GRID6 *grid)
     }
 }
 
-void func_80108B14(STAGE_OBJ *wp, ST0A_GRID6 *grid)
+// Variant 3: smokes all six rows and counts frames.
+void st0a_smoke_all(STAGE_OBJ *wp, ST0A_GRID6 *grid)
 {
     uint8 i;
     uint8 j;
@@ -281,7 +291,7 @@ void func_80108B14(STAGE_OBJ *wp, ST0A_GRID6 *grid)
         n = grid->count_4[i] >> 3;
         for (j = 0; j < n; j++)
         {
-            func_80108BDC(grid, i, j);
+            st0a_smoke_puff_update(grid, i, j);
         }
         if (grid->count_4[i] < 0x40)
         {
@@ -291,19 +301,22 @@ void func_80108B14(STAGE_OBJ *wp, ST0A_GRID6 *grid)
     grid->frame_C++;
 }
 
-void func_80108BDC(ST0A_GRID6 *grid, uint8 row, uint8 col)
+// Moves one puff by the emitter's mode (st0a_smoke_puff_tbl) and, if its row is shown, draws it
+// (st0a_smoke_draw_tbl).
+void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col)
 {
     ST0A_CELL *cell;
 
     cell = &grid->cell_14[row][col];
-    D_80116154[grid->mode_0](grid, cell);
+    st0a_smoke_puff_tbl[grid->mode_0](grid, cell);
     if ((grid->mask_1 >> row) & 1)
     {
-        D_80116168[grid->kind_B](cell, grid->value_10);
+        st0a_smoke_draw_tbl[grid->kind_B](cell, grid->value_10);
     }
 }
 
-void func_80108C88(ST0A_GRID6 *grid, ST0A_CELL *cell)
+// Mode 0: a small puff rises and drifts in +Z, growing and fading.
+void st0a_smoke_puff_back(ST0A_GRID6 *grid, ST0A_CELL *cell)
 {
     sint16 r;
 
@@ -332,7 +345,8 @@ void func_80108C88(ST0A_GRID6 *grid, ST0A_CELL *cell)
     }
 }
 
-void func_80108D90(ST0A_GRID6 *grid, ST0A_CELL *cell)
+// Mode 1: a large puff rises and drifts in -X and +Z.
+void st0a_smoke_puff_left(ST0A_GRID6 *grid, ST0A_CELL *cell)
 {
     sint16 r;
 
@@ -362,7 +376,8 @@ void func_80108D90(ST0A_GRID6 *grid, ST0A_CELL *cell)
     }
 }
 
-void func_80108EB8(ST0A_GRID6 *grid, ST0A_CELL *cell)
+// Mode 2: a large puff rises and drifts in +X and +Z.
+void st0a_smoke_puff_right(ST0A_GRID6 *grid, ST0A_CELL *cell)
 {
     sint16 r;
 
@@ -392,7 +407,8 @@ void func_80108EB8(ST0A_GRID6 *grid, ST0A_CELL *cell)
     }
 }
 
-void func_80108FE0(ST0A_GRID6 *grid, ST0A_CELL *cell)
+// Mode 3: a small puff rises straight up.
+void st0a_smoke_puff_up(ST0A_GRID6 *grid, ST0A_CELL *cell)
 {
     sint16 r;
 
@@ -420,7 +436,8 @@ void func_80108FE0(ST0A_GRID6 *grid, ST0A_CELL *cell)
     }
 }
 
-void func_801090D0(ST0A_GRID6 *grid, ST0A_CELL *cell)
+// Mode 4: a tiny puff rises slowly; after 300 frames it stops coming back.
+void st0a_smoke_puff_slow(ST0A_GRID6 *grid, ST0A_CELL *cell)
 {
     sint16 r;
 
@@ -454,7 +471,8 @@ void func_801090D0(ST0A_GRID6 *grid, ST0A_CELL *cell)
     }
 }
 
-void func_801091F0(ST0A_CELL *cell, sint32 color)
+// Draws a puff as one billboard, darker as it fades.
+void st0a_smoke_puff_draw(ST0A_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
 
@@ -470,12 +488,13 @@ void func_801091F0(ST0A_CELL *cell, sint32 color)
     p->pad_20  = 8;
 }
 
-void func_80109294(ST0A_CELL *cell, sint32 color)
+// Draws a puff with an animated texture (st0a_smoke_u_tbl).
+void st0a_smoke_puff_anim_draw(ST0A_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
     sint32 u;
 
-    u          = D_80116174[cell->frame_6 >> 2];
+    u          = st0a_smoke_u_tbl[cell->frame_6 >> 2];
     p          = Billboard_alloc();
     p->code_4  = color - cell->shade_5 * 0x10101;
     p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);
@@ -488,14 +507,15 @@ void func_80109294(ST0A_CELL *cell, sint32 color)
     p->pad_20  = 8;
 }
 
-void func_80109364(ST0A_CELL *cell, sint32 color)
+// The same, until the puff has stopped (state 2).
+void st0a_smoke_puff_anim_draw_once(ST0A_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
     sint32 u;
 
     if (cell->state_4 < 2)
     {
-        u          = D_80116174[cell->frame_6 >> 2];
+        u          = st0a_smoke_u_tbl[cell->frame_6 >> 2];
         p          = Billboard_alloc();
         p->code_4  = color - cell->shade_5 * 0x10101;
         p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);

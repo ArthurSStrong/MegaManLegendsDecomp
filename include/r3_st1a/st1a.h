@@ -793,8 +793,8 @@ extern sint16 D_80133160[];
 extern uint8 D_8013318C[];
 extern STCOM_FIXED_VECTOR D_80133198;
 extern uint16 D_80133264[];
-extern STCOM_SVECTOR D_8013361C[]; // the doors' two cells each: [n] and [n + 5]
-extern STCOM_SVECTOR D_801336A8[]; // the gate's two cells
+extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]
+extern STCOM_SVECTOR D_801336A8[];         // the gate's two cells
 extern uint8 D_80138CDD[];
 extern uint8 D_80138CEC[];
 extern uint16 D_80138D24[];

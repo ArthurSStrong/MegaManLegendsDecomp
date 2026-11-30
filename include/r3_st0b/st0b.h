@@ -425,8 +425,8 @@ void func_80102234(STAGE_ROOM *wp);
 extern STAGE_OBJ_FUNC D_8011B42C[];
 void func_8010CC58(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011B658[];
-void func_8010FA3C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_homing_shot_tbl[];
+void st0b_homing_shot_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011B76C[];
 void func_801116E0(STAGE_OBJ *wp);
@@ -524,7 +524,7 @@ extern STAGE_SLOT_FUNC D_801192C8[];
 extern STAGE_SLOT_FUNC D_801192FC[];
 extern STAGE_ROOM2_FUNC *st0b_room_script_tbl[];
 
-extern STAGE_PART_FUNC D_8011B3A8[];
+extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 extern sint32 D_800989FC;
@@ -572,12 +572,12 @@ extern sint16 D_8011ABE4;
 extern sint16 D_8011ABE6;
 extern sint16 D_8011ABE8;
 extern uint8 D_8011ABFC[];
-extern uint8 D_8011B3D8[];
+extern uint8 st0b_smoke_u_tbl[];
 extern sint16 D_8011B424[]; // func_8010C69C: the glow level per palette slot
 extern uint8 D_8011B454[];
 extern sint16 D_8011B460[];
-extern sint32 D_8011B640[];
-extern sint32 D_8011B64C[];
+extern sint32 st0b_homing_shot_atari_tbl[];
+extern sint32 st0b_homing_shot_damage_tbl[];
 extern sint16 D_8011B66A[];
 extern uint16 D_8011B66C[];
 extern sint16 D_8011B66E[];
@@ -823,22 +823,22 @@ void func_80103C10(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_8010355C(STAGE_OBJ *wp);
 void func_8010444C(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_8011352C(ST0B_SPARK *wp);
-void func_80109FA0(uint8 *wp, sint32 value);
-void func_8010A558(ST0B_GRID6 *grid, uint8 row, uint8 col);
-void func_80109FE8(STAGE_OBJ *wp, ST0B_GRID6 *grid);
-void func_8010A490(STAGE_OBJ *wp, ST0B_GRID6 *grid);
-extern ST0B_GRID6_FUNC D_8011B3B8[];
-extern ST0B_CELL_FUNC D_8011B3CC[];
-void func_8010A604(ST0B_GRID6 *grid, ST0B_CELL *cell);
-void func_8010A70C(ST0B_GRID6 *grid, ST0B_CELL *cell);
-void func_8010A834(ST0B_GRID6 *grid, ST0B_CELL *cell);
-void func_8010A95C(ST0B_GRID6 *grid, ST0B_CELL *cell);
-void func_8010AA4C(ST0B_GRID6 *grid, ST0B_CELL *cell);
-void func_8010AB6C(ST0B_CELL *cell, sint32 color);
-void func_8010AC10(ST0B_CELL *cell, sint32 color);
-void func_8010ACE0(ST0B_CELL *cell, sint32 color);
-STCOM_SVECTOR func_8011010C(ST0B_10C_B *wp);
-void func_8010FB6C(ST0B_10C_B *wp);
+void st0b_smoke_rows_set(uint8 *wp, sint32 value);
+void st0b_smoke_puff_update(ST0B_GRID6 *grid, uint8 row, uint8 col);
+void st0b_smoke_gauge(STAGE_OBJ *wp, ST0B_GRID6 *grid);
+void st0b_smoke_all(STAGE_OBJ *wp, ST0B_GRID6 *grid);
+extern ST0B_GRID6_FUNC st0b_smoke_puff_tbl[];
+extern ST0B_CELL_FUNC st0b_smoke_draw_tbl[];
+void st0b_smoke_puff_back(ST0B_GRID6 *grid, ST0B_CELL *cell);
+void st0b_smoke_puff_left(ST0B_GRID6 *grid, ST0B_CELL *cell);
+void st0b_smoke_puff_right(ST0B_GRID6 *grid, ST0B_CELL *cell);
+void st0b_smoke_puff_up(ST0B_GRID6 *grid, ST0B_CELL *cell);
+void st0b_smoke_puff_slow(ST0B_GRID6 *grid, ST0B_CELL *cell);
+void st0b_smoke_puff_draw(ST0B_CELL *cell, sint32 color);
+void st0b_smoke_puff_anim_draw(ST0B_CELL *cell, sint32 color);
+void st0b_smoke_puff_anim_draw_once(ST0B_CELL *cell, sint32 color);
+STCOM_SVECTOR st0b_homing_shot_aim(ST0B_10C_B *wp);
+void st0b_homing_shot_charge(ST0B_10C_B *wp);
 
 extern STAGE_PL_SCRIPT_FUNC D_80120314[];
 void func_80118854(STAGE_PL_SCRIPT *wp);
@@ -1545,9 +1545,9 @@ typedef struct
     uint8 reserved39C[0x24]; // 39C
 } ST0B_GRID_OBJ;
 
-ST0B_GRID_OBJ *func_80109CB0(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
+ST0B_GRID_OBJ *st0b_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
 
-ST0B_GRID_OBJ *func_80109DF4(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin);
+ST0B_GRID_OBJ *st0b_smoke_open_variant(STAGE_OBJ *owner, sint8 variant, STCOM_SVECTOR *origin);
 
 typedef struct
 {
@@ -1605,7 +1605,7 @@ typedef struct
     ST0B_PART_D0_B part_D0;                 // D0
 } ST0B_10C_F;
 
-// func_801102A4's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st0b_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -1614,8 +1614,8 @@ typedef struct
     sint16 height_6; // 6
 } ST0B_SPIRAL;
 
-extern ST0B_SPIRAL D_8011B668[24];
-void func_801102A4(ST0B_10C_F *wp);
+extern ST0B_SPIRAL st0b_homing_shot_spark_tbl[24];
+void st0b_homing_shot_charge_draw(ST0B_10C_F *wp);
 
 typedef struct
 {
@@ -1673,7 +1673,7 @@ typedef struct
     ST0B_PART_D0_C part_D0;                 // D0
 } ST0B_10C_G;
 
-void func_80110540(ST0B_10C_G *wp);
+void st0b_homing_shot_burst_draw(ST0B_10C_G *wp);
 
 // A 0x48-byte effect slot (Open_EFFECT_WORK) that drifts and fades (func_80114E5C runs it through
 // D_8011BE20; func_80114FB4) and draws itself as a sprite packet.
@@ -2237,8 +2237,8 @@ typedef struct
     ST0B_PART_D0_D part_D0;                 // D0
 } ST0B_10C_H;
 
-void func_801101EC(ST0B_10C_B *wp);
-void func_8010FC18(ST0B_10C_B *wp);
+void st0b_homing_shot_trail_draw(ST0B_10C_B *wp);
+void st0b_homing_shot_fly(ST0B_10C_B *wp);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct

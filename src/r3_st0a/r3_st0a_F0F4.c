@@ -351,7 +351,7 @@ void func_8010FBD0(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder)
     sint8 i;
 
     i                                   = 0;
-    holder->grid_14                     = func_80108478(wp, 3, holder->origin_18);
+    holder->grid_14                     = st0a_smoke_open_variant(wp, 3, holder->origin_18);
     *(uint8 *)&holder->grid_14->value_C = 0x3F;
     for (; i < 6; i++)
     {
