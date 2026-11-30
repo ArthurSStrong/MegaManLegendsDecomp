@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st02.h"
 
-void func_80106108(STAGE_EV *wp)
+// Same code as st1e_uv_anim_open.
+void st02_uv_anim_open(STAGE_EV *wp)
 {
     STAGE_EV *ep;
     sint32 base;
@@ -19,7 +20,7 @@ void func_80106108(STAGE_EV *wp)
             ep->step_D    = 0;
             ep->timer_C   = 0;
             ep->value_F   = 1;
-            ep->key_1C    = Stage_hed_model_get(D_80107E24[i + base]);
+            ep->key_1C    = Stage_hed_model_get(st02_uv_anim_model_tbl[i + base]);
             if (wp->flags_6 & 0x20)
             {
                 ep->flags_6 |= 0x20;
@@ -165,12 +166,13 @@ void func_801066DC(void)
 {
 }
 
-void func_801066E4(STAGE_EV *wp)
+// Same code as st1e_uv_anim_move.
+void st02_uv_anim_move(STAGE_EV *wp)
 {
     if (wp->value_F == 0)
     {
-        func_80106108(wp);
+        st02_uv_anim_open(wp);
         return;
     }
-    D_80107EA0[wp->variant_3](wp);
+    st02_uv_anim_tbl[wp->variant_3](wp);
 }

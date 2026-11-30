@@ -9,7 +9,7 @@ room (`STAGE_MAP_WORK_PTR->exits = D_xxx[Game_work.value_51]` in src/r3_stXX/). 
   +0 id, +2, +4, +6 stage, +7 room, +8 x y z rot (the exit cell), +0x10 x y z rot (arrival)
 
 func_80050C2C copies a door's arrival position and facing into the room-entry request
-(D_800C3558), so every record's arrival point is a place the game itself puts Mega Man when he
+(Room_entry), so every record's arrival point is a place the game itself puts Mega Man when he
 enters that room. This script reads each stage's original module (build/r3_stXX/original/, made
 by tools/split.sh), collects every record's target stage/room and arrival point, drops the
 placeholder records (target 00/00 with a zero arrival), merges duplicates, and writes them grouped

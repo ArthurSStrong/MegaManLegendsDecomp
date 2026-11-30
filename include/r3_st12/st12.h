@@ -148,6 +148,6 @@ typedef struct
     uint8 reservedDC[0x30];                 // DC
 } ST12_ORBITER;
 
-void func_80107B44(ST12_ORBITER *wp);
+void st12_orbit_move(ST12_ORBITER *wp);
 
 #endif // ST12_H

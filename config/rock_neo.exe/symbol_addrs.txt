@@ -1941,6 +1941,7 @@ Fog_clut_tbl = 0x800C0DC0;
 Pl_demo_pad = 0x800C0F96;
 Game_work = 0x800C1B10; // size:0x210
 Game_logo_work = 0x800C3528;
+Room_entry = 0x800C3558;
 Work_5A4_tbl = 0x800C3580;
 Debug_work = 0x800C4C10; // size:0x38
 Scene_work = 0x800C4C48; // size:0xA8

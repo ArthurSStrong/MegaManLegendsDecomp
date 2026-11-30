@@ -1,18 +1,20 @@
 #include "common.h"
 #include "st0d.h"
 
-void func_80104C9C(ST0D_ACTOR *wp, uint16 *bob)
+// Routine 1: when the player reads it, shows its message (by value_D), fades if its flag is set,
+// sets its scene flag and, the first time, sends the player to its room (st0d_sign_dest_tbl).
+void st0d_sign_read(ST0D_ACTOR *wp, uint16 *bob)
 {
     sint32 msg;
     sint32 flag_on;
     sint32 flag;
-    ST0D_CAM_SHOT *shot;
+    ST0D_ENTRY_DEST *dest;
     STCOM_PL_WORK *pl;
 
     pl      = &Player_work;
-    msg     = D_8010DC14[wp->value_D];
-    flag_on = D_8010DC28[wp->value_D];
-    flag    = D_8010DC74[wp->value_D];
+    msg     = st0d_sign_msg_tbl[wp->value_D];
+    flag_on = st0d_sign_flag_on_tbl[wp->value_D];
+    flag    = st0d_sign_flag_tbl[wp->value_D];
     switch (wp->routine_1)
     {
         case 0:
@@ -90,25 +92,25 @@ void func_80104C9C(ST0D_ACTOR *wp, uint16 *bob)
             }
             if (wp->value_E == 1)
             {
-                shot = D_8010DC60[wp->value_D];
-                if (shot != (ST0D_CAM_SHOT *)0x7FFFFFFF)
+                dest = st0d_sign_dest_tbl[wp->value_D];
+                if (dest != (ST0D_ENTRY_DEST *)0x7FFFFFFF)
                 {
-                    STAGE_CAM_REQ_PTR->mode_C   = shot->value_8;
-                    STAGE_CAM_REQ_PTR->value_E  = shot->value_9;
-                    STAGE_CAM_REQ_PTR->value_F  = shot->value_A;
-                    STAGE_CAM_REQ_PTR->x_0      = shot->x_0;
-                    STAGE_CAM_REQ_PTR->y_2      = shot->y_2;
-                    STAGE_CAM_REQ_PTR->z_4      = shot->z_4;
-                    STAGE_CAM_REQ_PTR->angle_A  = shot->value_6;
-                    STAGE_CAM_REQ_PTR->value_D  = 0;
-                    STAGE_CAM_REQ_PTR->value_11 = 0xFF;
+                    STAGE_ENTRY_REQ_PTR->mode     = dest->mode_8;
+                    STAGE_ENTRY_REQ_PTR->stage    = dest->stage_9;
+                    STAGE_ENTRY_REQ_PTR->room     = dest->room_A;
+                    STAGE_ENTRY_REQ_PTR->dest_x   = dest->x_0;
+                    STAGE_ENTRY_REQ_PTR->dest_y   = dest->y_2;
+                    STAGE_ENTRY_REQ_PTR->dest_z   = dest->z_4;
+                    STAGE_ENTRY_REQ_PTR->rot      = dest->rot_6;
+                    STAGE_ENTRY_REQ_PTR->flags15  = 0;
+                    STAGE_ENTRY_REQ_PTR->fade_out = 0xFF;
                     if (wp->value_D == 4)
                     {
-                        STAGE_CAM_REQ_PTR->value_10 = 0xFF;
+                        STAGE_ENTRY_REQ_PTR->fade_in = 0xFF;
                     }
                     else
                     {
-                        STAGE_CAM_REQ_PTR->value_10 = 2;
+                        STAGE_ENTRY_REQ_PTR->fade_in = 2;
                     }
                 }
                 Ride_clear(wp);
@@ -154,7 +156,8 @@ void func_80105058(STAGE_OBJ *wp, uint16 *bob)
 
 const STCOM_FIXED_VECTOR D_80100118 = {0x200, 0x200, 0x200, 0};
 
-void func_801050E8(ST0D_ORBITER *wp)
+// Same code as st12_orbit_move.
+void st0d_orbit_move(ST0D_ORBITER *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST0D_ORBIT *orbit;

@@ -96,7 +96,7 @@ void func_801196A8(STAGE_ROOM *wp)
         child = wp->child_28;
         child->flags_0 &= 0xFD;
         Sce_slot_open(D_8012204C);
-        func_80119838(D_800C3558, 0);
+        func_80119838(Room_entry, 0);
     }
 }
 
@@ -140,7 +140,7 @@ void func_80119778(STAGE_ROOM *wp)
         child->position_fixed.v.y = -0x1000000;
         child->position_fixed.v.z = 0;
         child->flags_0 |= 2;
-        func_80119838(D_800C3558, 3);
+        func_80119838(Room_entry, 3);
     }
     if (wp->frame_10 == 0xC8)
     {
@@ -149,7 +149,7 @@ void func_80119778(STAGE_ROOM *wp)
     }
 }
 
-// Sets the room-entry request (D_800C3558): stage 0x17, room `mode`, at the player's position.
+// Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
 void func_80119838(void *camera, uint8 mode)
 {
     D_800C356F = mode;

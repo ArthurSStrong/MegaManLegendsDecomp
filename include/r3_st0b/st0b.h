@@ -582,14 +582,14 @@ extern sint16 D_8011B66A[];
 extern uint16 D_8011B66C[];
 extern sint16 D_8011B66E[];
 extern uint8 D_8011B778[];
-extern uint8 D_8011B788[];
-extern uint8 D_8011B9EC[];
+extern uint8 st0b_lift_path1[];
+extern uint8 st0b_lift_path0[];
 extern uint16 D_8011BB50;
 extern STCOM_SVECTOR D_8011BBB8;
 extern uint8 D_8011BBC0[];
-extern sint32 D_8011BBCC[];
-extern sint32 D_8011BBE0[];
-extern sint32 D_8011BC2C[];
+extern sint32 st0b_sign_msg_tbl[];
+extern sint32 st0b_sign_flag_on_tbl[];
+extern sint32 st0b_sign_flag_tbl[];
 extern uint8 D_8011BC40[];     // ST0B_TRAIL5 data_78
 extern sint16 D_8011BCD0[][4]; // ST0B_SPLASH sizes by variant and value_C
 extern sint16 D_8011BCE8[][4]; // and their growth
@@ -1167,7 +1167,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST0B_ACTOR;
 
-void func_801127A0(ST0B_ACTOR *wp, uint16 *bob);
+void st0b_sign_init(ST0B_ACTOR *wp, uint16 *bob);
 
 void func_80112C18(STAGE_OBJ *wp, uint16 *bob);
 
@@ -2003,7 +2003,7 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH;
 
-// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (func_80111D44).
+// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (st0b_lift_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -2039,9 +2039,9 @@ typedef struct
 
 typedef void (*ST0B_LIFT_FUNC)(ST0B_LIFT *wp, ST0B_PATH *path);
 
-extern ST0B_LIFT_FUNC D_8011BBA0[];
+extern ST0B_LIFT_FUNC st0b_lift_tbl[];
 extern ST0B_LIFT_FUNC D_8011BB98[];
-void func_80111D44(ST0B_LIFT *wp, ST0B_PATH *path);
+void st0b_lift_move(ST0B_LIFT *wp, ST0B_PATH *path);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct
@@ -2087,7 +2087,7 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH_B;
 
-void func_801123C0(ST0B_LIFT *wp, ST0B_PATH_B *path);
+void st0b_lift_step_start(ST0B_LIFT *wp, ST0B_PATH_B *path);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct
@@ -2133,10 +2133,10 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH_C;
 
-void func_8011250C(ST0B_LIFT *wp, ST0B_PATH_C *path);
+void st0b_lift_atari_set(ST0B_LIFT *wp, ST0B_PATH_C *path);
 
-extern ST0B_BOB_FUNC D_8011BBA8[];
-void func_80112608(STAGE_PROP *wp, uint16 *bob);
+extern ST0B_BOB_FUNC st0b_sign_tbl[];
+void st0b_sign_move(STAGE_PROP *wp, uint16 *bob);
 
 // The bobbing motion of a ST0B_BOBBER (+0x348): moves forward and turns every frame, and
 // rides a sine wave in y (func_8010AF98).
@@ -2254,7 +2254,7 @@ typedef struct
     union
     {
         sint32 word;
-        uint8 flags;         // bit 0: set by the lift (func_80112004)
+        uint8 flags;         // bit 0: set by the lift (st0b_lift_main)
     } u_C;                   // 0C
     sint32 value_10;         // 10
     uint8 reserved14[0x74];  // 14
@@ -2286,9 +2286,9 @@ typedef struct
 
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
-void func_80112004(ST0B_LIFT *wp, ST0B_PATH_D *path);
+void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path);
 
-extern ST0B_PATH_STEP D_8011BB48[];
+extern ST0B_PATH_STEP st0b_lift_steps[];
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
 
 sint32 Angle_range_check2(STCOM_SVECTOR *pos, sint32 angle, sint32 range, STCOM_SVECTOR *target,
@@ -2735,19 +2735,19 @@ typedef struct
 
 extern STCOM_SVECTOR D_8011A2D0[];
 
-// A camera request a sign sets when it is read (D_8011BC18).
+// Where a sign sends the player once it is read (st0b_sign_dest_tbl): a room-entry request.
 typedef struct
 {
-    sint16 x_0;     // 0
-    sint16 y_2;     // 2
-    sint16 z_4;     // 4
-    sint16 value_6; // 6
-    sint8 value_8;  // 8
-    uint8 value_9;  // 9
-    uint8 value_A;  // A
-} ST0B_CAM_SHOT;
+    sint16 x_0;    // 0
+    sint16 y_2;    // 2
+    sint16 z_4;    // 4
+    sint16 rot_6;  // 6
+    sint8 mode_8;  // 8
+    uint8 stage_9; // 9
+    uint8 room_A;  // A
+} ST0B_ENTRY_DEST;
 
-extern ST0B_CAM_SHOT *D_8011BC18[];
+extern ST0B_ENTRY_DEST *st0b_sign_dest_tbl[];
 
 void Ride_clear(void *wp);
 

@@ -88,16 +88,16 @@ typedef struct
 // The view's control block at +0x348.
 #define ST1D_CTL_OF(wp) ((ST1D_CTL *)((uint8 *)&(wp)->ext + 0x20))
 
-// A camera request per room (D_80115258, func_80111C1C): copied to D_800C3560..D_800C356F.
+// A room-entry destination per room (D_80115258, func_80111C1C): copied to Room_entry from +8.
 typedef struct
 {
-    sint16 x_0;     // 0
-    sint16 y_2;     // 2
-    sint16 z_4;     // 4
-    sint16 value_6; // 6: to D_800C356A
-    uint8 value_8;  // 8: to D_800C356F
+    sint16 x_0;   // 0
+    sint16 y_2;   // 2
+    sint16 z_4;   // 4
+    sint16 rot_6; // 6: to Room_entry.rot
+    uint8 room_8; // 8: to Room_entry.room
     uint8 reserved9;
-} ST1D_CAM_REQ;
+} ST1D_ENTRY_DEST;
 
 // The panels func_80111D78 spawns on every cell whose attribute is key_0 or type_4: records 0 and
 // 2 for the first pair, 1 and 3 for the second.
@@ -475,7 +475,7 @@ extern STAGE_PANEL_ROOM D_80114FD0[];
 extern STAGE_PANEL_OFFSET D_80114FF0[];
 extern STAGE_SLOT_FUNC D_80115000[];
 extern ST1D_PANEL_ROOM D_80115220[];
-extern ST1D_CAM_REQ D_80115258[];
+extern ST1D_ENTRY_DEST D_80115258[];
 extern uint8 D_80115294[];
 extern sint16 D_80115598[];
 extern sint32 D_801155A0[]; // a scene flag per room

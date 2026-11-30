@@ -462,8 +462,8 @@ void func_80118CE4(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80125568[];
 void func_80115764(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125914[];
-void func_801194D8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_crab_mgr_tbl[];
+void st06_crab_mgr_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80125A6C[];
 void func_8011AD50(STAGE_OBJ *wp);
@@ -729,8 +729,8 @@ extern sint16 D_801258C4;
 extern sint16 D_801258C6;
 extern uint16 D_801258C8[];
 extern uint8 D_801258D4[];
-// Where each of the seven crabs starts (func_801196E8): a word for +0xC and the position, with the
-// angle in pad.
+// Where each of the seven crabs starts (st06_crab_mgr_reset): a word for +0xC and the position,
+// with the angle in pad.
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -741,11 +741,11 @@ typedef struct
     STCOM_SVECTOR pos_8; // 08
 } ST06_CRAB_START;
 
-extern ST06_CRAB_START D_80125924[]; // the crabs' first spawn (func_80119514)
-extern ST06_CRAB_START D_80125994[];
+extern ST06_CRAB_START st06_crab_open_tbl[]; // the crabs' first spawn (st06_crab_mgr_open)
+extern ST06_CRAB_START st06_crab_start_tbl[];
 extern STCOM_SVECTOR D_80125A80[];
 extern uint8 D_8012B7D8[];
-extern uint16 D_8012B7E4[];
+extern uint16 st06_boat_sway_tbl[];
 extern STCOM_FIXED_VECTOR D_8012B838; // the scale
 // A leg of func_80120AAC's route: where it ends along the heading, then the turn per frame (0 ends).
 typedef struct
@@ -774,7 +774,7 @@ extern sint32 D_8012BA7C;
 extern sint32 D_8012BA80;
 extern sint16 D_8012BA88;
 extern sint16 D_8012BA98;
-extern uint16 D_8012BAA0;
+extern uint16 st06_crab_alive;
 extern uint8 D_8012BAA4;
 extern uint8 D_8012BAA8;
 extern STCOM_EFFECT *D_8012BB20[]; // six effect slots
@@ -1311,7 +1311,7 @@ typedef struct
     ST06_CRAB_BODY body;                    // 440: func_80117290's family
 } ST06_CRAB;
 
-extern ST06_CRAB *D_8012BAAC[]; // the seven crabs
+extern ST06_CRAB *st06_crab_tbl[]; // the seven crabs
 
 typedef void (*ST06_CRAB_FUNC)(ST06_CRAB *wp);
 
@@ -1484,7 +1484,7 @@ typedef struct
 
 STCOM_MATRIX *MulMatrix2(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 
-// A slot that waits a number of frames before setting a scene flag (func_80119AF8).
+// A slot that waits a number of frames before setting a scene flag (st06_crab_mgr_end).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -1497,7 +1497,7 @@ typedef struct
     sint32 timer_14;     // 14
 } ST06_WAIT;
 
-// The boat's state at +0xCC (func_8011E75C's object).
+// The boat's state at +0xCC (st06_boat_move's object).
 typedef struct
 {
     uint16 flags_0;     // 00: bit 0 while it can be hit
@@ -1509,7 +1509,7 @@ typedef struct
     sint32 hit_10;      // 10: from Set_Atari
 } ST06_BOAT_CTL;
 
-// A 0x10C-byte slot: the boat that bobs on the waves (func_8011E75C).
+// A 0x10C-byte slot: the boat that bobs on the waves (st06_boat_move).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1545,7 +1545,7 @@ typedef struct
 
 typedef void (*ST06_BOAT_FUNC)(ST06_BOAT *wp, ST06_BOAT_CTL *ctl);
 
-extern ST06_BOAT_FUNC D_8012B7CC[];
+extern ST06_BOAT_FUNC st06_boat_tbl[];
 
 extern STAGE_OBJ_FUNC D_801251E0[];
 
@@ -1760,7 +1760,8 @@ typedef struct
 
 ST06_PUFF *Billboard_alloc(void); // ROCK_NEO.EXE: a smoke puff packet
 
-// The room-entry request at D_800C3558 (stcom22's STCOM22_ENTRY; only the fields used here).
+// The room-entry request Room_entry (ROCK_NEO's ROOM_ENTRY, stcom22's STCOM22_ENTRY; only the
+// fields used here).
 typedef struct
 {
     uint8 reserved00[0x15]; // 00
@@ -1770,7 +1771,7 @@ typedef struct
     uint8 fade_out;         // 19
 } ST06_ENTRY;
 
-extern ST06_ENTRY D_800C3558; // ROCK_NEO.EXE
+extern ST06_ENTRY Room_entry; // ROCK_NEO.EXE
 
 void Sce_no_advance(void); // ROCK_NEO.EXE
 

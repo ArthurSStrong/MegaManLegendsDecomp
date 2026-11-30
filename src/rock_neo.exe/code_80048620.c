@@ -5,12 +5,12 @@
 PL_FIXED_VECTOR D_80098AC0;
 
 // Entry_walk_tbl (run by Entry_walk): the player walks out through the entry request's first
-// spot (D_800C3558 +0), the screen fades, and the player walks in at the second spot (+8).
+// spot (Room_entry.from), the screen fades, and the player walks in at the second (.dest).
 void Entry_walk_start(CODE486_TASK *task)
 {
-    uint8 *entry;
+    ROOM_ENTRY *entry;
 
-    entry = (uint8 *)&D_800C3558;
+    entry = &Room_entry;
     switch (task->routine_1)
     {
         case 0:
@@ -21,7 +21,7 @@ void Entry_walk_start(CODE486_TASK *task)
         case 1:
             if (Player_control_off(&Player_work) != 0)
             {
-                D_800BC7F0[0]   = D_8008A9D4[*(sint16 *)(entry + 0x10) >> 10];
+                D_800BC7F0[0]   = D_8008A9D4[entry->rot_from >> 10];
                 task->value_a4  = D_8008A9F4;
                 task->value0c   = 0;
                 task->routine_1 = 0;
@@ -34,29 +34,26 @@ void Entry_walk_start(CODE486_TASK *task)
 void Entry_walk_main(CODE486_TASK *task)
 {
     PL_WORK *pl;
-    uint8 *entry;
+    ROOM_ENTRY *entry;
 
     pl    = &Player_work;
-    entry = (uint8 *)&D_800C3558;
+    entry = &Room_entry;
     switch (task->routine_1)
     {
         case 0:
-            Sce_camera_start(CODE486_ENTRY_H(entry, 0), CODE486_ENTRY_H(entry, 2),
-                             CODE486_ENTRY_H(entry, 4));
-            pl->kind      = 3;
-            pl->routine_1 = 1;
-            pl->position_saved.x =
-                CODE486_ENTRY_H(entry, 0) + ((rsin(CODE486_ENTRY_H(entry, 0x10)) << 6) >> 12);
-            pl->position_saved.y = pl->position.y;
-            pl->position_saved.z =
-                CODE486_ENTRY_H(entry, 4) + ((rcos(CODE486_ENTRY_H(entry, 0x10)) << 6) >> 12);
+            Sce_camera_start(entry->from.v.x, entry->from.v.y, entry->from.v.z);
+            pl->kind                   = 3;
+            pl->routine_1              = 1;
+            pl->position_saved.x       = entry->from.v.x + ((rsin(entry->rot_from) << 6) >> 12);
+            pl->position_saved.y       = pl->position.y;
+            pl->position_saved.z       = entry->from.v.z + ((rcos(entry->rot_from) << 6) >> 12);
             pl->rotation_saved.x       = 0;
             pl->rotation_saved.z       = 0;
             pl->value448               = 0x30;
             pl->position_saved_fixed.x = pl->position_saved.x << 16;
             pl->position_saved_fixed.y = pl->position_saved.y << 16;
             pl->position_saved_fixed.z = pl->position_saved.z << 16;
-            pl->rotation_saved.y       = CODE486_ENTRY_H(entry, 0x10);
+            pl->rotation_saved.y       = entry->rot_from;
             task->routine_1++;
             break;
         case 2:
@@ -92,23 +89,20 @@ void Entry_walk_main(CODE486_TASK *task)
         case 8:
             if (D_800C356C == 0)
             {
-                D_800BC7F0[0] = D_8008A9E4[CODE486_ENTRY_H(entry, 0x12) >> 10];
-                Sce_camera_start(CODE486_ENTRY_H(entry, 8), CODE486_ENTRY_H(entry, 0xA),
-                                 CODE486_ENTRY_H(entry, 0xC));
-                pl->kind      = 3;
-                pl->routine_1 = 1;
-                pl->position_saved.x =
-                    CODE486_ENTRY_H(entry, 8) + ((rsin(CODE486_ENTRY_H(entry, 0x12)) << 6) >> 12);
-                pl->position_saved.y = CODE486_ENTRY_H(entry, 0xA) - 1;
-                pl->position_saved.z =
-                    CODE486_ENTRY_H(entry, 0xC) + ((rcos(CODE486_ENTRY_H(entry, 0x12)) << 6) >> 12);
+                D_800BC7F0[0] = D_8008A9E4[entry->rot >> 10];
+                Sce_camera_start(entry->dest.v.x, entry->dest.v.y, entry->dest.v.z);
+                pl->kind                   = 3;
+                pl->routine_1              = 1;
+                pl->position_saved.x       = entry->dest.v.x + ((rsin(entry->rot) << 6) >> 12);
+                pl->position_saved.y       = entry->dest.v.y - 1;
+                pl->position_saved.z       = entry->dest.v.z + ((rcos(entry->rot) << 6) >> 12);
                 pl->rotation_saved.x       = 0;
                 pl->rotation_saved.z       = 0;
                 pl->value448               = 0x30;
                 pl->position_saved_fixed.x = pl->position_saved.x << 16;
                 pl->position_saved_fixed.y = pl->position_saved.y << 16;
                 pl->position_saved_fixed.z = pl->position_saved.z << 16;
-                pl->rotation_saved.y       = CODE486_ENTRY_H(entry, 0x12);
+                pl->rotation_saved.y       = entry->rot;
                 task->routine_1++;
             }
             break;
@@ -3746,14 +3740,14 @@ sint32 Scr_event_check(PL_WORK *pl)
             {
                 if (ev.x == exit->x && ev.y == exit->y && ev.z == exit->z)
                 {
-                    D_800C3558.flags14  = -1;
-                    D_800C3558.dest.v.x = exit->dest.v.x + obj->position.x - exit->x;
-                    D_800C3558.dest.v.y = obj->position.y;
-                    D_800C3558.dest.v.z = exit->dest.v.z + obj->position.z - exit->z;
-                    D_800C3558.rot      = obj->rotation.y;
-                    D_800C3558.stage    = exit->stage;
-                    D_800C3558.room     = exit->room;
-                    D_800C3558.flags15  = 0;
+                    Room_entry.mode     = -1;
+                    Room_entry.dest.v.x = exit->dest.v.x + obj->position.x - exit->x;
+                    Room_entry.dest.v.y = obj->position.y;
+                    Room_entry.dest.v.z = exit->dest.v.z + obj->position.z - exit->z;
+                    Room_entry.rot      = obj->rotation.y;
+                    Room_entry.stage    = exit->stage;
+                    Room_entry.room     = exit->room;
+                    Room_entry.flags15  = 0;
                     break;
                 }
             }
@@ -3779,14 +3773,14 @@ sint32 Scr_event_check(PL_WORK *pl)
                     {
                         break;
                     }
-                    D_800C3558.flags14  = 2;
-                    D_800C3558.dest.b8  = exit->dest.b8;
-                    D_800C3558.rot      = exit->dest.v.pad;
-                    D_800C3558.stage    = exit->stage;
-                    D_800C3558.room     = exit->room;
-                    D_800C3558.flags15  = 0;
-                    D_800C3558.fade_out = 0x15;
-                    D_800C3558.fade_in  = 2;
+                    Room_entry.mode     = 2;
+                    Room_entry.dest.b8  = exit->dest.b8;
+                    Room_entry.rot      = exit->dest.v.pad;
+                    Room_entry.stage    = exit->stage;
+                    Room_entry.room     = exit->room;
+                    Room_entry.flags15  = 0;
+                    Room_entry.fade_out = 0x15;
+                    Room_entry.fade_in  = 2;
                     Sce_stage_file_seek();
                     break;
                 }
@@ -3827,15 +3821,15 @@ sint32 Scr_event_check(PL_WORK *pl)
                         }
                         if (exit->id & 0x8000)
                         {
-                            D_800C3558.from.b8  = *(PL_BYTES8 *)&ev;
-                            D_800C3558.dest.b8  = exit->dest.b8;
-                            D_800C3558.rot_from = exit->rot;
-                            D_800C3558.rot      = exit->dest.v.pad;
-                            D_800C3558.stage    = exit->stage;
-                            D_800C3558.room     = exit->room;
-                            D_800C3558.fade_out = 10;
-                            D_800C3558.flags15  = 0;
-                            D_800C3558.fade_in  = 2;
+                            Room_entry.from.b8  = *(PL_BYTES8 *)&ev;
+                            Room_entry.dest.b8  = exit->dest.b8;
+                            Room_entry.rot_from = exit->rot;
+                            Room_entry.rot      = exit->dest.v.pad;
+                            Room_entry.stage    = exit->stage;
+                            Room_entry.room     = exit->room;
+                            Room_entry.fade_out = 10;
+                            Room_entry.flags15  = 0;
+                            Room_entry.fade_in  = 2;
                             Obj_work_flag_change(0x56, 5);
                             Sce_flag_on(0x7B0);
                             Sce_stage_file_seek();
@@ -3860,14 +3854,14 @@ sint32 Scr_event_check(PL_WORK *pl)
                     {
                         break;
                     }
-                    D_800C3558.flags14  = 2;
-                    D_800C3558.dest.b8  = exit->dest.b8;
-                    D_800C3558.rot      = exit->dest.v.pad;
-                    D_800C3558.stage    = exit->stage;
-                    D_800C3558.room     = exit->room;
-                    D_800C3558.flags15  = 0;
-                    D_800C3558.fade_out = 0x15;
-                    D_800C3558.fade_in  = 2;
+                    Room_entry.mode     = 2;
+                    Room_entry.dest.b8  = exit->dest.b8;
+                    Room_entry.rot      = exit->dest.v.pad;
+                    Room_entry.stage    = exit->stage;
+                    Room_entry.room     = exit->room;
+                    Room_entry.flags15  = 0;
+                    Room_entry.fade_out = 0x15;
+                    Room_entry.fade_in  = 2;
                     Sce_stage_file_seek();
                     break;
                 }

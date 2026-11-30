@@ -82,7 +82,7 @@ typedef struct
 } ST13_ACTOR;
 
 // A 0x3C0-byte slot that sends 0x48-byte effects (kind 0x13) from the joint +0x188 of the slot
-// whose id is in id_F (func_80101D78, func_80101E4C).
+// whose id is in id_F (st13_spark_shot_init, st13_spark_shot_main).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -148,7 +148,8 @@ typedef struct
     sint16 wobble_1A;        // 42
 } ST13_SPARK_CTL;
 
-// A 0x48-byte effect slot (Open_EFFECT_WORK) of a spark with a hit box (func_80104B68, func_80104C9C).
+// A 0x48-byte effect slot (Open_EFFECT_WORK) of a spark with a hit box (st13_spark_init,
+// st13_spark_main).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -548,14 +549,14 @@ extern STAGE_ROOM_FUNC *st13_room_script_tbl[];
 extern uint8 D_80117294[];
 extern STAGE_OBJ_FUNC D_80117500[];
 extern STAGE_OBJ_FUNC D_80117534[];
-extern STAGE_OBJ_FUNC D_80117540[];
+extern STAGE_OBJ_FUNC st13_spark_shot_tbl[];
 extern STAGE_FACE D_80118D34;
 extern sint8 *D_801186E0[];
 extern sint8 *D_801186F0[];
 extern STAGE_OBJ_FUNC D_80118C48[];
 extern STAGE_OBJ_FUNC D_80118C60[];
-extern STAGE_OBJ_FUNC D_80117660[];
-extern STAGE_OBJ_FUNC D_80117664[];
+extern STAGE_OBJ_FUNC st13_spark_variant_tbl[];
+extern STAGE_OBJ_FUNC st13_spark_tbl[];
 extern STAGE_OBJ_FUNC D_80117838[];
 extern uint8 D_8011729C;
 extern uint8 D_80117490[];
@@ -577,7 +578,7 @@ extern uint8 D_801174F8[];
 extern uint8 D_801174FC[];
 extern uint8 D_8011750C[];
 extern STAGE_SLOT_FUNC D_80117518[];
-extern ST13_UV D_80117644[]; // a spark's texture u, v by frame
+extern ST13_UV st13_spark_uv_tbl[]; // a spark's texture u, v by frame
 extern uint8 D_80117654[];
 extern STAGE_STCOM15_FUNC_4E0 D_801185D0[];
 extern STAGE_SLOT_FUNC D_801185DC[];
@@ -628,8 +629,8 @@ void func_801018E4(ST13_OBJ *wp);
 void func_80101B84(ST13_OBJ *wp);
 void func_80101938(STAGE_OBJ *wp);
 void func_80101D1C(STAGE_OBJ *wp);
-void func_80101D3C(STAGE_OBJ *wp);
-void func_80101F30(STAGE_OBJ *wp);
+void st13_spark_shot_move(STAGE_OBJ *wp);
+void st13_spark_shot_end(STAGE_OBJ *wp);
 void func_80111E70(STAGE_OBJ *wp);
 void func_80113758(sint32 index);
 void func_80113794(sint32 index);
@@ -637,8 +638,8 @@ void func_801137D0(void);
 void func_80114B8C(STAGE_OBJ *wp);
 void func_80114CF0(STAGE_OBJ *wp);
 void func_801150D4(STAGE_OBJ *wp);
-void func_80104AF0(STAGE_OBJ *wp);
-void func_80104B2C(STAGE_OBJ *wp);
+void st13_spark_move(STAGE_OBJ *wp);
+void st13_spark_run(STAGE_OBJ *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
 void func_80107DA0(STAGE_OBJ *wp);
 void func_8003354C(void *wp);
@@ -688,7 +689,7 @@ STAGE_OBJ *Open_WORK_5A4(void); // ROCK_NEO.EXE: allocates a work slot (NULL whe
 
 sint32 Scr_line_calc(STCOM_SVECTOR *pos, STCOM_SVECTOR *prev, void *info, sint32 mask);
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, void *box, sint32 dy, sint32 kind);
-void func_80104C9C(ST13_SPARK *wp);
+void st13_spark_main(ST13_SPARK *wp);
 
 // A 0x10C-byte slot (Open_SHL_WORK) as func_80112348 fires it: STAGE_PIECE with two more words.
 typedef struct

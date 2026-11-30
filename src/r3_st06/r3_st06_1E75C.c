@@ -1,20 +1,22 @@
 #include "common.h"
 #include "st06.h"
 
-void func_8011E75C(ST06_BOAT *wp)
+// A boat (SHL slot) with 0x180 life: runs its routine (st06_boat_tbl) and registers its
+// hit box.
+void st06_boat_move(ST06_BOAT *wp)
 {
     wp->color_B4 = 0x808080;
-    D_8012B7CC[wp->routine_0](wp, &wp->ctl_CC);
-    Set_Atari(&wp->position, 0x200, 0, 0x8000, wp->value_1, &wp->ctl_CC.hit_10, 0x4880000, 0,
-                  0x80);
+    st06_boat_tbl[wp->routine_0](wp, &wp->ctl_CC);
+    Set_Atari(&wp->position, 0x200, 0, 0x8000, wp->value_1, &wp->ctl_CC.hit_10, 0x4880000, 0, 0x80);
     wp->ctl_CC.hit_10 = 0;
 }
 
 #ifdef __wasm32__
-void func_8011F1B4(ST06_BOAT *wp);
+void st06_boat_matrix_set(ST06_BOAT *wp);
 #endif
 
-void func_8011E7E8(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
+// Routine 0: bobs at its mooring until the scene ends.
+void st06_boat_wait(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
 {
     switch (wp->routine_1)
     {
@@ -56,21 +58,22 @@ void func_8011E7E8(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
-    func_8011F1B4(wp);
+    st06_boat_matrix_set(wp);
     wp->position_AC = wp->position;
     Model_Shadow_Trans(wp, 0x12C, 0x200, 0);
 }
 
 #ifdef __wasm32__
-void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl);
+void st06_boat_damage(ST06_BOAT *wp, ST06_BOAT_CTL *ctl);
 #endif
 
-void func_8011EA08(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
+// Routine 1: sails in, turns in a half circle and heads off to its circling spot.
+void st06_boat_arrive(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    func_8011EEBC(wp, ctl);
+    st06_boat_damage(wp, ctl);
     switch (wp->routine_1)
     {
         case 0:
@@ -121,16 +124,17 @@ void func_8011EA08(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
-    func_8011F1B4(wp);
+    st06_boat_matrix_set(wp);
     wp->position_AC = wp->position;
 }
 
-void func_8011ED24(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
+// Routine 2: circles on the waves.
+void st06_boat_circle(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    func_8011EEBC(wp, ctl);
+    st06_boat_damage(wp, ctl);
     ctl->angle_2         = (ctl->angle_2 + 2) & 0xFFF;
     wp->rotation.y       = (wp->rotation.y + 2) & 0xFFF;
     wp->position.x       = (uint32)(rsin(ctl->angle_2) * 0xB) >> 4;
@@ -140,13 +144,15 @@ void func_8011ED24(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
-    func_8011F1B4(wp);
+    st06_boat_matrix_set(wp);
     wp->position_AC = wp->position;
 }
 
+// Takes hits off its life (flashing white, sound 0xA0; 0x9B once destroyed); at 0 it gives off
+// effects (kind 0x80) for 0x15 frames, then an effect of kind 0xB every frame.
 // The z jitter reuses `hit` (live across blocks, so local-alloc doesn't tie its shift to the
 // result); the mask in a local keeps combine from folding (rnd << 16) >> 22 & 0xF into a srl.
-void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
+void st06_boat_damage(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
 {
     STCOM_FIXED_VECTOR fixed;
     STCOM_SVECTOR pos;
@@ -242,13 +248,15 @@ void func_8011EEBC(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
     }
 }
 
-void func_8011F1B4(ST06_BOAT *wp)
+// Builds its matrix at 0x200 scale from its turn and, once destroyed, a roll from
+// st06_boat_sway_tbl.
+void st06_boat_matrix_set(ST06_BOAT *wp)
 {
     STCOM_FIXED_VECTOR scale = {0x200, 0x200, 0x200, 0};
 
     if (wp->routine_2 != 0)
     {
-        wp->rotation.z = D_8012B7E4[(uint8)(wp->sway_D % 36)];
+        wp->rotation.z = st06_boat_sway_tbl[(uint8)(wp->sway_D % 36)];
         wp->sway_D++;
     }
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);

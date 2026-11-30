@@ -487,7 +487,7 @@ void func_80100C5C(void);
 
 void func_80129648(STAGE_OBJ *wp);
 
-void func_8011FC74(STAGE_OBJ *wp);
+void st1a_spark_shot_end(STAGE_OBJ *wp);
 
 void func_8012788C(STAGE_OBJ *wp);
 
@@ -511,8 +511,8 @@ void func_80116744(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80132B08[];
 void func_8011750C(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80133084[];
-void func_8011FA80(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_spark_shot_tbl[];
+void st1a_spark_shot_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801330DC[];
 void func_80120FEC(STAGE_OBJ *wp);
@@ -535,11 +535,11 @@ void func_80127814(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80133690[];
 void func_80127AA8(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80138CF8[];
-void func_8012897C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_spark_variant_tbl[];
+void st1a_spark_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80138CFC[];
-void func_801289B8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_spark_tbl[];
+void st1a_spark_run(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80138D74[];
 void func_801293A4(STAGE_OBJ *wp);
@@ -2541,7 +2541,7 @@ typedef struct
     uint8 reservedD0[0x2F0];                // D0
 } ST1A_EMITTER;
 
-void func_8011FABC(ST1A_EMITTER *wp);
+void st1a_spark_shot_init(ST1A_EMITTER *wp);
 
 // A view of the work slots r3_st13's remaining routines take, with the fields named by offset
 // (generated from their accesses; the objects differ, so a field may mean different things).
@@ -2667,7 +2667,7 @@ struct ST1A_VIEW_G
     uint8 reserved520[0x84]; // 520
 };
 
-void func_8011FB90(ST1A_EMITTER *wp);
+void st1a_spark_shot_main(ST1A_EMITTER *wp);
 
 // The block at +0x28 of a drifting spark (ST1A_SPARK).
 typedef struct
@@ -2683,7 +2683,7 @@ typedef struct
     sint16 wobble_1A;        // 42
 } ST1A_SPARK_CTL;
 
-// A drifting spark (func_801289F4, func_80128B28).
+// A drifting spark (st1a_spark_init, st1a_spark_main).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -2721,8 +2721,8 @@ typedef struct
     uint8 u, v;
 } ST1A_UV;
 
-extern ST1A_UV D_80138CDC[];
-void func_801289F4(ST1A_SPARK *wp);
+extern ST1A_UV st1a_spark_uv_tbl[];
+void st1a_spark_init(ST1A_SPARK *wp);
 
 // stcom27's block (STCOM27_CTL), as far as this stage's copies use it.
 typedef struct
@@ -3697,7 +3697,7 @@ typedef struct
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);
 void func_801169B0(ST1A_STCOM27_WORK_D *wp);
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
-                     sint32 target_rot, sint32 target_range);
+                sint32 target_rot, sint32 target_range);
 void func_80116EBC(ST1A_STCOM27_WORK_D *wp);
 
 typedef struct ST1A_VIEW_K ST1A_VIEW_K;

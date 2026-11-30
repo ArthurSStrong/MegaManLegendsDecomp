@@ -1,9 +1,10 @@
 #include "common.h"
 #include "st17.h"
 
-void func_8010C6A0(STAGE_OBJ *wp)
+// The boss (5A4 slot): runs its variant (st17_boss_variant_tbl) with its record at +0x3C0.
+void st17_boss_move(STAGE_OBJ *wp)
 {
-    D_8011BE00[wp->variant_3](wp, wp->ext_3C0);
+    st17_boss_variant_tbl[wp->variant_3](wp, wp->ext_3C0);
 }
 
 void func_8010C6DC(STAGE_OBJ *wp)
@@ -58,7 +59,8 @@ void func_8010C6DC(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8010C880(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Variant 1, the fight: runs its routine (st17_boss_tbl), then its animation.
+void st17_boss_main(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     uint8 anim;
 
@@ -68,7 +70,7 @@ void func_8010C880(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->anim_prev_AD        = wp->anim_AC;
     ext->random_16          = rand();
     func_8010EBC0(wp, ext, 0xC, 0x4210);
-    D_8011BE08[wp->routine_0](wp, ext);
+    st17_boss_tbl[wp->routine_0](wp, ext);
     anim = wp->anim_AC;
     if (anim != wp->anim_prev_AD)
     {
@@ -81,7 +83,8 @@ void func_8010C880(STAGE_OBJ *wp, ST17_BOSS *ext)
     ext->frame_142++;
 }
 
-void func_8010C994(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Routine 0: twelve parts' life from its parameters, their positions, and its two models.
+void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     ST17_BOSS_DATA *data;
     sint16 i;
@@ -128,9 +131,9 @@ void func_8010C994(STAGE_OBJ *wp, ST17_BOSS *ext)
     for (i = 0; i < 16; i++)
     {
         pos    = &ext->pos_20[i];
-        pos->x = D_8011BE40[i].x + wp->position.x;
-        pos->y = D_8011BE40[i].y + wp->position.y;
-        pos->z = D_8011BE40[i].z + wp->position.z;
+        pos->x = st17_boss_part_pos_tbl[i].x + wp->position.x;
+        pos->y = st17_boss_part_pos_tbl[i].y + wp->position.y;
+        pos->z = st17_boss_part_pos_tbl[i].z + wp->position.z;
     }
     ext->value_1E  = data->value_9;
     ext->model_C   = func_80105A0C(wp, 0, &ext->pos_20[0]);
@@ -166,7 +169,9 @@ void func_8010C994(STAGE_OBJ *wp, ST17_BOSS *ext)
     wp->routine_3        = 0;
 }
 
-void func_8010CC54(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Routine 1: runs the current action (st17_boss_action_tbl) and, when one ends, picks the next
+// by which parts are broken; after action 10 goes to routine 2.
+void st17_boss_fight(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     uint8 next;
 
@@ -175,7 +180,7 @@ void func_8010CC54(STAGE_OBJ *wp, ST17_BOSS *ext)
         func_8010DD10(wp, ext);
     }
     func_8010E164(wp, ext);
-    D_8011BE14[wp->routine_1](wp, ext);
+    st17_boss_action_tbl[wp->routine_1](wp, ext);
     if (ext->flags_14 & 1)
     {
         switch (wp->routine_1)
@@ -268,7 +273,8 @@ void func_8010CC54(STAGE_OBJ *wp, ST17_BOSS *ext)
     ext->phase_1F = (ext->phase_1F + 2) & 0x1F;
 }
 
-void func_8010CE88(STAGE_OBJ *wp, ST17_BOSS *ext)
+// Routine 2: drifts away over 0x1FC frames.
+void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     switch (wp->routine_1)
     {
@@ -1044,9 +1050,9 @@ void func_8010E514(STAGE_OBJ *wp, ST17_BOSS *ext)
     for (i = 0; i < 16; i++)
     {
         pos    = &ext->pos_20[i];
-        pos->x = D_8011BE40[i].x + wp->position.x;
-        pos->y = D_8011BE40[i].y + wp->position.y;
-        pos->z = D_8011BE40[i].z + wp->position.z;
+        pos->x = st17_boss_part_pos_tbl[i].x + wp->position.x;
+        pos->y = st17_boss_part_pos_tbl[i].y + wp->position.y;
+        pos->z = st17_boss_part_pos_tbl[i].z + wp->position.z;
         if (i < 12)
         {
             ext->hit_D0[i].value_0 = 0;
@@ -1054,8 +1060,8 @@ void func_8010E514(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
     for (i = 0; i < 12; i++)
     {
-        Set_Atari(&ext->pos_20[i], D_8011BE40[i].pad, 0, 0x8000, wp->value_1, &ext->hit_D0[i],
-                      0x04880000, 0, 0x80);
+        Set_Atari(&ext->pos_20[i], st17_boss_part_pos_tbl[i].pad, 0, 0x8000, wp->value_1,
+                  &ext->hit_D0[i], 0x04880000, 0, 0x80);
     }
     Solid_set(wp, 1, -1, 0);
 }

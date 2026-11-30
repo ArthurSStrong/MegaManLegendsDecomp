@@ -54,7 +54,7 @@ typedef struct
     sint32 radius_C;    // D8
 } ST0D_ORBIT;
 
-// A 0x10C-byte slot (Open_SHL_WORK) whose model runs round a circle (func_801050E8).
+// A 0x10C-byte slot (Open_SHL_WORK) whose model runs round a circle (st0d_orbit_move).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -140,7 +140,7 @@ typedef struct
     union
     {
         sint32 word;
-        uint8 flags;         // bit 0: set by the lift (func_80104444)
+        uint8 flags;         // bit 0: set by the lift (st0d_lift_main)
     } u_C;                   // 0C
     sint32 value_10;         // 10
     uint8 reserved14[0x74];  // 14
@@ -247,20 +247,21 @@ typedef struct
 } ST0D_ACTOR;
 
 typedef void (*ST0D_ACTOR_FUNC)(ST0D_ACTOR *wp);
-// The camera request at D_800C3558 (D_800C356C..D_800C3571 are reached through their own symbols).
+// The room-entry request Room_entry (D_800C356C..D_800C3571 are reached through their own
+// symbols).
 typedef struct
 {
     uint8 reserved00[8]; // 00
-    sint16 x_8;          // 08
-    sint16 y_A;          // 0A
-    sint16 z_C;          // 0C
+    sint16 dest_x;       // 08
+    sint16 dest_y;       // 0A
+    sint16 dest_z;       // 0C
     uint8 reserved0E[4]; // 0E
-    sint16 value_12;     // 12
-    sint8 value_14;      // 14
-    uint8 value_15;      // 15
-    uint8 mode_16;       // 16
-    uint8 value_17;      // 17
-} ST0D_CAMERA;
+    sint16 rot;          // 12
+    sint8 mode;          // 14
+    uint8 flags15;       // 15
+    uint8 stage;         // 16
+    uint8 room;          // 17
+} ST0D_ENTRY;
 
 // The bobbing motion of a ST0D_BOBBER (+0x348): moves forward and turns every frame, and
 // rides a sine wave in y (func_80109714).
@@ -332,7 +333,7 @@ typedef struct
     uint8 reserved361[0x243];               // 361
 } ST0D_MARKER;
 
-// A step of a ST0D_LIFT's path (0xC bytes, D_8010D7D0, D_8010DA34, D_8010DB90).
+// A step of a ST0D_LIFT's path (0xC bytes, st0d_lift_path1, st0d_lift_path0, st0d_lift_steps).
 typedef struct
 {
     sint16 flag_0;   // 0: nonzero: jump to (x_2, z_4) first, carrying the player
@@ -340,7 +341,7 @@ typedef struct
     sint16 z_4;      // 4
     sint16 rot_6;    // 6: heading to reach
     sint16 frames_8; // 8
-    sint16 next_A;   // A: -1 stay, 0x80 | n go to D_8010DB90[n], else go on
+    sint16 next_A;   // A: -1 stay, 0x80 | n go to st0d_lift_steps[n], else go on
 } ST0D_PATH_STEP;
 
 // A ST0D_LIFT's path state (+0xCC).
@@ -365,7 +366,7 @@ typedef struct
     STCOM_SVECTOR box_38;    // 38
 } ST0D_PATH;
 
-// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (func_80104184).
+// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (st0d_lift_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -401,29 +402,30 @@ typedef struct
 
 typedef void (*ST0D_LIFT_FUNC)(ST0D_LIFT *wp, ST0D_PATH *path);
 
-// A camera request a sign sets when it is read (D_8010DC60).
+// Where a sign or villager sends the player afterwards (st0d_sign_dest_tbl,
+// st0d_villager_dest_tbl): a room-entry request.
 typedef struct
 {
-    sint16 x_0;     // 0
-    sint16 y_2;     // 2
-    sint16 z_4;     // 4
-    sint16 value_6; // 6
-    sint8 value_8;  // 8
-    uint8 value_9;  // 9
-    uint8 value_A;  // A
-} ST0D_CAM_SHOT;
+    sint16 x_0;    // 0
+    sint16 y_2;    // 2
+    sint16 z_4;    // 4
+    sint16 rot_6;  // 6
+    sint8 mode_8;  // 8
+    uint8 stage_9; // 9
+    uint8 room_A;  // A
+} ST0D_ENTRY_DEST;
 
 // What a ST0D_VILLAGER says and does (+0x348), from tables by its value_D.
 typedef struct
 {
-    sint32 msg_0;           // 00: message (0x7FFFFFFF: none)
-    sint32 flag_on_4;       // 04: scene flag set afterwards
-    sint32 flag_8;          // 08: scene flag tested
-    sint32 first_C;         // 0C: 1 until the flag test fails
-    ST0D_CAM_SHOT *shot_10; // 10: camera afterwards (0x7FFFFFFF: none)
+    sint32 msg_0;             // 00: message (0x7FFFFFFF: none)
+    sint32 flag_on_4;         // 04: scene flag set afterwards
+    sint32 flag_8;            // 08: scene flag tested
+    sint32 first_C;           // 0C: 1 until the flag test fails
+    ST0D_ENTRY_DEST *dest_10; // 10: room to go to afterwards (0x7FFFFFFF: none)
 } ST0D_TALK;
 
-// A 0x3C0-byte villager who turns to the player and talks (func_80107DDC).
+// A 0x3C0-byte villager who turns to the player and talks (st0d_villager_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -613,16 +615,16 @@ extern uint8 D_8010C788[];
 extern sint16 D_800BBCF8[];
 extern uint16 D_800C0C26;
 // Player_work declared as a work slot (not a cast view): GCC relates its field addresses through one
-// base register (func_80104444).
+// base register (st0d_lift_main).
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
 extern uint8 D_8010C874[];
 extern uint8 D_8010C89C[];
-extern ST0D_CAMERA D_800C3558;
+extern ST0D_ENTRY Room_entry;
 extern uint8 D_8010C780[];
 extern uint8 D_8010DC08[];
 extern uint8 D_80100004[];
 extern const STCOM_FIXED_VECTOR D_801000F0; // a model scale
-extern const STCOM_FIXED_VECTOR D_80100118; // func_801050E8's scale
+extern const STCOM_FIXED_VECTOR D_80100118; // st0d_orbit_move's scale
 extern void *D_8010BFA4[];
 extern void *D_8010C0D4[];
 extern void *D_8010C1DC[];
@@ -646,24 +648,24 @@ extern uint8 D_8010D278[];
 extern uint8 D_8010D2C4[];
 extern STAGE_ROOM2_FUNC D_8010D430[];
 extern ST0D_TALK_FUNC D_8010D5D8[];
-extern ST0D_PATH_STEP D_8010DB90[];
-extern ST0D_PATH_STEP D_8010D7D0[];
-extern ST0D_PATH_STEP D_8010DA34[];
+extern ST0D_PATH_STEP st0d_lift_steps[];
+extern ST0D_PATH_STEP st0d_lift_path1[];
+extern ST0D_PATH_STEP st0d_lift_path0[];
 extern STCOM_SVECTOR D_8010DC00;
 extern uint16 D_8010DB98;
 extern ST0D_BOB_FUNC D_8010DBE0[];
-extern ST0D_LIFT_FUNC D_8010DBE8[];
-extern ST0D_BOB_FUNC D_8010DBF0[];
+extern ST0D_LIFT_FUNC st0d_lift_tbl[];
+extern ST0D_BOB_FUNC st0d_sign_tbl[];
 extern ST0D_BOB_FUNC D_8010DBF8[];
-extern sint32 D_8010DC14[];         // messages (0x7FFFFFFF: none)
-extern sint32 D_8010DC28[];         // scene flags to set
-extern ST0D_CAM_SHOT *D_8010DC60[]; // (0x7FFFFFFF: none)
-extern sint32 D_8010DC74[];         // scene flags to test
+extern sint32 st0d_sign_msg_tbl[];            // messages (0x7FFFFFFF: none)
+extern sint32 st0d_sign_flag_on_tbl[];        // scene flags to set
+extern ST0D_ENTRY_DEST *st0d_sign_dest_tbl[]; // (0x7FFFFFFF: none)
+extern sint32 st0d_sign_flag_tbl[];           // scene flags to test
 extern uint8 D_8010E41C[];
-extern sint32 D_8010E428[];
-extern sint32 D_8010E43C[];
-extern ST0D_CAM_SHOT *D_8010E468[];
-extern sint32 D_8010E47C[];
+extern sint32 st0d_villager_msg_tbl[];
+extern sint32 st0d_villager_flag_on_tbl[];
+extern ST0D_ENTRY_DEST *st0d_villager_dest_tbl[];
+extern sint32 st0d_villager_flag_tbl[];
 extern uint32 D_801124A8[]; // flame distances and heights by timer_D (func_8010B08C)
 extern uint32 D_801124B0[];
 extern uint32 D_801124B8[];
@@ -726,22 +728,22 @@ void func_8010134C(STAGE_ROOM *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
 void func_80100BA4(sint32 arg);
 void Sce_slot_open_list(uint8 *script);
-void func_80101548(sint32 mode, uint8 arg);
-void func_80104BE0(ST0D_ACTOR *wp, uint16 *bob);
+void st0d_entry_mode_set(sint32 mode, uint8 arg);
+void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob);
 void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob);
 void func_80109714(ST0D_BOBBER *wp, ST0D_BOB *bob);
 sint32 Scr_height_check(void *wp);
 void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
 void func_8010B6E8(ST0D_FLAMES *wp, sint32 angle, sint8 frame);
 void func_8010BB48(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
-void func_80104800(ST0D_LIFT *wp, ST0D_PATH *path);
-void func_8010494C(ST0D_LIFT *wp, ST0D_PATH *path);
+void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path);
+void st0d_lift_atari_set(ST0D_LIFT *wp, ST0D_PATH *path);
 ST0D_GRID_OBJ *func_80108468(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 void Sce_script_timer_clear(void);
-void func_80107EF8(ST0D_VILLAGER *wp, ST0D_TALK *talk);
-void func_80108040(ST0D_VILLAGER *wp, ST0D_TALK *talk);
+void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk);
+void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk);
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 void func_8010390C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 void func_80103CB8(STAGE_OBJ *wp, STAGE_FACE *face);

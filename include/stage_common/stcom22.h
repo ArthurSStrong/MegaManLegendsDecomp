@@ -111,7 +111,7 @@ typedef struct
 
 #define STCOM22_GAME ((STCOM22_GAME_WORK *)&Game_work)
 
-// The room-entry request at D_800C3558 (only the fields used here).
+// The room-entry request Room_entry (ROCK_NEO's ROOM_ENTRY; only the fields used here).
 typedef struct
 {
     uint8 reserved00[0x15]; // 00
@@ -143,7 +143,7 @@ void stcom22_barrier_main(STCOM22_WORK *wp);
 void func_8010D9F8(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 
 // ROCK_NEO.EXE.
-extern STCOM22_ENTRY D_800C3558;
+extern STCOM22_ENTRY Room_entry;
 sint32 Sce_flag_test(sint32 flag);
 void Sce_flag_off(sint32 flag);
 STCOM22_WORK *Open_WORK_50(void);

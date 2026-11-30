@@ -217,3 +217,4 @@ st12_first_script = 0x801007B4; // type:func
 st12_event_init = 0x80100CC4; // type:func
 st12_event_run = 0x80100D88; // type:func
 st12_entry_set = 0x80100828; // type:func
+st12_orbit_move = 0x80107B44; // type:func

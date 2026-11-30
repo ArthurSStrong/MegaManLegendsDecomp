@@ -3088,7 +3088,7 @@ void func_80105D20(STAGE_ROOM *wp)
             }
             break;
         case 12:
-            entry      = &D_800C3558;
+            entry      = &Room_entry;
             D_800C356C = 1;
             D_800C356E = 6;
             if (Sce_flag_test(0x629) != 0)

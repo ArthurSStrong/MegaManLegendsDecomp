@@ -420,7 +420,7 @@ void func_80100F00(STAGE_ROOM *wp)
                     Fade_busy == 0)
                 {
                     wp->reserved09[1] |= 1;
-                    func_80101548(1, 0);
+                    st0d_entry_mode_set(1, 0);
                     wp->routine_5 = 0;
                     wp->routine_4++;
                 }
@@ -486,7 +486,7 @@ void func_80101118(STAGE_ROOM *wp)
         child->position_fixed.v.y = -0x01DD0000;
         child->position_fixed.v.z = -0x014B0000;
         child->rotation.y         = 0x400;
-        func_80101548(0, 2);
+        st0d_entry_mode_set(0, 2);
     }
 }
 
@@ -632,15 +632,17 @@ void func_801014F0(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0x3C)
     {
-        func_80101548(2, 0);
+        st0d_entry_mode_set(2, 0);
     }
 }
 
-void func_80101548(sint32 mode, uint8 arg)
+// Requests entry to ST0D room `arg` at (0x708, -0x81, -0x28) facing 0. mode 0: walk in
+// (Room_entry.mode -1, no fades); 1 and 2: Room_entry.mode 1, with fade-out 8 or 0xA.
+void st0d_entry_mode_set(sint32 mode, uint8 arg)
 {
-    ST0D_CAMERA *cam;
+    ST0D_ENTRY *entry;
 
-    cam = &D_800C3558;
+    entry = &Room_entry;
     switch (mode)
     {
         case 0:
@@ -659,13 +661,13 @@ void func_80101548(sint32 mode, uint8 arg)
             D_800C3570 = 2;
             break;
     }
-    cam->mode_16  = 0xD;
-    cam->x_8      = 0x708;
-    cam->y_A      = -0x81;
-    cam->value_17 = arg;
-    cam->z_C      = -0x28;
-    cam->value_12 = 0;
-    cam->value_15 = 0;
+    entry->stage   = 0xD;
+    entry->dest_x  = 0x708;
+    entry->dest_y  = -0x81;
+    entry->room    = arg;
+    entry->dest_z  = -0x28;
+    entry->rot     = 0;
+    entry->flags15 = 0;
 }
 
 void func_80101608(STAGE_ROOM *wp)
@@ -2062,7 +2064,9 @@ void func_80103FF4(ST0D_ACTOR *wp, uint16 *bob)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-void func_80104184(ST0D_LIFT *wp, ST0D_PATH *path)
+// A platform (SHL slot) that follows a path of steps, carrying the player: runs its routine
+// (st0d_lift_tbl), then is solid and registers its hit boxes.
+void st0d_lift_move(ST0D_LIFT *wp, ST0D_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -2070,17 +2074,19 @@ void func_80104184(ST0D_LIFT *wp, ST0D_PATH *path)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_8010DBE8[wp->routine_0](wp, &wp->path);
+    st0d_lift_tbl[wp->routine_0](wp, &wp->path);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
     Solid_set(wp, 1, -1, 0);
-    func_8010494C(wp, &wp->path);
+    st0d_lift_atari_set(wp, &wp->path);
     wp->hit_BC = 0;
     wp->hit_C4 = 0;
 }
 
-void func_801042D0(ST0D_LIFT *wp, ST0D_PATH *path)
+// Routine 0: starts on its path (st0d_lift_path1 for variant 1, st0d_lift_path0 otherwise) and
+// opens its two effects (kind 0x15).
+void st0d_lift_init(ST0D_LIFT *wp, ST0D_PATH *path)
 {
     STAGE_FX *fx;
     STCOM_SVECTOR *origin[2];
@@ -2097,13 +2103,13 @@ void func_801042D0(ST0D_LIFT *wp, ST0D_PATH *path)
     path->rot_20     = wp->rotation.y << 16;
     if (wp->variant_3 == 1)
     {
-        path->step_2C = D_8010D7D0;
+        path->step_2C = st0d_lift_path1;
     }
     else
     {
-        path->step_2C = D_8010DA34;
+        path->step_2C = st0d_lift_path0;
     }
-    func_80104800(wp, path);
+    st0d_lift_step_start(wp, path);
     wp->hit_BC   = 0;
     wp->value_C0 = 0;
     wp->hit_C4   = 0;
@@ -2127,14 +2133,16 @@ void func_801042D0(ST0D_LIFT *wp, ST0D_PATH *path)
         fx->value_C   = wp->value_1;
         fx->flags_6 |= 0x20;
     }
-    origin[1] = &wp->position;
-    origin[0] = &wp->position;
+    origin[1]     = &wp->position;
+    origin[0]     = &wp->position;
     path->grid_28 = func_80108468((STAGE_OBJ *)wp, 2, origin[0]);
     wp->routine_1 = 0;
     wp->routine_0++;
 }
 
-void func_80104444(ST0D_LIFT *wp, ST0D_PATH *path)
+// Routine 1: moves and turns toward the current step; at the end of a step goes to the next (or
+// jumps into st0d_lift_steps), teleporting itself and the player when the step says so.
+void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
 {
     sint32 dx;
     sint32 dz;
@@ -2154,7 +2162,7 @@ void func_80104444(ST0D_LIFT *wp, ST0D_PATH *path)
             {
                 if (path->next_C != -1)
                 {
-                    path->step_2C = &D_8010DB90[path->next_C & 0x7F];
+                    path->step_2C = &st0d_lift_steps[path->next_C & 0x7F];
                 }
             }
             else
@@ -2180,7 +2188,7 @@ void func_80104444(ST0D_LIFT *wp, ST0D_PATH *path)
             Obj_pos_adj_round(&Player_work_obj.position_fixed_prev, &Player_work_obj.position_prev);
             path->step_2C++;
         }
-        func_80104800(wp, path);
+        st0d_lift_step_start(wp, path);
     }
     path->x_10 += path->dx_18;
     wp->velocity.v.x = path->x_10 >> 16;
@@ -2191,14 +2199,14 @@ void func_80104444(ST0D_LIFT *wp, ST0D_PATH *path)
     Obj_pos_set(wp, wp->velocity.v.x, 0, wp->velocity.v.z);
     if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &D_8010DC00.x) < 0x40U)
     {
-        path->step_2C = D_8010DB90;
-        if (D_8010DB90[0].flag_0 != 0)
+        path->step_2C = st0d_lift_steps;
+        if (st0d_lift_steps[0].flag_0 != 0)
         {
             path->timer_4 = D_8010DB98;
         }
         else
         {
-            func_80104800(wp, path);
+            st0d_lift_step_start(wp, path);
         }
         wp->routine_1++;
     }
@@ -2229,7 +2237,8 @@ void func_80104444(ST0D_LIFT *wp, ST0D_PATH *path)
     }
 }
 
-void func_80104800(ST0D_LIFT *wp, ST0D_PATH *path)
+// Loads the path's current step: its frames, target and the per-frame move and turn.
+void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path)
 {
     ST0D_PATH_STEP *step;
     sint32 turn;
@@ -2254,7 +2263,8 @@ void func_80104800(ST0D_LIFT *wp, ST0D_PATH *path)
     path->drot_24 = (turn << 16) / path->timer_4;
 }
 
-void func_8010494C(ST0D_LIFT *wp, ST0D_PATH *path)
+// Registers its two hit boxes (the deck and 0x280 below).
+void st0d_lift_atari_set(ST0D_LIFT *wp, ST0D_PATH *path)
 {
     if (wp->flags_0 & 1)
     {
@@ -2266,7 +2276,9 @@ void func_8010494C(ST0D_LIFT *wp, ST0D_PATH *path)
     }
 }
 
-void func_80104A48(STAGE_PROP *wp, uint16 *bob)
+// A sign that bobs in place and can be read: runs its routine (st0d_sign_tbl), bobs on a sine and
+// is solid.
+void st0d_sign_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -2274,7 +2286,7 @@ void func_80104A48(STAGE_PROP *wp, uint16 *bob)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010DBF0[wp->routine_0](wp, bob);
+    st0d_sign_tbl[wp->routine_0](wp, bob);
     wp->position.y = bob[1] + ((D_800BBCF8[bob[0] & 0x3F] * 5) >> 12);
     bob[0]++;
     wp->position_fixed.x = wp->position.x << 16;
@@ -2286,7 +2298,8 @@ void func_80104A48(STAGE_PROP *wp, uint16 *bob)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80104BE0(ST0D_ACTOR *wp, uint16 *bob)
+// Routine 0: model and the bob around its spawn height.
+void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob)
 {
     wp->flags_0 = (uint8)wp->flags_0 | 6;
     if (STAGE_GAME.value_50 == 0xD)

@@ -258,3 +258,5 @@ st1b_room_init = 0x80100818; // type:func
 st1b_room_script = 0x80100A6C; // type:func
 st1b_room_script_tbl = 0x8010D204;
 st1b_first_script_tbl = 0x8010D950;
+st1b_event_init = 0x80101C00; // type:func
+st1b_orbit_move = 0x8010AF9C; // type:func

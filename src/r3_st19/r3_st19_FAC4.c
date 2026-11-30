@@ -291,7 +291,7 @@ void func_801103DC(STAGE_ROOM *wp)
                 pl->value_444   = 0;
                 pl->flags_bd |= 0x10;
                 pl->flags_0 &= ~2;
-                func_80111C08(0);
+                st19_pl_face_set(0);
                 wp->routine_5++;
             }
             break;
@@ -442,7 +442,7 @@ void func_801108C8(STAGE_ROOM *wp)
     {
         Sound_call2(0x90, &pl->pos_438);
     }
-    func_80111C6C(pl);
+    st19_pl_face_update(pl);
 }
 
 void func_801109C0(STAGE_ROOM *wp)
@@ -455,17 +455,17 @@ void func_801109C0(STAGE_ROOM *wp)
         case 0:
             STAGE_PL.pos_438.x   = -850;
             STAGE_PL.fixed_428.x = -850 << 16;
-            func_80111C08(1);
+            st19_pl_face_set(1);
             break;
         case 0x14:
         case 0x46:
-            func_80111C08(2);
+            st19_pl_face_set(2);
             break;
         case 0x3C:
-            func_80111C08(3);
+            st19_pl_face_set(3);
             break;
         case 0x5A:
-            func_80111C08(4);
+            st19_pl_face_set(4);
             break;
     }
     pl->pos_438.x += 4;
@@ -474,7 +474,7 @@ void func_801109C0(STAGE_ROOM *wp)
     {
         Sound_call2(0x90, &STAGE_PL.pos_438);
     }
-    func_80111C6C(pl);
+    st19_pl_face_update(pl);
 }
 
 void func_80110AB8(void)
@@ -489,27 +489,27 @@ void func_80110AC0(STAGE_ROOM *wp)
             STAGE_PL.pos_438.x   = -200;
             STAGE_PL.fixed_428.x = -200 << 16;
             STAGE_PL.value_448   = 0x81;
-            func_80111C08(5);
+            st19_pl_face_set(5);
             break;
         case 2:
         case 8:
             Sound_call2(0x90, &STAGE_PL.pos_438);
             break;
         case 10:
-            func_80111C08(6);
+            st19_pl_face_set(6);
             break;
         case 0x28:
-            func_80111C08(7);
+            st19_pl_face_set(7);
             break;
         case 0x3A:
-            func_80111C08(5);
+            st19_pl_face_set(5);
             break;
         case 0x6E:
             STAGE_PL.value_448 = 0x82;
-            func_80111C08(8);
+            st19_pl_face_set(8);
             break;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110BD0(STAGE_ROOM *wp)
@@ -521,7 +521,7 @@ void func_80110BD0(STAGE_ROOM *wp)
             wp->child_2C->routine_2 = 0;
             wp->child_30->routine_1 = 1;
             wp->child_30->routine_2 = 0;
-            func_80111C08(9);
+            st19_pl_face_set(9);
             break;
         case 0x3A:
             Sce_slot_open(D_8011851C);
@@ -529,7 +529,7 @@ void func_80110BD0(STAGE_ROOM *wp)
             wp->child_24->routine_2 = 0;
             break;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110C88(STAGE_ROOM *wp)
@@ -548,9 +548,9 @@ void func_80110CCC(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         STAGE_PL.value_448 = 0x83;
-        func_80111C08(10);
+        st19_pl_face_set(10);
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110D14(STAGE_ROOM *wp)
@@ -560,17 +560,17 @@ void func_80110D14(STAGE_ROOM *wp)
         case 0:
             wp->child_24->routine_1 = 3;
             wp->child_24->routine_2 = 0;
-            func_80111C08(10);
+            st19_pl_face_set(10);
             break;
         case 10:
             STAGE_PL.value_448 = 0x84;
-            func_80111C08(0xB);
+            st19_pl_face_set(0xB);
             break;
         case 0x14:
-            func_80111C08(0xC);
+            st19_pl_face_set(0xC);
             break;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110DAC(STAGE_ROOM *wp)
@@ -590,9 +590,9 @@ void func_80110DF0(STAGE_ROOM *wp)
     {
         STAGE_PL.pos_438.x   = -180;
         STAGE_PL.fixed_428.x = -180 << 16;
-        func_80111C08(14);
+        st19_pl_face_set(14);
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110E44(STAGE_ROOM *wp)
@@ -603,18 +603,18 @@ void func_80110E44(STAGE_ROOM *wp)
             STAGE_PL.pos_438.y   = -7;
             STAGE_PL.fixed_428.y = -7 << 16;
             STAGE_PL.value_448   = 0x85;
-            func_80111C08(0xF);
+            st19_pl_face_set(0xF);
             wp->child_24->routine_1 = 5;
             wp->child_24->routine_2 = 0;
             break;
         case 10:
-            func_80111C08(0x10);
+            st19_pl_face_set(0x10);
             break;
         case 0x5C:
-            func_80111C08(0x11);
+            st19_pl_face_set(0x11);
             break;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110F00(STAGE_ROOM *wp)
@@ -635,15 +635,15 @@ void func_80110F44(STAGE_ROOM *wp)
         STAGE_PL.pos_438.x   = -180;
         STAGE_PL.fixed_428.x = -180 << 16;
         STAGE_PL.value_448   = 0x86;
-        func_80111C08(0x11);
+        st19_pl_face_set(0x11);
         wp->child_24->routine_1 = 7;
         wp->child_24->routine_2 = 0;
     }
     if (wp->frame_10 == 0x14)
     {
-        func_80111C08(0x12);
+        st19_pl_face_set(0x12);
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80110FE0(STAGE_ROOM *wp)
@@ -682,11 +682,11 @@ void func_801110B4(STAGE_ROOM *wp)
         STAGE_PL.pos_438.z   = 100;
         STAGE_PL.fixed_428.x = -240 << 16;
         STAGE_PL.fixed_428.z = 100 << 16;
-        func_80111C08(0);
+        st19_pl_face_set(0);
         wp->child_24->routine_1 = 10;
         wp->child_24->routine_2 = 0;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_80111144(STAGE_ROOM *wp)
@@ -709,17 +709,17 @@ void func_8011119C(STAGE_ROOM *wp)
     {
         case 0:
             STAGE_PL.value_448 = 0x87;
-            func_80111C08(0x14);
+            st19_pl_face_set(0x14);
             break;
         case 0x18:
-            func_80111C08(0x19);
+            st19_pl_face_set(0x19);
             break;
         case 0x4A:
         case 0x64:
-            func_80111C08(0x15);
+            st19_pl_face_set(0x15);
             break;
     }
-    func_80111C6C(&STAGE_PL);
+    st19_pl_face_update(&STAGE_PL);
 }
 
 void func_8011122C(STAGE_ROOM *wp)
@@ -785,7 +785,7 @@ void func_801113C4(STAGE_ROOM *wp)
     {
         wp->child_2C->flags_0 &= ~2;
         wp->child_30->flags_0 &= ~2;
-        func_80111B1C(0, 0);
+        st19_entry_set(0, 0);
     }
     D_800BC7D4[0] = D_80118E88[STAGE_FRAME & 3] << 17;
 }
@@ -799,11 +799,11 @@ void func_80111458(STAGE_ROOM *wp)
     {
         case 0:
             STAGE_PL.value_448 = 0x89;
-            func_80111C08(0x16);
-            func_80111B1C(1, 1);
+            st19_pl_face_set(0x16);
+            st19_entry_set(1, 1);
             break;
         case 10:
-            func_80111C08(0x17);
+            st19_pl_face_set(0x17);
             break;
         case 0x32:
             STAGE_PL.value_448 = 0x88;
@@ -815,7 +815,7 @@ void func_80111458(STAGE_ROOM *wp)
         pl->pos_438.z += 3;
         pl->fixed_428.z = pl->pos_438.x << 16;
     }
-    func_80111C6C(pl);
+    st19_pl_face_update(pl);
 }
 
 void func_80111564(STAGE_ROOM *wp)
@@ -850,7 +850,7 @@ void func_80111634(STAGE_ROOM *wp)
             STAGE_PL.pos_438.z   = -0xD02;
             STAGE_PL.value_448   = 1;
             STAGE_PL.fixed_428.z = STAGE_PL.pos_438.x << 16;
-            func_80111B1C(2, 0);
+            st19_entry_set(2, 0);
             break;
         case 0x50:
             STAGE_PL.value_448 = 0x30;

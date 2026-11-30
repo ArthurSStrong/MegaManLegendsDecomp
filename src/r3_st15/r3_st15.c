@@ -62,7 +62,7 @@ void func_801002B0(void)
 {
 }
 
-// Sets the room-entry request (D_800C3558): this stage's room `mode`, at the origin.
+// Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st15_entry_set(uint8 mode)
 {
     D_800C356C = -1;

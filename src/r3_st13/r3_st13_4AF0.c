@@ -1,17 +1,20 @@
 #include "common.h"
 #include "st13.h"
 
-void func_80104AF0(STAGE_OBJ *wp)
+// Same code as st1a_spark_move.
+void st13_spark_move(STAGE_OBJ *wp)
 {
-    D_80117660[wp->variant_3](wp);
+    st13_spark_variant_tbl[wp->variant_3](wp);
 }
 
-void func_80104B2C(STAGE_OBJ *wp)
+// Same code as st1a_spark_run.
+void st13_spark_run(STAGE_OBJ *wp)
 {
-    D_80117664[wp->routine_0](wp);
+    st13_spark_tbl[wp->routine_0](wp);
 }
 
-void func_80104B68(ST13_SPARK *wp)
+// Same code as st1a_spark_init.
+void st13_spark_init(ST13_SPARK *wp)
 {
     wp->routine_0    = 1;
     wp->ctl.shade_18 = 0x80;
@@ -31,13 +34,14 @@ void func_80104B68(ST13_SPARK *wp)
     wp->ctl.origin_10.z = wp->u_1C.spr.z;
     wp->color_18 =
         0x2E000000 | (wp->ctl.shade_18 << 16) | (wp->ctl.shade_18 << 8) | wp->ctl.shade_18;
-    wp->u_1C.spr.u = D_80117644[wp->ctl.frame_19].u;
-    wp->u_1C.spr.v = D_80117644[wp->ctl.frame_19].v;
+    wp->u_1C.spr.u = st13_spark_uv_tbl[wp->ctl.frame_19].u;
+    wp->u_1C.spr.v = st13_spark_uv_tbl[wp->ctl.frame_19].v;
     wp->w_24       = 0x20;
     Set_Atari(&wp->u_1C.pos, 0x20, 0, 0xA000, wp->index_1, &wp->ctl.hit_8, 0x68000010, 0, 0x80);
 }
 
-void func_80104C9C(ST13_SPARK *wp)
+// Same code as st1a_spark_main.
+void st13_spark_main(ST13_SPARK *wp)
 {
     ST13_SPARK_CTL *ctl;
     STCOM_SVECTOR pos;
@@ -55,8 +59,8 @@ void func_80104C9C(ST13_SPARK *wp)
         {
             ctl->frame_19 = 0;
         }
-        wp->u_1C.spr.u = D_80117644[ctl->frame_19].u;
-        wp->u_1C.spr.v = D_80117644[ctl->frame_19].v;
+        wp->u_1C.spr.u = st13_spark_uv_tbl[ctl->frame_19].u;
+        wp->u_1C.spr.v = st13_spark_uv_tbl[ctl->frame_19].v;
         wp->w_24 += 2;
         ctl->wobble_1A++;
         angle = (ctl->angle_0 + ((rsin((ctl->wobble_1A & 0x3F) << 6) << 8) >> 12)) & 0xFFF;
@@ -73,7 +77,7 @@ void func_80104C9C(ST13_SPARK *wp)
             wp->u_1C.pos.y = pos.y;
         }
         Set_Atari(&wp->u_1C.pos, wp->w_24, 0, 0xA000, wp->index_1, &ctl->hit_8, 0x68000010, 0,
-                      0x80);
+                  0x80);
         ctl->hit_8 = 0;
         if (--ctl->timer_6 != 0)
         {
@@ -83,7 +87,8 @@ void func_80104C9C(ST13_SPARK *wp)
     wp->routine_0++;
 }
 
-void func_80104F10(STAGE_FX *wp)
+// Same code as st1a_spark_end.
+void st13_spark_end(STAGE_FX *wp)
 {
     STAGE_OBJ *owner;
 

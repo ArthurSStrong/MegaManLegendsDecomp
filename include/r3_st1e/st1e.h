@@ -34,9 +34,9 @@ extern sint16 D_8010990C[];
 extern STAGE_OBJ_FUNC D_801052D4[];
 void func_80102818(STAGE_OBJ *wp);
 void func_80102940(STAGE_OBJ *wp);
-extern STAGE_OBJ_FUNC D_801058DC[];
+extern STAGE_OBJ_FUNC st1e_text_scroll_tbl[];
 
-// A sign panel: a matrix and a sprite position (func_80102ED8).
+// A sign panel: a matrix and a sprite position (st1e_panel_move).
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -58,7 +58,7 @@ typedef struct
     sint16 count; // 6
 } ST1E_SCROLL_POS;
 
-// The scrolling text (func_80102FD8).
+// The scrolling text (st1e_text_scroll_draw).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -76,14 +76,14 @@ typedef struct
 } ST1E_SCROLL;
 
 // A line of the scrolling text: three glyphs (one per column), then the frames of 18 lines it
-// holds before the next line comes in (D_8010563C).
+// holds before the next line comes in (st1e_text_lines).
 typedef struct
 {
     uint8 ch[3]; // 0
     uint8 hold;  // 3
 } ST1E_LINE;
 
-extern ST1E_LINE D_8010563C[];
+extern ST1E_LINE st1e_text_lines[];
 
 extern STAGE_LIP_CUES D_801098F8;
 extern STAGE_LIP_CUES D_80109910;
@@ -100,7 +100,7 @@ extern STAGE_OBJ_FUNC D_80104A4C[]; // routine_0 handlers (func_80101EC4)
 extern uint8 D_8010444C[];
 extern STAGE_SCRIPT_ENTRY D_8010487C[];
 extern uint8 D_8010496C[];
-extern STAGE_XYZ D_801052EC[];
+extern STAGE_XYZ st1e_panel_pos_tbl[];
 
 // A texture animation step: frame `frame` held `count` frames.
 typedef struct
@@ -111,7 +111,7 @@ typedef struct
 
 typedef void (*ST1E_EV_FUNC)(STAGE_EV *wp);
 
-// A font glyph: its texture rectangle (func_8010320C).
+// A font glyph: its texture rectangle (st1e_text_glyph_draw).
 typedef struct
 {
     uint8 u0;
@@ -120,14 +120,14 @@ typedef struct
     uint8 tpage;
 } ST1E_GLYPH;
 
-extern ST1E_GLYPH D_80105330[];
+extern ST1E_GLYPH st1e_glyph_tbl[];
 
-extern uint32 D_80105BB8[]; // texture keys (func_80103760)
+extern uint32 st1e_uv_anim_model_tbl[]; // texture keys (st1e_uv_anim_open)
 extern ST1E_ANIM D_80105BE0[];
 extern ST1E_ANIM D_80105BFC[];
 extern ST1E_ANIM D_80105C08[];
 extern ST1E_ANIM D_80105C1C[];
-extern ST1E_EV_FUNC D_80105C34[]; // by variant_3 (func_80103D3C)
+extern ST1E_EV_FUNC st1e_uv_anim_tbl[]; // by variant_3 (st1e_uv_anim_move)
 
 void st1e_entry_set(uint8 mode);
 void st1e_event_init(STAGE_ROOM *wp);
@@ -137,7 +137,7 @@ void func_8010227C(STAGE_OBJ *wp);
 void func_80102698(STAGE_OBJ *wp);
 void func_80102A88(STAGE_OBJ *wp);
 void func_80102D70(STAGE_OBJ *wp);
-void func_80102E4C(ST1E_PANEL *wp);
+void st1e_panel_init(ST1E_PANEL *wp);
 
 extern void *D_80104190[];       // model table by room
 extern void *D_80104238[];       // spawn list by room

@@ -5,6 +5,7 @@
 #include "psyq/libapi.h"
 #include "psyq/libgpu.h"
 #include "player.h"
+#include "room_entry.h"
 
 // Memory card event classes and specs (PsyQ values).
 #define SW_CARD      0xF4000001
@@ -81,12 +82,6 @@ typedef struct
     MEM_RECORD records_84[15];
 } MEM_GAME_VIEW;
 
-typedef struct
-{
-    uint8 reserved00[0x15];
-    uint8 flag_15;
-} MEM_ENTRY;
-
 typedef sint32 (*MEM_FUNC)(MEM_WORK *wp);
 
 // PsyQ directory entry (libapi); not yet in include/psyq/libapi.h.
@@ -144,7 +139,6 @@ extern CODE643_OT *Disp_env_ptr;
 sint32 Sce_flag_test(sint32 flag);
 
 extern MEM_GAME_VIEW Game_work;
-extern MEM_ENTRY D_800C3558;
 extern uint8 D_800C3570;
 // The memory card work (MEM_WORK, 0x14 bytes) starts here; retail reaches its first
 // halfword through $gp, so this file owns it as a small object.

@@ -1,12 +1,14 @@
 #include "common.h"
 #include "st06.h"
 
-void func_801194D8(STAGE_OBJ *wp)
+// The crab fight (WORK_50 slot): runs its routine (st06_crab_mgr_tbl).
+void st06_crab_mgr_move(STAGE_OBJ *wp)
 {
-    D_80125914[wp->routine_0](wp);
+    st06_crab_mgr_tbl[wp->routine_0](wp);
 }
 
-void func_80119514(STAGE_OBJ *wp)
+// Routine 0: opens the seven crabs (st06_crab_open_tbl) and waits out the scene.
+void st06_crab_mgr_open(STAGE_OBJ *wp)
 {
     ST06_CRAB_START *start;
     ST06_CRAB *crab;
@@ -21,8 +23,8 @@ void func_80119514(STAGE_OBJ *wp)
                 crab = (ST06_CRAB *)Open_EM_WORK();
                 if (crab != NULL)
                 {
-                    start                       = &D_80125924[i];
-                    D_8012BAAC[i]               = crab;
+                    start                       = &st06_crab_open_tbl[i];
+                    st06_crab_tbl[i]            = crab;
                     crab->flags_0               = start->flags_0;
                     crab->kind_2                = start->kind_1;
                     crab->value_4               = start->value_2;
@@ -45,7 +47,7 @@ void func_80119514(STAGE_OBJ *wp)
                     }
                     else
                     {
-                        crab->ctl.owner_0 = (STAGE_OBJ *)D_8012BAAC[1];
+                        crab->ctl.owner_0 = (STAGE_OBJ *)st06_crab_tbl[1];
                     }
                 }
             }
@@ -68,20 +70,21 @@ void func_80119514(STAGE_OBJ *wp)
     }
 }
 
-void func_801196E8(STAGE_OBJ *wp)
+// Routine 1: puts the crabs back at their starting points (st06_crab_start_tbl), all alive.
+void st06_crab_mgr_reset(STAGE_OBJ *wp)
 {
     ST06_CRAB_START *start;
     ST06_CRAB *crab;
     sint32 i;
 
-    D_8012BAA8 = 0;
-    D_8012BAA4 = 0;
-    D_8012BAA0 = 0;
+    D_8012BAA8      = 0;
+    D_8012BAA4      = 0;
+    st06_crab_alive = 0;
     for (i = 0; i < 7; i++)
     {
-        crab  = D_8012BAAC[i];
-        start = &D_80125994[i];
-        D_8012BAA0 |= 1 << i;
+        crab  = st06_crab_tbl[i];
+        start = &st06_crab_start_tbl[i];
+        st06_crab_alive |= 1 << i;
         *(uint32 *)&crab->routine_0 = 0;
         *(sint32 *)&crab->u_C       = start->value_4;
         crab->position.x            = start->pos_8.x;
@@ -98,7 +101,9 @@ void func_801196E8(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_801197D0(STAGE_OBJ *wp)
+// Routine 2: runs the fight; a crab that is done leaves st06_crab_alive, and flag 0x627 is set
+// once three kind-0x20 crabs are done; ends when none is left.
+void st06_crab_mgr_main(STAGE_OBJ *wp)
 {
     ST06_CRAB_CTL *ctl;
     ST06_CRAB_CTL *track;
@@ -112,9 +117,9 @@ void func_801197D0(STAGE_OBJ *wp)
     busy = func_80119C8C(wp);
     for (i = 0; i < 7; i++)
     {
-        if ((D_8012BAA0 >> i) & 1)
+        if ((st06_crab_alive >> i) & 1)
         {
-            crab = D_8012BAAC[i];
+            crab = st06_crab_tbl[i];
             ctl  = &crab->ctl;
             if (crab->kind_2 == 0x23)
             {
@@ -138,7 +143,7 @@ void func_801197D0(STAGE_OBJ *wp)
                     }
                     for (j = 3; j < 7; j++)
                     {
-                        if (!((D_8012BAA0 >> j) & 1))
+                        if (!((st06_crab_alive >> j) & 1))
                         {
                             func_80119B78(crab, j, variant);
                             break;
@@ -179,9 +184,9 @@ void func_801197D0(STAGE_OBJ *wp)
                 }
                 if (i >= 3)
                 {
-                    Close_EM_WORK(D_8012BAAC[i]);
+                    Close_EM_WORK(st06_crab_tbl[i]);
                 }
-                D_8012BAA0 &= ~(1 << i);
+                st06_crab_alive &= ~(1 << i);
             }
         }
     }
@@ -189,14 +194,15 @@ void func_801197D0(STAGE_OBJ *wp)
     {
         Sce_flag_on(0x627);
     }
-    if (D_8012BAA0 == 0)
+    if (st06_crab_alive == 0)
     {
         wp->routine_1 = 0;
         wp->routine_0++;
     }
 }
 
-void func_80119AF8(ST06_WAIT *wp)
+// Routine 3: fades the music, and 300 frames later sets scene flag 0x628 and closes.
+void st06_crab_mgr_end(ST06_WAIT *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -219,8 +225,8 @@ void func_80119B78(ST06_CRAB *wp, sint16 slot, uint8 variant)
     part = (ST06_CRAB *)Open_EM_WORK();
     if (part != NULL)
     {
-        D_8012BAAC[slot] = part;
-        D_8012BAA0 |= 1 << slot;
+        st06_crab_tbl[slot] = part;
+        st06_crab_alive |= 1 << slot;
         part->flags_0            = 1;
         part->kind_2             = 0x20;
         part->u_C.b.byte_C       = 2;
@@ -259,9 +265,9 @@ sint32 func_80119C8C(STAGE_OBJ *wp)
     wp->u_E.b.byte_F = 0;
     for (i = 0; i < 3; i++)
     {
-        if ((D_8012BAA0 >> i) & 1)
+        if ((st06_crab_alive >> i) & 1)
         {
-            crab = D_8012BAAC[i];
+            crab = st06_crab_tbl[i];
             if (crab->ctl.flags_4 & 0x400)
             {
                 count++;
@@ -284,9 +290,9 @@ sint32 func_80119C8C(STAGE_OBJ *wp)
     {
         for (i = 3; i < 7; i++)
         {
-            if ((D_8012BAA0 >> i) & 1)
+            if ((st06_crab_alive >> i) & 1)
             {
-                crab = D_8012BAAC[i];
+                crab = st06_crab_tbl[i];
                 if (!(crab->routine_0 == 4 && crab->routine_1 == 0))
                 {
                     count++;

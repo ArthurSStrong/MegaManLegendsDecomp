@@ -428,7 +428,7 @@ void stcom22_lift_exit(STCOM22_WORK *wp)
 {
     STCOM22_ENTRY *entry;
 
-    entry      = &D_800C3558;
+    entry      = &Room_entry;
     D_800C356C = 1;
     Sound_call2(0x179, &wp->pos_38);
     if (Game_work.value_50 == 0xE)

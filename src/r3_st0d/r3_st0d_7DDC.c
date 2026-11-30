@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st0d.h"
 
-void func_80107DDC(ST0D_VILLAGER *wp)
+// A villager (EM slot): turns to the player and talks when spoken to; solid, with a shadow.
+void st0d_villager_move(ST0D_VILLAGER *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -9,11 +10,11 @@ void func_80107DDC(ST0D_VILLAGER *wp)
     wp->anim_prev_AD        = wp->anim_AC;
     if (wp->routine_0 == 0)
     {
-        func_80107EF8(wp, &wp->talk);
+        st0d_villager_init(wp, &wp->talk);
     }
     else
     {
-        func_80108040(wp, &wp->talk);
+        st0d_villager_talk(wp, &wp->talk);
     }
     Solid_set(wp, 1, -1, 0);
     if (wp->flags_0 & 2)
@@ -30,7 +31,9 @@ void func_80107DDC(ST0D_VILLAGER *wp)
     }
 }
 
-void func_80107EF8(ST0D_VILLAGER *wp, ST0D_TALK *talk)
+// Routine 0: model, height on the floor, and its talk data by value_D (message, flags and the
+// room to send the player to afterwards).
+void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk)
 {
     wp->flags_0 |= 2;
     if (wp->value_C == 0)
@@ -53,16 +56,19 @@ void func_80107EF8(ST0D_VILLAGER *wp, ST0D_TALK *talk)
     wp->value_B2         = 0;
     wp->anim_AC          = 0;
     wp->anim_prev_AD     = 0xFF;
-    talk->msg_0          = D_8010E428[wp->value_D];
-    talk->flag_on_4      = D_8010E43C[wp->value_D];
-    talk->flag_8         = D_8010E47C[wp->value_D];
+    talk->msg_0          = st0d_villager_msg_tbl[wp->value_D];
+    talk->flag_on_4      = st0d_villager_flag_on_tbl[wp->value_D];
+    talk->flag_8         = st0d_villager_flag_tbl[wp->value_D];
     talk->first_C        = 1;
-    talk->shot_10        = D_8010E468[wp->value_D];
+    talk->dest_10        = st0d_villager_dest_tbl[wp->value_D];
     wp->routine_1        = 0;
     wp->routine_0++;
 }
 
-void func_80108040(ST0D_VILLAGER *wp, ST0D_TALK *talk)
+// Routine 1: when the player talks to it, turns to face them, shows its message, then fades or
+// returns the camera (by value_E), sets its scene flag and, the first time, sends the player to
+// its room (st0d_villager_dest_tbl) and closes; otherwise waits to be spoken to again.
+void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
 {
     STCOM_PL_WORK *pl;
     STCOM_FIXED_VECTOR cam;
@@ -75,22 +81,20 @@ void func_80108040(ST0D_VILLAGER *wp, ST0D_TALK *talk)
             if (pl->target_184 == wp)
             {
                 wp->turn_64 =
-                    STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >>
-                    3;
+                    STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >> 3;
                 pl->target_184 = NULL;
                 pl->flags_0 &= ~2;
                 pl->flags_bd |= 0x80;
                 cam.x = wp->value_180.x;
                 cam.y = wp->value_180.y - 0x20;
                 cam.z = wp->value_180.z;
-                Camera_move_set_pause(&cam, 0x100,
-                                      Calc_degree2(&pl->position, &wp->position) + 0x800,
-                                      D_800A396C);
+                Camera_move_set_pause(
+                    &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
                 wp->routine_1++;
             }
             break;
         case 1:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -196,18 +200,18 @@ void func_80108040(ST0D_VILLAGER *wp, ST0D_TALK *talk)
             }
             if (talk->first_C == 1)
             {
-                if (talk->shot_10 != (ST0D_CAM_SHOT *)0x7FFFFFFF)
+                if (talk->dest_10 != (ST0D_ENTRY_DEST *)0x7FFFFFFF)
                 {
-                    STAGE_CAM_REQ_PTR->mode_C   = talk->shot_10->value_8;
-                    STAGE_CAM_REQ_PTR->value_E  = talk->shot_10->value_9;
-                    STAGE_CAM_REQ_PTR->value_F  = talk->shot_10->value_A;
-                    STAGE_CAM_REQ_PTR->x_0      = talk->shot_10->x_0;
-                    STAGE_CAM_REQ_PTR->y_2      = talk->shot_10->y_2;
-                    STAGE_CAM_REQ_PTR->z_4      = talk->shot_10->z_4;
-                    STAGE_CAM_REQ_PTR->angle_A  = talk->shot_10->value_6;
-                    STAGE_CAM_REQ_PTR->value_11 = 0xFF;
-                    STAGE_CAM_REQ_PTR->value_D  = 0;
-                    STAGE_CAM_REQ_PTR->value_10 = 2;
+                    STAGE_ENTRY_REQ_PTR->mode     = talk->dest_10->mode_8;
+                    STAGE_ENTRY_REQ_PTR->stage    = talk->dest_10->stage_9;
+                    STAGE_ENTRY_REQ_PTR->room     = talk->dest_10->room_A;
+                    STAGE_ENTRY_REQ_PTR->dest_x   = talk->dest_10->x_0;
+                    STAGE_ENTRY_REQ_PTR->dest_y   = talk->dest_10->y_2;
+                    STAGE_ENTRY_REQ_PTR->dest_z   = talk->dest_10->z_4;
+                    STAGE_ENTRY_REQ_PTR->rot      = talk->dest_10->rot_6;
+                    STAGE_ENTRY_REQ_PTR->fade_out = 0xFF;
+                    STAGE_ENTRY_REQ_PTR->flags15  = 0;
+                    STAGE_ENTRY_REQ_PTR->fade_in  = 2;
                 }
                 Close_EM_WORK(wp);
             }

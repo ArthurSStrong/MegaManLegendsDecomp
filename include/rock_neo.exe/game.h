@@ -4,6 +4,7 @@
 #include "common.h"
 #include "system.h"
 #include "player.h"
+#include "room_entry.h"
 
 #define GAME_TIMER_MAX 0xA4CB7F
 
@@ -84,20 +85,6 @@ typedef struct
     GAME_SOUND_SLOT sound_1b8[5];
     uint8 reserved1e0[0x30];
 } GAME_WORK;
-
-typedef struct
-{
-    uint8 reserved00[8];
-    sint16 x, y, z;
-    uint8 reserved0e[4];
-    sint16 angle;
-    sint8 flags14;
-    sint8 flags15;
-    uint8 stage;
-    uint8 room;
-    uint8 fade_in, fade_out;
-    uint8 reserved1a[0xE];
-} GAME_ENTRY_WORK;
 
 // Dispatch records: observed common prefix and each array stride. GAME_WORK_3C0 is Capcom's
 // EM_WORK (Em_work_tbl, Open_EM_WORK/Close_EM_WORK); GAME_WORK_24 is EVE_WORK (Eve_work_tbl).
@@ -224,7 +211,6 @@ extern GAME_WORK_50 *Work_50_cur;
 
 extern GAME_FUNC Game_main_tbl[];
 extern GAME_WORK Game_work;
-extern GAME_ENTRY_WORK D_800C3558;
 extern sint16 Fade_busy;
 extern uint8 Sound_fade_flags;
 extern uint16 D_80098910;
@@ -246,7 +232,7 @@ void play_time_count(void);
 void soft_reset_check(void);
 
 void Sound_fade_wait(void);
-void player_entry_set(PL_WORK *wp, GAME_ENTRY_WORK *entry, sint32 reset);
+void player_entry_set(PL_WORK *wp, ROOM_ENTRY *entry, sint32 reset);
 void Sce_flag_on(sint32 flag);
 #ifdef __wasm32__
 sint32 Sce_stage_load(void);

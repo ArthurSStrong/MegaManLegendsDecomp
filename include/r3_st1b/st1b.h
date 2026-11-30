@@ -160,7 +160,7 @@ typedef struct
     sint32 radius_C;    // D8
 } ST1B_ORBIT;
 
-// A 0x10C-byte slot (Open_SHL_WORK) whose model runs round a circle (func_8010AF9C).
+// A 0x10C-byte slot (Open_SHL_WORK) whose model runs round a circle (st1b_orbit_move).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -202,23 +202,23 @@ typedef struct
     sint32 rot_48;          // 48
 } ST1B_CAM;
 
-// The camera request at D_800C3558 (D_800C3560..D_800C3571 are also reached through their own
+// The room-entry request Room_entry (D_800C3560..D_800C3571 are also reached through their own
 // symbols).
 typedef struct
 {
     uint8 reserved00[8]; // 00
-    sint16 x_8;          // 08
-    sint16 y_A;          // 0A
-    sint16 z_C;          // 0C
+    sint16 dest_x;       // 08
+    sint16 dest_y;       // 0A
+    sint16 dest_z;       // 0C
     uint8 reserved0E[4]; // 0E
-    sint16 value_12;     // 12
-    sint8 state_14;      // 14
-    uint8 value_15;      // 15
-    uint8 mode_16;       // 16
-    uint8 value_17;      // 17
-    uint8 value_18;      // 18
-    uint8 value_19;      // 19
-} ST1B_CAMERA;
+    sint16 rot;          // 12
+    sint8 mode;          // 14
+    uint8 flags15;       // 15
+    uint8 stage;         // 16
+    uint8 room;          // 17
+    uint8 fade_in;       // 18
+    uint8 fade_out;      // 19
+} ST1B_ENTRY;
 
 // Game_work fields func_801021BC updates when the stage ends (play time at +0xC, its copy at
 // +0x14, a saturating count at +0x18).
@@ -504,7 +504,7 @@ void func_8010116C(STAGE_ROOM *wp);
 void func_801011B8(STAGE_ROOM *wp);
 void func_80101204(STAGE_ROOM *wp);
 sint32 func_8010155C(void);
-void func_80101C00(STAGE_ROOM_WORK *wp);
+void st1b_event_init(STAGE_ROOM_WORK *wp);
 void func_801090D0(STAGE_OBJ *wp);
 void func_8010218C(STAGE_ROOM *wp);
 void func_801017B0(STAGE_ROOM *wp);
@@ -552,6 +552,6 @@ extern sint32 D_800BC774;
 extern sint32 D_800BC778;
 
 extern ST1B_CAM D_800BC730;
-extern ST1B_CAMERA D_800C3558;
+extern ST1B_ENTRY Room_entry;
 
 #endif

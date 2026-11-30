@@ -1,12 +1,15 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_8011FA80(STAGE_OBJ *wp)
+// A shot (SHL slot) that sprays drifting sparks from its owner: runs its routine
+// (st1a_spark_shot_tbl).
+void st1a_spark_shot_move(STAGE_OBJ *wp)
 {
-    D_80133084[wp->routine_0](wp);
+    st1a_spark_shot_tbl[wp->routine_0](wp);
 }
 
-void func_8011FABC(ST1A_EMITTER *wp)
+// Routine 0: 24 sparks to go, aimed at the player.
+void st1a_spark_shot_init(ST1A_EMITTER *wp)
 {
     wp->routine_0   = 1;
     wp->routine_1   = 0;
@@ -24,7 +27,8 @@ void func_8011FABC(ST1A_EMITTER *wp)
         ratan2(Player_work.position.x - wp->position.x, Player_work.position.z - wp->position.z);
 }
 
-void func_8011FB90(ST1A_EMITTER *wp)
+// Routine 1: opens a spark (effect kind 0x13) a frame at the owner's vec_188 until all 24 are out.
+void st1a_spark_shot_main(ST1A_EMITTER *wp)
 {
     ST1A_VIEW_G *owner;
     STAGE_FX *fx;
@@ -50,7 +54,8 @@ void func_8011FB90(ST1A_EMITTER *wp)
     wp->frame_D++;
 }
 
-void func_8011FC74(STAGE_OBJ *wp)
+// Routine 2: closes once its sparks are gone (each one counts itself out).
+void st1a_spark_shot_end(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_C == 0)
     {

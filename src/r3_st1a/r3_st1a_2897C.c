@@ -1,17 +1,20 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_8012897C(STAGE_OBJ *wp)
+// A drifting spark (effect kind 0x13): runs its variant (st1a_spark_variant_tbl).
+void st1a_spark_move(STAGE_OBJ *wp)
 {
-    D_80138CF8[wp->variant_3](wp);
+    st1a_spark_variant_tbl[wp->variant_3](wp);
 }
 
-void func_801289B8(STAGE_OBJ *wp)
+// Runs its routine (st1a_spark_tbl).
+void st1a_spark_run(STAGE_OBJ *wp)
 {
-    D_80138CFC[wp->routine_0](wp);
+    st1a_spark_tbl[wp->routine_0](wp);
 }
 
-void func_801289F4(ST1A_SPARK *wp)
+// Routine 0: a 0x24-frame translucent sprite with a hit box, starting on a random frame.
+void st1a_spark_init(ST1A_SPARK *wp)
 {
     wp->routine_0    = 1;
     wp->ctl.shade_18 = 0x80;
@@ -31,13 +34,15 @@ void func_801289F4(ST1A_SPARK *wp)
     wp->ctl.origin_10.z = wp->u_1C.spr.z;
     wp->color_18 =
         0x2E000000 | (wp->ctl.shade_18 << 16) | (wp->ctl.shade_18 << 8) | wp->ctl.shade_18;
-    wp->u_1C.spr.u = D_80138CDC[wp->ctl.frame_19].u;
-    wp->u_1C.spr.v = D_80138CDC[wp->ctl.frame_19].v;
+    wp->u_1C.spr.u = st1a_spark_uv_tbl[wp->ctl.frame_19].u;
+    wp->u_1C.spr.v = st1a_spark_uv_tbl[wp->ctl.frame_19].v;
     wp->w_24       = 0x20;
     Set_Atari(&wp->u_1C.pos, 0x20, 0, 0xA000, wp->index_1, &wp->ctl.hit_8, 0x68000010, 0, 0x80);
 }
 
-void func_80128B28(ST1A_SPARK *wp)
+// Routine 1: drifts forward with a wobble, bobs over the floor, grows its hit box and fades out
+// over its last frames; ends when it hits a wall or something, or runs out.
+void st1a_spark_main(ST1A_SPARK *wp)
 {
     ST1A_SPARK_CTL *ctl;
     STCOM_SVECTOR pos;
@@ -55,8 +60,8 @@ void func_80128B28(ST1A_SPARK *wp)
         {
             ctl->frame_19 = 0;
         }
-        wp->u_1C.spr.u = D_80138CDC[ctl->frame_19].u;
-        wp->u_1C.spr.v = D_80138CDC[ctl->frame_19].v;
+        wp->u_1C.spr.u = st1a_spark_uv_tbl[ctl->frame_19].u;
+        wp->u_1C.spr.v = st1a_spark_uv_tbl[ctl->frame_19].v;
         wp->w_24 += 2;
         ctl->wobble_1A++;
         angle = (ctl->angle_0 + ((rsin((ctl->wobble_1A & 0x3F) << 6) << 8) >> 12)) & 0xFFF;
@@ -73,7 +78,7 @@ void func_80128B28(ST1A_SPARK *wp)
             wp->u_1C.pos.y = pos.y;
         }
         Set_Atari(&wp->u_1C.pos, wp->w_24, 0, 0xA000, wp->index_1, &ctl->hit_8, 0x68000010, 0,
-                      0x80);
+                  0x80);
         ctl->hit_8 = 0;
         if (--ctl->timer_6 != 0)
         {
@@ -83,7 +88,8 @@ void func_80128B28(ST1A_SPARK *wp)
     wp->routine_0++;
 }
 
-void func_80128D9C(STAGE_FX *wp)
+// Routine 2: counts itself out of its shot and closes.
+void st1a_spark_end(STAGE_FX *wp)
 {
     STAGE_OBJ50 *owner;
 

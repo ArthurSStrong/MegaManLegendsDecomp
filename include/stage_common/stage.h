@@ -1771,24 +1771,25 @@ typedef struct
     uint16 pad_12A;           // 12A
 } STAGE_PL_PAD;
 
-// ROCK_NEO's camera request at 0x800C3560 (D_800C3560 to D_800C3571) through its literal
-// address: as struct fields its stores stay in order with loads from a table (r3_st1d, r3_st19).
+// ROCK_NEO's room-entry request Room_entry from +8 (0x800C3560; the same fields as ROOM_ENTRY's)
+// through its literal address: as struct fields its stores stay in order with loads from a table
+// (r3_st1d, r3_st19).
 typedef struct
 {
-    sint16 x_0;         // 0
-    sint16 y_2;         // 2
-    sint16 z_4;         // 4
+    sint16 dest_x;      // 0
+    sint16 dest_y;      // 2
+    sint16 dest_z;      // 4
     uint8 reserved6[4]; // 6
-    sint16 angle_A;     // A
-    sint8 mode_C;       // C
-    sint8 value_D;      // D
-    uint8 value_E;      // E
-    uint8 value_F;      // F
-    uint8 value_10;     // 10
-    uint8 value_11;     // 11
-} STAGE_CAM_REQ;
+    sint16 rot;         // A
+    sint8 mode;         // C
+    sint8 flags15;      // D
+    uint8 stage;        // E
+    uint8 room;         // F
+    uint8 fade_in;      // 10
+    uint8 fade_out;     // 11
+} STAGE_ENTRY_REQ;
 
-#define STAGE_CAM_REQ_PTR ((STAGE_CAM_REQ *)0x800C3560)
+#define STAGE_ENTRY_REQ_PTR ((STAGE_ENTRY_REQ *)0x800C3560)
 
 // PsyQ's TILE (a flat rectangle), as the full-screen fades fill it (ST00_TILE in r3_st00, r3_st0a).
 typedef struct

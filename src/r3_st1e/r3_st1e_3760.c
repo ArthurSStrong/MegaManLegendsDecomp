@@ -1,7 +1,9 @@
 #include "common.h"
 #include "st1e.h"
 
-void func_80103760(STAGE_EV *wp)
+// Opens the five texture animations (EVE slots, kind 6, variants 0-4) on the models of
+// st1e_uv_anim_model_tbl (the second set when Game_work.value_50 is not 2), then closes.
+void st1e_uv_anim_open(STAGE_EV *wp)
 {
     STAGE_EV *ep;
     sint32 i;
@@ -19,7 +21,7 @@ void func_80103760(STAGE_EV *wp)
             ep->step_D    = 0;
             ep->timer_C   = 0;
             ep->value_F   = 1;
-            ep->key_1C    = Stage_hed_model_get(D_80105BB8[i + base]);
+            ep->key_1C    = Stage_hed_model_get(st1e_uv_anim_model_tbl[i + base]);
             if (wp->flags_6 & 0x20)
             {
                 ep->flags_6 |= 0x20;
@@ -165,12 +167,14 @@ void func_80103D34(void)
 {
 }
 
-void func_80103D3C(STAGE_EV *wp)
+// A texture animation: the first one opens the five (value_F 0); each then runs its variant's
+// UV step (st1e_uv_anim_tbl).
+void st1e_uv_anim_move(STAGE_EV *wp)
 {
     if (wp->value_F == 0)
     {
-        func_80103760(wp);
+        st1e_uv_anim_open(wp);
         return;
     }
-    D_80105C34[wp->variant_3](wp);
+    st1e_uv_anim_tbl[wp->variant_3](wp);
 }

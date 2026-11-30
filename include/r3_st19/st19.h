@@ -519,10 +519,10 @@ extern sint16 *D_80119E68[];
 extern sint8 *D_8011A308[];
 extern sint8 *D_8011A378[];
 
-extern STAGE_FACE8 D_8011F4B8;
-extern sint8 *D_80118FCC[];
-extern sint8 *D_80119034[];
-void func_80111C08(sint32 index);
+extern STAGE_FACE8 st19_pl_face;
+extern sint8 *st19_pl_mouth_tbl[];
+extern sint8 *st19_pl_eyes_tbl[];
+void st19_pl_face_set(sint32 index);
 // A talking face kept in the stage data, not in a work slot.
 extern STAGE_FACE D_8011F4C8;
 extern sint8 *D_801196B0[];
@@ -557,7 +557,7 @@ void func_80114FC4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
 extern uint8 D_80118370[][2];
 
-void func_80111C6C(STAGE_PL_VIEW *pl);
+void st19_pl_face_update(STAGE_PL_VIEW *pl);
 
 extern uint8 D_801171D0[];
 extern uint8 D_801171D8[][8];
@@ -996,26 +996,27 @@ sint32 Scr_height_check(void *wp);
 uint8 func_80108CAC(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
-void func_80111B1C(sint32 index, uint8 arg1);
+void st19_entry_set(sint32 index, uint8 arg1);
 
-// ROCK_NEO's camera request at 0x800C3560 (D_800C3560 to D_800C3571) through its literal
-// address: GCC then keeps the stores in order with the loads from the stack table.
+// ROCK_NEO's room-entry request Room_entry from +8 (0x800C3560; the same fields as ROOM_ENTRY's)
+// through its literal address: GCC then keeps the stores in order with the loads from the stack
+// table.
 typedef struct
 {
-    sint16 x_0;         // 0
-    sint16 y_2;         // 2
-    sint16 z_4;         // 4
+    sint16 dest_x;      // 0
+    sint16 dest_y;      // 2
+    sint16 dest_z;      // 4
     uint8 reserved6[4]; // 6
-    sint16 angle_A;     // A
-    sint8 mode_C;       // C
-    sint8 value_D;      // D
-    uint8 value_E;      // E
-    uint8 value_F;      // F
-    uint8 value_10;     // 10
-    uint8 value_11;     // 11
-} ST19_CAM_REQ;
+    sint16 rot;         // A
+    sint8 mode;         // C
+    sint8 flags15;      // D
+    uint8 stage;        // E
+    uint8 room;         // F
+    uint8 fade_in;      // 10
+    uint8 fade_out;     // 11
+} ST19_ENTRY_REQ;
 
-#define ST19_CAM_REQ_PTR ((ST19_CAM_REQ *)0x800C3560)
+#define ST19_ENTRY_REQ_PTR ((ST19_ENTRY_REQ *)0x800C3560)
 
 extern ST19_OBJ_FUNC D_801179D8[];
 

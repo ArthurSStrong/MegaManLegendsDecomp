@@ -1,7 +1,9 @@
 #include "common.h"
 #include "st12.h"
 
-void func_80107B44(ST12_ORBITER *wp)
+// A model that circles its spawn point (radius radius_D * 10, speed speed_E, reversed by
+// reverse_F), facing along the circle.
+void st12_orbit_move(ST12_ORBITER *wp)
 {
     STCOM_FIXED_VECTOR scale = {0x200, 0x200, 0x200};
     ST12_ORBIT *orbit;

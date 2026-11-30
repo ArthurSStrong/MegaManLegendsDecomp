@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st1b.h"
 
-void func_8010AF9C(ST1B_ORBITER *wp)
+// Same code as st12_orbit_move.
+void st1b_orbit_move(ST1B_ORBITER *wp)
 {
     STCOM_FIXED_VECTOR scale = {0x200, 0x200, 0x200, 0};
     ST1B_ORBIT *orbit;

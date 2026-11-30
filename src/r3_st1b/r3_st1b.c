@@ -81,10 +81,10 @@ void func_80100378(STAGE_ROOM *wp)
 void func_801004B4(STAGE_ROOM *wp)
 {
     ST1B_CAM *cam;
-    ST1B_CAMERA *req;
+    ST1B_ENTRY *req;
     STAGE_PL_VIEW *pl;
     cam = &D_800BC730;
-    req = &D_800C3558;
+    req = &Room_entry;
     pl  = &STAGE_PL;
     switch (wp->routine_5)
     {
@@ -126,30 +126,30 @@ void func_801004B4(STAGE_ROOM *wp)
         case 3:
             if (!(Moji_flag & 0x8000000))
             {
-                req->state_14 = 1;
-                req->mode_16  = 0x1B;
-                req->value_17 = 7;
-                req->x_8      = 0xC1;
-                req->y_A      = -1;
-                req->value_12 = 0;
-                req->z_C      = -0x101;
-                req->value_15 = 0;
-                req->value_19 = 9;
-                req->value_18 = 1;
+                req->mode     = 1;
+                req->stage    = 0x1B;
+                req->room     = 7;
+                req->dest_x   = 0xC1;
+                req->dest_y   = -1;
+                req->rot      = 0;
+                req->dest_z   = -0x101;
+                req->flags15  = 0;
+                req->fade_out = 9;
+                req->fade_in  = 1;
                 wp->routine_5++;
             }
             break;
         case 4:
-            if (req->state_14 == 2)
+            if (req->mode == 2)
             {
-                req->state_14++;
+                req->mode++;
                 D_800A395C = 1;
                 Camera_reset();
                 wp->routine_5++;
             }
             break;
         case 5:
-            if (req->state_14 == 0)
+            if (req->mode == 0)
             {
                 MojiTaskExec2(0, 0x2D);
                 pl->value_448 = 0;

@@ -2,6 +2,7 @@
 #define ROCK_NEO_CODE_80048620_H
 
 #include "player.h"
+#include "room_entry.h"
 
 // Scratchpad fields used by the collision-map helpers.
 #define CODE486_MAP_X0     (*(uint8 *)0x1F800040)
@@ -141,30 +142,6 @@ extern uint32 D_8008A9D4[];
 extern uint8 D_8008A9F4[];
 // Current room-entry handler (scene.c sees it as a pointer); a one-element array here.
 extern uint32 D_800BC7F0[1];
-// Room-entry request at D_800C3558: where the player left, where to arrive.
-typedef struct
-{
-    union
-    {
-        PL_BYTES8 b8;
-        PL_SHORT_VECTOR v;
-    } from;
-    union
-    {
-        PL_BYTES8 b8;
-        PL_SHORT_VECTOR v;
-    } dest;
-    sint16 rot_from;
-    sint16 rot;
-    sint8 flags14;
-    sint8 flags15;
-    uint8 stage, room;
-    uint8 fade_in, fade_out;
-    uint8 reserved1a[0xE];
-} CODE486_ENTRY;
-// Its size (over 32 bytes) keeps it out of $gp in this -G32 file.
-extern CODE486_ENTRY D_800C3558;
-#define CODE486_ENTRY_H(entry, off) (*(sint16 *)((entry) + (off)))
 extern uint32 D_8008A9E4[];
 void Obj_work_flag_change(sint32 mask, sint32 flags);
 sint32 Player_control_off(PL_WORK *pl);

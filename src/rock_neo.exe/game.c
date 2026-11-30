@@ -64,9 +64,9 @@ void Game_init(GAME_WORK *wp)
 
 void Game_stage_load(GAME_WORK *wp)
 {
-    GAME_ENTRY_WORK *entry;
+    ROOM_ENTRY *entry;
 
-    entry = &D_800C3558;
+    entry = &Room_entry;
     switch ((sint8)wp->routine_1)
     {
         case 0:
@@ -86,7 +86,7 @@ void Game_stage_load(GAME_WORK *wp)
     if (entry->flags15 == 0)
     {
         wp->stage_no = entry->stage;
-        wp->area_no = entry->room;
+        wp->area_no  = entry->room;
         wp->sce_no   = wp->flags_53;
         player_entry_set(&Player_work, entry, 1);
     }
@@ -98,16 +98,16 @@ void Game_stage_load(GAME_WORK *wp)
 
 void Game_room_load(GAME_WORK *wp)
 {
-    GAME_ENTRY_WORK *entry;
+    ROOM_ENTRY *entry;
 
-    entry = &D_800C3558;
+    entry = &Room_entry;
     switch ((sint8)wp->routine_1)
     {
         case 0:
             if (D_800C356D == 0)
             {
                 wp->area_no = D_800C356F;
-                wp->sce_no   = wp->flags_53;
+                wp->sce_no  = wp->flags_53;
                 player_entry_set(&Player_work, entry, 1);
             }
             Sound_fade_wait();
@@ -115,22 +115,22 @@ void Game_room_load(GAME_WORK *wp)
         case 1:
             Camera_init();
             Sce_room_load();
-            entry->flags14 = 0;
-            wp->routine_0  = 3;
-            wp->routine_1  = 0;
+            entry->mode   = 0;
+            wp->routine_0 = 3;
+            wp->routine_1 = 0;
             break;
     }
 }
 
 void Game_play(GAME_WORK *wp)
 {
-    GAME_ENTRY_WORK *entry;
+    ROOM_ENTRY *entry;
     PL_WORK *player;
     GAME_DELTA delta;
 
     Sce_update();
     Message_event_update();
-    entry  = &D_800C3558;
+    entry  = &Room_entry;
     player = &Player_work;
     switch ((sint8)wp->routine_1)
     {
@@ -156,15 +156,15 @@ void Game_play(GAME_WORK *wp)
             fade_wait_next(wp);
             break;
         case 2:
-            if (entry->flags14 != 0)
+            if (entry->mode != 0)
             {
-                if (entry->flags14 == -1)
+                if (entry->mode == -1)
                 {
                     if (Scene_work == 0)
                     {
                         delta.y = 0;
-                        delta.x = entry->x - player->position.x;
-                        delta.z = entry->z - player->position.z;
+                        delta.x = entry->dest.v.x - player->position.x;
+                        delta.z = entry->dest.v.z - player->position.z;
                         D_800A39F0.x += delta.x;
                         D_800A39F4 += delta.y;
                         D_800A39F8 += delta.z;
@@ -177,10 +177,10 @@ void Game_play(GAME_WORK *wp)
                         Work_room_change(0x1FE, NULL);
                     }
                     wp->area_no = entry->room;
-                    wp->sce_no   = wp->flags_53;
+                    wp->sce_no  = wp->flags_53;
                     player_entry_set(player, entry, 0);
                     Sce_room_load();
-                    entry->flags14 = 0;
+                    entry->mode = 0;
                 }
                 else
                 {
@@ -251,11 +251,11 @@ void Game_play(GAME_WORK *wp)
             break;
         case 5:
             game_update();
-            entry->flags14++;
+            entry->mode++;
             wp->routine_1++;
             break;
         case 6:
-            if (entry->flags14 == 3)
+            if (entry->mode == 3)
             {
                 if (wp->stage_no != entry->stage)
                 {
@@ -320,15 +320,15 @@ void game_update(void)
     setaddr(&link->tag, &D_800A4D40[index][0x1000] - 1);
 }
 
-void player_entry_set(PL_WORK *wp, GAME_ENTRY_WORK *entry, sint32 reset)
+void player_entry_set(PL_WORK *wp, ROOM_ENTRY *entry, sint32 reset)
 {
-    wp->position.x = wp->position_prev.x = entry->x;
-    wp->position.y = wp->position_prev.y = entry->y;
-    wp->position.z = wp->position_prev.z = entry->z;
-    wp->position_fixed.x = wp->position_fixed_prev.x = entry->x << 16;
-    wp->position_fixed.y = wp->position_fixed_prev.y = entry->y << 16;
-    wp->position_fixed.z = wp->position_fixed_prev.z = entry->z << 16;
-    wp->rotation.y = wp->rotation_prev.y = entry->angle;
+    wp->position.x = wp->position_prev.x = entry->dest.v.x;
+    wp->position.y = wp->position_prev.y = entry->dest.v.y;
+    wp->position.z = wp->position_prev.z = entry->dest.v.z;
+    wp->position_fixed.x = wp->position_fixed_prev.x = entry->dest.v.x << 16;
+    wp->position_fixed.y = wp->position_fixed_prev.y = entry->dest.v.y << 16;
+    wp->position_fixed.z = wp->position_fixed_prev.z = entry->dest.v.z << 16;
+    wp->rotation.y = wp->rotation_prev.y = entry->rot;
     if (reset)
     {
         wp->value74 = wp->value75 = 0;
@@ -918,7 +918,8 @@ void Em_work_move(void)
 
 void work_5a4_move(void)
 {
-    for (Work_5A4_cur = Work_5A4_tbl; (uint32)Work_5A4_cur < (uint32)&Work_5A4_tbl[4]; Work_5A4_cur++)
+    for (Work_5A4_cur = Work_5A4_tbl; (uint32)Work_5A4_cur < (uint32)&Work_5A4_tbl[4];
+         Work_5A4_cur++)
     {
         if (Work_5A4_cur->flags & Work_5A4_cur->active & 1)
         {
@@ -929,7 +930,8 @@ void work_5a4_move(void)
 
 void pl_shl_work_move(void)
 {
-    for (Shl_work_cur = Pl_shl_work_tbl; (uint32)Shl_work_cur < (uint32)&Pl_shl_work_tbl[16]; Shl_work_cur++)
+    for (Shl_work_cur = Pl_shl_work_tbl; (uint32)Shl_work_cur < (uint32)&Pl_shl_work_tbl[16];
+         Shl_work_cur++)
     {
         if (Shl_work_cur->flags & Shl_work_cur->active & 1)
         {
@@ -940,7 +942,8 @@ void pl_shl_work_move(void)
 
 void shl_work_move(void)
 {
-    for (Shl_work_cur = Shl_work_tbl; (uint32)Shl_work_cur < (uint32)&Shl_work_tbl[32]; Shl_work_cur++)
+    for (Shl_work_cur = Shl_work_tbl; (uint32)Shl_work_cur < (uint32)&Shl_work_tbl[32];
+         Shl_work_cur++)
     {
         if (Shl_work_cur->flags & Shl_work_cur->active & 1)
         {
@@ -958,7 +961,8 @@ void shl_work_move(void)
 
 void effect_stage_move(void)
 {
-    for (Effect_work_cur = Effect_work_tbl; (uint32)Effect_work_cur < (uint32)&Effect_work_tbl[64]; Effect_work_cur++)
+    for (Effect_work_cur = Effect_work_tbl; (uint32)Effect_work_cur < (uint32)&Effect_work_tbl[64];
+         Effect_work_cur++)
     {
         if (Effect_work_cur->flags & Effect_work_cur->active & 1)
         {
@@ -972,7 +976,8 @@ void effect_stage_move(void)
 
 void effect_common_move(void)
 {
-    for (Effect_work_cur = Effect_work_tbl; (uint32)Effect_work_cur < (uint32)&Effect_work_tbl[64]; Effect_work_cur++)
+    for (Effect_work_cur = Effect_work_tbl; (uint32)Effect_work_cur < (uint32)&Effect_work_tbl[64];
+         Effect_work_cur++)
     {
         if (Effect_work_cur->flags & Effect_work_cur->active & 1)
         {
@@ -986,7 +991,8 @@ void effect_common_move(void)
 
 void eve_work_move(void)
 {
-    for (Eve_work_cur = Eve_work_tbl; (uint32)Eve_work_cur < (uint32)&Eve_work_tbl[16]; Eve_work_cur++)
+    for (Eve_work_cur = Eve_work_tbl; (uint32)Eve_work_cur < (uint32)&Eve_work_tbl[16];
+         Eve_work_cur++)
     {
         if (Eve_work_cur->flags & Eve_work_cur->active & 1)
         {

@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st17.h"
 
-void func_8011475C(STAGE_OBJ *wp)
+// Same code as st1e_uv_anim_open.
+void st17_uv_anim_open(STAGE_OBJ *wp)
 {
     STAGE_EV *ep;
     sint32 base;
@@ -19,7 +20,7 @@ void func_8011475C(STAGE_OBJ *wp)
             ep->step_D    = 0;
             ep->timer_C   = 0;
             ep->value_F   = 1;
-            ep->key_1C    = Stage_hed_model_get(D_8011C590[i + base]);
+            ep->key_1C    = Stage_hed_model_get(st17_uv_anim_model_tbl[i + base]);
             if (wp->flags_6 & 0x20)
             {
                 ep->flags_6 |= 0x20;
@@ -165,14 +166,15 @@ void func_80114D30(void)
 {
 }
 
-void func_80114D38(STAGE_OBJ *wp)
+// Same code as st1e_uv_anim_move (value_F read as u_E.b.byte_F).
+void st17_uv_anim_move(STAGE_OBJ *wp)
 {
     if (wp->u_E.b.byte_F == 0)
     {
-        func_8011475C(wp);
+        st17_uv_anim_open(wp);
         return;
     }
-    D_8011C60C[wp->variant_3](wp);
+    st17_uv_anim_tbl[wp->variant_3](wp);
 }
 
 void func_80114D94(STAGE_OBJ *wp)
@@ -1343,7 +1345,7 @@ void func_801170D4(STAGE_ROOM *wp)
             func_80117AA4(0);
             break;
     }
-    func_80117B08((ST17_PL_FACE *)pl);
+    st17_pl_face_update((ST17_PL_FACE *)pl);
 }
 
 void func_80117264(STAGE_ROOM *wp)
@@ -1583,7 +1585,7 @@ void func_801179C0(STAGE_ROOM *wp)
     }
 }
 
-// Sets the room-entry request (D_800C3558): this stage's room `mode`, at the origin.
+// Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void func_80117A40(sint32 unused, uint8 mode)
 {
     D_800C356C = -1;
@@ -1606,7 +1608,8 @@ void func_80117AA4(sint32 index)
     D_80122B68.eyes_C                                           = D_801219BC[index];
 }
 
-void func_80117B08(ST17_PL_FACE *pl)
+// Same code as st19_pl_face_update.
+void st17_pl_face_update(ST17_PL_FACE *pl)
 {
     ST17_FACE2 *face;
 
@@ -1950,7 +1953,7 @@ void func_80118578(STAGE_ROOM *wp)
         wp->child_24->flags_0 &= ~2;
         Sce_slot_open(&D_80121A6C[0]);
         Sce_slot_open(&D_80121A6C[1]);
-        func_8011896C(D_800C3558, 1);
+        func_8011896C(Room_entry, 1);
     }
     else if (wp->frame_10 == 1)
     {
@@ -1989,7 +1992,7 @@ void func_8011865C(STAGE_ROOM *wp)
             Close_EM_WORK(wp->child_30);
             wp->child_2C = NULL;
             wp->child_30 = NULL;
-            func_8011896C(D_800C3558, 3);
+            func_8011896C(Room_entry, 3);
             wp->reserved09[1] |= 0x80;
             Sound_call(0x181, 0, 0);
             Sound_call(0x183, 0, 0);
@@ -2042,7 +2045,7 @@ void func_80118818(STAGE_ROOM *wp)
         child->flags_0 &= ~2;
         Close_WORK_5A4(wp->child_24);
         Sce_slot_open(D_80121A94);
-        func_8011896C(D_800C3558, 2);
+        func_8011896C(Room_entry, 2);
     }
 }
 
@@ -2079,7 +2082,7 @@ void func_8011892C(STAGE_OBJ *wp)
     }
 }
 
-// Sets the room-entry request (D_800C3558): stage 0x17, room `mode`, at the player's position.
+// Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
 void func_8011896C(void *camera, uint8 mode)
 {
     D_800C356F = mode;
@@ -2385,7 +2388,7 @@ void func_801192C4(STAGE_ROOM *wp)
         wp->child_28->flags_0 &= ~2;
         Sce_slot_open(&D_80122010[0]);
         Sce_slot_open(&D_80122010[1]);
-        func_80119838(D_800C3558, 1);
+        func_80119838(Room_entry, 1);
     }
     else if (wp->frame_10 == 1)
     {
@@ -2416,7 +2419,7 @@ void func_80119398(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_30);
         wp->child_2C = NULL;
         wp->child_30 = NULL;
-        func_80119838(D_800C3558, 3);
+        func_80119838(Room_entry, 3);
     }
 }
 

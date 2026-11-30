@@ -77,7 +77,7 @@ extern STAGE_OBJ_FUNC D_801079AC[];
 extern STAGE_OBJ_FUNC D_801079BC[];
 extern STAGE_OBJ_FUNC D_80107AAC[];
 extern STAGE_FX_FUNC D_80107B44[];
-extern ST02_EV_FUNC D_80107EA0[];
+extern ST02_EV_FUNC st02_uv_anim_tbl[];
 extern STAGE_MOUTH *D_801075F0[];
 extern STAGE_MOUTH *D_80107614[];
 extern STAGE_MOUTH *D_8010781C[];
@@ -124,7 +124,7 @@ void func_801032B8(STAGE_OBJ *wp);
 void func_80102C44(STAGE_OBJ *wp);
 void func_80103F08(STAGE_OBJ *wp);
 void func_80104550(STAGE_OBJ *wp);
-void func_80106108(STAGE_EV *wp);
+void st02_uv_anim_open(STAGE_EV *wp);
 
 // Routines of this module (parameter types from their bodies and callers).
 void func_80100950(STAGE_ROOM *wp);
@@ -356,7 +356,7 @@ void func_8010592C(ST02_PIECE *piece);
 extern STAGE_OBJ_FUNC D_801074E4[];
 
 extern STAGE_OBJ_FUNC D_801074F4[];
-extern uint32 D_80107E24[];
+extern uint32 st02_uv_anim_model_tbl[];
 extern STAGE_ANIM D_80107E88[];
 extern STAGE_UVW D_80107AC4[];
 extern STAGE_UVW D_80107AD4[];

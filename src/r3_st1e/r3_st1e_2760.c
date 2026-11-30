@@ -191,27 +191,29 @@ void func_80102DE0(STAGE_OBJ *wp)
     }
 }
 
-void func_80102E4C(ST1E_PANEL *wp)
+// A sign panel (WORK_50): model by variant_3, placed at st1e_panel_pos_tbl[variant_3].
+void st1e_panel_init(ST1E_PANEL *wp)
 {
     STAGE_XYZ *xyz;
 
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->variant_3);
     wp->color_40 = 0x808080;
-    xyz          = &D_801052EC[wp->variant_3];
+    xyz          = &st1e_panel_pos_tbl[wp->variant_3];
     wp->pos_38.x = xyz->x;
     wp->pos_38.y = xyz->y;
     wp->pos_38.z = xyz->z;
     wp->routine_0++;
 }
 
-void func_80102ED8(ST1E_PANEL *wp)
+// Runs a sign panel: a unit matrix scaled to 0x200, and its shadow.
+void st1e_panel_move(ST1E_PANEL *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
     if (wp->routine_0 == 0)
     {
-        func_80102E4C(wp);
+        st1e_panel_init(wp);
     }
     wp->matrix.w[0] = 0x1000;
     wp->matrix.w[2] = 0x1000;
@@ -228,12 +230,14 @@ void func_80102ED8(ST1E_PANEL *wp)
     Pos_Shadow_Trans(&wp->pos_38, 0x32, 0x2AB, 0);
 }
 
-void func_80102F68(STAGE_OBJ *wp)
+// The scrolling text: runs its routine (st1e_text_scroll_tbl).
+void st1e_text_scroll_move(STAGE_OBJ *wp)
 {
-    D_801058DC[wp->routine_0](wp);
+    st1e_text_scroll_tbl[wp->routine_0](wp);
 }
 
-void func_80102FA4(ST1E_SCROLL *wp)
+// Routine 0: starts at the first line.
+void st1e_text_scroll_init(ST1E_SCROLL *wp)
 {
     wp->routine_0 = 1;
     wp->routine_1 = 0;
@@ -249,10 +253,12 @@ void func_80102FA4(ST1E_SCROLL *wp)
 }
 
 #ifdef __wasm32__
-void func_8010320C(uint8 column, uint8 ch, sint16 y);
+void st1e_text_glyph_draw(uint8 column, uint8 ch, sint16 y);
 #endif
 
-void func_80102FD8(ST1E_SCROLL *wp)
+// Routine 1: draws the lines on screen, moving up a pixel a frame (a line every 18 frames,
+// held for its `hold` count), until line 0xA5.
+void st1e_text_scroll_draw(ST1E_SCROLL *wp)
 {
     ST1E_SCROLL_POS *pos;
     sint16 line;
@@ -267,21 +273,21 @@ void func_80102FD8(ST1E_SCROLL *wp)
     while (line >= 0 && y >= -0x11)
     {
         top = y - hold * 18;
-        func_8010320C(0, D_8010563C[line].ch[0], top);
-        func_8010320C(1, D_8010563C[line].ch[1], top);
-        func_8010320C(2, D_8010563C[line].ch[2], top);
-        hold = D_8010563C[line - 1].hold;
+        st1e_text_glyph_draw(0, st1e_text_lines[line].ch[0], top);
+        st1e_text_glyph_draw(1, st1e_text_lines[line].ch[1], top);
+        st1e_text_glyph_draw(2, st1e_text_lines[line].ch[2], top);
+        hold = st1e_text_lines[line - 1].hold;
         line--;
         y = top - 18;
     }
     if (++pos->frame % 18 == 0)
     {
-        if (D_8010563C[pos->line].hold == 0)
+        if (st1e_text_lines[pos->line].hold == 0)
         {
             pos->line++;
             pos->count = 0;
         }
-        else if (++pos->count == D_8010563C[pos->line].hold + 1)
+        else if (++pos->count == st1e_text_lines[pos->line].hold + 1)
         {
             pos->line++;
             pos->count = 0;
@@ -293,7 +299,8 @@ void func_80102FD8(ST1E_SCROLL *wp)
     }
 }
 
-void func_801031D8(STAGE_EFFECT *wp)
+// Routine 2: tells the scene the text is done (Scene_work byte 5) and closes.
+void st1e_text_scroll_end(STAGE_EFFECT *wp)
 {
     STAGE_SCENE_BYTE(5)++;
     Close_EFFECT_WORK(wp);
@@ -301,7 +308,7 @@ void func_801031D8(STAGE_EFFECT *wp)
 
 // Draws one glyph of a three-column text line. Each column writes all of its corner
 // coordinates itself (jump2 merges the copies); xy holds x0 and then y + 0x10.
-void func_8010320C(uint8 column, uint8 ch, sint16 y)
+void st1e_text_glyph_draw(uint8 column, uint8 ch, sint16 y)
 {
     POLY_FT4 *p;
     uint8 u0;
@@ -312,14 +319,14 @@ void func_8010320C(uint8 column, uint8 ch, sint16 y)
 
     if (ch != 0)
     {
-        u0                = D_80105330[ch].u0;
-        v0                = D_80105330[ch].v0;
-        u1                = D_80105330[ch].u1;
+        u0                = st1e_glyph_tbl[ch].u0;
+        v0                = st1e_glyph_tbl[ch].v0;
+        u1                = st1e_glyph_tbl[ch].u1;
         p                 = (*STAGE_PACKET_PTR)++;
         *(u_long *)p      = 0x09000000;
         *(u_long *)&p->r0 = 0x2C808080;
         p->clut           = 0x7C00;
-        p->tpage          = D_80105330[ch].tpage;
+        p->tpage          = st1e_glyph_tbl[ch].tpage;
         p->u0             = u0;
         p->v0             = v0;
         p->u1             = u1;

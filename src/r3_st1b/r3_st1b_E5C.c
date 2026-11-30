@@ -557,7 +557,8 @@ void func_80101B30(STAGE_ROOM *wp)
     }
 }
 
-void func_80101C00(STAGE_ROOM_WORK *wp)
+// Same code as st15_event_init.
+void st1b_event_init(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
@@ -610,7 +611,7 @@ void func_80101CB0(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            func_80101C00((STAGE_ROOM_WORK *)wp);
+            st1b_event_init((STAGE_ROOM_WORK *)wp);
             wp->routine_4++;
             // fall through
         case 4:

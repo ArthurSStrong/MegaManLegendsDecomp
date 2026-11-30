@@ -63,7 +63,7 @@ typedef struct
 #define ST17_ABS(x)    ((x) >= 0 ? (x) : -(x))
 #define ST17_MODEL_TBL ((ST17_MODEL *)0x800BBA90)
 
-extern uint8 D_800C3558[]; // ROCK_NEO's camera work
+extern uint8 Room_entry[]; // ROCK_NEO's room-entry request (ROOM_ENTRY)
 extern STAGE_SCRIPT_ENTRY D_8012123C[];
 extern STAGE_SCRIPT_ENTRY D_80121250[];
 extern STAGE_SCRIPT_ENTRY D_80121278[];
@@ -315,8 +315,8 @@ void func_80112874(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011B0A8[];
 
-extern STAGE_OBJ_FUNC D_8011C60C[];
-void func_80114D38(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st17_uv_anim_tbl[];
+void st17_uv_anim_move(STAGE_OBJ *wp);
 
 void func_801074B8(STAGE_OBJ *wp, STAGE_LIPS *lips);
 void func_80108504(STAGE_OBJ *wp, STAGE_LIPS *lips);
@@ -418,7 +418,7 @@ void func_80100E5C(STAGE_OBJ *wp, ST17_PART88 *part);
 sint32 func_80116900(void);
 // Routines run on a 0x5A4-byte work slot and its extension at +0x3C0.
 typedef void (*ST17_EXT_FUNC)(STAGE_OBJ *wp, void *ext);
-extern ST17_EXT_FUNC D_8011BE00[];
+extern ST17_EXT_FUNC st17_boss_variant_tbl[];
 // STCOM_SPRITE's layout, with the direction the 0x10C-byte objects keep at +0x1C.
 typedef struct
 {
@@ -572,12 +572,12 @@ typedef struct
 // A scratchpad frame counter (stcom08's STCOM08_FRAME).
 #define ST17_FRAME (*(uint16 *)0x1F800002)
 extern sint16 D_800BBCF8[]; // ROCK_NEO's sine table (64 entries)
-extern uint32 D_8011C590[];
+extern uint32 st17_uv_anim_model_tbl[];
 extern STAGE_ANIM D_8011C5B8[];
 extern STAGE_ANIM D_8011C5D4[];
 extern STAGE_ANIM D_8011C5E0[];
 extern STAGE_ANIM D_8011C5F4[];
-void func_8011475C(STAGE_OBJ *wp);
+void st17_uv_anim_open(STAGE_OBJ *wp);
 // Copies of stcom23's and stcom18's routines (the files themselves are not linked here).
 // A grid of 9 rows of 8 cells kept at a work slot's +0x88 (func_80105D04's objects).
 typedef struct
@@ -655,7 +655,7 @@ void func_80118B44(sint32 index);
 void func_80118B7C(sint32 index);
 void func_80118BB4(ST17_PL_FACE *pl);
 void func_80117AA4(sint32 index);
-void func_80117B08(ST17_PL_FACE *pl);
+void st17_pl_face_update(ST17_PL_FACE *pl);
 void func_801114E4(ST17_10C *wp);
 // func_801114E4's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
 typedef struct
@@ -845,7 +845,7 @@ typedef struct
     uint8 reservedD0[0x3C];            // D0
 } ST17_SHOT;
 
-// The boss's record at its 0x5A4-byte work slot's +0x3C0 (func_8010C994 sets it up): twelve
+// The boss's record at its 0x5A4-byte work slot's +0x3C0 (st17_boss_init sets it up): twelve
 // parts, each with its life, its hits this frame and a timer that runs while it is broken.
 typedef struct
 {
@@ -907,14 +907,14 @@ typedef struct
 } ST17_BOSS_DATA;
 
 extern ST17_BOSS_DATA **Work_5A4_param_tbl;
-extern STCOM_SVECTOR D_8011BE40[16];
+extern STCOM_SVECTOR st17_boss_part_pos_tbl[16];
 extern STCOM_SVECTOR D_8011BEC0;
 extern STCOM_SVECTOR D_8011BEC8;
 extern sint8 D_8011BED0[]; // message ids, by part
 
 typedef void (*ST17_BOSS_FUNC)(STAGE_OBJ *wp, ST17_BOSS *ext);
-extern ST17_BOSS_FUNC D_8011BE08[];
-extern ST17_BOSS_FUNC D_8011BE14[];
+extern ST17_BOSS_FUNC st17_boss_tbl[];
+extern ST17_BOSS_FUNC st17_boss_action_tbl[];
 
 // The ribbon a kind-0x12 work slot keeps at +0x88 (func_80101A14, func_80101B58): up to six
 // strands of eight points, each strand following one position.
@@ -950,10 +950,10 @@ typedef struct
 
 STAGE_OBJ *func_80101A14(STAGE_OBJ *owner, uint8 count, STCOM_SVECTOR *pos);
 STAGE_OBJ *func_80101B58(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *pos);
-void func_8010C880(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010C994(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010CC54(STAGE_OBJ *wp, ST17_BOSS *ext);
-void func_8010CE88(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_main(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_fight(STAGE_OBJ *wp, ST17_BOSS *ext);
+void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext);
 void func_8010D04C(STAGE_OBJ *wp, ST17_BOSS *ext);
 void func_8010D2CC(STAGE_OBJ *wp, ST17_BOSS *ext);
 void func_8010D534(STAGE_OBJ *wp, ST17_BOSS *ext);

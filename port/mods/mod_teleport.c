@@ -5,8 +5,8 @@
 // to and where Mega Man appears there, facing which way (tools/teleport_dests.py reads them).
 //
 // A teleport goes through the same path as a door. Leaving a room by a door, Scr_event_check
-// (code_80048620.c) fills the room-entry request D_800C3558 (GAME_ENTRY_WORK: arrival x/y/z,
-// facing, stage, room, fades) with flags14 = 2 and seeks the CD to the next stage's file
+// (code_80048620.c) fills the room-entry request Room_entry (ROOM_ENTRY: arrival x/y/z,
+// facing, stage, room, fades) with mode = 2 and seeks the CD to the next stage's file
 // (Sce_stage_file_seek). The field state, Game_play (Game_main_tbl[3], game.c) in its state 2,
 // sees the request, fades out, and at state 6 reloads: Game_work.routine_0 = 1 (the stage
 // loader) for another stage, 2 for another room of the same stage. The loaders place
@@ -32,7 +32,7 @@
 
 #define FUNC_FIELD    0x800158F0u // void Game_play(GAME_WORK *wp): Game_main_tbl[3]
 #define FUNC_MUSIC    0x8001F6C4u // void Sce_stage_file_seek(void): seek to the exit's stage file
-#define ENTRY         0x800C3558u // D_800C3558, GAME_ENTRY_WORK (include/rock_neo.exe/game.h)
+#define ENTRY         0x800C3558u // Room_entry, ROOM_ENTRY (include/rock_neo.exe/room_entry.h)
 #define SUB_WORK      0x800A38F0u // D_800A38F0, the sub-screen's SUB_WORK (sub_scrn.h)
 #define SCENE_WORK    0x800C4C48u // Scene_work: non-zero during a cutscene
 #define FADE_BUSY     0x80098A72u // Fade_busy: a screen fade is running
@@ -80,7 +80,7 @@ static void field_hook(uint32_t wp)
         POKE8(ENTRY + 0x15, 0);    // flags15
         POKE8(ENTRY + 0x19, 0x15); // fade out
         POKE8(ENTRY + 0x18, 2);    // fade in
-        POKE8(ENTRY + 0x14, 2);    // flags14: a door request
+        POKE8(ENTRY + 0x14, 2);    // mode: a door request
         mods_call(FUNC_MUSIC, 0, 0, 0, 0, 0);
         pending_on = 0;
         port_log("teleport: to stage %02X room %02X at (%d, %d, %d) facing 0x%03X (%s)",

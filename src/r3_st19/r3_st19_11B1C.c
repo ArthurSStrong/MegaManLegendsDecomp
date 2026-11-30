@@ -5,36 +5,38 @@
 void Sce_light_add(sint32 arg);
 #endif
 
-void func_80111B1C(sint32 index, uint8 arg1)
+// Sets the room-entry request: ST19 room `arg1`, walking in at spot `index`, no fades.
+void st19_entry_set(sint32 index, uint8 arg1)
 {
     STCOM_SVECTOR pos[3] = {{0, 0, 0, 0}, {-340, 0, 200, 0x800}, {-3200, 0, -2200, 0x800}};
 
-    ST19_CAM_REQ_PTR->mode_C   = -1;
-    ST19_CAM_REQ_PTR->value_E  = 0x19;
-    ST19_CAM_REQ_PTR->value_F  = arg1;
-    ST19_CAM_REQ_PTR->value_D  = 0;
-    ST19_CAM_REQ_PTR->value_11 = 0xFF;
-    ST19_CAM_REQ_PTR->value_10 = 0xFF;
-    ST19_CAM_REQ_PTR->x_0      = pos[index].x;
-    ST19_CAM_REQ_PTR->y_2      = pos[index].y;
-    ST19_CAM_REQ_PTR->z_4      = pos[index].z;
-    ST19_CAM_REQ_PTR->angle_A  = pos[index].pad;
+    ST19_ENTRY_REQ_PTR->mode     = -1;
+    ST19_ENTRY_REQ_PTR->stage    = 0x19;
+    ST19_ENTRY_REQ_PTR->room     = arg1;
+    ST19_ENTRY_REQ_PTR->flags15  = 0;
+    ST19_ENTRY_REQ_PTR->fade_out = 0xFF;
+    ST19_ENTRY_REQ_PTR->fade_in  = 0xFF;
+    ST19_ENTRY_REQ_PTR->dest_x   = pos[index].x;
+    ST19_ENTRY_REQ_PTR->dest_y   = pos[index].y;
+    ST19_ENTRY_REQ_PTR->dest_z   = pos[index].z;
+    ST19_ENTRY_REQ_PTR->rot      = pos[index].pad;
 }
 
-void func_80111C08(sint32 index)
+// Starts the player's mouth and eye scripts number `index` (st19_pl_mouth_tbl, st19_pl_eyes_tbl).
+void st19_pl_face_set(sint32 index)
 {
-    D_8011F4B8.shape_0 = D_8011F4B8.prev_1 = D_8011F4B8.index_2 = 0;
-    D_8011F4B8.mouth_8                                          = D_80118FCC[index];
-    D_8011F4B8.shape_3 = D_8011F4B8.prev_4 = D_8011F4B8.index_5 = 0;
-    D_8011F4B8.eyes_C                                           = D_80119034[index];
+    st19_pl_face.shape_0 = st19_pl_face.prev_1 = st19_pl_face.index_2 = 0;
+    st19_pl_face.mouth_8                                              = st19_pl_mouth_tbl[index];
+    st19_pl_face.shape_3 = st19_pl_face.prev_4 = st19_pl_face.index_5 = 0;
+    st19_pl_face.eyes_C                                               = st19_pl_eyes_tbl[index];
 }
 
 // Steps the stage face's mouth and eye scripts and shows the shapes on the player.
-void func_80111C6C(STAGE_PL_VIEW *pl)
+void st19_pl_face_update(STAGE_PL_VIEW *pl)
 {
     STAGE_FACE8 *face;
 
-    face = &D_8011F4B8;
+    face = &st19_pl_face;
     switch (face->mouth_8[face->index_2 + 1])
     {
         case 0x7E:

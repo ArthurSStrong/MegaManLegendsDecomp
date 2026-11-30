@@ -849,10 +849,10 @@ sint32 save_image_sum_check(void)
 void Game_work_new(void)
 {
     sint32 flags;
-    MEM_ENTRY *ep;
+    ROOM_ENTRY *ep;
 
     flags                  = Game_work.flags_82;
-    ep                     = &D_800C3558;
+    ep                     = &Room_entry;
     Game_work.value_60     = 0x80;
     Game_work.flags_79     = -1;
     Game_work.flags_7a     = -1;
@@ -892,7 +892,7 @@ void Game_work_new(void)
     {
         D_800C3570 = 0xFF;
     }
-    ep->flag_15 = 1;
+    ep->flags15 = 1;
 }
 
 void Card_screen_init(void)
