@@ -1,7 +1,9 @@
 #include "common.h"
 #include "st09.h"
 
-void func_8010FBB8(STAGE_STCOM15_WORK_4E0 *wp)
+// The puncher of ST00 (st00_puncher_move) in this stage: a large enemy with two arms
+// (st09_puncher_arm_move) that charges, slams the ground and launches its fists.
+void st09_puncher_move(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     wp->anim_prev_AD        = wp->anim_AC;
@@ -10,7 +12,7 @@ void func_8010FBB8(STAGE_STCOM15_WORK_4E0 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_8011E154[wp->routine_0](wp);
+    st09_puncher_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->ctl.flags_0 & 0x10)
     {
@@ -41,7 +43,7 @@ void func_8010FBB8(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_8010FD88(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 life;
@@ -122,7 +124,7 @@ void func_8010FD88(STAGE_STCOM15_WORK_4E0 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80110018(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_main(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -137,9 +139,9 @@ void func_80110018(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80112918(wp);
+        st09_puncher_damage(wp);
     }
-    D_8011E168[wp->routine_1](wp);
+    st09_puncher_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         if (wp->life_6E <= 0)
@@ -188,7 +190,7 @@ void func_80110018(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_801101D4(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_route_main(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -203,9 +205,9 @@ void func_801101D4(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80112918(wp);
+        st09_puncher_damage(wp);
     }
-    D_8011E168[wp->routine_1](wp);
+    st09_puncher_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -249,14 +251,14 @@ void func_801101D4(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_801103D0(ST09_PAIR_OBJ *wp)
+void st09_puncher_close(ST09_PAIR_OBJ *wp)
 {
     Close_WORK_5A4(wp);
     Close_SHL_WORK(wp->child_514);
     Close_SHL_WORK(wp->child_518);
 }
 
-void func_80110410(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_wait(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     ctl = &wp->ctl;
@@ -276,7 +278,7 @@ void func_80110410(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8011047C(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_walk(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -356,7 +358,7 @@ void func_8011047C(STAGE_STCOM15_WORK_4E0 *wp)
 }
 
 // Walks while the player stays in the room's area; runs at the player when close.
-void func_801106F0(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_patrol(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -443,7 +445,7 @@ void func_801106F0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_801109A4(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -522,7 +524,7 @@ void func_801109A4(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80110CA0(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -639,7 +641,7 @@ void func_80110CA0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_801110E8(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_turn(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -673,7 +675,7 @@ void func_801110E8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111218(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_route_turn(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -744,7 +746,7 @@ void func_80111218(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111450(STAGE_OBJ *wp)
+void st09_puncher_turn_around(STAGE_OBJ *wp)
 {
     STAGE_OBJ_HW *hw;
 
@@ -771,7 +773,7 @@ void func_80111450(STAGE_OBJ *wp)
     }
 }
 
-void func_80111508(STAGE_OBJ *wp)
+void st09_puncher_recoil(STAGE_OBJ *wp)
 {
     STAGE_OBJ_HW *hw;
 
@@ -804,7 +806,7 @@ void func_80111508(STAGE_OBJ *wp)
     }
 }
 
-void func_80111650(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_die(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_STCOM15_CTL *ctl;
@@ -934,7 +936,7 @@ void func_80111650(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111B08(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_slam(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1020,7 +1022,7 @@ void func_80111B08(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111DC0(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_route_slam(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1120,7 +1122,7 @@ void func_80111DC0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_801120A8(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_punch(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -1234,7 +1236,7 @@ void func_801120A8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8011243C(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_route_punch(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -1344,7 +1346,7 @@ void func_8011243C(STAGE_STCOM15_WORK_4E0 *wp)
 // Starts a patrol route when the player enters one of its two areas.
 // The state is read into r first; the one-pass loop around pl doubles its weighted references so
 // it takes t0 ahead of the area pointer.
-void func_801127A4(STAGE_STCOM15_WORK_4E0 *wp)
+void st09_puncher_lurk(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -1402,7 +1404,7 @@ void func_801127A4(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-sint32 func_80112918(STAGE_STCOM15_WORK_4E0 *wp)
+sint32 st09_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 damage;

@@ -1542,8 +1542,8 @@ typedef struct
     void *shot_4C;           // 4C
 } STAGE_STCOM15_CTL;
 
-// stcom15's work slot (STCOM15_WORK) with the block at +0x4E0: r3_st09's func_8010FBB8 and r3_st13's
-// func_80111814.
+// stcom15's work slot (STCOM15_WORK) with the block at +0x4E0: r3_st09's st09_puncher_move and
+// r3_st13's func_80111814.
 typedef struct
 {
     uint8 flags_0;                          // 00

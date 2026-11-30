@@ -1,13 +1,14 @@
 #include "common.h"
 #include "st00.h"
 
-void func_801101F8(ST00_OBJ *wp)
+// An arm of st00_puncher_move (SHL kind 0xA): runs its routine (st00_puncher_arm_tbl).
+void st00_puncher_arm_move(ST00_OBJ *wp)
 {
-    D_8011C860[wp->routine_0](wp);
+    st00_puncher_arm_tbl[wp->routine_0](wp);
     wp->value_D0 = 0;
 }
 
-void func_80110244(ST00_FOLLOWER *wp)
+void st00_puncher_arm_init(ST00_FOLLOWER *wp)
 {
     wp->owner_F0 = Obj_id_work(wp->id_C);
     if (!(wp->flags_E & 1))
@@ -35,10 +36,10 @@ void func_80110244(ST00_FOLLOWER *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     wp->color_B4              = 0x808080;
-    func_8011032C(wp);
+    st00_puncher_arm_main(wp);
 }
 
-void func_8011032C(ST00_PART *wp)
+void st00_puncher_arm_main(ST00_PART *wp)
 {
     ST00_PART_CTL *ctl;
 
@@ -68,9 +69,9 @@ void func_8011032C(ST00_PART *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80111634(wp);
+        st00_puncher_arm_damage(wp);
     }
-    D_8011C86C[wp->routine_1](wp);
+    st00_puncher_arm_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         wp->routine_1             = 0;
@@ -116,7 +117,7 @@ void func_8011032C(ST00_PART *wp)
     }
 }
 
-void func_80110834(STAGE_OBJ *wp)
+void st00_puncher_arm_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
@@ -126,7 +127,7 @@ void func_80110854(void)
 }
 
 // wp_pos is set once (unlike fx) so sched1 places it between the two argument moves.
-void func_8011085C(ST00_PART *wp)
+void st00_puncher_arm_fly_off(ST00_PART *wp)
 {
     STCOM_PL_WORK *pl;
     ST00_PART_CTL *ctl;
@@ -204,7 +205,7 @@ void func_8011085C(ST00_PART *wp)
     }
 }
 
-void func_80110BA0(ST00_PART *wp)
+void st00_puncher_arm_drop_off(ST00_PART *wp)
 {
     ST00_PART_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -256,7 +257,7 @@ void func_80110BA0(ST00_PART *wp)
     }
 }
 
-void func_80110D24(ST00_PART *wp)
+void st00_puncher_arm_stretch(ST00_PART *wp)
 {
     ST00_PART_CTL *ctl;
 
@@ -304,7 +305,7 @@ void func_80110D24(ST00_PART *wp)
     ScaleMatrix(&wp->matrix_8C.m, &ctl->scale_38);
 }
 
-void func_80110E58(ST00_PART *wp)
+void st00_puncher_arm_punch(ST00_PART *wp)
 {
     ST00_PART_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -507,7 +508,7 @@ void func_80110E58(ST00_PART *wp)
     }
 }
 
-sint32 func_80111634(ST00_OBJ *wp)
+sint32 st00_puncher_arm_damage(ST00_OBJ *wp)
 {
     sint32 hit;
     sint32 damage;

@@ -300,7 +300,7 @@ typedef struct
 
 typedef void (*ST00_BOX_FUNC)(STAGE_MATRIX_OBJ *wp, ST00_BOX *box);
 
-// A 0x5A4-byte slot holding two other slots at +0x514 and +0x518 (func_80107F00).
+// A 0x5A4-byte slot holding two other slots at +0x514 and +0x518 (st00_puncher_close).
 typedef struct
 {
     uint8 reserved000[0x514]; // 000
@@ -340,7 +340,7 @@ void func_801066B8(STAGE_OBJ *wp);
 
 void func_8010ACE8(STAGE_OBJ *wp);
 
-void func_80110834(STAGE_OBJ *wp);
+void st00_puncher_arm_close(STAGE_OBJ *wp);
 
 void func_80116B5C(STCOM_EFFECT *arg0);
 
@@ -770,8 +770,8 @@ extern sint16 D_8011C146;
 extern sint16 D_8011C148;
 extern sint16 D_8011C14A;
 extern uint16 D_8011C15C[];
-extern sint16 D_8011C168[]; // forward steps (func_80109638)
-extern sint16 D_8011C170[]; // forward steps (func_801098F0)
+extern sint16 D_8011C168[]; // forward steps (st00_puncher_slam)
+extern sint16 D_8011C170[]; // forward steps (st00_puncher_route_slam)
 extern uint8 D_8011C1B4[];
 extern sint16 D_8011C1C0;
 extern sint16 D_8011C1C2;
@@ -822,7 +822,7 @@ extern sint16 D_8012245C;
 extern STAGE_LIP_CUES D_80122470;
 extern STAGE_LIP_CUES D_80122488;
 extern STAGE_LIP_CUES D_801224A0;
-extern STCOM_SVECTOR D_801224C4;      // the player's position, saved (func_8011085C)
+extern STCOM_SVECTOR D_801224C4;      // the player's position, saved (st00_puncher_arm_fly_off)
 extern STCOM_FIXED_VECTOR D_801224CC; // and its 16.16 copy
 
 extern uint32 D_80122640[6][8];
@@ -842,8 +842,8 @@ void func_80113390(ST00_FX *wp);
 
 void func_80112B9C(STAGE_OBJ *wp);
 
-extern ST00_OBJ_FUNC D_8011C860[];
-void func_801101F8(ST00_OBJ *wp);
+extern ST00_OBJ_FUNC st00_puncher_arm_tbl[];
+void st00_puncher_arm_move(ST00_OBJ *wp);
 
 void func_80116D00(STAGE_OBJ *wp);
 
@@ -1161,7 +1161,7 @@ extern ST00_SCALER_FUNC D_8011C94C[];
 
 void func_80112B28(ST00_SCALER *wp);
 
-// The block at +0x4E0 of the object func_80107F40 runs.
+// The block at +0x4E0 of the object st00_puncher_wait runs.
 typedef struct
 {
     uint16 flags_0;      // 0
@@ -1171,7 +1171,7 @@ typedef struct
     uint32 color_14;     // 14: low 24 bits the color
 } ST00_GLOW;
 
-// A 0x3C0-byte slot with an ST00_GLOW at +0x4E0 (func_80107F40).
+// A 0x3C0-byte slot with an ST00_GLOW at +0x4E0 (st00_puncher_wait).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1392,8 +1392,8 @@ void func_80112BDC(ST00_MATRIX_OBJ *wp);
 void func_801182C0(STAGE_FX *wp);
 extern STAGE_STCOM15_FUNC_348 D_8011BF2C[];
 void func_80104864(STAGE_STCOM15_WORK_348 *wp);
-extern STAGE_STCOM15_FUNC_4E0 D_8011C054[];
-void func_801076E8(STAGE_STCOM15_WORK_4E0 *wp);
+extern STAGE_STCOM15_FUNC_4E0 st00_puncher_tbl[];
+void st00_puncher_move(STAGE_STCOM15_WORK_4E0 *wp);
 extern STAGE_STCOM15_FUNC_4E0 D_8011C178[];
 void func_8010A68C(STAGE_STCOM15_WORK_4E0 *wp);
 void func_8010AD08(STAGE_STCOM15_WORK_4E0 *wp);
@@ -1599,7 +1599,8 @@ typedef struct
 
 STCOM_MATRIX *MulMatrix0(STCOM_MATRIX *m0, STCOM_MATRIX *m1, STCOM_MATRIX *out);
 
-// A 0x10C-byte slot that follows the model of the object spawned with its id (func_80110244).
+// A 0x10C-byte slot that follows the model of the object spawned with its id
+// (st00_puncher_arm_init).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -1662,7 +1663,7 @@ typedef struct
 
 extern ST00_KIND **Em_param_tbl;
 
-// The boss a part follows (Obj_id_work of the part's parent_C): its joints' positions and
+// The puncher an arm follows (Obj_id_work of the arm's parent_C): its joints' positions and
 // matrices.
 typedef struct
 {
@@ -1673,14 +1674,14 @@ typedef struct
     STAGE_MATRIX joint_240[1];   // 240: by joint
 } ST00_BOSS;
 
-// The block a boss part keeps at +0xBC.
+// The block a puncher arm keeps at +0xBC.
 typedef struct
 {
     uint16 flags_0;              // BC: 1 resets the routine, 2 hittable, 8 registers its hit box,
                                  // 0x10 follows its joint, 0x40 keeps it on the ground
     uint16 random_2;             // BE: rand()
     uint16 timer_4;              // C0
-    uint16 count_6;              // C2: frames, for every other one (func_80110E58)
+    uint16 count_6;              // C2: frames, for every other one (st00_puncher_arm_punch)
     uint8 value_8;               // C4: hit flags
     uint8 reserved9;             // C5
     sint16 timer_A;              // C6
@@ -1693,8 +1694,9 @@ typedef struct
     uint8 reserved48[8];         // 104
 } ST00_PART_CTL;
 
-// A part of the boss (a 0x10C-byte slot): it follows one of the boss's joints (index_D), takes
-// hits, and falls off when the boss breaks.
+// An arm of the puncher (SHL kind 0xA, a 0x10C-byte slot): it follows one of the puncher's joints
+// (index_D), takes hits, stretches for the slam, flies off as a punch and comes back, and
+// falls off when the puncher dies.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1706,7 +1708,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 parent_C;                         // 0C: the boss's id
+    sint8 parent_C;                         // 0C: the puncher's id
     sint8 index_D;                          // 0D: its joint
     uint8 flags_E;                          // 0E: 1 broken, 0x20 flash, 0x40 falls to the left
     uint8 reserved0F;                       // 0F
@@ -1734,7 +1736,7 @@ typedef struct
     ST00_PART_CTL ctl;                      // BC
 } ST00_PART;
 
-void func_80110D24(ST00_PART *wp);
+void st00_puncher_arm_stretch(ST00_PART *wp);
 
 // What the box keeps in its matrix's translation (as STCOM22_CTL): flags, a random value and
 // its hit bits (Set_Atari).
@@ -1944,22 +1946,23 @@ void Pl_life_full(void);
 // Scr_height_check as func_801150CC calls it: the int result compared unnarrowed.
 sint32 func_80048E6C_int(void *wp) __asm__("Scr_height_check");
 
-sint32 func_8010A448(STAGE_STCOM15_WORK_4E0 *wp);
-extern STAGE_STCOM15_FUNC_4E0 D_8011C068[];
+sint32 st00_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp);
+extern STAGE_STCOM15_FUNC_4E0 st00_puncher_action_tbl[];
 void Gauge_close(void *wp);
-void func_80107B48(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_main(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80107D04(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_route_main(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80107FAC(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_walk(STAGE_STCOM15_WORK_4E0 *wp);
 
 sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
                          STCOM_FIXED_VECTOR *target, sint32 target_rot, sint32 target_range);
 extern sint16 D_8011C14C[];
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
-void func_801084D4(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp);
 
-// A leg of a walking route (func_801087D0): the turn while it waits, then the area that ends it.
+// A leg of a walking route (st00_puncher_route_charge): the turn while it waits, then the area
+// that ends it.
 typedef struct
 {
     sint16 turn_0;
@@ -1970,7 +1973,8 @@ typedef struct
     sint16 d_A;
 } ST00_ROUTE;
 
-// stcom15's control block as the walking object uses it (func_801087D0): its route at +0x3E.
+// stcom15's control block as the walking object uses it (st00_puncher_route_charge): its route
+// at +0x3E.
 typedef struct
 {
     uint8 reserved00[0x3E];
@@ -1981,11 +1985,11 @@ typedef struct
 extern ST00_ROUTE D_8011C0C8[];
 extern ST00_ROUTE D_8011C0F8[];
 extern sint16 D_8011C154[];
-void func_801087D0(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80108C18(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_turn(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80108D48(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_puncher_route_turn(STAGE_STCOM15_WORK_4E0 *wp);
 
 // The area records from D_8011C0B4 on: a rectangle on the floor and two halfwords. Routines keep
 // pointers to record fields, so the table is reached through one symbol.
@@ -2084,7 +2088,7 @@ extern ST00_PAL_RANGE D_8011CF38[];
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 
-// stcom15's control block as the paired object uses it (func_8010A448): its two parts at +0x34.
+// stcom15's control block as the puncher uses it (st00_puncher_damage): its two arms at +0x34.
 typedef struct
 {
     uint8 reserved00[0x34];
@@ -2207,7 +2211,7 @@ extern ST00_STCOM19_FUNC D_8011C928[]; // by routine_0 (func_8011216C)
 void ApplyMatrix(STCOM_MATRIX *m, STCOM_SVECTOR *v, STCOM_FIXED_VECTOR *out);
 
 // Four bytes per model part from +0xF8 of a 0x3C0-byte slot; byte 3 is -1 while the part is hidden
-// (func_80109180).
+// (st00_puncher_die).
 typedef struct
 {
     uint8 value_0;      // 0
@@ -2224,15 +2228,16 @@ typedef struct
 
 #define ST00_PART_FLAGS_F8(wp) (((ST00_PARTS_VIEW *)(wp))->part_F8)
 
-extern STCOM_SVECTOR D_801224AC[];      // a scratch rotation, or a saved position (func_8011032C)
+// A scratch rotation, or a saved position (st00_puncher_arm_main).
+extern STCOM_SVECTOR D_801224AC[];
 extern STCOM_FIXED_VECTOR D_801224B4[]; // a scratch scale, or a saved 16.16 position
 
 typedef void (*ST00_PART_FUNC)(ST00_PART *wp);
 
-extern ST00_PART_FUNC D_8011C86C[]; // by routine_1
+extern ST00_PART_FUNC st00_puncher_arm_action_tbl[]; // by routine_1
 
-sint32 func_80111634(ST00_OBJ *wp);
+sint32 st00_puncher_arm_damage(ST00_OBJ *wp);
 
-void func_8011032C(ST00_PART *wp);
+void st00_puncher_arm_main(ST00_PART *wp);
 
 #endif

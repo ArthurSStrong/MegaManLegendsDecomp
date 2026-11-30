@@ -8,7 +8,7 @@
 // From stcom13 (STCOM13_CTL, STCOM13_WORK, STCOM13_FUNC): func_80107CDC is its copy.
 // The block at +0x348 of the work slot.
 // A room area in world units: corner x, z and its width and depth, tested with unsigned
-// differences (func_801106F0). As a struct its loads keep source order.
+// differences (st09_puncher_patrol). As a struct its loads keep source order.
 typedef struct
 {
     sint16 x;
@@ -90,7 +90,7 @@ typedef struct
 typedef void (*ST09_STCOM13_FUNC)(ST09_STCOM13_WORK *wp);
 
 // From r3_st00 (ST00_PAIR_OBJ).
-// A 0x5A4-byte slot holding two other slots at +0x514 and +0x518 (func_801103D0).
+// A 0x5A4-byte slot holding two other slots at +0x514 and +0x518 (st09_puncher_close).
 typedef struct
 {
     uint8 reserved000[0x514]; // 000
@@ -98,7 +98,7 @@ typedef struct
     void *child_518;          // 518
 } ST09_PAIR_OBJ;
 
-// The boss a part follows (Obj_id_work of the part's parent_C): its joints' positions and
+// The puncher an arm follows (Obj_id_work of the arm's parent_C): its joints' positions and
 // matrices.
 typedef struct
 {
@@ -109,14 +109,14 @@ typedef struct
     STAGE_MATRIX joint_240[1];   // 240: by joint
 } ST09_BOSS;
 
-// The block a boss part keeps at +0xBC.
+// The block a puncher arm keeps at +0xBC.
 typedef struct
 {
     uint16 flags_0;              // BC: 1 resets the routine, 2 hittable, 8 registers its hit box,
                                  // 0x10 follows its joint, 0x40 keeps it on the ground
     uint16 random_2;             // BE: rand()
     uint16 timer_4;              // C0
-    uint16 count_6;              // C2: frames, for every other one (func_80115014)
+    uint16 count_6;              // C2: frames, for every other one (st09_puncher_arm_punch)
     uint8 value_8;               // C4: hit flags
     uint8 reserved9;             // C5
     sint16 timer_A;              // C6
@@ -129,8 +129,9 @@ typedef struct
     uint8 reserved48[8];         // 104
 } ST09_PART_CTL;
 
-// A part of the boss (a 0x10C-byte slot): it follows one of the boss's joints (index_D), takes
-// hits, and falls off when the boss breaks.
+// An arm of the puncher (SHL kind 0xA, a 0x10C-byte slot): it follows one of the puncher's joints
+// (index_D), takes hits, stretches for the slam, flies off as a punch and comes back, and
+// falls off when the puncher dies.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -142,7 +143,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 parent_C;                         // 0C: the boss's id
+    sint8 parent_C;                         // 0C: the puncher's id
     sint8 index_D;                          // 0D: its joint
     uint8 flags_E;                          // 0E: 1 broken, 0x20 flash, 0x40 falls to the left
     uint8 reserved0F;                       // 0F
@@ -352,7 +353,8 @@ struct ST09_VIEW
     uint8 reserved524[0x80];  // 524
 };
 
-// A leg of a walking route (func_80110CA0): the turn while it waits, then the area that ends it.
+// A leg of a walking route (st09_puncher_route_charge): the turn while it waits, then the area
+// that ends it.
 typedef struct
 {
     sint16 turn_0;
@@ -363,7 +365,8 @@ typedef struct
     sint16 d_A;
 } ST09_ROUTE;
 
-// stcom15's control block as the walking object uses it (func_80110CA0): its route at +0x3E.
+// stcom15's control block as the walking object uses it (st09_puncher_route_charge): its route
+// at +0x3E.
 typedef struct
 {
     uint8 reserved00[0x3E];
@@ -549,8 +552,8 @@ extern STAGE_ROOM2_FUNC D_8011DD64[];
 extern STAGE_OBJ_FUNC D_8011E3AC[];
 extern STAGE_OBJ_FUNC D_8011E3BC[];
 extern STAGE_FX_FUNC D_8011E4D8[];
-extern ST09_PART_FUNC D_8011E2D8[];
-extern ST09_PART_FUNC D_8011E2E4[];
+extern ST09_PART_FUNC st09_puncher_arm_tbl[];
+extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
 extern ST09_STCOM13_FUNC D_8011DF34[]; // routine_0 handlers (func_80107CDC)
 extern uint32 D_8011DD60;              // the objects still to be ended, one bit per slot
 extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
@@ -589,8 +592,8 @@ extern sint16 D_8011DF6C[];
 extern STAGE_STCOM15_FUNC_348 D_8011DF88[];
 extern uint8 D_8011DFAC[];
 extern uint8 D_8011DFB8[4];
-extern STAGE_STCOM15_FUNC_4E0 D_8011E154[];
-extern STAGE_STCOM15_FUNC_4E0 D_8011E168[];
+extern STAGE_STCOM15_FUNC_4E0 st09_puncher_tbl[];
+extern STAGE_STCOM15_FUNC_4E0 st09_puncher_action_tbl[];
 extern uint8 D_8011E1A4[];
 extern ST09_AREA D_8011E1B4;
 extern ST09_AREA D_8011E1C0;
@@ -613,11 +616,11 @@ extern uint8 D_8011E244[];
 extern sint16 D_8011E246;
 extern sint16 D_8011E248;
 extern sint16 D_8011E24A;
-extern sint16 D_8011E24C[]; // the three dust puffs' offsets (func_801109A4)
-extern sint16 D_8011E254[]; // the three dust puffs' offsets (func_80110CA0)
+extern sint16 D_8011E24C[]; // the three dust puffs' offsets (st09_puncher_charge)
+extern sint16 D_8011E254[]; // the three dust puffs' offsets (st09_puncher_route_charge)
 extern uint16 D_8011E25C[];
-extern sint16 D_8011E268[]; // the three dust puffs' offsets (func_80111B08)
-extern sint16 D_8011E270[]; // the three dust puffs' offsets (func_80111DC0)
+extern sint16 D_8011E268[]; // the three dust puffs' offsets (st09_puncher_slam)
+extern sint16 D_8011E270[]; // the three dust puffs' offsets (st09_puncher_route_slam)
 extern STCOM_SVECTOR D_8011E2F8[];
 extern STCOM_SVECTOR D_8011E3C8[3];
 extern uint8 D_8011E4B0[];
@@ -656,7 +659,7 @@ extern void *D_80164008[];
 void func_8010071C(void);
 void func_8010074C(STAGE_ROOM *wp);
 void st09_stcom36_script_run(void);
-void func_801149F0(STAGE_OBJ *wp);
+void st09_puncher_arm_close(STAGE_OBJ *wp);
 void func_80115BD0(STAGE_OBJ *wp);
 void func_801170B0(STAGE_OBJ *wp);
 void func_8011720C(STAGE_OBJ *wp);
@@ -666,14 +669,14 @@ void func_80105D20(STAGE_OBJ *wp);
 void func_80108098(STAGE_OBJ *wp);
 void func_80108C70(STAGE_OBJ *wp);
 void Close_WORK_5A4(void *wp);
-void func_801143B4(ST09_PART *wp);
-void func_80114400(ST09_PART *wp);
-void func_801144E8(ST09_PART *wp);
-void func_80114A18(ST09_PART *wp);
-void func_80114D5C(ST09_PART *wp);
-void func_80114EE0(ST09_PART *wp);
-void func_80115014(ST09_PART *wp);
-sint32 func_801157F0(ST09_PART *wp);
+void st09_puncher_arm_move(ST09_PART *wp);
+void st09_puncher_arm_init(ST09_PART *wp);
+void st09_puncher_arm_main(ST09_PART *wp);
+void st09_puncher_arm_fly_off(ST09_PART *wp);
+void st09_puncher_arm_drop_off(ST09_PART *wp);
+void st09_puncher_arm_stretch(ST09_PART *wp);
+void st09_puncher_arm_punch(ST09_PART *wp);
+sint32 st09_puncher_arm_damage(ST09_PART *wp);
 void Search_Player_Reset(void *track);
 void func_80101740(ST09_VIEW *wp);
 void func_80107828(ST09_VIEW *wp);
@@ -1005,11 +1008,11 @@ extern uint8 D_8011DF58[];
 void func_80108384(ST09_ACTOR *wp);
 sint32 func_80109BB8(ST09_ACTOR *wp);
 
-void func_80111450(STAGE_OBJ *wp);
+void st09_puncher_turn_around(STAGE_OBJ *wp);
 
-void func_80111508(STAGE_OBJ *wp);
+void st09_puncher_recoil(STAGE_OBJ *wp);
 
-sint32 func_80112918(STAGE_STCOM15_WORK_4E0 *wp);
+sint32 st09_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp);
 sint32 Player_atari_off(void);
 
 // A ROCK_NEO record per kind and variant (Work_5A4_param_tbl): 16 bytes each.
@@ -1024,7 +1027,7 @@ typedef struct
 
 extern ST09_KIND_REC **Work_5A4_param_tbl;
 
-// stcom15's control block as the paired object uses it (func_80112918): its two parts at +0x34.
+// stcom15's control block as the puncher uses it (st09_puncher_damage): its two arms at +0x34.
 typedef struct
 {
     uint8 reserved00[0x34];
@@ -1036,7 +1039,7 @@ void Gauge_close(void *wp);
 
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 
-// The patrol data at D_8011E1C8 (func_801127A4): two routes, then the areas that start them.
+// The patrol data at D_8011E1C8 (st09_puncher_lurk): two routes, then the areas that start them.
 typedef struct
 {
     ST09_ROUTE route_0[4];  // 00: D_8011E1C8
@@ -1064,7 +1067,7 @@ extern uint32 Em_work_used;       // ROCK_NEO: allocation mask of the 0x3C0 slot
 void func_801080B8(ST09_ACTOR *wp);
 
 // A 0x3C0-byte slot seen through its part flags from +0xF8; value_3 is -1 while the part is
-// hidden (func_80111650; r3_st00's ST00_PARTS_VIEW).
+// hidden (st09_puncher_die; r3_st00's ST00_PARTS_VIEW).
 typedef struct
 {
     uint8 reserved00[0xF8];     // 00

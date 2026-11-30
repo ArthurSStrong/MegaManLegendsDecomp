@@ -101,10 +101,10 @@ case "$target" in
                r3_st0b_9CB0) GFLAGS="-G0"; RODATA_ALIGN_END=2 ;;
                # r3_st00_76E8.c: its .rodata starts at 0x8010013C; its later tables sit at 8-byte
                # boundaries in the module, the assembly ones with their own pad words (jtbl_80100210),
-               # but those of func_80109180 to func_80109F6C at 8-byte boundaries within the file
-               # (jtbl_80100154): two of Capcom's files, each aligning its own tables.
+               # but those of st00_puncher_die to st00_puncher_route_punch at 8-byte boundaries
+               # within the file (jtbl_80100154): two of Capcom's files, each aligning its own tables.
                r3_st00_76E8) JT_FILE_OFFSET=4; JT_ASM_COUNT=1
-                             JT_FILE_ALIGN="func_80109180 func_80109638 func_801098F0 func_80109BD8 func_80109F6C" ;;
+                             JT_FILE_ALIGN="st00_puncher_die st00_puncher_slam st00_puncher_route_slam st00_puncher_punch st00_puncher_route_punch" ;;
                # r3_st00_4474.c: func_80105DEC's local initializer sits in .rodata (D_801000CC): -G0.
                r3_st00_4474) GFLAGS="-G0" ;;
                r3_st1a_FDE0) JT_UNALIGNED="func_80113460 func_8011C870 func_8011CE4C func_8011DA38 func_8011DCD8"
