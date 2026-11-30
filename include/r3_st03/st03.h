@@ -150,7 +150,8 @@ typedef struct
 // The control block at +0x348 of ST03_ACTOR.
 typedef struct ST03_ACTOR ST03_ACTOR;
 
-// A 0x10C-byte slot (Open_SHL_WORK) a villager carries above its head and then throws.
+// The bomb (SHL kind 6, a 0x10C-byte Open_SHL_WORK slot) a bomber carries above its head and
+// then throws.
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -454,7 +455,7 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;  // 08
     uint8 limit_9; // 09: damage that knocks it back (ST03_ACTOR_CTL timer_A)
-    uint8 value_A; // 0A: how long it stays down (func_801065F8)
+    uint8 value_A; // 0A: how long it stays down (st03_bomber_leap)
 } ST03_KIND;
 
 // The camera block at 0x800BC730 (ROCK_NEO's SCENE_CAM): position and angles, 16.16.
@@ -675,10 +676,10 @@ extern uint8 D_80116794[];
 extern STAGE_SCRIPT_ENTRY D_801167E8[];
 extern STAGE_ROOM2_FUNC D_80116810[];
 extern STAGE_SLOT_FUNC D_80116860[];
-extern STAGE_STCOM15_FUNC_348 D_80116864[];
-extern STAGE_SLOT_FUNC D_80116870[];
-extern uint8 D_801168BC[];
-extern uint8 D_801168C4[];
+extern STAGE_STCOM15_FUNC_348 st03_bomber_tbl[];
+extern STAGE_SLOT_FUNC st03_bomber_action_tbl[];
+extern uint8 st03_bomber_stay_odds_tbl[];
+extern uint8 st03_bomber_walk_odds_tbl[];
 extern STAGE_SLOT_FUNC D_8011706C[];
 extern uint8 D_80117084[];
 extern uint8 D_80117090[];
@@ -716,7 +717,7 @@ extern STCOM_FIXED_VECTOR D_8011CAB8;
 extern STCOM_FIXED_VECTOR D_8011CAC8;
 extern STCOM_FIXED_VECTOR D_8011CAD8;
 extern ST03_ACTOR *D_8011CB34[5]; // the cutscenes' actors
-extern ST03_ACTOR *D_80138094;    // the slot the villager carries (func_8010758C)
+extern ST03_ACTOR *D_80138094;    // the actor a bomber lifts and tosses (st03_bomber_pop_pass)
 extern ST03_ACTOR *D_801380A0[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -763,7 +764,7 @@ void func_80101D18(STAGE_ROOM *wp);
 void func_80112220(STAGE_OBJ *wp);
 void func_80104328(STAGE_ROOM *wp);
 void func_8010489C(STAGE_ROOM *wp);
-void func_801071E0(uint8 *arg0);
+void st03_bomber_hidden(uint8 *arg0);
 void func_8010B63C(ST03_ACTOR *wp);
 void func_8010C934(STAGE_OBJ *wp);
 void func_8010C954(STAGE_OBJ *wp);
@@ -827,8 +828,8 @@ void func_8010CD68(ST03_ACTOR *wp);
 void func_80112190(STAGE_PROP *wp);
 void func_8011006C(ST03_PROP *wp);
 
-// func_8010D3E4's delay-slot nop, which falls through into func_8010D404: func_80105178 calls this
-// address (registry alias).
+// func_8010D3E4's delay-slot nop, which falls through into func_8010D404: st03_bomber_move calls
+// this address (registry alias).
 void func_8010A788(ST03_ACTOR *wp);
 void func_8010D268(ST03_ACTOR *wp);
 void func_8010D400(ST03_ACTOR *wp);
@@ -837,7 +838,7 @@ void func_8010D404(ST03_ACTOR *wp);
 
 STAGE_OBJ *Obj_id_work(sint32 id); // ROCK_NEO.EXE: the spawned slot with this id (index_1)
 
-void func_80106398(ST03_ACTOR *wp);
+void st03_bomber_spin(ST03_ACTOR *wp);
 
 // Solid_set as this file calls it: with three arguments, a3 left as it is (Capcom's file had
 // no prototype for it).

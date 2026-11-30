@@ -636,7 +636,11 @@ void func_80104FF4(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80105178(STAGE_STCOM15_WORK_348 *wp)
+// An enemy (EM slot) that carries a bomb (SHL kind 6) above its head: it wanders, turns away
+// from the player while unarmed, closes in and throws the bomb or leaps at the player, and can
+// hide in the ground and pop up to throw (actions in st03_bomber_action_tbl). Built like
+// stcom15's enemy (same work slot); in room 5 it runs another object's routine instead.
+void st03_bomber_move(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     if (STCOM_STAGE_ROOM == 5)
@@ -650,7 +654,7 @@ void func_80105178(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_80116864[wp->routine_0](wp);
+    st03_bomber_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -674,7 +678,7 @@ void func_80105178(STAGE_STCOM15_WORK_348 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_80105360(ST03_ACTOR *wp)
+void st03_bomber_init(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint16 life;
@@ -766,16 +770,16 @@ void func_80105360(ST03_ACTOR *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80105694(ST03_ACTOR *wp)
+void st03_bomber_main(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
     ctl = &wp->ctl;
     if (ctl->flags_0 & 4)
     {
-        func_80107978(wp);
+        st03_bomber_damage(wp);
     }
-    D_80116870[wp->routine_1](wp);
+    st03_bomber_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -836,7 +840,7 @@ void func_80105694(ST03_ACTOR *wp)
                 else
                 {
                     wp->routine_1 = 1;
-                    func_80107878(wp);
+                    st03_bomber_walk_choose(wp);
                 }
                 break;
         }
@@ -858,7 +862,7 @@ void func_80105694(ST03_ACTOR *wp)
     }
 }
 
-void func_80105900(ST03_OBJ *wp)
+void st03_bomber_close(ST03_OBJ *wp)
 {
     if (wp->u_C.b.byte_C != 0)
     {
@@ -867,7 +871,7 @@ void func_80105900(ST03_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010593C(ST03_ACTOR *wp)
+void st03_bomber_dying(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     ST03_SPARK *ep;
@@ -957,7 +961,7 @@ void func_8010593C(ST03_ACTOR *wp)
     }
 }
 
-void func_80105BF8(STAGE_ACTOR *wp)
+void st03_bomber_wait(STAGE_ACTOR *wp)
 {
     STAGE_ACTOR_CTL *ctl;
     ctl = &wp->ctl;
@@ -977,7 +981,7 @@ void func_80105BF8(STAGE_ACTOR *wp)
     }
 }
 
-void func_80105C64(ST03_ACTOR *wp)
+void st03_bomber_walk(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1016,7 +1020,7 @@ void func_80105C64(ST03_ACTOR *wp)
     }
 }
 
-void func_80105DC4(ST03_ACTOR *wp)
+void st03_bomber_dash(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1054,7 +1058,7 @@ void func_80105DC4(ST03_ACTOR *wp)
     }
 }
 
-void func_80105F14(ST03_ACTOR *wp)
+void st03_bomber_approach(ST03_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST03_ACTOR_CTL *ctl;
@@ -1130,7 +1134,7 @@ void func_80105F14(ST03_ACTOR *wp)
     }
 }
 
-void func_8010616C(ST03_ACTOR *wp)
+void st03_bomber_chase(ST03_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST03_ACTOR_CTL *ctl;
@@ -1204,7 +1208,7 @@ void func_8010616C(ST03_ACTOR *wp)
     }
 }
 
-void func_80106398(ST03_ACTOR *wp)
+void st03_bomber_spin(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1229,7 +1233,7 @@ void func_80106398(ST03_ACTOR *wp)
     }
 }
 
-void func_8010641C(ST03_ACTOR *wp)
+void st03_bomber_turn(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 turn;
@@ -1263,7 +1267,7 @@ void func_8010641C(ST03_ACTOR *wp)
     }
 }
 
-void func_80106508(ST03_ACTOR *wp)
+void st03_bomber_throw(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1298,7 +1302,7 @@ void func_80106508(ST03_ACTOR *wp)
     }
 }
 
-void func_801065F8(ST03_ACTOR *wp)
+void st03_bomber_leap(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1380,7 +1384,7 @@ void func_801065F8(ST03_ACTOR *wp)
     }
 }
 
-void func_80106880(ST03_ACTOR *wp)
+void st03_bomber_flinch(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1412,7 +1416,7 @@ void func_80106880(ST03_ACTOR *wp)
     }
 }
 
-void func_80106950(ST03_ACTOR *wp)
+void st03_bomber_knock_fwd(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1492,7 +1496,7 @@ void func_80106950(ST03_ACTOR *wp)
     }
 }
 
-void func_80106BBC(ST03_ACTOR *wp)
+void st03_bomber_knock_back(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1582,7 +1586,7 @@ void func_80106BBC(ST03_ACTOR *wp)
     }
 }
 
-void func_80106E54(ST03_ACTOR *wp)
+void st03_bomber_fall(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1682,7 +1686,7 @@ void func_80106E54(ST03_ACTOR *wp)
     }
 }
 
-void func_801070B4(ST03_ACTOR *wp)
+void st03_bomber_idle(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1727,12 +1731,12 @@ void func_801070B4(ST03_ACTOR *wp)
     }
 }
 
-void func_801071E0(uint8 *arg0)
+void st03_bomber_hidden(uint8 *arg0)
 {
     *arg0 &= 0xFD;
 }
 
-void func_801071F4(ST03_ACTOR *wp)
+void st03_bomber_pop(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1782,7 +1786,7 @@ void func_801071F4(ST03_ACTOR *wp)
     }
 }
 
-void func_801072F4(ST03_ACTOR *wp)
+void st03_bomber_pop_throw(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
@@ -1861,7 +1865,7 @@ void func_801072F4(ST03_ACTOR *wp)
     }
 }
 
-void func_8010758C(ST03_ACTOR *wp)
+void st03_bomber_pop_pass(ST03_ACTOR *wp)
 {
     ST03_ACTOR *held;
     ST03_ACTOR_CTL *ctl;
@@ -1936,7 +1940,7 @@ void func_8010758C(ST03_ACTOR *wp)
     }
 }
 
-sint32 func_80107878(ST03_ACTOR *wp)
+sint32 st03_bomber_walk_choose(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     uint8 *tbl;
@@ -1944,10 +1948,10 @@ sint32 func_80107878(ST03_ACTOR *wp)
     sint16 i;
 
     ctl = &wp->ctl;
-    tbl = D_801168C4;
+    tbl = st03_bomber_walk_odds_tbl;
     if (wp->variant_3 & 1)
     {
-        tbl = D_801168BC;
+        tbl = st03_bomber_stay_odds_tbl;
     }
     sum = 0;
     for (i = 0; i < 6; i++)
@@ -1990,7 +1994,7 @@ sint32 func_80107878(ST03_ACTOR *wp)
     return 1;
 }
 
-sint32 func_80107978(ST03_ACTOR *wp)
+sint32 st03_bomber_damage(ST03_ACTOR *wp)
 {
     STCOM_SVECTOR origin = {0, 0, 0, 0};
     ST03_ACTOR_CTL *ctl;

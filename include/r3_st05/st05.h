@@ -359,7 +359,7 @@ typedef struct
 
 typedef void (*ST05_PROP_FUNC)(ST05_PROP *wp);
 
-void func_80109E70(uint8 *arg0);
+void st05_bomber_hidden(uint8 *arg0);
 
 void func_80122E60(uint8 *arg0);
 
@@ -599,8 +599,8 @@ extern uint8 D_80130A24[];
 extern uint8 D_80130A2C[];
 extern uint8 D_80130A34[];
 extern STCOM_SVECTOR D_80130A3C; // func_80106E38's map cell
-extern uint8 D_80130A9C[];
-extern uint8 D_80130AA4[];
+extern uint8 st05_bomber_stay_odds_tbl[];
+extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 D_80130B18[];
 // Where each variant of func_8010BFF8's actor walks to (x, z) and its turn speed (pad).
 extern STCOM_SVECTOR D_80130B24[];
@@ -1439,7 +1439,7 @@ extern STAGE_10C *Mixer_key;
 extern STAGE_OBJ *D_801380A0[]; // each variant's part
 extern STAGE_OBJ *D_801380A4;   // D_801380A0[1]
 
-// D_801380A0 as func_8010A21C reads it: the parts are villagers.
+// D_801380A0 as st05_bomber_pop_pass reads it: the parts are villagers.
 #define ST05_VILLAGERS ((ST05_VILLAGER **)D_801380A0)
 extern ST05_WALKER *D_801380B8[];
 
@@ -1714,8 +1714,8 @@ typedef struct
 } ST05_ACTOR_B;
 
 void stcom01_move(ST05_ACTOR_B *wp);
-extern STAGE_STCOM15_FUNC_348 D_80130A44[];
-void func_80107E08(STAGE_STCOM15_WORK_348 *wp);
+extern STAGE_STCOM15_FUNC_348 st05_bomber_tbl[];
+void st05_bomber_move(STAGE_STCOM15_WORK_348 *wp);
 
 // The block at +0xBC of ST05_PROP_B (STCOM31_CTL's layout).
 typedef struct
@@ -1818,7 +1818,8 @@ typedef struct
 
 void func_80127190(ST05_EVENT *wp);
 
-// A 0x10C-byte slot (Open_SHL_WORK) a villager carries above its head and then throws.
+// The bomb (SHL kind 6, a 0x10C-byte Open_SHL_WORK slot) a bomber carries above its head and
+// then throws.
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -1966,41 +1967,41 @@ struct ST05_SPARK
     uint8 reserved30[0x18]; // 30
 };
 
-void func_801085CC(ST05_VILLAGER *wp);
+void st05_bomber_dying(ST05_VILLAGER *wp);
 
-void func_801088F4(ST05_VILLAGER *wp);
+void st05_bomber_walk(ST05_VILLAGER *wp);
 
-void func_80108A54(ST05_VILLAGER *wp);
+void st05_bomber_dash(ST05_VILLAGER *wp);
 
 sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
                          STCOM_FIXED_VECTOR *target, sint32 target_rot, sint32 target_range);
-void func_80108BA4(ST05_VILLAGER *wp);
+void st05_bomber_approach(ST05_VILLAGER *wp);
 
-void func_80108DFC(ST05_VILLAGER *wp);
+void st05_bomber_chase(ST05_VILLAGER *wp);
 
-void func_80109198(ST05_VILLAGER *wp);
+void st05_bomber_throw(ST05_VILLAGER *wp);
 
-void func_801095E0(ST05_VILLAGER *wp);
+void st05_bomber_knock_fwd(ST05_VILLAGER *wp);
 
-void func_80109D44(ST05_VILLAGER *wp);
+void st05_bomber_idle(ST05_VILLAGER *wp);
 
-void func_80109F84(ST05_VILLAGER *wp);
+void st05_bomber_pop_throw(ST05_VILLAGER *wp);
 
-void func_80109E84(ST05_VILLAGER *wp);
+void st05_bomber_pop(ST05_VILLAGER *wp);
 
-sint32 func_8010A508(ST05_VILLAGER *wp);
+sint32 st05_bomber_walk_choose(ST05_VILLAGER *wp);
 
-sint32 func_8010A608(ST05_VILLAGER *wp);
+sint32 st05_bomber_damage(ST05_VILLAGER *wp);
 
-void func_80109AE4(ST05_VILLAGER *wp);
+void st05_bomber_fall(ST05_VILLAGER *wp);
 
-void func_80108324(ST05_VILLAGER *wp);
+void st05_bomber_main(ST05_VILLAGER *wp);
 
-void func_80107FF0(ST05_VILLAGER *wp);
+void st05_bomber_init(ST05_VILLAGER *wp);
 
-extern STAGE_SLOT_FUNC D_80130A50[];
+extern STAGE_SLOT_FUNC st05_bomber_action_tbl[];
 
-void func_8010A21C(ST05_VILLAGER *wp);
+void st05_bomber_pop_pass(ST05_VILLAGER *wp);
 
 // A face routine of D_80131B9C: the object and its face block at +0x4E0.
 typedef void (*ST05_FACE16_FUNC)(STAGE_OBJ *wp, STAGE_FACE16 *face);

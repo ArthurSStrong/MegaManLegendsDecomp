@@ -1038,7 +1038,11 @@ void func_80107DB4(void)
     Map_obj_model_swap(Scr_cell_get(&pos), 0x80100000);
 }
 
-void func_80107E08(STAGE_STCOM15_WORK_348 *wp)
+// An enemy (EM slot) that carries a bomb (SHL kind 6) above its head: it wanders, turns away
+// from the player while unarmed, closes in and throws the bomb or leaps at the player, and can
+// hide in the ground and pop up to throw (actions in st05_bomber_action_tbl). Built like
+// stcom15's enemy (same work slot); in room 5 it runs another object's routine instead.
+void st05_bomber_move(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     if (STCOM_STAGE_ROOM == 5)
@@ -1052,7 +1056,7 @@ void func_80107E08(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_80130A44[wp->routine_0](wp);
+    st05_bomber_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -1076,7 +1080,7 @@ void func_80107E08(STAGE_STCOM15_WORK_348 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_80107FF0(ST05_VILLAGER *wp)
+void st05_bomber_init(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint16 life;
@@ -1168,16 +1172,16 @@ void func_80107FF0(ST05_VILLAGER *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80108324(ST05_VILLAGER *wp)
+void st05_bomber_main(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
 
     ctl = &wp->ctl;
     if (ctl->flags_0 & 4)
     {
-        func_8010A608(wp);
+        st05_bomber_damage(wp);
     }
-    D_80130A50[wp->routine_1](wp);
+    st05_bomber_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -1238,7 +1242,7 @@ void func_80108324(ST05_VILLAGER *wp)
                 else
                 {
                     wp->routine_1 = 1;
-                    func_8010A508(wp);
+                    st05_bomber_walk_choose(wp);
                 }
                 break;
         }
@@ -1260,7 +1264,7 @@ void func_80108324(ST05_VILLAGER *wp)
     }
 }
 
-void func_80108590(ST05_OBJ *wp)
+void st05_bomber_close(ST05_OBJ *wp)
 {
     if (wp->u_C.b.byte_C != 0)
     {
@@ -1269,7 +1273,7 @@ void func_80108590(ST05_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801085CC(ST05_VILLAGER *wp)
+void st05_bomber_dying(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     ST05_SPARK *ep;
@@ -1359,7 +1363,7 @@ void func_801085CC(ST05_VILLAGER *wp)
     }
 }
 
-void func_80108888(ST05_ACTOR *wp)
+void st05_bomber_wait(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
 
@@ -1380,7 +1384,7 @@ void func_80108888(ST05_ACTOR *wp)
     }
 }
 
-void func_801088F4(ST05_VILLAGER *wp)
+void st05_bomber_walk(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -1419,7 +1423,7 @@ void func_801088F4(ST05_VILLAGER *wp)
     }
 }
 
-void func_80108A54(ST05_VILLAGER *wp)
+void st05_bomber_dash(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -1457,7 +1461,7 @@ void func_80108A54(ST05_VILLAGER *wp)
     }
 }
 
-void func_80108BA4(ST05_VILLAGER *wp)
+void st05_bomber_approach(ST05_VILLAGER *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_VILLAGER_CTL *ctl;
@@ -1533,7 +1537,7 @@ void func_80108BA4(ST05_VILLAGER *wp)
     }
 }
 
-void func_80108DFC(ST05_VILLAGER *wp)
+void st05_bomber_chase(ST05_VILLAGER *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_VILLAGER_CTL *ctl;
@@ -1607,7 +1611,7 @@ void func_80108DFC(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109028(ST05_ACTOR *wp)
+void st05_bomber_spin(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
 
@@ -1632,7 +1636,7 @@ void func_80109028(ST05_ACTOR *wp)
     }
 }
 
-void func_801090AC(ST05_ACTOR *wp)
+void st05_bomber_turn(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
     sint32 turn;
@@ -1666,7 +1670,7 @@ void func_801090AC(ST05_ACTOR *wp)
     }
 }
 
-void func_80109198(ST05_VILLAGER *wp)
+void st05_bomber_throw(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
 
@@ -1701,7 +1705,7 @@ void func_80109198(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109288(ST05_VILLAGER *wp)
+void st05_bomber_leap(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -1785,7 +1789,7 @@ void func_80109288(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109510(ST05_ACTOR *wp)
+void st05_bomber_flinch(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
 
@@ -1817,7 +1821,7 @@ void func_80109510(ST05_ACTOR *wp)
     }
 }
 
-void func_801095E0(ST05_VILLAGER *wp)
+void st05_bomber_knock_fwd(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -1897,7 +1901,7 @@ void func_801095E0(ST05_VILLAGER *wp)
     }
 }
 
-void func_8010984C(ST05_VILLAGER *wp)
+void st05_bomber_knock_back(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -1987,7 +1991,7 @@ void func_8010984C(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109AE4(ST05_VILLAGER *wp)
+void st05_bomber_fall(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     sint32 hit;
@@ -2087,7 +2091,7 @@ void func_80109AE4(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109D44(ST05_VILLAGER *wp)
+void st05_bomber_idle(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
 
@@ -2132,12 +2136,12 @@ void func_80109D44(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109E70(uint8 *arg0)
+void st05_bomber_hidden(uint8 *arg0)
 {
     *arg0 &= 0xFD;
 }
 
-void func_80109E84(ST05_VILLAGER *wp)
+void st05_bomber_pop(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
 
@@ -2187,7 +2191,7 @@ void func_80109E84(ST05_VILLAGER *wp)
     }
 }
 
-void func_80109F84(ST05_VILLAGER *wp)
+void st05_bomber_pop_throw(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
 
@@ -2266,7 +2270,7 @@ void func_80109F84(ST05_VILLAGER *wp)
     }
 }
 
-void func_8010A21C(ST05_VILLAGER *wp)
+void st05_bomber_pop_pass(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER *held;
     ST05_VILLAGER_CTL *ctl;
@@ -2341,7 +2345,7 @@ void func_8010A21C(ST05_VILLAGER *wp)
     }
 }
 
-sint32 func_8010A508(ST05_VILLAGER *wp)
+sint32 st05_bomber_walk_choose(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     uint8 *tbl;
@@ -2349,10 +2353,10 @@ sint32 func_8010A508(ST05_VILLAGER *wp)
     sint16 i;
 
     ctl = &wp->ctl;
-    tbl = D_80130AA4;
+    tbl = st05_bomber_walk_odds_tbl;
     if (wp->variant_3 & 1)
     {
-        tbl = D_80130A9C;
+        tbl = st05_bomber_stay_odds_tbl;
     }
     sum = 0;
     for (i = 0; i < 6; i++)
@@ -2395,7 +2399,7 @@ sint32 func_8010A508(ST05_VILLAGER *wp)
     return 1;
 }
 
-sint32 func_8010A608(ST05_VILLAGER *wp)
+sint32 st05_bomber_damage(ST05_VILLAGER *wp)
 {
     STCOM_SVECTOR origin = {0, 0, 0, 0};
     ST05_VILLAGER_CTL *ctl;

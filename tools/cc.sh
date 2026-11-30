@@ -112,8 +112,8 @@ case "$target" in
                r3_st05_11898) JT_PACKED="em1c_move_main" ;;
                # r3_st0b_166EC.c: func_80118D40's table packs at 4 bytes (jtbl_80100364).
                r3_st0b_166EC) JT_PACKED="func_80118D40" ;;
-               # r3_st03_3CC4.c: a zero word follows func_80106BBC's table (jtbl_801001E8).
-               r3_st03_3CC4) GFLAGS="-G0"; JT_ALIGN=2; JT_PAD_AFTER="func_801065F8 func_80106BBC"; JT_PAD_END=func_80104D04 ;;
+               # r3_st03_3CC4.c: a zero word follows st03_bomber_knock_back's table (jtbl_801001E8).
+               r3_st03_3CC4) GFLAGS="-G0"; JT_ALIGN=2; JT_PAD_AFTER="st03_bomber_leap st03_bomber_knock_back"; JT_PAD_END=func_80104D04 ;;
                r3_st03_A9A8) GFLAGS="-G0"; JT_ALIGN=2 ;;
                # r3_st03_A594.c: a zero word follows func_8010A5D0's table, the file's last
                # (0x80100260).
