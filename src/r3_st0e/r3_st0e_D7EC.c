@@ -1,12 +1,13 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_8010D7EC(ST0E_GLOW *wp)
+// The water drop: same code as st0b_drop_move and its routines, with ST0E's tables.
+void st0e_drop_move(ST0E_GLOW *wp)
 {
     STCOM23_PACKET *packet;
     uint32 uv;
 
-    D_80110BF0[wp->routine_0](wp);
+    st0e_drop_tbl[wp->routine_0](wp);
     if (wp->variant_3 != 0)
     {
         packet          = Billboard_alloc();
@@ -22,7 +23,7 @@ void func_8010D7EC(ST0E_GLOW *wp)
     }
 }
 
-void func_8010D8AC(STAGE_OBJ *wp)
+void st0e_drop_init(STAGE_OBJ *wp)
 {
     if (wp->variant_3 == 0)
     {
@@ -47,7 +48,7 @@ void func_8010D8E4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010D944(ST0E_GLOW *wp)
+void st0e_drop_fly(ST0E_GLOW *wp)
 {
     sint32 gray;
 
@@ -63,11 +64,13 @@ void func_8010D944(ST0E_GLOW *wp)
     wp->z_20.z += wp->vz_2C;
 }
 
-void func_8010D9D8(STAGE_OBJ *wp)
+void st0e_drop_end(STAGE_OBJ *wp)
 {
     Close_EFFECT_WORK(wp);
 }
 
+// Same code as st0b_drops_open, with ST0E's tables. Keeps its default name: stcom22 calls
+// func_8010D9F8 by name in every stage it links into (in r3_st13 and r3_st14 it is mid-function).
 void func_8010D9F8(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos)
 {
     ST0E_GLOW *fx;
@@ -93,14 +96,14 @@ void func_8010D9F8(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
             fx->z_20.z    = pos->z;
             if (textured != 0)
             {
-                spark     = (ST0E_SPARK *)&D_80110BDC[type];
+                spark     = (ST0E_SPARK *)&st0e_drop_tex_tbl[type];
                 fx->uv_34 = spark->tex.uv_8;
                 fx->uv_38 = spark->tex.uv_C;
                 fx->uv_3C = spark->tex.uv_10;
             }
             else
             {
-                spark        = (ST0E_SPARK *)&D_80110B3C[type];
+                spark        = (ST0E_SPARK *)&st0e_drop_flat_tbl[type];
                 fx->mode_14  = spark->flat.mode_8;
                 fx->z_20.b.u = spark->flat.u_C;
                 fx->z_20.b.v = spark->flat.v_D;
@@ -115,8 +118,9 @@ void func_8010D9F8(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
     }
 }
 
-void func_8010DC00(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos, sint32 from,
-                   sint32 to)
+// Same code as st0b_drops_open_arc, with ST0E's tables.
+void st0e_drops_open_arc(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos,
+                         sint32 from, sint32 to)
 {
     ST0E_GLOW *fx;
     ST0E_SPARK *spark;
@@ -141,14 +145,14 @@ void func_8010DC00(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
             fx->z_20.z    = pos->z;
             if (textured != 0)
             {
-                spark     = (ST0E_SPARK *)&D_80110BDC[type];
+                spark     = (ST0E_SPARK *)&st0e_drop_tex_tbl[type];
                 fx->uv_34 = spark->tex.uv_8;
                 fx->uv_38 = spark->tex.uv_C;
                 fx->uv_3C = spark->tex.uv_10;
             }
             else
             {
-                spark        = (ST0E_SPARK *)&D_80110B3C[type];
+                spark        = (ST0E_SPARK *)&st0e_drop_flat_tbl[type];
                 fx->mode_14  = spark->flat.mode_8;
                 fx->z_20.b.u = spark->flat.u_C;
                 fx->z_20.b.v = spark->flat.v_D;

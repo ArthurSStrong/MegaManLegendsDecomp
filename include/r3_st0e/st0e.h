@@ -438,7 +438,7 @@ struct ST0E_PROP
     ST0E_PROP_CTL ctl;      // BC
 };
 
-// A 0x48-byte effect slot drawn as a sprite packet (func_8010D7EC): a glow that drifts and fades.
+// A 0x48-byte effect slot drawn as a sprite packet (st0e_drop_move): a glow that drifts and fades.
 // The motion every spark record starts with (func_8010D9F8): speed, rise, gravity, size.
 typedef struct
 {
@@ -448,7 +448,7 @@ typedef struct
     uint16 size_6;  // 6
 } ST0E_SPARK_HEAD;
 
-// A textured spark record (D_80110BDC).
+// A textured spark record (st0e_drop_tex_tbl).
 typedef struct
 {
     ST0E_SPARK_HEAD head; // 00
@@ -457,7 +457,7 @@ typedef struct
     uint32 uv_10;         // 10
 } ST0E_SPARK_TEX;
 
-// A flat spark record (D_80110B3C).
+// A flat spark record (st0e_drop_flat_tbl).
 typedef struct
 {
     ST0E_SPARK_HEAD head; // 0
@@ -710,9 +710,9 @@ extern uint16 D_80110514[];
 extern uint8 D_80110524[];
 extern uint32 D_80110698[]; // the panel model key (func_8010BFB4)
 extern ST0E_LEVER_FUNC D_801106BC[];
-extern ST0E_SPARK_FLAT D_80110B3C[];
-extern ST0E_SPARK_TEX D_80110BDC[];
-extern ST0E_GLOW_FUNC D_80110BF0[];
+extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];
+extern ST0E_SPARK_TEX st0e_drop_tex_tbl[];
+extern ST0E_GLOW_FUNC st0e_drop_tbl[];
 extern ST0E_TEST_FUNC D_80110C78[]; // whether each box may talk (func_8010E8A0)
 extern ST0E_BOX D_80110C90[];
 extern sint32 D_80110CA8[];
@@ -754,9 +754,9 @@ void func_8010BCA0(STAGE_OBJ *wp);
 void func_8010BE04(STAGE_OBJ *wp);
 void func_8010BF78(STAGE_OBJ *wp);
 void func_8010C694(STAGE_OBJ *wp);
-void func_8010D8AC(STAGE_OBJ *wp);
+void st0e_drop_init(STAGE_OBJ *wp);
 void func_8010D8E4(STAGE_OBJ *wp);
-void func_8010D9D8(STAGE_OBJ *wp);
+void st0e_drop_end(STAGE_OBJ *wp);
 void func_8010E7BC(STAGE_OBJ *wp);
 void func_8010E844(STAGE_OBJ *wp);
 void func_8010E880(STAGE_OBJ *wp);
@@ -804,8 +804,8 @@ void func_8010BD90(ST0E_LEVER *wp);
 sint32 Search_Player(void *track, void *wp);
 
 void func_8010D9F8(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos);
-void func_8010DC00(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos, sint32 from,
-                   sint32 to);
+void st0e_drops_open_arc(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos,
+                         sint32 from, sint32 to);
 void Scr_event_check(void *wp);
 void Ride_clear(void *wp);
 

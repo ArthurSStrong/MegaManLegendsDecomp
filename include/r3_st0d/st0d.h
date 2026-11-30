@@ -89,8 +89,8 @@ typedef struct
 // A signed byte of a STAGE_OBJ that STAGE_OBJ leaves reserved (+0x143 and +0x147: func_80102C00).
 #define ST0D_OBJ_SBYTE(wp, offset) (*((sint8 *)(wp) + (offset)))
 
-// The routines of D_8010DBE0 and D_8010DBF8: a 0x10C-byte prop and the bobbing state its caller
-// passes through (func_80105058).
+// The routines of st0d_scene_boat_tbl and st0d_moored_boat_tbl: a 0x10C-byte prop and the bobbing state its caller
+// passes through (st0d_moored_boat_main).
 typedef void (*ST0D_BOB_FUNC)(STAGE_PROP *wp, uint16 *bob);
 
 // A flame of ST0D_FLAMES: bit 0 of flags_0 lit, frame_1 its animation frame.
@@ -100,8 +100,8 @@ typedef struct
     sint8 frame_1; // 1
 } ST0D_FLAME;
 
-// A 0x48-byte effect slot (Open_EFFECT_WORK) of four flames that follow the slot whose id is in
-// value_C (func_8010B544, func_8010B9B8).
+// A boat's wake (effect kind 0x15, st0d_wake_move): up to six waves (flame_28) that follow the boat
+// whose slot id is in value_C.
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -141,7 +141,7 @@ typedef struct
     union
     {
         sint32 word;
-        uint8 flags;         // bit 0: set by the lift (st0d_lift_main)
+        uint8 flags;         // bit 0: set by the ferry (st0d_ferry_main)
     } u_C;                   // 0C
     sint32 value_10;         // 10
     uint8 reserved14[0x74];  // 14
@@ -157,7 +157,8 @@ typedef void (*ST0D_CELL_FUNC)(ST0D_CELL *cell, sint32 value);
 // From r3_st17 (ST17_GRID6_FUNC).
 typedef void (*ST0D_GRID6_FUNC)(ST0D_GRID6 *grid, ST0D_CELL *cell);
 
-// A slot with sixteen byte pairs at +0x28 (cleared together).
+// A boat's wake (st0d_wake_init) seen with its waves as sixteen byte pairs at +0x28 (cleared
+// together).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -334,7 +335,7 @@ typedef struct
     uint8 reserved361[0x243];               // 361
 } ST0D_MARKER;
 
-// A step of a ST0D_LIFT's path (0xC bytes, st0d_lift_path1, st0d_lift_path0, st0d_lift_steps).
+// A step of a ST0D_FERRY's path (0xC bytes, st0d_ferry_path1, st0d_ferry_path0, st0d_ferry_steps).
 typedef struct
 {
     sint16 flag_0;   // 0: nonzero: jump to (x_2, z_4) first, carrying the player
@@ -342,10 +343,10 @@ typedef struct
     sint16 z_4;      // 4
     sint16 rot_6;    // 6: heading to reach
     sint16 frames_8; // 8
-    sint16 next_A;   // A: -1 stay, 0x80 | n go to st0d_lift_steps[n], else go on
+    sint16 next_A;   // A: -1 stay, 0x80 | n go to st0d_ferry_steps[n], else go on
 } ST0D_PATH_STEP;
 
-// A ST0D_LIFT's path state (+0xCC).
+// A ST0D_FERRY's path state (+0xCC).
 typedef struct
 {
     uint8 reserved00[4];     // 00
@@ -367,7 +368,8 @@ typedef struct
     STCOM_SVECTOR box_38;    // 38
 } ST0D_PATH;
 
-// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (st0d_lift_move).
+// A boat, a 0x10C-byte slot (Open_SHL_WORK) that follows a path on the water carrying the player
+// (st0d_ferry_move), with a wake (st0d_wake_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -399,9 +401,9 @@ typedef struct
     sint32 hit_C4;                          // C4
     sint32 value_C8;                        // C8
     ST0D_PATH path;                         // CC
-} ST0D_LIFT;
+} ST0D_FERRY;
 
-typedef void (*ST0D_LIFT_FUNC)(ST0D_LIFT *wp, ST0D_PATH *path);
+typedef void (*ST0D_FERRY_FUNC)(ST0D_FERRY *wp, ST0D_PATH *path);
 
 // Where a sign or villager sends the player afterwards (st0d_sign_dest_tbl,
 // st0d_villager_dest_tbl): a room-entry request.
@@ -590,9 +592,9 @@ extern sint8 *D_8010D7B8[]; // mouth scripts (func_80103C90)
 extern STAGE_PART_FUNC st0d_smoke_variant_tbl[];
 extern uint8 st0d_smoke_u_tbl[];
 extern STAGE_OBJ_FUNC D_8010E4D4[];
-extern STAGE_OBJ_FUNC D_801124CC[];
-extern STAGE_OBJ_FUNC D_801124D8[];
-extern STAGE_OBJ_FUNC D_801124E4[];
+extern STAGE_OBJ_FUNC st0d_wake_stern_tbl[];
+extern STAGE_OBJ_FUNC st0d_wake_bow_tbl[];
+extern STAGE_OBJ_FUNC st0d_wake_spray_tbl[];
 extern ST0D_TALK_FUNC D_8010D440[];
 extern ST0D_GRID6_FUNC st0d_smoke_puff_tbl[];
 extern ST0D_CELL_FUNC st0d_smoke_draw_tbl[];
@@ -607,16 +609,16 @@ extern uint8 D_8010C7C8;
 extern uint8 D_8010C7B8;
 extern uint8 D_8010C778;
 extern uint8 D_8010C790;
-extern ST0D_10C_FUNC D_8010DBCC[];
+extern ST0D_10C_FUNC st0d_float_variant_tbl[];
 extern ST0D_TALK_FUNC D_8010D5E0[];
-extern STAGE_OBJ_FUNC D_801124C0[];
+extern STAGE_OBJ_FUNC st0d_wake_variant_tbl[];
 extern uint8 D_8010C888[];
 extern uint8 D_8010CF74[];
 extern uint8 D_8010C788[];
 extern sint16 D_800BBCF8[];
 extern uint16 D_800C0C26;
 // Player_work declared as a work slot (not a cast view): GCC relates its field addresses through one
-// base register (st0d_lift_main).
+// base register (st0d_ferry_main).
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
 extern uint8 D_8010C874[];
 extern uint8 D_8010C89C[];
@@ -649,15 +651,15 @@ extern uint8 D_8010D278[];
 extern uint8 D_8010D2C4[];
 extern STAGE_ROOM2_FUNC D_8010D430[];
 extern ST0D_TALK_FUNC D_8010D5D8[];
-extern ST0D_PATH_STEP st0d_lift_steps[];
-extern ST0D_PATH_STEP st0d_lift_path1[];
-extern ST0D_PATH_STEP st0d_lift_path0[];
+extern ST0D_PATH_STEP st0d_ferry_steps[];
+extern ST0D_PATH_STEP st0d_ferry_path1[];
+extern ST0D_PATH_STEP st0d_ferry_path0[];
 extern STCOM_SVECTOR D_8010DC00;
 extern uint16 D_8010DB98;
-extern ST0D_BOB_FUNC D_8010DBE0[];
-extern ST0D_LIFT_FUNC st0d_lift_tbl[];
+extern ST0D_BOB_FUNC st0d_scene_boat_tbl[];
+extern ST0D_FERRY_FUNC st0d_ferry_tbl[];
 extern ST0D_BOB_FUNC st0d_sign_tbl[];
-extern ST0D_BOB_FUNC D_8010DBF8[];
+extern ST0D_BOB_FUNC st0d_moored_boat_tbl[];
 extern sint32 st0d_sign_msg_tbl[];            // messages (0x7FFFFFFF: none)
 extern sint32 st0d_sign_flag_on_tbl[];        // scene flags to set
 extern ST0D_ENTRY_DEST *st0d_sign_dest_tbl[]; // (0x7FFFFFFF: none)
@@ -667,9 +669,9 @@ extern sint32 st0d_villager_msg_tbl[];
 extern sint32 st0d_villager_flag_on_tbl[];
 extern ST0D_ENTRY_DEST *st0d_villager_dest_tbl[];
 extern sint32 st0d_villager_flag_tbl[];
-extern uint32 D_801124A8[]; // flame distances and heights by timer_D (func_8010B08C)
-extern uint32 D_801124B0[];
-extern uint32 D_801124B8[];
+extern uint32 st0d_wake_dist_tbl[]; // flame distances and heights by timer_D (st0d_wake_stern)
+extern uint32 st0d_wake_size_tbl[];
+extern uint32 st0d_wake_height_tbl[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -694,10 +696,10 @@ void func_801036B8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80103C90(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80109BB0(STAGE_OBJ *wp);
 void Close_WORK_50(void *wp);
-void func_8010B010(STAGE_OBJ *wp);
-void func_8010B27C(STAGE_OBJ *wp);
-void func_8010B508(STAGE_OBJ *wp);
-void func_8010B97C(STAGE_OBJ *wp);
+void st0d_wake_stern_move(STAGE_OBJ *wp);
+void st0d_wake_end(STAGE_OBJ *wp);
+void st0d_wake_bow_move(STAGE_OBJ *wp);
+void st0d_wake_spray_move(STAGE_OBJ *wp);
 void func_80102068(STAGE_OBJ *wp);
 void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col);
 void func_80101268(STAGE_OBJ *wp);
@@ -734,11 +736,11 @@ void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob);
 void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob);
 void func_80109714(ST0D_BOBBER *wp, ST0D_BOB *bob);
 sint32 Scr_height_check(void *wp);
-void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
-void func_8010B6E8(ST0D_FLAMES *wp, sint32 angle, sint8 frame);
-void func_8010BB48(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
-void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path);
-void st0d_lift_atari_set(ST0D_LIFT *wp, ST0D_PATH *path);
+void st0d_wake_stern_draw(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
+void st0d_wake_bow_draw(ST0D_FLAMES *wp, sint32 angle, sint8 frame);
+void st0d_wake_spray_draw(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
+void st0d_ferry_step_start(ST0D_FERRY *wp, ST0D_PATH *path);
+void st0d_ferry_atari_set(ST0D_FERRY *wp, ST0D_PATH *path);
 ST0D_GRID_OBJ *st0d_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *origin);
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);

@@ -1957,14 +1957,16 @@ void func_80103CB8(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_D = face->shape_C;
 }
 
-void func_80103D74(STAGE_10C *wp)
+// Same code as st0b_float_move, with ST0D's table.
+void st0d_float_move(STAGE_10C *wp)
 {
-    D_8010DBCC[wp->variant_3](wp, &wp->x_CC);
+    st0d_float_variant_tbl[wp->variant_3](wp, &wp->x_CC);
 }
 
 const STCOM_FIXED_VECTOR D_801000F0 = {0x200, 0x200, 0x200, 0};
 
-void func_80103DB0(STAGE_PROP *wp, uint16 *bob)
+// Same code as st0b_scene_boat_move, with ST0D's table.
+void st0d_scene_boat_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -1972,14 +1974,15 @@ void func_80103DB0(STAGE_PROP *wp, uint16 *bob)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010DBE0[wp->routine_0](wp, bob);
+    st0d_scene_boat_tbl[wp->routine_0](wp, bob);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80103EDC(ST0D_ACTOR *wp, uint16 *bob)
+// Same code as st0b_scene_boat_init.
+void st0d_scene_boat_init(ST0D_ACTOR *wp, uint16 *bob)
 {
     STAGE_FX *fx;
 
@@ -2021,7 +2024,8 @@ void func_80103EDC(ST0D_ACTOR *wp, uint16 *bob)
     wp->routine_0++;
 }
 
-void func_80103FF4(ST0D_ACTOR *wp, uint16 *bob)
+// Same code as st0b_scene_boat_main.
+void st0d_scene_boat_main(ST0D_ACTOR *wp, uint16 *bob)
 {
     STAGE_SCENE_WORK *scene;
 
@@ -2064,9 +2068,9 @@ void func_80103FF4(ST0D_ACTOR *wp, uint16 *bob)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-// A platform (SHL slot) that follows a path of steps, carrying the player: runs its routine
-// (st0d_lift_tbl), then is solid and registers its hit boxes.
-void st0d_lift_move(ST0D_LIFT *wp, ST0D_PATH *path)
+// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its routine
+// (st0d_ferry_tbl), then is solid and registers its hit boxes.
+void st0d_ferry_move(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -2074,19 +2078,19 @@ void st0d_lift_move(ST0D_LIFT *wp, ST0D_PATH *path)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    st0d_lift_tbl[wp->routine_0](wp, &wp->path);
+    st0d_ferry_tbl[wp->routine_0](wp, &wp->path);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
     Solid_set(wp, 1, -1, 0);
-    st0d_lift_atari_set(wp, &wp->path);
+    st0d_ferry_atari_set(wp, &wp->path);
     wp->hit_BC = 0;
     wp->hit_C4 = 0;
 }
 
-// Routine 0: starts on its path (st0d_lift_path1 for variant 1, st0d_lift_path0 otherwise) and
+// Routine 0: starts on its path (st0d_ferry_path1 for variant 1, st0d_ferry_path0 otherwise) and
 // opens its two effects (kind 0x15).
-void st0d_lift_init(ST0D_LIFT *wp, ST0D_PATH *path)
+void st0d_ferry_init(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     STAGE_FX *fx;
     STCOM_SVECTOR *origin[2];
@@ -2103,13 +2107,13 @@ void st0d_lift_init(ST0D_LIFT *wp, ST0D_PATH *path)
     path->rot_20     = wp->rotation.y << 16;
     if (wp->variant_3 == 1)
     {
-        path->step_2C = st0d_lift_path1;
+        path->step_2C = st0d_ferry_path1;
     }
     else
     {
-        path->step_2C = st0d_lift_path0;
+        path->step_2C = st0d_ferry_path0;
     }
-    st0d_lift_step_start(wp, path);
+    st0d_ferry_step_start(wp, path);
     wp->hit_BC   = 0;
     wp->value_C0 = 0;
     wp->hit_C4   = 0;
@@ -2141,8 +2145,8 @@ void st0d_lift_init(ST0D_LIFT *wp, ST0D_PATH *path)
 }
 
 // Routine 1: moves and turns toward the current step; at the end of a step goes to the next (or
-// jumps into st0d_lift_steps), teleporting itself and the player when the step says so.
-void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
+// jumps into st0d_ferry_steps), teleporting itself and the player when the step says so.
+void st0d_ferry_main(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     sint32 dx;
     sint32 dz;
@@ -2162,7 +2166,7 @@ void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
             {
                 if (path->next_C != -1)
                 {
-                    path->step_2C = &st0d_lift_steps[path->next_C & 0x7F];
+                    path->step_2C = &st0d_ferry_steps[path->next_C & 0x7F];
                 }
             }
             else
@@ -2188,7 +2192,7 @@ void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
             Obj_pos_adj_round(&Player_work_obj.position_fixed_prev, &Player_work_obj.position_prev);
             path->step_2C++;
         }
-        st0d_lift_step_start(wp, path);
+        st0d_ferry_step_start(wp, path);
     }
     path->x_10 += path->dx_18;
     wp->velocity.v.x = path->x_10 >> 16;
@@ -2199,14 +2203,14 @@ void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
     Obj_pos_set(wp, wp->velocity.v.x, 0, wp->velocity.v.z);
     if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &D_8010DC00.x) < 0x40U)
     {
-        path->step_2C = st0d_lift_steps;
-        if (st0d_lift_steps[0].flag_0 != 0)
+        path->step_2C = st0d_ferry_steps;
+        if (st0d_ferry_steps[0].flag_0 != 0)
         {
             path->timer_4 = D_8010DB98;
         }
         else
         {
-            st0d_lift_step_start(wp, path);
+            st0d_ferry_step_start(wp, path);
         }
         wp->routine_1++;
     }
@@ -2238,7 +2242,7 @@ void st0d_lift_main(ST0D_LIFT *wp, ST0D_PATH *path)
 }
 
 // Loads the path's current step: its frames, target and the per-frame move and turn.
-void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path)
+void st0d_ferry_step_start(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     ST0D_PATH_STEP *step;
     sint32 turn;
@@ -2264,7 +2268,7 @@ void st0d_lift_step_start(ST0D_LIFT *wp, ST0D_PATH *path)
 }
 
 // Registers its two hit boxes (the deck and 0x280 below).
-void st0d_lift_atari_set(ST0D_LIFT *wp, ST0D_PATH *path)
+void st0d_ferry_atari_set(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     if (wp->flags_0 & 1)
     {

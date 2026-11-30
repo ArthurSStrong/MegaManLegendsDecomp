@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0b.h"
 
-// The lifts' model scale, copied by several routines.
+// The ferries' model scale, copied by several routines.
 const STCOM_FIXED_VECTOR D_80100284 = {0x200, 0x200, 0x200, 0};
 
 void func_801116E0(STAGE_OBJ *wp)
@@ -56,12 +56,16 @@ void func_80111884(ST0B_10C_D *wp)
     }
 }
 
-void func_80111934(STAGE_10C *wp)
+// Something floating on the water (SHL slot): runs its variant (st0b_float_variant_tbl): 0 a boat
+// in a scene, 1 and 2 the ferry, 3 the sign, 4 a moored boat.
+void st0b_float_move(STAGE_10C *wp)
 {
-    D_8011BB84[wp->variant_3](wp, &wp->x_CC);
+    st0b_float_variant_tbl[wp->variant_3](wp, &wp->x_CC);
 }
 
-void func_80111970(ST0B_LIFT *wp, ST0B_PATH *path)
+// Variant 0 of st0b_float_move, a boat in a scene: runs its routine (st0b_scene_boat_tbl), then
+// is solid.
+void st0b_scene_boat_move(ST0B_FERRY *wp, ST0B_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -69,14 +73,15 @@ void func_80111970(ST0B_LIFT *wp, ST0B_PATH *path)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_8011BB98[wp->routine_0](wp, path);
+    st0b_scene_boat_tbl[wp->routine_0](wp, path);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80111A9C(ST0B_ACTOR_B *wp, uint16 *bob)
+// Routine 0: loads its model and opens its stern and bow wakes (st0b_wake_move).
+void st0b_scene_boat_init(ST0B_ACTOR_B *wp, uint16 *bob)
 {
     STAGE_FX *fx;
 
@@ -118,7 +123,9 @@ void func_80111A9C(ST0B_ACTOR_B *wp, uint16 *bob)
     wp->routine_0++;
 }
 
-void func_80111BB4(ST0B_ACTOR_C *wp, uint16 *bob)
+// Routine 1: bobs on the water; once started, speeds up, turns while the scene timer is 0x14 to
+// 0x77, and from 0x78 speeds away.
+void st0b_scene_boat_main(ST0B_ACTOR_C *wp, uint16 *bob)
 {
     STAGE_SCENE_WORK *scene;
 
@@ -161,9 +168,9 @@ void func_80111BB4(ST0B_ACTOR_C *wp, uint16 *bob)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-// A platform (SHL slot) that follows a path of steps, carrying the player: runs its routine
-// (st0b_lift_tbl), then is solid and registers its hit boxes. Like st0d_lift_move.
-void st0b_lift_move(ST0B_LIFT *wp, ST0B_PATH *path)
+// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its routine
+// (st0b_ferry_tbl), then is solid and registers its hit boxes. Like st0d_ferry_move.
+void st0b_ferry_move(ST0B_FERRY *wp, ST0B_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -171,19 +178,19 @@ void st0b_lift_move(ST0B_LIFT *wp, ST0B_PATH *path)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    st0b_lift_tbl[wp->routine_0](wp, &wp->path);
+    st0b_ferry_tbl[wp->routine_0](wp, &wp->path);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
     Solid_set(wp, 1, -1, 0);
-    st0b_lift_atari_set(wp, &wp->path);
+    st0b_ferry_atari_set(wp, &wp->path);
     wp->hit_BC = 0;
     wp->hit_C4 = 0;
 }
 
-// Routine 0: starts on its path (st0b_lift_path1 for variant 1, st0b_lift_path0 otherwise),
+// Routine 0: starts on its path (st0b_ferry_path1 for variant 1, st0b_ferry_path0 otherwise),
 // opens its two effects (kind 0x15) and its grid object.
-void st0b_lift_init(ST0B_LIFT *wp, ST0B_PATH_B *path)
+void st0b_ferry_init(ST0B_FERRY *wp, ST0B_PATH_B *path)
 {
     STAGE_FX *fx;
     STCOM_SVECTOR *origin[2];
@@ -200,13 +207,13 @@ void st0b_lift_init(ST0B_LIFT *wp, ST0B_PATH_B *path)
     path->rot_20     = wp->rotation.y << 16;
     if (wp->variant_3 == 1)
     {
-        path->step_2C = (ST0B_PATH_STEP *)st0b_lift_path1;
+        path->step_2C = (ST0B_PATH_STEP *)st0b_ferry_path1;
     }
     else
     {
-        path->step_2C = (ST0B_PATH_STEP *)st0b_lift_path0;
+        path->step_2C = (ST0B_PATH_STEP *)st0b_ferry_path0;
     }
-    st0b_lift_step_start(wp, path);
+    st0b_ferry_step_start(wp, path);
     wp->hit_BC   = 0;
     wp->value_C0 = 0;
     wp->hit_C4   = 0;
@@ -237,9 +244,9 @@ void st0b_lift_init(ST0B_LIFT *wp, ST0B_PATH_B *path)
     wp->routine_1 = 0;
 }
 
-// Routine 1: moves along its steps like st0d_lift_main; near D_8011BBB8 it switches to
-// st0b_lift_steps, and hits on it take Game_work value_5C down (the grid is flagged at half).
-void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path)
+// Routine 1: moves along its steps like st0d_ferry_main; near D_8011BBB8 it switches to
+// st0b_ferry_steps, and hits on it take Game_work value_5C down (the grid is flagged at half).
+void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
 {
     sint32 dx;
     sint32 dz;
@@ -259,7 +266,7 @@ void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path)
             {
                 if (path->next_C != -1)
                 {
-                    path->step_2C = &st0b_lift_steps[path->next_C & 0x7F];
+                    path->step_2C = &st0b_ferry_steps[path->next_C & 0x7F];
                 }
             }
             else
@@ -285,7 +292,7 @@ void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path)
             Obj_pos_adj_round(&Player_work_obj.position_fixed_prev, &Player_work_obj.position_prev);
             path->step_2C++;
         }
-        st0b_lift_step_start(wp, path);
+        st0b_ferry_step_start(wp, path);
     }
     path->x_10 += path->dx_18;
     wp->velocity.v.x = path->x_10 >> 16;
@@ -296,14 +303,14 @@ void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path)
     Obj_pos_set(wp, wp->velocity.v.x, 0, wp->velocity.v.z);
     if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &D_8011BBB8.x) < 0x40U)
     {
-        path->step_2C = st0b_lift_steps;
-        if (st0b_lift_steps[0].flag_0 != 0)
+        path->step_2C = st0b_ferry_steps;
+        if (st0b_ferry_steps[0].flag_0 != 0)
         {
             path->timer_4 = D_8011BB50;
         }
         else
         {
-            st0b_lift_step_start(wp, path);
+            st0b_ferry_step_start(wp, path);
         }
         wp->routine_1++;
     }
@@ -335,7 +342,7 @@ void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path)
 }
 
 // Loads the path's current step: its frames, target and the per-frame move and turn.
-void st0b_lift_step_start(ST0B_LIFT *wp, ST0B_PATH_B *path)
+void st0b_ferry_step_start(ST0B_FERRY *wp, ST0B_PATH_B *path)
 {
     ST0B_PATH_STEP *step;
     sint32 turn;
@@ -361,7 +368,7 @@ void st0b_lift_step_start(ST0B_LIFT *wp, ST0B_PATH_B *path)
 }
 
 // Registers its two hit boxes (the deck and 0x280 below).
-void st0b_lift_atari_set(ST0B_LIFT *wp, ST0B_PATH_C *path)
+void st0b_ferry_atari_set(ST0B_FERRY *wp, ST0B_PATH_C *path)
 {
     if (wp->flags_0 & 1)
     {
@@ -546,20 +553,22 @@ void st0b_sign_read(ST0B_ACTOR *wp, uint16 *bob)
     }
 }
 
-void func_80112B00(STAGE_PROP *wp, uint16 *bob)
+// Variant 4, a moored boat: runs its routine (st0b_moored_boat_tbl) and builds its matrix.
+void st0b_moored_boat_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
     scale                   = D_80100284;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8011BBB0[wp->routine_0](wp, bob);
+    st0b_moored_boat_tbl[wp->routine_0](wp, bob);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
 }
 
-void func_80112C18(STAGE_OBJ *wp, uint16 *bob)
+// Routine 1: bobs on the water (still while byte_C is set).
+void st0b_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
 {
     if (wp->u_C.b.byte_C == 0)
     {
@@ -704,7 +713,7 @@ void func_8011325C(STAGE_OBJ *wp)
         ep->value_C         = 0;
         ep->sprite.position = wp->position;
     }
-    func_80115068(1, 0, 8, &wp->position);
+    st0b_drops_open(1, 0, 8, &wp->position);
 }
 
 // Draws the trail. (wp->trail_CC + i) gives retail's addu operand order; trail_CC[i] swaps it.

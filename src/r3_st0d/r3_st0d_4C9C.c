@@ -125,20 +125,22 @@ void st0d_sign_read(ST0D_ACTOR *wp, uint16 *bob)
     }
 }
 
-void func_80104F40(STAGE_PROP *wp, uint16 *bob)
+// Same code as st0b_moored_boat_move, with ST0D's table.
+void st0d_moored_boat_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
     scale                   = D_801000F0;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010DBF8[wp->routine_0](wp, bob);
+    st0d_moored_boat_tbl[wp->routine_0](wp, bob);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->position_AC = wp->position;
 }
 
-void func_80105058(STAGE_OBJ *wp, uint16 *bob)
+// Same code as st0b_moored_boat_main.
+void st0d_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
 {
     if (wp->u_C.b.byte_C == 0)
     {

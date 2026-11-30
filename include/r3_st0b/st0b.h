@@ -376,13 +376,13 @@ void func_8010E34C(STAGE_OBJ *wp);
 
 void func_801134D0(STCOM_EFFECT *arg0);
 
-void func_80114B24(STCOM_EFFECT *arg0);
+void st0b_splash_spread_end(STCOM_EFFECT *arg0);
 
-void func_80114E3C(STCOM_EFFECT *arg0);
+void st0b_splash_fade_end(STCOM_EFFECT *arg0);
 
-void func_80115048(STCOM_EFFECT *arg0);
+void st0b_drop_end(STCOM_EFFECT *arg0);
 
-void func_80115760(STCOM_EFFECT *arg0);
+void st0b_wake_end(STCOM_EFFECT *arg0);
 
 void func_80116A68(STAGE_OBJ *wp);
 
@@ -414,7 +414,7 @@ void func_8011349C(STAGE_SPARK *wp);
 extern STAGE_ROOM2_FUNC D_801198A0[];
 void func_80100808(STAGE_ROOM *wp);
 
-void func_80114F1C(STAGE_OBJ *wp);
+void st0b_drop_init(STAGE_OBJ *wp);
 
 extern STAGE_ROOM2_FUNC D_80119D08[];
 void func_80101234(STAGE_ROOM *wp);
@@ -434,17 +434,17 @@ void func_801116E0(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011BC60[];
 void func_801134F0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BD50[];
-void func_801147FC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_splash_tbl[];
+void st0b_splash_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BE54[];
-void func_801154F4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_wake_stern_tbl[];
+void st0b_wake_stern_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BE60[];
-void func_801159EC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_wake_bow_tbl[];
+void st0b_wake_bow_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BE6C[];
-void func_80115E60(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_wake_spray_tbl[];
+void st0b_wake_spray_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011BE94[];
 void func_80116134(STAGE_OBJ *wp);
@@ -582,8 +582,8 @@ extern sint16 D_8011B66A[];
 extern uint16 D_8011B66C[];
 extern sint16 D_8011B66E[];
 extern uint8 D_8011B778[];
-extern uint8 st0b_lift_path1[];
-extern uint8 st0b_lift_path0[];
+extern uint8 st0b_ferry_path1[];
+extern uint8 st0b_ferry_path0[];
 extern uint16 D_8011BB50;
 extern STCOM_SVECTOR D_8011BBB8;
 extern uint8 D_8011BBC0[];
@@ -596,9 +596,9 @@ extern sint16 D_8011BCE8[][4]; // and their growth
 extern sint16 D_8011BD00[];    // variant 0's second size by value_C
 extern sint16 D_8011BD18[][4]; // and its growth
 extern uint8 D_8011BD30[];
-extern sint32 D_8011BE30[];
-extern sint32 D_8011BE38[];
-extern sint32 D_8011BE40[];
+extern sint32 st0b_wake_dist_tbl[];
+extern sint32 st0b_wake_size_tbl[];
+extern sint32 st0b_wake_height_tbl[];
 extern uint8 D_8011BE78[];
 extern uint8 D_8011BE79[];
 extern uint8 D_8011BE84[];
@@ -852,7 +852,8 @@ void func_801041A8(STAGE_OBJ *wp);
 typedef void (*ST0B_10C_FUNC_B)(STAGE_10C *wp, sint32 *part);
 
 // ---- ported declarations
-// A slot with sixteen byte pairs at +0x28 (cleared together).
+// A boat's wake (st0b_wake_init) seen with its waves as sixteen byte pairs at +0x28 (cleared
+// together).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -867,12 +868,12 @@ typedef struct
     uint8 pair_28[16][2];   // 28
 } ST0B_PAIRS;
 
-extern ST0B_10C_FUNC_B D_8011BB84[];
-void func_80111934(STAGE_10C *wp);
+extern ST0B_10C_FUNC_B st0b_float_variant_tbl[];
+void st0b_float_move(STAGE_10C *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
-extern STAGE_OBJ_FUNC D_8011BE48[];
-void func_80115478(STAGE_OBJ *wp);
-void func_80115530(ST0B_PAIRS *wp);
+extern STAGE_OBJ_FUNC st0b_wake_variant_tbl[];
+void st0b_wake_move(STAGE_OBJ *wp);
+void st0b_wake_init(ST0B_PAIRS *wp);
 
 // A view of STAGE_10C with the fields r3_st06's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).
@@ -1169,7 +1170,7 @@ typedef struct
 
 void st0b_sign_init(ST0B_ACTOR *wp, uint16 *bob);
 
-void func_80112C18(STAGE_OBJ *wp, uint16 *bob);
+void st0b_moored_boat_main(STAGE_OBJ *wp, uint16 *bob);
 
 // Player_work as the stage's player routines take it: +0xC is their routine (a signed byte), and
 // +0x428/+0x438 a second position in 16.16 and in halfwords.
@@ -1448,7 +1449,7 @@ typedef struct
     uint8 reserved30C[0xB4];                // 30C
 } ST0B_JOINTED;
 
-// A 0x48-byte effect that grows and fades over routine_2 frames (func_80114DAC).
+// A 0x48-byte effect that grows and fades over routine_2 frames (st0b_splash_fade).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -1466,8 +1467,9 @@ typedef struct
     uint32 color_40;        // 40
 } ST0B_RING;
 
-// A 0x48-byte effect slot drawn with a scale matrix whose translation words hold its growth
-// (func_80114A14, func_80114C94).
+// A water splash (effect kind 0x10, st0b_splash_move) drawn with a scale matrix whose translation
+// words hold its growth
+// (st0b_splash_spread, st0b_splash_column).
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -1497,8 +1499,8 @@ typedef struct
 typedef void (*ST0B_BOB_FUNC)(STAGE_PROP *wp, uint16 *bob);
 
 extern const STCOM_FIXED_VECTOR D_80100284;
-extern ST0B_BOB_FUNC D_8011BBB0[];
-void func_80112B00(STAGE_PROP *wp, uint16 *bob);
+extern ST0B_BOB_FUNC st0b_moored_boat_tbl[];
+void st0b_moored_boat_move(STAGE_PROP *wp, uint16 *bob);
 
 // A 0x50-byte slot (Open_WORK_50) that turns a model about z (func_801185D4; D_8011C42C by
 // variant_3).
@@ -1675,8 +1677,8 @@ typedef struct
 
 void st0b_homing_shot_burst_draw(ST0B_10C_G *wp);
 
-// A 0x48-byte effect slot (Open_EFFECT_WORK) that drifts and fades (func_80114E5C runs it through
-// D_8011BE20; func_80114FB4) and draws itself as a sprite packet.
+// A 0x48-byte effect slot (Open_EFFECT_WORK) that drifts and fades (st0b_drop_move runs it through
+// st0b_drop_tbl; st0b_drop_fly) and draws itself as a sprite packet.
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -1710,9 +1712,9 @@ typedef struct
 
 typedef void (*ST0B_DRIFT_FUNC)(ST0B_DRIFT *wp);
 
-extern ST0B_DRIFT_FUNC D_8011BE20[];
+extern ST0B_DRIFT_FUNC st0b_drop_tbl[];
 
-void func_80114FB4(ST0B_DRIFT *wp);
+void st0b_drop_fly(ST0B_DRIFT *wp);
 
 void func_80101FB4(STAGE_ROOM *wp);
 
@@ -1889,7 +1891,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST0B_ACTOR_B;
 
-void func_80111A9C(ST0B_ACTOR_B *wp, uint16 *bob);
+void st0b_scene_boat_init(ST0B_ACTOR_B *wp, uint16 *bob);
 
 // From r3_st04 (ST04_ACTOR).
 // A 0x3C0-byte work slot as this stage's villagers use it: STAGE_ACTOR with the blocks at +0x348
@@ -1947,7 +1949,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST0B_ACTOR_C;
 
-void func_80111BB4(ST0B_ACTOR_C *wp, uint16 *bob);
+void st0b_scene_boat_main(ST0B_ACTOR_C *wp, uint16 *bob);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct
@@ -1981,7 +1983,7 @@ typedef struct
     sint16 next_A;   // A
 } ST0B_PATH_STEP;
 
-// A ST0B_LIFT's path state (+0xCC).
+// A ST0B_FERRY's path state (+0xCC).
 typedef struct
 {
     uint8 reserved00[4];      // 00
@@ -2003,7 +2005,8 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH;
 
-// A 0x10C-byte slot (Open_SHL_WORK) that follows a path, carrying the player (st0b_lift_move).
+// A boat, a 0x10C-byte slot (Open_SHL_WORK) that follows a path on the water carrying the player
+// (st0b_ferry_move), with a wake (st0b_wake_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -2035,13 +2038,13 @@ typedef struct
     sint32 hit_C4;                          // C4
     sint32 value_C8;                        // C8
     ST0B_PATH path;                         // CC
-} ST0B_LIFT;
+} ST0B_FERRY;
 
-typedef void (*ST0B_LIFT_FUNC)(ST0B_LIFT *wp, ST0B_PATH *path);
+typedef void (*ST0B_FERRY_FUNC)(ST0B_FERRY *wp, ST0B_PATH *path);
 
-extern ST0B_LIFT_FUNC st0b_lift_tbl[];
-extern ST0B_LIFT_FUNC D_8011BB98[];
-void st0b_lift_move(ST0B_LIFT *wp, ST0B_PATH *path);
+extern ST0B_FERRY_FUNC st0b_ferry_tbl[];
+extern ST0B_FERRY_FUNC st0b_scene_boat_tbl[];
+void st0b_ferry_move(ST0B_FERRY *wp, ST0B_PATH *path);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct
@@ -2065,7 +2068,7 @@ typedef struct
     uint8 reserved39C[0x24]; // 39C
 } ST0B_GRID_OBJ_C;
 
-// A ST0B_LIFT's path state (+0xCC).
+// A ST0B_FERRY's path state (+0xCC).
 typedef struct
 {
     uint8 reserved00[4];      // 00
@@ -2087,7 +2090,7 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH_B;
 
-void st0b_lift_step_start(ST0B_LIFT *wp, ST0B_PATH_B *path);
+void st0b_ferry_step_start(ST0B_FERRY *wp, ST0B_PATH_B *path);
 
 // From r3_st0a (ST0A_GRID_OBJ).
 typedef struct
@@ -2111,7 +2114,7 @@ typedef struct
     uint8 reserved39C[0x24]; // 39C
 } ST0B_GRID_OBJ_D;
 
-// A ST0B_LIFT's path state (+0xCC).
+// A ST0B_FERRY's path state (+0xCC).
 typedef struct
 {
     uint8 reserved00[4];      // 00
@@ -2133,7 +2136,7 @@ typedef struct
     STCOM_SVECTOR box_38;     // 38
 } ST0B_PATH_C;
 
-void st0b_lift_atari_set(ST0B_LIFT *wp, ST0B_PATH_C *path);
+void st0b_ferry_atari_set(ST0B_FERRY *wp, ST0B_PATH_C *path);
 
 extern ST0B_BOB_FUNC st0b_sign_tbl[];
 void st0b_sign_move(STAGE_PROP *wp, uint16 *bob);
@@ -2254,7 +2257,7 @@ typedef struct
     union
     {
         sint32 word;
-        uint8 flags;         // bit 0: set by the lift (st0b_lift_main)
+        uint8 flags;         // bit 0: set by the ferry (st0b_ferry_main)
     } u_C;                   // 0C
     sint32 value_10;         // 10
     uint8 reserved14[0x74];  // 14
@@ -2262,7 +2265,7 @@ typedef struct
     uint8 reserved39C[0x24]; // 39C
 } ST0B_GRID_OBJ_E;
 
-// A ST0B_LIFT's path state (+0xCC).
+// A ST0B_FERRY's path state (+0xCC).
 typedef struct
 {
     uint8 reserved00[4];      // 00
@@ -2286,9 +2289,9 @@ typedef struct
 
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
-void st0b_lift_main(ST0B_LIFT *wp, ST0B_PATH_D *path);
+void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path);
 
-extern ST0B_PATH_STEP st0b_lift_steps[];
+extern ST0B_PATH_STEP st0b_ferry_steps[];
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
 
 sint32 Angle_range_check2(STCOM_SVECTOR *pos, sint32 angle, sint32 range, STCOM_SVECTOR *target,
@@ -2445,7 +2448,7 @@ struct ST0B_GLOW
     uint8 reserved40[8]; // 40
 };
 
-// The motion every spark record starts with (func_80115068): speed, rise, gravity, size.
+// The motion every spark record starts with (st0b_drops_open): speed, rise, gravity, size.
 typedef struct
 {
     sint16 speed_0; // 0
@@ -2454,7 +2457,7 @@ typedef struct
     uint16 size_6;  // 6
 } ST0B_SPARK_HEAD;
 
-// A textured spark record (D_8011BE0C).
+// A textured water-drop record (st0b_drop_tex_tbl).
 typedef struct
 {
     ST0B_SPARK_HEAD head; // 00
@@ -2463,7 +2466,7 @@ typedef struct
     uint32 uv_10;         // 10
 } ST0B_SPARK_TEX;
 
-// A flat spark record (D_8011BD6C).
+// A flat water-drop record (st0b_drop_flat_tbl).
 typedef struct
 {
     ST0B_SPARK_HEAD head; // 0
@@ -2481,9 +2484,9 @@ typedef union
     ST0B_SPARK_FLAT flat;
 } ST0B_SPARK_B;
 
-extern ST0B_SPARK_TEX D_8011BE0C[];
-extern ST0B_SPARK_FLAT D_8011BD6C[];
-void func_80115068(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos);
+extern ST0B_SPARK_TEX st0b_drop_tex_tbl[];
+extern ST0B_SPARK_FLAT st0b_drop_flat_tbl[];
+void st0b_drops_open(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos);
 
 // A flame of ST0B_FLAMES: bit 0 of flags_0 lit, frame_1 its animation frame.
 typedef struct
@@ -2492,7 +2495,8 @@ typedef struct
     sint8 frame_1; // 1
 } ST0B_FLAME;
 
-// A 0x48-byte effect slot (Open_EFFECT_WORK) of four flames that follow the slot whose id is in
+// A boat's wake (effect kind 0x15, st0b_wake_move): up to six waves (flame_28) that follow the boat
+// whose slot id is in value_C.
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -2517,14 +2521,14 @@ typedef struct
     uint8 reserved34[0x14]; // 34
 } ST0B_FLAMES;
 
-void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 frame);
-void func_80115570(ST0B_FLAMES *wp);
+void st0b_wake_stern_draw(ST0B_FLAMES *wp, sint16 angle, sint8 frame);
+void st0b_wake_stern(ST0B_FLAMES *wp);
 
-void func_80115A28(ST0B_FLAMES *wp);
+void st0b_wake_bow(ST0B_FLAMES *wp);
 
-void func_80115E9C(ST0B_FLAMES *wp);
+void st0b_wake_spray(ST0B_FLAMES *wp);
 
-void func_8011602C(ST0B_FLAMES *wp, sint16 angle, sint32 frame);
+void st0b_wake_spray_draw(ST0B_FLAMES *wp, sint16 angle, sint32 frame);
 
 // A ROCK_NEO record per kind (Em_param_tbl), as the floating object reads it.
 typedef struct
@@ -2624,7 +2628,7 @@ sint32 Sce_flag_test(sint32 flag);
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 color);
 void Gauge_close(void *wp);
 
-void func_80115BCC(ST0B_FLAMES *wp, sint32 angle, sint32 frame);
+void st0b_wake_bow_draw(ST0B_FLAMES *wp, sint32 angle, sint32 frame);
 
 extern ST0B_OBJ_FUNC D_8011AB08[];
 extern ST0B_OBJ_FUNC D_8011AB30[];

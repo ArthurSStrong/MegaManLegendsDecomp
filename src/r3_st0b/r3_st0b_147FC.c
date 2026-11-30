@@ -1,12 +1,15 @@
 #include "common.h"
 #include "st0b.h"
 
-void func_801147FC(STAGE_OBJ *wp)
+// A water splash (effect kind 0x10): runs its routine (st0b_splash_tbl).
+void st0b_splash_move(STAGE_OBJ *wp)
 {
-    D_8011BD50[wp->routine_0](wp);
+    st0b_splash_tbl[wp->routine_0](wp);
 }
 
-void func_80114838(ST0B_SPLASH *wp)
+// Routine 0: variants 0 and 1 grow from their size tables (variant 0 with sound 0x14F); variants
+// 2 to 5 are water columns (routine 3, or 4 for variant 5).
+void st0b_splash_init(ST0B_SPLASH *wp)
 {
     sint32 arg;
 
@@ -62,7 +65,8 @@ void func_80114838(ST0B_SPLASH *wp)
     wp->routine_0++;
 }
 
-void func_80114A14(ST0B_SPLASH *wp)
+// Routine 1: grows, spinning (variant 1 fading out), and closes once it shrinks away.
+void st0b_splash_spread(ST0B_SPLASH *wp)
 {
     sint16 *size;
     uint32 c;
@@ -100,14 +104,15 @@ void func_80114A14(ST0B_SPLASH *wp)
     RotMatrixY(++wp->routine_1 << 7, &wp->matrix.m);
 }
 
-void func_80114B24(STCOM_EFFECT *arg0)
+void st0b_splash_spread_end(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
+// Routine 3: a water column rises to full height, wobbling.
 // Retail keeps the angle (routine_1 << 7) in a1 and copies it to a0 in a delay slot; GCC builds it
 // in a0 directly.
-void func_80114B44(ST0B_SPLASH *wp)
+void st0b_splash_column_rise(ST0B_SPLASH *wp)
 {
     sint32 h;
     sint32 angle;
@@ -151,7 +156,8 @@ void func_80114B44(ST0B_SPLASH *wp)
     RotMatrixY(wp->routine_1 << 7, &wp->matrix.m);
 }
 
-void func_80114C94(ST0B_SPLASH *wp)
+// Routine 4: holds the column (variant 5 rises and falls over 0x20 frames, then closes).
+void st0b_splash_column(ST0B_SPLASH *wp)
 {
     uint32 frame;
     uint8 step;
@@ -191,7 +197,8 @@ void func_80114C94(ST0B_SPLASH *wp)
     RotMatrixY(wp->routine_1 << 7, &wp->matrix.m);
 }
 
-void func_80114DAC(ST0B_RING *wp)
+// Routine 5: fades out over routine_2 frames (variant 4 also grows).
+void st0b_splash_fade(ST0B_RING *wp)
 {
     sint32 level;
     sint32 c;
@@ -214,17 +221,19 @@ void func_80114DAC(ST0B_RING *wp)
     wp->color_40 = (2 << 24) | (c << 16) | (c << 8) | c;
 }
 
-void func_80114E3C(STCOM_EFFECT *arg0)
+void st0b_splash_fade_end(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
-void func_80114E5C(ST0B_DRIFT *wp)
+// A water drop (effect kind 0x11): runs its routine (st0b_drop_tbl) and, if textured, draws
+// itself.
+void st0b_drop_move(ST0B_DRIFT *wp)
 {
     STCOM23_PACKET *p;
     uint32 uv;
 
-    D_8011BE20[wp->routine_0](wp);
+    st0b_drop_tbl[wp->routine_0](wp);
     if (wp->variant_3 != 0)
     {
         p          = Billboard_alloc();
@@ -240,7 +249,8 @@ void func_80114E5C(ST0B_DRIFT *wp)
     }
 }
 
-void func_80114F1C(STAGE_OBJ *wp)
+// Routine 0: sets its life to 0x10 frames.
+void st0b_drop_init(STAGE_OBJ *wp)
 {
     if (wp->variant_3 == 0)
     {
@@ -265,7 +275,8 @@ void func_80114F54(STAGE_OBJ *wp)
     }
 }
 
-void func_80114FB4(ST0B_DRIFT *wp)
+// Routine 2: flies under gravity, fading out.
+void st0b_drop_fly(ST0B_DRIFT *wp)
 {
     sint32 c;
 
@@ -281,12 +292,14 @@ void func_80114FB4(ST0B_DRIFT *wp)
     wp->z_20 += wp->vz_2C;
 }
 
-void func_80115048(STCOM_EFFECT *arg0)
+void st0b_drop_end(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
-void func_80115068(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos)
+// Throws `count` drops of `type` out in a ring around `pos` (st0b_drop_tex_tbl if `textured`,
+// else st0b_drop_flat_tbl).
+void st0b_drops_open(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos)
 {
     ST0B_GLOW *fx;
     ST0B_SPARK_B *spark;
@@ -311,14 +324,14 @@ void func_80115068(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
             fx->z_20.z    = pos->z;
             if (textured != 0)
             {
-                spark     = (ST0B_SPARK_B *)&D_8011BE0C[type];
+                spark     = (ST0B_SPARK_B *)&st0b_drop_tex_tbl[type];
                 fx->uv_34 = spark->tex.uv_8;
                 fx->uv_38 = spark->tex.uv_C;
                 fx->uv_3C = spark->tex.uv_10;
             }
             else
             {
-                spark        = (ST0B_SPARK_B *)&D_8011BD6C[type];
+                spark        = (ST0B_SPARK_B *)&st0b_drop_flat_tbl[type];
                 fx->mode_14  = spark->flat.mode_8;
                 fx->z_20.b.u = spark->flat.u_C;
                 fx->z_20.b.v = spark->flat.v_D;
@@ -333,8 +346,9 @@ void func_80115068(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
     }
 }
 
-void func_80115270(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos, sint32 start,
-                   sint32 end)
+// The same, spread between the angles `start` and `end`.
+void st0b_drops_open_arc(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *pos,
+                         sint32 start, sint32 end)
 {
     ST0B_GLOW *fx;
     ST0B_SPARK_B *spark;
@@ -359,14 +373,14 @@ void func_80115270(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
             fx->z_20.z    = pos->z;
             if (textured != 0)
             {
-                spark     = (ST0B_SPARK_B *)&D_8011BE0C[type];
+                spark     = (ST0B_SPARK_B *)&st0b_drop_tex_tbl[type];
                 fx->uv_34 = spark->tex.uv_8;
                 fx->uv_38 = spark->tex.uv_C;
                 fx->uv_3C = spark->tex.uv_10;
             }
             else
             {
-                spark        = (ST0B_SPARK_B *)&D_8011BD6C[type];
+                spark        = (ST0B_SPARK_B *)&st0b_drop_flat_tbl[type];
                 fx->mode_14  = spark->flat.mode_8;
                 fx->z_20.b.u = spark->flat.u_C;
                 fx->z_20.b.v = spark->flat.v_D;
@@ -381,23 +395,27 @@ void func_80115270(sint32 textured, sint32 type, sint32 count, STCOM_SVECTOR *po
     }
 }
 
-void func_80115478(STAGE_OBJ *wp)
+// The wake of a boat (effect kind 0x15) whose slot id is in value_C: runs its variant
+// (st0b_wake_variant_tbl).
+void st0b_wake_move(STAGE_OBJ *wp)
 {
     STAGE_OBJ *owner;
 
     owner = Obj_id_work(wp->u_C.b.byte_C);
     if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.byte_C != 0)
     {
-        D_8011BE48[wp->variant_3](wp);
+        st0b_wake_variant_tbl[wp->variant_3](wp);
     }
 }
 
-void func_801154F4(STAGE_OBJ *wp)
+// Variant 0, behind the boat: runs its routine (st0b_wake_stern_tbl).
+void st0b_wake_stern_move(STAGE_OBJ *wp)
 {
-    D_8011BE54[wp->routine_0](wp);
+    st0b_wake_stern_tbl[wp->routine_0](wp);
 }
 
-void func_80115530(ST0B_PAIRS *wp)
+// Routine 0: clears its waves.
+void st0b_wake_init(ST0B_PAIRS *wp)
 {
     uint8 *pair;
     uint32 i;
@@ -415,7 +433,9 @@ void func_80115530(ST0B_PAIRS *wp)
     }
 }
 
-void func_80115570(ST0B_FLAMES *wp)
+// Follows the boat's stern (st0b_wake_dist_tbl, st0b_wake_height_tbl by timer_D) and spreads six
+// waves out behind it; ends when the boat closes or (timer_D 1) stops.
+void st0b_wake_stern(ST0B_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0B_FLAME *flame;
@@ -447,15 +467,15 @@ void func_80115570(ST0B_FLAMES *wp)
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
     wp->z_20 = owner->position.z;
-    dist     = D_8011BE30[wp->timer_D];
+    dist     = st0b_wake_dist_tbl[wp->timer_D];
     wp->x_1C += (rsin((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
     wp->z_20 += (rcos((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
-    wp->y_1E -= D_8011BE40[wp->timer_D];
+    wp->y_1E -= st0b_wake_height_tbl[wp->timer_D];
     for (i = 0; i < 6; i++)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_80115780(wp, (owner->rotation.y + 0x800) & 0xFFF, flame[i].frame_1);
+            st0b_wake_stern_draw(wp, (owner->rotation.y + 0x800) & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 25)
             {
                 flame[i].frame_1 = 0;
@@ -468,16 +488,17 @@ void func_80115570(ST0B_FLAMES *wp)
     }
 }
 
-void func_80115760(STCOM_EFFECT *arg0)
+void st0b_wake_end(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
+// Draws one wave as two billboards spreading out to each side and bobbing.
 // len is a sint16: as a sint32 it swaps s1/s2 with frame's extension. The position words are
 // read through casts: scalar stack loads may move above the packet's struct stores, as in retail.
 // The local copy of frame orders the spill slots (rot at 0x18, frame at 0x20), and the (sint16)
 // casts stop fold-const reassociating the constants.
-void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
+void st0b_wake_stern_draw(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -518,7 +539,7 @@ void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_8011BE38[wp->timer_D] - frame * 2;
+    p->size_18 = st0b_wake_size_tbl[wp->timer_D] - frame * 2;
     rot        = ((sint16)(rot - 0x800) - (frame << 5)) & 0xFFF;
     p->pad_20  = 0;
     pos.x      = wp->x_1C + ((rsin(rot) * len) >> 12);
@@ -531,16 +552,18 @@ void func_80115780(ST0B_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_8011BE38[wp->timer_D] - frame * 2;
+    p->size_18 = st0b_wake_size_tbl[wp->timer_D] - frame * 2;
     p->pad_20  = 0;
 }
 
-void func_801159EC(STAGE_OBJ *wp)
+// Variant 1, at the bow: runs its routine (st0b_wake_bow_tbl).
+void st0b_wake_bow_move(STAGE_OBJ *wp)
 {
-    D_8011BE60[wp->routine_0](wp);
+    st0b_wake_bow_tbl[wp->routine_0](wp);
 }
 
-void func_80115A28(ST0B_FLAMES *wp)
+// Follows the boat's bow and sends six waves off to each side; ends when the boat closes.
+void st0b_wake_bow(ST0B_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0B_FLAME *flame;
@@ -567,7 +590,7 @@ void func_80115A28(ST0B_FLAMES *wp)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_80115BCC(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
+            st0b_wake_bow_draw(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 13)
             {
                 flame[i].frame_1 = 0;
@@ -580,8 +603,9 @@ void func_80115A28(ST0B_FLAMES *wp)
     }
 }
 
+// Draws one bow wave, one billboard each side.
 // Retail keeps the raw angle in s0 and updates it in place after the first rcos ((angle + 0x400), then (- 0x800)), with (sint16)angle in s2; rsin * 30 in a temporary stops GCC sharing frame * 30 (the 8011602C problem). Here the side angle takes its own register (score 32).
-void func_80115BCC(ST0B_FLAMES *wp, sint32 angle, sint32 frame)
+void st0b_wake_bow_draw(ST0B_FLAMES *wp, sint32 angle, sint32 frame)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -627,12 +651,14 @@ void func_80115BCC(ST0B_FLAMES *wp, sint32 angle, sint32 frame)
     p->z_10    = *(uint32 *)&pos.z;
 }
 
-void func_80115E60(STAGE_OBJ *wp)
+// Variant 2, ahead of the boat: runs its routine (st0b_wake_spray_tbl).
+void st0b_wake_spray_move(STAGE_OBJ *wp)
 {
-    D_8011BE6C[wp->routine_0](wp);
+    st0b_wake_spray_tbl[wp->routine_0](wp);
 }
 
-void func_80115E9C(ST0B_FLAMES *wp)
+// Throws four puffs of spray ahead of the boat; ends when it stops.
+void st0b_wake_spray(ST0B_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0B_FLAME *flame;
@@ -658,7 +684,7 @@ void func_80115E9C(ST0B_FLAMES *wp)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_8011602C(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
+            st0b_wake_spray_draw(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 9)
             {
                 flame[i].frame_1 = 0;
@@ -671,7 +697,8 @@ void func_80115E9C(ST0B_FLAMES *wp)
     }
 }
 
-void func_8011602C(ST0B_FLAMES *wp, sint16 angle, sint32 frame)
+// Draws one puff of spray.
+void st0b_wake_spray_draw(ST0B_FLAMES *wp, sint16 angle, sint32 frame)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;

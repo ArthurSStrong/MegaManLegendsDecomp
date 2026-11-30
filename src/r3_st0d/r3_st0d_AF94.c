@@ -1,23 +1,24 @@
 #include "common.h"
 #include "st0d.h"
 
-void func_8010AF94(STAGE_OBJ *wp)
+// The wake: same code as st0b_wake_move and its routines, with ST0D's tables.
+void st0d_wake_move(STAGE_OBJ *wp)
 {
     STAGE_OBJ *owner;
 
     owner = Obj_id_work(wp->u_C.b.byte_C);
     if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.byte_C != 0)
     {
-        D_801124C0[wp->variant_3](wp);
+        st0d_wake_variant_tbl[wp->variant_3](wp);
     }
 }
 
-void func_8010B010(STAGE_OBJ *wp)
+void st0d_wake_stern_move(STAGE_OBJ *wp)
 {
-    D_801124CC[wp->routine_0](wp);
+    st0d_wake_stern_tbl[wp->routine_0](wp);
 }
 
-void func_8010B04C(ST0D_PAIRS *wp)
+void st0d_wake_init(ST0D_PAIRS *wp)
 {
     uint8 *pair;
     uint32 i;
@@ -35,7 +36,7 @@ void func_8010B04C(ST0D_PAIRS *wp)
     }
 }
 
-void func_8010B08C(ST0D_FLAMES *wp)
+void st0d_wake_stern(ST0D_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0D_FLAME *flame;
@@ -67,15 +68,15 @@ void func_8010B08C(ST0D_FLAMES *wp)
     wp->x_1C = owner->position.x;
     wp->y_1E = owner->position.y;
     wp->z_20 = owner->position.z;
-    dist     = D_801124A8[wp->timer_D];
+    dist     = st0d_wake_dist_tbl[wp->timer_D];
     wp->x_1C += (rsin((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
     wp->z_20 += (rcos((owner->rotation.y + 0x800) & 0xFFF) * dist) >> 12;
-    wp->y_1E -= D_801124B8[wp->timer_D];
+    wp->y_1E -= st0d_wake_height_tbl[wp->timer_D];
     for (i = 0; i < 6; i++)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_8010B29C(wp, (owner->rotation.y + 0x800) & 0xFFF, flame[i].frame_1);
+            st0d_wake_stern_draw(wp, (owner->rotation.y + 0x800) & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 25)
             {
                 flame[i].frame_1 = 0;
@@ -88,7 +89,7 @@ void func_8010B08C(ST0D_FLAMES *wp)
     }
 }
 
-void func_8010B27C(STAGE_OBJ *wp)
+void st0d_wake_end(STAGE_OBJ *wp)
 {
     Close_EFFECT_WORK(wp);
 }
@@ -97,7 +98,7 @@ void func_8010B27C(STAGE_OBJ *wp)
 // read through casts: scalar stack loads may move above the packet's struct stores, as in retail.
 // The local copy of frame orders the spill slots (rot at 0x18, frame at 0x20), and the (sint16)
 // casts stop fold-const reassociating the constants. The same code as st0b's func_80115780.
-void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
+void st0d_wake_stern_draw(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -138,7 +139,7 @@ void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_801124B0[wp->timer_D] - frame * 2;
+    p->size_18 = st0d_wake_size_tbl[wp->timer_D] - frame * 2;
     rot        = ((sint16)(rot - 0x800) - (frame << 5)) & 0xFFF;
     p->pad_20  = 0;
     pos.x      = wp->x_1C + ((rsin(rot) * len) >> 12);
@@ -151,16 +152,16 @@ void func_8010B29C(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
     p->xy_8    = *(uint32 *)&pos.x;
     p->z_10    = *(uint32 *)&pos.z;
     p->uv_24   = ((v + 0x1F) << 8) | (u + 0x1F);
-    p->size_18 = D_801124B0[wp->timer_D] - frame * 2;
+    p->size_18 = st0d_wake_size_tbl[wp->timer_D] - frame * 2;
     p->pad_20  = 0;
 }
 
-void func_8010B508(STAGE_OBJ *wp)
+void st0d_wake_bow_move(STAGE_OBJ *wp)
 {
-    D_801124D8[wp->routine_0](wp);
+    st0d_wake_bow_tbl[wp->routine_0](wp);
 }
 
-void func_8010B544(ST0D_FLAMES *wp)
+void st0d_wake_bow(ST0D_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0D_FLAME *flame;
@@ -187,7 +188,7 @@ void func_8010B544(ST0D_FLAMES *wp)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_8010B6E8(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
+            st0d_wake_bow_draw(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 13)
             {
                 flame[i].frame_1 = 0;
@@ -201,7 +202,7 @@ void func_8010B544(ST0D_FLAMES *wp)
 }
 
 // Scalar reads of the position words let them move above the packet stores, as in retail.
-void func_8010B6E8(ST0D_FLAMES *wp, sint32 angle, sint8 frame)
+void st0d_wake_bow_draw(ST0D_FLAMES *wp, sint32 angle, sint8 frame)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -247,12 +248,12 @@ void func_8010B6E8(ST0D_FLAMES *wp, sint32 angle, sint8 frame)
     p->z_10    = *(uint32 *)&pos.z;
 }
 
-void func_8010B97C(STAGE_OBJ *wp)
+void st0d_wake_spray_move(STAGE_OBJ *wp)
 {
-    D_801124E4[wp->routine_0](wp);
+    st0d_wake_spray_tbl[wp->routine_0](wp);
 }
 
-void func_8010B9B8(ST0D_FLAMES *wp)
+void st0d_wake_spray(ST0D_FLAMES *wp)
 {
     STAGE_OBJ *owner;
     ST0D_FLAME *flame;
@@ -278,7 +279,7 @@ void func_8010B9B8(ST0D_FLAMES *wp)
     {
         if (flame[i].flags_0 & 1)
         {
-            func_8010BB48(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
+            st0d_wake_spray_draw(wp, owner->rotation.y & 0xFFF, flame[i].frame_1);
             if (++flame[i].frame_1 >= 9)
             {
                 flame[i].frame_1 = 0;
@@ -291,7 +292,7 @@ void func_8010B9B8(ST0D_FLAMES *wp)
     }
 }
 
-void func_8010BB48(ST0D_FLAMES *wp, sint16 angle, sint8 frame)
+void st0d_wake_spray_draw(ST0D_FLAMES *wp, sint16 angle, sint8 frame)
 {
     STCOM_SVECTOR_W pos;
     STCOM23_PACKET *p;

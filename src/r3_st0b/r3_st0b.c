@@ -3252,7 +3252,7 @@ void func_80106C90(ST0B_OBJ *wp)
         ep->sprite.position.y = -1;
     }
     Swing_Camera2(0x10, 0x400, 0x2000, &wp->position);
-    func_80115068(1, 0, 8, &wp->pos_3C8);
+    st0b_drops_open(1, 0, 8, &wp->pos_3C8);
 }
 
 void func_80106E4C(ST0B_OBJ *wp)
@@ -3314,7 +3314,7 @@ void func_80106F6C(ST0B_OBJ *wp)
         ep->sprite.position   = wp->pos_3C8;
         ep->sprite.position.y = -1;
     }
-    func_80115068(1, 0, 8, &wp->pos_3C8);
+    st0b_drops_open(1, 0, 8, &wp->pos_3C8);
 }
 
 void func_801070B0(ST0B_OBJ *wp)
