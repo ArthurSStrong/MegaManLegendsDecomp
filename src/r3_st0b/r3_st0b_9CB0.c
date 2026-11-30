@@ -690,10 +690,12 @@ void func_8010B470(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_8010B8D4(ST0B_OBJ *wp, sint32 color);
+void st0b_sub_color_set(ST0B_OBJ *wp, sint32 color);
 #endif
 
-void func_8010B4BC(STAGE_OBJ *wp)
+// A submarine (EM slot): runs its routine (st0b_sub_tbl), animates (variant 0 turning its
+// turret, angle_1A) and registers its hit box.
+void st0b_sub_move(STAGE_OBJ *wp)
 {
     STCOM_FIXED_VECTOR ofs;
     ST0B_BOB *bob;
@@ -706,8 +708,8 @@ void func_8010B4BC(STAGE_OBJ *wp)
     wp->anim_prev_AD        = wp->anim_AC;
     bob                     = ST0B_OBJ_BOB(wp);
     bob->seed_16            = rand();
-    func_8010B8D4((ST0B_OBJ *)wp, 0x4210);
-    D_8011B404[wp->routine_0](wp, bob);
+    st0b_sub_color_set((ST0B_OBJ *)wp, 0x4210);
+    st0b_sub_tbl[wp->routine_0](wp, bob);
     if (wp->variant_3 == 0 && (bob->flags_14 & 4))
     {
         rot = ST0B_SP_ROT;
@@ -740,7 +742,9 @@ void func_8010B4BC(STAGE_OBJ *wp)
     bob->hit_34 = 0;
 }
 
-void func_8010B6D8(ST0B_OBJ *wp, ST0B_BOB *bob)
+// Routine 0: its course (speed byte_C, distance byte_D, then a turn by the byte_E bits), dive
+// delay (byte_F), model and life; starts below the surface.
+void st0b_sub_init(ST0B_OBJ *wp, ST0B_BOB *bob)
 {
     sint16 life;
 
@@ -786,7 +790,7 @@ void func_8010B6D8(ST0B_OBJ *wp, ST0B_BOB *bob)
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;
     wp->value_64       = 0;
-    func_8010B8D4(wp, 0x4210);
+    st0b_sub_color_set(wp, 0x4210);
     if (wp->variant_3 == 1)
     {
         wp->part_F8[3].value_3 = -1;
@@ -807,7 +811,8 @@ void func_8010B6D8(ST0B_OBJ *wp, ST0B_BOB *bob)
     wp->value_B2           = life;
 }
 
-void func_8010B8D4(ST0B_OBJ *wp, sint32 color)
+// Sets its color (its palette in variant 1).
+void st0b_sub_color_set(ST0B_OBJ *wp, sint32 color)
 {
     sint32 i;
 
@@ -825,15 +830,18 @@ void func_8010B8D4(ST0B_OBJ *wp, sint32 color)
     wp->pal[3].color = 0;
 }
 
-void func_8010B914(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Routine 1: runs its course and takes hits once surfaced, then its action
+// (st0b_sub_action_tbl): surfaces, watches and attacks in turn, then dives, or sinks once
+// destroyed.
+void st0b_sub_main(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     if (bob->flags_14 & 2)
     {
         if (bob->flags_14 & 0x40)
         {
-            func_8010BBA0(wp, bob);
+            st0b_sub_course(wp, bob);
         }
-        func_8010BAFC((ST0B_OBJ *)wp, bob);
+        st0b_sub_damage((ST0B_OBJ *)wp, bob);
     }
     if (wp->anim_AC == 0)
     {
@@ -858,7 +866,7 @@ void func_8010B914(STAGE_OBJ *wp, ST0B_BOB *bob)
         wp->anim_AC = 2;
     }
 run:
-    D_8011B410[wp->routine_1](wp, bob);
+    st0b_sub_action_tbl[wp->routine_1](wp, bob);
     if (bob->flags_14 & 1)
     {
         switch (wp->routine_1)
@@ -910,7 +918,9 @@ run:
     }
 }
 
-void func_8010BAFC(ST0B_OBJ *wp, ST0B_BOB *bob)
+// Takes hits off its life (flashing white, sound 0xA0; 0xA3 when they glance off); at 0 it
+// sinks.
+void st0b_sub_damage(ST0B_OBJ *wp, ST0B_BOB *bob)
 {
     uint32 kind;
     sint32 damage;
@@ -928,7 +938,7 @@ void func_8010BAFC(ST0B_OBJ *wp, ST0B_BOB *bob)
                 bob->flags_14 = (bob->flags_14 & ~0x36) | 0x801;
             }
             Sound_call2(0xA0, &bob->pos_2C);
-            func_8010B8D4(wp, 0x7FFF);
+            st0b_sub_color_set(wp, 0x7FFF);
         }
         else
         {
@@ -937,7 +947,9 @@ void func_8010BAFC(ST0B_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010BBA0(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Runs its course: speeds up to its speed for its distance, turns if set, then slows to a stop;
+// opens its wake (st0b_wake_move) when it starts.
+void st0b_sub_course(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     STCOM_EFFECT *ep;
     sint32 speed;
@@ -1081,14 +1093,16 @@ void func_8010BBA0(STAGE_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010BE88(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Bobs on the surface.
+void st0b_sub_bob(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     wp->position.y         = ((D_800BBCF8[bob->count_26 & 0x3F] * 5) >> 12) - 1;
     wp->position_fixed.v.y = wp->position.y << 16;
     bob->count_26++;
 }
 
-void func_8010BED8(ST0B_OBJ *wp, ST0B_BOB *bob)
+// Action 0: rises through a water column (sound 0x149), tinted while under water.
+void st0b_sub_surface(ST0B_OBJ *wp, ST0B_BOB *bob)
 {
     sint32 i;
     sint32 red;
@@ -1141,11 +1155,13 @@ void func_8010BED8(ST0B_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010C060(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Action 1: bobs on the surface watching for the player (variant 0 with its turret, variant 1
+// with its bow) and starts an attack.
+void st0b_sub_watch(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     STCOM_PL_WORK *pl;
 
-    func_8010BE88(wp, bob);
+    st0b_sub_bob(wp, bob);
     pl = &Player_work;
     if (wp->routine_2 == 0)
     {
@@ -1191,23 +1207,26 @@ void func_8010C060(STAGE_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010C1EC(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Action 2: variant 0 fires its gun (st0b_sub_gun_fire), variant 1 its torpedoes
+// (st0b_sub_torpedo_fire).
+void st0b_sub_attack(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     uint8 *track;
 
-    func_8010BE88(wp, bob);
+    st0b_sub_bob(wp, bob);
     track = bob->track_3C;
     if (wp->variant_3 == 0)
     {
         Search_Player_Ang(track, wp, bob->angle_1A);
-        func_8010C3B0(wp, bob);
+        st0b_sub_gun_fire(wp, bob);
         return;
     }
     Search_Player(track, wp);
-    func_8010C264(wp, bob);
+    st0b_sub_torpedo_fire(wp, bob);
 }
 
-void func_8010C264(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Launches two torpedoes (SHL kind 0x20) spread to each side of its heading (sound 0x14A).
+void st0b_sub_torpedo_fire(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     STAGE_PROP *slot;
     sint32 i;
@@ -1246,7 +1265,9 @@ void func_8010C264(STAGE_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010C3B0(STAGE_OBJ *wp, ST0B_BOB *bob)
+// Turns its turret to the player, fires one shot at it (SHL kind 0, sound 0x14C) and turns the
+// turret back.
+void st0b_sub_gun_fire(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
     STCOM_FIXED_VECTOR pos;
     STCOM_FIXED_VECTOR scale;
@@ -1340,7 +1361,8 @@ void func_8010C3B0(STAGE_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010C69C(ST0B_OBJ *wp, ST0B_BOB *bob)
+// Action 3: waits out its dive delay, then once the player is far dives through a water column.
+void st0b_sub_dive(ST0B_OBJ *wp, ST0B_BOB *bob)
 {
     sint32 i;
     sint32 red;
@@ -1410,7 +1432,8 @@ void func_8010C69C(ST0B_OBJ *wp, ST0B_BOB *bob)
     }
 }
 
-void func_8010C8C0(ST0B_OBJ *wp, ST0B_BOB *bob)
+// Action 4, destroyed: blows up in three water columns (sounds 0x14D/0x14E) and sinks.
+void st0b_sub_sink(ST0B_OBJ *wp, ST0B_BOB *bob)
 {
     sint32 i;
     sint32 red;
@@ -1509,7 +1532,7 @@ void func_8010C8C0(ST0B_OBJ *wp, ST0B_BOB *bob)
     wp->position_fixed.v.y = wp->position.y << 16;
 }
 
-void func_8010CC38(STAGE_OBJ *wp)
+void st0b_sub_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -1587,7 +1610,9 @@ void func_8010CEC0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010CEE0(ST0B_OBJ *wp)
+// A plane (EM slot): runs its routine (st0b_plane_tbl), animates (banking and pitching unless
+// shot down), keeps track of the ground and walls, and registers its hit box.
+void st0b_plane_move(ST0B_OBJ *wp)
 {
     ST0B_HIT_B *ctl;
     STCOM_SVECTOR *tilt;
@@ -1602,7 +1627,7 @@ void func_8010CEE0(ST0B_OBJ *wp)
     wp->scale.v.pad         = 0x4210;
     ctl                     = ST0B_OBJ_HIT_B(wp);
     ctl->rand_16            = rand();
-    D_8011B43C[wp->routine_0]((STAGE_OBJ *)wp, ctl);
+    st0b_plane_tbl[wp->routine_0]((STAGE_OBJ *)wp, ctl);
     if ((ctl->flags_14 & 0x80) || wp->anim_AC == 1)
     {
         if (wp->anim_prev_AD != wp->anim_AC)
@@ -1644,8 +1669,9 @@ void func_8010CEE0(ST0B_OBJ *wp)
     ctl->hit_38 = 0;
 }
 
+// Routine 0: life and hit strength from its parameters, its flying height and model.
 // One store: retail stores value_64 between anim_prev_AD and anim_AC (after the kind_2 load); here it sinks below routine_1 (score 1; byte_D * 512 gives retail's lb, the early height and life loads its order).
-void func_8010D118(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
+void st0b_plane_init(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
 {
     sint16 life;
 
@@ -1690,20 +1716,22 @@ void func_8010D118(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
 }
 
 #ifdef __wasm32__
-void func_8010D558(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl);
+void st0b_plane_attack(ST0B_PLANE *wp, ST0B_PLANE_CTL *ctl);
 #endif
 
-void func_8010D288(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
+// Routine 1: takes hits; while flying, attacks, banks and keeps its height; runs its action
+// (st0b_plane_action_tbl), chasing and turning in turn until shot down, then crashes.
+void st0b_plane_main(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 {
     if (ctl->flags_14 & 2)
     {
-        func_8010D494(wp, ctl);
+        st0b_plane_damage(wp, ctl);
     }
     if (!(ctl->flags_14 & 0x80))
     {
-        func_8010D558((ST0B_BOAT *)wp, (ST0B_BOAT_CTL *)ctl);
-        func_8010D8D0(wp, ctl);
-        func_8010DA20((ST0B_OBJ *)wp, ctl);
+        st0b_plane_attack((ST0B_PLANE *)wp, (ST0B_PLANE_CTL *)ctl);
+        st0b_plane_bank(wp, ctl);
+        st0b_plane_height((ST0B_OBJ *)wp, ctl);
     }
     switch (wp->anim_AC)
     {
@@ -1742,7 +1770,7 @@ void func_8010D288(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
             }
             break;
     }
-    D_8011B448[wp->routine_1](wp, ctl);
+    st0b_plane_action_tbl[wp->routine_1](wp, ctl);
     if (ctl->flags_14 & 1)
     {
         switch (wp->routine_1)
@@ -1777,7 +1805,9 @@ void func_8010D288(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     }
 }
 
-void func_8010D494(STAGE_OBJ *wp, ST0B_HIT_B *hit)
+// Takes hits off its life (flashing white, sound 0xA0; 0xA3 when they glance off); at 0 it is
+// shot down.
+void st0b_plane_damage(STAGE_OBJ *wp, ST0B_HIT_B *hit)
 {
     uint32 kind;
     sint32 damage;
@@ -1809,7 +1839,9 @@ void func_8010D494(STAGE_OBJ *wp, ST0B_HIT_B *hit)
     }
 }
 
-void func_8010D558(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
+// With the player ahead pitches its nose up and fires a pair of shots every four frames
+// (st0b_plane_shot); sound 0x150 as it closes in.
+void st0b_plane_attack(ST0B_PLANE *wp, ST0B_PLANE_CTL *ctl)
 {
     if (wp->anim_AC == 1)
     {
@@ -1821,7 +1853,7 @@ void func_8010D558(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
         {
             if (!(ctl->u_18.h[1] & 3))
             {
-                func_8010D6AC(wp, ctl);
+                st0b_plane_shot(wp, ctl);
             }
             ctl->u_18.h[1]++;
         }
@@ -1858,18 +1890,19 @@ void func_8010D558(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
     }
 }
 
-void func_8010D6AC(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
+// Fires two shots (SHL kind 1), one from each side (sound 0xD0).
+void st0b_plane_shot(ST0B_PLANE *wp, ST0B_PLANE_CTL *ctl)
 {
     STCOM_FIXED_VECTOR dir;
     STCOM_SVECTOR step;
     STCOM_FIXED_VECTOR ofs;
-    ST0B_SPRAY *fx;
+    ST0B_PLANE_SHOT *fx;
     sint32 spawned;
 
     spawned = 0;
     Calc_local_vec(&dir, wp->rotation.y, 0x600, 0, 0);
     Obj_pos_adj_round(&dir, &step);
-    fx = (ST0B_SPRAY *)Open_SHL_WORK();
+    fx = (ST0B_PLANE_SHOT *)Open_SHL_WORK();
     if (fx != NULL)
     {
         fx->flags_0 = 3;
@@ -1891,7 +1924,7 @@ void func_8010D6AC(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
         fx->accel.x      = 0;
         spawned          = 1;
     }
-    fx = (ST0B_SPRAY *)Open_SHL_WORK();
+    fx = (ST0B_PLANE_SHOT *)Open_SHL_WORK();
     if (fx != NULL)
     {
         fx->flags_0 = 3;
@@ -1919,7 +1952,8 @@ void func_8010D6AC(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl)
     }
 }
 
-void func_8010D8D0(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
+// Banks into its turns; flying straight it rocks gently (st0b_plane_wobble_tbl).
+void st0b_plane_bank(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 {
     sint16 index;
 
@@ -1964,13 +1998,14 @@ void func_8010D8D0(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     }
     else
     {
-        wp->rotation.z = D_8011B460[index % 36];
+        wp->rotation.z = st0b_plane_wobble_tbl[index % 36];
         ctl->index_2A  = (ctl->index_2A + 1) & 0x7FFF;
     }
 }
 
+// Rises or sinks toward its flying height over the play area, or toward -2000 outside it.
 // retail loads the height with lhu and sign-extends it after the join; ours loads it with lh (score 3)
-void func_8010DA20(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
+void st0b_plane_height(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
 {
     sint16 h;
 
@@ -2016,7 +2051,8 @@ void func_8010DA20(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
     wp->position_fixed.v.y = wp->position.y << 16;
 }
 
-sint32 func_8010DB7C(STAGE_OBJ *wp)
+// Returns 1 when its heading is within 0x50 of the player.
+sint32 st0b_plane_facing_player(STAGE_OBJ *wp)
 {
     if (STCOM_ABS(wp->rotation.y - Calc_degree(&wp->position_fixed, &Player_work.position_fixed)) <
         0x50)
@@ -2026,7 +2062,9 @@ sint32 func_8010DB7C(STAGE_OBJ *wp)
     return 0;
 }
 
-void func_8010DC28(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
+// Action 0: flies on, homing in on the player; with the player ahead it attacks; after a while
+// it breaks away to one side.
+void st0b_plane_chase(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 {
     STCOM_PL_WORK *pl;
     sint32 arrived;
@@ -2069,7 +2107,8 @@ void func_8010DC28(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     ctl->timer_18--;
 }
 
-void func_8010DDD8(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
+// Action 1: flies slower and turns until it faces the player again or time runs out.
+void st0b_plane_turn(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 {
     if (wp->routine_2 == 0)
     {
@@ -2096,7 +2135,7 @@ void func_8010DDD8(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     else if (wp->u_C.b.byte_C == 2)
     {
         Search_Player(ctl->track_40, wp);
-        if (func_8010DB7C(wp) != 0 || ctl->timer_18 == 0)
+        if (st0b_plane_facing_player(wp) != 0 || ctl->timer_18 == 0)
         {
             ctl->flags_14 = (ctl->flags_14 & ~0x18) | 1;
         }
@@ -2104,7 +2143,9 @@ void func_8010DDD8(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     ctl->timer_18--;
 }
 
-void func_8010DEF4(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
+// Action 2, shot down: explodes, falls trailing smoke and, on hitting the ground or the water,
+// blows up (a water column, effect kind 0x10 variant 5) and closes.
+void st0b_plane_crash(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 {
     STCOM_EFFECT *ep;
     STCOM_FIXED_VECTOR fixed;
@@ -2234,7 +2275,7 @@ void func_8010DEF4(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
     ctl->count_1C++;
 }
 
-void func_8010E34C(STAGE_OBJ *wp)
+void st0b_plane_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

@@ -584,17 +584,20 @@ void st0b_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_80112CA8(ST0B_10C *wp)
+// A torpedo (SHL kind 0x20, st0b_sub_torpedo_fire): runs its routine (st0b_torpedo_tbl) and
+// registers its hit box.
+void st0b_torpedo_move(ST0B_10C *wp)
 {
     if (wp->routine_0 != 0)
     {
-        func_80113120(wp);
+        st0b_torpedo_hit_check(wp);
     }
-    D_8011BC58[wp->routine_0](wp);
-    func_801131F0(wp);
+    st0b_torpedo_tbl[wp->routine_0](wp);
+    st0b_torpedo_atari_set(wp);
 }
 
-void func_80112D10(ST0B_TRAIL5 *wp)
+// Routine 0: sets out along its heading with its trail.
+void st0b_torpedo_init(ST0B_TRAIL5 *wp)
 {
     STCOM_FIXED_VECTOR unused;
 
@@ -630,10 +633,11 @@ void func_80112D10(ST0B_TRAIL5 *wp)
     wp->routine_3           = 0xB4;
     wp->value_7C            = 0;
     wp->routine_0++;
-    func_801131F0((ST0B_10C *)wp);
+    st0b_torpedo_atari_set((ST0B_10C *)wp);
 }
 
-void func_80112F18(ST0B_TRAIL5 *wp)
+// Routine 1: homes in on the player for 0xB4 frames (sound 0x14B), then blows up.
+void st0b_torpedo_run(ST0B_TRAIL5 *wp)
 {
     wp->trail_CC[4].v = wp->trail_CC[3].v;
     wp->trail_CC[3].v = wp->trail_CC[2].v;
@@ -652,7 +656,7 @@ void func_80112F18(ST0B_TRAIL5 *wp)
     wp->speed_44[2] = (uint32)(-rcos(wp->rotation.y) * 5) >> 1;
     if (--wp->routine_3 == 0)
     {
-        func_8011325C((STAGE_OBJ *)wp);
+        st0b_torpedo_explode((STAGE_OBJ *)wp);
         Close_SHL_WORK(wp);
         return;
     }
@@ -664,17 +668,19 @@ void func_80112F18(ST0B_TRAIL5 *wp)
             Sound_call2(0x14B, &wp->position);
         }
     }
-    func_80113324(wp);
+    st0b_torpedo_trail_draw(wp);
 }
 
-void func_80113120(ST0B_10C *wp)
+// Blows up on a hit, in shallows, on a contact or right at the player; otherwise keeps its
+// previous position.
+void st0b_torpedo_hit_check(ST0B_10C *wp)
 {
     STCOM_FIXED_VECTOR unused;
 
     if ((wp->value_C4 & 0x1A000000) || Scr_height_calc(&wp->position, NULL, 0, 0xFFFF) < -0x10 ||
         wp->value_7C != 0 || (uint32)wp->value_80 <= 0xFFFF)
     {
-        func_8011325C((STAGE_OBJ *)wp);
+        st0b_torpedo_explode((STAGE_OBJ *)wp);
         Close_SHL_WORK(wp);
         return;
     }
@@ -685,13 +691,15 @@ void func_80113120(ST0B_10C *wp)
     *(STCOM_SVECTOR *)&wp->value_2C = wp->position;
 }
 
-void func_801131F0(ST0B_10C *wp)
+// Registers its hit box.
+void st0b_torpedo_atari_set(ST0B_10C *wp)
 {
     Set_Atari(&wp->position, 0x64, 0, 0x8000, wp->value_1, &wp->value_C4,
               Shl_param_tbl[wp->kind_2]->value_9 | 0x4000000, 0, 0);
 }
 
-void func_8011325C(STAGE_OBJ *wp)
+// Blows up in a splash with drops.
+void st0b_torpedo_explode(STAGE_OBJ *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -717,7 +725,7 @@ void func_8011325C(STAGE_OBJ *wp)
 }
 
 // Draws the trail. (wp->trail_CC + i) gives retail's addu operand order; trail_CC[i] swaps it.
-void func_80113324(ST0B_TRAIL5 *wp)
+void st0b_torpedo_trail_draw(ST0B_TRAIL5 *wp)
 {
     STCOM23_PACKET *p;
     sint32 i;

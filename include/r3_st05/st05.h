@@ -385,9 +385,9 @@ void func_801175C8(STAGE_OBJ *wp);
 
 void func_801175E8(STAGE_OBJ *wp);
 
-void func_8011A7C8(STAGE_OBJ *wp);
+void st05_plane_close(STAGE_OBJ *wp);
 
-void func_8011B094(STAGE_OBJ *wp);
+void st05_boss_close(STAGE_OBJ *wp);
 
 void func_8011EBFC(STAGE_OBJ *wp);
 
@@ -631,22 +631,22 @@ extern sint32 D_801318A0;
 extern uint16 D_801318B8[];
 extern uint8 D_801318C0[];
 extern uint8 D_801318CC[];
-extern STCOM_SVECTOR D_80131910[]; // the boats' start points (pad: heading), by index_C
-extern sint16 D_80131920[];        // the boat's box (its data_78; Scr_height_calc)
-extern sint16 D_8013192C[];        // 36 roll angles
+extern STCOM_SVECTOR st05_plane_start_tbl[]; // the planes' start points (pad: heading), by index_C
+extern sint16 D_80131920[];                  // the plane's box (its data_78; Scr_height_calc)
+extern sint16 D_8013192C[];                  // 36 roll angles
 extern uint8 D_801319C8[];
-extern sint8 D_801319D4[][4]; // the boss's areas: x0, z0, x1, z1 in units of 0x200
+extern sint8 st05_boss_zone_tbl[][4]; // the boss's areas: x0, z0, x1, z1 in units of 0x200
 extern sint8 D_801319D5[];
 extern sint8 D_801319D6[];
 extern sint8 D_801319D7[];
-extern STCOM_SVECTOR D_80131A14[]; // the large actor's targets (ST05_BOSS_CTL target_C0)
+extern STCOM_SVECTOR st05_boss_spot_tbl[]; // the boss's four spots (ST05_BOSS_CTL target_C0)
 extern uint8 D_80131A17[];
 extern sint16 D_80131A18[];
 extern uint16 D_80131A1A[];
 extern uint8 D_80131A1B[];
 extern sint16 D_80131A20;
-extern uint8 D_80131A34[][4]; // the large actor's next routine: by distance, then at random
-extern uint8 D_80131A4C[];
+extern uint8 st05_boss_attack_tbl[][4]; // the boss's next attack: by distance, then at random
+extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
 // The holder's animation steps (func_8011DE74): anim, frames, anim, frames, ... from D_80131A70,
 // read from the first frame count: step i's frames at [i * 2], its animation at [i * 2 - 1].
 extern sint32 D_80131A74[];
@@ -1432,7 +1432,7 @@ typedef struct
 } ST05_KIND;
 
 extern ST05_KIND **Em_param_tbl;
-extern ST05_KIND **Work_5A4_param_tbl; // the boss's kinds (func_8011D830 reads life_A[0])
+extern ST05_KIND **Work_5A4_param_tbl; // the boss's kinds (st05_boss_atari_set reads life_A[0])
 
 // The walkers' shared state outside the module.
 extern STAGE_10C *Mixer_key;
@@ -2008,7 +2008,7 @@ typedef void (*ST05_FACE16_FUNC)(STAGE_OBJ *wp, STAGE_FACE16 *face);
 extern ST05_FACE16_FUNC D_80131B9C[];
 void func_80120120(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
-// The control block at +0x328 of ST05_BOAT.
+// The control block at +0x328 of ST05_PLANE.
 typedef struct
 {
     uint16 flags_0;       // 00
@@ -2016,21 +2016,22 @@ typedef struct
     sint16 timer_4;       // 04
     sint16 timer_6;       // 06
     uint16 count_8;       // 08
-    sint16 count_A;       // 0A: frames in func_8011A194's step
+    sint16 count_A;       // 0A: frames in st05_plane_crash's step
     sint16 roll_C;        // 0C: index into D_8013192C; -1 none
     uint8 reserved0E[2];  // 0E
     uint16 value_10;      // 10: the kind's life_A[0]
     sint16 sink_12;       // 12
     sint16 rise_14;       // 14
-    sint16 rise_16;       // 16: how fast it sinks (func_8011A194)
+    sint16 rise_16;       // 16: how fast it sinks (st05_plane_crash)
     sint32 hit_18;        // 18: Scr_collision_check's result
     sint32 ground_1C;     // 1C: 1 on the ground
     sint32 hit_20;        // 20: Set_Atari's record
     sint32 value_24;      // 24
     uint8 track_28[0x10]; // 28: Search_Player_Init/Search_Player
-} ST05_BOAT_CTL;
+} ST05_PLANE_CTL;
 
-// A 0x3C0-byte work slot of the boats (D_801318F4's routines).
+// A plane, a 0x3C0-byte EM slot (st05_plane_move): flies at the player, pitches up to fire and
+// crashes when destroyed.
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -2042,7 +2043,7 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
-    sint8 index_C;                          // 0C: into D_80131910
+    sint8 index_C;                          // 0C: into st05_plane_start_tbl
     uint8 reserved0D[7];                    // 0D
     STCOM_SVECTOR position;                 // 14
     STCOM_FIXED_VECTOR position_fixed;      // 1C
@@ -2075,28 +2076,28 @@ typedef struct
     uint8 reserved160[0x20];  // 160
     STCOM_SVECTOR value_180;  // 180
     uint8 reserved188[0x1A0]; // 188
-    ST05_BOAT_CTL ctl;        // 328
+    ST05_PLANE_CTL ctl;       // 328
     uint8 reserved360[0x60];  // 360
-} ST05_BOAT;
+} ST05_PLANE;
 
-typedef void (*ST05_BOAT_FUNC)(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
+typedef void (*ST05_PLANE_FUNC)(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 
-void func_80118FF8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_80119188(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_801193C8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_8011948C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-sint32 func_8011953C(sint16 x, sint16 z, sint16 side);
-void func_80119E3C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_8011A094(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-sint32 func_80119D90(ST05_BOAT *wp);
+void st05_plane_init(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_main(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_damage(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_bounds(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+sint32 st05_plane_out_of_area(sint16 x, sint16 z, sint16 side);
+void st05_plane_wait(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_turn(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+sint32 st05_plane_facing_player(ST05_PLANE *wp);
 
-extern ST05_BOAT_FUNC D_80131900[];
-void func_80119718(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_80119A90(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
-void func_80119BE0(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
+extern ST05_PLANE_FUNC st05_plane_action_tbl[];
+void st05_plane_attack(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_bank(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
+void st05_plane_height(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 
-// A 0x10C-byte slot (Open_SHL_WORK) of kind 1: the spray a boat throws up (type 0x24) and the boss's
-// shots (types 0 and 1, func_8011C9B0).
+// A 0x10C-byte slot (Open_SHL_WORK) of kind 1: a plane's shots (type 0x24, st05_plane_shot) and the boss's
+// shots (types 0 and 1, st05_boss_shot).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -2113,9 +2114,9 @@ typedef struct
     STCOM_SVECTOR velocity;            // 44
     STCOM_SVECTOR accel;               // 4C
     uint8 reserved54[0xB8];            // 54
-} ST05_SPRAY;
+} ST05_SHOT;
 
-void func_8011986C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
+void st05_plane_shot(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 
 // The scratchpad angles EM_World_Pos_Calc tilts a model by: x and z.
 #define ST05_SP_TILT ((STCOM_SVECTOR *)0x1F800128)
@@ -2123,7 +2124,7 @@ void func_8011986C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl);
 // The same scratchpad angles as an array by joint (func_80111898): its model's draw reads them.
 #define ST05_SP_JOINT ((STCOM_SVECTOR *)0x1F800120)
 
-extern ST05_BOAT_FUNC D_801318F4[];
+extern ST05_PLANE_FUNC st05_plane_tbl[];
 
 // The talking face at +0x4E0 of the D_80131B9C objects, with their own counters after it.
 typedef struct
@@ -2144,9 +2145,9 @@ void func_80120434(ST05_OBJ *wp);
 #define ST05_ABS(x) ((x) < 0 ? -(x) : (x))
 
 // Called without its argument (retail passes whatever a0 holds).
-void func_8011CF8C();
+void st05_boss_step_fx();
 
-// STAGE_PART with its second byte named: -1 once the boss's joint is blown off (func_8011C720).
+// STAGE_PART with its second byte named: -1 once the boss's joint is blown off (st05_boss_die).
 typedef struct
 {
     uint8 value_0;
@@ -2185,7 +2186,7 @@ typedef struct
     sint8 value_EF;            // 52F
 } ST05_BOSS_CTL;
 
-// The large actor of D_80131988/D_80131998: ST05_OBJ's layout with its control block at +0x440.
+// The four-legged boss (st05_boss_move): ST05_OBJ's layout with its control block at +0x440.
 typedef struct
 {
     sint8 flags_0;   // 00
@@ -2232,7 +2233,7 @@ typedef struct
     uint8 reserved68[0x6];                  // 68
     sint16 value_6E;                        // 6E
     sint32 value_70;                        // 70
-    sint8 jump_74;                          // 74: nonzero while it jumps (func_8011B8F8)
+    sint8 jump_74;                          // 74: nonzero while it jumps (st05_boss_jump)
     uint8 reserved75[3];                    // 75
     sint32 value_78;                        // 78
     sint16 value_7C;                        // 7C
@@ -2318,32 +2319,32 @@ typedef struct
 
 typedef void (*ST05_BOSS_FUNC)(ST05_BOSS *wp);
 
-void func_8011ADB4(ST05_BOSS *wp);
-void func_8011AFA0(ST05_BOSS *wp);
-void func_8011B0B4(ST05_BOSS *wp);
-void func_8011B3CC(ST05_BOSS *wp);
-void func_8011B3FC(ST05_BOSS *wp);
-void func_8011B534(ST05_BOSS *wp);
-void func_8011B8F8(ST05_BOSS *wp);
-void func_8011BCF4(ST05_BOSS *wp);
-void func_8011BF0C(ST05_BOSS *wp);
-void func_8011C09C(ST05_BOSS *wp);
-void func_8011C198(ST05_BOSS *wp);
-void func_8011C5D8(ST05_BOSS *wp);
-void func_8011C720(ST05_BOSS *wp);
-void func_8011C9B0(ST05_BOSS *wp);
-void func_8011CC64(ST05_BOSS *wp);
-void func_8011CE1C(ST05_BOSS *wp);
-void func_8011D1E0(ST05_BOSS *wp);
-void func_8011D6F8(ST05_BOSS *wp);
-sint32 func_8011D580(ST05_BOSS *wp);
-sint32 func_8011D830(ST05_BOSS *wp);
-sint32 func_8011DA0C(ST05_BOSS *wp);
+void st05_boss_init(ST05_BOSS *wp);
+void st05_boss_main(ST05_BOSS *wp);
+void st05_boss_scene(ST05_BOSS *wp);
+void st05_boss_wait(ST05_BOSS *wp);
+void st05_boss_watch(ST05_BOSS *wp);
+void st05_boss_dash(ST05_BOSS *wp);
+void st05_boss_jump(ST05_BOSS *wp);
+void st05_boss_volley(ST05_BOSS *wp);
+void st05_boss_sweep(ST05_BOSS *wp);
+void st05_boss_lob(ST05_BOSS *wp);
+void st05_boss_spin(ST05_BOSS *wp);
+void st05_boss_recoil(ST05_BOSS *wp);
+void st05_boss_die(ST05_BOSS *wp);
+void st05_boss_shot(ST05_BOSS *wp);
+void st05_boss_sweep_step(ST05_BOSS *wp);
+void st05_boss_lob_shot(ST05_BOSS *wp);
+void st05_boss_action_next(ST05_BOSS *wp);
+void st05_boss_attack_pick(ST05_BOSS *wp);
+sint32 st05_boss_spot_pick(ST05_BOSS *wp);
+sint32 st05_boss_atari_set(ST05_BOSS *wp);
+sint32 st05_boss_damage(ST05_BOSS *wp);
 
-extern ST05_BOSS_FUNC D_80131988[];
-extern ST05_BOSS_FUNC D_80131998[];
-void func_8011D044(ST05_SPRAY *wp, uint8 big);
-sint32 func_8011D0E8(ST05_BOSS *wp, sint16 width, sint32 turn);
+extern ST05_BOSS_FUNC st05_boss_tbl[];
+extern ST05_BOSS_FUNC st05_boss_action_tbl[];
+void st05_boss_muzzle_fx(ST05_SHOT *wp, uint8 big);
+sint32 st05_boss_turn_to_player(ST05_BOSS *wp, sint16 width, sint32 turn);
 
 void func_80116A2C(ST05_VILLAGER *wp);
 
@@ -2406,7 +2407,7 @@ STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
 sint16 Scr_point_height(STCOM_SVECTOR *pos);
 
 void Obj_arc_vel_set_std(void *a0, void *a1, sint16 a2,
-                         sint32 a3); // a3 passed without narrowing (func_8011C9B0)
+                         sint32 a3); // a3 passed without narrowing (st05_boss_shot)
 
 // A 0x50-byte slot that times a run past the shop counter's items (func_8012BF74, func_8012B788):
 // the gate passed so far, the player's position last frame and the frame count.
@@ -2485,7 +2486,7 @@ STCOM_MATRIX *TransposeMatrix(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 
 void func_8011E750(ST05_OBJ *wp);
 
-// Returns a value here (as an implicit int): the allocation of func_8011B8F8 needs it.
+// Returns a value here (as an implicit int): the allocation of st05_boss_jump needs it.
 sint32 Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 
 void Draw_dist_far(void);

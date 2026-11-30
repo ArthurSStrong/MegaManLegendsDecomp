@@ -366,13 +366,13 @@ void func_801070B0(ST0B_OBJ *wp);
 
 void func_801053E4(STAGE_OBJ *wp);
 
-void func_8010CC38(STAGE_OBJ *wp);
+void st0b_sub_close(STAGE_OBJ *wp);
 
 void func_8010CEA0(STAGE_OBJ *wp);
 
 void func_8010CEC0(STAGE_OBJ *wp);
 
-void func_8010E34C(STAGE_OBJ *wp);
+void st0b_plane_close(STAGE_OBJ *wp);
 
 void func_801134D0(STCOM_EFFECT *arg0);
 
@@ -573,9 +573,9 @@ extern sint16 D_8011ABE6;
 extern sint16 D_8011ABE8;
 extern uint8 D_8011ABFC[];
 extern uint8 st0b_smoke_u_tbl[];
-extern sint16 D_8011B424[]; // func_8010C69C: the glow level per palette slot
+extern sint16 D_8011B424[]; // st0b_sub_dive: the glow level per palette slot
 extern uint8 D_8011B454[];
-extern sint16 D_8011B460[];
+extern sint16 st0b_plane_wobble_tbl[];
 extern sint32 st0b_homing_shot_atari_tbl[];
 extern sint32 st0b_homing_shot_damage_tbl[];
 extern sint16 D_8011B66A[];
@@ -1020,7 +1020,7 @@ typedef struct
 } ST0B_10C_D;
 
 void func_80111884(ST0B_10C_D *wp);
-sint32 func_8010DB7C(STAGE_OBJ *wp);
+sint32 st0b_plane_facing_player(STAGE_OBJ *wp);
 
 // A view of STAGE_10C with the fields r3_st06's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).
@@ -1227,8 +1227,8 @@ extern STAGE_ROOM2_FUNC D_80120324[];
 extern STAGE_SCRIPT_ENTRY D_801200D8[];
 void st0b_event_init(STAGE_ROOM *wp);
 
-// The control block func_8010C060 and func_8010C1EC take with their slot: flags, an angle, a
-// bobbing counter, the last hit (func_8010BAFC) and a tracking block for Search_Player_Ang/Search_Player.
+// The control block st0b_sub_watch and st0b_sub_attack take with their slot: flags, an angle, a
+// bobbing counter, the last hit (st0b_sub_damage) and a tracking block for Search_Player_Ang/Search_Player.
 typedef struct
 {
     uint8 reserved00[4];       // 00
@@ -1245,7 +1245,7 @@ typedef struct
     sint16 timer_24;           // 24
     uint16 count_26;           // 26
     sint16 value_28;           // 28
-    uint16 index_2A;           // 2A: into D_8011B460, or 0xFFFF
+    uint16 index_2A;           // 2A: into st0b_plane_wobble_tbl, or 0xFFFF
     STCOM_SVECTOR pos_2C;      // 2C: where it was hit
     uint32 hit_34;             // 34: damage in the low 24 bits, kind bits above
     sint32 value_38;           // 38
@@ -1254,20 +1254,20 @@ typedef struct
 
 typedef void (*ST0B_BOB2_FUNC)(STAGE_OBJ *wp, ST0B_BOB *bob);
 
-// The control block a bobbing object keeps at +0x308 (func_8010B4BC passes it to its routines).
+// The control block a bobbing object keeps at +0x308 (st0b_sub_move passes it to its routines).
 #define ST0B_OBJ_BOB(wp) ((ST0B_BOB *)((uint8 *)(wp) + 0x308))
 
 // A scratchpad vector EM_World_Pos_Calc reads (its y is a turn angle).
 #define ST0B_SP_ROT ((STCOM_SVECTOR *)0x1F800140)
 
-void func_8010BE88(STAGE_OBJ *wp, ST0B_BOB *bob);
-void func_8010C1EC(STAGE_OBJ *wp, ST0B_BOB *bob);
-void func_8010C264(STAGE_OBJ *wp, ST0B_BOB *bob);
-void func_8010C3B0(STAGE_OBJ *wp, ST0B_BOB *bob);
+void st0b_sub_bob(STAGE_OBJ *wp, ST0B_BOB *bob);
+void st0b_sub_attack(STAGE_OBJ *wp, ST0B_BOB *bob);
+void st0b_sub_torpedo_fire(STAGE_OBJ *wp, ST0B_BOB *bob);
+void st0b_sub_gun_fire(STAGE_OBJ *wp, ST0B_BOB *bob);
 
-extern ST0B_10C_FUNC D_8011BC58[];
-void func_80113120(ST0B_10C *wp);
-void func_801131F0(ST0B_10C *wp);
+extern ST0B_10C_FUNC st0b_torpedo_tbl[];
+void st0b_torpedo_hit_check(ST0B_10C *wp);
+void st0b_torpedo_atari_set(ST0B_10C *wp);
 
 // A ROCK_NEO record per 0x10C-slot kind (Shl_param_tbl).
 typedef struct
@@ -1720,7 +1720,7 @@ void func_80101FB4(STAGE_ROOM *wp);
 
 STAGE_OBJ *Open_WORK_5A4(void);
 
-void func_8010BAFC(ST0B_OBJ *wp, ST0B_BOB *bob);
+void st0b_sub_damage(ST0B_OBJ *wp, ST0B_BOB *bob);
 
 // The slot func_8011754C runs (a timed event with D_80120368's object), with its frame counter.
 typedef struct
@@ -1742,8 +1742,8 @@ typedef struct
 
 void func_80117E2C(ST0B_EVENT *wp);
 
-// The control block at +0x308 of the floating object (func_8010CEE0 passes it to its routines;
-// func_8010D494 reads its hit record, func_8010DC28 and func_8010DDD8 patrol with it).
+// The control block at +0x308 of the floating object (st0b_plane_move passes it to its routines;
+// st0b_plane_damage reads its hit record, st0b_plane_chase and st0b_plane_turn patrol with it).
 typedef struct
 {
     uint8 reserved00[4];    // 00
@@ -1760,7 +1760,7 @@ typedef struct
     sint16 speed_24;        // 24: how fast it sinks while dying
     sint16 angle_26;        // 26
     sint16 height_28;       // 28: the height it floats at
-    sint16 index_2A;        // 2A: into D_8011B460, or -1
+    sint16 index_2A;        // 2A: into st0b_plane_wobble_tbl, or -1
     sint32 value_2C;        // 2C
     sint32 value_30;        // 30
     sint32 value_34;        // 34
@@ -1771,7 +1771,7 @@ typedef struct
 
 void Search_Player_Reset(void *track);
 
-void func_8010D494(STAGE_OBJ *wp, ST0B_HIT_B *hit);
+void st0b_plane_damage(STAGE_OBJ *wp, ST0B_HIT_B *hit);
 
 void func_8010AE94(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl);
 
@@ -1798,8 +1798,8 @@ typedef struct
     uint8 v;
 } ST0B_UV;
 
-// A 0x10C-byte slot with a sprite at +0x88 and five trail points at +0xCC (func_80112D10 sets it
-// up, func_80113324 draws the trail).
+// A 0x10C-byte slot with a sprite at +0x88 and five trail points at +0xCC (st0b_torpedo_init sets it
+// up, st0b_torpedo_trail_draw draws the trail).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1830,10 +1830,10 @@ typedef struct
     uint8 reservedF4[0x18];                 // F4
 } ST0B_TRAIL5;
 
-extern ST0B_UV D_8011BC4C[]; // texture corners of func_80113324's trail sprites
+extern ST0B_UV D_8011BC4C[]; // texture corners of st0b_torpedo_trail_draw's trail sprites
 
-void func_8011325C(STAGE_OBJ *wp);
-void func_80113324(ST0B_TRAIL5 *wp);
+void st0b_torpedo_explode(STAGE_OBJ *wp);
+void st0b_torpedo_trail_draw(ST0B_TRAIL5 *wp);
 
 // From r3_st04 (ST04_ACTOR).
 // A 0x3C0-byte work slot as this stage's villagers use it: STAGE_ACTOR with the blocks at +0x348
@@ -2302,7 +2302,7 @@ void Draw_dist_far(void);
 void Pl00_shot_enable_off(void *pl);
 void Moji_task_kill(sint32 arg);
 
-// The control block at +0x328 of ST0B_BOAT.
+// The control block at +0x328 of ST0B_PLANE.
 typedef struct
 {
     uint16 flags_0;      // 00
@@ -2320,14 +2320,16 @@ typedef struct
     union
     {
         sint32 hit;       // Scr_collision_check's result
-        uint16 h[2];      // [1]: frames since it rose (func_8010D558)
+        uint16 h[2];      // [1]: frames since it rose (st0b_plane_attack)
     } u_18;               // 18
     sint32 ground_1C;     // 1C: 1 on the ground
     sint32 hit_20;        // 20: Set_Atari's record
     sint32 value_24;      // 24
     uint8 track_28[0x10]; // 28: Search_Player_Init/Search_Player
-} ST0B_BOAT_CTL;
+} ST0B_PLANE_CTL;
 
+// A plane (EM slot, st0b_plane_move) that flies at the player, pitches up to fire and crashes
+// into the water when destroyed.
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -2372,11 +2374,11 @@ typedef struct
     uint8 reserved160[0x20];  // 160
     STCOM_SVECTOR value_180;  // 180
     uint8 reserved188[0x1A0]; // 188
-    ST0B_BOAT_CTL ctl;        // 328
+    ST0B_PLANE_CTL ctl;       // 328
     uint8 reserved360[0x60];  // 360
-} ST0B_BOAT;
+} ST0B_PLANE;
 
-// A 0x10C-byte slot (Open_SHL_WORK) of the spray a boat throws up (kind 1, type 0x24).
+// A 0x10C-byte slot (Open_SHL_WORK) of a plane's shot (kind 1, type 0x24, st0b_plane_shot).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -2393,9 +2395,9 @@ typedef struct
     STCOM_SVECTOR velocity;            // 44
     STCOM_SVECTOR accel;               // 4C
     uint8 reserved54[0xB8];            // 54
-} ST0B_SPRAY;
+} ST0B_PLANE_SHOT;
 
-void func_8010D6AC(ST0B_BOAT *wp, ST0B_BOAT_CTL *ctl);
+void st0b_plane_shot(ST0B_PLANE *wp, ST0B_PLANE_CTL *ctl);
 
 typedef struct ST0B_GLOW ST0B_GLOW;
 
@@ -2576,31 +2578,31 @@ extern STAGE_OBJ *D_801203D4[]; // the kind 0x32 objects by index
 
 void func_80117C50(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place);
 
-extern ST0B_BOB2_FUNC D_8011B410[];
-void func_8010BBA0(STAGE_OBJ *wp, ST0B_BOB *bob);
+extern ST0B_BOB2_FUNC st0b_sub_action_tbl[];
+void st0b_sub_course(STAGE_OBJ *wp, ST0B_BOB *bob);
 
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
 typedef void (*ST0B_HIT_B_FUNC)(STAGE_OBJ *wp, ST0B_HIT_B *ctl);
 
-extern ST0B_HIT_B_FUNC D_8011B448[];
-void func_8010D8D0(STAGE_OBJ *wp, ST0B_HIT_B *ctl);
-void func_8010DA20(ST0B_OBJ *wp, ST0B_HIT_B *ctl);
+extern ST0B_HIT_B_FUNC st0b_plane_action_tbl[];
+void st0b_plane_bank(STAGE_OBJ *wp, ST0B_HIT_B *ctl);
+void st0b_plane_height(ST0B_OBJ *wp, ST0B_HIT_B *ctl);
 
 extern STAGE_OBJ_FUNC D_8011B4A8[];
 
-extern ST0B_BOB2_FUNC D_8011B404[];
+extern ST0B_BOB2_FUNC st0b_sub_tbl[];
 
 void Sce_script_timer_clear(void);
 
-// The floating object's control block at +0x308 and its hit point at +0x180 (func_8010CEE0).
+// The floating object's control block at +0x308 and its hit point at +0x180 (st0b_plane_move).
 #define ST0B_OBJ_HIT_B(wp)   ((ST0B_HIT_B *)((uint8 *)(wp) + 0x308))
 #define ST0B_OBJ_POS_180(wp) ((STCOM_SVECTOR *)((uint8 *)(wp) + 0x180))
 
 // A scratchpad vector EM_World_Pos_Calc reads (x and z: a tilt).
 #define ST0B_SP_TILT ((STCOM_SVECTOR *)0x1F800128)
 
-extern ST0B_HIT_B_FUNC D_8011B43C[];
+extern ST0B_HIT_B_FUNC st0b_plane_tbl[];
 sint32 Scr_height_check(void *wp);
 
 // ST0B_OBJ's joint points from +0x180, eight bytes apart: their pads are the palette slots'

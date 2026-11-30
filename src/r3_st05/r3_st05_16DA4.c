@@ -964,9 +964,11 @@ sint32 st05_calc_distance(STCOM_SVECTOR *a, STCOM_SVECTOR *b)
     return SquareRoot0(dx * dx + dy * dy + dz * dz);
 }
 
-void func_80118DE0(ST05_BOAT *wp)
+// A plane (EM slot), like st0b_plane_move: runs its routine (st05_plane_tbl), animates and
+// registers its hit box.
+void st05_plane_move(ST05_PLANE *wp)
 {
-    ST05_BOAT_CTL *ctl;
+    ST05_PLANE_CTL *ctl;
     STCOM_SVECTOR *tilt;
     sint32 mask;
 
@@ -977,7 +979,7 @@ void func_80118DE0(ST05_BOAT *wp)
     wp->scale.v.pad         = 0x4210;
     wp->ctl.random_2        = rand();
     ctl                     = &wp->ctl;
-    D_801318F4[wp->routine_0](wp, ctl);
+    st05_plane_tbl[wp->routine_0](wp, ctl);
     if ((wp->ctl.flags_0 & 0x200) || wp->anim_AC == 1)
     {
         if (wp->anim_prev_AD != wp->anim_AC)
@@ -1016,12 +1018,13 @@ void func_80118DE0(ST05_BOAT *wp)
     ctl->hit_20 = 0;
 }
 
-void func_80118FF8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Routine 0: starts at its point (st05_plane_start_tbl[index_C]) with life from its parameters.
+void st05_plane_init(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     STCOM_SVECTOR *start;
     sint16 life;
 
-    start          = &D_80131910[wp->index_C];
+    start          = &st05_plane_start_tbl[wp->index_C];
     ctl->flags_0   = 0xA;
     ctl->timer_4   = 0;
     ctl->timer_6   = 0;
@@ -1062,18 +1065,21 @@ void func_80118FF8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     wp->life_prev_B2     = life;
 }
 
-void func_80119188(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Routine 1: takes hits, keeps to the area; while flying attacks, banks and keeps its height;
+// runs its action (st05_plane_action_tbl): waits, then chases and turns in turn, crashing once
+// shot down.
+void st05_plane_main(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (ctl->flags_0 & 2)
     {
-        func_801193C8(wp, ctl);
+        st05_plane_damage(wp, ctl);
     }
-    func_8011948C(wp, ctl);
+    st05_plane_bounds(wp, ctl);
     if (!(ctl->flags_0 & 0x200))
     {
-        func_80119718(wp, ctl);
-        func_80119A90(wp, ctl);
-        func_80119BE0(wp, ctl);
+        st05_plane_attack(wp, ctl);
+        st05_plane_bank(wp, ctl);
+        st05_plane_height(wp, ctl);
     }
     switch (wp->anim_AC)
     {
@@ -1112,7 +1118,7 @@ void func_80119188(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
             }
             break;
     }
-    D_80131900[wp->routine_1](wp, ctl);
+    st05_plane_action_tbl[wp->routine_1](wp, ctl);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -1157,7 +1163,8 @@ void func_80119188(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_801193C8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Same logic as st0b_plane_damage.
+void st05_plane_damage(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     uint32 hit;
     sint32 damage;
@@ -1189,7 +1196,8 @@ void func_801193C8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_8011948C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Clears its in-area flag (bit 3) once it heads out of the area (st05_plane_out_of_area).
+void st05_plane_bounds(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (ctl->flags_0 & 0x10)
     {
@@ -1202,15 +1210,16 @@ void func_8011948C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
     if (ctl->flags_0 & 8)
     {
-        if (func_8011953C(wp->position.x, wp->position.z,
-                          ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) != 0)
+        if (st05_plane_out_of_area(wp->position.x, wp->position.z,
+                                   ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) != 0)
         {
             ctl->flags_0 &= ~8;
         }
     }
 }
 
-sint32 func_8011953C(sint16 x, sint16 z, sint16 side)
+// Returns 1 when (x, z) is past the area edge on the side the plane heads to (`side`, 0-3).
+sint32 st05_plane_out_of_area(sint16 x, sint16 z, sint16 side)
 {
     if (x < 0x200)
     {
@@ -1305,7 +1314,8 @@ sint32 func_8011953C(sint16 x, sint16 z, sint16 side)
     return 0;
 }
 
-void func_80119718(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Same logic as st0b_plane_attack.
+void st05_plane_attack(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (wp->anim_AC == 1)
     {
@@ -1317,7 +1327,7 @@ void func_80119718(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
         {
             if (!(ctl->count_8 & 3))
             {
-                func_8011986C(wp, ctl);
+                st05_plane_shot(wp, ctl);
             }
             ctl->count_8++;
         }
@@ -1351,18 +1361,19 @@ void func_80119718(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_8011986C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Same code as st0b_plane_shot.
+void st05_plane_shot(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     STCOM_FIXED_VECTOR dir;
     STCOM_SVECTOR step;
     STCOM_FIXED_VECTOR ofs;
-    ST05_SPRAY *fx;
+    ST05_SHOT *fx;
     sint32 spawned;
 
     spawned = 0;
     Calc_local_vec(&dir, wp->rotation.y, 0x600, 0, 0);
     Obj_pos_adj_round(&dir, &step);
-    fx = (ST05_SPRAY *)Open_SHL_WORK();
+    fx = (ST05_SHOT *)Open_SHL_WORK();
     if (fx != NULL)
     {
         fx->flags_0 = 3;
@@ -1384,7 +1395,7 @@ void func_8011986C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
         fx->accel.x      = 0;
         spawned          = 1;
     }
-    fx = (ST05_SPRAY *)Open_SHL_WORK();
+    fx = (ST05_SHOT *)Open_SHL_WORK();
     if (fx != NULL)
     {
         fx->flags_0 = 3;
@@ -1412,7 +1423,8 @@ void func_8011986C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_80119A90(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Same logic as st0b_plane_bank.
+void st05_plane_bank(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (ctl->flags_0 & 0x40)
     {
@@ -1458,7 +1470,8 @@ void func_80119A90(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_80119BE0(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Rises or sinks toward a flying height that depends on the ground ahead of it.
+void st05_plane_height(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     STCOM_FIXED_VECTOR ofs;
     STCOM_SVECTOR pos;
@@ -1517,7 +1530,8 @@ void func_80119BE0(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     wp->position_fixed.y = wp->position.y << 16;
 }
 
-sint32 func_80119D90(ST05_BOAT *wp)
+// Same code as st0b_plane_facing_player.
+sint32 st05_plane_facing_player(ST05_PLANE *wp)
 {
     if (STCOM_ABS(wp->rotation.y - Calc_degree(&wp->position_fixed, &Player_work.position_fixed)) <
         0x50)
@@ -1527,7 +1541,8 @@ sint32 func_80119D90(ST05_BOAT *wp)
     return 0;
 }
 
-void func_80119E3C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Action 0: hovers in place until scene flag 0x610 is set.
+void st05_plane_wait(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (Sce_flag_test(0x610) == 0)
     {
@@ -1543,7 +1558,9 @@ void func_80119E3C(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     wp->position_fixed.y = wp->position.y << 16;
 }
 
-void func_80119EE8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Action 1: flies on, homing in on the player and attacking with the player ahead; breaks away
+// after a while, or at once when it leaves the area.
+void st05_plane_chase(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     STCOM_PL_WORK *pl;
     sint32 track;
@@ -1598,7 +1615,8 @@ void func_80119EE8(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     }
 }
 
-void func_8011A094(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Action 2: flies slower and turns until it faces the player again or time runs out.
+void st05_plane_turn(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (wp->routine_2 == 0)
     {
@@ -1609,7 +1627,7 @@ void func_8011A094(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     if (ctl->flags_0 & 8)
     {
         Search_Player(ctl->track_28, wp);
-        if (func_80119D90(wp) != 0 || ctl->timer_4 == 0)
+        if (st05_plane_facing_player(wp) != 0 || ctl->timer_4 == 0)
         {
             ctl->flags_0 = (ctl->flags_0 & ~0x60) | 1;
         }
@@ -1626,7 +1644,8 @@ void func_8011A094(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     ctl->timer_4--;
 }
 
-void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
+// Action 3, shot down: explodes and falls, breaking up.
+void st05_plane_crash(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     STCOM_FIXED_VECTOR vec;
     STCOM_SVECTOR pos;
@@ -1653,9 +1672,10 @@ void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
             vec.x += wp->position_fixed.x;
             vec.z += wp->position_fixed.z;
             Obj_pos_adj_round(&vec, &pos);
-            wp->routine_2 =
-                (func_8011953C(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) != 0) ? 1
-                                                                                               : 2;
+            wp->routine_2 = (st05_plane_out_of_area(
+                                 pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) != 0)
+                                ? 1
+                                : 2;
             break;
         case 1:
             wp->rotation.y = (wp->rotation.y + 0x20) & 0xFFF;
@@ -1664,7 +1684,8 @@ void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
             vec.x += wp->position_fixed.x;
             vec.z += wp->position_fixed.z;
             Obj_pos_adj_round(&vec, &pos);
-            if (func_8011953C(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) == 0)
+            if (st05_plane_out_of_area(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) ==
+                0)
             {
                 ctl->timer_4 = 0x78;
                 ctl->flags_0 |= 8;
@@ -1686,7 +1707,8 @@ void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
             vec.x += wp->position_fixed.x;
             vec.z += wp->position_fixed.z;
             Obj_pos_adj_round(&vec, &pos);
-            if (func_8011953C(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) == 0)
+            if (st05_plane_out_of_area(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) ==
+                0)
             {
                 if (Scr_height_calc(&pos, D_80131920, 0, 0xFFFF) >= -0x27F)
                 {
@@ -1809,7 +1831,7 @@ void func_8011A194(ST05_BOAT *wp, ST05_BOAT_CTL *ctl)
     ctl->count_A++;
 }
 
-void func_8011A7C8(STAGE_OBJ *wp)
+void st05_plane_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -1881,7 +1903,9 @@ void func_8011A988(STAGE_OBJ *wp)
     }
 }
 
-void func_8011A9EC(ST05_BOSS *wp)
+// The four-legged boss (5A4 slot): runs its routine (st05_boss_tbl), animates, registers its
+// hit boxes, finds which area (st05_boss_zone_tbl) it and the player are in, and casts shadows.
+void st05_boss_move(ST05_BOSS *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_BOSS_CTL *ctl;
@@ -1900,7 +1924,7 @@ void func_8011A9EC(ST05_BOSS *wp)
     }
     ctl->random_2 = rand();
     ctl->dist_E0  = SquareRoot0(wp->value_80);
-    D_80131988[wp->routine_0](wp);
+    st05_boss_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
         EM_Char_Set(wp, wp->anim_AC, 0);
@@ -1915,12 +1939,14 @@ void func_8011A9EC(ST05_BOSS *wp)
     }
     if (ctl->flags_0 & 8)
     {
-        func_8011D830(wp);
+        st05_boss_atari_set(wp);
     }
     for (i = 0; i < 16; i++)
     {
-        if ((pl->position.x >> 9) >= D_801319D4[i][0] && (pl->position.x >> 9) < D_801319D4[i][2] &&
-            (pl->position.z >> 9) >= D_801319D4[i][1] && (pl->position.z >> 9) < D_801319D4[i][3])
+        if ((pl->position.x >> 9) >= st05_boss_zone_tbl[i][0] &&
+            (pl->position.x >> 9) < st05_boss_zone_tbl[i][2] &&
+            (pl->position.z >> 9) >= st05_boss_zone_tbl[i][1] &&
+            (pl->position.z >> 9) < st05_boss_zone_tbl[i][3])
         {
             break;
         }
@@ -1928,8 +1954,10 @@ void func_8011A9EC(ST05_BOSS *wp)
     ctl->value_EC = i;
     for (i = 0; i < 4; i++)
     {
-        if ((wp->position.x >> 9) >= D_801319D4[i][0] && (wp->position.x >> 9) < D_801319D4[i][2] &&
-            (wp->position.z >> 9) >= D_801319D4[i][1] && (wp->position.z >> 9) < D_801319D4[i][3])
+        if ((wp->position.x >> 9) >= st05_boss_zone_tbl[i][0] &&
+            (wp->position.x >> 9) < st05_boss_zone_tbl[i][2] &&
+            (wp->position.z >> 9) >= st05_boss_zone_tbl[i][1] &&
+            (wp->position.z >> 9) < st05_boss_zone_tbl[i][3])
         {
             break;
         }
@@ -1956,7 +1984,9 @@ void func_8011A9EC(ST05_BOSS *wp)
     }
 }
 
-void func_8011ADB4(ST05_BOSS *wp)
+// Routine 0: life from its parameters (Work_5A4_param_tbl), its model; variant 0 fights,
+// variants 1 and 2 play a scene (routine 3).
+void st05_boss_init(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint16 i;
@@ -2023,7 +2053,9 @@ void func_8011ADB4(ST05_BOSS *wp)
     ctl->timer_4    = 0xF;
 }
 
-void func_8011AFA0(ST05_BOSS *wp)
+// Routine 1: keeps the life gauge up when close, takes hits, runs its action
+// (st05_boss_action_tbl) and picks the next one when it ends (st05_boss_action_next); solid.
+void st05_boss_main(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint32 i;
@@ -2034,12 +2066,12 @@ void func_8011AFA0(ST05_BOSS *wp)
     }
     if (wp->ctl.flags_0 & 2)
     {
-        func_8011DA0C(wp);
+        st05_boss_damage(wp);
     }
-    D_80131998[wp->routine_1](wp);
+    st05_boss_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
-        func_8011D1E0(wp);
+        st05_boss_action_next(wp);
         *(uint16 *)&wp->routine_2 = 0;
         wp->ctl.flags_0 &= ~1;
     }
@@ -2055,12 +2087,13 @@ void func_8011AFA0(ST05_BOSS *wp)
     }
 }
 
-void func_8011B094(STAGE_OBJ *wp)
+void st05_boss_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }
 
-void func_8011B0B4(ST05_BOSS *wp)
+// Routine 3, in scenes: steps set by the scene (rising, landing, dropping in from above).
+void st05_boss_scene(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint16 i;
@@ -2082,7 +2115,7 @@ void func_8011B0B4(ST05_BOSS *wp)
         case 2:
             if (ctl->timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             if (--ctl->timer_4 == 2)
             {
@@ -2149,7 +2182,7 @@ void func_8011B0B4(ST05_BOSS *wp)
                 wp->value_44.half[0] = 0;
                 wp->anim_AC          = 0x13;
                 wp->routine_1        = 0;
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             wp->position_fixed.v.y = wp->position.y << 16;
             break;
@@ -2160,7 +2193,8 @@ void func_8011B0B4(ST05_BOSS *wp)
     }
 }
 
-void func_8011B3CC(ST05_BOSS *wp)
+// Action 0: waits out its timer, then watches.
+void st05_boss_wait(ST05_BOSS *wp)
 {
     sint16 temp_v0;
 
@@ -2173,7 +2207,9 @@ void func_8011B3CC(ST05_BOSS *wp)
     wp->routine_1 = 1;
 }
 
-void func_8011B3FC(ST05_BOSS *wp)
+// Action 1: watches the player; moves to another spot (st05_boss_spot_pick) or picks an attack
+// by distance (st05_boss_attack_pick); below half life it heads for the middle spot.
+void st05_boss_watch(ST05_BOSS *wp)
 {
     switch (wp->routine_2)
     {
@@ -2199,7 +2235,7 @@ void func_8011B3FC(ST05_BOSS *wp)
                     break;
                 }
             }
-            else if (func_8011D580(wp))
+            else if (st05_boss_spot_pick(wp))
             {
                 wp->ctl.flags_0 |= 1;
                 break;
@@ -2210,7 +2246,7 @@ void func_8011B3FC(ST05_BOSS *wp)
                 wp->ctl.flags_0 |= 1;
                 break;
             }
-            func_8011D6F8(wp);
+            st05_boss_attack_pick(wp);
             break;
     }
 }
@@ -2219,7 +2255,8 @@ void func_8011B52C(void)
 {
 }
 
-void func_8011B534(ST05_BOSS *wp)
+// Action 3: turns, runs across to its spot (sound 0xCB) and turns to face the player.
+void st05_boss_dash(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -2259,23 +2296,23 @@ void func_8011B534(ST05_BOSS *wp)
             if (wp->value_A7 == -1)
             {
                 wp->routine_2++;
-                wp->routine_3  = 0;
-                wp->rotation.y = wp->ctl.target_C0.pad;
-                wp->ctl.timer_4 =
-                    D_80131A14[wp->ctl.value_EE].pad + D_80131A14[wp->ctl.value_ED].pad;
+                wp->routine_3   = 0;
+                wp->rotation.y  = wp->ctl.target_C0.pad;
+                wp->ctl.timer_4 = st05_boss_spot_tbl[wp->ctl.value_EE].pad +
+                                  st05_boss_spot_tbl[wp->ctl.value_ED].pad;
             }
             break;
         case 1:
             if (wp->ctl.timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             wp->value_44.half[0] = 0x400;
             Obj_pos_set(wp, 0x400, 0, 0);
             if (--wp->ctl.timer_4 == 0)
             {
                 wp->value_44.half[0] = 0;
-                wp->position         = D_80131A14[wp->ctl.value_EE];
+                wp->position         = st05_boss_spot_tbl[wp->ctl.value_EE];
                 Player_work.value_C4 = pl->position;
                 wp->value_C4         = wp->position;
                 wp->ctl.size_C8.x    = 2;
@@ -2310,7 +2347,7 @@ void func_8011B534(ST05_BOSS *wp)
         case 2:
             if (wp->ctl.timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             wp->rotation.y = (wp->rotation.y + wp->ctl.value_EF * 64) & 0xFFF;
             if (--wp->ctl.timer_4 <= 0)
@@ -2332,7 +2369,8 @@ void func_8011B8F0(void)
 {
 }
 
-void func_8011B8F8(ST05_BOSS *wp)
+// Action 5: jumps to its target spot (sound 0xC9), landing with a quake (sound 0xCA).
+void st05_boss_jump(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint16 steps;
@@ -2434,7 +2472,7 @@ void func_8011B8F8(ST05_BOSS *wp)
             wp->jump_74          = 0;
             wp->anim_AC          = 0x13;
             Sound_call2(0xCA, &wp->position);
-            func_8011CF8C(wp);
+            st05_boss_step_fx(wp);
             Swing_Camera2(0x1E, 0x400, 0x2800, &wp->position);
         }
         wp->position_fixed.v.x = wp->position.x << 16;
@@ -2443,7 +2481,8 @@ void func_8011B8F8(ST05_BOSS *wp)
     }
 }
 
-void func_8011BCF4(ST05_BOSS *wp)
+// Action 6: fires a volley of shots (st05_boss_shot), turning to keep the player in front.
+void st05_boss_volley(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
 
@@ -2513,7 +2552,7 @@ void func_8011BCF4(ST05_BOSS *wp)
                 if (ctl->value_E8 == 2 || wp->value_A7 == -1)
                 {
                     ctl->value_E6 = 0;
-                    func_8011C9B0(wp);
+                    st05_boss_shot(wp);
                     if (wp->routine_2 < ctl->value_E9)
                     {
                         wp->routine_2++;
@@ -2528,10 +2567,11 @@ void func_8011BCF4(ST05_BOSS *wp)
                 break;
         }
     }
-    func_8011D0E8(wp, 2, !(ctl->flags_0 & 0x400) ? 8 : 0x18);
+    st05_boss_turn_to_player(wp, 2, !(ctl->flags_0 & 0x400) ? 8 : 0x18);
 }
 
-void func_8011BF0C(ST05_BOSS *wp)
+// Action 7: sweeps a blast along the ground in front of it (st05_boss_sweep_step, sound 0xCF).
+void st05_boss_sweep(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint32 turn;
@@ -2579,7 +2619,7 @@ void func_8011BF0C(ST05_BOSS *wp)
                 wp->routine_2++;
                 if (!(++ctl->timer_4 & 1))
                 {
-                    func_8011CC64(wp);
+                    st05_boss_sweep_step(wp);
                     if (!(ctl->flags_0 & 0x40))
                     {
                         wp->routine_2 = 0xFF;
@@ -2594,10 +2634,11 @@ void func_8011BF0C(ST05_BOSS *wp)
     {
         turn = 2;
     }
-    func_8011D0E8(wp, 2, turn);
+    st05_boss_turn_to_player(wp, 2, turn);
 }
 
-void func_8011C09C(ST05_BOSS *wp)
+// Action 8: lobs bombs around the player (st05_boss_lob_shot) for 0x3C frames.
+void st05_boss_lob(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint32 turn;
@@ -2622,7 +2663,7 @@ void func_8011C09C(ST05_BOSS *wp)
             case 1:
                 if (!(++wp->ctl.timer_4 & 3))
                 {
-                    func_8011CE1C(wp);
+                    st05_boss_lob_shot(wp);
                 }
                 if (wp->ctl.timer_4 >= 0x3D)
                 {
@@ -2636,10 +2677,11 @@ void func_8011C09C(ST05_BOSS *wp)
     {
         turn = 4;
     }
-    func_8011D0E8(wp, 2, turn);
+    st05_boss_turn_to_player(wp, 2, turn);
 }
 
-void func_8011C198(ST05_BOSS *wp)
+// Action 9: spins faster and faster (sound 0xCD), moving about and firing, then stops.
+void st05_boss_spin(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
 
@@ -2686,7 +2728,7 @@ void func_8011C198(ST05_BOSS *wp)
         case 1:
             if (ctl->timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             if (--ctl->timer_4 == 0)
             {
@@ -2701,7 +2743,7 @@ void func_8011C198(ST05_BOSS *wp)
                     ctl->timer_4 = 0x90;
                 }
             }
-            if ((func_8011D0E8(wp, 2, !(ctl->flags_0 & 0x400) ? 8 : 0x10) & 2) &&
+            if ((st05_boss_turn_to_player(wp, 2, !(ctl->flags_0 & 0x400) ? 8 : 0x10) & 2) &&
                 ctl->value_E9 == 0)
             {
                 ctl->timer_4  = 0x40;
@@ -2712,7 +2754,7 @@ void func_8011C198(ST05_BOSS *wp)
         case 2:
             if (ctl->timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
             if (ctl->timer_4 % 10 == 0)
             {
@@ -2745,7 +2787,7 @@ void func_8011C198(ST05_BOSS *wp)
                     if (ctl->timer_4 >= 0x30 && ctl->dist_E0 >= 0x300)
                     {
                         ctl->value_E6 = 5;
-                        func_8011C9B0(wp);
+                        st05_boss_shot(wp);
                     }
                 }
             }
@@ -2767,7 +2809,7 @@ void func_8011C198(ST05_BOSS *wp)
                     }
                     if (ctl->timer_4 >= 0x30 && ctl->timer_4 <= 0x50 && ctl->dist_E0 >= 0x300)
                     {
-                        func_8011C9B0(wp);
+                        st05_boss_shot(wp);
                     }
                 }
             }
@@ -2783,14 +2825,14 @@ void func_8011C198(ST05_BOSS *wp)
         case 4:
             if (ctl->timer_4 & 1)
             {
-                func_8011CF8C(wp);
+                st05_boss_step_fx(wp);
             }
-            func_8011D0E8(wp, 2, !(ctl->flags_0 & 0x400) ? 0x10 : 0x20);
+            st05_boss_turn_to_player(wp, 2, !(ctl->flags_0 & 0x400) ? 0x10 : 0x20);
             if (ctl->timer_4-- != 0)
             {
                 if ((ctl->timer_4 & 3) == 0)
                 {
-                    func_8011C9B0(wp);
+                    st05_boss_shot(wp);
                 }
             }
             else
@@ -2804,7 +2846,8 @@ void func_8011C198(ST05_BOSS *wp)
     }
 }
 
-void func_8011C5D8(ST05_BOSS *wp)
+// Action 10: reels back after enough hits to its first leg.
+void st05_boss_recoil(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
 
@@ -2839,7 +2882,9 @@ void func_8011C5D8(ST05_BOSS *wp)
     }
 }
 
-void func_8011C720(ST05_BOSS *wp)
+// Action 11: blows up joint by joint (st05_boss_die_joint_tbl) and sinks; sets scene flag 0x660
+// and stops the music.
+void st05_boss_die(ST05_BOSS *wp)
 {
     STCOM_SVECTOR pos;
     STCOM_EFFECT *fx;
@@ -2853,7 +2898,7 @@ void func_8011C720(ST05_BOSS *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->position           = D_80131A14[1];
+            wp->position           = st05_boss_spot_tbl[1];
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
@@ -2869,7 +2914,7 @@ void func_8011C720(ST05_BOSS *wp)
                     fx->flags_0                = 7;
                     fx->kind_2                 = 0x80;
                     fx->variant_3              = 2;
-                    joint                      = D_80131A4C[wp->routine_3 >> 2];
+                    joint                      = st05_boss_die_joint_tbl[wp->routine_3 >> 2];
                     pos                        = wp->joint_180[joint];
                     fx->sprite.position        = pos;
                     wp->part_F8[joint].value_1 = -1;
@@ -2909,9 +2954,10 @@ void func_8011C720(ST05_BOSS *wp)
     }
 }
 
-void func_8011C9B0(ST05_BOSS *wp)
+// Fires one shot (SHL kind 1, type 0 straight or 1 lobbed at the player), with a muzzle flash.
+void st05_boss_shot(ST05_BOSS *wp)
 {
-    ST05_SPRAY *shot;
+    ST05_SHOT *shot;
     ST05_BOSS_CTL *ctl;
     ST05_PL_VIEW *pl;
     sint16 spread;
@@ -2921,7 +2967,7 @@ void func_8011C9B0(ST05_BOSS *wp)
 
     ctl  = &wp->ctl;
     pl   = &ST05_PL;
-    shot = (ST05_SPRAY *)Open_SHL_WORK();
+    shot = (ST05_SHOT *)Open_SHL_WORK();
     if (shot == NULL)
     {
         return;
@@ -2987,10 +3033,12 @@ void func_8011C9B0(ST05_BOSS *wp)
         Obj_target_vel_set(shot, &pl->value_C4, (ctl->value_E8 & 2) ? 0x80 : 0x60);
         Sound_call2(0xE3, &wp->position);
     }
-    func_8011D044(shot, ctl->value_E8 & 1);
+    st05_boss_muzzle_fx(shot, ctl->value_E8 & 1);
 }
 
-void func_8011CC64(ST05_BOSS *wp)
+// Moves the sweeping blast one step out; it ends past the player or on a wall, and damages map
+// objects it meets.
+void st05_boss_sweep_step(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -3035,7 +3083,8 @@ void func_8011CC64(ST05_BOSS *wp)
     }
 }
 
-void func_8011CE1C(ST05_BOSS *wp)
+// Lobs one bomb (SHL kind 1) to a random point near the player (sound 0xCE).
+void st05_boss_lob_shot(ST05_BOSS *wp)
 {
     STAGE_10C *obj;
     sint32 angle;
@@ -3071,7 +3120,8 @@ void func_8011CE1C(ST05_BOSS *wp)
     }
 }
 
-void func_8011CF8C(ST05_BOSS *wp)
+// Kicks up an effect (kind 0x83) at each of its four feet.
+void st05_boss_step_fx(ST05_BOSS *wp)
 {
     STCOM_EFFECT *fx;
     sint16 i;
@@ -3092,7 +3142,8 @@ void func_8011CF8C(ST05_BOSS *wp)
     }
 }
 
-void func_8011D044(ST05_SPRAY *wp, uint8 big)
+// Opens the muzzle effect of a shot (kind 0x84, or 0x83 when `big`).
+void st05_boss_muzzle_fx(ST05_SHOT *wp, uint8 big)
 {
     STCOM_EFFECT *fx;
 
@@ -3120,7 +3171,9 @@ void func_8011D044(ST05_SPRAY *wp, uint8 big)
     }
 }
 
-sint32 func_8011D0E8(ST05_BOSS *wp, sint16 width, sint32 turn)
+// Turns by `turn` toward the player unless the player is within `width` in front; returns
+// View_check_center's sides (bit 1: in front).
+sint32 st05_boss_turn_to_player(ST05_BOSS *wp, sint16 width, sint32 turn)
 {
     sint32 side;
 
@@ -3145,7 +3198,9 @@ sint32 func_8011D0E8(ST05_BOSS *wp, sint16 width, sint32 turn)
     return side;
 }
 
-void func_8011D1E0(ST05_BOSS *wp)
+// Picks the next action when one ends: after watching, moves to its new spot (dash or jump);
+// after a move, watches; after a recoil, dies at 0 life or moves on.
+void st05_boss_action_next(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -3170,11 +3225,11 @@ void func_8011D1E0(ST05_BOSS *wp)
                     angle += 0x1000;
                 }
                 ctl->home_B8       = wp->position;
-                ctl->target_C0     = D_80131A14[ctl->value_ED];
+                ctl->target_C0     = st05_boss_spot_tbl[ctl->value_ED];
                 ctl->home_B8.pad   = wp->rotation.y;
                 ctl->target_C0.pad = angle;
-                if (wp->position.x == D_80131A14[ctl->value_ED].x &&
-                    wp->position.z == D_80131A14[ctl->value_ED].z)
+                if (wp->position.x == st05_boss_spot_tbl[ctl->value_ED].x &&
+                    wp->position.z == st05_boss_spot_tbl[ctl->value_ED].z)
                 {
                     wp->routine_1 = 3;
                 }
@@ -3200,7 +3255,7 @@ void func_8011D1E0(ST05_BOSS *wp)
             break;
         case 3:
             ctl->timer_4 = 0xA;
-            func_8011D6F8(wp);
+            st05_boss_attack_pick(wp);
             break;
         case 6:
             wp->routine_1 = 1;
@@ -3215,8 +3270,8 @@ void func_8011D1E0(ST05_BOSS *wp)
             ctl->timer_4  = 0x5A;
             break;
         case 9:
-            if ((ctl->flags_0 & 0x200) && wp->position.x == D_80131A14[1].x &&
-                wp->position.z == D_80131A14[1].z)
+            if ((ctl->flags_0 & 0x200) && wp->position.x == st05_boss_spot_tbl[1].x &&
+                wp->position.z == st05_boss_spot_tbl[1].z)
             {
                 wp->routine_1             = 1;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -3224,7 +3279,7 @@ void func_8011D1E0(ST05_BOSS *wp)
                 break;
             }
             ctl->home_B8       = wp->position;
-            ctl->target_C0     = D_80131A14[ctl->value_EE];
+            ctl->target_C0     = st05_boss_spot_tbl[ctl->value_EE];
             angle              = Calc_degree2(&ctl->target_C0, &pl->position);
             ctl->home_B8.pad   = wp->rotation.y;
             ctl->target_C0.pad = angle;
@@ -3248,7 +3303,7 @@ void func_8011D1E0(ST05_BOSS *wp)
                 break;
             }
             ctl->home_B8       = wp->position;
-            ctl->target_C0     = D_80131A14[ctl->value_ED];
+            ctl->target_C0     = st05_boss_spot_tbl[ctl->value_ED];
             angle              = Calc_degree2(&ctl->target_C0, &pl->position);
             ctl->home_B8.pad   = wp->rotation.y;
             ctl->target_C0.pad = angle;
@@ -3258,7 +3313,8 @@ void func_8011D1E0(ST05_BOSS *wp)
     }
 }
 
-sint32 func_8011D580(ST05_BOSS *wp)
+// Picks the spot to move to by the area the player is in; returns 1 if it should move.
+sint32 st05_boss_spot_pick(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint32 found;
@@ -3317,7 +3373,8 @@ sint32 func_8011D580(ST05_BOSS *wp)
     return found;
 }
 
-void func_8011D6F8(ST05_BOSS *wp)
+// Picks an attack by distance at random (st05_boss_attack_tbl), turning to the player first.
+void st05_boss_attack_pick(ST05_BOSS *wp)
 {
     STCOM_PL_WORK *pl;
     sint32 range;
@@ -3329,12 +3386,12 @@ void func_8011D6F8(ST05_BOSS *wp)
         wp->routine_1 = 1;
         return;
     }
-    wp->routine_1             = D_80131A34[range][wp->ctl.random_2 & 3];
+    wp->routine_1             = st05_boss_attack_tbl[range][wp->ctl.random_2 & 3];
     *(uint16 *)&wp->routine_2 = 0;
-    if (wp->routine_1 != 9 && !(func_8011D0E8(wp, 9, 0) & 2))
+    if (wp->routine_1 != 9 && !(st05_boss_turn_to_player(wp, 9, 0) & 2))
     {
         wp->ctl.home_B8           = wp->position;
-        wp->ctl.target_C0         = D_80131A14[wp->ctl.value_EE];
+        wp->ctl.target_C0         = st05_boss_spot_tbl[wp->ctl.value_EE];
         wp->ctl.target_C0.pad     = Calc_degree2(&wp->ctl.target_C0, &pl->position);
         wp->ctl.value_E8          = 0;
         wp->routine_1             = 5;
@@ -3343,7 +3400,8 @@ void func_8011D6F8(ST05_BOSS *wp)
     }
 }
 
-sint32 func_8011D830(ST05_BOSS *wp)
+// Registers nine hit boxes: two per leg and one at the front.
+sint32 st05_boss_atari_set(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint16 i;
@@ -3371,7 +3429,9 @@ sint32 func_8011D830(ST05_BOSS *wp)
     return 1;
 }
 
-sint32 func_8011DA0C(ST05_BOSS *wp)
+// Takes hits off its life (flashing the leg hit); at 0 it dies in the middle spot (elsewhere it
+// keeps 1 life); hits on its first leg build up to a recoil, and life thresholds raise its pace.
+sint32 st05_boss_damage(ST05_BOSS *wp)
 {
     ST05_BOSS_CTL *ctl;
     sint32 total;
