@@ -6,7 +6,7 @@
 #include "stage_common/stcom23.h"
 #include "stage_common/stcom18.h"
 
-// Byte offset of the wheel life array in ST19_WHEEL_CTL.
+// Byte offset of the guns' life array in ST19_WHEEL_CTL.
 #define ST19_WHEEL_LIFE_OFFSET 0x62
 
 // A view of STAGE_OBJ with the fields r3_st19's own code uses named by offset (generated from the
@@ -328,9 +328,9 @@ typedef struct
 
 void func_80108038(STAGE_OBJ *wp);
 
-void func_80104104(STAGE_OBJ *wp);
+void st19_twin_gun_close(STAGE_OBJ *wp);
 
-void func_80105E10(STAGE_OBJ *wp);
+void st19_boss_close(STAGE_OBJ *wp);
 
 void func_80108018(STAGE_OBJ *wp);
 
@@ -409,9 +409,9 @@ void func_80100DDC(STAGE_ROOM *wp);
 extern uint8 D_801171A0[];
 void func_80100E28(STAGE_ROOM *wp);
 
-void func_80107040(STCOM_PL_WORK *arg0);
+void st19_boss_map_hit(STCOM_PL_WORK *arg0);
 
-void func_801070FC(STAGE_OBJ *wp);
+void st19_boss_wreck_start(STAGE_OBJ *wp);
 
 void func_801052E8(STAGE_OBJ *wp);
 
@@ -530,25 +530,25 @@ extern sint8 *D_801197A8[];
 void func_80111E84(sint32 index);
 void func_80111EC0(sint32 index);
 
-void func_80106AC0(ST19_OBJ *wp);
+void st19_boss_walk_end(ST19_OBJ *wp);
 
 void func_80108044(ST19_OBJ *wp);
 
-void func_8010714C(ST19_OBJ *wp);
+void st19_boss_wreck_wait(ST19_OBJ *wp);
 
-void func_80104F04(ST19_OBJ *wp);
+void st19_twin_gun_wreck_wait(ST19_OBJ *wp);
 
 void func_80108D18(ST19_OBJ *wp);
 void func_8010806C(ST19_OBJ *wp);
 
-void func_80104E94(ST19_OBJ *wp);
+void st19_twin_gun_wreck_start(ST19_OBJ *wp);
 
-void func_801067D0(ST19_OBJ *wp);
+void st19_boss_walk_stop(ST19_OBJ *wp);
 
 void Gauge_close(ST19_OBJ *);
-void func_80107178(ST19_OBJ *wp);
+void st19_boss_wreck_slide(ST19_OBJ *wp);
 
-void func_80104F34(ST19_OBJ *wp);
+void st19_twin_gun_wreck_fall(ST19_OBJ *wp);
 
 extern sint16 *D_80119AE0[];
 extern sint16 *D_80119B60[];
@@ -734,7 +734,7 @@ ST19_SPARK *func_8010E99C(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 
                           uint8 hide);
 
 // func_8010E99C as the turret's caller saw it: retail passes no sixth argument there
-// (func_80106CF4), so that file's declaration had no prototype.
+// (st19_boss_damage), so that file's declaration had no prototype.
 typedef ST19_SPARK *(*ST19_SPARK_NEW_FUNC)();
 #define ST19_SPARK_NEW ((ST19_SPARK_NEW_FUNC)func_8010E99C)
 
@@ -786,8 +786,8 @@ typedef struct
     sint32 hit_40;           // 388
 } ST19_HOME;
 
-// The homing shot (SHL kind 2, st19_homing_shot_move) a spinning car charges in front of it and
-// releases by setting value_C negative (func_80104124).
+// The homing shot (SHL kind 2, st19_homing_shot_move) the twin gun (st19_twin_gun_move) charges in
+// front of a barrel and releases by setting value_C negative (st19_twin_gun_fire_homing).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -806,16 +806,16 @@ typedef struct
     uint8 reserved66[0xA6];            // 66
 } ST19_HELD;
 
-// The block at +0x2C8 of an ST19_OBJ (func_801044B4 reaches it through a pointer).
+// The block at +0x2C8 of an ST19_OBJ (st19_twin_gun_gun_reset reaches it through a pointer).
 typedef struct
 {
     uint8 reserved0[8];         // 2C8
-    STCOM_SVECTOR pos_8;        // 2D0: a hit sphere's center (func_80103B3C)
+    STCOM_SVECTOR pos_8;        // 2D0: a hit sphere's center (st19_twin_gun_main)
     STCOM_SVECTOR wheel_10[2];  // 2D8: the wheels' hit points
-    sint32 hit_20[3][2];        // 2E8: [0] is cleared on setup (func_801039B8)
+    sint32 hit_20[3][2];        // 2E8: [0] is cleared on setup (st19_twin_gun_init)
     uint8 reserved38[0x10];     // 300
-    ST19_HELD *held_48;         // 310: the homing shot it charges (func_80104124)
-    STCOM_FIXED_VECTOR step_4C; // 314: a shell's step (func_801046A0)
+    ST19_HELD *held_48;         // 310: the homing shot it charges (st19_twin_gun_fire_homing)
+    STCOM_FIXED_VECTOR step_4C; // 314: a shell's step (st19_twin_gun_spray)
     STCOM_SVECTOR step_5C;      // 324: the same in halfwords
     sint16 life_64[2];          // 32C: by gun
     sint16 angle_68[2];         // 330
@@ -867,7 +867,7 @@ typedef struct
 
 extern ST19_PROP_REC D_801183C0[];
 
-// The block at +0x2E8 of an ST19_OBJ (func_80105474 reaches it through a pointer).
+// The block at +0x2E8 of an ST19_OBJ (st19_boss_move reaches it through a pointer).
 // A hit record: damage in the low 24 bits (ST19_WHEEL_CTL, ST19_CTL).
 typedef struct
 {
@@ -879,9 +879,9 @@ typedef struct
 {
     ST19_SPARK *spark_0[2];     // 2E8: by gun
     ST19_SPARK *spark_8;        // 2F0: the body's
-    STCOM_FIXED_VECTOR fixed_C; // 2F4: a gun's position (func_80105E30); a scale (func_801064A0)
-    STCOM_SVECTOR pos_1C;       // 304: a hit sphere's center (func_80105818)
-    STCOM_SVECTOR rot_24;       // 30C: a shell's rotation (func_801064A0)
+    STCOM_FIXED_VECTOR fixed_C; // 2F4: gun position (st19_boss_gun_aim); scale (st19_boss_missile)
+    STCOM_SVECTOR pos_1C;       // 304: a hit sphere's center (st19_boss_main)
+    STCOM_SVECTOR rot_24;       // 30C: a shell's rotation (st19_boss_missile)
     ST19_WHEEL_HIT hit_2C;      // 314: the body's
     ST19_WHEEL_HIT hit_34[3];   // 31C: [0] and [1] the guns'
     uint8 track_4C[0x10];       // 334: Search_Player_Init
@@ -890,19 +890,20 @@ typedef struct
     sint16 life_70[4];          // 358: by gun
     sint16 random_78;           // 360: a new random number every frame
     uint8 reserved7A;           // 362
-    uint8 flags_7B;             // 363: 4 when it should move on (func_80106238)
+    uint8 flags_7B;             // 363: 4 when it should move on (st19_boss_choose_cell)
     sint8 timer_7C;             // 364
     uint8 count_7D;             // 365
     sint8 gun_7E;               // 366: which gun aims
-    uint8 cell_7F;              // 367: where it stands (a row of D_80117B04)
+    uint8 cell_7F;              // 367: where it stands (a row of st19_boss_cell_tbl)
     uint8 value_80;             // 368
     uint8 value_81;             // 369
-    uint8 value_82;             // 36A: the turret's sound has played (func_8010720C)
+    uint8 value_82;             // 36A: the turret's sound has played (st19_boss_wreck_spark)
 } ST19_CTL;
 
-extern ST19_OBJ_FUNC D_80117B38[];
+extern ST19_OBJ_FUNC st19_boss_tbl[];
 
-// An object that rides another (func_80104548): its target and the target's fixed position.
+// The twin gun as it rides its owner (st19_twin_gun_realign): its target and the target's fixed
+// position.
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -980,7 +981,7 @@ typedef struct
     uint8 reserved268[0x20];                // 268
     STAGE_MATRIX matrix_288;                // 288
     uint8 reserved2A8[0x20];                // 2A8
-    uint8 trail_2C8[0x40];                  // 2C8: ST19_FOLLOW_CTL's start (func_80104954)
+    uint8 trail_2C8[0x40];                  // 2C8: ST19_FOLLOW_CTL's start (st19_twin_gun_follow)
     void *owner_308;                        // 308: the object that spawned it
     uint8 reserved30C[8];                   // 30C
     STCOM_FIXED_VECTOR fixed_314;           // 314
@@ -1019,9 +1020,9 @@ typedef struct
 
 #define ST19_ENTRY_REQ_PTR ((ST19_ENTRY_REQ *)0x800C3560)
 
-extern ST19_OBJ_FUNC D_801179D8[];
+extern ST19_OBJ_FUNC st19_twin_gun_tbl[];
 
-// An object that walks to the points of D_80117AD8 (func_801066C0).
+// An object that walks to the points of st19_boss_cell_pos_tbl (st19_boss_walk).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1100,7 +1101,7 @@ typedef struct
     uint8 reserved268[0x20];                // 268
     STAGE_MATRIX matrix_288;                // 288
     uint8 reserved2A8[0x40];                // 2A8
-    uint8 ctl_2E8[0x20];                    // 2E8: ST19_CTL's start (func_80106860)
+    uint8 ctl_2E8[0x20];                    // 2E8: ST19_CTL's start (st19_boss_turn)
     void *owner_308;                        // 308: the object that spawned it
     STCOM_SVECTOR target_30C;               // 30C
     uint8 reserved314[0x30];                // 314
@@ -1113,7 +1114,7 @@ typedef struct
     uint8 reserved368[0x58];                // 368
 } ST19_MOVER;
 
-extern sint16 D_80117AD8[][2]; // points on the floor (x, z)
+extern sint16 st19_boss_cell_pos_tbl[][2]; // points on the floor (x, z)
 
 // A 16-byte spawn point of the falling-debris effect (D_801184B0, func_801100AC).
 typedef struct
@@ -1132,7 +1133,8 @@ typedef struct
 
 extern ST19_DEBRIS_REC D_801184B0[];
 
-// The block at +0x2C8 of ST19_WHEELS: the two wheels' sparks, positions, hit records and life.
+// The block at +0x2C8 of ST19_WHEELS: the twin gun's two guns' sparks, hit points, hit records and
+// life (the fields' "wheel" is the gun: shells fire from it, and it breaks off on its own).
 typedef struct
 {
     ST19_SPARK *spark_0[2];      // 2C8: by wheel
@@ -1148,7 +1150,7 @@ typedef struct
     sint16 wheel_6A;             // 332
 } ST19_WHEEL_CTL;
 
-// An object with two wheel points at +0x2D8 and +0x2E0 (func_80104D38).
+// The twin gun (st19_twin_gun_wreck_main): its two guns' hit points at +0x2D8 and +0x2E0.
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1232,8 +1234,8 @@ typedef struct
 
 typedef void (*ST19_WHEELS_FUNC)(ST19_WHEELS *wp);
 
-extern ST19_WHEELS_FUNC D_80117A00[];
-void func_80104B80(ST19_WHEELS *wp);
+extern ST19_WHEELS_FUNC st19_twin_gun_wreck_tbl[];
+void st19_twin_gun_damage(ST19_WHEELS *wp);
 
 extern STCOM_SVECTOR D_80117EF0[]; // a box center for func_80108CAC
 
@@ -1254,7 +1256,7 @@ struct ST19_BOX
 };
 uint8 func_80108CAC_box(ST19_BOX a, STCOM_SVECTOR b, sint16 w, sint16 d) __asm__("func_80108CAC");
 
-// An object that throws sparks from its joints (func_80104FE8).
+// The twin gun once wrecked, throwing sparks from its joints (st19_twin_gun_wreck_spark).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1342,7 +1344,7 @@ typedef struct
     uint8 reserved347[0x79];                // 347
 } ST19_SPARKER;
 
-// Where a spark appears: a joint and an offset from it (D_80117A64).
+// Where a spark appears: a joint and an offset from it (st19_twin_gun_spark_tbl).
 typedef struct
 {
     uint8 joint_0;       // 0
@@ -1350,7 +1352,7 @@ typedef struct
     STCOM_SVECTOR ofs_2; // 2
 } ST19_SPARK_REC;
 
-extern ST19_SPARK_REC D_80117A64[];
+extern ST19_SPARK_REC st19_twin_gun_spark_tbl[];
 
 typedef struct
 {
@@ -1460,7 +1462,7 @@ extern uint8 D_80117EB0[];
 extern uint8 D_8011F494;
 void func_80107DD4(ST19_OBJ *wp);
 
-// The spark a broken wheel gives off (func_80104B80): func_8010E99C's width, type, count and
+// The spark a broken gun gives off (st19_twin_gun_damage): func_8010E99C's width, type, count and
 // rise.
 typedef struct
 {
@@ -1471,9 +1473,9 @@ typedef struct
 } ST19_SPARK_ARGS;
 
 extern ST19_SPARK_ARGS D_80117A5C;
-extern ST19_SPARK_ARGS D_80117B30; // a turret's (func_80106CF4)
+extern ST19_SPARK_ARGS D_80117B30; // a turret's (st19_boss_damage)
 
-// Four bytes per joint of a turret, from +0xF8 (func_80106CF4).
+// Four bytes per joint of a turret, from +0xF8 (st19_boss_damage).
 typedef struct
 {
     uint8 value_0;      // 0
@@ -1481,7 +1483,8 @@ typedef struct
     sint8 value_3;      // 3: -1 once the joint's gun is destroyed
 } ST19_TURRET_PART;
 
-// The 0x3C0-byte slot of a gun turret (func_80105E30): its two guns sit at joints 4 and 7.
+// The 0x3C0-byte slot of the boss (st19_boss_move, EM kind 0x42), a walking gun turret: its two
+// guns sit at joints 4 and 7, its missile launchers at 2 and 5.
 typedef struct
 {
     sint8 flags_0;                     // 00
@@ -1522,7 +1525,7 @@ typedef struct
     uint8 reserved36C[0x54];           // 36C
 } ST19_TURRET;
 
-// The 0x10C-byte slot (Open_SHL_WORK) of a turret's shell (func_8010601C).
+// The 0x10C-byte slot (Open_SHL_WORK) of a turret's shell (st19_boss_gun_fire).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -1558,7 +1561,7 @@ void Sce_script_timer_clear(void);
 // stores (func_801103DC).
 extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
 
-// The block at +0x2C8 of a follower that trails its owner (func_80104954).
+// The twin gun's block at +0x2C8 while it turns with its owner (st19_twin_gun_follow).
 typedef struct
 {
     uint8 reserved0[0x4C];       // 2C8
@@ -1570,17 +1573,18 @@ typedef struct
     sint16 speed_74;             // 33C: turn speed
     sint16 value_76;             // 33E
     uint8 reserved78[8];         // 340
-    uint8 stage_80;              // 348: the next entry of D_80117A50
+    uint8 stage_80;              // 348: the next entry of st19_twin_gun_turn_frame_tbl
 } ST19_FOLLOW_CTL;
 
-extern sint16 D_80117A44[]; // the turn speed from each stage
-extern sint16 D_80117A50[]; // the frame each stage starts
+extern sint16 st19_twin_gun_turn_speed_tbl[]; // the turn speed from each stage
+extern sint16 st19_twin_gun_turn_frame_tbl[]; // the frame each stage starts
 
 uint32 View_check_ang(void *wp, void *other, STCOM_SVECTOR *range, STCOM_FIXED_VECTOR *out,
                       sint32 angle);
 
-// The cells a turret can move to (func_80106238): four neighbours by direction, 0xFF for none.
-extern uint8 D_80117B04[][4];
+// The cells the boss can move to (st19_boss_choose_cell): four neighbours by direction, 0xFF for
+// none.
+extern uint8 st19_boss_cell_tbl[][4];
 
 extern uint8 D_80117C64[];
 extern sint16 D_80117CC4[][0x1C]; // in D_80117C94's records: the range func_80108CAC checks
@@ -1596,7 +1600,7 @@ void Solid_set(void *wp, sint32 a1, sint32 a2, sint32 a3);
 extern uint8 D_80117C54[];
 extern uint8 D_80117C74[];
 
-// Where a turret's smoke comes from: a joint and an offset (D_80117B84, by random number).
+// Where the boss's smoke comes from: a joint and an offset (st19_boss_spark_tbl, by random number).
 typedef struct
 {
     uint8 joint_0;          // 0
@@ -1604,7 +1608,7 @@ typedef struct
     STCOM_SVECTOR offset_2; // 2
 } ST19_SMOKE;
 
-extern ST19_SMOKE D_80117B84[];
+extern ST19_SMOKE st19_boss_spark_tbl[];
 
 void Sce_script_next(void);
 
@@ -1615,7 +1619,7 @@ extern uint8 D_80117ACC[];
 // An ST19_OBJ's block at +0x2E8.
 #define ST19_OBJ_CTL(wp) ((ST19_CTL *)&(wp)->reserved2E6[2])
 
-// Where a car's guns fire from and their heading (D_80117A14, by volley).
+// Where the twin gun's shells start and their heading (st19_twin_gun_volley_tbl, by volley).
 typedef struct
 {
     sint16 x;     // 0
@@ -1624,14 +1628,14 @@ typedef struct
     uint16 angle; // 6
 } ST19_GUN;
 
-extern ST19_GUN D_80117A14[];
+extern ST19_GUN st19_twin_gun_volley_tbl[];
 
 // An ST19_OBJ's joint points from +0x180.
 #define ST19_OBJ_JOINT(wp) ((STCOM_SVECTOR *)&(wp)->value_180)
 
 void func_8010FCD4(ST19_TRAIL *wp);
 
-void func_80106CF4(ST19_TURRET *wp);
+void st19_boss_damage(ST19_TURRET *wp);
 
 extern uint8 D_8011F4DC; // the player's value_170 while the scene runs (st19_event_run)
 
@@ -1639,7 +1643,7 @@ extern uint8 D_8011F4E0; // and value_171
 
 void Sce_file_read(sint32 arg0, sint32 arg1, sint32 arg2);
 
-// An ST19_OBJ's joint matrices from +0x1E8 (func_80104124).
+// An ST19_OBJ's joint matrices from +0x1E8 (st19_twin_gun_fire_homing).
 #define ST19_OBJ_MATRIX(wp) ((STAGE_MATRIX *)((uint8 *)(wp) + 0x1E8))
 
 sint32 Muku_elevation(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
@@ -1653,23 +1657,23 @@ void func_80114690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void func_801146B8(STAGE_OBJ *wp, STAGE_FACE *face);
 
-extern ST19_OBJ_FUNC D_801179E8[]; // by value_349
+extern ST19_OBJ_FUNC st19_twin_gun_aim_tbl[]; // by value_349
 
-extern ST19_OBJ_FUNC D_801179FC[]; // by routine_1
+extern ST19_OBJ_FUNC st19_twin_gun_turn_tbl[]; // by routine_1
 
-extern ST19_OBJ_FUNC D_801179F4[]; // by value_34B
+extern ST19_OBJ_FUNC st19_twin_gun_spray_tbl[]; // by value_34B
 
-// Joint rotations in the scratchpad that the model code reads (func_80103B3C: the wheels at
-// joints 1 and 3; func_80105818: the guns at joints 3 and 6).
+// Joint rotations in the scratchpad that the model code reads (st19_twin_gun_main: the guns at
+// joints 1 and 3; st19_boss_main: the guns at joints 3 and 6).
 #define ST19_SP_ROT ((STCOM_SVECTOR *)0x1F800130)
 
 typedef void (*ST19_TURRET_FUNC)(ST19_TURRET *wp);
 
-extern ST19_TURRET_FUNC D_80117B50[]; // a turret's, by routine_1
+extern ST19_TURRET_FUNC st19_boss_action_tbl[]; // by routine_1
 
-extern ST19_TURRET_FUNC D_80117B70[]; // by routine_1 (func_80107090)
+extern ST19_TURRET_FUNC st19_boss_wreck_tbl[]; // by routine_1 (st19_boss_wreck_main)
 
-extern ST19_TURRET_FUNC D_80117B48[]; // by ctl.count_7D
+extern ST19_TURRET_FUNC st19_boss_gun_tbl[]; // by ctl.count_7D
 
 extern uint8 D_800A395F;
 

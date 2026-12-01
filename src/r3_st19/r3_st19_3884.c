@@ -1,7 +1,13 @@
 #include "common.h"
 #include "st19.h"
 
-void func_80103884(ST19_OBJ *wp)
+// EM kind 0x40 (it reads kind 0x41's Em_param_tbl entry): a turret with two guns that the boss
+// (st19_boss_init) opens on its back. It rides the boss at its joint 0 and spins with it as the
+// boss turns. It charges homing shots at the barrels and fires them in turn, then sprays shells
+// from both guns when the player is level with it or below; each gun has its own life and breaks
+// off on its own. When the boss is destroyed it falls to the ground and gives off sparks until
+// scene flag 0x52.
+void st19_twin_gun_move(ST19_OBJ *wp)
 {
     sint8 i;
 
@@ -24,11 +30,11 @@ void func_80103884(ST19_OBJ *wp)
             wp->pal[i].color = 0x7FFF;
         }
     }
-    D_801179D8[wp->routine_0](wp);
+    st19_twin_gun_tbl[wp->routine_0](wp);
     wp->u_E.b.byte_E = 0;
 }
 
-void func_801039B8(ST19_OBJ *wp)
+void st19_twin_gun_init(ST19_OBJ *wp)
 {
     ST19_SPIN *spin;
     uint8 i;
@@ -76,26 +82,26 @@ void func_801039B8(ST19_OBJ *wp)
     }
 }
 
-void func_80103B3C(ST19_OBJ *wp)
+void st19_twin_gun_main(ST19_OBJ *wp)
 {
     ST19_SPIN *spin;
     ST19_OBJ *owner;
     uint8 i;
 
-    func_80104B80(wp);
+    st19_twin_gun_damage(wp);
     Search_Player(wp->track_300, wp);
     spin = (ST19_SPIN *)&wp->value_2C8;
     if (wp->variant_3 == 0)
     {
-        D_801179E8[wp->value_349](wp);
+        st19_twin_gun_aim_tbl[wp->value_349](wp);
     }
     if (!(wp->value_34D & 8))
     {
-        D_801179FC[wp->routine_1](wp);
+        st19_twin_gun_turn_tbl[wp->routine_1](wp);
     }
     if (wp->variant_3 == 0)
     {
-        D_801179F4[wp->value_34B](wp);
+        st19_twin_gun_spray_tbl[wp->value_34B](wp);
     }
     owner                  = (ST19_OBJ *)Obj_id_work(wp->u_C.b.byte_C);
     wp->position           = ST19_OBJ_JOINT(owner)[0];
@@ -168,7 +174,7 @@ void func_80103B3C(ST19_OBJ *wp)
     }
 }
 
-void func_80104104(STAGE_OBJ *wp)
+void st19_twin_gun_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -176,7 +182,7 @@ void func_80104104(STAGE_OBJ *wp)
 // The one-pass do/while (0) loops weight wp's and value_85's references for retail's registers.
 // The joint reads after ApplyMatrix need the byte offset `(idx << 3) + 0x180` added to wp for
 // retail's addu s2,s0.
-void func_80104124(ST19_OBJ *wp)
+void st19_twin_gun_fire_homing(ST19_OBJ *wp)
 {
     ST19_SPIN *spin;
     STCOM_PL_WORK *pl;
@@ -305,7 +311,7 @@ void func_80104124(ST19_OBJ *wp)
     }
 }
 
-void func_801044B4(ST19_OBJ *wp)
+void st19_twin_gun_gun_reset(ST19_OBJ *wp)
 {
     ST19_SPIN *spin;
 
@@ -335,7 +341,7 @@ void func_801044B4(ST19_OBJ *wp)
     }
 }
 
-void func_80104548(ST19_FOLLOWER *wp)
+void st19_twin_gun_realign(ST19_FOLLOWER *wp)
 {
     STCOM_SVECTOR *target;
     STAGE_OBJ *owner;
@@ -360,7 +366,7 @@ void func_80104548(ST19_FOLLOWER *wp)
     }
 }
 
-void func_8010464C(ST19_OBJ *wp)
+void st19_twin_gun_spray_wait(ST19_OBJ *wp)
 {
     if (wp->value_344 != 0)
     {
@@ -376,7 +382,7 @@ void func_8010464C(ST19_OBJ *wp)
     }
 }
 
-void func_801046A0(ST19_OBJ *wp)
+void st19_twin_gun_spray(ST19_OBJ *wp)
 {
     ST19_SPIN *spin;
     ST19_SHELL *shell;
@@ -413,11 +419,11 @@ void func_801046A0(ST19_OBJ *wp)
                     shell->value_F   = 4;
                     if (i == 0)
                     {
-                        turn = D_80117A14[idx].angle;
+                        turn = st19_twin_gun_volley_tbl[idx].angle;
                     }
                     else
                     {
-                        turn = (0xFFF - D_80117A14[idx].angle) & 0xFFF;
+                        turn = (0xFFF - st19_twin_gun_volley_tbl[idx].angle) & 0xFFF;
                     }
                     shell->angle_64 = (wp->rotation.y + turn) & 0xFFF;
                     joint           = 3;
@@ -435,14 +441,16 @@ void func_801046A0(ST19_OBJ *wp)
                     if (i == 0)
                     {
                         Obj_pos_move(&shell->position, &shell->position_fixed,
-                                     wp->rotation.y & 0xFFF, D_80117A14[idx].x, D_80117A14[idx].y,
-                                     D_80117A14[idx].z);
+                                     wp->rotation.y & 0xFFF, st19_twin_gun_volley_tbl[idx].x,
+                                     st19_twin_gun_volley_tbl[idx].y,
+                                     st19_twin_gun_volley_tbl[idx].z);
                     }
                     else
                     {
                         Obj_pos_move(&shell->position, &shell->position_fixed,
-                                     wp->rotation.y & 0xFFF, D_80117A14[idx].x, D_80117A14[idx].y,
-                                     -D_80117A14[idx].z);
+                                     wp->rotation.y & 0xFFF, st19_twin_gun_volley_tbl[idx].x,
+                                     st19_twin_gun_volley_tbl[idx].y,
+                                     -st19_twin_gun_volley_tbl[idx].z);
                     }
                     Calc_local_vec(&step, shell->angle_64, 0x600, 0, 0);
                     spin->step_4C = step;
@@ -465,7 +473,7 @@ void func_801046A0(ST19_OBJ *wp)
     }
 }
 
-void func_80104954(ST19_FOLLOWER *wp)
+void st19_twin_gun_follow(ST19_FOLLOWER *wp)
 {
     ST19_FOLLOW_CTL *trail;
     STAGE_OBJ *owner;
@@ -493,9 +501,10 @@ void func_80104954(ST19_FOLLOWER *wp)
     else if (wp->u_C.b.byte_D & 4)
     {
         trail->count_6C++;
-        if (trail->stage_80 != 4 && trail->count_6C == D_80117A50[trail->stage_80])
+        if (trail->stage_80 != 4 &&
+            trail->count_6C == st19_twin_gun_turn_frame_tbl[trail->stage_80])
         {
-            trail->speed_74 = D_80117A44[trail->stage_80];
+            trail->speed_74 = st19_twin_gun_turn_speed_tbl[trail->stage_80];
             trail->stage_80++;
         }
         owner            = Obj_id_work(wp->u_C.b.byte_C);
@@ -513,7 +522,7 @@ void func_80104954(ST19_FOLLOWER *wp)
     }
 }
 
-void func_80104B80(ST19_WHEELS *wp)
+void st19_twin_gun_damage(ST19_WHEELS *wp)
 {
     ST19_WHEEL_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -564,10 +573,10 @@ void func_80104B80(ST19_WHEELS *wp)
     }
 }
 
-void func_80104D38(ST19_WHEELS *wp)
+void st19_twin_gun_wreck_main(ST19_WHEELS *wp)
 {
-    func_80104B80(wp);
-    D_80117A00[wp->routine_1](wp);
+    st19_twin_gun_damage(wp);
+    st19_twin_gun_wreck_tbl[wp->routine_1](wp);
     wp->ctl.wheel_10[0] = wp->joint_180[1];
     wp->ctl.fixed_4C.x  = wp->ctl.wheel_10[0].x << 16;
     wp->ctl.fixed_4C.y  = wp->ctl.wheel_10[0].y << 16;
@@ -586,7 +595,7 @@ void func_80104D38(ST19_WHEELS *wp)
     EM_World_Pos_Calc(wp);
 }
 
-void func_80104E94(ST19_OBJ *wp)
+void st19_twin_gun_wreck_start(ST19_OBJ *wp)
 {
     wp->anim_AC = 1;
     EM_Char_Set(wp, 1, 0);
@@ -598,7 +607,7 @@ void func_80104E94(ST19_OBJ *wp)
     }
 }
 
-void func_80104F04(ST19_OBJ *wp)
+void st19_twin_gun_wreck_wait(ST19_OBJ *wp)
 {
     if (wp->value_A6 & 1)
     {
@@ -608,7 +617,7 @@ void func_80104F04(ST19_OBJ *wp)
     }
 }
 
-void func_80104F34(ST19_OBJ *wp)
+void st19_twin_gun_wreck_fall(ST19_OBJ *wp)
 {
     STCOM_SVECTOR *temp_s0;
 
@@ -628,7 +637,7 @@ void func_80104F34(ST19_OBJ *wp)
     }
 }
 
-void func_80104FE8(ST19_SPARKER *wp)
+void st19_twin_gun_wreck_spark(ST19_SPARKER *wp)
 {
     STCOM_EFFECT *ep;
     uint8 joint;
@@ -640,8 +649,8 @@ void func_80104FE8(ST19_SPARKER *wp)
         {
             // The offset recomputes the index rather than reusing idx: retail multiplies twice.
             idx           = wp->random_346 & 7;
-            joint         = D_80117A64[idx].joint_0;
-            wp->spark_324 = D_80117A64[wp->random_346 & 7].ofs_2;
+            joint         = st19_twin_gun_spark_tbl[idx].joint_0;
+            wp->spark_324 = st19_twin_gun_spark_tbl[wp->random_346 & 7].ofs_2;
             ep            = Open_EFFECT_WORK();
             if (ep != NULL)
             {
@@ -770,7 +779,13 @@ void func_80105408(STAGE_OBJ *wp)
     }
 }
 
-void func_80105474(ST19_OBJ *wp)
+// EM kind 0x42, the stage's boss: a walking gun turret with a life gauge that carries the twin gun
+// (st19_twin_gun_move) on its back. It walks from cell to cell of st19_boss_cell_tbl (turning to
+// the next one, chosen from where the player stands, with stomps that shake the camera and break
+// map objects), fires a pair of missiles before each walk, and fires shells at the player from its
+// two guns in turn; each gun has its own life. Destroyed, it slides back, gives off smoke and sets
+// scene flag 0x52.
+void st19_boss_move(ST19_OBJ *wp)
 {
     ST19_CTL *ctl;
     sint8 i;
@@ -785,10 +800,10 @@ void func_80105474(ST19_OBJ *wp)
         wp->pal[i].color = 0x4210;
     }
     ctl->random_78 = rand();
-    D_80117B38[wp->routine_0](wp);
+    st19_boss_tbl[wp->routine_0](wp);
 }
 
-void func_8010556C(ST19_OBJ *wp)
+void st19_boss_init(ST19_OBJ *wp)
 {
     ST19_CTL *ctl;
     STAGE_OBJ *child;
@@ -868,23 +883,23 @@ void func_8010556C(ST19_OBJ *wp)
     Gauge_open(wp, 0, 0, 0x60, 0x2C786060);
 }
 
-void func_80105818(ST19_TURRET *wp)
+void st19_boss_main(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
 
-    func_80106CF4(wp);
+    st19_boss_damage(wp);
     ctl = &wp->ctl;
     if (wp->routine_0 != 3)
     {
         if (ctl->flags_7B & 4)
         {
-            func_80107040(wp);
+            st19_boss_map_hit(wp);
         }
         Search_Player(ctl->track_4C, wp);
-        D_80117B50[wp->routine_1](wp);
+        st19_boss_action_tbl[wp->routine_1](wp);
         if (ctl->gun_7E != -1 && (ctl->flags_7B & 4))
         {
-            D_80117B48[ctl->count_7D](wp);
+            st19_boss_gun_tbl[ctl->count_7D](wp);
         }
         EM_Char_Move2(wp);
         ST19_SP_ROT[3].y = ctl->turn_68[0];
@@ -973,12 +988,12 @@ void func_80105818(ST19_TURRET *wp)
     ctl->hit_34[2].hit = 0;
 }
 
-void func_80105E10(STAGE_OBJ *wp)
+void st19_boss_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80105E30(ST19_TURRET *wp)
+void st19_boss_gun_aim(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -1032,7 +1047,7 @@ void func_80105E30(ST19_TURRET *wp)
     }
 }
 
-void func_8010601C(ST19_TURRET *wp)
+void st19_boss_gun_fire(ST19_TURRET *wp)
 {
     STCOM_PL_WORK *pl;
     ST19_CTL *ctl;
@@ -1117,7 +1132,7 @@ void func_8010601C(ST19_TURRET *wp)
 
 // The flags load sits in a one-pass loop between ctl and pl (prologue order). The first lookup's
 // `next = cell` is the else arm, which reorg moves into the branch delay slot.
-void func_80106238(ST19_TURRET *wp)
+void st19_boss_choose_cell(ST19_TURRET *wp)
 {
     uint32 dir;
     ST19_CTL *ctl;
@@ -1154,7 +1169,7 @@ void func_80106238(ST19_TURRET *wp)
         {
             dir = (angle + 0x400) & 0xFFF;
         }
-        cell = ((uint8 *)D_80117B04)[ctl->cell_7F * 4 + ((sint32)dir >> 16)];
+        cell = ((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + ((sint32)dir >> 16)];
         if (cell == 0xFF)
         {
             ctl->rot_24.x = 2;
@@ -1163,9 +1178,9 @@ void func_80106238(ST19_TURRET *wp)
             wp->value_C4  = wp->position;
             pl->value_C4  = pl->position;
             hit           = View_check_ang(wp, pl, &ctl->rot_24, &ctl->fixed_C, 0x800);
-            if (((uint8 *)D_80117B04)[ctl->cell_7F * 4 + (hit & 1)] == cell)
+            if (((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + (hit & 1)] == cell)
             {
-                next = ((uint8 *)D_80117B04)[ctl->cell_7F * 4 + 2 + ((hit & 0x10) >> 4)];
+                next = ((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + 2 + ((hit & 0x10) >> 4)];
             }
             else
             {
@@ -1183,7 +1198,7 @@ void func_80106238(ST19_TURRET *wp)
         {
             for (dir = 0; dir < 4;)
             {
-                next = ((uint8 *)D_80117B04)[ctl->cell_7F * 4 + dir];
+                next = ((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + dir];
                 dir++;
                 if (next != 0xFF)
                 {
@@ -1197,7 +1212,7 @@ void func_80106238(ST19_TURRET *wp)
     }
 }
 
-void func_801064A0(ST19_TURRET *wp)
+void st19_boss_missile(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
     ST19_10C *shell;
@@ -1261,13 +1276,13 @@ void func_801064A0(ST19_TURRET *wp)
     }
 }
 
-void func_801066C0(ST19_MOVER *wp)
+void st19_boss_walk(ST19_MOVER *wp)
 {
     if (wp->flags_363 & 2)
     {
         Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
-        wp->target_30C.x = D_80117AD8[wp->point_367][0];
-        wp->target_30C.z = D_80117AD8[wp->point_367][1];
+        wp->target_30C.x = st19_boss_cell_pos_tbl[wp->point_367][0];
+        wp->target_30C.z = st19_boss_cell_pos_tbl[wp->point_367][1];
         wp->target_30C.y = wp->position.y;
         if (wp->flags_363 & 8)
         {
@@ -1278,14 +1293,14 @@ void func_801066C0(ST19_MOVER *wp)
         wp->dist_344      = Calc_distance(&wp->position, &wp->target_30C);
         if (wp->dist_prev_348 - wp->dist_344 < 0)
         {
-            wp->position.x = D_80117AD8[wp->point_367][0];
-            wp->position.z = D_80117AD8[wp->point_367][1];
+            wp->position.x = st19_boss_cell_pos_tbl[wp->point_367][0];
+            wp->position.z = st19_boss_cell_pos_tbl[wp->point_367][1];
             wp->routine_1++;
         }
     }
 }
 
-void func_801067D0(ST19_OBJ *wp)
+void st19_boss_walk_stop(ST19_OBJ *wp)
 {
     if (wp->value_A6 & 0x10)
     {
@@ -1301,7 +1316,7 @@ void func_801067D0(ST19_OBJ *wp)
     }
 }
 
-void func_80106860(ST19_MOVER *wp)
+void st19_boss_turn(ST19_MOVER *wp)
 {
     ST19_CTL *ctl;
     sint16 turn;
@@ -1309,8 +1324,8 @@ void func_80106860(ST19_MOVER *wp)
     ctl = (ST19_CTL *)wp->ctl_2E8;
     if (ctl->flags_7B & 4)
     {
-        wp->target_30C.x = D_80117AD8[ctl->cell_7F][0];
-        wp->target_30C.z = D_80117AD8[ctl->cell_7F][1];
+        wp->target_30C.x = st19_boss_cell_pos_tbl[ctl->cell_7F][0];
+        wp->target_30C.z = st19_boss_cell_pos_tbl[ctl->cell_7F][1];
         wp->target_30C.y = wp->position.y;
         turn = Muku(&wp->position, &wp->target_30C, wp->rotation.y, ctl->value_80);
         if (!(ctl->flags_7B & 0x10))
@@ -1362,7 +1377,7 @@ void func_80106860(ST19_MOVER *wp)
     }
 }
 
-void func_80106A8C(ST19_OBJ *wp)
+void st19_boss_turn_end(ST19_OBJ *wp)
 {
     if (wp->value_A7 == -1)
     {
@@ -1377,7 +1392,7 @@ void func_80106A8C(ST19_OBJ *wp)
     }
 }
 
-void func_80106AC0(ST19_OBJ *wp)
+void st19_boss_walk_end(ST19_OBJ *wp)
 {
     if (wp->value_A7 == -1)
     {
@@ -1454,7 +1469,7 @@ void func_80106ADC(ST19_TURRET *wp)
     }
 }
 
-void func_80106CF4(ST19_TURRET *wp)
+void st19_boss_damage(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
     STAGE_OBJ *owner;
@@ -1546,7 +1561,7 @@ void func_80106CF4(ST19_TURRET *wp)
     }
 }
 
-void func_80107040(STCOM_PL_WORK *arg0)
+void st19_boss_map_hit(STCOM_PL_WORK *arg0)
 {
     sint32 temp_v0;
 
@@ -1558,10 +1573,10 @@ void func_80107040(STCOM_PL_WORK *arg0)
     }
 }
 
-void func_80107090(ST19_TURRET *wp)
+void st19_boss_wreck_main(ST19_TURRET *wp)
 {
-    func_80106CF4(wp);
-    D_80117B70[wp->routine_1](wp);
+    st19_boss_damage(wp);
+    st19_boss_wreck_tbl[wp->routine_1](wp);
     EM_Char_Move2(wp);
     EM_World_Pos_Calc(wp);
     wp->ctl.hit_2C.hit    = 0;
@@ -1570,7 +1585,7 @@ void func_80107090(ST19_TURRET *wp)
     wp->ctl.hit_34[2].hit = 0;
 }
 
-void func_801070FC(STAGE_OBJ *wp)
+void st19_boss_wreck_start(STAGE_OBJ *wp)
 {
     wp->anim_AC = 6;
     EM_Char_Set2(wp, 6, 0);
@@ -1578,7 +1593,7 @@ void func_801070FC(STAGE_OBJ *wp)
     Sound_call2(0x1B4, &wp->position);
 }
 
-void func_8010714C(ST19_OBJ *wp)
+void st19_boss_wreck_wait(ST19_OBJ *wp)
 {
     if (wp->value_A6 & 1)
     {
@@ -1587,7 +1602,7 @@ void func_8010714C(ST19_OBJ *wp)
     }
 }
 
-void func_80107178(ST19_OBJ *wp)
+void st19_boss_wreck_slide(ST19_OBJ *wp)
 {
     if (wp->value_A7 != -1)
     {
@@ -1604,7 +1619,7 @@ void func_80107178(ST19_OBJ *wp)
     wp->value_35E = 0x78;
 }
 
-void func_8010720C(ST19_TURRET *wp)
+void st19_boss_wreck_spark(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
     STCOM_EFFECT *ep;
@@ -1627,8 +1642,8 @@ void func_8010720C(ST19_TURRET *wp)
         {
             // The offset recomputes the index rather than reusing idx: retail multiplies twice.
             idx         = (uint8)ctl->random_78 & 7;
-            joint       = D_80117B84[idx].joint_0;
-            ctl->rot_24 = D_80117B84[(uint8)ctl->random_78 & 7].offset_2;
+            joint       = st19_boss_spark_tbl[idx].joint_0;
+            ctl->rot_24 = st19_boss_spark_tbl[(uint8)ctl->random_78 & 7].offset_2;
             ep          = Open_EFFECT_WORK();
             if (ep != NULL)
             {

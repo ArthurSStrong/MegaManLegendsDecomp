@@ -1724,7 +1724,7 @@ typedef struct
 } STAGE_PART_S;
 
 // The scratchpad as a wheeled walker writes it: the wheel angles its model's draw reads
-// (r3_st05's func_80111898 area, r3_st19's func_80104D38).
+// (r3_st05's func_80111898 area, r3_st19's st19_twin_gun_wreck_main).
 typedef struct
 {
     uint8 reserved000[0x138]; // 000
