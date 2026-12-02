@@ -266,7 +266,7 @@ void st17_eve0a_init_0(STAGE_OBJ *wp)
     switch (wp->routine_2)
     {
         case 0:
-            func_80115C24(wp);
+            st17_eve0a_cast_open(wp);
             Player_work.position.y       = -0x5C1;
             Player_work.position.z       = -0x100;
             Player_work.position_fixed.y = -0x5C10000;
@@ -311,7 +311,7 @@ void st17_eve0a_init_0(STAGE_OBJ *wp)
 
 void st17_eve0a_init_1(STAGE_OBJ *wp)
 {
-    func_80115C24(wp);
+    st17_eve0a_cast_open(wp);
     Player_work.flags_0 |= 3;
     Player_work.position.y            = -0x5C1;
     Player_work.position.z            = -0x100;
@@ -336,7 +336,7 @@ void st17_eve0a_init_1(STAGE_OBJ *wp)
 
 void st17_eve0a_init_2(STAGE_OBJ *wp)
 {
-    func_80115C24(wp);
+    st17_eve0a_cast_open(wp);
     Player_work.flags_0 |= 3;
     Player_work.position.y            = -0x5C1;
     Player_work.position.z            = -0x100;
@@ -360,7 +360,7 @@ void st17_eve0a_init_2(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_8011606C(STAGE_OBJ *wp);
+void st17_eve0a_flyers_open(STAGE_OBJ *wp);
 #endif
 
 void st17_eve0a_main_0(STAGE_OBJ *wp)
@@ -373,7 +373,7 @@ void st17_eve0a_main_0(STAGE_OBJ *wp)
         case 0:
             Fade_start(1);
             Sound_call(0x181, 0, 0);
-            func_8011606C(wp);
+            st17_eve0a_flyers_open(wp);
             wp->u_C.b.byte_D = 0;
             wp->u_C.b.byte_C = 0;
             wp->routine_1++;
@@ -394,9 +394,9 @@ void st17_eve0a_main_0(STAGE_OBJ *wp)
             break;
         case 3:
             func_80116510(wp);
-            if (wp->u_C.b.byte_C != wp->u_C.b.byte_D && func_801166C8(wp) != 0)
+            if (wp->u_C.b.byte_C != wp->u_C.b.byte_D && st17_eve0a_flyers_check(wp) != 0)
             {
-                if (func_80116900() != 0)
+                if (st17_eve0a_gauge_check() != 0)
                 {
                     wp->routine_1++;
                 }
@@ -477,7 +477,7 @@ void st17_eve0a_main_1(STAGE_OBJ *wp)
             func_80116510(wp);
             if (D_80122B50->timer_C == 1)
             {
-                if (func_80116900() == 0)
+                if (st17_eve0a_gauge_check() == 0)
                 {
                     wp->routine_0 = 2;
                     wp->routine_1 = 0;
@@ -564,7 +564,7 @@ void st17_eve0a_main_2(STAGE_OBJ *wp)
             func_80116510(wp);
             if (D_80122B50->timer_C == 1)
             {
-                if (func_80116900() != 0)
+                if (st17_eve0a_gauge_check() != 0)
                 {
                     pl->flags_bd |= 0x40;
                     wp->routine_1++;
@@ -611,7 +611,7 @@ void st17_eve0a_main_2(STAGE_OBJ *wp)
 
 // The identical variant_3 / position.y arms are merged by jump2 after allocation; the branch
 // keeps retail's store order (position.x's fixed copy loads before the position.z store).
-void func_80115C24(STAGE_OBJ *wp)
+void st17_eve0a_cast_open(STAGE_OBJ *wp)
 {
     ST17_SLOT *op_48;
     ST17_SLOT *op_4C;
@@ -741,7 +741,7 @@ void func_80115C24(STAGE_OBJ *wp)
     }
 }
 
-void func_8011606C(STAGE_OBJ *wp)
+void st17_eve0a_flyers_open(STAGE_OBJ *wp)
 {
     STAGE_OBJ *op;
     sint8 i;
@@ -975,7 +975,7 @@ void func_80116510(STAGE_OBJ *wp)
 }
 
 // Counts the five parts whose byte_C bit is clear and numbers them; 1 when there are none.
-sint32 func_801166C8(STAGE_OBJ *wp)
+sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
 {
     sint8 i;
     sint8 count;
@@ -1035,7 +1035,7 @@ sint32 func_801166C8(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_80116900(void)
+sint32 st17_eve0a_gauge_check(void)
 {
     if (STAGE_GAME_S16(0x5C) > 0)
     {

@@ -1197,17 +1197,17 @@ void st17_boss_part_fx_4(ST17_MARK *wp)
     }
 }
 
-void func_8011381C(STAGE_OBJ *wp)
+void st17_burst_move(STAGE_OBJ *wp)
 {
-    D_8011C288[wp->variant_3](wp);
+    st17_burst_variant_tbl[wp->variant_3](wp);
 }
 
-void func_80113858(STAGE_OBJ *wp)
+void st17_burst_flash_move(STAGE_OBJ *wp)
 {
-    D_8011C290[wp->routine_0](wp);
+    st17_burst_flash_tbl[wp->routine_0](wp);
 }
 
-void func_80113894(STAGE_FX *wp)
+void st17_burst_flash_init(STAGE_FX *wp)
 {
     STCOM_SVECTOR v;
     STCOM_SVECTOR joint;
@@ -1243,7 +1243,7 @@ void func_80113894(STAGE_FX *wp)
     wp->u_28.count = wp->timer_D * 10 + 0xA0;
 }
 
-void func_80113A70(STAGE_OBJ *wp)
+void st17_burst_flash_wait(STAGE_OBJ *wp)
 {
     if (--wp->position_fixed.v.pad == 0)
     {
@@ -1252,9 +1252,9 @@ void func_80113A70(STAGE_OBJ *wp)
     }
 }
 
-void func_80113A9C(STAGE_FX *wp)
+void st17_burst_flash_glow(STAGE_FX *wp)
 {
-    func_80114250(wp->u_28.count);
+    st17_screen_glow_draw(wp->u_28.count);
     if (--wp->u_28.count == 0)
     {
         wp->routine_0 = 3;
@@ -1262,7 +1262,7 @@ void func_80113A9C(STAGE_FX *wp)
     }
 }
 
-void func_80113AF4(STAGE_FX *wp)
+void st17_burst_flash_anim(STAGE_FX *wp)
 {
     if (--wp->frame_E == 0)
     {
@@ -1283,7 +1283,7 @@ void func_80113AF4(STAGE_FX *wp)
     }
 }
 
-void func_80113BA4(STAGE_FX *wp)
+void st17_burst_flash_end(STAGE_FX *wp)
 {
     sint8 temp_v0;
 
@@ -1295,12 +1295,12 @@ void func_80113BA4(STAGE_FX *wp)
     }
 }
 
-void func_80113BE0(STAGE_OBJ *wp)
+void st17_burst_ball_move(STAGE_OBJ *wp)
 {
-    D_8011C2B0[wp->routine_0](wp);
+    st17_burst_ball_tbl[wp->routine_0](wp);
 }
 
-void func_80113C1C(STAGE_FX *wp)
+void st17_burst_ball_init(STAGE_FX *wp)
 {
     wp->routine_1 = 0;
     wp->routine_0 = 1;
@@ -1315,7 +1315,7 @@ void func_80113C1C(STAGE_FX *wp)
     wp->v_23      = 0x60;
 }
 
-void func_80113C84(ST17_BURST *wp)
+void st17_burst_ball_wait(ST17_BURST *wp)
 {
     uint32 i;
     uint32 j;
@@ -1377,7 +1377,7 @@ void func_80113C84(ST17_BURST *wp)
     }
 }
 
-void func_80113EC8(STAGE_FX *wp)
+void st17_burst_ball_grow(STAGE_FX *wp)
 {
     sint32 c;
 
@@ -1389,7 +1389,7 @@ void func_80113EC8(STAGE_FX *wp)
     wp->w_24 += 8;
     wp->timer_D++;
     wp->type_F++;
-    func_80114060(wp);
+    st17_burst_ball_draw(wp);
     if (wp->frame_E == 0)
     {
         wp->routine_0 = 3;
@@ -1397,13 +1397,13 @@ void func_80113EC8(STAGE_FX *wp)
     }
 }
 
-void func_80113FBC(STAGE_FX *wp)
+void st17_burst_ball_fade(STAGE_FX *wp)
 {
     wp->x_1C += (rcos(0) * 10) >> 12;
     wp->z_20 += (rsin(0) * 10) >> 12;
     wp->timer_D++;
     wp->type_F--;
-    func_80114060(wp);
+    st17_burst_ball_draw(wp);
     if (wp->type_F == 0)
     {
         Close_EFFECT_WORK(wp);
@@ -1413,7 +1413,7 @@ void func_80113FBC(STAGE_FX *wp)
 // Draws the burst's twelve sparks. The code constant is assigned inside the colour expression
 // so loop.c keeps it in the loop (a literal is associated with c << 16 and hoisted), and the
 // first uv word is computed before it so the u/v invariants are hoisted first.
-void func_80114060(STAGE_FX *wp)
+void st17_burst_ball_draw(STAGE_FX *wp)
 {
     STCOM_SVECTOR_W pos;
     uint8 *pairs;
@@ -1470,7 +1470,7 @@ void func_80114060(STAGE_FX *wp)
 }
 
 // Draws a translucent grey full-screen rectangle (level: its brightness in steps of 32).
-void func_80114250(uint8 level)
+void st17_screen_glow_draw(uint8 level)
 {
     ST17_TILE *tile;
     DR_MODE *mode;

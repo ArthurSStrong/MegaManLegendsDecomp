@@ -438,11 +438,11 @@ void st17_em0a_07_pose_0(STAGE_OBJ *wp)
     {
         case 5:
             mode = 1;
-            func_80101990(wp);
+            st17_burst_balls_open(wp);
             break;
         case 7:
             mode = 2;
-            func_80101990(wp);
+            st17_burst_balls_open(wp);
             break;
         case 0:
             wp->rotation.z = 0x20;
@@ -574,7 +574,7 @@ void st17_em0a_07_pose_6(STAGE_OBJ *wp)
     }
 }
 
-void func_80101990(STAGE_OBJ *wp)
+void st17_burst_balls_open(STAGE_OBJ *wp)
 {
     STAGE_FX *ep;
     uint32 i;
@@ -5067,7 +5067,7 @@ void st17_w5a4_0f_00_main(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->anim_prev_AD        = wp->anim_AC;
-    func_8010A7E4(wp);
+    st17_w5a4_0f_00_damage(wp);
     st17_w5a4_0f_00_action_tbl[wp->routine_1](wp);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -5079,11 +5079,11 @@ void st17_w5a4_0f_00_main(STAGE_OBJ *wp)
     }
     if (wp->routine_0 != 2 && wp->routine_1 != 3)
     {
-        func_8010A884(wp);
+        st17_w5a4_0f_00_atari_set(wp);
     }
 }
 
-void func_8010A7E4(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_damage(STAGE_OBJ *wp)
 {
     sint32 i;
     sint32 damage;
@@ -5107,11 +5107,11 @@ hit:
     wp->scale.v.pad = 0x7FFF;
     if (wp->life_6E <= 0)
     {
-        func_8010B68C(wp);
+        st17_w5a4_0f_00_defeat_start(wp);
     }
 }
 
-void func_8010A884(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp)
 {
     uint32 i;
 
@@ -5174,11 +5174,11 @@ void st17_w5a4_0f_00_action_0(STAGE_OBJ *wp)
         {
             if (rand() & 1)
             {
-                func_8010B5DC(wp);
+                st17_w5a4_0f_00_action_2_start(wp);
             }
             else
             {
-                func_8010B58C(wp);
+                st17_w5a4_0f_00_action_1_start(wp);
             }
         }
     }
@@ -5280,7 +5280,7 @@ void st17_w5a4_0f_00_action_1_2(STAGE_OBJ *wp)
     }
     else
     {
-        func_8010B968(wp);
+        st17_w5a4_0f_00_side_fire(wp);
         ST17_HW_OF(wp)->timer_2--;
     }
 }
@@ -5332,7 +5332,7 @@ void st17_w5a4_0f_00_action_1_4(STAGE_OBJ *wp)
     temp_v0 = wp->u_4E0.hw.timer_2;
     if (temp_v0 == 0)
     {
-        func_8010B520(wp);
+        st17_w5a4_0f_00_circle_start(wp);
         return;
     }
     wp->u_4E0.hw.timer_2 = temp_v0 - 1;
@@ -5417,7 +5417,7 @@ void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp)
     y                      = wp->position.y + D_8011BD38[count & 0xF];
     wp->position.y         = y;
     wp->position_fixed.v.y = y << 16;
-    func_8010BC00(wp);
+    st17_w5a4_0f_00_spread_fire(wp);
     wp->u_4E0.hw.timer_2--;
 }
 
@@ -5439,7 +5439,7 @@ void st17_w5a4_0f_00_action_2_6(STAGE_OBJ *wp)
     wp->rotation.y = (wp->rotation.y - 0x20) & 0xFFF;
     if (wp->value_A7 != 0)
     {
-        func_8010B520(wp);
+        st17_w5a4_0f_00_circle_start(wp);
     }
 }
 
@@ -5447,7 +5447,7 @@ void st17_w5a4_0f_00_defeat(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
 
-    func_8010B7A4(wp);
+    st17_w5a4_0f_00_wreck_update(wp);
     face = &wp->u_4E0.face;
     if (wp->routine_2 == 0 && Sound_fade_flags == 0)
     {
@@ -5471,7 +5471,7 @@ void st17_w5a4_0f_00_defeat(STAGE_OBJ *wp)
     }
 }
 
-void func_8010B520(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_circle_start(STAGE_OBJ *wp)
 {
     wp->position           = wp->u_4E0.hw.vec_10;
     wp->rotation.y         = wp->u_4E0.hw.value_18;
@@ -5485,7 +5485,7 @@ void func_8010B520(STAGE_OBJ *wp)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-void func_8010B58C(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_action_1_start(STAGE_OBJ *wp)
 {
     wp->u_4E0.hw.vec_10         = wp->position;
     wp->u_4E0.hw.timer_2        = 0x40;
@@ -5497,7 +5497,7 @@ void func_8010B58C(STAGE_OBJ *wp)
     wp->u_4E0.hw.value_18       = wp->rotation.y;
 }
 
-void func_8010B5DC(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_action_2_start(STAGE_OBJ *wp)
 {
     sint16 angle;
 
@@ -5516,7 +5516,7 @@ void func_8010B5DC(STAGE_OBJ *wp)
     wp->routine_2               = 0;
 }
 
-void func_8010B68C(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_defeat_start(STAGE_OBJ *wp)
 {
     STCOM_SVECTOR pos;
     ST17_HW *ext;
@@ -5540,7 +5540,7 @@ void func_8010B68C(STAGE_OBJ *wp)
     wp->routine_2 = 0;
 }
 
-void func_8010B7A4(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_wreck_update(STAGE_OBJ *wp)
 {
     STCOM_SVECTOR pos;
     ST17_HW *ext;
@@ -5582,7 +5582,7 @@ void func_8010B7A4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010B968(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_side_fire(STAGE_OBJ *wp)
 {
     sint32 level;
 
@@ -5600,8 +5600,8 @@ void func_8010B968(STAGE_OBJ *wp)
             {
                 level = 3;
             }
-            func_8010BA40(wp, 0, level);
-            func_8010BA40(wp, 1, level);
+            st17_w5a4_0f_00_side_shot(wp, 0, level);
+            st17_w5a4_0f_00_side_shot(wp, 1, level);
             Sound_call(0x1A5, 0, 0);
         }
         else
@@ -5611,7 +5611,7 @@ void func_8010B968(STAGE_OBJ *wp)
     }
 }
 
-void func_8010BA40(STAGE_OBJ *wp, sint32 side, sint32 level)
+void st17_w5a4_0f_00_side_shot(STAGE_OBJ *wp, sint32 side, sint32 level)
 {
     STCOM_FIXED_VECTOR fixed;
     STCOM_SVECTOR v;
@@ -5650,13 +5650,13 @@ void func_8010BA40(STAGE_OBJ *wp, sint32 side, sint32 level)
     }
 }
 
-void func_8010BC00(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_spread_fire(STAGE_OBJ *wp)
 {
     if (wp->u_4E0.hw.value_4 == 0)
     {
         wp->u_4E0.hw.value_4 = 2;
-        func_8010BC84(wp, wp->u_4E0.hw.value_6);
-        func_8010BC84(wp, wp->u_4E0.hw.value_6 + 4);
+        st17_w5a4_0f_00_spread_shot(wp, wp->u_4E0.hw.value_6);
+        st17_w5a4_0f_00_spread_shot(wp, wp->u_4E0.hw.value_6 + 4);
         wp->u_4E0.hw.value_6 = (wp->u_4E0.hw.value_6 + 1) & 3;
         Sound_call(0x1A9, 0, 0);
     }
@@ -5666,7 +5666,7 @@ void func_8010BC00(STAGE_OBJ *wp)
     }
 }
 
-void func_8010BC84(STAGE_OBJ *wp, sint32 index)
+void st17_w5a4_0f_00_spread_shot(STAGE_OBJ *wp, sint32 index)
 {
     STCOM_FIXED_VECTOR fixed;
     STCOM_SVECTOR v;
@@ -5728,7 +5728,7 @@ void func_8010BE04(STAGE_OBJ *wp)
 
 void st17_w5a4_0f_00_end(STAGE_OBJ *wp)
 {
-    func_8010B7A4(wp);
+    st17_w5a4_0f_00_wreck_update(wp);
     EM_Char_Move(wp);
 }
 
