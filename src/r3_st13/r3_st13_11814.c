@@ -1001,29 +1001,29 @@ sint32 st13_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-void func_80113758(sint32 index)
+void st13_pl_mouth_set(sint32 index)
 {
-    D_80118D34.index_E = 0;
-    D_80118D34.shape_C = 0;
-    D_80118D34.prev_D  = -1;
-    D_80118D34.mouth_4 = D_801186E0[index];
+    st13_pl_face.index_E = 0;
+    st13_pl_face.shape_C = 0;
+    st13_pl_face.prev_D  = -1;
+    st13_pl_face.mouth_4 = st13_pl_mouth_tbl[index];
 }
 
-void func_80113794(sint32 index)
+void st13_pl_eyes_set(sint32 index)
 {
-    D_80118D34.index_11 = 0;
-    D_80118D34.shape_F  = 0;
-    D_80118D34.prev_10  = -1;
-    D_80118D34.eyes_8   = D_801186F0[index];
+    st13_pl_face.index_11 = 0;
+    st13_pl_face.shape_F  = 0;
+    st13_pl_face.prev_10  = -1;
+    st13_pl_face.eyes_8   = st13_pl_eyes_tbl[index];
 }
 
-void func_801137D0(void)
+void st13_pl_face_update(void)
 {
     STAGE_PL_VIEW *pl;
     STAGE_FACE *face;
 
     pl   = &STAGE_PL;
-    face = &D_80118D34;
+    face = &st13_pl_face;
     switch (face->mouth_4[face->index_E + 1])
     {
         case 0x7E:
@@ -1078,10 +1078,10 @@ void func_80113910(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         STAGE_PL.value_448 = 0x82;
-        func_80113758(0);
-        func_80113794(0);
+        st13_pl_mouth_set(0);
+        st13_pl_eyes_set(0);
     }
-    func_801137D0();
+    st13_pl_face_update();
 }
 
 void st13_event_init(STAGE_ROOM *wp)

@@ -374,7 +374,7 @@ void func_8010CEC0(STAGE_OBJ *wp);
 
 void st0b_plane_close(STAGE_OBJ *wp);
 
-void func_801134D0(STCOM_EFFECT *arg0);
+void st0b_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
 void st0b_splash_spread_end(STCOM_EFFECT *arg0);
 
@@ -408,8 +408,8 @@ void func_8011850C(STAGE_FX *wp);
 
 void func_80100FA8(STAGE_ROOM *wp);
 
-void func_80113410(STAGE_SPARK *wp);
-void func_8011349C(STAGE_SPARK *wp);
+void st0b_smoke_column_puff_main(STAGE_SPARK *wp);
+void st0b_smoke_column_puff_init(STAGE_SPARK *wp);
 
 extern STAGE_ROOM2_FUNC D_801198A0[];
 void func_80100808(STAGE_ROOM *wp);
@@ -431,8 +431,8 @@ void st0b_homing_shot_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011B76C[];
 void func_801116E0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BC60[];
-void func_801134F0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_smoke_column_puff_tbl[];
+void st0b_smoke_column_puff_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_splash_tbl[];
 void st0b_splash_move(STAGE_OBJ *wp);
@@ -471,7 +471,7 @@ void func_80118594(STAGE_OBJ *wp);
 void st0b_entry_set_186e8(uint8 arg0);
 
 extern uint8 D_80119890;
-void func_801007BC(STAGE_ROOM *wp);
+void st0b_room_list_open(STAGE_ROOM *wp);
 
 void st0b_actor_anim_2(STAGE_OBJ *wp);
 
@@ -629,7 +629,7 @@ extern ST0B_OBJ_FUNC D_8011B438[];
 void func_8010CD90(ST0B_OBJ *wp);
 void func_80104598(ST0B_OBJ *wp);
 
-void func_80113674(STAGE_OBJ *wp);
+void st0b_smoke_column_move(STAGE_OBJ *wp);
 
 void func_80118758(ST0B_OBJ *wp);
 
@@ -642,13 +642,13 @@ extern sint16 *D_8011A904[];
 extern sint16 *D_8011AA90[];
 extern sint16 *D_8011AAC0[];
 
-void func_80102D90(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_face_set_2d90(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void func_801033C8(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_face_set_33c8(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void func_80103BC8(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_face_set_3bc8(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void func_80104404(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_face_set_4404(void *wp, STAGE_FACE16 *face, sint32 index);
 
 void Close_WORK_5A4(void *wp);
 
@@ -813,16 +813,16 @@ void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 void func_801024DC(STAGE_ROOM_WORK *wp);
 extern STAGE_OBJ_FUNC D_8011A420[];
-void func_80102DD8(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_face_update_2dd8(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_801028E8(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011A570[];
-void func_80103410(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_face_update_3410(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_80102F24(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011A75C[];
-void func_80103C10(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_face_update_3c10(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_8010355C(STAGE_OBJ *wp);
-void func_8010444C(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_8011352C(ST0B_SPARK *wp);
+void st0b_face_update_444c(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_smoke_column_emit(ST0B_SPARK *wp);
 void st0b_smoke_rows_set(uint8 *wp, sint32 value);
 void st0b_smoke_puff_update(ST0B_GRID6 *grid, uint8 row, uint8 col);
 void st0b_smoke_gauge(STAGE_OBJ *wp, ST0B_GRID6 *grid);
@@ -843,8 +843,8 @@ void st0b_homing_shot_charge(ST0B_10C_B *wp);
 extern STAGE_PL_SCRIPT_FUNC D_80120314[];
 void func_80118854(STAGE_PL_SCRIPT *wp);
 
-ST0B_SPARK *func_801136D4(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count, sint32 rise,
-                          uint8 hide);
+ST0B_SPARK *st0b_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
+                                   sint32 rise, uint8 hide);
 
 void func_8010403C(STAGE_OBJ *wp);
 void func_801041A8(STAGE_OBJ *wp);

@@ -391,7 +391,7 @@ void st05_boss_close(STAGE_OBJ *wp);
 
 void func_8011EBFC(STAGE_OBJ *wp);
 
-void func_80122C34(STAGE_OBJ *wp);
+void st05_pickup_close(STAGE_OBJ *wp);
 
 void func_80125390(STAGE_OBJ *wp);
 
@@ -506,7 +506,7 @@ void func_80101228(STAGE_ROOM *wp);
 
 void func_8010BFA4(ST05_OBJ *wp);
 
-void func_80123094(STAGE_OBJ *wp);
+void st05_pickup_collect(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80137A98[];
 void Moji_time_set(sint32);
@@ -673,7 +673,7 @@ extern uint8 D_80131CA4[];
 extern uint8 D_80131CAC[];
 extern uint8 D_80131CB4[];
 extern uint8 D_80131CBC[];
-extern uint8 D_801321A8[];
+extern uint8 st05_pickup_box[];
 extern uint8 D_801322CC[][2]; // points (x, z) in 256-unit steps
 extern uint8 D_801322CD[];
 extern uint8 D_801322E4[][4]; // [0]: a point of D_801322CC
@@ -802,9 +802,9 @@ extern STAGE_ROOM2_FUNC D_801307FC[];
 
 void Sce_flag_off(sint32 flag);
 
-extern STAGE_FACE16 D_80137E00;
-extern sint16 *D_8012F43C[];
-extern sint16 *D_8012F448[];
+extern STAGE_FACE16 st05_pl_face;
+extern sint16 *st05_pl_mouth_tbl[];
+extern sint16 *st05_pl_eyes_tbl[];
 extern STAGE_FX Effect_work_tbl[];
 sint32 Scr_cell_attr(void *arg);
 void func_80105E2C(sint8 index);
@@ -1464,8 +1464,8 @@ void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 
 extern STAGE_OBJ_FUNC D_80137AA4[];
 
-extern STAGE_SLOT_FUNC D_80132190[];
-void func_80122BA4(STAGE_PROP *wp);
+extern STAGE_SLOT_FUNC st05_pickup_action_tbl[];
+void st05_pickup_main(STAGE_PROP *wp);
 
 // A 0x5A4-byte slot with a word at +0x524 that enables its shadow (func_8011DDF8).
 typedef struct
@@ -1566,7 +1566,7 @@ typedef struct
     uint32 *colors_1C[2];   // 1C: each four pairs of words
 } ST05_GLOW_EV;
 
-void func_801200DC(STAGE_FACE16 *face, sint32 index);
+void st05_face_set(STAGE_FACE16 *face, sint32 index);
 
 // Scene_work's byte at +7 through its literal address (func_8011FBA4 reads and bumps it; a
 // symbol address would be kept in a register).
@@ -1774,14 +1774,14 @@ struct ST05_PROP_B
 
 typedef void (*ST05_PROP_FUNC_B)(ST05_PROP_B *wp);
 
-extern ST05_PROP_FUNC_B D_80132184[];
-void func_801228EC(ST05_PROP_B *wp);
+extern ST05_PROP_FUNC_B st05_pickup_tbl[];
+void st05_pickup_move(ST05_PROP_B *wp);
 
-void func_80122A9C(ST05_PROP_B *wp);
+void st05_pickup_init(ST05_PROP_B *wp);
 
-void func_80122E88(ST05_PROP_B *wp);
+void st05_pickup_bounce(ST05_PROP_B *wp);
 
-void func_80122FE4(ST05_PROP_B *wp);
+void st05_pickup_drop(ST05_PROP_B *wp);
 
 typedef struct
 {
@@ -2007,7 +2007,7 @@ void st05_bomber_pop_pass(ST05_VILLAGER *wp);
 typedef void (*ST05_FACE16_FUNC)(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 extern ST05_FACE16_FUNC D_80131B9C[];
-void func_80120120(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 // The control block at +0x328 of ST05_PLANE.
 typedef struct
@@ -2370,7 +2370,7 @@ void Moji_amount_set(sint32 price);
 
 STAGE_OBJ *Open_WORK_5A4(void);
 
-void func_801037CC(STAGE_PL_VIEW *pl);
+void st05_pl_face_update(STAGE_PL_VIEW *pl);
 
 // The display buffer index (0 or 1) in the scratchpad (ROCK_NEO's SCRATCH_BUFFER_INDEX).
 #define ST05_BUFFER_INDEX (*(uint8 *)0x1F800000)

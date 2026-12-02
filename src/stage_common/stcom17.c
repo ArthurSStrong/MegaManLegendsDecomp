@@ -1170,22 +1170,22 @@ void stcom17_gun_pitch(STCOM17_GUN_WORK *wp)
         {
             if (goal >= 0x800 && goal < 0xFFF)
             {
-                stcom17_func_2378(wp, angle, goal);
+                stcom17_angle_step_wrap(wp, angle, goal);
             }
             else
             {
-                stcom17_func_23BC(wp, angle, goal);
+                stcom17_angle_step(wp, angle, goal);
             }
         }
         if (angle >= 0x800 && angle < 0xFFF)
         {
             if (goal >= 0 && goal < 0x800)
             {
-                stcom17_func_2378(wp, angle, goal);
+                stcom17_angle_step_wrap(wp, angle, goal);
             }
             else
             {
-                stcom17_func_23BC(wp, angle, goal);
+                stcom17_angle_step(wp, angle, goal);
             }
         }
     }
@@ -1236,7 +1236,9 @@ void stcom17_func_2320(STCOM17_GUN_WORK *wp, sint16 angle, sint16 goal)
     }
 }
 
-void stcom17_func_2378(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal)
+// Steps angle_20 32 units from `angle` toward `goal` when the two lie on opposite halves of the
+// circle (the short way round goes the other direction); no change within 32.
+void stcom17_angle_step_wrap(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal)
 {
     sint32 d;
 
@@ -1254,7 +1256,8 @@ void stcom17_func_2378(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal)
     }
 }
 
-void stcom17_func_23BC(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal)
+// As stcom17_angle_step_wrap, with `angle` and `goal` on the same half.
+void stcom17_angle_step(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal)
 {
     sint32 d;
 

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st16.h"
 
-void func_80100F68(STAGE_WORK *wp)
+void st16_em0a_31_pose_1(STAGE_WORK *wp)
 {
     switch (wp->routine_2)
     {
@@ -58,7 +58,8 @@ void func_801010CC(void)
 {
 }
 
-void func_801010D4(STAGE_WORK *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x0A, id2 0x31.
+void st16_em0a_31_move(STAGE_WORK *wp)
 {
     switch (wp->routine_0)
     {
@@ -76,7 +77,7 @@ void func_801010D4(STAGE_WORK *wp)
             break;
         case 2:
             wp->position.y = wp->u_E.angle;
-            D_80103B04[wp->routine_1](wp);
+            st16_em0a_31_pose_tbl[wp->routine_1](wp);
             break;
     }
     EM_Char_Set(wp, 0, 0);
@@ -108,7 +109,8 @@ void func_80101264(STAGE_OBJ *wp)
     D_80103BAC[wp->routine_1](wp);
 }
 
-void func_801012A0(STAGE_OBJ *wp)
+// The stage's WORK_5A4 table: kind 0x06, id2 0x31.
+void st16_w5a4_06_31_move(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
 
@@ -128,8 +130,8 @@ void func_801012A0(STAGE_OBJ *wp)
         wp->anim_prev_AD   = 0xFF;
         face->value_2      = 0;
         face->timer_0      = 0;
-        func_801014A4(wp, face, 0);
-        func_801014CC(wp, face, 0);
+        st16_face_mouth_set_14a4(wp, face, 0);
+        st16_face_eyes_set_14cc(wp, face, 0);
         wp->routine_0++;
     }
     func_80101264(wp);
@@ -142,13 +144,13 @@ void func_801012A0(STAGE_OBJ *wp)
                 {
                     if (STAGE_SCENE_BYTE(0xA) == 0)
                     {
-                        func_801014CC(wp, face, 1);
-                        func_801014A4(wp, face, 1);
+                        st16_face_eyes_set_14cc(wp, face, 1);
+                        st16_face_mouth_set_14a4(wp, face, 1);
                     }
                     else
                     {
-                        func_801014CC(wp, face, 3);
-                        func_801014A4(wp, face, 1);
+                        st16_face_eyes_set_14cc(wp, face, 3);
+                        st16_face_mouth_set_14a4(wp, face, 1);
                     }
                 }
                 break;
@@ -156,20 +158,20 @@ void func_801012A0(STAGE_OBJ *wp)
                 switch (face->timer_0)
                 {
                     case 0x32:
-                        func_801014CC(wp, face, 0);
+                        st16_face_eyes_set_14cc(wp, face, 0);
                         break;
                     case 0x3C:
-                        func_801014A4(wp, face, 1);
+                        st16_face_mouth_set_14a4(wp, face, 1);
                         break;
                 }
                 break;
         }
-        func_801014F4(wp, face);
+        st16_face_update_14f4(wp, face);
         face->timer_0++;
     }
 }
 
-void func_801014A4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_mouth_set_14a4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
@@ -177,7 +179,7 @@ void func_801014A4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->mouth_4 = D_80103B8C[index];
 }
 
-void func_801014CC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_eyes_set_14cc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
@@ -185,7 +187,7 @@ void func_801014CC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->eyes_8   = D_80103B9C[index];
 }
 
-void func_801014F4(STAGE_OBJ *wp, STAGE_FACE *face)
+void st16_face_update_14f4(STAGE_OBJ *wp, STAGE_FACE *face)
 {
     if (face->mouth_4[face->index_E + 1] != 0x7E)
     {
@@ -267,7 +269,8 @@ void func_80101770(STAGE_FX *wp)
     Close_EM_WORK(wp);
 }
 
-void func_80101790(STAGE_WORK *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x27, id2 0x31.
+void st16_em27_31_move(STAGE_WORK *wp)
 {
     D_80103BB8[wp->routine_0](wp);
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
@@ -283,7 +286,7 @@ void func_801017FC(void)
 {
 }
 
-void func_80101804(STAGE_OBJ *wp)
+void st16_em0a_32_pose_2(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -361,7 +364,7 @@ void func_80101804(STAGE_OBJ *wp)
     }
 }
 
-void func_80101B20(STAGE_WORK *wp)
+void st16_em0a_32_pose_3(STAGE_WORK *wp)
 {
     switch (wp->routine_2)
     {
@@ -379,7 +382,8 @@ void func_80101B20(STAGE_WORK *wp)
     }
 }
 
-void func_80101B88(STAGE_OBJ *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x0A, id2 0x32.
+void st16_em0a_32_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
@@ -397,7 +401,7 @@ void func_80101B88(STAGE_OBJ *wp)
         wp->rotation.y = 0x800;
         wp->routine_0++;
     }
-    D_80103BC4[wp->routine_1](wp);
+    st16_em0a_32_pose_tbl[wp->routine_1](wp);
     EM_Char_Move(wp);
 }
 
@@ -431,7 +435,8 @@ void func_80101CE8(STAGE_OBJ *wp)
     D_80103C5C[wp->routine_1](wp);
 }
 
-void func_80101D24(STAGE_OBJ *wp)
+// The stage's WORK_5A4 table: kind 0x06, id2 0x32.
+void st16_w5a4_06_32_move(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
 
@@ -451,8 +456,8 @@ void func_80101D24(STAGE_OBJ *wp)
         wp->anim_prev_AD   = 0xFF;
         face->value_2      = 0;
         face->timer_0      = 0;
-        func_80101F34(wp, face, 0);
-        func_80101F5C(wp, face, 0);
+        st16_face_mouth_set_1f34(wp, face, 0);
+        st16_face_eyes_set_1f5c(wp, face, 0);
         wp->routine_0++;
     }
     func_80101CE8(wp);
@@ -464,11 +469,11 @@ void func_80101D24(STAGE_OBJ *wp)
                 switch (face->timer_0)
                 {
                     case 0x28:
-                        func_80101F5C(wp, face, 1);
-                        func_80101F34(wp, face, 1);
+                        st16_face_eyes_set_1f5c(wp, face, 1);
+                        st16_face_mouth_set_1f34(wp, face, 1);
                         break;
                     case 0x78:
-                        func_80101F5C(wp, face, 0);
+                        st16_face_eyes_set_1f5c(wp, face, 0);
                         break;
                 }
                 break;
@@ -476,21 +481,21 @@ void func_80101D24(STAGE_OBJ *wp)
                 switch (face->timer_0)
                 {
                     case 0xAA:
-                        func_80101FAC(wp, face, 1);
-                        func_80101F84(wp, face, 1);
+                        st16_face_eyes_set_1fac(wp, face, 1);
+                        st16_face_mouth_set_1f84(wp, face, 1);
                         break;
                     case 0xDC:
-                        func_80101F5C(wp, face, 0);
+                        st16_face_eyes_set_1f5c(wp, face, 0);
                         break;
                 }
                 break;
         }
-        func_80101FD4(wp, face);
+        st16_face_update_1fd4(wp, face);
         face->timer_0++;
     }
 }
 
-void func_80101F34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_mouth_set_1f34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
@@ -498,7 +503,7 @@ void func_80101F34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->mouth_4 = D_80103C3C[index];
 }
 
-void func_80101F5C(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_eyes_set_1f5c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
@@ -506,7 +511,7 @@ void func_80101F5C(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->eyes_8   = D_80103C4C[index];
 }
 
-void func_80101F84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_mouth_set_1f84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
@@ -514,7 +519,7 @@ void func_80101F84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->mouth_4 = D_80103C44[index];
 }
 
-void func_80101FAC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st16_face_eyes_set_1fac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
@@ -522,7 +527,7 @@ void func_80101FAC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->eyes_8   = D_80103C54[index];
 }
 
-void func_80101FD4(STAGE_OBJ *wp, STAGE_FACE *face)
+void st16_face_update_1fd4(STAGE_OBJ *wp, STAGE_FACE *face)
 {
     if (face->mouth_4[face->index_E + 1] != 0x7E)
     {
@@ -604,7 +609,8 @@ void func_8010223C(STAGE_FX *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010225C(STAGE_WORK *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x27, id2 0x32.
+void st16_em27_32_move(STAGE_WORK *wp)
 {
     D_80103C64[wp->routine_0](wp);
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);

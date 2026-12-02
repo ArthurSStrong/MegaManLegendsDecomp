@@ -342,7 +342,7 @@ void st00_bomb_thrower_close(STAGE_OBJ *wp);
 
 void st00_puncher_arm_close(STAGE_OBJ *wp);
 
-void func_80116B5C(STCOM_EFFECT *arg0);
+void st00_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
 void func_801172DC(STCOM_EFFECT *arg0);
 
@@ -422,8 +422,8 @@ void func_80112AF4(STAGE_OBJ *wp);
 
 void func_80116658(STAGE_OBJ *wp);
 
-void func_80116A9C(STAGE_SPARK *wp);
-void func_80116B28(STAGE_SPARK *wp);
+void st00_smoke_column_puff_main(STAGE_SPARK *wp);
+void st00_smoke_column_puff_init(STAGE_SPARK *wp);
 
 void func_80100D34(STAGE_ROOM *wp);
 
@@ -513,8 +513,8 @@ void func_80115A4C(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011CD2C[];
 void func_80115E70(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CD54[];
-void func_80116B7C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_smoke_column_puff_tbl[];
+void st00_smoke_column_puff_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011CE74[];
 void func_80118FB8(STAGE_OBJ *wp);
@@ -845,7 +845,7 @@ void func_80112B9C(STAGE_OBJ *wp);
 extern ST00_OBJ_FUNC st00_puncher_arm_tbl[];
 void st00_puncher_arm_move(ST00_OBJ *wp);
 
-void func_80116D00(STAGE_OBJ *wp);
+void st00_smoke_column_move(STAGE_OBJ *wp);
 
 void func_8010DBF0(STAGE_OBJ *wp);
 
@@ -911,7 +911,7 @@ struct ST00_SPARK
     uint8 reserved30[0x18]; // 30
 };
 
-void func_80116BB8(ST00_SPARK *wp);
+void st00_smoke_column_emit(ST00_SPARK *wp);
 
 void st00_jet_flame_spark_main(STAGE_FX *wp);
 
@@ -1909,8 +1909,8 @@ extern ST00_SPARK *D_80122444;
 extern ST00_SPARK *D_80122448;
 extern ST00_SPARK *D_8012244C;
 
-ST00_SPARK *func_80116D60(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count, sint32 rise,
-                          uint8 hide);
+ST00_SPARK *st00_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
+                                   sint32 rise, uint8 hide);
 
 // STAGE_ROOM with the effect func_80100EFC keeps at +0x64.
 typedef struct

@@ -19,8 +19,8 @@ extern STAGE_SLOT_FUNC D_80106864[];
 extern STAGE_SLOT_FUNC D_80106868[];
 extern STAGE_SLOT_FUNC D_8010688C[];
 extern STAGE_SLOT_FUNC D_801068A8[];
-extern STAGE_OBJ_FUNC D_80107520[];
-extern STAGE_OBJ_FUNC D_80107720[];
+extern STAGE_OBJ_FUNC st02_em27_04_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_05_04_pose_tbl[];
 void st02_jet_flame_spark_main(STAGE_FX *wp);
 void st02_jet_flame_charge_init(STAGE_FX *wp);
 void st02_jet_flame_charge_main(STAGE_FX *wp);
@@ -65,18 +65,18 @@ extern uint8 D_8010A5E8;
 extern uint8 D_8010A5EC;
 extern uint8 D_8010A5F0;
 extern uint8 D_8010A5F4;
-extern STAGE_OBJ_FUNC D_801074C0[];
-extern STAGE_OBJ_FUNC D_801074CC[];
-extern STAGE_OBJ_FUNC D_801074D8[];
-extern STAGE_OBJ_FUNC D_80107504[];
-extern STAGE_OBJ_FUNC D_801076FC[];
-extern STAGE_OBJ_FUNC D_80107710[];
-extern STAGE_OBJ_FUNC D_80107994[];
-extern STAGE_OBJ_FUNC D_801079A0[];
-extern STAGE_OBJ_FUNC D_801079AC[];
-extern STAGE_OBJ_FUNC D_801079BC[];
-extern STAGE_OBJ_FUNC D_80107AAC[];
-extern STAGE_FX_FUNC D_80107B44[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_1_tbl[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_2_tbl[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_3_tbl[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_05_04_pose_0_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_05_04_pose_9_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_06_04_pose_3_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_06_04_pose_4_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_06_04_pose_9_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_06_04_pose_tbl[];
+extern STAGE_OBJ_FUNC st02_w5a4_07_04_pose_tbl[];
+extern STAGE_FX_FUNC st02_puff_variant_tbl[];
 extern ST02_EV_FUNC st02_uv_anim_tbl[];
 extern STAGE_MOUTH *D_801075F0[];
 extern STAGE_MOUTH *D_80107614[];
@@ -119,90 +119,90 @@ void func_80100204(void);
 void st02_entry_set(uint8 mode);
 void func_80100204(void);
 void st02_entry_set(uint8 mode);
-void func_80102830(STAGE_OBJ *wp);
-void func_801032B8(STAGE_OBJ *wp);
-void func_80102C44(STAGE_OBJ *wp);
-void func_80103F08(STAGE_OBJ *wp);
-void func_80104550(STAGE_OBJ *wp);
+void st02_em0a_04_main(STAGE_OBJ *wp);
+void st02_w5a4_05_04_main(STAGE_OBJ *wp);
+void st02_w5a4_05_04_lips_cue(STAGE_OBJ *wp);
+void st02_w5a4_07_04_init(STAGE_OBJ *wp);
+void st02_lens_flare_init(STAGE_OBJ *wp);
 void st02_uv_anim_open(STAGE_EV *wp);
 
 // Routines of this module (parameter types from their bodies and callers).
 void func_80100950(STAGE_ROOM *wp);
-void func_801022CC(STAGE_OBJ *wp);
+void st02_em0a_04_pose_3_0(STAGE_OBJ *wp);
 void func_80100E74(STAGE_ROOM *wp);
-void func_80102EA4(STAGE_OBJ *wp);
-void func_80103C28(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_0_2(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_9_1(STAGE_OBJ *wp);
 void func_801009F4(STAGE_ROOM *wp);
-void func_801031F8(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_9_1(STAGE_OBJ *wp);
 void func_80103818(STAGE_OBJ *wp);
 void func_80100830(STAGE_ROOM *wp);
 void func_801008D8(STAGE_ROOM *wp);
 void func_80100914(STAGE_ROOM *wp);
 void func_8010189C(STAGE_ROOM *wp);
-void func_801022F0(STAGE_OBJ *wp);
-void func_80102DDC(STAGE_OBJ *wp);
-void func_80102ED4(STAGE_OBJ *wp);
-void func_801031B8(STAGE_OBJ *wp);
-void func_80103BE8(STAGE_OBJ *wp);
-void func_80103C58(STAGE_OBJ *wp);
+void st02_em0a_04_pose_3_1(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_0_0(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_0_3(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_9_0(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_9_0(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_9_2(STAGE_OBJ *wp);
 void func_801014BC(STAGE_ROOM *wp);
-void func_80103230(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_9_2(STAGE_OBJ *wp);
 void func_801037D4(STAGE_OBJ *wp);
-void func_801028C8(STAGE_OBJ *wp);
+void st02_em27_04_init(STAGE_OBJ *wp);
 void st02_actor_anim_15(STAGE_OBJ *wp);
 void st02_actor_anim_16(STAGE_OBJ *wp);
-void func_801038E0(STAGE_OBJ *wp);
-void func_80103934(STAGE_OBJ *wp);
-void func_801039CC(STAGE_OBJ *wp);
-void func_80103A20(STAGE_OBJ *wp);
-void func_80102338(STAGE_OBJ *wp);
-void func_80102914(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_3_0(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_3_1(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_4_0(STAGE_OBJ *wp);
+void st02_w5a4_06_04_pose_4_1(STAGE_OBJ *wp);
+void st02_em0a_04_pose_3(STAGE_OBJ *wp);
+void st02_em27_04_main(STAGE_OBJ *wp);
 void func_80100874(STAGE_ROOM *wp);
 void func_80100970(STAGE_ROOM *wp);
-void func_80101FD8(STAGE_OBJ *wp);
-void func_80104070(STAGE_OBJ *wp);
-void func_801021D8(STAGE_OBJ *wp);
-void func_80103D18(STAGE_OBJ *wp);
+void st02_em0a_04_init(STAGE_OBJ *wp);
+void st02_w5a4_07_04_pose_2(STAGE_OBJ *wp);
+void st02_em0a_04_pose_1(STAGE_OBJ *wp);
+void st02_w5a4_06_04_move(STAGE_OBJ *wp);
 void func_801010D4(STAGE_ROOM *wp);
-void func_80103704(STAGE_OBJ *wp);
-void func_80103FEC(STAGE_OBJ *wp);
-void func_80102D54(STAGE_OBJ *wp);
-void func_80102E1C(STAGE_OBJ *wp);
+void st02_w5a4_06_04_init(STAGE_OBJ *wp);
+void st02_w5a4_07_04_pose_1(STAGE_OBJ *wp);
+void st02_w5a4_05_04_init(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_0_1(STAGE_OBJ *wp);
 void func_80106200(STAGE_OBJ *wp);
-void func_80103F5C(STAGE_OBJ *wp);
+void st02_w5a4_07_04_pose_0(STAGE_OBJ *wp);
 void func_80100694(STAGE_ROOM *wp);
 void func_8010176C(STAGE_ROOM *wp);
 void func_80100EE4(STAGE_ROOM *wp);
 void func_80101420(STAGE_ROOM *wp);
 void func_80101800(STAGE_ROOM *wp);
-void func_80102458(STAGE_OBJ *wp);
-void func_801026E8(STAGE_OBJ *wp);
-void func_8010554C(STAGE_FX *wp);
-void func_80105618(STAGE_FX *wp);
+void st02_em0a_04_pose_4(STAGE_OBJ *wp);
+void st02_em0a_04_pose_5(STAGE_OBJ *wp);
+void st02_puff_follow(STAGE_FX *wp);
+void st02_puff_pieces(STAGE_FX *wp);
 void func_80100450(STAGE_ROOM *wp);
 void func_8010628C(STAGE_OBJ *wp);
 void func_8010636C(STAGE_OBJ *wp);
 void func_8010644C(STAGE_OBJ *wp);
-void func_80105380(STAGE_FX *wp);
+void st02_puff_drift(STAGE_FX *wp);
 void func_80100C90(STAGE_ROOM *wp);
-void func_80105464(STAGE_FX *wp);
-void func_80105C28(STAGE_OBJ *wp, sint32 x, sint32 y, sint32 z);
+void st02_puff_rise(STAGE_FX *wp);
+void st02_spinner_open(STAGE_OBJ *wp, sint32 x, sint32 y, sint32 z);
 void func_80100D78(STAGE_ROOM *wp);
 void func_80100728(STAGE_ROOM *wp);
 void func_801018DC(STAGE_ROOM *wp);
-void func_801020B0(STAGE_OBJ *wp);
+void st02_em0a_04_pose_1_1(STAGE_OBJ *wp);
 void func_80100B6C(STAGE_ROOM *wp);
 void func_801012E8(STAGE_ROOM *wp);
 void func_80100A28(STAGE_ROOM *wp);
 void func_80100F88(STAGE_ROOM *wp);
 void func_801019DC(STAGE_ROOM *wp);
-STAGE_FX *func_80105724(STAGE_OBJ *wp, sint16 x, sint16 y, sint16 z, uint8 mode);
-void func_80102ADC(STAGE_OBJ *wp);
-void func_8010348C(STAGE_OBJ *wp);
-void func_80103D8C(STAGE_OBJ *wp);
+STAGE_FX *st02_puff_open(STAGE_OBJ *wp, sint16 x, sint16 y, sint16 z, uint8 mode);
+void st02_w5a4_05_04_lips_update(STAGE_OBJ *wp);
+void st02_w5a4_06_04_lips_update(STAGE_OBJ *wp);
+void st02_w5a4_06_04_obj_tilt(STAGE_OBJ *wp);
 void func_8010652C(STAGE_EV *wp);
 void func_801015B0(STAGE_ROOM *wp);
-void func_8010469C(STAGE_OBJ *wp);
+void st02_lens_flare_draw(STAGE_OBJ *wp);
 void st02_event_run(STAGE_ROOM *wp);
 
 extern sint16 D_800BBAB0;
@@ -222,9 +222,9 @@ typedef struct
     STAGE_OBJ *parent_44;   // 44
 } ST02_CHILD;
 
-void func_8010262C(STAGE_OBJ *wp);
+void st02_em0a_04_pose_5_2(STAGE_OBJ *wp);
 
-STAGE_FX *func_80105884(STAGE_OBJ *wp, sint32 x, sint32 y, sint32 z);
+STAGE_FX *st02_puff_follow_open(STAGE_OBJ *wp, sint32 x, sint32 y, sint32 z);
 
 // A room model record (STAGE_MODEL) with the words at +4 and +8 and the halves at +0x20 named.
 typedef struct
@@ -243,7 +243,7 @@ typedef struct
 
 #define ST02_MODEL_TBL ((ST02_MODEL *)0x800BBA90)
 
-// A lens-flare ring (func_8010469C draws ten): on, its texture cell, its distance along the
+// A lens-flare ring (st02_lens_flare_draw draws ten): on, its texture cell, its distance along the
 // line from the screen centre (percent), its half-size and colour.
 typedef union
 {
@@ -259,7 +259,7 @@ typedef union
     sint32 w[2];
 } ST02_FLARE;
 
-extern ST02_FLARE D_8010A628[10];
+extern ST02_FLARE st02_lens_flare_rec[10];
 
 // The two previous face shapes a work slot keeps at +0x143 and +0x147 (-1: none yet); STAGE_OBJ
 // doesn't name them.
@@ -279,9 +279,9 @@ extern sint8 D_800BBCF0;
 extern STAGE_MOUTH_CUE D_80107868[];
 extern STAGE_MOUTH_CUE D_801078D0[];
 
-// A rising spark effect and its emitter (variant_3 1 and 0): the emitter (func_80104448) sheds a
-// spark every few frames (func_801042A0); a spark fades out while it rises (func_80104184), and
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter (st02_smoke_column_open)
+// sheds a grey puff every few frames (st02_smoke_column_emit); a puff grows and fades while it
+// rises (st02_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST02_SPARK ST02_SPARK;
 
 struct ST02_SPARK
@@ -318,15 +318,15 @@ struct ST02_SPARK
 
 typedef void (*ST02_SPARK_FUNC)(ST02_SPARK *wp);
 
-extern ST02_SPARK_FUNC D_80107AB8[];
+extern ST02_SPARK_FUNC st02_smoke_column_puff_tbl[];
 
-void func_80104184(ST02_SPARK *wp);
-void func_80104210(ST02_SPARK *wp);
-void func_80104264(ST02_SPARK *wp);
-void func_801042A0(ST02_SPARK *wp);
-void func_801043E8(ST02_SPARK *wp);
-ST02_SPARK *func_80104448(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count, sint32 rise,
-                          uint8 flag);
+void st02_smoke_column_puff_main(ST02_SPARK *wp);
+void st02_smoke_column_puff_init(ST02_SPARK *wp);
+void st02_smoke_column_puff_move(ST02_SPARK *wp);
+void st02_smoke_column_emit(ST02_SPARK *wp);
+void st02_smoke_column_move(ST02_SPARK *wp);
+ST02_SPARK *st02_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
+                                   sint32 rise, uint8 flag);
 
 // A texture animation: frame, then frames to hold it.
 typedef struct
@@ -339,7 +339,7 @@ extern ST02_ANIM D_80107E4C[];
 extern ST02_ANIM D_80107E68[];
 extern ST02_ANIM D_80107E74[];
 
-// A sprite piece: an id, a position and a size (func_8010592C draws one).
+// A sprite piece: an id, a position and a size (st02_puff_piece_draw draws one).
 typedef struct
 {
     uint8 id;            // 0
@@ -350,12 +350,12 @@ typedef struct
     sint16 w;            // A
 } ST02_PIECE;
 
-extern ST02_PIECE D_80107B14[4];
-void func_8010592C(ST02_PIECE *piece);
+extern ST02_PIECE st02_puff_piece_tbl[4];
+void st02_puff_piece_draw(ST02_PIECE *piece);
 
-extern STAGE_OBJ_FUNC D_801074E4[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_4_tbl[];
 
-extern STAGE_OBJ_FUNC D_801074F4[];
+extern STAGE_OBJ_FUNC st02_em0a_04_pose_5_tbl[];
 extern uint32 st02_uv_anim_model_tbl[];
 extern STAGE_ANIM D_80107E88[];
 extern STAGE_UVW D_80107AC4[];
@@ -371,11 +371,11 @@ typedef struct
 
 void st02_screen_tile_draw(uint8 r, uint8 g, uint8 b, uint16 abr);
 extern uint8 D_80106C30[];
-extern STAGE_SCRIPT_ENTRY D_80107328[];
-extern STAGE_ROOM2_FUNC D_8010738C[];
+extern STAGE_SCRIPT_ENTRY st02_event_slot_tbl[];
+extern STAGE_ROOM2_FUNC st02_event_script[];
 extern sint32 D_8010A5D8;
 extern uint32 D_8010A5DC;
-// A spinning model that falls and drifts (func_80105AB8): its matrix and position.
+// A spinning model that falls and drifts (st02_spinner_move): its matrix and position.
 typedef struct
 {
     uint8 flags_0;        // 00
@@ -394,7 +394,7 @@ typedef struct
     sint32 fall_44;       // 44: 16.16 speed
 } ST02_SPINNER;
 
-void func_80105AB8(ST02_SPINNER *wp);
+void st02_spinner_move(ST02_SPINNER *wp);
 // Scene_work's word at +0x34 (past STAGE_SCENE_WORK's fields): a work slot the scene drives.
 #define ST02_SCENE_OBJ (*(STAGE_OBJ **)((uint8 *)&Scene_work + 0x34))
 
@@ -402,7 +402,8 @@ extern sint16 D_801079E4[];
 extern sint16 D_80107A26[];
 extern sint16 D_80107A6C[];
 
-// Model_work_init as func_80103704 and func_80103F08 call it: with a third argument (0).
+// Model_work_init as st02_w5a4_06_04_init and st02_w5a4_07_04_init call it: with a third
+// argument (0).
 typedef void (*ST02_INIT3_FUNC)(void *wp, uint8 *variant, sint32 arg);
 extern sint16 D_801074B4[]; // the vertical shake, by frame & 3
 extern sint16 D_801074BC[]; // the horizontal shake, by frame & 1

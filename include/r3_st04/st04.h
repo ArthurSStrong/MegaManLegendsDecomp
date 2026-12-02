@@ -148,7 +148,7 @@ typedef struct
 } ST04_EV;
 
 extern STAGE_FUNC D_8010C974[];
-extern STAGE_FUNC D_8010C9AC[];
+extern STAGE_FUNC st04_talker_tbl[];
 extern STAGE_FUNC D_80111D14[];
 extern STAGE_FUNC D_80111D20[];
 extern STAGE_SLOT_FUNC *D_8010A570[];
@@ -160,8 +160,8 @@ extern STAGE_SLOT_FUNC D_8010A808[];
 extern STAGE_ROOM2_FUNC D_8010AFC0[];
 void func_80104B6C(STAGE_WORK *wp);
 void func_80104E08(STAGE_FX *wp);
-void func_80105474(STAGE_WORK *wp);
-void func_80105794(STAGE_FX *wp);
+void st04_talker_move(STAGE_WORK *wp);
+void st04_talker_close(STAGE_FX *wp);
 void func_80106BCC(STAGE_FX *wp);
 void func_80109FA0(STAGE_WORK *wp);
 void func_8010A248(STAGE_WORK *wp);
@@ -179,7 +179,7 @@ sint32 func_80101AC4(void);
 extern uint8 D_8010AC64[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8010AF44[];
 extern uint8 D_8010C98C[];
-extern uint8 D_8010C9C0[];
+extern uint8 st04_talker_box[];
 extern uint8 D_8010C9D0[];
 extern uint8 D_8010CA70[];
 extern uint8 D_8010CA9C[][3]; // by ctl2.value_1C: three weights (func_801076F0)
@@ -531,13 +531,13 @@ extern ST04_KIND **Em_param_tbl;
 extern uint8 D_8010CA64[];
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
-extern ST04_ACTOR_FUNC D_8010C9B8[];
-sint32 func_80105A8C(ST04_ACTOR *wp);
-void func_801055F0(ST04_ACTOR *wp);
+extern ST04_ACTOR_FUNC st04_talker_action_tbl[];
+sint32 st04_talker_talk_check(ST04_ACTOR *wp);
+void st04_talker_main(ST04_ACTOR *wp);
 
 void Sce_light_add(sint32 arg);
 
-void func_801058CC(ST04_ACTOR *wp);
+void st04_talker_face_player(ST04_ACTOR *wp);
 
 // Waypoint areas by ctl2.value_1C: a corner and the size (func_8010754C, func_80106C5C).
 typedef struct

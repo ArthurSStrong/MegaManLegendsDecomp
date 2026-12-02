@@ -1481,7 +1481,7 @@ sint32 func_8010EF3C(ST0A_EM *wp)
                     for (i = 0; i < 2; i++)
                     {
                         ext->spark_E8[i] =
-                            func_80113C4C((STAGE_XYZ *)&wp->joint_180[11], args[i].width_0,
+                            st0a_smoke_column_open((STAGE_XYZ *)&wp->joint_180[11], args[i].width_0,
                                           args[i].growth_1, args[i].count_2, args[i].rise_4, 0);
                     }
                     wp->routine_1             = 0xA;

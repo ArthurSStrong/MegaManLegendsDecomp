@@ -584,11 +584,11 @@ extern uint8 D_8010C7E0[][8];
 extern STAGE_ROOM2_FUNC *st0d_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8010C840[];
 extern STAGE_ROOM2_FUNC D_8010CF54[];
-extern sint8 *D_8010D570[]; // mouth scripts (func_8010283C)
-extern sint8 *D_8010D5A8[]; // eye scripts (func_80102864)
-extern sint8 *D_8010D714[]; // mouth scripts (func_80103690)
-extern sint8 *D_8010D748[]; // eye scripts (func_801036B8)
-extern sint8 *D_8010D7B8[]; // mouth scripts (func_80103C90)
+extern sint8 *D_8010D570[]; // mouth scripts (st0d_face_mouth_set_283c)
+extern sint8 *D_8010D5A8[]; // eye scripts (st0d_face_eyes_set_2864)
+extern sint8 *D_8010D714[]; // mouth scripts (st0d_face_mouth_set_3690)
+extern sint8 *D_8010D748[]; // eye scripts (st0d_face_eyes_set_36b8)
+extern sint8 *D_8010D7B8[]; // mouth scripts (st0d_face_mouth_set_3c90)
 extern STAGE_PART_FUNC st0d_smoke_variant_tbl[];
 extern uint8 st0d_smoke_u_tbl[];
 extern STAGE_OBJ_FUNC D_8010E4D4[];
@@ -689,11 +689,11 @@ void Sce_exit_lock_list(void *a, void *b);
 void st0d_room_reset(void);
 void func_80100DB4(STAGE_ROOM *wp);
 void func_80101608(STAGE_ROOM *wp);
-void func_8010283C(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80102864(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80103690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_801036B8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80103C90(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st0d_face_mouth_set_283c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st0d_face_eyes_set_2864(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st0d_face_mouth_set_3690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st0d_face_eyes_set_36b8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st0d_face_mouth_set_3c90(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80109BB0(STAGE_OBJ *wp);
 void Close_WORK_50(void *wp);
 void st0d_wake_stern_move(STAGE_OBJ *wp);
@@ -749,9 +749,9 @@ void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk);
 void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk);
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 void func_8010390C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
-void func_80103CB8(STAGE_OBJ *wp, STAGE_FACE *face);
-void func_8010288C(STAGE_OBJ *wp, STAGE_FACE *face);
-void func_801036E0(STAGE_OBJ *wp, STAGE_FACE *face);
+void st0d_face_update_3cb8(STAGE_OBJ *wp, STAGE_FACE *face);
+void st0d_face_update_288c(STAGE_OBJ *wp, STAGE_FACE *face);
+void st0d_face_update_36e0(STAGE_OBJ *wp, STAGE_FACE *face);
 
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);

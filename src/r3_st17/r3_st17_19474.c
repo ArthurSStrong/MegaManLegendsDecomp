@@ -283,9 +283,9 @@ void func_80119BDC(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            func_80105530(&D_80122A04[0], 4, 1, 0x14, -3, 0);
-            func_80105530(&D_80122A04[1], 5, 2, 0x14, -4, 0);
-            func_80105530(&D_80122A04[2], 0xA, 3, 0x14, -6, 0);
+            st17_smoke_column_open(&D_80122A04[0], 4, 1, 0x14, -3, 0);
+            st17_smoke_column_open(&D_80122A04[1], 5, 2, 0x14, -4, 0);
+            st17_smoke_column_open(&D_80122A04[2], 0xA, 3, 0x14, -6, 0);
             break;
         case 21:
         case 31:
@@ -305,8 +305,8 @@ void func_80119D28(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            func_80105530(&D_80122A1C[0], 0xA, 3, 0x14, -5, 0);
-            func_80105530(&D_80122A1C[1], 5, 1, 0x14, -6, 0);
+            st17_smoke_column_open(&D_80122A1C[0], 0xA, 3, 0x14, -5, 0);
+            st17_smoke_column_open(&D_80122A1C[1], 5, 1, 0x14, -6, 0);
             break;
         case 2: // empty, but it shapes the compare chain
             break;
@@ -324,7 +324,7 @@ void func_80119DE8(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            func_80105530(D_80122A2C, 0xA, 3, 0x14, -5, 0);
+            st17_smoke_column_open(D_80122A2C, 0xA, 3, 0x14, -5, 0);
             break;
         case 20:
             wp->child_30->routine_0++;

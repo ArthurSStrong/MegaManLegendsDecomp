@@ -815,7 +815,7 @@ void func_80103998(ST06_OBJ *wp);
 extern sint16 *D_801257A4[];
 extern sint16 *D_80125810[];
 
-void func_80116A8C(void *wp, STAGE_FACE16 *face, sint32 index);
+void st06_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
 void Close_WORK_50(void *wp);
 
@@ -980,7 +980,7 @@ extern STAGE_ACTOR_FUNC D_80125464[];
 void func_801140FC(STAGE_ACTOR *wp);
 void func_80115A58(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_801255A0[];
-void func_80116AD4(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st06_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_80115F34(STAGE_OBJ *wp);
 void func_80120A2C(ST06_10C_B *wp, sint16 scale);
 void func_8010C090(STAGE_OBJ *wp);

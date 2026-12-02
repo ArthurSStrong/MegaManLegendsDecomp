@@ -549,7 +549,7 @@ void st19_twin_gun_damage(ST19_WHEELS *wp)
             if (ctl->spark_0[i - 1] == NULL)
             {
                 ctl->spark_0[i - 1] =
-                    func_8010E99C(&ctl->wheel_10[i - 1], D_80117A5C.width, D_80117A5C.type,
+                    st19_smoke_column_open(&ctl->wheel_10[i - 1], D_80117A5C.width, D_80117A5C.type,
                                   D_80117A5C.count, D_80117A5C.rise, 0);
                 fx = Open_EFFECT_WORK();
                 if (fx != NULL)

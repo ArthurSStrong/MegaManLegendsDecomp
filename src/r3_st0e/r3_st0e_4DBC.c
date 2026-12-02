@@ -363,7 +363,9 @@ void func_801057C4(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801057F8(ST0E_PROP *wp)
+// A pickup (SHL slot): it floats, turning and bobbing, or drops or is thrown out and bounces to
+// rest first; when the player touches it, it plays sound 5, sets scene flag 0x611 and closes.
+void st0e_pickup_move(ST0E_PROP *wp)
 {
     STCOM_MATRIX *m;
     STCOM_FIXED_VECTOR scale;
@@ -373,7 +375,7 @@ void func_801057F8(ST0E_PROP *wp)
     wp->rotation_prev       = wp->rotation.v;
     m                       = &wp->matrix;
     wp->ctl.random_2        = rand();
-    D_801103CC[wp->routine_0](wp);
+    st0e_pickup_tbl[wp->routine_0](wp);
     RotMatrixYXZ(&wp->rotation.v, m);
     scale.x = 0x200;
     scale.y = 0x200;
@@ -394,7 +396,7 @@ void func_801057F8(ST0E_PROP *wp)
     }
 }
 
-void func_801059A8(ST0E_PROP *wp)
+void st0e_pickup_init(ST0E_PROP *wp)
 {
     STCOM_MATRIX *m;
     STCOM_FIXED_VECTOR scale;
@@ -420,7 +422,7 @@ void func_801059A8(ST0E_PROP *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
-    wp->data_78               = D_801103F0;
+    wp->data_78               = st0e_pickup_box;
     wp->value_6E              = 0x400;
     wp->value_10              = 0;
     wp->routine_0             = 1;
@@ -429,9 +431,9 @@ void func_801059A8(ST0E_PROP *wp)
     wp->color_B4              = 0x808080;
 }
 
-void func_80105AB0(ST0E_PROP *wp)
+void st0e_pickup_main(ST0E_PROP *wp)
 {
-    D_801103D8[wp->routine_1](wp);
+    st0e_pickup_action_tbl[wp->routine_1](wp);
     wp->pos_AC = wp->position;
     if (wp->ctl.flags_0 & 1)
     {
@@ -441,12 +443,12 @@ void func_80105AB0(ST0E_PROP *wp)
     }
 }
 
-void func_80105B40(STAGE_OBJ *wp)
+void st0e_pickup_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
 
-void func_80105B60(ST0E_PROP *wp)
+void st0e_pickup_float(ST0E_PROP *wp)
 {
     STCOM_PL_WORK *pl;
     ST0E_PROP_CTL *ctl;
@@ -521,7 +523,7 @@ void func_80105D80(uint8 *arg0)
     *arg0 |= 2;
 }
 
-void func_80105D94(ST0E_PROP *wp)
+void st0e_pickup_bounce(ST0E_PROP *wp)
 {
     switch (wp->routine_2)
     {
@@ -558,7 +560,7 @@ void func_80105D94(ST0E_PROP *wp)
     }
 }
 
-void func_80105EF0(ST0E_PROP *wp)
+void st0e_pickup_drop(ST0E_PROP *wp)
 {
     switch (wp->routine_2)
     {
@@ -583,7 +585,7 @@ void func_80105EF0(ST0E_PROP *wp)
     }
 }
 
-void func_80105FA0(STAGE_OBJ *wp)
+void st0e_pickup_collect(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

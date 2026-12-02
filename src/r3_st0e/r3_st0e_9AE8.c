@@ -1,12 +1,14 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_80109AE8(STAGE_OBJ *wp)
+// The spark spinner: a model turning about y (a translucent copy turns with it) that draws
+// in sparks. Variant 0 opens 7 sparks (effect kind 0x18, stcom34_move) aimed at its slot.
+void st0e_spark_spinner_move(STAGE_OBJ *wp)
 {
-    D_801105D4[wp->routine_0](wp);
+    st0e_spark_spinner_tbl[wp->routine_0](wp);
 }
 
-void func_80109B24(STAGE_SPIN *wp)
+void st0e_spark_spinner_init(STAGE_SPIN *wp)
 {
     STCOM_EFFECT *effect;
     STAGE_SPIN *child;
@@ -22,7 +24,7 @@ void func_80109B24(STAGE_SPIN *wp)
             effect = Open_EFFECT_WORK();
             if (effect != NULL)
             {
-                D_80110D58[i]     = effect;
+                st0e_spark_spinner_sparks[i]     = effect;
                 effect->flags_0   = 1;
                 effect->kind_2    = 0x18;
                 effect->variant_3 = 0;
@@ -53,7 +55,7 @@ void func_80109B24(STAGE_SPIN *wp)
     wp->routine_0++;
 }
 
-void func_80109C8C(STAGE_SPIN *wp)
+void st0e_spark_spinner_main(STAGE_SPIN *wp)
 {
     wp->matrix_18.w[1] = 0;
     wp->matrix_18.w[3] = 0;
@@ -65,10 +67,10 @@ void func_80109C8C(STAGE_SPIN *wp)
     wp->matrix_18.w[2] = 0x1000;
     wp->matrix_18.w[4] = 0x1000;
     RotMatrixY(wp->angle_4C, &wp->matrix_18.m);
-    ScaleMatrix(&wp->matrix_18.m, &D_801105C4);
+    ScaleMatrix(&wp->matrix_18.m, &st0e_spark_spinner_scale);
 }
 
-void func_80109D00(STAGE_SPIN *wp)
+void st0e_spark_spinner_close(STAGE_SPIN *wp)
 {
     uint32 i;
 
@@ -79,6 +81,6 @@ void func_80109D00(STAGE_SPIN *wp)
     }
     for (i = 0; i < 7; i++)
     {
-        Close_EFFECT_WORK(D_80110D58[i]);
+        Close_EFFECT_WORK(st0e_spark_spinner_sparks[i]);
     }
 }

@@ -1,12 +1,14 @@
 #include "common.h"
 #include "st04.h"
 
-void func_80105474(STAGE_WORK *wp)
+// A villager who stands turned toward a spot ahead of where it starts; when the player talks to it,
+// it starts event 9 (event 0x1D unless Game_work.value_50 is 4) and turns to face the player.
+void st04_talker_move(STAGE_WORK *wp)
 {
-    D_8010C9AC[wp->routine_0](wp);
+    st04_talker_tbl[wp->routine_0](wp);
 }
 
-void func_801054B0(ST04_ACTOR *wp)
+void st04_talker_init(ST04_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR fixed;
     ST04_ACTOR_CTL *ctl;
@@ -33,7 +35,7 @@ void func_801054B0(ST04_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->data_10               = D_8010C9C0;
+    wp->data_10               = st04_talker_box;
     wp->value_78              = 0;
     wp->velocity.v.x          = 0;
     wp->velocity.v.y          = 0;
@@ -42,10 +44,10 @@ void func_801054B0(ST04_ACTOR *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 0, 0);
-    func_801055F0(wp);
+    st04_talker_main(wp);
 }
 
-void func_801055F0(ST04_ACTOR *wp)
+void st04_talker_main(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
 
@@ -58,9 +60,9 @@ void func_801055F0(ST04_ACTOR *wp)
     ctl                     = &wp->ctl;
     if (ctl->flags_0 & 2)
     {
-        func_80105A8C(wp);
+        st04_talker_talk_check(wp);
     }
-    D_8010C9B8[wp->routine_1](wp);
+    st04_talker_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -91,12 +93,12 @@ void func_801055F0(ST04_ACTOR *wp)
     }
 }
 
-void func_80105794(STAGE_FX *wp)
+void st04_talker_close(STAGE_FX *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_801057B4(ST04_ACTOR *wp)
+void st04_talker_face_spot(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
     sint32 step;
@@ -134,7 +136,7 @@ void func_801057B4(ST04_ACTOR *wp)
     }
 }
 
-void func_801058CC(ST04_ACTOR *wp)
+void st04_talker_face_player(ST04_ACTOR *wp)
 {
     STAGE_PL_VIEW *pl;
     ST04_ACTOR_CTL *ctl;
@@ -190,7 +192,7 @@ void func_801058CC(ST04_ACTOR *wp)
     }
 }
 
-sint32 func_80105A8C(ST04_ACTOR *wp)
+sint32 st04_talker_talk_check(ST04_ACTOR *wp)
 {
     ST04_ACTOR *target;
 

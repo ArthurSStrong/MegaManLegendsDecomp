@@ -5,7 +5,7 @@
 void Sce_flag_off(sint32 flag);
 #endif
 
-void func_8010603C(STAGE_WORK *wp)
+void st1b_em11_00_init(STAGE_WORK *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -24,7 +24,7 @@ void st1b_actor_anim_1_60ac(STAGE_OBJ *wp)
     }
 }
 
-void func_801060F8(STAGE_OBJ *wp)
+void st1b_em11_00_pose_1(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -44,9 +44,9 @@ void func_801060F8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010617C(STAGE_OBJ *wp)
+void st1b_em11_00_main(STAGE_OBJ *wp)
 {
-    D_8010E71C[wp->routine_1](wp);
+    st1b_em11_00_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b.byte_D == 0)
     {
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
@@ -54,16 +54,17 @@ void func_8010617C(STAGE_OBJ *wp)
     }
 }
 
-void func_801061E4(STAGE_WORK *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x11, id2 0x00.
+void st1b_em11_00_move(STAGE_WORK *wp)
 {
     if (wp->routine_0 == 0)
     {
-        func_8010603C(wp);
+        st1b_em11_00_init(wp);
     }
-    func_8010617C(wp);
+    st1b_em11_00_main(wp);
 }
 
-void func_80106228(STAGE_OBJ *wp)
+void st1b_em14_00_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -144,9 +145,9 @@ void st1b_actor_anim_1b(STAGE_OBJ *wp)
     }
 }
 
-void func_801064E4(ST1B_VIEW *wp)
+void st1b_em14_00_main(ST1B_VIEW *wp)
 {
-    D_8010E768[wp->routine_1](wp);
+    st1b_em14_00_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b[1] == 0)
     {
         Obj_pos_adj_round(&wp->position_fixed, &wp->position);
@@ -163,17 +164,19 @@ void func_801064E4(ST1B_VIEW *wp)
     }
 }
 
-void func_801065AC(STAGE_OBJ *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x14, id2 0x00.
+void st1b_em14_00_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
-        func_80106228(wp);
+        st1b_em14_00_init(wp);
     }
-    func_801064E4(wp);
+    st1b_em14_00_main(wp);
     Model_Shadow_Trans(wp, 0x32, 0x2AB, 0);
 }
 
-void func_80106604(ST1B_VIEW *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x25, id2 0x05.
+void st1b_em25_05_move(ST1B_VIEW *wp)
 {
     uint8 temp_v0;
 
@@ -183,7 +186,7 @@ void func_80106604(ST1B_VIEW *wp)
     wp->position_fixed_prev.z   = wp->position_fixed.z;
     wp->position_fixed_prev.pad = wp->position_fixed.pad;
     wp->rotation_prev           = wp->rotation;
-    D_8010E788[wp->routine_0](wp);
+    st1b_em25_05_tbl[wp->routine_0](wp);
     if ((uint8)wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -197,7 +200,7 @@ void func_80106604(ST1B_VIEW *wp)
     wp->routine_1 = temp_v0 + 1;
 }
 
-void func_801066F4(ST1B_ACTOR *wp)
+void st1b_em25_05_init(ST1B_ACTOR *wp)
 {
     sint32 y;
     wp->rotation.x = 0;
@@ -221,7 +224,7 @@ void func_801066F4(ST1B_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-void func_80106810(ST1B_ACTOR *wp)
+void st1b_em25_05_main(ST1B_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR cam;
     STAGE_PL_VIEW *pl;
@@ -285,12 +288,12 @@ void func_80106810(ST1B_ACTOR *wp)
     }
 }
 
-void func_80106A34(STAGE_OBJ *wp)
+void st1b_em25_05_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80106A54(STAGE_OBJ *wp)
+void st1b_em25_00_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -344,7 +347,7 @@ void st1b_actor_anim_1a_6be0(STAGE_WORK *wp)
     }
 }
 
-void func_80106C2C(STAGE_WORK *wp)
+void st1b_em25_00_pose_5(STAGE_WORK *wp)
 {
     switch (wp->routine_2)
     {
@@ -378,9 +381,9 @@ void st1b_actor_anim_19_6d08(STAGE_OBJ *wp)
     }
 }
 
-void func_80106D54(STAGE_OBJ *wp)
+void st1b_em25_00_main(STAGE_OBJ *wp)
 {
-    D_8010E794[wp->routine_1](wp);
+    st1b_em25_00_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b.byte_D == 0)
     {
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
@@ -388,22 +391,24 @@ void func_80106D54(STAGE_OBJ *wp)
     }
 }
 
-void func_80106DBC(STAGE_OBJ *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x25, id2 0x00.
+void st1b_em25_00_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
-        func_80106A54(wp);
+        st1b_em25_00_init(wp);
     }
-    func_80106D54(wp);
+    st1b_em25_00_main(wp);
     Model_Shadow_Trans(wp, 0x32, 0x2AB, 0);
 }
 
-void func_80106E14(STAGE_ACTOR *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x39, id2 0x01.
+void st1b_em39_01_move(STAGE_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010E7B0[wp->routine_0](wp);
+    st1b_em39_01_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -418,14 +423,14 @@ void func_80106E14(STAGE_ACTOR *wp)
     }
 }
 
-void func_80106F04(ST1B_ACTOR *wp)
+void st1b_em39_01_main(ST1B_ACTOR *wp)
 {
     STAGE_PL_VIEW *pl;
     pl = &STAGE_PL;
     switch (wp->routine_1)
     {
         case 0:
-            func_8010706C(wp);
+            st1b_em39_01_init(wp);
             wp->routine_1++;
             break;
         case 1:
@@ -473,7 +478,7 @@ void func_80106F04(ST1B_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010706C(ST1B_VIEW *wp)
+void st1b_em39_01_init(ST1B_VIEW *wp)
 {
     sint16 temp_v0;
 

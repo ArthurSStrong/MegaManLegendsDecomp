@@ -879,8 +879,8 @@ void Pl00_shot_enable_on(void *pl);
 
 void Close_WORK_5A4(void *wp);
 
-void func_80115828(STAGE_OBJ *wp, STAGE_FACE *face);
-void func_801165FC(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_face_update_15828(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_face_update_165fc(STAGE_OBJ *wp, STAGE_FACE *face);
 
 void st1a_spark_thrower_chase_start(STAGE_OBJ *wp);
 void st1a_spark_thrower_knock_land(STAGE_OBJ *wp);
@@ -950,8 +950,8 @@ void func_8012C2EC(STAGE_EV *wp);
 
 void func_80122C5C(STAGE_OBJ *wp);
 
-void func_801144C8(STAGE_OBJ *wp, STAGE_FACE *face);
-void func_80114B70(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_face_update_144c8(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_face_update_14b70(STAGE_OBJ *wp, STAGE_FACE *face);
 
 void st1a_spark_thrower_anim_set(STAGE_OBJ *wp, sint32 anim);
 
@@ -968,8 +968,8 @@ typedef union
 
 void func_80115A90(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk);
 
-void func_801157D8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80115800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_mouth_set_157d8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_eyes_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 // ---- ported declarations
 // A view of the work slots r3_st1d's remaining routines take, with the fields named by offset
@@ -1593,7 +1593,7 @@ extern ST1A_NPC_FUNC D_80131DC8[];
 extern sint32 D_80131DFC[];
 
 extern STAGE_PART_FUNC D_80132C20[];
-void func_80117950(STAGE_OBJ *wp, STAGE_FACE2 *face);
+void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
 void func_8012806C(ST1A_50 *wp);
 
@@ -1602,8 +1602,8 @@ void func_8012806C(ST1A_50 *wp);
 #define ST1A_FACE_SCRIPTS(face, mouth, eyes)                                                       \
     do                                                                                             \
     {                                                                                              \
-        func_80117910(face, mouth);                                                                \
-        func_80117930(face, eyes);                                                                 \
+        st1a_face_mouth_set_17910(face, mouth);                                                    \
+        st1a_face_eyes_set_17930(face, eyes);                                                      \
     } while (0)
 
 // A 0x3C0-byte slot with a talking face's scripts at +0x348 (func_8011259C).
@@ -1693,7 +1693,7 @@ typedef struct
 typedef void (*ST1A_TALKER_FUNC)(ST1A_TALKER *wp, STAGE_FACE2 *face);
 
 extern ST1A_TALKER_FUNC D_801321F8[];
-void func_80111F80(ST1A_TALKER *wp, STAGE_FACE2 *face);
+void st1a_face_update_11f80(ST1A_TALKER *wp, STAGE_FACE2 *face);
 
 // ST1A_10C as func_801218D0 sees it: eight 8-byte pieces from +0xCC.
 typedef struct
@@ -2501,8 +2501,8 @@ void func_801255CC(ST1A_50 *wp);
 void func_801254E8(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
 void func_801255CC(ST1A_50 *wp);
 
-void func_80114B20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80114B48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_mouth_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_eyes_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void func_80121164(ST1A_PIECES *wp);
 void func_80121418(ST1A_PIECES *wp);

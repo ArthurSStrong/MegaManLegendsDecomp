@@ -359,3 +359,5 @@ st06_stcom04_talk_check_d8a4 = 0x8010D8A4; // type:func
 st06_stcom04_talk_check_12a60 = 0x80112A60; // type:func
 st06_actor_anim_d = 0x801168E0; // type:func
 st06_actor_anim_f = 0x80116A40; // type:func
+st06_face_set = 0x80116A8C; // type:func
+st06_face_update = 0x80116AD4; // type:func

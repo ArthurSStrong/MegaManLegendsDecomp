@@ -17,25 +17,25 @@ extern uint8 D_801026E8[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80102738[][8];    // by D_80102760[room]
 extern sint32 D_80102760[];
 extern STAGE_ROOM_FUNC *st15_room_script_tbl[];
-extern STAGE_FUNC D_80102CE8[];
-void func_80100EA8(STAGE_WORK *wp);
-void func_80100FF0(STAGE_WORK *wp);
-void func_80101148(STAGE_WORK *wp);
-extern STAGE_FUNC D_80102E88[];
-void func_801013DC(STAGE_WORK *wp);
-void func_80101524(STAGE_WORK *wp);
-void func_8010191C(STAGE_WORK *wp);
-void func_801019D0(STAGE_WORK *wp);
-void func_80101AB8(STAGE_WORK *wp);
-void func_80101C40(STAGE_WORK *wp);
-void func_80101D4C(STAGE_WORK *wp);
+extern STAGE_FUNC st15_w5a4_09_pose_tbl[];
+void st15_w5a4_09_lips_cue(STAGE_WORK *wp);
+void st15_w5a4_09_init(STAGE_WORK *wp);
+void st15_w5a4_09_main(STAGE_WORK *wp);
+extern STAGE_FUNC st15_w5a4_0b_pose_tbl[];
+void st15_w5a4_0b_lips_cue(STAGE_WORK *wp);
+void st15_w5a4_0b_init(STAGE_WORK *wp);
+void st15_w5a4_0b_main(STAGE_WORK *wp);
+void st15_em00_init(STAGE_WORK *wp);
+void st15_em00_main(STAGE_WORK *wp);
+void st15_em5f_init(STAGE_WORK *wp);
+void st15_em5f_main(STAGE_WORK *wp);
 extern uint8 D_801027B8[];
 extern STAGE_SCRIPT_ENTRY D_80102A00[];
 extern STAGE_ROOM_FUNC D_80102A78[];
-extern STAGE_FUNC D_80102EAC[];
-extern STAGE_FUNC D_80102EB4[];
-extern STAGE_FUNC D_80102EBC[];
-extern STAGE_FUNC D_80102EC0[];
+extern STAGE_FUNC st15_em00_pose_tbl[];
+extern STAGE_FUNC st15_em0a_pose_tbl[];
+extern STAGE_FUNC st15_em5f_pose_tbl[];
+extern STAGE_FUNC st15_em60_pose_tbl[];
 
 // Lip-sync state.
 extern STAGE_MOUTH *D_801084F4[];
@@ -66,7 +66,7 @@ void st15_room_reset(void);
 void st15_entry_set(uint8 mode);
 void st15_event_init(STAGE_ROOM_WORK *wp);
 void st15_event_step_call(STAGE_ROOM_WORK *wp);
-void func_80101DF8(STAGE_WORK *wp);
-void func_80101F3C(STAGE_WORK *wp);
+void st15_em60_init(STAGE_WORK *wp);
+void st15_em60_main(STAGE_WORK *wp);
 
 #endif // ST15_H

@@ -1,13 +1,14 @@
 #include "common.h"
 #include "st1b.h"
 
-void func_80104EF4(STAGE_OBJ *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x0A, id2 0x08.
+void st1b_em0a_08_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
-    D_8010E6EC[wp->routine_0](wp, (sint16 *)&wp->reserved30C[0x1C]);
+    st1b_em0a_08_tbl[wp->routine_0](wp, (sint16 *)&wp->reserved30C[0x1C]);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, 0);
@@ -19,7 +20,7 @@ void func_80104EF4(STAGE_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80104FE4(STAGE_OBJ *wp, uint16 *arg1)
+void st1b_em0a_08_init(STAGE_OBJ *wp, uint16 *arg1)
 {
     wp->flags_0 |= 0x42;
     Model_work_init(wp, NULL);
@@ -37,18 +38,18 @@ void func_80104FE4(STAGE_OBJ *wp, uint16 *arg1)
     wp->routine_0++;
 }
 
-void func_80105078(STAGE_OBJ *wp, sint16 *base)
+void st1b_em0a_08_main(STAGE_OBJ *wp, sint16 *base)
 {
     wp->position_fixed.v.y = rsin(++wp->u_C.b.byte_C << 6) * 0x140 + (*base << 16);
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
 }
 
-void func_801050E8(STAGE_OBJ *wp)
+void st1b_em0a_08_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80105108(STAGE_WORK *wp)
+void st1b_em0a_00_init(STAGE_WORK *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -58,7 +59,7 @@ void func_80105108(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void func_80105178(STAGE_WORK *wp)
+void st1b_em0a_00_pose_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -71,7 +72,7 @@ void func_80105178(STAGE_WORK *wp)
     }
 }
 
-void func_801051F4(STAGE_OBJ *wp)
+void st1b_em0a_00_pose_1(STAGE_OBJ *wp)
 {
     sint16 temp_v0;
     uint8 temp_v1;
@@ -96,9 +97,9 @@ void func_801051F4(STAGE_OBJ *wp)
     }
 }
 
-void func_80105290(STAGE_OBJ *wp)
+void st1b_em0a_00_main(STAGE_OBJ *wp)
 {
-    D_8010E6F8[wp->routine_1](wp);
+    st1b_em0a_00_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b.byte_D == 0)
     {
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
@@ -106,11 +107,12 @@ void func_80105290(STAGE_OBJ *wp)
     }
 }
 
-void func_801052F8(STAGE_WORK *wp)
+// The stage's EM (0x3C0-byte slot) table: kind 0x0A, id2 0x00.
+void st1b_em0a_00_move(STAGE_WORK *wp)
 {
     if (wp->routine_0 == 0)
     {
-        func_80105108(wp);
+        st1b_em0a_00_init(wp);
     }
-    func_80105290(wp);
+    st1b_em0a_00_main(wp);
 }

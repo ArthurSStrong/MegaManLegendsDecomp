@@ -91,9 +91,9 @@ typedef struct
 } ST0A_10C;
 
 // From r3_st02 (ST02_SPARK).
-// A rising spark effect and its emitter (variant_3 1 and 0): the emitter (func_80104448) sheds a
-// spark every few frames (func_80113AA4); a spark fades out while it rises (func_80104184), and
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter (st0a_smoke_column_open)
+// sheds a grey puff every few frames (st0a_smoke_column_emit); a puff grows and fades while it
+// rises (st0a_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST0A_SPARK ST0A_SPARK;
 
 // From r3_st02 (ST02_SPARK).
@@ -507,7 +507,7 @@ typedef struct
 #define ST0A_ABS(x) ((x) < 0 ? -(x) : (x))
 
 // An enemy slot (D_80116208's routines): STAGE_OBJ's layout, then its own state at +0x440.
-// func_80113C4C's arguments for the enemy's two spark emitters (D_801161F8).
+// st0a_smoke_column_open's arguments for the enemy's two spark emitters (D_801161F8).
 typedef struct
 {
     uint8 width_0;  // 0
@@ -831,7 +831,7 @@ extern STAGE_SLOT_FUNC D_80114950[];
 extern STAGE_ROOM2_FUNC *st0a_room_script_tbl[];
 extern STAGE_OBJ_FUNC st0a_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC D_8011656C[];
-extern STAGE_OBJ_FUNC D_80116574[];
+extern STAGE_OBJ_FUNC st0a_smoke_column_puff_tbl[];
 extern STAGE_OBJ_FUNC D_80116594[];
 extern uint8 D_80114EE0[];
 extern STAGE_ROOM2_FUNC D_80114F50[];
@@ -901,14 +901,14 @@ extern void *D_80164008[];
 void st0a_homing_shot_move(STAGE_OBJ *wp);
 STCOM_SVECTOR st0a_homing_shot_aim(ST0A_10C *wp);
 void func_80113174(STAGE_OBJ *wp);
-void func_80113988(STAGE_SPARK *wp);
-void func_80113A14(STAGE_SPARK *wp);
-void func_80113A48(STAGE_OBJ *wp);
-void func_80113A68(STAGE_OBJ *wp);
-void func_80113AA4(ST0A_SPARK *wp);
-void func_80113BEC(STAGE_OBJ *wp);
-ST0A_SPARK *func_80113C4C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count, sint32 rise,
-                          uint8 flag);
+void st0a_smoke_column_puff_main(STAGE_SPARK *wp);
+void st0a_smoke_column_puff_init(STAGE_SPARK *wp);
+void st0a_smoke_column_puff_close(STAGE_OBJ *wp);
+void st0a_smoke_column_puff_move(STAGE_OBJ *wp);
+void st0a_smoke_column_emit(ST0A_SPARK *wp);
+void st0a_smoke_column_move(STAGE_OBJ *wp);
+ST0A_SPARK *st0a_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
+                                   sint32 rise, uint8 flag);
 void func_8011422C(STAGE_OBJ *wp);
 void func_801043B8(ST0A_EN *wp);
 void func_801043D8(ST0A_EN *wp);
@@ -918,7 +918,7 @@ void Sce_slot_open_list(uint8 *);
 void st0a_room_list_open(STAGE_ROOM *wp);
 void func_80100824(STAGE_ROOM *wp);
 void func_8010F0D4(STAGE_OBJ *wp);
-void func_8010FA88(STAGE_OBJ *wp, STAGE_FACE *face);
+void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_80101178(STAGE_ROOM *wp);
 void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col);
 void func_8010E584(STAGE_OBJ *wp);

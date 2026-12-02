@@ -5,12 +5,13 @@
 void Close_WORK_50(void *wp);
 #endif
 
-void func_80101C28(STAGE_OBJ *wp)
+// The spark spinner, as ST0E's st0e_spark_spinner_move.
+void st14_spark_spinner_move(STAGE_OBJ *wp)
 {
-    D_801154B0[wp->routine_0](wp);
+    st14_spark_spinner_tbl[wp->routine_0](wp);
 }
 
-void func_80101C64(STAGE_SPIN *wp)
+void st14_spark_spinner_init(STAGE_SPIN *wp)
 {
     STCOM_EFFECT *effect;
     STAGE_SPIN *child;
@@ -26,7 +27,7 @@ void func_80101C64(STAGE_SPIN *wp)
             effect = Open_EFFECT_WORK();
             if (effect != NULL)
             {
-                D_801162E0[i]     = effect;
+                st14_spark_spinner_sparks[i]     = effect;
                 effect->flags_0   = 1;
                 effect->kind_2    = 0x18;
                 effect->variant_3 = 0;
@@ -57,7 +58,7 @@ void func_80101C64(STAGE_SPIN *wp)
     wp->routine_0++;
 }
 
-void func_80101DCC(STAGE_SPIN *wp)
+void st14_spark_spinner_main(STAGE_SPIN *wp)
 {
     wp->matrix_18.w[1] = 0;
     wp->matrix_18.w[3] = 0;
@@ -69,10 +70,10 @@ void func_80101DCC(STAGE_SPIN *wp)
     wp->matrix_18.w[2] = 0x1000;
     wp->matrix_18.w[4] = 0x1000;
     RotMatrixY(wp->angle_4C, &wp->matrix_18.m);
-    ScaleMatrix(&wp->matrix_18.m, &D_801154A0);
+    ScaleMatrix(&wp->matrix_18.m, &st14_spark_spinner_scale);
 }
 
-void func_80101E40(STAGE_SPIN *wp)
+void st14_spark_spinner_close(STAGE_SPIN *wp)
 {
     uint32 i;
 
@@ -83,6 +84,6 @@ void func_80101E40(STAGE_SPIN *wp)
     }
     for (i = 0; i < 7; i++)
     {
-        Close_EFFECT_WORK(D_801162E0[i]);
+        Close_EFFECT_WORK(st14_spark_spinner_sparks[i]);
     }
 }

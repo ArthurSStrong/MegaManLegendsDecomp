@@ -24,12 +24,12 @@ extern STAGE_ROOM_FUNC D_801038C8[];
 extern STAGE_SCRIPT_ENTRY D_801038F8[];
 extern uint8 D_80103934[];
 extern STAGE_ROOM_FUNC D_80103AD4[];
-extern STAGE_FUNC D_80103B04[];
+extern STAGE_FUNC st16_em0a_31_pose_tbl[];
 extern STAGE_OBJ_FUNC D_80103BAC[];
 extern STAGE_FUNC D_80103BB8[];
 extern sint16 D_8010E050;
-extern sint8 *D_80103B8C[]; // mouth scripts (func_801014A4)
-extern sint8 *D_80103B9C[]; // eye scripts (func_801014CC)
+extern sint8 *D_80103B8C[]; // mouth scripts (st16_face_mouth_set_14a4)
+extern sint8 *D_80103B9C[]; // eye scripts (st16_face_eyes_set_14cc)
 extern sint8 *D_80103C3C[];
 extern sint8 *D_80103C44[];
 extern sint8 *D_80103C4C[];
@@ -37,7 +37,7 @@ extern sint8 *D_80103C54[];
 extern STAGE_OBJ_FUNC D_80103C5C[];
 extern STAGE_FUNC D_80103C64[];
 extern STAGE_FX_FUNC st16_jet_flame_tbl[];
-extern STAGE_OBJ_FUNC D_80103BC4[]; // routine_1 handlers (func_80101B88)
+extern STAGE_OBJ_FUNC st16_em0a_32_pose_tbl[]; // routine_1 handlers (st16_em0a_32_move)
 extern STAGE_UVW D_80103C70[];
 extern STAGE_UVW D_80103C80[];
 extern uint32 D_80103C90[]; // colors by frame (st16_jet_flame_puff_main)
@@ -51,16 +51,16 @@ void func_80100970(uint8 mode);
 void func_80100BDC(STAGE_ROOM_WORK *wp);
 void st16_event_step_call_c44(STAGE_ROOM_WORK *wp);
 void func_80101264(STAGE_OBJ *wp);
-void func_801014A4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_801014CC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_801014F4(STAGE_OBJ *wp, STAGE_FACE *face);
+void st16_face_mouth_set_14a4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_eyes_set_14cc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_update_14f4(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_801016B0(STAGE_OBJ *wp);
 void func_80101CE8(STAGE_OBJ *wp);
-void func_80101F34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80101F5C(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80101F84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80101FAC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80101FD4(STAGE_OBJ *wp, STAGE_FACE *face);
+void st16_face_mouth_set_1f34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_eyes_set_1f5c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_mouth_set_1f84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_eyes_set_1fac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st16_face_update_1fd4(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_80102190(STAGE_OBJ *wp);
 void st16_jet_flame_spark_main(STAGE_FX *wp);
 void st16_jet_flame_charge_init(STAGE_FX *wp);

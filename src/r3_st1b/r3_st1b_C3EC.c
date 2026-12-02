@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st1b.h"
 
-void func_8010C3EC(STAGE_EV *wp)
+// The stage's EVE table: kind 0x1C.
+void st1b_eve1c_move(STAGE_EV *wp)
 {
     switch (wp->routine_0)
     {

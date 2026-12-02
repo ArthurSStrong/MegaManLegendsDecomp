@@ -11,18 +11,18 @@ extern STAGE_SLOT_FUNC D_8010403C[];
 extern STAGE_SLOT_FUNC D_801040C8[];
 extern STAGE_SLOT_FUNC D_801040E4[];
 extern STAGE_ROOM2_FUNC *st1e_room_script_tbl[];
-extern STAGE_OBJ_FUNC D_80104A24[];
-void func_80101AF0(STAGE_OBJ *wp);
-void func_80101C0C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1e_em0a_pose_tbl[];
+void st1e_em0a_init(STAGE_OBJ *wp);
+void st1e_em0a_main(STAGE_OBJ *wp);
 extern STAGE_MOUTH *D_801098E8[];
 extern STAGE_MOUTH *D_801098E8_S __asm__("D_801098E8");
 extern sint16 D_801098EC[];
 extern STAGE_MOUTH *D_801098F0[];
 extern STAGE_MOUTH *D_801098F0_S __asm__("D_801098F0");
 extern sint16 D_801098F4[];
-extern STAGE_OBJ_FUNC D_80104E1C[];
-void func_8010200C(STAGE_OBJ *wp);
-void func_80102134(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1e_w5a4_05_pose_tbl[];
+void st1e_w5a4_05_lips_update(STAGE_OBJ *wp);
+void st1e_w5a4_05_lips_cue(STAGE_OBJ *wp);
 extern STAGE_MOUTH *D_80109900[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
@@ -31,9 +31,9 @@ extern sint16 D_80109904[];
 extern STAGE_MOUTH *D_80109908[];
 extern STAGE_MOUTH *D_80109908_S __asm__("D_80109908");
 extern sint16 D_8010990C[];
-extern STAGE_OBJ_FUNC D_801052D4[];
-void func_80102818(STAGE_OBJ *wp);
-void func_80102940(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1e_w5a4_06_pose_tbl[];
+void st1e_w5a4_06_lips_update(STAGE_OBJ *wp);
+void st1e_w5a4_06_lips_cue(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st1e_text_scroll_tbl[];
 
 // A sign panel: a matrix and a sprite position (st1e_panel_move).
@@ -95,8 +95,8 @@ extern STAGE_MOUTH_CUE D_80104CFC[];
 extern STAGE_MOUTH_CUE D_80104D8C[];
 extern STAGE_MOUTH_CUE D_80105164[];
 extern STAGE_MOUTH_CUE D_801051E8[];
-extern STAGE_OBJ_FUNC D_80104A38[]; // routine_1 handlers (func_80101E3C)
-extern STAGE_OBJ_FUNC D_80104A4C[]; // routine_0 handlers (func_80101EC4)
+extern STAGE_OBJ_FUNC st1e_em27_pose_tbl[]; // routine_1 handlers (st1e_em27_main)
+extern STAGE_OBJ_FUNC st1e_em27_tbl[]; // routine_0 handlers (st1e_em27_move)
 extern uint8 D_8010444C[];
 extern STAGE_SCRIPT_ENTRY D_8010487C[];
 extern uint8 D_8010496C[];
@@ -132,11 +132,11 @@ extern ST1E_EV_FUNC st1e_uv_anim_tbl[]; // by variant_3 (st1e_uv_anim_move)
 void st1e_entry_set(uint8 mode);
 void st1e_event_init(STAGE_ROOM *wp);
 void st1e_event_step_call(STAGE_ROOM *wp);
-void func_80101E3C(STAGE_OBJ *wp);
-void func_8010227C(STAGE_OBJ *wp);
-void func_80102698(STAGE_OBJ *wp);
-void func_80102A88(STAGE_OBJ *wp);
-void func_80102D70(STAGE_OBJ *wp);
+void st1e_em27_main(STAGE_OBJ *wp);
+void st1e_w5a4_05_init(STAGE_OBJ *wp);
+void st1e_w5a4_05_main(STAGE_OBJ *wp);
+void st1e_w5a4_06_init(STAGE_OBJ *wp);
+void st1e_w5a4_06_main(STAGE_OBJ *wp);
 void st1e_panel_init(ST1E_PANEL *wp);
 
 extern void *D_80104190[];       // model table by room

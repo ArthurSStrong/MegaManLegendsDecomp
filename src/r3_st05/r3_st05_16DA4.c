@@ -4335,7 +4335,7 @@ void func_8011F660(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     face                    = &wp->u_4E0.face16;
     D_80131B9C[wp->routine_0](wp, face);
-    func_80120120(wp, face);
+    st05_face_update(wp, face);
 }
 
 void func_8011F720(ST05_OBJ *wp, ST05_FACE *face)
@@ -4354,7 +4354,7 @@ void func_8011F720(ST05_OBJ *wp, ST05_FACE *face)
                 wp->position.y         = wp->position.y + Scr_height_check(wp);
                 wp->position_fixed.v.y = wp->position.y << 16;
                 face->count_15         = 0;
-                func_801200DC(&face->face, 0);
+                st05_face_set(&face->face, 0);
                 EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
                 func_80120268(wp);
                 wp->routine_2++;
@@ -4425,7 +4425,7 @@ void func_8011F988(ST05_OBJ *wp, ST05_FACE *face)
     {
         face->count_15 = 0;
         face->value_14 = 0;
-        func_801200DC(&face->face, 0);
+        st05_face_set(&face->face, 0);
         func_80120348(wp);
         EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
         wp->routine_1++;
@@ -4437,7 +4437,7 @@ void func_8011F988(ST05_OBJ *wp, ST05_FACE *face)
     if (scene->u_8.byte[1] == 0 &&
         (scene->value_10 == 0xE || scene->value_10 == 0x18 || scene->value_10 == 0x28))
     {
-        func_801200DC(&face->face, 1);
+        st05_face_set(&face->face, 1);
         func_80120434(wp);
     }
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -4447,7 +4447,7 @@ void func_8011FA7C(ST05_OBJ *wp, ST05_FACE *face)
 {
     if (wp->routine_1 == 0)
     {
-        func_801200DC(&face->face, 5);
+        st05_face_set(&face->face, 5);
         EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
         face->timer_16 = 0;
         wp->routine_1++;
@@ -4459,12 +4459,12 @@ void func_8011FA7C(ST05_OBJ *wp, ST05_FACE *face)
             case 5:
             case 0x14:
             case 0x50:
-                func_801200DC(&face->face, 2);
+                st05_face_set(&face->face, 2);
                 break;
             case 0xA:
             case 0x46:
             case 0x87:
-                func_801200DC(&face->face, 5);
+                st05_face_set(&face->face, 5);
                 break;
         }
         EM_Char_Move(wp);
@@ -4482,7 +4482,7 @@ void func_8011FBA4(ST05_OBJ *wp, STAGE_FACE16 *face)
     }
     if (wp->routine_1 == 0)
     {
-        func_801200DC(face, 3);
+        st05_face_set(face, 3);
         EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
     }
     else
@@ -4579,7 +4579,7 @@ void func_8011FEC8(ST05_OBJ *wp, ST05_FACE *face)
     if (wp->routine_1 == 0)
     {
         wp->rotation.y += 0x200;
-        func_801200DC(&face->face, 6);
+        st05_face_set(&face->face, 6);
         EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
         face->count_15 = 0;
         face->timer_16 = 0;
@@ -4596,12 +4596,12 @@ void func_8011FEC8(ST05_OBJ *wp, ST05_FACE *face)
         case 0:
         case 0x41:
         case 0xAA:
-            func_801200DC(&face->face, 4);
+            st05_face_set(&face->face, 4);
             break;
         case 0x3C:
         case 0xA5:
         case 0xFF:
-            func_801200DC(&face->face, 6);
+            st05_face_set(&face->face, 6);
             break;
     }
     face->timer_16++;
@@ -4618,7 +4618,7 @@ void func_80120050(ST05_OBJ *wp, STAGE_FACE16 *face)
 {
     if (wp->routine_1 == 0)
     {
-        func_801200DC(face, 3);
+        st05_face_set(face, 3);
         EM_Char_Set(wp, D_80131BBC[wp->routine_0], 0);
         wp->routine_1++;
     }
@@ -4632,7 +4632,7 @@ void func_80120050(ST05_OBJ *wp, STAGE_FACE16 *face)
     }
 }
 
-void func_801200DC(STAGE_FACE16 *face, sint32 index)
+void st05_face_set(STAGE_FACE16 *face, sint32 index)
 {
     face->shape_0 = face->prev_2 = face->index_4 = 0;
     face->shape_6 = face->prev_8 = face->index_A = 0;
@@ -4640,7 +4640,7 @@ void func_801200DC(STAGE_FACE16 *face, sint32 index)
     face->eyes_10                                = D_80131C80[index];
 }
 
-void func_80120120(STAGE_OBJ *wp, STAGE_FACE16 *face)
+void st05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
 {
     face->prev_2 = face->shape_0;
     if (face->mouth_C[face->index_4 + 1] != 0x3FFF)

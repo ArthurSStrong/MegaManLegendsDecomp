@@ -334,7 +334,7 @@ void st19_boss_close(STAGE_OBJ *wp);
 
 void func_80108018(STAGE_OBJ *wp);
 
-void func_8010E798(STCOM_EFFECT *arg0);
+void st19_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
 void func_80110200(STCOM_EFFECT *arg0);
 
@@ -363,11 +363,11 @@ void func_80115734(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80117EBC[];
 void func_801076E8(STAGE_OBJ *wp);
 
-void func_8010E6D8(STAGE_SPARK *wp);
-void func_8010E764(STAGE_SPARK *wp);
+void st19_smoke_column_puff_main(STAGE_SPARK *wp);
+void st19_smoke_column_puff_init(STAGE_SPARK *wp);
 
-extern STAGE_OBJ_FUNC D_801182EC[];
-void func_8010E7B8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_smoke_column_puff_tbl[];
+void st19_smoke_column_puff_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st19_homing_shot_tbl[];
 void st19_homing_shot_move(STAGE_OBJ *wp);
@@ -440,7 +440,7 @@ void func_80100AD0(STAGE_ROOM *wp);
 
 void func_80115260(STAGE_OBJ *wp);
 
-void func_8010E93C(STAGE_OBJ *wp);
+void st19_smoke_column_move(STAGE_OBJ *wp);
 
 void func_80100C6C(STAGE_ROOM *wp);
 
@@ -452,7 +452,7 @@ void func_80114800(STAGE_OBJ *wp);
 
 void func_80115154(STAGE_OBJ *wp);
 
-void func_80111EFC(void);
+void st19_pl_face2_update(void);
 void func_801123F8(STAGE_OBJ *wp);
 
 void func_801126CC(STAGE_ROOM *wp);
@@ -524,11 +524,11 @@ extern sint8 *st19_pl_mouth_tbl[];
 extern sint8 *st19_pl_eyes_tbl[];
 void st19_pl_face_set(sint32 index);
 // A talking face kept in the stage data, not in a work slot.
-extern STAGE_FACE D_8011F4C8;
-extern sint8 *D_801196B0[];
-extern sint8 *D_801197A8[];
-void func_80111E84(sint32 index);
-void func_80111EC0(sint32 index);
+extern STAGE_FACE st19_pl_face2;
+extern sint8 *st19_pl_face2_mouth_tbl[];
+extern sint8 *st19_pl_face2_eyes_tbl[];
+void st19_pl_face2_mouth_set(sint32 index);
+void st19_pl_face2_eyes_set(sint32 index);
 
 void st19_boss_walk_end(ST19_OBJ *wp);
 
@@ -552,8 +552,8 @@ void st19_twin_gun_wreck_fall(ST19_OBJ *wp);
 
 extern sint16 *D_80119AE0[];
 extern sint16 *D_80119B60[];
-void func_801139E4(void *wp, STAGE_FACE16 *face, sint32 index);
-void func_80114FC4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
+void st19_face_set_139e4(void *wp, STAGE_FACE16 *face, sint32 index);
+void st19_face_set_14fc4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
 extern uint8 D_80118370[][2];
 
@@ -598,9 +598,9 @@ extern STAGE_ROOM2_FUNC D_801197C0[];
 extern STAGE_SCRIPT_ENTRY D_8011909C[];
 
 extern STAGE_OBJ_FUNC D_80119858[];
-void func_80113A2C(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face);
 extern STAGE_OBJ_FUNC D_80119D68[];
-void func_80115008(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 void Sound_call(sint32 id, sint32 a1, sint32 a2);
 
@@ -728,15 +728,15 @@ struct ST19_SPARK
 
 STCOM_SVECTOR st19_homing_shot_aim(ST19_10C_B *wp);
 void st19_homing_shot_charge(ST19_10C_B *wp);
-void func_8010E7F4(ST19_SPARK *wp);
+void st19_smoke_column_emit(ST19_SPARK *wp);
 
-ST19_SPARK *func_8010E99C(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count, sint32 rise,
-                          uint8 hide);
+ST19_SPARK *st19_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
+                                   sint32 rise, uint8 hide);
 
-// func_8010E99C as the turret's caller saw it: retail passes no sixth argument there
+// st19_smoke_column_open as the turret's caller saw it: retail passes no sixth argument there
 // (st19_boss_damage), so that file's declaration had no prototype.
 typedef ST19_SPARK *(*ST19_SPARK_NEW_FUNC)();
-#define ST19_SPARK_NEW ((ST19_SPARK_NEW_FUNC)func_8010E99C)
+#define ST19_SPARK_NEW ((ST19_SPARK_NEW_FUNC)st19_smoke_column_open)
 
 // Game_work's bytes at +0x78 as func_80107724 reads them (through a pointer, so the address is built
 // once; the word member lets GCC merge the two byte tests into one masked word load).
@@ -1462,8 +1462,8 @@ extern uint8 D_80117EB0[];
 extern uint8 D_8011F494;
 void func_80107DD4(ST19_OBJ *wp);
 
-// The spark a broken gun gives off (st19_twin_gun_damage): func_8010E99C's width, type, count and
-// rise.
+// The smoke a broken gun gives off (st19_twin_gun_damage): st19_smoke_column_open's width,
+// type, count and rise.
 typedef struct
 {
     uint8 width;  // 0
@@ -1651,11 +1651,11 @@ sint32 Muku_elevation(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sin
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
 
-void func_80114668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_mouth_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void func_80114690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_eyes_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void func_801146B8(STAGE_OBJ *wp, STAGE_FACE *face);
+void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face);
 
 extern ST19_OBJ_FUNC st19_twin_gun_aim_tbl[]; // by value_349
 
@@ -1679,10 +1679,10 @@ extern uint8 D_800A395F;
 
 extern uint16 D_80117E8C[][2]; // sound scripts: (id, frames) pairs
 
-void func_80116038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_eyes_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void func_80116060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_mouth_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void func_80116088(STAGE_OBJ *wp, STAGE_FACE *face);
+void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face);
 
 #endif

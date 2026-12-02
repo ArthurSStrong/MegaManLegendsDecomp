@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st03.h"
 
-void func_8010FA58(STAGE_SPARK *wp)
+void st03_smoke_column_puff_main(STAGE_SPARK *wp)
 {
     STAGE_OBJ *owner;
 
@@ -16,24 +16,24 @@ void func_8010FA58(STAGE_SPARK *wp)
     wp->y_1E += wp->rise_28;
 }
 
-void func_8010FAE4(STAGE_SPARK *wp)
+void st03_smoke_column_puff_init(STAGE_SPARK *wp)
 {
     wp->flags_0 |= 2;
     wp->routine_0++;
-    func_8010FA58(wp);
+    st03_smoke_column_puff_main(wp);
 }
 
-void func_8010FB18(STAGE_OBJ *wp)
+void st03_smoke_column_puff_close(STAGE_OBJ *wp)
 {
     Close_EFFECT_WORK(wp);
 }
 
-void func_8010FB38(STAGE_OBJ *wp)
+void st03_smoke_column_puff_move(STAGE_OBJ *wp)
 {
-    D_801171D8[wp->routine_0](wp);
+    st03_smoke_column_puff_tbl[wp->routine_0](wp);
 }
 
-void func_8010FB74(ST03_SPARK *wp)
+void st03_smoke_column_emit(ST03_SPARK *wp)
 {
     ST03_SPARK *ep;
     sint32 i;
@@ -60,7 +60,7 @@ void func_8010FB74(ST03_SPARK *wp)
             ep->owner_2C  = wp;
             for (i = 0; i < wp->count_26; i++)
             {
-                func_8010FB38(ep);
+                st03_smoke_column_puff_move(ep);
             }
             wp->count_26  = 0;
             wp->routine_3 = rand() & 3;
@@ -68,23 +68,23 @@ void func_8010FB74(ST03_SPARK *wp)
     }
 }
 
-void func_8010FCBC(STAGE_OBJ *wp)
+void st03_smoke_column_move(STAGE_OBJ *wp)
 {
     if (wp->variant_3 == 1)
     {
-        func_8010FB38(wp);
+        st03_smoke_column_puff_move(wp);
         return;
     }
     if (wp->routine_0 != 2)
     {
-        func_8010FB74(wp);
+        st03_smoke_column_emit(wp);
         return;
     }
     Close_EFFECT_WORK((STCOM_EFFECT *)wp);
 }
 
-ST03_SPARK *func_8010FD1C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count, sint32 rise,
-                          uint8 flag)
+ST03_SPARK *st03_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
+                                   sint32 rise, uint8 flag)
 {
     ST03_SPARK *ep;
     sint32 i;
@@ -113,7 +113,7 @@ ST03_SPARK *func_8010FD1C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 co
         ep->rise_28 = rise;
         for (i = 0; i < count; i++)
         {
-            func_8010FB74(ep);
+            st03_smoke_column_emit(ep);
         }
     }
     return ep;

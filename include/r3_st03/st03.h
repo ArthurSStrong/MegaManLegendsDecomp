@@ -261,9 +261,9 @@ struct ST03_ACTOR
     uint8 reserved388[0x38];                // 388
 };
 
-// A rising spark effect and its emitter (variant_3 1 and 0): the emitter (func_8010FD1C) sheds a
-// spark every few frames (func_8010FB74); a spark fades out while it rises (func_80104184), and
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter (st03_smoke_column_open)
+// sheds a grey puff every few frames (st03_smoke_column_emit); a puff grows and fades while it
+// rises (st03_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST03_SPARK ST03_SPARK;
 
 struct ST03_SPARK
@@ -298,7 +298,7 @@ struct ST03_SPARK
     uint8 reserved30[0x18]; // 30
 };
 
-// A spark emitter's setup (func_80101918 passes it to func_8010FD1C).
+// A spark emitter's setup (func_80101918 passes it to st03_smoke_column_open).
 typedef struct
 {
     STAGE_XYZ pos;       // 00
@@ -624,7 +624,7 @@ extern STAGE_OBJ_FUNC D_801170B8[];
 extern STAGE_OBJ_FUNC D_801170E0[];
 extern STAGE_OBJ_FUNC D_80117104[];
 extern STAGE_OBJ_FUNC D_80117140[];
-extern STAGE_OBJ_FUNC D_801171D8[];
+extern STAGE_OBJ_FUNC st03_smoke_column_puff_tbl[];
 extern uint8 D_80100108[];
 extern uint8 D_80100244[];
 extern uint8 D_80100294[];
@@ -777,11 +777,11 @@ void st03_stcom37_talk_e014(ST03_OBJ *wp);
 void func_8010E0A8(STAGE_ACTOR *wp);
 sint32 st03_stcom04_talk_check(ST03_ACTOR *wp);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-void func_8010FA58(STAGE_SPARK *wp);
-void func_8010FAE4(STAGE_SPARK *wp);
-void func_8010FB18(STAGE_OBJ *wp);
-void func_8010FCBC(STAGE_OBJ *wp);
-void func_8010FB38(STAGE_OBJ *wp);
+void st03_smoke_column_puff_main(STAGE_SPARK *wp);
+void st03_smoke_column_puff_init(STAGE_SPARK *wp);
+void st03_smoke_column_puff_close(STAGE_OBJ *wp);
+void st03_smoke_column_move(STAGE_OBJ *wp);
+void st03_smoke_column_puff_move(STAGE_OBJ *wp);
 void func_80110128(STAGE_OBJ *wp);
 void func_801132BC(STAGE_OBJ *wp);
 void func_8010A594(STAGE_OBJ *wp);
@@ -789,9 +789,9 @@ void func_8010B930(STAGE_OBJ *wp);
 void func_8010C66C(STAGE_OBJ *wp);
 void func_8010D0F4(STAGE_OBJ *wp);
 void func_8010D968(STAGE_OBJ *wp);
-void func_8010FB74(ST03_SPARK *wp);
-ST03_SPARK *func_8010FD1C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count, sint32 rise,
-                          uint8 flag);
+void st03_smoke_column_emit(ST03_SPARK *wp);
+ST03_SPARK *st03_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
+                                   sint32 rise, uint8 flag);
 void func_8010D0B4(ST03_ACTOR *wp);
 void st03_room_objs_open_1c(STAGE_OBJ *wp);
 void st03_room_objs_open_1d(STAGE_OBJ *wp);

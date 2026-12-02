@@ -208,7 +208,7 @@ void st0a_shl02_hit_effect_set(ST0A_SHOT *wp, sint32 arg)
     }
 }
 
-void func_80113988(STAGE_SPARK *wp)
+void st0a_smoke_column_puff_main(STAGE_SPARK *wp)
 {
     STAGE_OBJ *owner;
 
@@ -223,24 +223,24 @@ void func_80113988(STAGE_SPARK *wp)
     wp->y_1E += wp->rise_28;
 }
 
-void func_80113A14(STAGE_SPARK *wp)
+void st0a_smoke_column_puff_init(STAGE_SPARK *wp)
 {
     wp->flags_0 |= 2;
     wp->routine_0++;
-    func_80113988(wp);
+    st0a_smoke_column_puff_main(wp);
 }
 
-void func_80113A48(STAGE_OBJ *wp)
+void st0a_smoke_column_puff_close(STAGE_OBJ *wp)
 {
     Close_EFFECT_WORK(wp);
 }
 
-void func_80113A68(STAGE_OBJ *wp)
+void st0a_smoke_column_puff_move(STAGE_OBJ *wp)
 {
-    D_80116574[wp->routine_0](wp);
+    st0a_smoke_column_puff_tbl[wp->routine_0](wp);
 }
 
-void func_80113AA4(ST0A_SPARK *wp)
+void st0a_smoke_column_emit(ST0A_SPARK *wp)
 {
     ST0A_SPARK *ep;
     sint32 i;
@@ -267,7 +267,7 @@ void func_80113AA4(ST0A_SPARK *wp)
             ep->owner_2C  = wp;
             for (i = 0; i < wp->count_26; i++)
             {
-                func_80113A68(ep);
+                st0a_smoke_column_puff_move(ep);
             }
             wp->count_26  = 0;
             wp->routine_3 = rand() & 3;
@@ -275,23 +275,23 @@ void func_80113AA4(ST0A_SPARK *wp)
     }
 }
 
-void func_80113BEC(STAGE_OBJ *wp)
+void st0a_smoke_column_move(STAGE_OBJ *wp)
 {
     if (wp->variant_3 == 1)
     {
-        func_80113A68(wp);
+        st0a_smoke_column_puff_move(wp);
         return;
     }
     if (wp->routine_0 != 2)
     {
-        func_80113AA4(wp);
+        st0a_smoke_column_emit(wp);
         return;
     }
     Close_EFFECT_WORK((STCOM_EFFECT *)wp);
 }
 
-ST0A_SPARK *func_80113C4C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count, sint32 rise,
-                          uint8 flag)
+ST0A_SPARK *st0a_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
+                                   sint32 rise, uint8 flag)
 {
     ST0A_SPARK *ep;
     sint32 i;
@@ -320,7 +320,7 @@ ST0A_SPARK *func_80113C4C(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 co
         ep->rise_28 = rise;
         for (i = 0; i < count; i++)
         {
-            func_80113AA4(ep);
+            st0a_smoke_column_emit(ep);
         }
     }
     return ep;

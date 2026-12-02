@@ -245,8 +245,8 @@ void stcom17_tank_missile(STCOM17_WORK *wp);
 void stcom17_gun_pitch(STCOM17_GUN_WORK *wp);
 void stcom17_func_22C8(STCOM17_GUN_WORK *wp, sint16 angle, sint16 goal);
 void stcom17_func_2320(STCOM17_GUN_WORK *wp, sint16 angle, sint16 goal);
-void stcom17_func_2378(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal);
-void stcom17_func_23BC(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal);
+void stcom17_angle_step_wrap(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal);
+void stcom17_angle_step(STCOM17_GUN_WORK *wp, sint32 angle, sint32 goal);
 
 // ROCK_NEO.EXE (see rock_neo.h).
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);

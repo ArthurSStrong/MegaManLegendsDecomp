@@ -1272,7 +1272,7 @@ void func_80102BDC(STAGE_ROOM *wp)
 }
 
 #ifdef __wasm32__
-void func_80103768(sint32 index);
+void st05_pl_face_set(sint32 index);
 #endif
 
 void func_80102E3C(STAGE_ROOM *wp)
@@ -1323,8 +1323,8 @@ void func_80102E3C(STAGE_ROOM *wp)
                     Draw_dist_far();
                     Obj_work_flag_change(0x56, 0x80);
                     Cd_subcmd(0, 1, 0);
-                    func_80103768(0);
-                    func_801037CC(&STAGE_PL);
+                    st05_pl_face_set(0);
+                    st05_pl_face_update(&STAGE_PL);
                     wp->routine_5++;
                     break;
                 case 1:
@@ -1512,17 +1512,17 @@ void func_80103560(STAGE_ROOM *wp)
     {
         STAGE_PL.value_448 = 0x88;
         pl->flags_0 |= 2;
-        func_80103768(1);
+        st05_pl_face_set(1);
     }
     if (wp->frame_10 == 0x14 || wp->frame_10 == 0x32 || wp->frame_10 == 0x50)
     {
-        func_80103768(2);
+        st05_pl_face_set(2);
     }
     else if (wp->frame_10 == 0x28 || wp->frame_10 == 0x46 || wp->frame_10 == 0x64)
     {
-        func_80103768(1);
+        st05_pl_face_set(1);
     }
-    func_801037CC(pl);
+    st05_pl_face_update(pl);
 }
 
 void func_80103610(STAGE_ROOM *wp)
@@ -1585,19 +1585,19 @@ void func_80103744(STAGE_ROOM *wp)
     other->routine_1 = 0;
 }
 
-void func_80103768(sint32 index)
+void st05_pl_face_set(sint32 index)
 {
-    D_80137E00.shape_0 = D_80137E00.prev_2 = D_80137E00.index_4 = 0;
-    D_80137E00.shape_6 = D_80137E00.prev_8 = D_80137E00.index_A = 0;
-    D_80137E00.mouth_C                                          = D_8012F43C[index];
-    D_80137E00.eyes_10                                          = D_8012F448[index];
+    st05_pl_face.shape_0 = st05_pl_face.prev_2 = st05_pl_face.index_4 = 0;
+    st05_pl_face.shape_6 = st05_pl_face.prev_8 = st05_pl_face.index_A = 0;
+    st05_pl_face.mouth_C                                          = st05_pl_mouth_tbl[index];
+    st05_pl_face.eyes_10                                          = st05_pl_eyes_tbl[index];
 }
 
-void func_801037CC(STAGE_PL_VIEW *pl)
+void st05_pl_face_update(STAGE_PL_VIEW *pl)
 {
     STAGE_FACE16 *face;
 
-    face       = &D_80137E00;
+    face       = &st05_pl_face;
     D_80137E02 = face->shape_0;
     if (D_80137E0C[D_80137E04 + 1] != 0x3FFF)
     {

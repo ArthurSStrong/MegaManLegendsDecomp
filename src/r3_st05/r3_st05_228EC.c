@@ -1,7 +1,8 @@
 #include "common.h"
 #include "st05.h"
 
-void func_801228EC(ST05_PROP_B *wp)
+// The pickup, as ST0E's st0e_pickup_move.
+void st05_pickup_move(ST05_PROP_B *wp)
 {
     STCOM_MATRIX *m;
     STCOM_FIXED_VECTOR scale;
@@ -11,7 +12,7 @@ void func_801228EC(ST05_PROP_B *wp)
     wp->rotation_prev       = wp->rotation.v;
     m                       = &wp->matrix;
     wp->ctl.random_2        = rand();
-    D_80132184[wp->routine_0](wp);
+    st05_pickup_tbl[wp->routine_0](wp);
     RotMatrixYXZ(&wp->rotation.v, m);
     scale.x = 0x200;
     scale.y = 0x200;
@@ -32,7 +33,7 @@ void func_801228EC(ST05_PROP_B *wp)
     }
 }
 
-void func_80122A9C(ST05_PROP_B *wp)
+void st05_pickup_init(ST05_PROP_B *wp)
 {
     STCOM_MATRIX *m;
     STCOM_FIXED_VECTOR scale;
@@ -58,7 +59,7 @@ void func_80122A9C(ST05_PROP_B *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
-    wp->data_78               = D_801321A8;
+    wp->data_78               = st05_pickup_box;
     wp->value_6E              = 0x400;
     wp->value_10              = 0;
     wp->routine_0             = 1;
@@ -67,9 +68,9 @@ void func_80122A9C(ST05_PROP_B *wp)
     wp->color_B4              = 0x808080;
 }
 
-void func_80122BA4(STAGE_PROP *wp)
+void st05_pickup_main(STAGE_PROP *wp)
 {
-    D_80132190[wp->routine_1](wp);
+    st05_pickup_action_tbl[wp->routine_1](wp);
     wp->position_AC = wp->position;
     if (wp->flags_BC & 1)
     {
@@ -79,12 +80,12 @@ void func_80122BA4(STAGE_PROP *wp)
     }
 }
 
-void func_80122C34(STAGE_OBJ *wp)
+void st05_pickup_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
 
-void func_80122C54(ST05_PROP_B *wp)
+void st05_pickup_float(ST05_PROP_B *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_PROP_CTL *ctl;
@@ -159,7 +160,7 @@ void func_80122E74(uint8 *arg0)
     *arg0 |= 2;
 }
 
-void func_80122E88(ST05_PROP_B *wp)
+void st05_pickup_bounce(ST05_PROP_B *wp)
 {
     switch (wp->routine_2)
     {
@@ -196,7 +197,7 @@ void func_80122E88(ST05_PROP_B *wp)
     }
 }
 
-void func_80122FE4(ST05_PROP_B *wp)
+void st05_pickup_drop(ST05_PROP_B *wp)
 {
     switch (wp->routine_2)
     {
@@ -221,7 +222,7 @@ void func_80122FE4(ST05_PROP_B *wp)
     }
 }
 
-void func_80123094(STAGE_OBJ *wp)
+void st05_pickup_collect(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

@@ -990,32 +990,32 @@ void func_80101B9C(STAGE_ROOM *wp)
         pos.x      = x - 0x40;
         pos.y      = y - 0x174;
         pos.z      = z + 0x58;
-        D_8012243C = func_80116D60(&pos, 1, 1, 0, -2, 0);
+        D_8012243C = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
         pos.x      = -0x15E;
         pos.y      = -0x226;
         pos.z      = -0x384;
-        D_8012244C = func_80116D60(&pos, 1, 1, 0, -2, 0);
+        D_8012244C = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0xF0)
     {
         pos.x      = x + 0x7E;
         pos.y      = y - 0x180;
         pos.z      = z + 0x28;
-        D_80122440 = func_80116D60(&pos, 1, 1, 0, -2, 0);
+        D_80122440 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0xF5)
     {
         pos.x      = x + 0x38;
         pos.y      = y - 0xE8;
         pos.z      = z + 0x78;
-        D_80122444 = func_80116D60(&pos, 1, 1, 0, -2, 0);
+        D_80122444 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0x104)
     {
         pos.x      = x - 0x28;
         pos.y      = y - 0x128;
         pos.z      = z + 0xC4;
-        D_80122448 = func_80116D60(&pos, 1, 1, 0, -2, 0);
+        D_80122448 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
 }
 

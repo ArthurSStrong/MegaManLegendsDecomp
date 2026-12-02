@@ -17,25 +17,25 @@ extern uint8 D_80101FCC[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80102044[][8];    // by D_801020C4[room]
 extern sint32 D_801020C4[];
 extern STAGE_ROOM_FUNC *st18_room_script_tbl[];  // room scripts by script set, then room
-extern STAGE_EFFECT_FUNC D_80102128[]; // routine_1 handlers (func_801004C8)
+extern STAGE_EFFECT_FUNC st18_smoke_puff_action_tbl[]; // routine_1 handlers (st18_smoke_puff_main)
 extern uint16 D_8010214C[];
-extern uint8 *D_80102164[];            // (u, v) frames by type_F
-extern uint8 D_80102174[];             // frame counts by type_F
-extern STAGE_EFFECT_FUNC D_80102178[]; // routine_0 handlers (func_801006C0, value_C 0)
-extern STAGE_EFFECT_FUNC D_80102184[]; // routine_0 handlers (func_801006C0, value_C 1)
+extern uint8 *st18_smoke_puff_uv_tbl[];            // (u, v) frames by type_F
+extern uint8 st18_smoke_puff_frames_tbl[];             // frame counts by type_F
+extern STAGE_EFFECT_FUNC st18_smoke_emitter_tbl[]; // routine_0 (st18_smoke_move, value_C 0)
+extern STAGE_EFFECT_FUNC st18_smoke_puff_tbl[]; // routine_0 handlers (st18_smoke_move, value_C 1)
 extern uint16 D_8010219E[];
 extern uint16 D_801021C8[];
 extern STAGE_MOUTH *D_80102348[];
 extern STAGE_MOUTH *D_80102378[];
 extern STAGE_MOUTH_CUE D_801023C8[];
 extern STAGE_MOUTH_CUE D_80102418[];
-extern STAGE_FUNC D_801024A8[]; // routine_1 handlers (func_801010FC)
+extern STAGE_FUNC st18_w5a4_05_pose_tbl[]; // routine_1 handlers (st18_w5a4_05_main)
 extern STAGE_MOUTH *D_80102618[];
 extern STAGE_MOUTH *D_8010264C[];
 extern STAGE_MOUTH_CUE D_80102688[];
 extern STAGE_MOUTH_CUE D_801026DC[];
-extern STAGE_FUNC D_801027C8[]; // routine_1 handlers (func_80101918)
-extern STAGE_FUNC D_801027E8[]; // routine_1 handlers (func_80101B60)
+extern STAGE_FUNC st18_w5a4_06_pose_tbl[]; // routine_1 handlers (st18_w5a4_06_main)
+extern STAGE_FUNC st18_em0a_pose_tbl[]; // routine_1 handlers (st18_em0a_main)
 extern sint32 D_801027F4[][2];
 // Lip-sync state: arrays, as GCC keeps their addresses in registers for a read-modify-write.
 extern STAGE_MOUTH *D_801078B4[];
@@ -56,21 +56,21 @@ extern sint16 D_801078D8[];
 extern STAGE_LIP_CUES D_801078DC;
 
 void st18_room_reset(void);
-void func_801004C8(STAGE_EFFECT *wp);
-STAGE_EFFECT *func_8010072C(STCOM_SVECTOR *pos, sint16 value, uint8 variant);
-void func_801007C0(STAGE_WORK *wp);
-void func_8010081C(STAGE_WORK *wp);
-void func_80100878(STAGE_WORK *wp);
-void func_801009A0(STAGE_WORK *wp);
-void func_80100AE8(STAGE_WORK *wp);
-void func_801010FC(STAGE_WORK *wp);
-void func_8010131C(STAGE_WORK *wp);
-void func_80101378(STAGE_WORK *wp);
-void func_801013D4(STAGE_WORK *wp);
-void func_801014FC(STAGE_WORK *wp);
-void func_80101644(STAGE_WORK *wp);
-void func_80101918(STAGE_WORK *wp);
-void func_801019CC(STAGE_WORK *wp);
-void func_80101B60(STAGE_WORK *wp);
+void st18_smoke_puff_main(STAGE_EFFECT *wp);
+STAGE_EFFECT *st18_smoke_open(STCOM_SVECTOR *pos, sint16 value, uint8 variant);
+void st18_w5a4_05_lips_part0_show(STAGE_WORK *wp);
+void st18_w5a4_05_lips_part1_show(STAGE_WORK *wp);
+void st18_w5a4_05_lips_update(STAGE_WORK *wp);
+void st18_w5a4_05_lips_cue(STAGE_WORK *wp);
+void st18_w5a4_05_init(STAGE_WORK *wp);
+void st18_w5a4_05_main(STAGE_WORK *wp);
+void st18_w5a4_06_lips_part0_show(STAGE_WORK *wp);
+void st18_w5a4_06_lips_part1_show(STAGE_WORK *wp);
+void st18_w5a4_06_lips_update(STAGE_WORK *wp);
+void st18_w5a4_06_lips_cue(STAGE_WORK *wp);
+void st18_w5a4_06_init(STAGE_WORK *wp);
+void st18_w5a4_06_main(STAGE_WORK *wp);
+void st18_em0a_init(STAGE_WORK *wp);
+void st18_em0a_main(STAGE_WORK *wp);
 
 #endif // ST18_H

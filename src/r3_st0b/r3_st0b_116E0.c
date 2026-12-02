@@ -748,7 +748,7 @@ void st0b_torpedo_trail_draw(ST0B_TRAIL5 *wp)
     }
 }
 
-void func_80113410(STAGE_SPARK *wp)
+void st0b_smoke_column_puff_main(STAGE_SPARK *wp)
 {
     STAGE_OBJ *owner;
 
@@ -763,24 +763,24 @@ void func_80113410(STAGE_SPARK *wp)
     wp->y_1E += wp->rise_28;
 }
 
-void func_8011349C(STAGE_SPARK *wp)
+void st0b_smoke_column_puff_init(STAGE_SPARK *wp)
 {
     wp->flags_0 |= 2;
     wp->routine_0++;
-    func_80113410(wp);
+    st0b_smoke_column_puff_main(wp);
 }
 
-void func_801134D0(STCOM_EFFECT *arg0)
+void st0b_smoke_column_puff_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
-void func_801134F0(STAGE_OBJ *wp)
+void st0b_smoke_column_puff_move(STAGE_OBJ *wp)
 {
-    D_8011BC60[wp->routine_0](wp);
+    st0b_smoke_column_puff_tbl[wp->routine_0](wp);
 }
 
-void func_8011352C(ST0B_SPARK *wp)
+void st0b_smoke_column_emit(ST0B_SPARK *wp)
 {
     ST0B_SPARK *ep;
     sint32 i;
@@ -807,7 +807,7 @@ void func_8011352C(ST0B_SPARK *wp)
             ep->owner_2C  = wp;
             for (i = 0; i < wp->count_26; i++)
             {
-                func_801134F0(ep);
+                st0b_smoke_column_puff_move(ep);
             }
             wp->count_26  = 0;
             wp->routine_3 = rand() & 3;
@@ -815,23 +815,23 @@ void func_8011352C(ST0B_SPARK *wp)
     }
 }
 
-void func_80113674(STAGE_OBJ *wp)
+void st0b_smoke_column_move(STAGE_OBJ *wp)
 {
     if (wp->variant_3 == 1)
     {
-        func_801134F0(wp);
+        st0b_smoke_column_puff_move(wp);
         return;
     }
     if (wp->routine_0 != 2)
     {
-        func_8011352C(wp);
+        st0b_smoke_column_emit(wp);
         return;
     }
     Close_EFFECT_WORK((STCOM_EFFECT *)wp);
 }
 
-ST0B_SPARK *func_801136D4(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count, sint32 rise,
-                          uint8 hide)
+ST0B_SPARK *st0b_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
+                                   sint32 rise, uint8 hide)
 {
     ST0B_SPARK *ep;
     sint32 i;
@@ -860,7 +860,7 @@ ST0B_SPARK *func_801136D4(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 
         ep->rise_28 = rise;
         for (i = 0; i < (sint16)count; i++)
         {
-            func_8011352C(ep);
+            st0b_smoke_column_emit(ep);
         }
     }
     return ep;
