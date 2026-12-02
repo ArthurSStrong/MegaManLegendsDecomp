@@ -3118,7 +3118,7 @@ void func_80106760(ST17_GRID *grid, ST17_CELL *cell)
     }
 }
 
-void func_80106848(ST17_CELL *cell, sint32 color)
+void st17_smoke_puff_draw_6848(ST17_CELL *cell, sint32 color)
 {
     STCOM23_PACKET *p;
 

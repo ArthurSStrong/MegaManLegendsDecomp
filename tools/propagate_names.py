@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Name unnamed overlay functions after their exact twins that already have a name.
 
-Usage:  tools/propagate_names.py [--tsv FILE] [--min-size 0x24] [--from-stcom] [--apply]
+Usage:  tools/propagate_names.py [--tsv FILE] [--min-size 0x24] [--from-stcom] [--shape] [--apply]
 
 Reads the table tools/dupe_scan.py writes (`dupe_scan.py --tsv logs/scratch/dupes.tsv`) and the
 overlay registries (config/r3_*/symbol_addrs.txt). For each exact group (same instructions and
@@ -18,10 +18,18 @@ Left out, and listed in the report:
   has linked the whole-file copies, --from-stcom names the rest (stage variants that share some
   functions with a stcom file) after the stcom function: stcom16_look_turn in ST1D ->
   st1d_stcom16_look_turn;
-- collision: the new name is taken in that overlay, or two functions of one overlay would get it
-  (identical copies in two of its files);
 - small: under --min-size bytes (default 0x24). A shared body says little there, and the 0x20
-  one-call wrappers (Title_chr_close is Close_EM_WORK(wp)) would carry a name from another context.
+  one-call wrappers (Title_chr_close is Close_EM_WORK(wp)) would carry a name from another context;
+- known wrong: proposals already checked by hand and rejected (KNOWN_WRONG).
+
+When the new name is taken in that overlay, or several functions of one overlay would get it
+(identical copies that Capcom had in separate files, merged in one split file), each unnamed
+copy gets its address as a suffix: st06_event_step_call_33f8 for the copy
+at 0x801033F8 (the address minus 0x80100000, lower-case hex). These are listed under "suffixed".
+
+--shape adds logs/scratch/propagate/near.txt: unnamed overlay functions with no exact twin named
+but a named twin of the same shape (opcodes and registers, other constants or offsets), grouped by
+the named twin. It is for reading, never applied: a shared shape is weak evidence.
 
 Without --apply it writes logs/scratch/propagate/<registry>.txt (pairs "OLD NEW", one file per
 overlay) and logs/scratch/propagate/report.txt, and changes nothing.
@@ -50,6 +58,11 @@ FUNC_WORD = re.compile(r"\bfunc_[0-9A-Fa-f]{8}\b")
 # Twins whose name describes where they are used, not what the body does: the copy in another
 # overlay would get a wrong name. Effect_debris_wait2 is a bare "count down, then next routine".
 GENERIC_SOURCES = {"Effect_debris_wait2"}
+# (overlay, address) -> why the proposal was rejected by hand (PLAN.md, batches 29 and 31).
+KNOWN_WRONG = {
+    ("r3_st06", 0x80118CE4): "same bytes as st1e_text_scroll_move, but not a text scroller",
+    ("r3_st0e", 0x8010D9F8): "stcom22's copy in ST0E, not st0b_drops_open",
+}
 
 
 def registry_of(prog):
@@ -93,11 +106,40 @@ def words_in_sources(registry):
     return found
 
 
+def near_twins(rows, registries, name_of, min_size, out):
+    """Write near.txt: unnamed overlay functions whose only named twins share their shape, not
+    their bytes. Returns a one-line summary."""
+    exact_named = defaultdict(bool)
+    by_shape = defaultdict(list)
+    for r in rows:
+        if is_named(name_of(r)):
+            exact_named[r["exact_group"]] = True
+        by_shape[r["shape_group"]].append(r)
+    by_source = defaultdict(list)  # named twins -> unnamed members
+    for members in by_shape.values():
+        named = sorted({name_of(r) for r in members if is_named(name_of(r))})
+        if not named:
+            continue
+        for r in members:
+            if (r["prog"] in registries and not is_named(name_of(r))
+                    and not exact_named[r["exact_group"]] and int(r["size"], 16) >= min_size):
+                by_source[", ".join(named)].append(f"{r['prog']}:{r['addr']} {r['size']}")
+    lines = [f"near twins: {sum(map(len, by_source.values()))} functions, "
+             f"{len(by_source)} named shapes (read before naming; never applied)"]
+    for source in sorted(by_source, key=lambda s: (-len(by_source[s]), s)):
+        lines.append(f"\n{source}  ({len(by_source[source])})")
+        lines += [f"  {m}" for m in sorted(by_source[source])]
+    (out / "near.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return lines[0]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--tsv", default="logs/scratch/dupes.tsv")
     ap.add_argument("--min-size", type=lambda s: int(s, 0), default=0x24)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--shape", action="store_true",
+                    help="also list near twins (same shape as a named function) in near.txt")
     ap.add_argument("--from-stcom", action="store_true",
                     help="also name twins whose only names are stcomNN_ ones (stage variants of "
                     "a stcom file, named st1d_stcom16_look_turn; link whole-file copies first)")
@@ -160,22 +202,32 @@ def main():
             if size < args.min_size:
                 skipped["small"].append(f"{line}, 0x{size:x} bytes")
                 continue
-            proposals[reg].append((old, new, int(r["addr"], 16), line))
+            addr = int(r["addr"], 16)
+            if (reg, addr) in KNOWN_WRONG:
+                skipped["known wrong"].append(f"{line}: {KNOWN_WRONG[(reg, addr)]}")
+                continue
+            proposals[reg].append((old, new, addr, line))
 
-    # Collisions: a name taken in the overlay, or given twice within it.
+    # Collisions: a name taken in the overlay, or given twice within it. Each copy gets its
+    # address as a suffix (st06_event_step_call_33f8).
     final = {}
+    suffixed = []
     for reg, items in proposals.items():
         prog = next(p for p, v in registries.items() if v[0] == reg)
         taken = registries[prog][2] | words_in_sources(reg)
         counts = Counter(new for _, new, _, _ in items)
         keep = []
         for old, new, addr, line in items:
-            if counts[new] > 1:
-                skipped["collision"].append(f"{line}: {counts[new]} functions of this overlay")
-            elif new in taken:
-                skipped["collision"].append(f"{line}: name already used")
-            else:
-                keep.append((old, new, addr, line))
+            if counts[new] > 1 or new in taken:
+                why = (f"{counts[new]} functions of this overlay" if counts[new] > 1
+                       else "name already used")
+                new = f"{new}_{addr - 0x80100000:x}"
+                line = f"{line}: {why}, suffixed {new}"
+                if new in taken:
+                    skipped["collision"].append(f"{line}: suffixed name already used")
+                    continue
+                suffixed.append(line)
+            keep.append((old, new, addr, line))
         if keep:
             final[reg] = sorted(keep, key=lambda t: t[2])
 
@@ -189,14 +241,20 @@ def main():
     for reg in sorted(final):
         report.append(f"\n[{reg}]")
         report += [f"  {line}" for *_, line in final[reg]]
-    for reason in ("conflict", "generic", "stage_common", "collision", "small"):
+    report.append(f"\nsuffixed (included above): {len(suffixed)}")
+    report += [f"  {s}" for s in sorted(suffixed)]
+    reasons = ("conflict", "generic", "stage_common", "collision", "small", "known wrong")
+    for reason in reasons:
         report.append(f"\nskipped, {reason}: {len(skipped[reason])}")
         report += [f"  {s}" for s in sorted(skipped[reason])]
     (out / "report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
 
     print(report[0])
-    for reason in ("conflict", "generic", "stage_common", "collision", "small"):
+    print(f"suffixed (included): {len(suffixed)}")
+    for reason in reasons:
         print(f"skipped, {reason}: {len(skipped[reason])}")
+    if args.shape:
+        print(near_twins(rows, registries, name_of, args.min_size, out))
     print(f"pairs and report in {out.relative_to(ROOT)}/")
 
     if not args.apply:

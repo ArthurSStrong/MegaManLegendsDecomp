@@ -398,16 +398,16 @@ void func_80112738(STAGE_ROOM *wp);
 void func_801129C8(STAGE_ROOM *wp);
 
 extern uint8 D_80117190[];
-void func_80100A38(STAGE_ROOM *wp);
+void st19_room_list_open_a38(STAGE_ROOM *wp);
 
 extern uint8 D_801171B8[];
-void func_80100A84(STAGE_ROOM *wp);
+void st19_room_list_open_a84(STAGE_ROOM *wp);
 
 extern uint8 D_801171C8[];
-void func_80100DDC(STAGE_ROOM *wp);
+void st19_room_list_open_ddc(STAGE_ROOM *wp);
 
 extern uint8 D_801171A0[];
-void func_80100E28(STAGE_ROOM *wp);
+void st19_room_list_open_e28(STAGE_ROOM *wp);
 
 void st19_boss_map_hit(STCOM_PL_WORK *arg0);
 

@@ -915,7 +915,7 @@ void func_801043D8(ST0A_EN *wp);
 void func_80104154(ST0A_EN *wp);
 sint32 func_8010490C(ST0A_EN *wp);
 void Sce_slot_open_list(uint8 *);
-void func_801007D8(STAGE_ROOM *wp);
+void st0a_room_list_open(STAGE_ROOM *wp);
 void func_80100824(STAGE_ROOM *wp);
 void func_8010F0D4(STAGE_OBJ *wp);
 void func_8010FA88(STAGE_OBJ *wp, STAGE_FACE *face);

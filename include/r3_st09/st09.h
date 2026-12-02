@@ -525,8 +525,8 @@ struct ST09_VIEW_B
     uint8 reserved43D[0x167]; // 43D
 };
 
-// An object func_80107334 spawns: copied into a new 0x3C0 slot (D_8011C9A0, by the spawner's
-// value_C).
+// The gunner st09_gunner_base_init spawns: copied into a new 0x3C0 slot (D_8011C9A0, by the
+// base's value_C).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -551,7 +551,7 @@ extern STAGE_ROOM2_FUNC *st09_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8011DD64[];
 extern STAGE_OBJ_FUNC D_8011E3AC[];
 extern STAGE_OBJ_FUNC D_8011E3BC[];
-extern STAGE_FX_FUNC D_8011E4D8[];
+extern STAGE_FX_FUNC st09_crate_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
 extern ST09_STCOM13_FUNC D_8011DF34[]; // routine_0 handlers (func_80107CDC)
@@ -569,11 +569,11 @@ extern uint8 D_8011DC38[][8];
 extern sint32 D_8011DC90[];
 extern STAGE_ROOM_FUNC D_8011DD7C[];
 extern uint8 D_8011DD8C[];
-extern STAGE_SLOT_FUNC D_8011DDD4[];
-extern STAGE_SLOT_FUNC D_8011DDE8[];
+extern STAGE_SLOT_FUNC st09_gunner_tbl[];
+extern STAGE_SLOT_FUNC st09_gunner_action_tbl[];
 extern uint8 D_8011DE20[];
-extern sint16 D_8011DE2C[];
-extern uint8 D_8011DE30[];
+extern sint16 st09_gunner_fx_ofs_tbl[];
+extern uint8 st09_gunner_attack_rate_tbl[];
 extern STCOM_SVECTOR D_8011DE34;
 extern STAGE_SLOT_FUNC D_8011DEB0[];
 extern STAGE_SLOT_FUNC D_8011DEBC[];
@@ -583,15 +583,15 @@ extern sint8 D_8011DEF8[];
 extern sint16 D_8011DEFC[];
 extern sint8 D_8011DF04[];
 extern uint8 D_8011DF08[4];
-extern ST09_VIEW_B_FUNC D_8011DF0C[];
-extern STAGE_SLOT_FUNC D_8011DF18[];
+extern ST09_VIEW_B_FUNC st09_gunner_base_tbl[];
+extern STAGE_SLOT_FUNC st09_gunner_base_action_tbl[];
 extern uint8 D_8011DF24[];
-extern sint16 D_8011DF30[];
+extern sint16 st09_gunner_base_fx_ofs_tbl[];
 extern sint16 D_8011DF68[];
 extern sint16 D_8011DF6C[];
-extern STAGE_STCOM15_FUNC_348 D_8011DF88[];
+extern STAGE_STCOM15_FUNC_348 st09_pouncer_tbl[];
 extern uint8 D_8011DFAC[];
-extern uint8 D_8011DFB8[4];
+extern uint8 st09_pouncer_move_rate_tbl[4];
 extern STAGE_STCOM15_FUNC_4E0 st09_puncher_tbl[];
 extern STAGE_STCOM15_FUNC_4E0 st09_puncher_action_tbl[];
 extern uint8 D_8011E1A4[];
@@ -624,8 +624,8 @@ extern sint16 D_8011E270[]; // the three dust puffs' offsets (st09_puncher_route
 extern STCOM_SVECTOR D_8011E2F8[];
 extern STCOM_SVECTOR D_8011E3C8[3];
 extern uint8 D_8011E4B0[];
-extern STAGE_SLOT_FUNC D_8011E4C0[];
-extern STAGE_SLOT_FUNC D_8011E4E4[];
+extern STAGE_SLOT_FUNC st09_stcom19_move_tbl_1e4c0[];
+extern STAGE_SLOT_FUNC st09_crate_action_tbl[];
 extern sint32 D_8011E4EC[];
 extern sint32 D_8011E4F4[];
 extern STCOM_FIXED_VECTOR D_8011E4FC[];
@@ -633,7 +633,7 @@ extern sint32 D_8011E500;
 extern sint32 D_8011E504;
 extern STAGE_PANEL_ROOM D_8011E55C[];
 extern STAGE_PANEL_OFFSET D_8011E5AC[][2]; // by direction and variant
-extern STAGE_SLOT_FUNC D_8011E5CC[];
+extern STAGE_SLOT_FUNC st09_stcom19_move_tbl[];
 extern STCOM_SVECTOR D_8011E930[1];
 extern STCOM_FIXED_VECTOR D_8011E938;
 extern uint8 D_8011E948[];
@@ -663,11 +663,11 @@ void st09_puncher_arm_close(STAGE_OBJ *wp);
 void func_80115BD0(STAGE_OBJ *wp);
 void func_801170B0(STAGE_OBJ *wp);
 void func_8011720C(STAGE_OBJ *wp);
-void func_80118B30(STAGE_FX *wp);
-void func_80118D98(STAGE_OBJ *wp);
+void st09_crate_move(STAGE_FX *wp);
+void st09_crate_close(STAGE_OBJ *wp);
 void func_80105D20(STAGE_OBJ *wp);
 void func_80108098(STAGE_OBJ *wp);
-void func_80108C70(STAGE_OBJ *wp);
+void st09_pouncer_close(STAGE_OBJ *wp);
 void Close_WORK_5A4(void *wp);
 void st09_puncher_arm_move(ST09_PART *wp);
 void st09_puncher_arm_init(ST09_PART *wp);
@@ -678,14 +678,14 @@ void st09_puncher_arm_stretch(ST09_PART *wp);
 void st09_puncher_arm_punch(ST09_PART *wp);
 sint32 st09_puncher_arm_damage(ST09_PART *wp);
 void Search_Player_Reset(void *track);
-void func_80101740(ST09_VIEW *wp);
-void func_80107828(ST09_VIEW *wp);
-void func_8010779C(ST09_VIEW *wp);
-sint32 func_80107C28(ST09_VIEW *wp);
-void func_801076FC(ST09_VIEW *wp);
+void st09_gunner_close(ST09_VIEW *wp);
+void st09_gunner_base_spin(ST09_VIEW *wp);
+void st09_gunner_base_close(ST09_VIEW *wp);
+sint32 st09_gunner_base_damage(ST09_VIEW *wp);
+void st09_gunner_base_main(ST09_VIEW *wp);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void func_8011A440(STAGE_EV *wp);
-void func_80101E84(ST09_VIEW *wp);
+void st09_gunner_stand(ST09_VIEW *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
@@ -707,12 +707,12 @@ void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 #define ST09_STCOM15_SCALE(ctl) (*(STCOM_FIXED_VECTOR *)&(ctl)->timer_34)
 sint16 Scr_height_check(void *wp);
 
-sint32 func_801031E8(ST09_VIEW *wp);
+sint32 st09_gunner_damage(ST09_VIEW *wp);
 void Obj_item_drop_n(void *wp, STCOM_SVECTOR *pos, sint32 arg2);
 
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
-sint32 func_80103170(ST09_VIEW *wp);
+sint32 st09_gunner_pick_attack(ST09_VIEW *wp);
 
 sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
                          STCOM_FIXED_VECTOR *target, sint32 target_rot, sint32 target_range);
@@ -798,7 +798,7 @@ typedef union
     } f;
 } ST09_BOX_MATRIX;
 
-// A breakable box (a 0x50-byte slot, func_80118B30; as stcom22's crate).
+// A breakable box (a 0x50-byte slot, st09_crate_move; as stcom22's crate).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -822,10 +822,10 @@ typedef struct
     uint8 reserved48[8];    // 48
 } ST09_BOX;
 
-void func_80118B7C(ST09_BOX *wp);
-void func_80118C3C(ST09_BOX *wp);
-void func_80118DC0(ST09_BOX *wp);
-sint32 func_80118FC0(ST09_BOX *wp);
+void st09_crate_init(ST09_BOX *wp);
+void st09_crate_main(ST09_BOX *wp);
+void st09_crate_break(ST09_BOX *wp);
+sint32 st09_crate_damage(ST09_BOX *wp);
 
 // An object a room's script spawns (a 0x14-byte record, Sce_slot_open; stcom36's STCOM36_SPAWN).
 typedef struct
@@ -998,15 +998,15 @@ void func_801067E4(ST09_ACTOR *wp);
 void func_80106424(ST09_ACTOR *wp);
 void func_80107D28(ST09_ACTOR *wp);
 void func_80107E54(ST09_ACTOR *wp);
-void func_80108A8C(ST09_ACTOR *wp);
+void st09_pouncer_main(ST09_ACTOR *wp);
 sint32 Search_Player(void *track, void *wp);
-sint32 func_80109C94(ST09_ACTOR *wp);
-extern ST09_ACTOR_FUNC D_8011DF94[];
+sint32 st09_pouncer_damage(ST09_ACTOR *wp);
+extern ST09_ACTOR_FUNC st09_pouncer_action_tbl[];
 extern ST09_ACTOR_FUNC D_8011DF40[];
 extern uint8 D_8011DF4C[];
 extern uint8 D_8011DF58[];
 void func_80108384(ST09_ACTOR *wp);
-sint32 func_80109BB8(ST09_ACTOR *wp);
+sint32 st09_pouncer_pick_move(ST09_ACTOR *wp);
 
 void st09_puncher_turn_around(STAGE_OBJ *wp);
 

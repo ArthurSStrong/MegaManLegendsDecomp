@@ -56,12 +56,12 @@ stcom01_move_talk_cam = 0x801030E8; // type:func
 stcom01_talk_cam_start = 0x80103124; // type:func
 stcom01_talk_cam_message = 0x80103284; // type:func
 stcom01_talk_cam_wait = 0x8010330C; // type:func
-stcom01_func_2450 = 0x801033C4; // type:func
+stcom01_talk_cam_resume = 0x801033C4; // type:func
 stcom01_talk_cam_end = 0x8010341C; // type:func
-stcom01_func_257C = 0x801034F0; // type:func
-stcom01_func_25B8 = 0x8010352C; // type:func
-stcom01_func_26A0 = 0x80103614; // type:func
-stcom01_func_2720 = 0x80103694; // type:func
+stcom01_move_talk_pose = 0x801034F0; // type:func
+stcom01_talk_pose_start = 0x8010352C; // type:func
+stcom01_talk_pose_wait = 0x80103614; // type:func
+stcom01_talk_pose_end = 0x80103694; // type:func
 stcom01_talk_check = 0x80103734; // type:func
 stcom01_act_anim = 0x8010379C; // type:func
 stcom01_stand_anim = 0x8010383C; // type:func
@@ -92,7 +92,7 @@ stcom01_talk_tbl = 0x801060A0;
 stcom01_talk2_tbl = 0x801060B0;
 stcom01_talk_look_tbl = 0x801060BC;
 stcom01_talk_cam_tbl = 0x801060D4;
-stcom01_D_0788 = 0x801060E8;
+stcom01_talk_pose_tbl = 0x801060E8;
 
 // Named after exact twins (tools/propagate_names.py).
 st0f_slot_tbl_set = 0x8010005C; // type:func
@@ -101,3 +101,18 @@ st0f_room_init = 0x801000CC; // type:func
 st0f_room_script = 0x8010025C; // type:func
 st0f_room_script_tbl = 0x80104DE4;
 st0f_first_script_tbl = 0x80104E24;
+
+// Named after exact twins (tools/propagate_names.py).
+st0f_stcom04_talk_check_3cd8 = 0x80103CD8; // type:func
+st0f_stcom04_talk_check_4490 = 0x80104490; // type:func
+st0f_room_list_open_35c = 0x8010035C; // type:func
+st0f_room_list_open_460 = 0x80100460; // type:func
+st0f_room_list_open_534 = 0x80100534; // type:func
+st0f_room_list_open_638 = 0x80100638; // type:func
+st0f_room_list_open_73c = 0x8010073C; // type:func
+st0f_room_list_open_840 = 0x80100840; // type:func
+st0f_room_list_open_93c = 0x8010093C; // type:func
+st0f_room_list_open_a38 = 0x80100A38; // type:func
+st0f_room_list_open_b34 = 0x80100B34; // type:func
+st0f_room_list_open_c30 = 0x80100C30; // type:func
+st0f_room_list_open_d2c = 0x80100D2C; // type:func

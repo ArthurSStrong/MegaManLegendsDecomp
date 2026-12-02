@@ -18,7 +18,7 @@ void func_8011216C(ST00_STCOM19_WORK *wp)
     ST00_STCOM19_MATRIX m;
     sint32 rot;
 
-    D_8011C928[wp->routine_0](wp);
+    st00_stcom19_move_tbl[wp->routine_0](wp);
     if ((sint8)wp->value_D == 10)
     {
         wp->flags_0 &= ~2;
@@ -71,7 +71,7 @@ void func_8011216C(ST00_STCOM19_WORK *wp)
     wp->color_40 = 0x808080;
 }
 
-void func_801124B0(ST00_STCOM19_WORK *wp)
+void st00_stcom19_move_init(ST00_STCOM19_WORK *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->value_3);
@@ -88,7 +88,7 @@ void func_801124B0(ST00_STCOM19_WORK *wp)
         Stage_hed_model_get(*(uint32 *)(wp->matrix.words[5] & 0xFFFFFF) & ~0x1000);
 }
 
-void func_80112568(STAGE_PANEL_WORK *wp)
+void st00_stcom19_wait_open(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR_W pos;
     STCOM_MATRIX unused_m;
@@ -187,7 +187,7 @@ void st00_stcom19_wait_close(ST00_STCOM19_WORK *wp)
     }
 }
 
-void func_801128CC(STAGE_PANEL_WORK *wp)
+void st00_stcom19_close(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -877,13 +877,16 @@ void func_80113EA4(STAGE_OBJ *wp)
     D_8011CAC0[wp->variant_3](wp);
 }
 
-void func_80113EE0(STAGE_FX *wp)
+// A breakable crate (a 0x50 slot; also in ST09, st09_crate_move): solid until its life (0xA0,
+// or 0x22 when variant_3 & 0xF0) runs out, then explodes, swells and fades (st00_crate_break)
+// and drops an item; variants 1 and 2 also set the scene flag in flag_46.
+void st00_crate_move(STAGE_FX *wp)
 {
-    D_8011CAE4[wp->routine_0](wp);
+    st00_crate_tbl[wp->routine_0](wp);
     wp->y_30.value = 0;
 }
 
-void func_80113F2C(ST00_TARGET *wp)
+void st00_crate_init(ST00_TARGET *wp)
 {
     ST00_TARGET_HIT *hit;
 
@@ -907,10 +910,10 @@ void func_80113F2C(ST00_TARGET *wp)
     wp->value_46 = wp->pos_38.pad;
     hit->hit_4   = 0;
     hit->value_8 = 0;
-    func_80113FEC(wp);
+    st00_crate_main(wp);
 }
 
-void func_80113FEC(ST00_BOX_B *wp)
+void st00_crate_main(ST00_BOX_B *wp)
 {
     if (wp->matrix.f.ctl.flags_0 & 8)
     {
@@ -919,9 +922,9 @@ void func_80113FEC(ST00_BOX_B *wp)
     wp->matrix.f.ctl.value_2 = rand();
     if (wp->matrix.f.ctl.flags_0 & 2)
     {
-        func_80114370(wp);
+        st00_crate_damage(wp);
     }
-    D_8011CAF0[wp->routine_1](wp);
+    st00_crate_action_tbl[wp->routine_1](wp);
     if (wp->flags_0 & 1)
     {
         if (wp->routine_1 != 1)
@@ -938,7 +941,7 @@ void func_80113FEC(ST00_BOX_B *wp)
     }
 }
 
-void func_80114148(STAGE_50 *wp)
+void st00_crate_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }
@@ -947,7 +950,7 @@ void func_80114168(void)
 {
 }
 
-void func_80114170(ST00_BOX_B *wp)
+void st00_crate_break(ST00_BOX_B *wp)
 {
     ST00_BOX_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1004,7 +1007,7 @@ void func_80114170(ST00_BOX_B *wp)
     }
 }
 
-sint32 func_80114370(ST00_TARGET *wp)
+sint32 st00_crate_damage(ST00_TARGET *wp)
 {
     sint32 hit;
     sint32 damage;

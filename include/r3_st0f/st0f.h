@@ -98,27 +98,27 @@ extern uint8 D_80106118[];
 extern uint8 D_80106138[];
 
 void Sce_slot_open_list(uint8 *);
-void func_8010035C(STAGE_ROOM *wp);
+void st0f_room_list_open_35c(STAGE_ROOM *wp);
 
-void func_80100460(STAGE_ROOM *wp);
+void st0f_room_list_open_460(STAGE_ROOM *wp);
 
-void func_80100534(STAGE_ROOM *wp);
+void st0f_room_list_open_534(STAGE_ROOM *wp);
 
-void func_80100638(STAGE_ROOM *wp);
+void st0f_room_list_open_638(STAGE_ROOM *wp);
 
-void func_8010073C(STAGE_ROOM *wp);
+void st0f_room_list_open_73c(STAGE_ROOM *wp);
 
-void func_80100840(STAGE_ROOM *wp);
+void st0f_room_list_open_840(STAGE_ROOM *wp);
 
-void func_8010093C(STAGE_ROOM *wp);
+void st0f_room_list_open_93c(STAGE_ROOM *wp);
 
-void func_80100A38(STAGE_ROOM *wp);
+void st0f_room_list_open_a38(STAGE_ROOM *wp);
 
-void func_80100B34(STAGE_ROOM *wp);
+void st0f_room_list_open_b34(STAGE_ROOM *wp);
 
-void func_80100C30(STAGE_ROOM *wp);
+void st0f_room_list_open_c30(STAGE_ROOM *wp);
 
-void func_80100D2C(STAGE_ROOM *wp);
+void st0f_room_list_open_d2c(STAGE_ROOM *wp);
 
 void func_801002FC(STAGE_ROOM_WORK *wp);
 void func_801003A8(STAGE_ROOM_WORK *wp);
@@ -161,7 +161,7 @@ uint8 func_80104798(void);
 uint8 func_801047D8(void);
 void st0f_room_reset(void);
 sint32 func_80103E08(void);
-sint32 func_80104490(ST0F_OBJ *wp);
+sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
 void func_801043CC(ST0F_OBJ *wp);
 void func_80103C28(ST0F_OBJ *wp);
 void func_801043CC(ST0F_OBJ *wp);
@@ -172,15 +172,15 @@ extern uint8 D_80106144[];
 extern STCOM_FIXED_VECTOR D_801061A0; // position for Camera_move_set_pause
 extern STCOM_FIXED_VECTOR D_801061B0; // position for Camera_move_set_pause
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-sint32 func_80103CD8(ST0F_OBJ *wp);
+sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 
-sint32 func_80104490(ST0F_OBJ *wp);
+sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
 sint32 func_801045C0(void);
 sint16 Muku_angle(sint32 goal, sint32 rot, sint32 speed);
-sint32 func_80103CD8(ST0F_OBJ *wp);
+sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 void func_80103C28(ST0F_OBJ *wp);
 sint32 func_80103E08(void);
-sint32 func_80104490(ST0F_OBJ *wp);
+sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
 void func_801043CC(ST0F_OBJ *wp);
 void Moji_amount_set(sint32 arg);
 void Sce_flag_select(sint32 arg);

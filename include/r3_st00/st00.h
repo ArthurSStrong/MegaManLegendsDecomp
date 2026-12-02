@@ -324,7 +324,7 @@ void func_80116A54(STAGE_OBJ *wp);
 
 void func_80116A68(STAGE_OBJ *wp);
 
-void func_801182AC(STAGE_OBJ *wp);
+void st00_jet_flame_blast_init(STAGE_OBJ *wp);
 
 void func_80112C84(STAGE_OBJ *wp);
 
@@ -334,11 +334,11 @@ void func_80113804(STAGE_OBJ *wp);
 
 void func_801135E4(STAGE_OBJ *wp);
 
-void func_80104DC8(STAGE_OBJ *wp);
+void st00_pouncer_close(STAGE_OBJ *wp);
 
 void func_801066B8(STAGE_OBJ *wp);
 
-void func_8010ACE8(STAGE_OBJ *wp);
+void st00_bomb_thrower_close(STAGE_OBJ *wp);
 
 void st00_puncher_arm_close(STAGE_OBJ *wp);
 
@@ -562,7 +562,7 @@ void func_8010F314(STAGE_OBJ *wp);
 
 void func_80115DF4(STAGE_OBJ *wp);
 
-void func_80118264(STAGE_OBJ *wp);
+void st00_jet_flame_puff(STAGE_OBJ *wp);
 void func_80118518(void);
 void func_80118520(STAGE_OBJ *wp);
 
@@ -599,7 +599,7 @@ void func_8010DEA4(STAGE_OBJ *wp);
 
 void func_8010E34C(STAGE_OBJ *wp);
 
-void func_80117CCC(STAGE_FX *wp);
+void st00_jet_flame_spark(STAGE_FX *wp);
 
 void func_801008D4(STAGE_ROOM *wp);
 
@@ -609,14 +609,14 @@ void func_8010E198(STAGE_OBJ *wp);
 
 void func_8010E29C(STAGE_OBJ *wp);
 
-void func_8010ED88(STAGE_OBJ *wp);
+void st00_actor_anim_0_ed88(STAGE_OBJ *wp);
 
-void func_8010EFB8(STAGE_OBJ *wp);
+void st00_actor_anim_13(STAGE_OBJ *wp);
 
-void func_8010F260(STAGE_OBJ *wp);
+void st00_actor_anim_0_f260(STAGE_OBJ *wp);
 
-extern STAGE_FX_FUNC D_8011CAE4[];
-void func_80113EE0(STAGE_FX *wp);
+extern STAGE_FX_FUNC st00_crate_tbl[];
+void st00_crate_move(STAGE_FX *wp);
 
 void func_801015C8(STAGE_ROOM *wp);
 
@@ -642,15 +642,15 @@ void func_8010E248(STAGE_OBJ *wp);
 
 void func_8010EF20(STAGE_OBJ *wp);
 
-void func_80117FF8(STAGE_FX *wp);
-void func_80118190(STAGE_FX *wp);
+void st00_jet_flame_burn_init(STAGE_FX *wp);
+void st00_jet_flame_burn(STAGE_FX *wp);
 
 void func_80115C4C(STAGE_OBJ *wp);
 
 void func_8010CD04(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CE50[];
-void func_80118560(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_jet_flame_tbl[];
+void st00_jet_flame_move(STAGE_OBJ *wp);
 
 void func_8010D0E4(STAGE_OBJ *wp);
 
@@ -666,8 +666,8 @@ void func_8010EAE0(STAGE_OBJ *wp);
 
 void func_8010EB44(STAGE_OBJ *wp);
 
-void func_80117D14(STAGE_FX *wp);
-void func_80117F94(STAGE_FX *wp);
+void st00_jet_flame_charge_init(STAGE_FX *wp);
+void st00_jet_flame_charge(STAGE_FX *wp);
 
 void func_8010DEEC(STAGE_OBJ *wp);
 
@@ -739,7 +739,7 @@ extern STAGE_SCRIPT_ENTRY D_8011BB14[];
 extern uint8 D_8011BB3C[];
 extern STAGE_ROOM2_FUNC D_8011BE44[];
 extern uint8 D_8011BF50[];
-extern uint8 D_8011BF5C[];
+extern uint8 st00_pouncer_move_rate_tbl[];
 extern uint8 D_8011C014[];
 extern uint8 D_8011C0A4[];
 extern sint16 D_8011C0B6;
@@ -777,7 +777,7 @@ extern sint16 D_8011C1C0;
 extern sint16 D_8011C1C2;
 extern sint16 D_8011C1C4;
 extern sint16 D_8011C1C6;
-extern uint8 D_8011C1D0[];
+extern uint8 st00_bomb_thrower_move_rate_tbl[];
 extern STAGE_MOUTH_CUE D_8011C338[];
 extern STAGE_MOUTH_CUE D_8011C3A4[];
 extern STAGE_MOUTH_CUE D_8011C630[];
@@ -913,13 +913,13 @@ struct ST00_SPARK
 
 void func_80116BB8(ST00_SPARK *wp);
 
-void func_80117B88(STAGE_FX *wp);
+void st00_jet_flame_spark_main(STAGE_FX *wp);
 
-void func_801181E4(STAGE_FX *wp);
+void st00_jet_flame_puff_main(STAGE_FX *wp);
 
-void func_801184B4(STAGE_FX *wp);
+void st00_jet_flame_blast(STAGE_FX *wp);
 
-STAGE_FX *func_801185BC(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, uint8 variant);
+STAGE_FX *st00_jet_flame_open(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, uint8 variant);
 
 extern STAGE_OBJ_FUNC D_8011BF24[];
 void func_80104808(STAGE_OBJ *wp);
@@ -1030,10 +1030,10 @@ typedef struct
 void st00_stcom19_wait_close(ST00_STCOM19_WORK *wp);
 
 extern STAGE_UVW D_8011CE10[];
-void func_80117D80(STAGE_FX *wp);
+void st00_jet_flame_charge_main(STAGE_FX *wp);
 
 extern STAGE_UVW D_8011CE20[];
-void func_80118050(STAGE_FX *wp);
+void st00_jet_flame_burn_main(STAGE_FX *wp);
 
 void func_8010C6B8(STAGE_OBJ *wp);
 void func_8010C820(STAGE_OBJ *wp);
@@ -1075,7 +1075,7 @@ typedef void (*ST00_LOWER_FUNC)(ST00_LOWER *wp);
 typedef struct
 {
     uint16 flags_0;        // 348
-    uint16 value_2;        // 34A: random bits (func_80105D10)
+    uint16 value_2;        // 34A: random bits (st00_pouncer_pick_move)
     sint16 timer_4;        // 34C
     uint8 reserved06[2];   // 34E
     sint16 value_8;        // 350
@@ -1260,7 +1260,7 @@ void func_8011877C(STCOM_SVECTOR *pos, sint32 a1, sint32 a2);
 extern ST00_LOWER_FUNC D_8011CA08[];
 STCOM_MATRIX *RotMatrixY(sint32 r, STCOM_MATRIX *m);
 
-void func_801128CC(STAGE_PANEL_WORK *wp);
+void st00_stcom19_close(STAGE_PANEL_WORK *wp);
 
 // A scene flag and the music to play while it is set; a flag of 0xFFFF ends the list (D_8011ADF8).
 typedef struct
@@ -1386,21 +1386,21 @@ typedef struct
 
 void func_80112BDC(ST00_MATRIX_OBJ *wp);
 
-// A scratchpad halfword func_8010A68C sets before EM_World_Pos_Calc.
+// A scratchpad halfword st00_bomb_thrower_move sets before EM_World_Pos_Calc.
 #define ST00_SP_13C (*(uint16 *)0x1F80013C)
 
-void func_801182C0(STAGE_FX *wp);
-extern STAGE_STCOM15_FUNC_348 D_8011BF2C[];
-void func_80104864(STAGE_STCOM15_WORK_348 *wp);
+void st00_jet_flame_blast_main(STAGE_FX *wp);
+extern STAGE_STCOM15_FUNC_348 st00_pouncer_tbl[];
+void st00_pouncer_move(STAGE_STCOM15_WORK_348 *wp);
 extern STAGE_STCOM15_FUNC_4E0 st00_puncher_tbl[];
 void st00_puncher_move(STAGE_STCOM15_WORK_4E0 *wp);
-extern STAGE_STCOM15_FUNC_4E0 D_8011C178[];
-void func_8010A68C(STAGE_STCOM15_WORK_4E0 *wp);
-void func_8010AD08(STAGE_STCOM15_WORK_4E0 *wp);
-void func_8010B8CC(STAGE_STCOM15_WORK_4E0 *wp);
+extern STAGE_STCOM15_FUNC_4E0 st00_bomb_thrower_tbl[];
+void st00_bomb_thrower_move(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_hide(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_hit(STAGE_STCOM15_WORK_4E0 *wp);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-void func_8010BDF0(STAGE_STCOM15_WORK_4E0 *wp);
-sint32 func_8010C294(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_turn(STAGE_STCOM15_WORK_4E0 *wp);
+sint32 st00_bomb_thrower_pick_move(STAGE_STCOM15_WORK_4E0 *wp);
 
 // A 0x48-byte effect slot (Open_EFFECT_WORK) of kind 9 placed at a point in 16.16 (func_8011877C):
 // an emitter (func_80118960) and the puffs it spawns (func_80118648, func_80118814).
@@ -1455,7 +1455,7 @@ typedef struct
     uint32 value_8;      // 34
 } ST00_TARGET_HIT;
 
-// A 0x50-byte slot (Open_WORK_50) that can be shot (func_80113F2C, func_80114370).
+// A 0x50-byte slot (Open_WORK_50) that can be shot (st00_crate_init, st00_crate_damage).
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -1656,7 +1656,7 @@ typedef struct
     uint8 life_8;        // 08: times 16
     uint8 limit_9;       // 09
     uint8 value_A;       // 0A
-    uint8 count_B;       // 0B: shots in a burst (func_8010B1C0)
+    uint8 count_B;       // 0B: shots in a burst (st00_bomb_thrower_chase)
     uint8 reserved0C[3]; // 0C
     uint8 value_F;       // 0F
 } ST00_KIND;
@@ -1783,10 +1783,10 @@ typedef struct
     uint8 reserved48[8];    // 48
 } ST00_BOX_B;
 
-extern STAGE_SLOT_FUNC D_8011CAF0[];
+extern STAGE_SLOT_FUNC st00_crate_action_tbl[];
 extern sint32 D_8011CAF8[];
 extern sint32 D_8011CB00[];
-void func_80113FEC(ST00_BOX_B *wp);
+void st00_crate_main(ST00_BOX_B *wp);
 
 // The block at +0x348 of ST00_ACTOR_B (STAGE_ACTOR_CTL with more fields named).
 typedef struct
@@ -1867,27 +1867,27 @@ typedef void (*ST00_ACTOR_FUNC_B)(ST00_ACTOR_B *wp);
 extern ST00_ACTOR_FUNC_B D_8011C00C[];
 
 sint32 Search_Player(void *track, void *wp);
-sint32 func_80105DEC(ST00_ACTOR_B *wp);
-extern ST00_ACTOR_FUNC_B D_8011BF38[];
-void func_80104BE4(ST00_ACTOR_B *wp);
+sint32 st00_pouncer_damage(ST00_ACTOR_B *wp);
+extern ST00_ACTOR_FUNC_B st00_pouncer_action_tbl[];
+void st00_pouncer_main(ST00_ACTOR_B *wp);
 
 sint32 Scr_height_check(void *wp);
-void func_80104E64(STAGE_STCOM15_WORK_348 *wp);
+void st00_pouncer_crawl(STAGE_STCOM15_WORK_348 *wp);
 
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
-void func_801050E8(STAGE_STCOM15_WORK_348 *wp);
+void st00_pouncer_chase(STAGE_STCOM15_WORK_348 *wp);
 
-void func_80105740(STAGE_STCOM15_WORK_348 *wp);
+void st00_pouncer_tumble(STAGE_STCOM15_WORK_348 *wp);
 
-void func_8010AE00(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_look(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_8010AFF8(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_wander(STAGE_STCOM15_WORK_4E0 *wp);
 
 sint32 Scr_ground_check(void *wp);
-void func_8010B6C8(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_rise(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_8010BED4(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_hop(STAGE_STCOM15_WORK_4E0 *wp);
 
 // A map position (x, z).
 typedef struct
@@ -1898,9 +1898,9 @@ typedef struct
 extern ST00_XZ D_8011C1CC;
 extern ST00_XZ D_8011C1C8;
 extern STCOM_SVECTOR D_80122458;
-void func_8010C070(STAGE_STCOM15_WORK_4E0 *wp);
+void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp);
 
-void func_80104A08(STAGE_STCOM15_WORK_348 *wp);
+void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp);
 
 // The sparks func_80101B9C starts and func_80101DE4 ends.
 extern ST00_SPARK *D_8012243C;
@@ -2169,7 +2169,8 @@ extern uint16 D_801225EC[25];   // its vertices' heights
 
 void Model_face_uv_set(void *model, sint32 id, ST00_UV8 *uv);
 
-// A 0x10C-byte slot (Open_SHL_WORK) as func_8010B1C0 fires it: STAGE_PIECE with two more words.
+// A 0x10C-byte slot (Open_SHL_WORK) as st00_bomb_thrower_chase fires it (the bomb): STAGE_PIECE
+// with two more words.
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -2187,7 +2188,8 @@ typedef struct
     uint8 reservedA4[0x68];            // A4
 } ST00_SHOT;
 
-extern STAGE_STCOM15_FUNC_4E0 D_8011C184[]; // routine_1 handlers (func_8010A9C8)
+// routine_1 handlers (st00_bomb_thrower_main)
+extern STAGE_STCOM15_FUNC_4E0 st00_bomb_thrower_action_tbl[];
 
 // The hit records of r3_st00's two targets (func_801161D4, by variant_3 & 1): Set_Atari's
 // hit bits and where the hit came from.
@@ -2206,7 +2208,7 @@ extern ST00_HIT_REC D_80122620[2];
 
 typedef void (*ST00_STCOM19_FUNC)(ST00_STCOM19_WORK *wp);
 
-extern ST00_STCOM19_FUNC D_8011C928[]; // by routine_0 (func_8011216C)
+extern ST00_STCOM19_FUNC st00_stcom19_move_tbl[]; // by routine_0 (func_8011216C)
 
 void ApplyMatrix(STCOM_MATRIX *m, STCOM_SVECTOR *v, STCOM_FIXED_VECTOR *out);
 

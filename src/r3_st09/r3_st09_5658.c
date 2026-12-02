@@ -6,7 +6,7 @@ void Sce_flag_off(sint32 flag);
 #endif
 
 #ifdef __wasm32__
-void func_80100DF4(ST09_VIEW *wp);
+void st09_gunner_move(ST09_VIEW *wp);
 #endif
 
 #ifdef __wasm32__
@@ -773,8 +773,11 @@ sint32 func_80106D1C(STAGE_STCOM15_WORK_348 *wp)
     return 1;
 }
 
-// From r3_st1d (func_80107788).
-void func_80106FCC(ST09_VIEW_B *wp)
+// The gunner's base (also in ST1D, st1d_gunner_base_move): opens the gunner (Open_EM_WORK, from
+// D_8011C9A0[value_C]) and four effects (two lights on its head), runs st09_gunner_move for it
+// and flashes the lights when it fires. On its own (value_F & 0x40, no gunner) it spins and
+// fires two shells (st09_gunner_base_fire); when it dies the gunner goes to st09_gunner_spin_main.
+void st09_gunner_base_move(ST09_VIEW_B *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STCOM_SVECTOR *save;
@@ -788,7 +791,7 @@ void func_80106FCC(ST09_VIEW_B *wp)
     wp->rotation_prev       = wp->rotation;
     wp->u_15C.h[1]          = 0x4210;
     wp->ext.u_2.h           = rand();
-    D_8011DF0C[wp->routine_0](wp);
+    st09_gunner_base_tbl[wp->routine_0](wp);
     func_80017684(&wp->ext.u_34, (void *)0x1F800120, 6);
     EM_World_Pos_Calc(wp);
     if (wp->flags_0 & 2)
@@ -805,7 +808,7 @@ void func_80106FCC(ST09_VIEW_B *wp)
     {
         if (!((uint8)wp->value_F & 2))
         {
-            func_80100DF4(ext->u_4C.p);
+            st09_gunner_move(ext->u_4C.p);
         }
         if ((uint8)wp->value_F & 1)
         {
@@ -822,7 +825,7 @@ void func_80106FCC(ST09_VIEW_B *wp)
             *D_8011E958    = wp->position_fixed;
             rot            = wp->rotation.y;
             wp->rotation.y = (ext->u_44.h[1] + rot) & 0xFFF;
-            Obj_pos_set(wp, D_8011DF30[i], -0x8A0, 0);
+            Obj_pos_set(wp, st09_gunner_base_fx_ofs_tbl[i], -0x8A0, 0);
             ((STAGE_FX **)&ext->effect_50)[i]->x_1C = wp->position.x;
             ((STAGE_FX **)&ext->effect_50)[i]->y_1E = wp->position.y;
             ((STAGE_FX **)&ext->effect_50)[i]->z_20 = wp->position.z;
@@ -834,8 +837,7 @@ void func_80106FCC(ST09_VIEW_B *wp)
     ext->value_14 = 0;
 }
 
-// From r3_st1d (func_80107AF0).
-void func_80107334(ST09_VIEW_B *wp)
+void st09_gunner_base_init(ST09_VIEW_B *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STAGE_OBJ *fx;
@@ -955,15 +957,15 @@ void func_80107334(ST09_VIEW_B *wp)
     wp->u_15C.h[1]            = 0x4210;
 }
 
-void func_801076FC(ST09_VIEW *wp)
+void st09_gunner_base_main(ST09_VIEW *wp)
 {
     sint16 temp_v0;
 
     if (wp->ext.flags_0 & 2)
     {
-        func_80107C28(wp);
+        st09_gunner_base_damage(wp);
     }
-    D_8011DF18[wp->routine_1](wp);
+    st09_gunner_base_action_tbl[wp->routine_1](wp);
     temp_v0 = wp->ext.value_A;
     if (temp_v0 != 0)
     {
@@ -975,7 +977,7 @@ void func_801076FC(ST09_VIEW *wp)
     }
 }
 
-void func_8010779C(ST09_VIEW *wp)
+void st09_gunner_base_close(ST09_VIEW *wp)
 {
     Close_EM_WORK(wp);
     if (!((uint8)wp->u_C.b[3] & 0x40))
@@ -991,7 +993,7 @@ void func_8010779C(ST09_VIEW *wp)
     }
 }
 
-void func_80107828(ST09_VIEW *wp)
+void st09_gunner_base_spin(ST09_VIEW *wp)
 {
     sint16 temp_v0;
 
@@ -1002,7 +1004,7 @@ void func_80107828(ST09_VIEW *wp)
     wp->position_fixed.y = temp_v0 << 0x10;
 }
 
-void func_80107870(ST09_VIEW *wp)
+void st09_gunner_base_fire(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STAGE_PIECE *piece;
@@ -1053,7 +1055,7 @@ void func_80107870(ST09_VIEW *wp)
     wp->position_fixed.y = y << 16;
 }
 
-void func_80107A14(ST09_VIEW *wp)
+void st09_gunner_base_die(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STCOM_EFFECT *effect;
@@ -1127,7 +1129,7 @@ void func_80107A14(ST09_VIEW *wp)
     }
 }
 
-sint32 func_80107C28(ST09_VIEW *wp)
+sint32 st09_gunner_base_damage(ST09_VIEW *wp)
 {
     sint32 damage;
 
@@ -1453,7 +1455,8 @@ void func_80108430(ST09_ACTOR *wp)
     }
 }
 
-void func_8010870C(STAGE_STCOM15_WORK_348 *wp)
+// The pouncer, as ST00's st00_pouncer_move.
+void st09_pouncer_move(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     wp->anim_prev_AD        = wp->anim_AC;
@@ -1462,7 +1465,7 @@ void func_8010870C(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_8011DF88[wp->routine_0](wp);
+    st09_pouncer_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -1485,7 +1488,7 @@ void func_8010870C(STAGE_STCOM15_WORK_348 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_801088B0(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_init(STAGE_STCOM15_WORK_348 *wp)
 {
     sint32 life;
 
@@ -1547,7 +1550,7 @@ void func_801088B0(STAGE_STCOM15_WORK_348 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80108A8C(ST09_ACTOR *wp)
+void st09_pouncer_main(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1566,9 +1569,9 @@ void func_80108A8C(ST09_ACTOR *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80109C94(wp);
+        st09_pouncer_damage(wp);
     }
-    D_8011DF94[wp->routine_1](wp);
+    st09_pouncer_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -1587,7 +1590,7 @@ void func_80108A8C(ST09_ACTOR *wp)
                 }
                 // fall through
             default:
-                func_80109BB8(wp);
+                st09_pouncer_pick_move(wp);
                 break;
         }
         *(uint16 *)&wp->routine_2 = 0;
@@ -1616,12 +1619,12 @@ void func_80108A8C(ST09_ACTOR *wp)
     }
 }
 
-void func_80108C70(STAGE_OBJ *wp)
+void st09_pouncer_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80108C90(STAGE_ACTOR *wp)
+void st09_pouncer_wait(STAGE_ACTOR *wp)
 {
     STAGE_ACTOR_CTL *ctl;
     ctl = &wp->ctl;
@@ -1643,7 +1646,7 @@ void func_80108C90(STAGE_ACTOR *wp)
     }
 }
 
-void func_80108D0C(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_crawl(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -1703,7 +1706,7 @@ void func_80108D0C(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80108F90(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_chase(STAGE_STCOM15_WORK_348 *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_STCOM15_CTL *ctl;
@@ -1777,7 +1780,7 @@ void func_80108F90(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80109260(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_threaten(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -1883,7 +1886,7 @@ void func_80109260(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_801095E8(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_tumble(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -1956,7 +1959,7 @@ void func_801095E8(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_8010981C(STAGE_STCOM15_WORK_348 *wp)
+void st09_pouncer_pounce(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -2062,7 +2065,7 @@ void func_8010981C(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-sint32 func_80109BB8(ST09_ACTOR *wp)
+sint32 st09_pouncer_pick_move(ST09_ACTOR *wp)
 {
     sint16 sum;
     sint16 i;
@@ -2070,7 +2073,7 @@ sint32 func_80109BB8(ST09_ACTOR *wp)
     sum = 0;
     for (i = 0; i < 4; i++)
     {
-        sum += D_8011DFB8[i];
+        sum += st09_pouncer_move_rate_tbl[i];
         if ((wp->ctl.value_2 & 0xF) < sum)
         {
             break;
@@ -2095,7 +2098,7 @@ sint32 func_80109BB8(ST09_ACTOR *wp)
     return 1;
 }
 
-sint32 func_80109C94(ST09_ACTOR *wp)
+sint32 st09_pouncer_damage(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     STCOM_SVECTOR origin = {0}; // not {0, 0, 0, 0}: a separate constant from func_80106D1C's

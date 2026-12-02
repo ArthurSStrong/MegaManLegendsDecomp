@@ -512,7 +512,7 @@ void func_80100FF0(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void func_80101064(STAGE_WORK *wp)
+void st15_actor_anim_1_1064(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -521,7 +521,7 @@ void func_80101064(STAGE_WORK *wp)
     }
 }
 
-void func_801010B0(STAGE_WORK *wp)
+void st15_actor_anim_2_10b0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -530,7 +530,7 @@ void func_801010B0(STAGE_WORK *wp)
     }
 }
 
-void func_801010FC(STAGE_WORK *wp)
+void st15_actor_anim_3(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -641,7 +641,7 @@ void func_80101524(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void func_801015A0(STAGE_WORK *wp)
+void st15_actor_anim_1_15a0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -650,7 +650,7 @@ void func_801015A0(STAGE_WORK *wp)
     }
 }
 
-void func_801015EC(STAGE_WORK *wp)
+void st15_actor_anim_2_15ec(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -678,7 +678,7 @@ void func_80101638(STAGE_WORK *wp)
     }
 }
 
-void func_801016E4(STAGE_WORK *wp)
+void st15_actor_anim_4(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -687,7 +687,7 @@ void func_801016E4(STAGE_WORK *wp)
     }
 }
 
-void func_80101730(STAGE_WORK *wp)
+void st15_actor_anim_5(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -696,7 +696,7 @@ void func_80101730(STAGE_WORK *wp)
     }
 }
 
-void func_8010177C(STAGE_WORK *wp)
+void st15_actor_anim_6(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -705,7 +705,7 @@ void func_8010177C(STAGE_WORK *wp)
     }
 }
 
-void func_801017C8(STAGE_WORK *wp)
+void st15_actor_anim_7(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -778,7 +778,7 @@ void func_801019D0(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void func_80101A20(STAGE_WORK *wp)
+void st15_actor_anim_10(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -787,7 +787,7 @@ void func_80101A20(STAGE_WORK *wp)
     }
 }
 
-void func_80101A6C(STAGE_WORK *wp)
+void st15_actor_anim_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {

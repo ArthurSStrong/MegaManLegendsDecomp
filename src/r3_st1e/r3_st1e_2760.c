@@ -111,7 +111,7 @@ void func_80102AFC(STAGE_OBJ *wp)
     }
 }
 
-void func_80102BB8(STAGE_OBJ *wp)
+void st1e_actor_anim_1_2bb8(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -140,7 +140,7 @@ void func_80102C04(STAGE_OBJ *wp)
     }
 }
 
-void func_80102C8C(STAGE_OBJ *wp)
+void st1e_actor_anim_5(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -149,7 +149,7 @@ void func_80102C8C(STAGE_OBJ *wp)
     }
 }
 
-void func_80102CD8(STAGE_OBJ *wp)
+void st1e_actor_anim_6(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -158,7 +158,7 @@ void func_80102CD8(STAGE_OBJ *wp)
     }
 }
 
-void func_80102D24(STAGE_OBJ *wp)
+void st1e_actor_anim_7(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

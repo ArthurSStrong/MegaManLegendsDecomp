@@ -36,7 +36,7 @@ void func_80103A74(ST0F_OBJ *wp)
             wp->routine_1++;
             break;
         case 1:
-            if (func_80103CD8(wp))
+            if (st0f_stcom04_talk_check_3cd8(wp))
             {
                 wp->routine_1++;
             }
@@ -101,7 +101,7 @@ void func_80103C28(ST0F_OBJ *wp)
     wp->routine_2 = 0;
 }
 
-sint32 func_80103CD8(ST0F_OBJ *wp)
+sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 

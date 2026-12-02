@@ -306,7 +306,12 @@ void func_80100D14(sint8 index)
     }
 }
 
-void func_80100DF4(ST09_VIEW *wp)
+// The gunner (first entry of this overlay's EM table; also in ST1D, st1d_gunner_move): walks
+// and runs at the player, turning a head that carries two lights (effect slots) and, in
+// variant 1, fires a shell (SHL kind 9) from it; it leaps, dashes and backs off from walls, and
+// heavy hits knock it away from the attacker. Its base (ext.obj_40, st09_gunner_base_move) runs
+// it and is told when it fires or dies. Actions in st09_gunner_action_tbl.
+void st09_gunner_move(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STCOM_SVECTOR *save;
@@ -317,7 +322,7 @@ void func_80100DF4(ST09_VIEW *wp)
     wp->rotation_prev       = wp->rotation;
     wp->u_15C.h[1]          = 0x4210;
     wp->ext.u_2.h           = rand();
-    D_8011DDD4[wp->routine_0](wp);
+    st09_gunner_tbl[wp->routine_0](wp);
     ext = &wp->ext;
     if (wp->value_AD != wp->value_AC)
     {
@@ -345,7 +350,7 @@ void func_80100DF4(ST09_VIEW *wp)
         wp->position_fixed.y = wp->position.y << 16;
         wp->position_fixed.z = wp->position.z << 16;
         wp->rotation.y       = (ext->u_3C.h[0] + wp->rotation.y) & 0xFFF;
-        Obj_pos_set(wp, 0, -0x200, D_8011DE2C[ext->u_4C.i]);
+        Obj_pos_set(wp, 0, -0x200, st09_gunner_fx_ofs_tbl[ext->u_4C.i]);
         ext->u_44.fx[ext->u_4C.i]->x_1C = wp->position.x;
         ext->u_44.fx[ext->u_4C.i]->y_1E = wp->position.y;
         ext->u_44.fx[ext->u_4C.i]->z_20 = wp->position.z;
@@ -364,7 +369,7 @@ void func_80100DF4(ST09_VIEW *wp)
     ext->value_14 = 0;
 }
 
-void func_8010116C(ST09_VIEW *wp)
+void st09_gunner_init(ST09_VIEW *wp)
 {
     sint16 life;
 
@@ -403,7 +408,7 @@ void func_8010116C(ST09_VIEW *wp)
     wp->u_15C.h[1] = 0x4210;
 }
 
-void func_801012B4(ST09_VIEW *wp)
+void st09_gunner_main(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -418,7 +423,7 @@ void func_801012B4(ST09_VIEW *wp)
     }
     if (ext->flags_0 & 2)
     {
-        func_801031E8(wp);
+        st09_gunner_damage(wp);
     }
     wp->u_64.h[0] =
         Muku(&wp->position, &Player_work.position, (wp->rotation.y + ext->u_3C.h[0]) & 0xFFF, 0x40);
@@ -426,7 +431,7 @@ void func_801012B4(ST09_VIEW *wp)
     {
         ext->u_3C.h[0] += wp->u_64.h[0];
     }
-    D_8011DDE8[wp->routine_1](wp);
+    st09_gunner_action_tbl[wp->routine_1](wp);
     if (ext->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -498,17 +503,17 @@ void func_801012B4(ST09_VIEW *wp)
     }
 }
 
-void func_80101580(ST09_VIEW *wp)
+void st09_gunner_spin_main(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
     ext = &wp->ext;
     if (wp->ext.flags_0 & 2)
     {
-        func_801031E8(wp);
+        st09_gunner_damage(wp);
     }
     wp->ext.u_3C.h[0] = (wp->ext.u_3C.h[0] - 0x80 - wp->ext.u_2.b[0]) & 0xFFF;
-    D_8011DDE8[wp->routine_1](wp);
+    st09_gunner_action_tbl[wp->routine_1](wp);
     if (wp->ext.flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -552,14 +557,14 @@ void func_80101580(ST09_VIEW *wp)
     }
 }
 
-void func_80101740(ST09_VIEW *wp)
+void st09_gunner_close(ST09_VIEW *wp)
 {
     Close_EM_WORK(wp);
     Close_EFFECT_WORK(wp->ext.u_44.fx[0]);
     Close_EFFECT_WORK(wp->ext.u_44.fx[1]);
 }
 
-void func_80101780(ST09_VIEW *wp)
+void st09_gunner_wait(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -581,7 +586,7 @@ void func_80101780(ST09_VIEW *wp)
     }
 }
 
-void func_801017F0(ST09_VIEW *wp)
+void st09_gunner_walk(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -656,7 +661,7 @@ void func_801017F0(ST09_VIEW *wp)
                 Angle_ck(&wp->position_fixed, wp->rotation.y, 0x100,
                          &ext->u_58.obj->position_fixed.v, ext->u_58.obj->rotation.y, 0x100))
             {
-                switch (func_80103170(wp))
+                switch (st09_gunner_pick_attack(wp))
                 {
                     case 0:
                         ext->flags_0 |= 0x40;
@@ -701,7 +706,7 @@ void func_801017F0(ST09_VIEW *wp)
     }
 }
 
-void func_80101C3C(ST09_VIEW *wp)
+void st09_gunner_run(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -769,7 +774,7 @@ void func_80101C3C(ST09_VIEW *wp)
     }
 }
 
-void func_80101E84(ST09_VIEW *wp)
+void st09_gunner_stand(ST09_VIEW *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -779,7 +784,7 @@ void func_80101E84(ST09_VIEW *wp)
     }
 }
 
-void func_80101EA8(ST09_VIEW *wp)
+void st09_gunner_turn(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -811,7 +816,7 @@ void func_80101EA8(ST09_VIEW *wp)
     }
 }
 
-void func_80101FC8(ST09_VIEW *wp)
+void st09_gunner_turn_around(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -834,7 +839,7 @@ void func_80101FC8(ST09_VIEW *wp)
     }
 }
 
-void func_80102050(ST09_VIEW *wp)
+void st09_gunner_knock_back(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -916,7 +921,7 @@ void func_80102050(ST09_VIEW *wp)
     }
 }
 
-void func_80102288(ST09_VIEW *wp)
+void st09_gunner_knock_forward(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -998,7 +1003,7 @@ void func_80102288(ST09_VIEW *wp)
     }
 }
 
-void func_801024C0(ST09_VIEW *wp)
+void st09_gunner_knock_back_end(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -1060,7 +1065,7 @@ void func_801024C0(ST09_VIEW *wp)
     }
 }
 
-void func_8010265C(ST09_VIEW *wp)
+void st09_gunner_knock_forward_end(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -1133,7 +1138,7 @@ void func_8010265C(ST09_VIEW *wp)
     }
 }
 
-void func_80102844(ST09_VIEW *wp)
+void st09_gunner_fall(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -1190,7 +1195,7 @@ void func_80102844(ST09_VIEW *wp)
 }
 
 #define STAGE_ABS(x) ((x) < 0 ? -(x) : (x))
-void func_801029F0(ST09_VIEW *wp)
+void st09_gunner_back_off(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -1237,7 +1242,7 @@ void func_801029F0(ST09_VIEW *wp)
     }
 }
 
-void func_80102B4C(ST09_VIEW *wp)
+void st09_gunner_leap(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -1347,7 +1352,7 @@ void func_80102B4C(ST09_VIEW *wp)
     }
 }
 
-void func_80102F30(ST09_VIEW *wp)
+void st09_gunner_dash(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     sint16 y;
@@ -1419,7 +1424,7 @@ void func_80102F30(ST09_VIEW *wp)
     }
 }
 
-sint32 func_80103170(ST09_VIEW *wp)
+sint32 st09_gunner_pick_attack(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 
@@ -1428,7 +1433,7 @@ sint32 func_80103170(ST09_VIEW *wp)
     wp->ext.u_4C.i = 0;
     while (1)
     {
-        wp->u_64.h[0] += D_8011DE30[ext->u_4C.i];
+        wp->u_64.h[0] += st09_gunner_attack_rate_tbl[ext->u_4C.i];
         if ((ext->u_2.h & 0xF) < wp->u_64.h[0])
         {
             break;
@@ -1441,7 +1446,7 @@ sint32 func_80103170(ST09_VIEW *wp)
     return ext->u_4C.i;
 }
 
-sint32 func_801031E8(ST09_VIEW *wp)
+sint32 st09_gunner_damage(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
 

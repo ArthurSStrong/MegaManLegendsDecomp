@@ -41,8 +41,8 @@ void func_80104544(STAGE_OBJ *wp)
     if (--wp->u_C.timer == 0)
     {
         wp->u_C.timer = 0x80;
-        D_80122450    = func_801185BC(wp, 0x14A, 0xA, 0x244, 0);
-        D_80122454    = func_801185BC(wp, -0x14A, 0xA, 0x244, 0);
+        D_80122450    = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 0);
+        D_80122454    = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 0);
         wp->routine_2++;
     }
     wp->position_fixed.v.y -= 0x30750;
@@ -54,13 +54,13 @@ void func_801045EC(STAGE_OBJ *wp)
     {
         D_80122450->routine_0 = 2;
         D_80122454->routine_0 = 2;
-        D_80122450            = func_801185BC(wp, 0x14A, 0xA, 0x244, 1);
-        D_80122454            = func_801185BC(wp, -0x14A, 0xA, 0x244, 1);
+        D_80122450            = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 1);
+        D_80122454            = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 1);
     }
     if (wp->u_C.timer == 4)
     {
-        func_801185BC(wp, 0x14A, 0xA, 0x208, 2);
-        func_801185BC(wp, -0x14A, 0xA, 0x208, 2);
+        st00_jet_flame_open(wp, 0x14A, 0xA, 0x208, 2);
+        st00_jet_flame_open(wp, -0x14A, 0xA, 0x208, 2);
     }
     if (wp->u_C.timer == 0)
     {
@@ -101,7 +101,11 @@ void func_80104808(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80104864(STAGE_STCOM15_WORK_348 *wp)
+// The pouncer (also in ST09, st09_pouncer_move; a slot laid out like stcom15's): crawls and
+// chases in surges, rears up and lunges a few times, and pounces in an arc when the player is
+// close in front; heavy hits, ledges and its entrance (variant 1, after a scene flag) throw it
+// into a tumble. Actions in st00_pouncer_action_tbl; st00_pouncer_pick_move chooses the next.
+void st00_pouncer_move(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     wp->anim_prev_AD        = wp->anim_AC;
@@ -110,7 +114,7 @@ void func_80104864(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_8011BF2C[wp->routine_0](wp);
+    st00_pouncer_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -133,8 +137,8 @@ void func_80104864(STAGE_STCOM15_WORK_348 *wp)
     ctl->hit_14 = 0;
 }
 
-// ported from r3_st09 func_801088B0
-void func_80104A08(STAGE_STCOM15_WORK_348 *wp)
+// ported from r3_st09 st09_pouncer_init
+void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp)
 {
     sint32 life;
 
@@ -196,7 +200,7 @@ void func_80104A08(STAGE_STCOM15_WORK_348 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80104BE4(ST00_ACTOR_B *wp)
+void st00_pouncer_main(ST00_ACTOR_B *wp)
 {
     ST00_ACTOR_CTL_B *ctl;
     STCOM_EFFECT *fx;
@@ -215,9 +219,9 @@ void func_80104BE4(ST00_ACTOR_B *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80105DEC(wp);
+        st00_pouncer_damage(wp);
     }
-    D_8011BF38[wp->routine_1](wp);
+    st00_pouncer_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -236,7 +240,7 @@ void func_80104BE4(ST00_ACTOR_B *wp)
                 }
                 // fall through
             default:
-                func_80105D10(wp);
+                st00_pouncer_pick_move(wp);
                 break;
         }
         *(uint16 *)&wp->routine_2 = 0;
@@ -265,12 +269,12 @@ void func_80104BE4(ST00_ACTOR_B *wp)
     }
 }
 
-void func_80104DC8(STAGE_OBJ *wp)
+void st00_pouncer_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80104DE8(ST00_ACTOR *wp)
+void st00_pouncer_wait(ST00_ACTOR *wp)
 {
     STAGE_ACTOR_CTL *ctl;
 
@@ -293,7 +297,7 @@ void func_80104DE8(ST00_ACTOR *wp)
     }
 }
 
-void func_80104E64(STAGE_STCOM15_WORK_348 *wp)
+void st00_pouncer_crawl(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -353,7 +357,7 @@ void func_80104E64(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_801050E8(STAGE_STCOM15_WORK_348 *wp)
+void st00_pouncer_chase(STAGE_STCOM15_WORK_348 *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_STCOM15_CTL *ctl;
@@ -426,7 +430,7 @@ void func_801050E8(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_801053B8(STAGE_STCOM15_WORK_348 *wp)
+void st00_pouncer_threaten(STAGE_STCOM15_WORK_348 *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_STCOM15_CTL *ctl;
@@ -533,7 +537,7 @@ void func_801053B8(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80105740(STAGE_STCOM15_WORK_348 *wp)
+void st00_pouncer_tumble(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -606,7 +610,7 @@ void func_80105740(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80105974(STAGE_STCOM15_WORK_348 *wp)
+void st00_pouncer_pounce(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -711,7 +715,7 @@ void func_80105974(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-sint32 func_80105D10(ST00_ACTOR *wp)
+sint32 st00_pouncer_pick_move(ST00_ACTOR *wp)
 {
     sint16 i;
     sint16 sum;
@@ -719,7 +723,7 @@ sint32 func_80105D10(ST00_ACTOR *wp)
     sum = 0;
     for (i = 0; i < 4; i++)
     {
-        sum += D_8011BF5C[i];
+        sum += st00_pouncer_move_rate_tbl[i];
         if ((wp->ctl.value_2 & 0xF) < sum)
         {
             break;
@@ -744,7 +748,7 @@ sint32 func_80105D10(ST00_ACTOR *wp)
     return 1;
 }
 
-sint32 func_80105DEC(ST00_ACTOR_B *wp)
+sint32 st00_pouncer_damage(ST00_ACTOR_B *wp)
 {
     STCOM_SVECTOR origin = {0, 0, 0, 0};
     ST00_ACTOR_CTL_B *ctl;

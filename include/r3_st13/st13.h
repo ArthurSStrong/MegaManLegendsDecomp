@@ -4,7 +4,7 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-// A scratchpad halfword func_80111814 sets before EM_World_Pos_Calc.
+// A scratchpad halfword st13_bomb_thrower_move sets before EM_World_Pos_Calc.
 #define ST13_SP_13C (*(uint16 *)0x1F80013C)
 
 // From r3_st10 (ST10_ACTOR_CTL), itself from r3_st04.
@@ -197,7 +197,7 @@ typedef struct
     uint16 count_38;       // 38: frames the player has been near
 } ST13_STCOM27_CTL;
 
-// stcom27's work slot with its block at +0x4E0 instead of +0x348 (func_8010103C).
+// stcom27's work slot with its block at +0x4E0 instead of +0x348 (st13_spark_thrower_ground_check).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -547,8 +547,8 @@ extern STAGE_SLOT_FUNC D_8011638C[];
 extern STAGE_ROOM_FUNC st13_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st13_room_script_tbl[];
 extern uint8 D_80117294[];
-extern STAGE_OBJ_FUNC D_80117500[];
-extern STAGE_OBJ_FUNC D_80117534[];
+extern STAGE_OBJ_FUNC st13_spark_thrower_tbl[];
+extern STAGE_OBJ_FUNC st13_spark_thrower_knock_tbl[];
 extern STAGE_OBJ_FUNC st13_spark_shot_tbl[];
 extern STAGE_FACE D_80118D34;
 extern sint8 *D_801186E0[];
@@ -577,17 +577,17 @@ extern sint32 D_80117220[];
 extern uint8 D_801174F8[];
 extern uint8 D_801174FC[];
 extern uint8 D_8011750C[];
-extern STAGE_SLOT_FUNC D_80117518[];
+extern STAGE_SLOT_FUNC st13_spark_thrower_action_tbl[];
 extern ST13_UV st13_spark_uv_tbl[]; // a spark's texture u, v by frame
 extern uint8 D_80117654[];
-extern STAGE_STCOM15_FUNC_4E0 D_801185D0[];
-extern STAGE_SLOT_FUNC D_801185DC[];
+extern STAGE_STCOM15_FUNC_4E0 st13_bomb_thrower_tbl[];
+extern STAGE_SLOT_FUNC st13_bomb_thrower_action_tbl[];
 extern uint8 D_8011860C[];
 extern sint16 D_80118618;
 extern sint16 D_8011861A;
 extern sint16 D_8011861C;
 extern sint16 D_8011861E;
-extern uint8 D_80118628[];
+extern uint8 st13_bomb_thrower_move_rate_tbl[];
 extern ST13_XZ D_80118C54[]; // where func_80114BC8 puts its three slots
 extern sint32 D_80118C74;
 extern sint32 D_80118C78;
@@ -611,27 +611,27 @@ extern void *D_80164008[];
 void st13_room_script(void);
 void func_801007D0(void);
 void Sce_slot_open_list(uint8 *);
-void func_80100808(STAGE_ROOM *wp);
+void st13_room_list_open(STAGE_ROOM *wp);
 sint32 func_80100968(void);
-void func_80100B70(STAGE_OBJ *wp);
-void func_80101174(ST13_VIEW *wp);
-void func_80101134(STAGE_OBJ *wp);
-void func_801011FC(ST13_OBJ *wp);
-void func_80101BD8(ST13_OBJ *wp);
-void func_8010127C(STAGE_OBJ *wp);
-void func_801012E8(ST13_STCOM27_WORK *wp);
-void func_8010123C(STAGE_OBJ *wp);
-void func_80101C4C(STAGE_OBJ *wp);
-void func_801017DC(ST13_OBJ *wp);
-void func_8010185C(ST13_VIEW *wp);
-void func_8010181C(STAGE_OBJ *wp);
-void func_801018E4(ST13_OBJ *wp);
-void func_80101B84(ST13_OBJ *wp);
-void func_80101938(STAGE_OBJ *wp);
-void func_80101D1C(STAGE_OBJ *wp);
+void st13_spark_thrower_move(STAGE_OBJ *wp);
+void st13_spark_thrower_sleep_wait(ST13_VIEW *wp);
+void st13_spark_thrower_sleep(STAGE_OBJ *wp);
+void st13_spark_thrower_wake(ST13_OBJ *wp);
+void st13_spark_thrower_chase_reset(ST13_OBJ *wp);
+void st13_spark_thrower_chase_start(STAGE_OBJ *wp);
+void st13_spark_thrower_chase_main(ST13_STCOM27_WORK *wp);
+void st13_spark_thrower_chase(STAGE_OBJ *wp);
+void st13_spark_thrower_shoot_set(STAGE_OBJ *wp);
+void st13_spark_thrower_shoot_end(ST13_OBJ *wp);
+void st13_spark_thrower_lunge_run(ST13_VIEW *wp);
+void st13_spark_thrower_lunge(STAGE_OBJ *wp);
+void st13_spark_thrower_lunge_spin(ST13_OBJ *wp);
+void st13_spark_thrower_chase_set(ST13_OBJ *wp);
+void st13_spark_thrower_knock_back(STAGE_OBJ *wp);
+void st13_spark_thrower_close(STAGE_OBJ *wp);
 void st13_spark_shot_move(STAGE_OBJ *wp);
 void st13_spark_shot_end(STAGE_OBJ *wp);
-void func_80111E70(STAGE_OBJ *wp);
+void st13_bomb_thrower_close(STAGE_OBJ *wp);
 void func_80113758(sint32 index);
 void func_80113794(sint32 index);
 void func_801137D0(void);
@@ -647,14 +647,14 @@ void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 sint32 Scr_ground_check(void *wp);
 sint32 Search_Player(void *track, void *wp);
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);
-void func_80100DDC(ST13_STCOM27_WORK *wp);
-void func_80101B28(STAGE_OBJ *wp, sint32 anim);
-void func_80101BF8(ST13_OBJ *wp);
-void func_80101C94(ST13_VIEW *wp);
+void st13_spark_thrower_damage(ST13_STCOM27_WORK *wp);
+void st13_spark_thrower_anim_set(STAGE_OBJ *wp, sint32 anim);
+void st13_spark_thrower_walk_set(ST13_OBJ *wp);
+void st13_spark_thrower_lunge_set(ST13_VIEW *wp);
 void Sce_flag_off(sint32 flag);
 void st13_room_reset(void);
-void func_80100FA4(ST13_STCOM27_WORK *wp);
-void func_8010103C(ST13_STCOM27_WORK *wp);
+void st13_spark_thrower_hit_set(ST13_STCOM27_WORK *wp);
+void st13_spark_thrower_ground_check(ST13_STCOM27_WORK *wp);
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
 void ApplyMatrix(STCOM_MATRIX *m, STCOM_SVECTOR *v, STCOM_FIXED_VECTOR *out);
@@ -671,7 +671,7 @@ void func_801009C8(void);
 sint32 func_80100920(STAGE_OBJ *wp);
 void func_80115060(STAGE_OBJ *wp);
 void func_80100854(STAGE_OBJ *wp);
-void func_80101A84(STAGE_OBJ *wp);
+void st13_spark_thrower_knock_land(STAGE_OBJ *wp);
 void func_801079DC(STAGE_OBJ *wp);
 void func_80100664(STAGE_OBJ *wp);
 // Open_WORK_50_index is declared in stage_common/stage.h.
@@ -691,7 +691,8 @@ sint32 Scr_line_calc(STCOM_SVECTOR *pos, STCOM_SVECTOR *prev, void *info, sint32
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, void *box, sint32 dy, sint32 kind);
 void st13_spark_main(ST13_SPARK *wp);
 
-// A 0x10C-byte slot (Open_SHL_WORK) as func_80112348 fires it: STAGE_PIECE with two more words.
+// A 0x10C-byte slot (Open_SHL_WORK) as st13_bomb_thrower_chase fires it (the bomb): STAGE_PIECE
+// with two more words.
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -709,7 +710,7 @@ typedef struct
     uint8 reservedA4[0x68];            // A4
 } ST13_SHOT;
 
-sint32 func_801134E4(STAGE_STCOM15_WORK_4E0 *wp);
+sint32 st13_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp);
 
 void st13_event_init(STAGE_ROOM *wp);
 void st13_event_step_call(STAGE_ROOM_WORK *wp);

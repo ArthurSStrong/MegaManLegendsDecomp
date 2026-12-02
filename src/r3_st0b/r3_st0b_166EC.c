@@ -1150,7 +1150,7 @@ void func_801185D4(ST0B_WHEEL *wp)
     MulMatrix(&wp->matrix.m, &rot.m);
 }
 
-void func_801186E8(uint8 arg0)
+void st0b_entry_set_186e8(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356F = arg0;
@@ -1237,14 +1237,14 @@ void func_801188B4(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_801186E8(2);
+            st0b_entry_set_186e8(2);
             STAGE_PL.fixed_428.x = 0xFE000000;
             STAGE_PL.fixed_428.z = 0xFE000000;
             STAGE_PL.fixed_428.y = 0xFEFF0000;
         }
         else
         {
-            func_801186E8(0);
+            st0b_entry_set_186e8(0);
             STAGE_PL.fixed_428.x = 0xC000000;
             STAGE_PL.fixed_428.z = 0x14000000;
             STAGE_PL.fixed_428.y = 0xFFFF0000;
@@ -1267,11 +1267,11 @@ void func_80118978(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_801186E8(6);
+            st0b_entry_set_186e8(6);
         }
         else
         {
-            func_801186E8(1);
+            st0b_entry_set_186e8(1);
         }
         child          = wp->child_24;
         child->flags_0 = (uint8)child->flags_0 | 2;
@@ -1312,11 +1312,11 @@ void func_80118A74(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_801186E8(2);
+            st0b_entry_set_186e8(2);
         }
         else
         {
-            func_801186E8(0);
+            st0b_entry_set_186e8(0);
         }
         wp->child_24->flags_0 &= ~2;
         pl->routine_C = 3;
@@ -1343,11 +1343,11 @@ void func_80118B38(STAGE_ROOM *wp)
         wp->child_2C->flags_0 = (uint8)wp->child_2C->flags_0 | 2;
         if (STAGE_GAME.value_50 == 0xB)
         {
-            func_801186E8(7);
+            st0b_entry_set_186e8(7);
         }
         else
         {
-            func_801186E8(2);
+            st0b_entry_set_186e8(2);
         }
         pl->fixed_428.x = 0;
         pl->fixed_428.z = 0;

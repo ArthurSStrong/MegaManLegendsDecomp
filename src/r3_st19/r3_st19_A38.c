@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st19.h"
 
-void func_80100A38(STAGE_ROOM *wp)
+void st19_room_list_open_a38(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -10,7 +10,7 @@ void func_80100A38(STAGE_ROOM *wp)
     }
 }
 
-void func_80100A84(STAGE_ROOM *wp)
+void st19_room_list_open_a84(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -123,7 +123,7 @@ void func_80100D34(STAGE_ROOM *wp)
     }
 }
 
-void func_80100DDC(STAGE_ROOM *wp)
+void st19_room_list_open_ddc(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -132,7 +132,7 @@ void func_80100DDC(STAGE_ROOM *wp)
     }
 }
 
-void func_80100E28(STAGE_ROOM *wp)
+void st19_room_list_open_e28(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

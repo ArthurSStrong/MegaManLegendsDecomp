@@ -1486,7 +1486,8 @@ sint32 st00_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-void func_8010A68C(STAGE_STCOM15_WORK_4E0 *wp)
+// The bomb thrower, as ST13's st13_bomb_thrower_move.
+void st00_bomb_thrower_move(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     wp->anim_prev_AD        = wp->anim_AC;
@@ -1495,7 +1496,7 @@ void func_8010A68C(STAGE_STCOM15_WORK_4E0 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_8011C178[wp->routine_0](wp);
+    st00_bomb_thrower_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -1521,7 +1522,7 @@ void func_8010A68C(STAGE_STCOM15_WORK_4E0 *wp)
 }
 
 // NON_MATCHING: only the copy of the ground height (move v1,v0) is scheduled before the call arguments here; retail puts it after them.
-void func_8010A844(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_init(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint32 life;
     sint16 ground;
@@ -1575,7 +1576,7 @@ void func_8010A844(STAGE_STCOM15_WORK_4E0 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_8010A9C8(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_main(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1593,7 +1594,7 @@ void func_8010A9C8(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if ((ctl->flags_0 & 2) && ((wp->variant_3 & 0x80) || Sce_flag_test(ctl->u_3C.flag)))
     {
-        func_8010C35C(wp);
+        st00_bomb_thrower_damage(wp);
     }
     if (Game_work.value_50 == 0)
     {
@@ -1606,7 +1607,7 @@ void func_8010A9C8(STAGE_STCOM15_WORK_4E0 *wp)
             ctl->flags_0 |= 0x40;
         }
     }
-    D_8011C184[wp->routine_1](wp);
+    st00_bomb_thrower_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -1667,7 +1668,7 @@ void func_8010A9C8(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else
                 {
-                    func_8010C294(wp);
+                    st00_bomb_thrower_pick_move(wp);
                 }
                 break;
         }
@@ -1688,12 +1689,12 @@ void func_8010A9C8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010ACE8(STAGE_OBJ *wp)
+void st00_bomb_thrower_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }
 
-void func_8010AD08(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_hide(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     ctl = &wp->ctl;
@@ -1727,7 +1728,7 @@ void func_8010AD08(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010AE00(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_look(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 shift;
@@ -1775,7 +1776,7 @@ void func_8010AE00(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010AFF8(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_wander(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -1820,7 +1821,7 @@ void func_8010AFF8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010B1C0(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_chase(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -1903,7 +1904,7 @@ void func_8010B1C0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010B4B0(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_sink(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 prev;
@@ -1975,7 +1976,7 @@ void func_8010B4B0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010B6C8(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_rise(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint32 y;
     STAGE_STCOM15_CTL *ctl;
@@ -2042,7 +2043,7 @@ void func_8010B6C8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010B8CC(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_hit(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     ctl = &wp->ctl;
@@ -2085,7 +2086,7 @@ void func_8010B8CC(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010B9DC(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_hit_sink(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 prev;
@@ -2163,7 +2164,7 @@ void func_8010B9DC(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010BBF4(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_hit_bounce(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     uint16 ground;
@@ -2235,7 +2236,7 @@ void func_8010BBF4(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010BDF0(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_turn(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -2264,7 +2265,7 @@ void func_8010BDF0(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010BED4(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_hop(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -2311,7 +2312,7 @@ void func_8010BED4(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8010C070(STAGE_STCOM15_WORK_4E0 *wp)
+void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 dx;
@@ -2362,12 +2363,12 @@ void func_8010C070(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-sint32 func_8010C294(STAGE_STCOM15_WORK_4E0 *wp)
+sint32 st00_bomb_thrower_pick_move(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint16 sum;
     sint16 i;
     uint8 *chance;
-    chance = D_8011C1D0;
+    chance = st00_bomb_thrower_move_rate_tbl;
     sum    = 0;
     for (i = 0; i < 4; i++, chance++)
     {
@@ -2396,7 +2397,7 @@ sint32 func_8010C294(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-sint32 func_8010C35C(STAGE_STCOM15_WORK_4E0 *wp)
+sint32 st00_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -3612,7 +3613,7 @@ void func_8010ECF0(ST00_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_8010ED88(STAGE_OBJ *wp)
+void st00_actor_anim_0_ed88(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -3671,7 +3672,7 @@ void func_8010EF7C(STAGE_OBJ *wp)
     D_8011C7F0[wp->routine_2](wp);
 }
 
-void func_8010EFB8(STAGE_OBJ *wp)
+void st00_actor_anim_13(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -3749,7 +3750,7 @@ void func_8010F200(STAGE_OBJ *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void func_8010F260(STAGE_OBJ *wp)
+void st00_actor_anim_0_f260(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

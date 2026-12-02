@@ -393,7 +393,7 @@ void func_80100ED4(STAGE_ROOM *wp)
     }
 }
 
-void func_80100F58(STAGE_ROOM *wp)
+void st0c_room_list_open_f58(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -406,7 +406,7 @@ void func_80100FA4(void)
 {
 }
 
-void func_80100FAC(STAGE_ROOM *wp)
+void st0c_room_list_open_fac(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

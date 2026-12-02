@@ -313,7 +313,7 @@ void func_8011680C(STAGE_OBJ *wp)
     }
 }
 
-void func_801168E0(STAGE_OBJ *wp)
+void st06_actor_anim_d(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -356,7 +356,7 @@ void func_80116994(STAGE_OBJ *wp)
     }
 }
 
-void func_80116A40(STAGE_OBJ *wp)
+void st06_actor_anim_f(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

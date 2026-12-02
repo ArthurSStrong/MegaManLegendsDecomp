@@ -125,15 +125,15 @@ extern uint8 D_801140D0[][0xC];
 extern uint8 D_801143A8[];
 
 void Sce_slot_open_list(uint8 *);
-void func_80100B48(STAGE_ROOM *wp);
+void st08_room_list_open_b48(STAGE_ROOM *wp);
 
-void func_80100A48(STAGE_ROOM *wp);
+void st08_room_list_open_a48(STAGE_ROOM *wp);
 
-void func_80100C48(STAGE_ROOM *wp);
+void st08_room_list_open_c48(STAGE_ROOM *wp);
 
-void func_80100D48(STAGE_ROOM *wp);
+void st08_room_list_open_d48(STAGE_ROOM *wp);
 
-void func_80100E48(STAGE_ROOM *wp);
+void st08_room_list_open_e48(STAGE_ROOM *wp);
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 sint32 Obj_id_work(sint32 arg);

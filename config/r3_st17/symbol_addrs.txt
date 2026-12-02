@@ -151,3 +151,6 @@ st17_smoke_variant_tbl = 0x8011AF14;
 st17_smoke_puff_tbl = 0x8011AF24;
 st17_smoke_draw_tbl = 0x8011AF38;
 st17_smoke_u_tbl = 0x8011AF44;
+
+// Named after exact twins (tools/propagate_names.py).
+st17_smoke_puff_draw_6848 = 0x80106848; // type:func

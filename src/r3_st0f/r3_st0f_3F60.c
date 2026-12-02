@@ -14,7 +14,7 @@ void func_80103F60(ST0F_OBJ *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (func_80104490(wp))
+            if (st0f_stcom04_talk_check_4490(wp))
             {
                 wp->routine_0++;
             }
@@ -65,7 +65,7 @@ void func_801040E0(ST0F_OBJ *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (func_80104490(wp))
+            if (st0f_stcom04_talk_check_4490(wp))
             {
                 wp->routine_0++;
             }
@@ -181,7 +181,7 @@ void func_801043CC(ST0F_OBJ *wp)
     wp->routine_1 = 0;
 }
 
-sint32 func_80104490(ST0F_OBJ *wp)
+sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 

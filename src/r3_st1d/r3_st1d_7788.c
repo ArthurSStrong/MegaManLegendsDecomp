@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st1d.h"
 
-void func_80107788(ST1D_VIEW *wp)
+void st1d_gunner_base_move(ST1D_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STCOM_SVECTOR *save;
@@ -15,7 +15,7 @@ void func_80107788(ST1D_VIEW *wp)
     wp->rotation_prev       = wp->rotation;
     wp->u_15C.h[1]          = 0x4210;
     wp->ext.u_2.h           = rand();
-    D_80114C7C[wp->routine_0](wp);
+    st1d_gunner_base_tbl[wp->routine_0](wp);
     func_80017684(&wp->ext.u_34, (void *)0x1F800120, 6);
     EM_World_Pos_Calc(wp);
     if (wp->flags_0 & 2)
@@ -32,7 +32,7 @@ void func_80107788(ST1D_VIEW *wp)
     {
         if (!((uint8)wp->value_F & 2))
         {
-            func_80102F24(ext->u_4C.p);
+            st1d_gunner_move(ext->u_4C.p);
         }
         if ((uint8)wp->value_F & 1)
         {
@@ -49,7 +49,7 @@ void func_80107788(ST1D_VIEW *wp)
             *D_8011A6B8    = wp->position_fixed;
             rot            = wp->rotation.y;
             wp->rotation.y = (ext->u_44.h[1] + rot) & 0xFFF;
-            Obj_pos_set(wp, D_80114CA0[i], -0x8A0, 0);
+            Obj_pos_set(wp, st1d_gunner_base_fx_ofs_tbl[i], -0x8A0, 0);
             ((STAGE_FX **)&ext->effect_50)[i]->x_1C = wp->position.x;
             ((STAGE_FX **)&ext->effect_50)[i]->y_1E = wp->position.y;
             ((STAGE_FX **)&ext->effect_50)[i]->z_20 = wp->position.z;
@@ -61,7 +61,7 @@ void func_80107788(ST1D_VIEW *wp)
     ext->value_14 = 0;
 }
 
-void func_80107AF0(ST1D_VIEW *wp)
+void st1d_gunner_base_init(ST1D_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STAGE_OBJ *fx;
@@ -181,15 +181,15 @@ void func_80107AF0(ST1D_VIEW *wp)
     wp->u_15C.h[1]            = 0x4210;
 }
 
-void func_80107EB8(ST1D_VIEW *wp)
+void st1d_gunner_base_main(ST1D_VIEW *wp)
 {
     sint16 temp_v0;
 
     if (wp->ext.flags_0 & 2)
     {
-        func_801083E4(wp);
+        st1d_gunner_base_damage(wp);
     }
-    D_80114C88[wp->routine_1](wp);
+    st1d_gunner_base_action_tbl[wp->routine_1](wp);
     temp_v0 = wp->ext.value_A;
     if (temp_v0 != 0)
     {
@@ -201,7 +201,7 @@ void func_80107EB8(ST1D_VIEW *wp)
     }
 }
 
-void func_80107F58(ST1D_VIEW *wp)
+void st1d_gunner_base_close(ST1D_VIEW *wp)
 {
     Close_EM_WORK(wp);
     if (!((uint8)wp->value_F & 0x40))
@@ -217,7 +217,7 @@ void func_80107F58(ST1D_VIEW *wp)
     }
 }
 
-void func_80107FE4(ST1D_VIEW *wp)
+void st1d_gunner_base_spin(ST1D_VIEW *wp)
 {
     sint16 temp_v0;
 
@@ -228,7 +228,7 @@ void func_80107FE4(ST1D_VIEW *wp)
     wp->position_fixed.y = temp_v0 << 0x10;
 }
 
-void func_8010802C(ST1D_VIEW *wp)
+void st1d_gunner_base_fire(ST1D_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STAGE_PIECE *piece;
@@ -279,7 +279,7 @@ void func_8010802C(ST1D_VIEW *wp)
     wp->position_fixed.y = y << 16;
 }
 
-void func_801081D0(ST1D_VIEW *wp)
+void st1d_gunner_base_die(ST1D_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;
     STCOM_EFFECT *effect;
@@ -353,7 +353,7 @@ void func_801081D0(ST1D_VIEW *wp)
     }
 }
 
-sint32 func_801083E4(ST1D_VIEW *wp)
+sint32 st1d_gunner_base_damage(ST1D_VIEW *wp)
 {
     sint32 damage;
 

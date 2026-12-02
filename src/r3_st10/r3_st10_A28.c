@@ -9,7 +9,7 @@ void func_80100A28(STAGE_ROOM *wp)
     }
 }
 
-void func_80100A44(STAGE_ROOM *wp)
+void st10_room_list_open_a44(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -18,7 +18,7 @@ void func_80100A44(STAGE_ROOM *wp)
     }
 }
 
-void func_80100A90(STAGE_ROOM *wp)
+void st10_room_list_open_a90(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

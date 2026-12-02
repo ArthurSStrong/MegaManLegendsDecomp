@@ -9,7 +9,7 @@ void func_80100224(void)
 {
 }
 
-void func_8010022C(STAGE_ROOM_WORK *wp)
+void st1b_event_step_call_22c(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 != 0xFF)
     {

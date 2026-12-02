@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st00.h"
 
-void func_80117B88(STAGE_FX *wp)
+void st00_jet_flame_spark_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -26,17 +26,17 @@ void func_80117B88(STAGE_FX *wp)
     wp->z_20 = wp->u_28.parent->z_20 + out.z;
 }
 
-void func_80117CCC(STAGE_FX *wp)
+void st00_jet_flame_spark(STAGE_FX *wp)
 {
     if (wp->routine_0 == 0)
     {
         wp->flags_0 |= 2;
         wp->routine_0++;
     }
-    func_80117B88(wp);
+    st00_jet_flame_spark_main(wp);
 }
 
-void func_80117D14(STAGE_FX *wp)
+void st00_jet_flame_charge_init(STAGE_FX *wp)
 {
 
     wp->frame_E = 0;
@@ -57,7 +57,7 @@ void func_80117D14(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_80117D80(STAGE_FX *wp)
+void st00_jet_flame_charge_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -117,21 +117,21 @@ void func_80117D80(STAGE_FX *wp)
     }
 }
 
-void func_80117F94(STAGE_FX *wp)
+void st00_jet_flame_charge(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_80117D14(wp);
+            st00_jet_flame_charge_init(wp);
         }
-        func_80117D80(wp);
+        st00_jet_flame_charge_main(wp);
         return;
     }
-    func_80117CCC(wp);
+    st00_jet_flame_spark(wp);
 }
 
-void func_80117FF8(STAGE_FX *wp)
+void st00_jet_flame_burn_init(STAGE_FX *wp)
 {
     wp->flags_0 |= 2;
     if (Game_work.value_50 == 0x16)
@@ -147,7 +147,7 @@ void func_80117FF8(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_80118050(STAGE_FX *wp)
+void st00_jet_flame_burn_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -175,19 +175,19 @@ void func_80118050(STAGE_FX *wp)
     wp->w_24 = D_8011CE20[wp->h_26].w;
 }
 
-void func_80118190(STAGE_FX *wp)
+void st00_jet_flame_burn(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_80117FF8(wp);
+            st00_jet_flame_burn_init(wp);
         }
-        func_80118050(wp);
+        st00_jet_flame_burn_main(wp);
     }
 }
 
-void func_801181E4(STAGE_FX *wp)
+void st00_jet_flame_puff_main(STAGE_FX *wp)
 {
     sint8 frame;
 
@@ -205,22 +205,22 @@ void func_801181E4(STAGE_FX *wp)
     }
 }
 
-void func_80118264(STAGE_OBJ *wp)
+void st00_jet_flame_puff(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
         wp->flags_0 |= 2;
         wp->routine_0++;
     }
-    func_801181E4(wp);
+    st00_jet_flame_puff_main(wp);
 }
 
-void func_801182AC(STAGE_OBJ *wp)
+void st00_jet_flame_blast_init(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_801182C0(STAGE_FX *wp)
+void st00_jet_flame_blast_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -291,18 +291,18 @@ void func_801182C0(STAGE_FX *wp)
     }
 }
 
-void func_801184B4(STAGE_FX *wp)
+void st00_jet_flame_blast(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_801182AC(wp);
+            st00_jet_flame_blast_init(wp);
         }
-        func_801182C0(wp);
+        st00_jet_flame_blast_main(wp);
         return;
     }
-    func_80118264(wp);
+    st00_jet_flame_puff(wp);
 }
 
 void func_80118518(void)
@@ -316,20 +316,20 @@ void func_80118520(STAGE_OBJ *wp)
         func_80118518();
         return;
     }
-    func_80118264(wp);
+    st00_jet_flame_puff(wp);
 }
 
-void func_80118560(STAGE_OBJ *wp)
+void st00_jet_flame_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 2)
     {
         Close_EFFECT_WORK((STCOM_EFFECT *)wp);
         return;
     }
-    D_8011CE50[wp->variant_3](wp);
+    st00_jet_flame_tbl[wp->variant_3](wp);
 }
 
-STAGE_FX *func_801185BC(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, uint8 variant)
+STAGE_FX *st00_jet_flame_open(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, uint8 variant)
 {
     STAGE_FX *fx;
 

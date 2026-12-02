@@ -454,35 +454,35 @@ void func_8012B078(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80137A80[];
 void func_8012C9B0(STAGE_OBJ *wp);
 
-void func_80107010(STAGE_ROOM *wp);
+void st05_room_objs_open_7(STAGE_ROOM *wp);
 
-void func_80107198(STAGE_ROOM *wp);
+void st05_room_objs_open_b_7198(STAGE_ROOM *wp);
 
-void func_80107258(STAGE_ROOM *wp);
+void st05_room_objs_open_b_7258(STAGE_ROOM *wp);
 
-void func_80107320(STAGE_ROOM *wp);
+void st05_room_objs_open_c(STAGE_ROOM *wp);
 
-void func_80107660(STAGE_ROOM *wp);
+void st05_room_objs_open_10(STAGE_ROOM *wp);
 
-void func_80107570(STAGE_ROOM *wp);
+void st05_room_objs_open_e(STAGE_ROOM *wp);
 
-void func_801076A4(STAGE_ROOM *wp);
+void st05_room_objs_open_1a_76a4(STAGE_ROOM *wp);
 
-void func_801077D8(STAGE_ROOM *wp);
+void st05_room_objs_open_1a_77d8(STAGE_ROOM *wp);
 
-void func_80107794(STAGE_ROOM *wp);
+void st05_room_objs_open_12(STAGE_ROOM *wp);
 
-void func_8010790C(STAGE_ROOM *wp);
+void st05_room_objs_open_1b(STAGE_ROOM *wp);
 
-void func_801078C8(STAGE_ROOM *wp);
+void st05_room_objs_open_14(STAGE_ROOM *wp);
 
 void func_80118640(STAGE_OBJ *wp);
 
-void func_801070D0(STAGE_ROOM *wp);
+void st05_room_objs_open_7_and_18(STAGE_ROOM *wp);
 
-void func_801073E0(STAGE_ROOM *wp);
+void st05_room_objs_open_c_and_19(STAGE_ROOM *wp);
 
-void func_801074A8(STAGE_ROOM *wp);
+void st05_room_objs_open_e_and_19(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC D_801318D8[];
 void func_801186FC(STAGE_OBJ *wp);
@@ -2507,10 +2507,10 @@ void Camera_blend_from_set(STCOM_FIXED_VECTOR *vec, sint32 dist, sint32 angle,
 void *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry); // ROCK_NEO.EXE: runs a room script command
 
 void func_80101330(STAGE_ROOM *wp);
-void func_801013E0(STAGE_ROOM_WORK *wp);
+void st05_event_step_call_13e0(STAGE_ROOM_WORK *wp);
 void func_801019DC(STAGE_ROOM *wp);
 void func_80101A70(STAGE_ROOM *wp);
-void func_80101BE4(STAGE_ROOM_WORK *wp);
+void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp);
 void func_80101C24(STAGE_ROOM *wp);
 void func_80102944(void);
 void func_8010602C(uint8 index, uint8 kind);

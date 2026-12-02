@@ -18,3 +18,23 @@ st16_room_init = 0x8010010C; // type:func
 st16_room_reset = 0x80100270; // type:func
 st16_room_script = 0x80100280; // type:func
 st16_room_script_tbl = 0x801036BC;
+
+// Named after exact twins (tools/propagate_names.py).
+st16_event_step_call_668 = 0x80100668; // type:func
+st16_event_step_call_c44 = 0x80100C44; // type:func
+st16_jet_flame_spark_main = 0x801022C0; // type:func
+st16_jet_flame_spark = 0x80102404; // type:func
+st16_jet_flame_charge_init = 0x8010244C; // type:func
+st16_jet_flame_charge_main = 0x801024B8; // type:func
+st16_jet_flame_charge = 0x801026CC; // type:func
+st16_jet_flame_burn_init = 0x80102730; // type:func
+st16_jet_flame_burn_main = 0x80102788; // type:func
+st16_jet_flame_burn = 0x801028C8; // type:func
+st16_jet_flame_puff_main = 0x8010291C; // type:func
+st16_jet_flame_puff = 0x8010299C; // type:func
+st16_jet_flame_blast_init = 0x801029E4; // type:func
+st16_jet_flame_blast_main = 0x801029F8; // type:func
+st16_jet_flame_blast = 0x80102BEC; // type:func
+st16_jet_flame_move = 0x80102C98; // type:func
+st16_jet_flame_open = 0x80102CF4; // type:func
+st16_jet_flame_tbl = 0x80103CB0;

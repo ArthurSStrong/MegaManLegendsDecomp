@@ -26,7 +26,7 @@ void func_80118308(STAGE_PANEL_WORK *wp)
     STAGE_PANEL_MATRIX m;
     sint32 side;
 
-    D_8011E4C0[wp->routine_0](wp);
+    st09_stcom19_move_tbl_1e4c0[wp->routine_0](wp);
     if ((sint8)wp->value_D == 0xA)
     {
         wp->flags_0 &= ~2;
@@ -79,7 +79,7 @@ void func_80118308(STAGE_PANEL_WORK *wp)
     wp->color_40 = 0x808080;
 }
 
-void func_8011864C(STAGE_PANEL_WORK *wp)
+void st09_stcom19_move_init_1864c(STAGE_PANEL_WORK *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->value_3);
@@ -99,7 +99,7 @@ void func_8011864C(STAGE_PANEL_WORK *wp)
 
 // Starts the panel turning when the player stands on it; panel 4 also draws a sprite.
 // The unused locals are retail's frame size (as in st00 func_80112568).
-void func_80118704(STAGE_PANEL_WORK *wp)
+void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR_W pos;
     STCOM_MATRIX unused_m;
@@ -141,7 +141,7 @@ void func_80118704(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_80118878(STAGE_PANEL_WORK *wp)
+void st09_stcom19_open_18878(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -160,7 +160,7 @@ void func_80118878(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_8011893C(STAGE_PANEL_WORK *wp)
+void st09_stcom19_wait_close_1893c(STAGE_PANEL_WORK *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -198,7 +198,7 @@ void func_8011893C(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_80118A68(STAGE_PANEL_WORK *wp)
+void st09_stcom19_close_18a68(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -215,19 +215,19 @@ void func_80118A68(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_80118B04(STAGE_PANEL_WORK *wp)
+void st09_stcom19_cell_block_18b04(STAGE_PANEL_WORK *wp)
 {
     STAGE_CELLS[wp->cell_44].value = wp->matrix.words[5];
     wp->routine_0                  = 0;
 }
 
-void func_80118B30(STAGE_FX *wp)
+void st09_crate_move(STAGE_FX *wp)
 {
-    D_8011E4D8[wp->routine_0](wp);
+    st09_crate_tbl[wp->routine_0](wp);
     wp->y_30.value = 0;
 }
 
-void func_80118B7C(ST09_BOX *wp)
+void st09_crate_init(ST09_BOX *wp)
 {
     ST09_BOX_CTL *ctl;
 
@@ -258,10 +258,10 @@ void func_80118B7C(ST09_BOX *wp)
     wp->flag_46  = wp->pos_38.pad;
     ctl->hit_4   = 0;
     ctl->value_8 = 0;
-    func_80118C3C(wp);
+    st09_crate_main(wp);
 }
 
-void func_80118C3C(ST09_BOX *wp)
+void st09_crate_main(ST09_BOX *wp)
 {
     if (wp->matrix.f.ctl.flags_0 & 8)
     {
@@ -270,9 +270,9 @@ void func_80118C3C(ST09_BOX *wp)
     wp->matrix.f.ctl.value_2 = rand();
     if (wp->matrix.f.ctl.flags_0 & 2)
     {
-        func_80118FC0(wp);
+        st09_crate_damage(wp);
     }
-    D_8011E4E4[wp->routine_1](wp);
+    st09_crate_action_tbl[wp->routine_1](wp);
     if (wp->flags_0 & 1)
     {
         if (wp->routine_1 != 1)
@@ -289,7 +289,7 @@ void func_80118C3C(ST09_BOX *wp)
     }
 }
 
-void func_80118D98(STAGE_OBJ *wp)
+void st09_crate_close(STAGE_OBJ *wp)
 {
     Close_WORK_50(wp);
 }
@@ -298,7 +298,7 @@ void func_80118DB8(void)
 {
 }
 
-void func_80118DC0(ST09_BOX *wp)
+void st09_crate_break(ST09_BOX *wp)
 {
     ST09_BOX_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -355,7 +355,7 @@ void func_80118DC0(ST09_BOX *wp)
     }
 }
 
-sint32 func_80118FC0(ST09_BOX *wp)
+sint32 st09_crate_damage(ST09_BOX *wp)
 {
     uint32 hit;
     uint32 damage;
@@ -409,7 +409,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
         Close_WORK_50(wp);
         return;
     }
-    D_8011E5CC[wp->routine_0](wp);
+    st09_stcom19_move_tbl[wp->routine_0](wp);
     if (Sce_flag_test(0x7B0) == 0)
     {
         edge.x     = 0x100;
@@ -452,7 +452,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
     wp->color_40 = 0x808080;
 }
 
-void func_80119374(STAGE_PANEL_WORK *wp)
+void st09_stcom19_move_init(STAGE_PANEL_WORK *wp)
 {
     wp->flags_0 |= 2;
     wp->routine_0++;
@@ -474,7 +474,7 @@ void st09_stcom19_wait_open(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_80119404(STAGE_PANEL_WORK *wp)
+void st09_stcom19_open(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -493,7 +493,7 @@ void func_80119404(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_801194C8(STAGE_PANEL_WORK *wp)
+void st09_stcom19_wait_close(STAGE_PANEL_WORK *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -548,7 +548,7 @@ void st09_stcom19_close(STAGE_PANEL_WORK *wp)
     RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
 }
 
-void func_80119694(STAGE_PANEL_WORK *wp)
+void st09_stcom19_cell_block(STAGE_PANEL_WORK *wp)
 {
     STAGE_CELLS[wp->cell_44].value = wp->matrix.words[5];
     wp->routine_0                  = 0;

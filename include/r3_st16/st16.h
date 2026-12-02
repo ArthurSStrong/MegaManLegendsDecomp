@@ -36,20 +36,20 @@ extern sint8 *D_80103C4C[];
 extern sint8 *D_80103C54[];
 extern STAGE_OBJ_FUNC D_80103C5C[];
 extern STAGE_FUNC D_80103C64[];
-extern STAGE_FX_FUNC D_80103CB0[];
+extern STAGE_FX_FUNC st16_jet_flame_tbl[];
 extern STAGE_OBJ_FUNC D_80103BC4[]; // routine_1 handlers (func_80101B88)
 extern STAGE_UVW D_80103C70[];
 extern STAGE_UVW D_80103C80[];
-extern uint32 D_80103C90[]; // colors by frame (func_8010291C)
+extern uint32 D_80103C90[]; // colors by frame (st16_jet_flame_puff_main)
 extern STAGE_FX *D_8010E054;
 extern STAGE_FX *D_8010E058;
 
 void func_80100374(uint8 mode);
 void func_801005E4(STAGE_ROOM_WORK *wp);
-void func_80100668(STAGE_ROOM_WORK *wp);
+void st16_event_step_call_668(STAGE_ROOM_WORK *wp);
 void func_80100970(uint8 mode);
 void func_80100BDC(STAGE_ROOM_WORK *wp);
-void func_80100C44(STAGE_ROOM_WORK *wp);
+void st16_event_step_call_c44(STAGE_ROOM_WORK *wp);
 void func_80101264(STAGE_OBJ *wp);
 void func_801014A4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_801014CC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
@@ -62,14 +62,14 @@ void func_80101F84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80101FAC(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80101FD4(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_80102190(STAGE_OBJ *wp);
-void func_801022C0(STAGE_FX *wp);
-void func_8010244C(STAGE_FX *wp);
-void func_801024B8(STAGE_FX *wp);
-void func_80102730(STAGE_FX *wp);
-void func_80102788(STAGE_FX *wp);
-void func_8010291C(STAGE_FX *wp);
-void func_801029F8(STAGE_FX *wp);
-STAGE_FX *func_80102CF4(STAGE_OBJ *parent, sint16 angle, sint16 radius, sint16 height,
+void st16_jet_flame_spark_main(STAGE_FX *wp);
+void st16_jet_flame_charge_init(STAGE_FX *wp);
+void st16_jet_flame_charge_main(STAGE_FX *wp);
+void st16_jet_flame_burn_init(STAGE_FX *wp);
+void st16_jet_flame_burn_main(STAGE_FX *wp);
+void st16_jet_flame_puff_main(STAGE_FX *wp);
+void st16_jet_flame_blast_main(STAGE_FX *wp);
+STAGE_FX *st16_jet_flame_open(STAGE_OBJ *parent, sint16 angle, sint16 radius, sint16 height,
                         uint8 variant);
 
 #endif // ST16_H

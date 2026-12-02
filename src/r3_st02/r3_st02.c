@@ -1453,7 +1453,7 @@ void func_80102F1C(STAGE_OBJ *wp)
     D_801076FC[wp->routine_2](wp);
 }
 
-void func_80102F58(STAGE_OBJ *wp)
+void st02_actor_anim_12(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1462,7 +1462,7 @@ void func_80102F58(STAGE_OBJ *wp)
     }
 }
 
-void func_80102FA4(STAGE_OBJ *wp)
+void st02_actor_anim_13(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1471,7 +1471,7 @@ void func_80102FA4(STAGE_OBJ *wp)
     }
 }
 
-void func_80102FF0(STAGE_OBJ *wp)
+void st02_actor_anim_14(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1480,7 +1480,7 @@ void func_80102FF0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010303C(STAGE_OBJ *wp)
+void st02_actor_anim_15(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1489,7 +1489,7 @@ void func_8010303C(STAGE_OBJ *wp)
     }
 }
 
-void func_80103088(STAGE_OBJ *wp)
+void st02_actor_anim_16(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1498,7 +1498,7 @@ void func_80103088(STAGE_OBJ *wp)
     }
 }
 
-void func_801030D4(STAGE_OBJ *wp)
+void st02_actor_anim_17(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1507,7 +1507,7 @@ void func_801030D4(STAGE_OBJ *wp)
     }
 }
 
-void func_80103120(STAGE_OBJ *wp)
+void st02_actor_anim_18(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1516,7 +1516,7 @@ void func_80103120(STAGE_OBJ *wp)
     }
 }
 
-void func_8010316C(STAGE_OBJ *wp)
+void st02_actor_anim_19(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1673,7 +1673,7 @@ void func_80103704(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_80103788(STAGE_OBJ *wp)
+void st02_actor_anim_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1710,7 +1710,7 @@ void func_8010388C(void)
 {
 }
 
-void func_80103894(STAGE_OBJ *wp)
+void st02_actor_anim_7_3894(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1773,7 +1773,7 @@ void func_80103A7C(STAGE_OBJ *wp)
     D_801079A0[wp->routine_2](wp);
 }
 
-void func_80103AB8(STAGE_OBJ *wp)
+void st02_actor_anim_5(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1782,7 +1782,7 @@ void func_80103AB8(STAGE_OBJ *wp)
     }
 }
 
-void func_80103B04(STAGE_OBJ *wp)
+void st02_actor_anim_6(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1791,7 +1791,7 @@ void func_80103B04(STAGE_OBJ *wp)
     }
 }
 
-void func_80103B50(STAGE_OBJ *wp)
+void st02_actor_anim_7_3b50(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1800,7 +1800,7 @@ void func_80103B50(STAGE_OBJ *wp)
     }
 }
 
-void func_80103B9C(STAGE_OBJ *wp)
+void st02_actor_anim_8(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -2222,7 +2222,7 @@ void func_80104870(STAGE_OBJ *wp)
     }
 }
 
-void func_801048C0(STAGE_FX *wp)
+void st02_jet_flame_spark_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -2247,17 +2247,17 @@ void func_801048C0(STAGE_FX *wp)
     wp->z_20 = wp->u_28.parent->z_20 + out.z;
 }
 
-void func_80104A04(STAGE_FX *wp)
+void st02_jet_flame_spark(STAGE_FX *wp)
 {
     if (wp->routine_0 == 0)
     {
         wp->flags_0 |= 2;
         wp->routine_0++;
     }
-    func_801048C0(wp);
+    st02_jet_flame_spark_main(wp);
 }
 
-void func_80104A4C(STAGE_FX *wp)
+void st02_jet_flame_charge_init(STAGE_FX *wp)
 {
 
     wp->frame_E = 0;
@@ -2278,7 +2278,7 @@ void func_80104A4C(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_80104AB8(STAGE_FX *wp)
+void st02_jet_flame_charge_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -2338,23 +2338,23 @@ void func_80104AB8(STAGE_FX *wp)
     }
 }
 
-void func_80104CCC(STAGE_FX *wp)
+void st02_jet_flame_charge(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_80104A4C(wp);
+            st02_jet_flame_charge_init(wp);
         }
-        func_80104AB8(wp);
+        st02_jet_flame_charge_main(wp);
     }
     else
     {
-        func_80104A04(wp);
+        st02_jet_flame_spark(wp);
     }
 }
 
-void func_80104D30(STAGE_FX *wp)
+void st02_jet_flame_burn_init(STAGE_FX *wp)
 {
     wp->flags_0 |= 2;
     if (Game_work.value_50 == 0x16)
@@ -2370,7 +2370,7 @@ void func_80104D30(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_80104D88(STAGE_FX *wp)
+void st02_jet_flame_burn_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -2398,19 +2398,19 @@ void func_80104D88(STAGE_FX *wp)
     wp->w_24 = D_80107AD4[wp->h_26].w;
 }
 
-void func_80104EC8(STAGE_FX *wp)
+void st02_jet_flame_burn(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_80104D30(wp);
+            st02_jet_flame_burn_init(wp);
         }
-        func_80104D88(wp);
+        st02_jet_flame_burn_main(wp);
     }
 }
 
-void func_80104F1C(STAGE_FX *wp)
+void st02_jet_flame_puff_main(STAGE_FX *wp)
 {
     sint8 frame;
 
@@ -2428,22 +2428,22 @@ void func_80104F1C(STAGE_FX *wp)
     }
 }
 
-void func_80104F9C(STAGE_FX *wp)
+void st02_jet_flame_puff(STAGE_FX *wp)
 {
     if (wp->routine_0 == 0)
     {
         wp->flags_0 |= 2;
         wp->routine_0++;
     }
-    func_80104F1C(wp);
+    st02_jet_flame_puff_main(wp);
 }
 
-void func_80104FE4(STAGE_FX *wp)
+void st02_jet_flame_blast_init(STAGE_FX *wp)
 {
     wp->routine_0++;
 }
 
-void func_80104FF8(STAGE_FX *wp)
+void st02_jet_flame_blast_main(STAGE_FX *wp)
 {
     STAGE_MATRIX m;
     STCOM_SVECTOR v;
@@ -2514,19 +2514,19 @@ void func_80104FF8(STAGE_FX *wp)
     }
 }
 
-void func_801051EC(STAGE_FX *wp)
+void st02_jet_flame_blast(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
         if (wp->routine_0 == 0)
         {
-            func_80104FE4(wp);
+            st02_jet_flame_blast_init(wp);
         }
-        func_80104FF8(wp);
+        st02_jet_flame_blast_main(wp);
     }
     else
     {
-        func_80104F9C(wp);
+        st02_jet_flame_puff(wp);
     }
 }
 
@@ -2542,11 +2542,15 @@ void func_80105258(STAGE_FX *wp)
     }
     else
     {
-        func_80104F9C(wp);
+        st02_jet_flame_puff(wp);
     }
 }
 
-void func_80105298(STAGE_FX *wp)
+// The jet flame (effect kind 6, also in ST00 and ST16): an engine flame attached to its parent
+// at an offset (st02_jet_flame_open), as the ship that takes off in ST00 (func_80104544) uses
+// two. Variants: 0 charges (sparks spiral in, st02_jet_flame_spark), 1 burns, 2 blasts (two
+// puffs, st02_jet_flame_puff), 3 only runs puffs.
+void st02_jet_flame_move(STAGE_FX *wp)
 {
     if (wp->routine_0 == 2)
     {
@@ -2554,11 +2558,11 @@ void func_80105298(STAGE_FX *wp)
     }
     else
     {
-        D_80107B04[wp->variant_3](wp);
+        st02_jet_flame_tbl[wp->variant_3](wp);
     }
 }
 
-STAGE_FX *func_801052F4(STAGE_FX *parent, sint32 x, sint32 y, sint32 z, uint8 variant)
+STAGE_FX *st02_jet_flame_open(STAGE_FX *parent, sint32 x, sint32 y, sint32 z, uint8 variant)
 {
     STAGE_FX *fx;
 

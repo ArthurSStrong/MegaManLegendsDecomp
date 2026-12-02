@@ -304,7 +304,11 @@ void func_8010B77C(ST1D_VIEW *wp)
     spark->timer_48--;
 }
 
-void func_8010B8D0(ST1D_VIEW *wp)
+// The shooter (also in ST1A, st1a_shooter_move): patrols, turning back at walls; when it sees
+// the player it attacks with one of three patterns (aimed shots, a 24-shot burst, or volleys in
+// four turning directions; st1d_shooter_fire), the odds set by variant_3 & 0xF
+// (st1d_shooter_pick_attack_tbl). Heavy hits stagger it; it dies exploding joint by joint.
+void st1d_shooter_move(ST1D_VIEW *wp)
 {
     wp->position_prev           = wp->position;
     wp->position_fixed_prev.x   = wp->position_fixed.x;
@@ -314,11 +318,11 @@ void func_8010B8D0(ST1D_VIEW *wp)
     wp->rotation_prev           = wp->rotation;
     wp->u_15C.h[1]              = 0x4210;
     wp->ext.value_8A            = rand();
-    D_80114DC0[wp->routine_0](wp);
+    st1d_shooter_tbl[wp->routine_0](wp);
     wp->ext.u_24.w[1] = 0;
 }
 
-void func_8010B988(ST1D_VIEW *wp)
+void st1d_shooter_init(ST1D_VIEW *wp)
 {
     ST1D_CTL *ctl;
     STCOM16_STUN *stun;
@@ -360,7 +364,7 @@ void func_8010B988(ST1D_VIEW *wp)
     ctl->angle_64  = (wp->rotation.y + 0x800) & 0xFFF;
 }
 
-void func_8010BAEC(ST1D_VIEW *wp)
+void st1d_shooter_main(ST1D_VIEW *wp)
 {
     ST1D_CTL *ctl;
     STCOM16_STUN *stun;
@@ -431,7 +435,7 @@ void func_8010BAEC(ST1D_VIEW *wp)
     {
         wp->routine_1 = 1;
     }
-    D_80114DCC[wp->routine_1](wp);
+    st1d_shooter_action_tbl[wp->routine_1](wp);
     EM_Char_Move(wp);
     if (wp->value_A6 & 0x40)
     {
@@ -466,12 +470,12 @@ void func_8010BAEC(ST1D_VIEW *wp)
     }
 }
 
-void func_8010BE74(STAGE_OBJ *wp)
+void st1d_shooter_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_8010BE94(ST1D_VIEW *wp)
+void st1d_shooter_patrol(ST1D_VIEW *wp)
 {
     ST1D_CTL *ctl;
     STCOM16_STUN *stun;
@@ -536,7 +540,7 @@ void func_8010BE94(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C024(ST1D_VIEW *wp)
+void st1d_shooter_turn_back(ST1D_VIEW *wp)
 {
     if (wp->rotation.y == wp->ext.value_84)
     {
@@ -553,7 +557,7 @@ void func_8010C024(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C070(ST1D_VIEW *wp)
+void st1d_shooter_attack(ST1D_VIEW *wp)
 {
     ST1D_SHOT *shot;
     shot = (ST1D_SHOT *)&wp->value_1D8;
@@ -571,7 +575,7 @@ void func_8010C070(ST1D_VIEW *wp)
         }
         if (wp->value_1D8 == 0)
         {
-            D_80114DE4[wp->variant_3 & 0xF](wp);
+            st1d_shooter_pick_attack_tbl[wp->variant_3 & 0xF](wp);
             if (wp->routine_3 == 1)
             {
                 if (wp->value_A6 & 1)
@@ -584,7 +588,7 @@ void func_8010C070(ST1D_VIEW *wp)
                     {
                         if (wp->value_1DC == 0)
                         {
-                            func_8010C9AC(wp, 0);
+                            st1d_shooter_fire(wp, 0);
                             wp->value_1DC = 4 - (wp->variant_3 & 0xF);
                         }
                         else
@@ -625,7 +629,7 @@ void func_8010C070(ST1D_VIEW *wp)
                     {
                         if (shot->delay_4 == 0)
                         {
-                            func_8010C9AC(wp, 1);
+                            st1d_shooter_fire(wp, 1);
                             shot->delay_4 = 3;
                         }
                         else
@@ -686,16 +690,16 @@ void func_8010C070(ST1D_VIEW *wp)
                             if (shot->delay_4 == 0)
                             {
                                 Sound_call2(0x1C2, &wp->position);
-                                func_8010C9AC(wp, 2);
+                                st1d_shooter_fire(wp, 2);
                                 shot->count_2--;
                                 shot->index_6++;
-                                func_8010C9AC(wp, 2);
+                                st1d_shooter_fire(wp, 2);
                                 shot->count_2--;
                                 shot->index_6++;
-                                func_8010C9AC(wp, 2);
+                                st1d_shooter_fire(wp, 2);
                                 shot->count_2--;
                                 shot->index_6++;
-                                func_8010C9AC(wp, 2);
+                                st1d_shooter_fire(wp, 2);
                                 shot->delay_4 = 0x1E;
                                 shot->index_6++;
                                 shot->count_2--;
@@ -749,7 +753,7 @@ void func_8010C070(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C55C(ST1D_VIEW *wp)
+void st1d_shooter_pick_attack_0(ST1D_VIEW *wp)
 {
     uint32 n;
 
@@ -782,7 +786,7 @@ void func_8010C55C(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C5EC(ST1D_VIEW *wp)
+void st1d_shooter_pick_attack_1(ST1D_VIEW *wp)
 {
     uint32 n;
 
@@ -815,7 +819,7 @@ void func_8010C5EC(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C684(ST1D_VIEW *wp)
+void st1d_shooter_pick_attack_2(ST1D_VIEW *wp)
 {
     uint32 n;
 
@@ -848,7 +852,7 @@ void func_8010C684(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C718(ST1D_VIEW *wp)
+void st1d_shooter_face(ST1D_VIEW *wp)
 {
     sint32 turn;
 
@@ -869,7 +873,7 @@ void func_8010C718(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C7B0(ST1D_VIEW *wp)
+void st1d_shooter_recover(ST1D_VIEW *wp)
 {
     if ((wp->value_A7 == -1) || (wp->routine_2 == 1))
     {
@@ -888,7 +892,7 @@ void func_8010C7B0(ST1D_VIEW *wp)
     }
 }
 
-void func_8010C84C(ST1D_VIEW *wp)
+void st1d_shooter_die(ST1D_VIEW *wp)
 {
     STCOM16_STUN *stun;
     STCOM_EFFECT *fx;
@@ -915,14 +919,14 @@ void func_8010C84C(ST1D_VIEW *wp)
         }
         else
         {
-            joint = D_80114DF0[wp->value_1DD].joint_0;
+            joint = st1d_shooter_die_tbl[wp->value_1DD].joint_0;
             fx    = Open_EFFECT_WORK();
             if (fx != NULL)
             {
                 fx->flags_0           = 5;
                 fx->kind_2            = 0x80;
                 fx->variant_3         = 0x40;
-                fx->value_D           = D_80114DF0[wp->value_1DD].look_1;
+                fx->value_D           = st1d_shooter_die_tbl[wp->value_1DD].look_1;
                 fx->sprite.position.x = wp->vec_180[joint].x;
                 fx->sprite.position.y = wp->vec_180[joint].y;
                 fx->sprite.position.z = wp->vec_180[joint].z;
@@ -938,7 +942,7 @@ void func_8010C84C(ST1D_VIEW *wp)
 }
 
 // Fires a shot (kind 0: aimed with a spread, 1: straight back, 2: one of 16 directions).
-void func_8010C9AC(ST1D_VIEW *wp, uint8 kind)
+void st1d_shooter_fire(ST1D_VIEW *wp, uint8 kind)
 {
     ST1D_CTL *ctl;
     ST1D_SHOT *shot;
@@ -1134,7 +1138,7 @@ void func_8010D084(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010D0A4(STCOM16_WORK *wp)
+void st1d_stcom16_move(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
     STCOM16_FADE *fade;
@@ -1150,7 +1154,7 @@ void func_8010D0A4(STCOM16_WORK *wp)
     {
         wp->flags_0 |= 2;
     }
-    D_80114E44[wp->routine_0](wp);
+    st1d_stcom16_move_tbl[wp->routine_0](wp);
     if (wp->variant_3 == 2)
     {
         if (wp->routine_0 != 0)
@@ -1179,10 +1183,10 @@ void func_8010D0A4(STCOM16_WORK *wp)
 }
 
 #ifdef __wasm32__
-void func_8010D424(STCOM16_WORK *wp);
+void st1d_stcom16_move_main(STCOM16_WORK *wp);
 #endif
 
-void func_8010D27C(STCOM16_WORK *wp)
+void st1d_stcom16_move_init(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
     func_8003354C(wp);
@@ -1232,10 +1236,10 @@ void func_8010D27C(STCOM16_WORK *wp)
     wp->accel.y     = 0x60;
     EM_Char_Set(wp, wp->anim_AC, 0);
     ctl->hit_8 = 0;
-    func_8010D424(wp);
+    st1d_stcom16_move_main(wp);
 }
 
-void func_8010D424(STCOM16_WORK *wp)
+void st1d_stcom16_move_main(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
     STCOM16_GROUND *ground;
@@ -1445,7 +1449,7 @@ void func_8010D424(STCOM16_WORK *wp)
             }
         }
     }
-    D_80114E54[wp->routine_1](wp);
+    st1d_stcom16_state_tbl[wp->routine_1](wp);
     if (wp->value_A6 & 4)
     {
         Sound_call2(0x159, &wp->position);
@@ -1507,12 +1511,12 @@ void func_8010D424(STCOM16_WORK *wp)
     }
 }
 
-void func_8010DD38(STAGE_OBJ *wp)
+void st1d_stcom16_erase(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_8010DD58(STCOM16_WORK *wp)
+void st1d_stcom16_drop_wait(STCOM16_WORK *wp)
 {
     STCOM16_FADE *fade;
 
@@ -1537,9 +1541,9 @@ void func_8010DD58(STCOM16_WORK *wp)
     }
 }
 
-void func_8010DE14(STCOM16_WORK *wp)
+void st1d_stcom16_patrol(STCOM16_WORK *wp)
 {
-    D_80114E78[wp->routine_2](wp);
+    st1d_stcom16_patrol_tbl[wp->routine_2](wp);
     if (wp->variant_3 == 2)
     {
         wp->scale.v.pad =
@@ -1562,7 +1566,7 @@ void func_8010DE14(STCOM16_WORK *wp)
     }
 }
 
-void func_8010DF00(STCOM16_WORK *wp)
+void st1d_stcom16_walk(STCOM16_WORK *wp)
 {
     if (wp->ground.hit_0 & 0xF00)
     {
@@ -1577,7 +1581,7 @@ void func_8010DF00(STCOM16_WORK *wp)
             wp->anim_AC = 13;
         }
         EM_Char_Set(wp, wp->anim_AC, 0);
-        func_8010E1DC(wp);
+        st1d_stcom16_turn_back(wp);
     }
     else
     {
@@ -1642,7 +1646,7 @@ void st1d_stcom16_look_turn(STCOM16_WORK *wp)
     wp->rotation.y &= 0xFFF;
 }
 
-void func_8010E0F0(ST1D_VIEW *wp)
+void st1d_stcom16_look_end(ST1D_VIEW *wp)
 {
     sint8 temp_v0;
 
@@ -1688,7 +1692,7 @@ void st1d_stcom16_look_wait(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E1DC(STCOM16_WORK *wp)
+void st1d_stcom16_turn_back(STCOM16_WORK *wp)
 {
     if (wp->rotation.y == wp->ctl.angle_38)
     {
@@ -1743,9 +1747,9 @@ void st1d_stcom16_chase(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E384(STCOM16_WORK *wp)
+void st1d_stcom16_charge(STCOM16_WORK *wp)
 {
-    D_80114E94[wp->routine_2](wp);
+    st1d_stcom16_charge_tbl[wp->routine_2](wp);
     if (wp->variant_3 == 2)
     {
         if (wp->ctl.timer_3F == 0)
@@ -1784,7 +1788,7 @@ void st1d_stcom16_charge_init(STCOM16_WORK *wp)
     wp->ctl.timer_3F = 1;
 }
 
-void func_8010E4E4(STCOM16_WORK *wp)
+void st1d_stcom16_charge_aim(STCOM16_WORK *wp)
 {
     wp->ctl.timer_3F = 1;
     if (wp->ctl.timer_3D != 0)
@@ -1811,7 +1815,7 @@ void func_8010E4E4(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E5AC(STCOM16_WORK *wp)
+void st1d_stcom16_charge_run(STCOM16_WORK *wp)
 {
     if (!Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &Player_work.position_fixed,
                   Player_work.rotation.y, 0x400) ||
@@ -1831,7 +1835,7 @@ void func_8010E5AC(STCOM16_WORK *wp)
             wp->ctl.timer_3D   = 20;
             wp->ground.count_7 = 0;
             wp->ground.flags_6 |= 0x80;
-            func_8010E710(wp);
+            st1d_stcom16_charge_stop(wp);
         }
     }
     else
@@ -1844,7 +1848,7 @@ void func_8010E5AC(STCOM16_WORK *wp)
             wp->ground.flags_6 |= 2;
             EM_Char_Set(wp, wp->anim_AC, 0);
             wp->ground.value_4 = Em_param_tbl[wp->kind_2]->value_C;
-            func_8010E838(wp);
+            st1d_stcom16_bite(wp);
         }
         else
         {
@@ -1853,7 +1857,7 @@ void func_8010E5AC(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E710(STCOM16_WORK *wp)
+void st1d_stcom16_charge_stop(STCOM16_WORK *wp)
 {
     if (wp->ground.hit_0 & 0xF00)
     {
@@ -1870,7 +1874,7 @@ void func_8010E710(STCOM16_WORK *wp)
             wp->anim_AC = 13;
         }
         EM_Char_Set(wp, wp->anim_AC, 0);
-        func_8010E1DC(wp);
+        st1d_stcom16_turn_back(wp);
     }
     else if (wp->ctl.timer_3D != 0)
     {
@@ -1888,7 +1892,7 @@ void func_8010E710(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E804(ST1D_VIEW *wp)
+void st1d_stcom16_charge_wait(ST1D_VIEW *wp)
 {
     sint8 temp_v0;
 
@@ -1902,7 +1906,7 @@ void func_8010E804(ST1D_VIEW *wp)
     wp->u_44.h[0] = 0x80;
 }
 
-void func_8010E838(STCOM16_WORK *wp)
+void st1d_stcom16_bite(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
     STCOM16_GROUND *ground;
@@ -1951,9 +1955,9 @@ void func_8010E838(STCOM16_WORK *wp)
     }
 }
 
-void func_8010E98C(STAGE_OBJ *wp)
+void st1d_stcom16_claw(STAGE_OBJ *wp)
 {
-    D_80114EA8[wp->routine_2](wp);
+    st1d_stcom16_claw_tbl[wp->routine_2](wp);
 }
 
 void st1d_stcom16_claw_aim(STCOM16_WORK *wp)
@@ -1972,7 +1976,7 @@ void st1d_stcom16_claw_aim(STCOM16_WORK *wp)
     }
 }
 
-void func_8010EA70(STCOM16_WORK *wp)
+void st1d_stcom16_claw_wait(STCOM16_WORK *wp)
 {
     if (wp->value_A6 == 2)
     {
@@ -2108,13 +2112,13 @@ void st1d_stcom16_notice(STCOM16_WORK *wp)
     }
 }
 
-void func_8010EE48(STCOM16_WORK *wp)
+void st1d_stcom16_jump(STCOM16_WORK *wp)
 {
     STCOM16_GROUND *ground;
     sint32 y;
 
     ground = &wp->ground;
-    D_80114EC4[wp->routine_2](wp);
+    st1d_stcom16_jump_tbl[wp->routine_2](wp);
     if (wp->variant_3 == 2)
     {
         if (wp->fade.b_2 == 0)
@@ -2176,7 +2180,7 @@ void func_8010EE48(STCOM16_WORK *wp)
     }
 }
 
-void func_8010F02C(ST1D_VIEW *wp)
+void st1d_stcom16_jump_start(ST1D_VIEW *wp)
 {
     if (wp->value_A6 == 1)
     {
@@ -2203,7 +2207,7 @@ void st1d_stcom16_jump_air(STCOM16_WORK *wp)
     }
 }
 
-void func_8010F110(ST1D_VIEW *wp)
+void st1d_stcom16_jump_land(ST1D_VIEW *wp)
 {
     if (wp->value_A7 == -1)
     {
@@ -2219,7 +2223,7 @@ void func_8010F110(ST1D_VIEW *wp)
     }
 }
 
-void func_8010F180(STCOM16_WORK *wp)
+void st1d_stcom16_knock_back(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
     STCOM16_GROUND *ground;
@@ -2336,9 +2340,9 @@ void st1d_stcom16_die(STCOM16_WORK *wp)
     wp->flags_0 &= ~2;
 }
 
-void func_8010F4DC(STCOM16_WORK *wp)
+void st1d_stcom16_vanish(STCOM16_WORK *wp)
 {
-    D_80114ED0[wp->routine_2](wp);
+    st1d_stcom16_vanish_tbl[wp->routine_2](wp);
     if (wp->ctl.timer_3F == 0)
     {
         wp->scale.v.pad =
@@ -2403,7 +2407,7 @@ void st1d_stcom16_vanish_turn(STCOM16_WORK *wp)
     wp->fade.b_2     = 16;
 }
 
-void func_8010F6D0(ST1D_VIEW *wp)
+void st1d_stcom16_vanish_run_start(ST1D_VIEW *wp)
 {
     wp->value_AC = 2;
     EM_Char_Set(wp, 2, 0);
@@ -2416,7 +2420,7 @@ void func_8010F6D0(ST1D_VIEW *wp)
     wp->u_64.b[2]          = 0x10;
 }
 
-void func_8010F738(STCOM16_WORK *wp)
+void st1d_stcom16_vanish_run(STCOM16_WORK *wp)
 {
     STCOM16_CTL *ctl;
 
@@ -2442,7 +2446,7 @@ void func_8010F738(STCOM16_WORK *wp)
     }
 }
 
-void func_8010F7F0(STCOM16_WORK *wp)
+void st1d_stcom16_vanish_turn_back(STCOM16_WORK *wp)
 {
     if (wp->rotation.y == wp->ctl.angle_38)
     {

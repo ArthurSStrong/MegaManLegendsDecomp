@@ -373,11 +373,11 @@ void func_80117784(STAGE_OBJ *wp);
 extern STAGE_REC D_8012B990[];
 void func_801023D0(uint8 index);
 
-void func_80101A38(void);
+void st06_stcom36_script_run_1a38(void);
 
 void func_80120A0C(STAGE_OBJ *wp);
 
-void func_80102124(void);
+void st06_stcom36_script_run_2124(void);
 
 void func_8010313C(STAGE_OBJ *wp);
 
@@ -497,9 +497,9 @@ void func_8010EDEC(STAGE_OBJ *wp);
 
 void func_80113310(STAGE_OBJ *wp);
 
-void func_801168E0(STAGE_OBJ *wp);
+void st06_actor_anim_d(STAGE_OBJ *wp);
 
-void func_80116A40(STAGE_OBJ *wp);
+void st06_actor_anim_f(STAGE_OBJ *wp);
 
 extern uint32 D_801228A4;
 void func_80102238(void);
@@ -991,10 +991,10 @@ void func_8010DD0C(STAGE_OBJ *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 extern STCOM_FIXED_VECTOR D_8012BA60;
-sint32 func_80112A60(ST06_ACTOR *wp);
+sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp);
 
 extern STCOM_FIXED_VECTOR D_8012BA20;
-sint32 func_8010D8A4(ST06_ACTOR *wp);
+sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp);
 
 void func_801138A0(ST06_ACTOR *wp);
 void func_8010BF78(ST06_ACTOR *wp);

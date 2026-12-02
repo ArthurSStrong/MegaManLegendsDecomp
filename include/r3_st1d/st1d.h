@@ -62,14 +62,14 @@ typedef struct
     sint8 timer_48;          // 48
 } ST1D_SPARK2;
 
-// A spark of a stunned object (D_80114DF0, by stun.timer_5): the joint and the look.
+// A spark of a stunned object (st1d_shooter_die_tbl, by stun.timer_5): the joint and the look.
 typedef struct
 {
     uint8 joint_0;
     uint8 look_1;
 } ST1D_STUN_SPARK;
 
-// The control block at +0x348 of the turning enemy (func_8010B988; the view's ext from +0x20).
+// The control block at +0x348 of the turning enemy (st1d_shooter_init; the view's ext from +0x20).
 typedef struct
 {
     STCOM_SVECTOR pos_0;  // 348
@@ -214,7 +214,7 @@ typedef struct
 // An owner's bone matrix (retail adds the index to the base before the field offset).
 #define ST1D_BONE_MATRIX(owner, i) ((STCOM_MATRIX *)((uint8 *)(owner) + ((i) << 5) + 0x208))
 
-// The timers at +0x1D8 of the turning enemy (func_8010C070; STCOM16_STUN's place in stcom16).
+// The timers at +0x1D8 of the turning enemy (st1d_shooter_attack; STCOM16_STUN's place in stcom16).
 typedef struct
 {
     sint16 timer_0; // 1D8
@@ -224,7 +224,7 @@ typedef struct
     uint8 index_6;  // 1DE: the next shot's direction (0..15)
 } ST1D_SHOT;
 
-// The 0x10C-byte shot func_8010C9AC fires (Open_SHL_WORK).
+// The 0x10C-byte shot st1d_shooter_fire fires (Open_SHL_WORK).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -240,8 +240,8 @@ typedef struct
     uint8 reserved2C[0xE0];            // 2C
 } ST1D_SHOT_OBJ;
 
-// An object func_80107AF0 spawns: copied into a new 0x3C0 slot (D_80113FC0, by the spawner's
-// value_C).
+// The gunner st1d_gunner_base_init spawns: copied into a new 0x3C0 slot (D_80113FC0, by the
+// base's value_C).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -428,13 +428,13 @@ extern STAGE_OBJ_FUNC D_80114A80[];
 extern STAGE_OBJ_FUNC D_80115584[];
 extern STAGE_OBJ_FUNC D_8011558C[];
 extern STAGE_OBJ_FUNC D_80114D68[];
-extern STAGE_OBJ_FUNC D_80114EA8[];
-extern STCOM16_FUNC D_80114E44[]; // routine_0 handlers (func_8010D0A4)
-extern STCOM16_FUNC D_80114E78[]; // routine_2 handlers (func_8010DE14)
-extern STCOM16_FUNC D_80114E94[]; // routine_2 handlers (func_8010E384)
+extern STAGE_OBJ_FUNC st1d_stcom16_claw_tbl[];
+extern STCOM16_FUNC st1d_stcom16_move_tbl[]; // routine_0 handlers (st1d_stcom16_move)
+extern STCOM16_FUNC st1d_stcom16_patrol_tbl[]; // routine_2 handlers (st1d_stcom16_patrol)
+extern STCOM16_FUNC st1d_stcom16_charge_tbl[]; // routine_2 handlers (st1d_stcom16_charge)
 extern STCOM16_KIND **Em_param_tbl;
-extern STCOM16_FUNC D_80114EC4[]; // routine_2 handlers (func_8010EE48)
-extern STCOM16_FUNC D_80114ED0[]; // routine_2 handlers (func_8010F4DC)
+extern STCOM16_FUNC st1d_stcom16_jump_tbl[]; // routine_2 handlers (st1d_stcom16_jump)
+extern STCOM16_FUNC st1d_stcom16_vanish_tbl[]; // routine_2 handlers (st1d_stcom16_vanish)
 extern ST1D_SPAWN_REC D_80113FC0[];
 extern void *D_80114474[];
 extern void *D_80114798[];
@@ -450,27 +450,27 @@ extern STAGE_SLOT_FUNC D_80114AA8[];
 extern uint16 D_80114AB4[];
 extern uint16 D_80114AB6[];
 extern ST1D_SPARK_POINT D_80114B50[];
-extern STAGE_SLOT_FUNC D_80114BB4[];
+extern STAGE_SLOT_FUNC st1d_gunner_action_tbl[];
 extern uint8 D_80114BEC[];
-extern uint8 D_80114BFC[];
+extern uint8 st1d_gunner_attack_rate_tbl[];
 extern STCOM_SVECTOR D_80114C00;
-extern STAGE_SLOT_FUNC D_80114C7C[];
-extern STAGE_SLOT_FUNC D_80114C88[];
+extern STAGE_SLOT_FUNC st1d_gunner_base_tbl[];
+extern STAGE_SLOT_FUNC st1d_gunner_base_action_tbl[];
 extern uint8 D_80114C94[];
-extern sint16 D_80114CA0[];
+extern sint16 st1d_gunner_base_fx_ofs_tbl[];
 extern ST1D_ARM_FUNC D_80114D50[];
 extern ST1D_ARM_FUNC D_80114D5C[];
 extern ST1D_SPARK_POINT D_80114D70[];
-extern STAGE_SLOT_FUNC D_80114DC0[];
-extern STAGE_SLOT_FUNC D_80114DCC[];
-extern STAGE_SLOT_FUNC D_80114DE4[];
-extern ST1D_STUN_SPARK D_80114DF0[];
+extern STAGE_SLOT_FUNC st1d_shooter_tbl[];
+extern STAGE_SLOT_FUNC st1d_shooter_action_tbl[];
+extern STAGE_SLOT_FUNC st1d_shooter_pick_attack_tbl[];
+extern ST1D_STUN_SPARK st1d_shooter_die_tbl[];
 extern uint8 D_80114DF1[];
 extern uint16 D_80114E00[];
 extern uint8 D_80114E20[];
 extern STAGE_SLOT_FUNC D_80114E2C[];
 extern uint8 D_80114E38[];
-extern STAGE_SLOT_FUNC D_80114E54[];
+extern STAGE_SLOT_FUNC st1d_stcom16_state_tbl[];
 extern STAGE_PANEL_ROOM D_80114FD0[];
 extern STAGE_PANEL_OFFSET D_80114FF0[];
 extern STAGE_SLOT_FUNC D_80115000[];
@@ -504,10 +504,10 @@ void func_80112B54(STAGE_OBJ *wp);
 void func_80112B90(STAGE_OBJ *wp);
 void func_8010B5B4(STAGE_OBJ *wp);
 void func_8010B6BC(STAGE_OBJ *wp);
-void func_8010BE74(STAGE_OBJ *wp);
+void st1d_shooter_close(STAGE_OBJ *wp);
 void func_8010D084(STAGE_OBJ *wp);
-void func_8010DD38(STAGE_OBJ *wp);
-void func_8010E98C(STAGE_OBJ *wp);
+void st1d_stcom16_erase(STAGE_OBJ *wp);
+void st1d_stcom16_claw(STAGE_OBJ *wp);
 void st1d_stcom16_ground_check(STCOM16_WORK *wp);
 sint32 Scr_height_check(void *wp);
 void st1d_stcom16_look_turn(STCOM16_WORK *wp);
@@ -520,48 +520,48 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
 #else
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
-// Obj_item_drop as func_8010C84C calls it: with two arguments (retail leaves a2 unset).
+// Obj_item_drop as st1d_shooter_die calls it: with two arguments (retail leaves a2 unset).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
 void func_8010B75C(STAGE_OBJ *wp);
 void func_80111BA8(STAGE_OBJ *wp);
 void func_80102B08(STAGE_OBJ *wp);
 void func_8010B6F8(STAGE_OBJ *wp);
-void func_80103FB4(ST1D_VIEW *wp);
-void func_8010E804(ST1D_VIEW *wp);
-void func_80103870(ST1D_VIEW *wp);
-void func_80107FE4(ST1D_VIEW *wp);
-void func_8010F02C(ST1D_VIEW *wp);
-void func_8010E0F0(ST1D_VIEW *wp);
-void func_8010F6D0(ST1D_VIEW *wp);
-void func_8010F110(ST1D_VIEW *wp);
+void st1d_gunner_stand(ST1D_VIEW *wp);
+void st1d_stcom16_charge_wait(ST1D_VIEW *wp);
+void st1d_gunner_close(ST1D_VIEW *wp);
+void st1d_gunner_base_spin(ST1D_VIEW *wp);
+void st1d_stcom16_jump_start(ST1D_VIEW *wp);
+void st1d_stcom16_look_end(ST1D_VIEW *wp);
+void st1d_stcom16_vanish_run_start(ST1D_VIEW *wp);
+void st1d_stcom16_jump_land(ST1D_VIEW *wp);
 void func_8010CD64(STAGE_OBJ *wp);
 void func_801029F4(ST1D_VIEW *wp);
-void func_8010C7B0(ST1D_VIEW *wp);
-sint32 func_801083E4(ST1D_VIEW *wp);
-void func_80107EB8(ST1D_VIEW *wp);
+void st1d_shooter_recover(ST1D_VIEW *wp);
+sint32 st1d_gunner_base_damage(ST1D_VIEW *wp);
+void st1d_gunner_base_main(ST1D_VIEW *wp);
 void func_80102E10(ST1D_VIEW *wp);
 void func_80102EC0(ST1D_VIEW *wp);
 void func_80102D5C(ST1D_VIEW *wp);
-void func_8010B8D0(ST1D_VIEW *wp);
+void st1d_shooter_move(ST1D_VIEW *wp);
 void func_801113A4(void);
 // Open_WORK_50_index is declared in stage_common/stage.h.
-void func_8010E1DC(STCOM16_WORK *wp);
-void func_8010E710(STCOM16_WORK *wp);
-void func_8010E838(STCOM16_WORK *wp);
-void func_8010DD58(STCOM16_WORK *wp);
-void func_8010F738(STCOM16_WORK *wp);
-void func_80107F58(ST1D_VIEW *wp);
+void st1d_stcom16_turn_back(STCOM16_WORK *wp);
+void st1d_stcom16_charge_stop(STCOM16_WORK *wp);
+void st1d_stcom16_bite(STCOM16_WORK *wp);
+void st1d_stcom16_drop_wait(STCOM16_WORK *wp);
+void st1d_stcom16_vanish_run(STCOM16_WORK *wp);
+void st1d_gunner_base_close(ST1D_VIEW *wp);
 
-void func_801038B0(ST1D_VIEW *wp);
-void func_801040F8(ST1D_VIEW *wp);
-sint32 func_801052A0(ST1D_VIEW *wp);
+void st1d_gunner_wait(ST1D_VIEW *wp);
+void st1d_gunner_turn_around(ST1D_VIEW *wp);
+sint32 st1d_gunner_pick_attack(ST1D_VIEW *wp);
 
 void Obj_item_drop_n(void *wp, STCOM_SVECTOR *pos, sint32 arg2);
-void func_801036B0(ST1D_VIEW *wp);
+void st1d_gunner_spin_main(ST1D_VIEW *wp);
 
-void func_80103FD8(ST1D_VIEW *wp);
+void st1d_gunner_turn(ST1D_VIEW *wp);
 
-void func_80104B20(ST1D_VIEW *wp);
+void st1d_gunner_back_off(ST1D_VIEW *wp);
 
 // A ROCK_NEO record per object kind (Em_param_tbl), past stcom16's fields.
 typedef struct
@@ -572,25 +572,25 @@ typedef struct
 
 STAGE_OBJ *Obj_id_work(sint32 id);
 
-extern STAGE_SLOT_FUNC D_80114BA0[];
+extern STAGE_SLOT_FUNC st1d_gunner_tbl[];
 extern STCOM_SVECTOR D_8011A698[1];
 extern STCOM_FIXED_VECTOR D_8011A6A0;
-extern sint16 D_80114BF8[];
-void func_80102F24(ST1D_VIEW *wp);
+extern sint16 st1d_gunner_fx_ofs_tbl[];
+void st1d_gunner_move(ST1D_VIEW *wp);
 
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
-void func_80103920(ST1D_VIEW *wp);
+void st1d_gunner_walk(ST1D_VIEW *wp);
 
 sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
                          STCOM_FIXED_VECTOR *target, sint32 target_rot, sint32 target_range);
-void func_80103D6C(ST1D_VIEW *wp);
+void st1d_gunner_run(ST1D_VIEW *wp);
 
-void func_80105060(ST1D_VIEW *wp);
+void st1d_gunner_dash(ST1D_VIEW *wp);
 
-sint32 func_80105318(ST1D_VIEW *wp);
+sint32 st1d_gunner_damage(ST1D_VIEW *wp);
 
-void func_8010802C(ST1D_VIEW *wp);
+void st1d_gunner_base_fire(ST1D_VIEW *wp);
 
 void func_80100554(STAGE_ROOM_WORK *wp);
 void func_801005E4(STAGE_ROOM_WORK *wp);
@@ -604,7 +604,7 @@ void func_80111D78(void);
 extern STCOM16_KIND **Work_5A4_param_tbl; // a second record per kind
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 void func_80017684(void *src, void *dst, sint32 count);
-void func_8010C9AC(ST1D_VIEW *wp, uint8 kind);
+void st1d_shooter_fire(ST1D_VIEW *wp, uint8 kind);
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 void Obj_arc_vel_set(void *shot, void *target, sint32 speed, sint32 arg3, sint32 arg4);
 void Sce_no_advance(void);

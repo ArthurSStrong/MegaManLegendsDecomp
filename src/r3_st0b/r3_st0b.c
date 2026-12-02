@@ -207,7 +207,7 @@ void func_80100844(STAGE_ROOM *wp)
             }
             break;
     }
-    func_80101110(D_80119D04, D_80119D04, D_80119D04, 2);
+    st0b_screen_tile_draw_1110(D_80119D04, D_80119D04, D_80119D04, 2);
     if (Sce_skip_check() != 0)
     {
         wp->reserved09[1] |= 1;
@@ -286,7 +286,7 @@ void func_80100C34(STAGE_ROOM *wp)
     STAGE_OBJ *child;
     if (D_80119D04 != 0)
     {
-        func_80101110(D_80119D04, D_80119D04, D_80119D04, 2);
+        st0b_screen_tile_draw_1110(D_80119D04, D_80119D04, D_80119D04, 2);
         D_80119D04--;
     }
     if (wp->frame_10 == 0x64)
@@ -489,7 +489,7 @@ void func_80101070(sint32 arg0, uint8 arg1)
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
-void func_80101110(uint8 r, uint8 g, uint8 b, uint16 abr)
+void st0b_screen_tile_draw_1110(uint8 r, uint8 g, uint8 b, uint16 abr)
 {
     ST0B_TILE *tile;
     DR_MODE *mode;
@@ -683,7 +683,7 @@ void func_801016A4(STAGE_ROOM *wp)
     }
     if (wp->routine_7 != 0)
     {
-        func_80101E90(0x80, 0x80, 0x80, 2);
+        st0b_screen_tile_draw_1e90(0x80, 0x80, 0x80, 2);
     }
 }
 
@@ -955,7 +955,7 @@ void st0b_entry_set(uint8 arg0)
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
-void func_80101E90(uint8 r, uint8 g, uint8 b, uint16 abr)
+void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr)
 {
     ST0B_TILE *tile;
     DR_MODE *mode;

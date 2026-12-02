@@ -1,7 +1,12 @@
 #include "common.h"
 #include "st13.h"
 
-void func_80111814(STAGE_STCOM15_WORK_4E0 *wp)
+// The bomb thrower (also in ST00, st00_bomb_thrower_move): looks around and wanders; chasing,
+// it throws bombs (SHL kind 6, stcom06) in random directions. It works between two heights,
+// the ground (Scr_ground_check) and the floor below it (Scr_height_check): it sinks to the floor
+// when the player comes close or hits it, waits there hidden (routine 0), and rises or hops
+// back out. Outside its zone (D_80118618) it walks back (st13_bomb_thrower_return).
+void st13_bomb_thrower_move(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     wp->anim_prev_AD        = wp->anim_AC;
@@ -10,7 +15,7 @@ void func_80111814(STAGE_STCOM15_WORK_4E0 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_801185D0[wp->routine_0](wp);
+    st13_bomb_thrower_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -35,7 +40,7 @@ void func_80111814(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_801119CC(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_init(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint16 ground;
     sint16 floor;
@@ -86,7 +91,7 @@ void func_801119CC(STAGE_STCOM15_WORK_4E0 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80111B50(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_main(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -104,7 +109,7 @@ void func_80111B50(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if ((ctl->flags_0 & 2) && ((wp->variant_3 & 0x80) || Sce_flag_test(ctl->u_3C.flag)))
     {
-        func_801134E4(wp);
+        st13_bomb_thrower_damage(wp);
     }
     if (Game_work.value_50 == 0)
     {
@@ -117,7 +122,7 @@ void func_80111B50(STAGE_STCOM15_WORK_4E0 *wp)
             ctl->flags_0 |= 0x40;
         }
     }
-    D_801185DC[wp->routine_1](wp);
+    st13_bomb_thrower_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -178,7 +183,7 @@ void func_80111B50(STAGE_STCOM15_WORK_4E0 *wp)
                 }
                 else
                 {
-                    func_8011341C(wp);
+                    st13_bomb_thrower_pick_move(wp);
                 }
                 break;
         }
@@ -199,12 +204,12 @@ void func_80111B50(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111E70(STAGE_OBJ *wp)
+void st13_bomb_thrower_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }
 
-void func_80111E90(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_hide(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     ctl = &wp->ctl;
@@ -238,7 +243,7 @@ void func_80111E90(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80111F88(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_look(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 shift;
@@ -286,7 +291,7 @@ void func_80111F88(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112180(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_wander(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -331,7 +336,7 @@ void func_80112180(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112348(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_chase(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -414,7 +419,7 @@ void func_80112348(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112638(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_sink(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 prev;
@@ -486,7 +491,7 @@ void func_80112638(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112850(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_rise(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint32 y;
     STAGE_STCOM15_CTL *ctl;
@@ -553,7 +558,7 @@ void func_80112850(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112A54(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_hit(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     ctl = &wp->ctl;
@@ -596,7 +601,7 @@ void func_80112A54(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112B64(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_hit_sink(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 prev;
@@ -674,7 +679,7 @@ void func_80112B64(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112D7C(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_hit_bounce(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     uint16 ground;
@@ -746,7 +751,7 @@ void func_80112D7C(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_80112F78(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_turn(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -775,7 +780,7 @@ void func_80112F78(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_8011305C(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_hop(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -822,7 +827,7 @@ void func_8011305C(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-void func_801131F8(STAGE_STCOM15_WORK_4E0 *wp)
+void st13_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 dx;
@@ -873,12 +878,12 @@ void func_801131F8(STAGE_STCOM15_WORK_4E0 *wp)
     }
 }
 
-sint32 func_8011341C(STAGE_STCOM15_WORK_4E0 *wp)
+sint32 st13_bomb_thrower_pick_move(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint16 sum;
     sint16 i;
     uint8 *chance;
-    chance = D_80118628;
+    chance = st13_bomb_thrower_move_rate_tbl;
     sum    = 0;
     for (i = 0; i < 4; i++, chance++)
     {
@@ -907,7 +912,7 @@ sint32 func_8011341C(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-sint32 func_801134E4(STAGE_STCOM15_WORK_4E0 *wp)
+sint32 st13_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;

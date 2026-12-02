@@ -64,8 +64,8 @@ void stcom04_bird(STCOM04_WORK *wp)
         case 0:
             stcom04_work_init(wp);
             EM_Char_Set(wp, 1, 0);
-            stcom04_func_08B8(wp, 0);
-            stcom04_func_0898(wp, 1);
+            stcom04_wings_show(wp, 0);
+            stcom04_legs_show(wp, 1);
             wp->routine_0 = 1;
             break;
         case 1:
@@ -123,8 +123,8 @@ void stcom04_bird(STCOM04_WORK *wp)
             {
                 Sound_call2(0x109, &wp->position);
                 EM_Char_Set(wp, 4, 0);
-                stcom04_func_08B8(wp, 1);
-                stcom04_func_0898(wp, 1);
+                stcom04_wings_show(wp, 1);
+                stcom04_legs_show(wp, 1);
                 wp->velocity.y = -0x100;
                 wp->value_74   = 1;
                 wp->routine_0++;
@@ -148,8 +148,8 @@ void stcom04_bird(STCOM04_WORK *wp)
             if (wp->state_A7 < 0)
             {
                 EM_Char_Set(wp, 3, 0);
-                stcom04_func_08B8(wp, 1);
-                stcom04_func_0898(wp, 0);
+                stcom04_wings_show(wp, 1);
+                stcom04_legs_show(wp, 0);
                 wp->routine_0++;
             }
             else
@@ -299,20 +299,22 @@ void stcom04_player_check(STCOM04_WORK *wp)
         {
             wp->routine_0 = 3;
             EM_Char_Set(wp, 2, 0);
-            stcom04_func_08B8(wp, 0);
-            stcom04_func_0898(wp, 1);
+            stcom04_wings_show(wp, 0);
+            stcom04_legs_show(wp, 1);
         }
     }
     else if (wp->routine_0 != 1 && wp->routine_0 != 2)
     {
         wp->routine_0 = 1;
         EM_Char_Set(wp, 1, 0);
-        stcom04_func_08B8(wp, 0);
-        stcom04_func_0898(wp, 1);
+        stcom04_wings_show(wp, 0);
+        stcom04_legs_show(wp, 1);
     }
 }
 
-void stcom04_func_0898(STCOM04_WORK *wp, uint8 on)
+// Shows (on) or hides one model part: shown on the ground and at take-off, hidden in flight
+// (the legs, by that use; the wings are stcom04_wings_show's two parts).
+void stcom04_legs_show(STCOM04_WORK *wp, uint8 on)
 {
     if (on)
     {
@@ -324,7 +326,7 @@ void stcom04_func_0898(STCOM04_WORK *wp, uint8 on)
     }
 }
 
-void stcom04_func_08B8(STCOM04_WORK *wp, uint8 on)
+void stcom04_wings_show(STCOM04_WORK *wp, uint8 on)
 {
     if (on)
     {
@@ -406,8 +408,8 @@ void stcom04_flee_init(STCOM04_WORK *wp)
 {
     stcom04_work_init(wp);
     EM_Char_Set(wp, 3, rand() & 3);
-    stcom04_func_08B8(wp, 1);
-    stcom04_func_0898(wp, 0);
+    stcom04_wings_show(wp, 1);
+    stcom04_legs_show(wp, 0);
     wp->velocity.y = -0x10;
     wp->value_74   = 1;
     wp->position.y -= 0x50;

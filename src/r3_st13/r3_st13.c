@@ -150,7 +150,7 @@ void func_80100800(void)
 {
 }
 
-void func_80100808(STAGE_ROOM *wp)
+void st13_room_list_open(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -265,12 +265,16 @@ void func_801009C8(void)
     }
 }
 
-void func_80100B70(STAGE_OBJ *wp)
+// The spark thrower (also in ST1A, st1a_spark_thrower_move; a 0x5A4 slot laid out like
+// stcom27's): sleeps until hit or woken, then walks and chases the player; close up it throws a
+// spark (SHL kind 5, st13_spark_shot_move) or lunges and spins; heavy hits knock it flying.
+// Actions in st13_spark_thrower_action_tbl.
+void st13_spark_thrower_move(STAGE_OBJ *wp)
 {
-    D_80117500[wp->routine_0](wp);
+    st13_spark_thrower_tbl[wp->routine_0](wp);
 }
 
-void func_80100BAC(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_init(ST13_STCOM27_WORK *wp)
 {
     wp->scale.v.x   = 0x200;
     wp->scale.v.y   = 0x200;
@@ -303,7 +307,7 @@ void func_80100BAC(ST13_STCOM27_WORK *wp)
     wp->routine_3 = 0;
 }
 
-void func_80100CA0(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_main(ST13_STCOM27_WORK *wp)
 {
     ST13_STCOM27_CTL *ctl;
 
@@ -314,7 +318,7 @@ void func_80100CA0(ST13_STCOM27_WORK *wp)
     wp->scale.v.pad         = 0x4210;
     wp->anim_prev_AD        = wp->anim_AC;
     wp->jump_prev_75        = wp->jump_74;
-    func_80100DDC(wp);
+    st13_spark_thrower_damage(wp);
     if (wp->value_C == 0)
     {
         ctl->sees_10 = 1;
@@ -323,11 +327,11 @@ void func_80100CA0(ST13_STCOM27_WORK *wp)
     {
         ctl->sees_10 = Search_Player(ctl->track_0, wp);
     }
-    D_80117518[wp->routine_1](wp);
+    st13_spark_thrower_action_tbl[wp->routine_1](wp);
     if (wp->routine_0 != 2)
     {
-        func_8010103C(wp);
-        func_80100FA4(wp);
+        st13_spark_thrower_ground_check(wp);
+        st13_spark_thrower_hit_set(wp);
         if (wp->flags_0 & 2)
         {
             Model_Shadow_Trans(wp, 0x118, 0x200, 0);
@@ -335,7 +339,7 @@ void func_80100CA0(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_80100DDC(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_damage(ST13_STCOM27_WORK *wp)
 {
     ST13_STCOM27_CTL *ctl;
     sint32 damage;
@@ -398,7 +402,7 @@ void func_80100DDC(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_80100FA4(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_hit_set(ST13_STCOM27_WORK *wp)
 {
     if (wp->value_D != 0)
     {
@@ -410,7 +414,7 @@ void func_80100FA4(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_8010103C(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_ground_check(ST13_STCOM27_WORK *wp)
 {
     ST13_STCOM27_CTL *ctl;
     sint32 ground;
@@ -441,17 +445,17 @@ void func_8010103C(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_80101134(STAGE_OBJ *wp)
+void st13_spark_thrower_sleep(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
-        func_80101174(wp);
+        st13_spark_thrower_sleep_wait(wp);
         return;
     }
-    func_801011FC(wp);
+    st13_spark_thrower_wake(wp);
 }
 
-void func_80101174(ST13_VIEW *wp)
+void st13_spark_thrower_sleep_wait(ST13_VIEW *wp)
 {
     sint32 change;
 
@@ -475,11 +479,11 @@ void func_80101174(ST13_VIEW *wp)
     }
 }
 
-void func_801011FC(ST13_OBJ *wp)
+void st13_spark_thrower_wake(ST13_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
-        func_80101BD8(wp);
+        st13_spark_thrower_chase_reset(wp);
     }
     else
     {
@@ -487,17 +491,17 @@ void func_801011FC(ST13_OBJ *wp)
     }
 }
 
-void func_8010123C(STAGE_OBJ *wp)
+void st13_spark_thrower_chase(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
-        func_8010127C(wp);
+        st13_spark_thrower_chase_start(wp);
         return;
     }
-    func_801012E8(wp);
+    st13_spark_thrower_chase_main(wp);
 }
 
-void func_8010127C(STAGE_OBJ *wp)
+void st13_spark_thrower_chase_start(STAGE_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
@@ -510,7 +514,7 @@ void func_8010127C(STAGE_OBJ *wp)
                 (sint16)wp->value_48.words.fraction);
 }
 
-void func_801012E8(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_chase_main(ST13_STCOM27_WORK *wp)
 {
     STCOM_PL_WORK *pl;
     ST13_STCOM27_CTL *ctl;
@@ -542,11 +546,11 @@ void func_801012E8(ST13_STCOM27_WORK *wp)
     {
         if ((rand() & 0xF) < 7)
         {
-            func_80101C4C((STAGE_OBJ *)wp);
+            st13_spark_thrower_shoot_set((STAGE_OBJ *)wp);
         }
         else
         {
-            func_80101C94((ST13_VIEW *)wp);
+            st13_spark_thrower_lunge_set((ST13_VIEW *)wp);
         }
         return;
     }
@@ -554,7 +558,7 @@ void func_801012E8(ST13_STCOM27_WORK *wp)
     {
         if (ctl->sees_10 == 0)
         {
-            func_80101BF8((ST13_OBJ *)wp);
+            st13_spark_thrower_walk_set((ST13_OBJ *)wp);
             Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
             return;
         }
@@ -567,15 +571,15 @@ void func_801012E8(ST13_STCOM27_WORK *wp)
     }
     if (turn <= 0x10)
     {
-        func_80101B28((STAGE_OBJ *)wp, 2);
+        st13_spark_thrower_anim_set((STAGE_OBJ *)wp, 2);
     }
     else if (wp->rotation.y > wp->rotation_prev.y)
     {
-        func_80101B28((STAGE_OBJ *)wp, 7);
+        st13_spark_thrower_anim_set((STAGE_OBJ *)wp, 7);
     }
     else
     {
-        func_80101B28((STAGE_OBJ *)wp, 8);
+        st13_spark_thrower_anim_set((STAGE_OBJ *)wp, 8);
     }
     Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
     if (wp->value_A4 == 2)
@@ -584,7 +588,7 @@ void func_801012E8(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_8010150C(STAGE_OBJ *wp)
+void st13_spark_thrower_walk(STAGE_OBJ *wp)
 {
     sint32 step;
     wp->rotation.y =
@@ -593,10 +597,10 @@ void func_8010150C(STAGE_OBJ *wp)
     {
         if (rand() & 1)
         {
-            func_80101C4C(wp);
+            st13_spark_thrower_shoot_set(wp);
             return;
         }
-        func_80101BD8((ST13_OBJ *)wp);
+        st13_spark_thrower_chase_reset((ST13_OBJ *)wp);
         Obj_pos_set(wp, wp->value_44.half[0], wp->value_44.half[1], wp->value_48.half[0]);
         return;
     }
@@ -618,16 +622,16 @@ void func_8010160C(void)
 }
 
 #ifdef __wasm32__
-void func_80101704(ST13_ACTOR *wp);
+void st13_spark_thrower_shoot_aim(ST13_ACTOR *wp);
 #endif
 
-void func_80101614(ST13_ACTOR *wp)
+void st13_spark_thrower_shoot(ST13_ACTOR *wp)
 {
     STAGE_10C *obj;
     switch (wp->routine_2)
     {
         case 0:
-            func_80101704(wp);
+            st13_spark_thrower_shoot_aim(wp);
             break;
         case 1:
             obj = Open_SHL_WORK();
@@ -647,12 +651,12 @@ void func_80101614(ST13_ACTOR *wp)
             break;
         case 2:
         default:
-            func_801017DC((ST13_OBJ *)wp);
+            st13_spark_thrower_shoot_end((ST13_OBJ *)wp);
             break;
     }
 }
 
-void func_80101704(ST13_ACTOR *wp)
+void st13_spark_thrower_shoot_aim(ST13_ACTOR *wp)
 {
     wp->rotation.y =
         (wp->rotation.y + Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x80)) & 0xFFF;
@@ -678,11 +682,11 @@ void func_80101704(ST13_ACTOR *wp)
     Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
 }
 
-void func_801017DC(ST13_OBJ *wp)
+void st13_spark_thrower_shoot_end(ST13_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
-        func_80101BD8(wp);
+        st13_spark_thrower_chase_reset(wp);
     }
     else
     {
@@ -690,17 +694,17 @@ void func_801017DC(ST13_OBJ *wp)
     }
 }
 
-void func_8010181C(STAGE_OBJ *wp)
+void st13_spark_thrower_lunge(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
-        func_8010185C(wp);
+        st13_spark_thrower_lunge_run(wp);
         return;
     }
-    func_801018E4(wp);
+    st13_spark_thrower_lunge_spin(wp);
 }
 
-void func_8010185C(ST13_VIEW *wp)
+void st13_spark_thrower_lunge_run(ST13_VIEW *wp)
 {
     if (wp->u_A4.b[3] != 0)
     {
@@ -723,11 +727,11 @@ void func_8010185C(ST13_VIEW *wp)
     }
 }
 
-void func_801018E4(ST13_OBJ *wp)
+void st13_spark_thrower_lunge_spin(ST13_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
-        func_80101B84(wp);
+        st13_spark_thrower_chase_set(wp);
     }
     else
     {
@@ -736,12 +740,12 @@ void func_801018E4(ST13_OBJ *wp)
     }
 }
 
-void func_80101938(STAGE_OBJ *wp)
+void st13_spark_thrower_knock_back(STAGE_OBJ *wp)
 {
-    D_80117534[wp->routine_2](wp);
+    st13_spark_thrower_knock_tbl[wp->routine_2](wp);
 }
 
-void func_80101974(ST13_STCOM27_WORK *wp)
+void st13_spark_thrower_knock_fly(ST13_STCOM27_WORK *wp)
 {
     STCOM_EFFECT *effect;
     if (wp->jump_74 == 0)
@@ -781,7 +785,7 @@ void func_80101974(ST13_STCOM27_WORK *wp)
     }
 }
 
-void func_80101A84(STAGE_OBJ *wp)
+void st13_spark_thrower_knock_land(STAGE_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
@@ -792,12 +796,12 @@ void func_80101A84(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80101ADC(ST13_OBJ *wp)
+void st13_spark_thrower_knock_end(ST13_OBJ *wp)
 {
     if (wp->value_A7 != 0)
     {
         wp->rotation.y -= 0x400;
-        func_80101BD8(wp);
+        st13_spark_thrower_chase_reset(wp);
     }
     else
     {
@@ -805,7 +809,7 @@ void func_80101ADC(ST13_OBJ *wp)
     }
 }
 
-void func_80101B28(STAGE_OBJ *wp, sint32 anim)
+void st13_spark_thrower_anim_set(STAGE_OBJ *wp, sint32 anim)
 {
     if (wp->anim_prev_AD != anim)
     {
@@ -818,7 +822,7 @@ void func_80101B28(STAGE_OBJ *wp, sint32 anim)
     }
 }
 
-void func_80101B84(ST13_OBJ *wp)
+void st13_spark_thrower_chase_set(ST13_OBJ *wp)
 {
     EM_Char_Set(wp, 0xF, 0);
     wp->value_514        = 0x3C;
@@ -829,13 +833,13 @@ void func_80101B84(ST13_OBJ *wp)
     wp->routine_2        = 0;
 }
 
-void func_80101BD8(ST13_OBJ *wp)
+void st13_spark_thrower_chase_reset(ST13_OBJ *wp)
 {
     wp->value_516 = 0;
-    func_80101B84(wp);
+    st13_spark_thrower_chase_set(wp);
 }
 
-void func_80101BF8(ST13_OBJ *wp)
+void st13_spark_thrower_walk_set(ST13_OBJ *wp)
 {
     EM_Char_Set(wp, 1, 0);
     wp->value_514        = 0x78;
@@ -846,7 +850,7 @@ void func_80101BF8(ST13_OBJ *wp)
     wp->routine_2        = 0;
 }
 
-void func_80101C4C(STAGE_OBJ *wp)
+void st13_spark_thrower_shoot_set(STAGE_OBJ *wp)
 {
     EM_Char_Set(wp, 6, 0);
     wp->value_44.words.fraction = 0;
@@ -856,7 +860,7 @@ void func_80101C4C(STAGE_OBJ *wp)
     wp->routine_2               = 0;
 }
 
-void func_80101C94(ST13_VIEW *wp)
+void st13_spark_thrower_lunge_set(ST13_VIEW *wp)
 {
     EM_Char_Set(wp, 9, 0);
     wp->value_510  = Work_5A4_param_tbl[wp->kind_2]->value_A | 0x1000000;
@@ -869,7 +873,7 @@ void func_80101C94(ST13_VIEW *wp)
     wp->routine_2 = 0;
 }
 
-void func_80101D1C(STAGE_OBJ *wp)
+void st13_spark_thrower_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }

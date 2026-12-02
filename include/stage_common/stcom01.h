@@ -89,7 +89,7 @@ extern STCOM01_FUNC stcom01_talk_tbl[];      // ctl.routine handlers (stcom01_mo
 extern STCOM01_FUNC stcom01_talk2_tbl[];     // ctl.routine handlers (stcom01_move_talk2)
 extern STCOM01_FUNC stcom01_talk_look_tbl[]; // ctl.routine handlers (stcom01_move_talk_look)
 extern STCOM01_FUNC stcom01_talk_cam_tbl[];  // ctl.routine handlers (stcom01_move_talk_cam)
-extern STCOM01_FUNC stcom01_D_0788[];        // ctl.routine handlers (stcom01_func_257C)
+extern STCOM01_FUNC stcom01_talk_pose_tbl[]; // ctl.routine handlers (stcom01_move_talk_pose)
 extern STCOM01_PARAM3 stcom01_shadow_tbl[];  // by kind_2: Model_Shadow_Trans's arguments
 extern uint8 stcom01_speed_tbl[];            // speed by kind_2 (stcom01_speed)
 extern uint8 stcom01_stand_wait_tbl[4][16];  // random wait times (stcom01_stand_init)

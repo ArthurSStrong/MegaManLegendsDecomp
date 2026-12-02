@@ -455,9 +455,9 @@ void func_801058F8(void);
 
 void func_80127EE8(STAGE_OBJ *wp);
 
-void func_8011057C(STAGE_OBJ *wp);
+void st1a_shooter_close(STAGE_OBJ *wp);
 
-void func_801178F0(STAGE_OBJ *wp);
+void st1a_spark_thrower_close(STAGE_OBJ *wp);
 
 void func_8011801C(STAGE_OBJ *wp);
 
@@ -505,11 +505,11 @@ void func_8010523C(STAGE_ROOM *wp);
 
 void func_80112494(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80132AD4[];
-void func_80116744(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_spark_thrower_tbl[];
+void st1a_spark_thrower_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80132B08[];
-void func_8011750C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_spark_thrower_knock_tbl[];
+void st1a_spark_thrower_knock_back(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st1a_spark_shot_tbl[];
 void st1a_spark_shot_move(STAGE_OBJ *wp);
@@ -571,21 +571,21 @@ void StXX_eve19_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC eve19_main_tbl[];
 void eve19_main(STAGE_OBJ *wp);
 
-void func_80116DD0(ST1A_OBJ *wp);
-void func_80116D08(STAGE_OBJ *wp);
+void st1a_spark_thrower_wake(ST1A_OBJ *wp);
+void st1a_spark_thrower_sleep(STAGE_OBJ *wp);
 
-void func_80116E10(STAGE_OBJ *wp);
+void st1a_spark_thrower_chase(STAGE_OBJ *wp);
 
 void func_80127A68(STAGE_OBJ *wp);
 
-void func_801174B8(ST1A_OBJ *wp);
-void func_801173F0(STAGE_OBJ *wp);
+void st1a_spark_thrower_lunge_spin(ST1A_OBJ *wp);
+void st1a_spark_thrower_lunge(STAGE_OBJ *wp);
 
 void func_801048F8(STAGE_ROOM *wp);
 
 void func_80122DA4(STAGE_OBJ *wp);
 
-void func_80117820(STAGE_OBJ *wp);
+void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 
 void func_8012742C(STAGE_FX *wp);
 void func_80126890(STAGE_OBJ *wp);
@@ -753,14 +753,14 @@ extern uint16 D_80131DF0[];
 extern uint8 D_80131EFC[];
 extern uint8 D_80131EFD[];
 extern uint8 D_80131EFE[];
-// A spark of a stunned object (D_80131F44): the joint and the look.
+// A spark of a stunned object (st1a_shooter_die_tbl): the joint and the look.
 typedef struct
 {
     uint8 joint_0;
     uint8 look_1;
 } ST1A_STUN_SPARK;
 
-extern ST1A_STUN_SPARK D_80131F44[];
+extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
 extern uint8 D_80131F45[];
 extern uint16 D_80131F54[];
 extern uint8 D_80131F74[];
@@ -857,7 +857,7 @@ extern STAGE_PART_FUNC D_80132C28[];
 
 extern STAGE_PART_FUNC D_801336C0[];
 
-void func_801177AC(ST1A_OBJ *wp);
+void st1a_spark_thrower_chase_reset(ST1A_OBJ *wp);
 
 void func_80106F38(sint32 index);
 void func_80106FBC(sint32 index);
@@ -865,7 +865,7 @@ void func_80106FF4(sint32 index);
 
 extern ST1A_SCENE_FUNC *D_80132370[];
 
-void func_80117758(ST1A_OBJ *wp);
+void st1a_spark_thrower_chase_set(ST1A_OBJ *wp);
 
 extern void *D_8012DAFC[];
 extern void *D_8012E0E0[];
@@ -882,8 +882,8 @@ void Close_WORK_5A4(void *wp);
 void func_80115828(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_801165FC(STAGE_OBJ *wp, STAGE_FACE *face);
 
-void func_80116E50(STAGE_OBJ *wp);
-void func_80117658(STAGE_OBJ *wp);
+void st1a_spark_thrower_chase_start(STAGE_OBJ *wp);
+void st1a_spark_thrower_knock_land(STAGE_OBJ *wp);
 
 // Player_work's face shapes (mouth and eyes) at +0x168.
 typedef struct
@@ -953,7 +953,7 @@ void func_80122C5C(STAGE_OBJ *wp);
 void func_801144C8(STAGE_OBJ *wp, STAGE_FACE *face);
 void func_80114B70(STAGE_OBJ *wp, STAGE_FACE *face);
 
-void func_801176FC(STAGE_OBJ *wp, sint32 anim);
+void st1a_spark_thrower_anim_set(STAGE_OBJ *wp, sint32 anim);
 
 // A talking face, with a byte kept in the padding after its fields (r3_st1a's talkers).
 typedef union
@@ -1189,10 +1189,10 @@ struct ST1A_VIEW
     uint8 reserved43D[0x167]; // 43D
 };
 
-extern STAGE_SLOT_FUNC D_80131F14[];
-void func_8010FFD8(ST1A_VIEW *wp);
+extern STAGE_SLOT_FUNC st1a_shooter_tbl[];
+void st1a_shooter_move(ST1A_VIEW *wp);
 
-void func_80110EB8(ST1A_VIEW *wp);
+void st1a_shooter_recover(ST1A_VIEW *wp);
 
 // ---- ported declarations
 // A view of the work slots r3_st13's remaining routines take, with the fields named by offset
@@ -1319,7 +1319,7 @@ struct ST1A_VIEW_B
     uint8 reserved520[0x84]; // 520
 };
 
-void func_80116D48(ST1A_VIEW_B *wp);
+void st1a_spark_thrower_sleep_wait(ST1A_VIEW_B *wp);
 
 // ---- ported declarations
 // A view of the work slots r3_st13's remaining routines take, with the fields named by offset
@@ -1446,11 +1446,11 @@ struct ST1A_VIEW_C
     uint8 reserved520[0x84]; // 520
 };
 
-void func_80117430(ST1A_VIEW_C *wp);
+void st1a_spark_thrower_lunge_run(ST1A_VIEW_C *wp);
 
-void func_8011072C(ST1A_VIEW *wp);
+void st1a_shooter_turn_back(ST1A_VIEW *wp);
 
-void func_80110C64(ST1A_VIEW *wp);
+void st1a_shooter_pick_attack_0(ST1A_VIEW *wp);
 
 // A 0x3C0-byte slot that follows another slot's state (func_80127EA4).
 typedef struct ST1A_FOLLOWER ST1A_FOLLOWER;
@@ -1913,7 +1913,7 @@ struct ST1A_VIEW_D
     uint8 reserved43D[0x167]; // 43D
 };
 
-void func_80110CF4(ST1A_VIEW_D *wp);
+void st1a_shooter_pick_attack_1(ST1A_VIEW_D *wp);
 
 typedef struct ST1A_VIEW_E ST1A_VIEW_E;
 
@@ -2063,7 +2063,7 @@ struct ST1A_VIEW_E
     uint8 reserved43D[0x167]; // 43D
 };
 
-void func_80110D8C(ST1A_VIEW_E *wp);
+void st1a_shooter_pick_attack_2(ST1A_VIEW_E *wp);
 
 typedef struct ST1A_VIEW_F ST1A_VIEW_F;
 
@@ -2214,7 +2214,7 @@ struct ST1A_VIEW_F
 };
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-void func_80110E20(ST1A_VIEW_F *wp);
+void st1a_shooter_face(ST1A_VIEW_F *wp);
 
 // The slot a copy draws (func_80123A64): its parts' positions at +0x180, eight bytes apart (the
 // pad halfword is the part's palette, STAGE_PAL).
@@ -2775,10 +2775,10 @@ typedef struct
     ST1A_STCOM27_CTL ctl;                   // 4E0
 } ST1A_STCOM27_WORK;
 
-void func_80116B78(ST1A_STCOM27_WORK *wp);
+void st1a_spark_thrower_hit_set(ST1A_STCOM27_WORK *wp);
 
 sint32 Scr_height_check(void *wp);
-void func_80116C10(ST1A_STCOM27_WORK *wp);
+void st1a_spark_thrower_ground_check(ST1A_STCOM27_WORK *wp);
 
 // From r3_st1a (ST1A_OBJ).
 // A view of STAGE_OBJ with the fields r3_st1a's own code uses named by offset (generated from the
@@ -2932,7 +2932,7 @@ typedef struct
     uint16 value_51A;                       // 51A
 } ST1A_OBJ_B;
 
-void func_801170E0(STAGE_OBJ *wp);
+void st1a_spark_thrower_walk(STAGE_OBJ *wp);
 
 // From r3_st10 (ST10_ACTOR_CTL), itself from r3_st04.
 // A 0x20-byte control block of ST1A_ACTOR (at +0x348 and +0x368).
@@ -3008,14 +3008,14 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST1A_ACTOR;
 
-void func_801172D8(ST1A_ACTOR *wp);
+void st1a_spark_thrower_shoot_aim(ST1A_ACTOR *wp);
 
 #ifdef __wasm32__
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
 #else
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
-void func_80117548(ST1A_STCOM27_WORK *wp);
+void st1a_spark_thrower_knock_fly(ST1A_STCOM27_WORK *wp);
 
 extern ST1A_OBJ_FACE_FUNC D_801326D8[];
 void func_80114CB8(ST1A_OBJ *wp);
@@ -3172,7 +3172,7 @@ struct ST1A_VIEW_H
     uint8 reserved43D[0x167]; // 43D
 };
 
-// The control block at +0x348 of the turning enemy (func_80110090; the view's ext from +0x20).
+// The control block at +0x348 of the turning enemy (st1a_shooter_init; the view's ext from +0x20).
 typedef struct
 {
     STCOM_SVECTOR pos_0;  // 348
@@ -3193,7 +3193,7 @@ typedef struct
 
 extern STCOM16_KIND **Em_param_tbl;
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
-void func_80110090(ST1A_VIEW_H *wp);
+void st1a_shooter_init(ST1A_VIEW_H *wp);
 
 typedef struct ST1A_VIEW_I ST1A_VIEW_I;
 
@@ -3345,8 +3345,8 @@ struct ST1A_VIEW_I
 };
 
 sint32 Search_Player(void *track, void *wp);
-extern STAGE_SLOT_FUNC D_80131F20[];
-void func_801101F4(ST1A_VIEW_I *wp);
+extern STAGE_SLOT_FUNC st1a_shooter_action_tbl[];
+void st1a_shooter_main(ST1A_VIEW_I *wp);
 
 typedef struct ST1A_VIEW_J ST1A_VIEW_J;
 
@@ -3497,7 +3497,7 @@ struct ST1A_VIEW_J
     uint8 reserved43D[0x167]; // 43D
 };
 
-void func_8011059C(ST1A_VIEW_J *wp);
+void st1a_shooter_patrol(ST1A_VIEW_J *wp);
 
 // stcom27's block (STCOM27_CTL), as far as this stage's copies use it.
 typedef struct
@@ -3515,7 +3515,7 @@ typedef struct
     uint16 count_38;       // 38: frames the player has been near
 } ST1A_STCOM27_CTL_B;
 
-// stcom27's work slot with its block at +0x4E0 instead of +0x348 (func_80116C10).
+// stcom27's work slot with its block at +0x4E0 instead of +0x348 (st1a_spark_thrower_ground_check).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -3563,8 +3563,8 @@ typedef struct
     ST1A_STCOM27_CTL_B ctl;                 // 4E0
 } ST1A_STCOM27_WORK_B;
 
-extern STAGE_SLOT_FUNC D_80132AEC[];
-void func_80116874(ST1A_STCOM27_WORK_B *wp);
+extern STAGE_SLOT_FUNC st1a_spark_thrower_action_tbl[];
+void st1a_spark_thrower_main(ST1A_STCOM27_WORK_B *wp);
 
 // stcom27's block (STCOM27_CTL), as far as this stage's copies use it.
 typedef struct
@@ -3629,7 +3629,7 @@ typedef struct
     ST1A_STCOM27_CTL_C ctl;                 // 4E0
 } ST1A_STCOM27_WORK_C;
 
-void func_80116780(ST1A_STCOM27_WORK_C *wp);
+void st1a_spark_thrower_init(ST1A_STCOM27_WORK_C *wp);
 
 // stcom27's block (STCOM27_CTL), as far as this stage's copies use it.
 typedef struct
@@ -3695,10 +3695,10 @@ typedef struct
 } ST1A_STCOM27_WORK_D;
 
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);
-void func_801169B0(ST1A_STCOM27_WORK_D *wp);
+void st1a_spark_thrower_damage(ST1A_STCOM27_WORK_D *wp);
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
-void func_80116EBC(ST1A_STCOM27_WORK_D *wp);
+void st1a_spark_thrower_chase_main(ST1A_STCOM27_WORK_D *wp);
 
 typedef struct ST1A_VIEW_K ST1A_VIEW_K;
 
@@ -3849,9 +3849,9 @@ struct ST1A_VIEW_K
     uint8 reserved43D[0x167]; // 43D
 };
 
-void func_80110F54(ST1A_VIEW_K *wp);
+void st1a_shooter_die(ST1A_VIEW_K *wp);
 
-// Obj_item_drop as func_80110F54 calls it: with two arguments (retail leaves a2 unset).
+// Obj_item_drop as st1a_shooter_die calls it: with two arguments (retail leaves a2 unset).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
 
 void func_801025F4(sint32 x, sint32 y, sint16 radius, sint16 shade);
@@ -4133,7 +4133,7 @@ void Sce_slot_open_list(uint8 *script);
 
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 
-// The timers at +0x1D8 of the turning enemy (func_80110778; STCOM16_STUN's place in stcom16).
+// The timers at +0x1D8 of the turning enemy (st1a_shooter_attack; STCOM16_STUN's place in stcom16).
 typedef struct
 {
     sint16 timer_0; // 1D8
@@ -4143,9 +4143,9 @@ typedef struct
     uint8 index_6;  // 1DE: the next shot's direction (0..15)
 } ST1A_SHOT_B;
 
-extern STAGE_SLOT_FUNC D_80131F38[];
-void func_801110B4(ST1A_VIEW_H *wp, uint8 kind);
-void func_80110778(ST1A_VIEW_H *wp);
+extern STAGE_SLOT_FUNC st1a_shooter_pick_attack_tbl[];
+void st1a_shooter_fire(ST1A_VIEW_H *wp, uint8 kind);
+void st1a_shooter_attack(ST1A_VIEW_H *wp);
 
 sint32 Calc_distance_xz(STCOM_SVECTOR *a, STCOM_SVECTOR *b);
 

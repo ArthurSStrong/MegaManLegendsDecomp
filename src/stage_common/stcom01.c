@@ -1089,7 +1089,9 @@ void stcom01_talk_cam_wait(STCOM01_WORK *wp)
     }
 }
 
-void stcom01_func_2450(STCOM01_WORK *wp)
+// Entered from stcom01_talk_cam_wait when the game leaves the message (Game_work.mode_0 6):
+// back in mode 3, reopens the message window and returns to the wait.
+void stcom01_talk_cam_resume(STCOM01_WORK *wp)
 {
     if (Game_work.mode_0 == 3)
     {
@@ -1121,12 +1123,14 @@ void stcom01_talk_cam_end(STCOM01_WORK *wp)
     wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
 }
 
-void stcom01_func_257C(STCOM01_WORK *wp)
+// Kind 0x49's talk (routine_1 8, stcom01_talk_check): animation 8 while the message runs, 9
+// after it, then turns back once that animation ends.
+void stcom01_move_talk_pose(STCOM01_WORK *wp)
 {
-    stcom01_D_0788[wp->ctl.routine](wp);
+    stcom01_talk_pose_tbl[wp->ctl.routine](wp);
 }
 
-void stcom01_func_25B8(STCOM01_WORK *wp)
+void stcom01_talk_pose_start(STCOM01_WORK *wp)
 {
     STCOM01_CTL *ctl;
 
@@ -1139,7 +1143,7 @@ void stcom01_func_25B8(STCOM01_WORK *wp)
     Message_event_set(&wp->position, 0, 0, wp->param_C);
 }
 
-void stcom01_func_26A0(STCOM01_WORK *wp)
+void stcom01_talk_pose_wait(STCOM01_WORK *wp)
 {
     wp->rotation.y = (wp->rotation.y +
                       Muku(&wp->position, &Player_work.position, wp->rotation.y, wp->ctl.turn)) &
@@ -1152,7 +1156,7 @@ void stcom01_func_26A0(STCOM01_WORK *wp)
     }
 }
 
-void stcom01_func_2720(STCOM01_WORK *wp)
+void stcom01_talk_pose_end(STCOM01_WORK *wp)
 {
     sint16 step;
 

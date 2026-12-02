@@ -209,7 +209,7 @@ void func_8010D680(ST06_ACTOR *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (func_8010D8A4(wp))
+            if (st06_stcom04_talk_check_d8a4(wp))
             {
                 wp->routine_0++;
             }
@@ -269,7 +269,7 @@ void func_8010D7E8(ST06_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-sint32 func_8010D8A4(ST06_ACTOR *wp)
+sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
 

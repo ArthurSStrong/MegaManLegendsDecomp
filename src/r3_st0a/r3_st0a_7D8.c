@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_801007D8(STAGE_ROOM *wp)
+void st0a_room_list_open(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

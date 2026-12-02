@@ -21,15 +21,15 @@ extern STAGE_SLOT_FUNC D_8010688C[];
 extern STAGE_SLOT_FUNC D_801068A8[];
 extern STAGE_OBJ_FUNC D_80107520[];
 extern STAGE_OBJ_FUNC D_80107720[];
-void func_801048C0(STAGE_FX *wp);
-void func_80104A4C(STAGE_FX *wp);
-void func_80104AB8(STAGE_FX *wp);
-void func_80104D30(STAGE_FX *wp);
-void func_80104D88(STAGE_FX *wp);
-void func_80104F1C(STAGE_FX *wp);
-void func_80104FE4(STAGE_FX *wp);
-void func_80104FF8(STAGE_FX *wp);
-extern STAGE_FX_FUNC D_80107B04[];
+void st02_jet_flame_spark_main(STAGE_FX *wp);
+void st02_jet_flame_charge_init(STAGE_FX *wp);
+void st02_jet_flame_charge_main(STAGE_FX *wp);
+void st02_jet_flame_burn_init(STAGE_FX *wp);
+void st02_jet_flame_burn_main(STAGE_FX *wp);
+void st02_jet_flame_puff_main(STAGE_FX *wp);
+void st02_jet_flame_blast_init(STAGE_FX *wp);
+void st02_jet_flame_blast_main(STAGE_FX *wp);
+extern STAGE_FX_FUNC st02_jet_flame_tbl[];
 
 // A song picked by a scene flag (func_80100238); flag 0xFFFF ends the list.
 typedef struct
@@ -149,8 +149,8 @@ void func_801014BC(STAGE_ROOM *wp);
 void func_80103230(STAGE_OBJ *wp);
 void func_801037D4(STAGE_OBJ *wp);
 void func_801028C8(STAGE_OBJ *wp);
-void func_8010303C(STAGE_OBJ *wp);
-void func_80103088(STAGE_OBJ *wp);
+void st02_actor_anim_15(STAGE_OBJ *wp);
+void st02_actor_anim_16(STAGE_OBJ *wp);
 void func_801038E0(STAGE_OBJ *wp);
 void func_80103934(STAGE_OBJ *wp);
 void func_801039CC(STAGE_OBJ *wp);

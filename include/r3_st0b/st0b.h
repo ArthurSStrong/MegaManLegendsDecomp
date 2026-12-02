@@ -468,18 +468,18 @@ void func_80118578(void);
 void func_80118580(STAGE_OBJ *wp);
 void func_80118594(STAGE_OBJ *wp);
 
-void func_801186E8(uint8 arg0);
+void st0b_entry_set_186e8(uint8 arg0);
 
 extern uint8 D_80119890;
 void func_801007BC(STAGE_ROOM *wp);
 
-void func_8010B288(STAGE_OBJ *wp);
+void st0b_actor_anim_2(STAGE_OBJ *wp);
 
 void func_8010B2D4(STAGE_OBJ *wp);
 
-void func_8010B470(STAGE_OBJ *wp);
+void st0b_actor_anim_1(STAGE_OBJ *wp);
 
-void func_8010E854(STAGE_OBJ *wp);
+void st0b_actor_anim_0(STAGE_OBJ *wp);
 
 void func_8010069C(STAGE_ROOM *wp);
 
@@ -662,7 +662,7 @@ sint32 Search_Player(void *track, void *wp);
 sint32 Search_Player_Ang(void *track, void *target, sint32 angle);
 void Sce_slot_open_list(uint8 *list);
 
-// PsyQ's TILE (a flat rectangle), as func_80101110 fills it.
+// PsyQ's TILE (a flat rectangle), as st0b_screen_tile_draw_1110 fills it.
 typedef struct
 {
     u_long tag;
@@ -807,8 +807,8 @@ typedef struct
     uint8 reserved104[8];                   // 104
 } ST0B_10C_B;
 
-void func_80101110(uint8 r, uint8 g, uint8 b, uint16 abr);
-void func_80101E90(uint8 r, uint8 g, uint8 b, uint16 abr);
+void st0b_screen_tile_draw_1110(uint8 r, uint8 g, uint8 b, uint16 abr);
+void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr);
 void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 void func_801024DC(STAGE_ROOM_WORK *wp);

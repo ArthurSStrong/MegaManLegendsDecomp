@@ -136,7 +136,7 @@ void func_8010C974(ST03_ACTOR *wp)
     }
 }
 
-void func_8010CAB8(ST03_OBJ *wp)
+void st03_stcom37_talk_cab8(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;
@@ -551,7 +551,7 @@ void func_8010D5EC(ST03_ACTOR *wp)
     }
 }
 
-void func_8010D730(ST03_OBJ *wp)
+void st03_stcom37_talk_d730(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;
@@ -834,7 +834,7 @@ void func_8010DE18(ST03_ACTOR *wp)
     }
 }
 
-void func_8010E014(ST03_OBJ *wp)
+void st03_stcom37_talk_e014(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;
