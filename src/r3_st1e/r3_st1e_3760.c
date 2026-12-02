@@ -31,7 +31,7 @@ void st1e_uv_anim_open(STAGE_EV *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_80103858(STAGE_EV *wp)
+void st1e_uv_anim_0(STAGE_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -47,7 +47,7 @@ void func_80103858(STAGE_EV *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_801038E4(STAGE_EV *wp)
+void st1e_uv_anim_1(STAGE_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -55,7 +55,7 @@ void func_801038E4(STAGE_EV *wp)
 
     u  = Model_poly_group_get((void *)wp->key_1C, 0, 4);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->timer_C == D_80105BE0[wp->step_D].count)
+    if (++wp->timer_C == st1e_uv_anim_1_frames_tbl[wp->step_D].count)
     {
         wp->step_D++;
         wp->timer_C = 0;
@@ -64,7 +64,7 @@ void func_801038E4(STAGE_EV *wp)
             wp->step_D = 0;
         }
     }
-    u0      = D_80105BE0[wp->step_D].frame * 0x30;
+    u0      = st1e_uv_anim_1_frames_tbl[wp->step_D].frame * 0x30;
     uv.b[0] = u0 + 1;
     uv.b[2] = u0 + 0x2E;
     uv.b[4] = u0 + 1;
@@ -72,7 +72,7 @@ void func_801038E4(STAGE_EV *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_801039C4(STAGE_EV *wp)
+void st1e_uv_anim_2(STAGE_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -80,7 +80,7 @@ void func_801039C4(STAGE_EV *wp)
 
     u  = Model_poly_group_get((void *)wp->key_1C, 0, 5);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->timer_C == D_80105BFC[wp->step_D].count)
+    if (++wp->timer_C == st1e_uv_anim_2_frames_tbl[wp->step_D].count)
     {
         wp->step_D++;
         wp->timer_C = 0;
@@ -89,7 +89,7 @@ void func_801039C4(STAGE_EV *wp)
             wp->step_D = 0;
         }
     }
-    u0      = D_80105BE0[wp->step_D].frame * 0x30;
+    u0      = st1e_uv_anim_1_frames_tbl[wp->step_D].frame * 0x30;
     uv.b[0] = u0 + 0x2E;
     uv.b[2] = u0 + 0x2E;
     uv.b[4] = u0 + 1;
@@ -97,7 +97,7 @@ void func_801039C4(STAGE_EV *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_80103AA4(STAGE_EV *wp)
+void st1e_uv_anim_3(STAGE_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -105,7 +105,7 @@ void func_80103AA4(STAGE_EV *wp)
 
     u  = Model_poly_group_get((void *)wp->key_1C, 0, 6);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->timer_C == D_80105C08[wp->step_D].count)
+    if (++wp->timer_C == st1e_uv_anim_3_frames_tbl[wp->step_D].count)
     {
         wp->step_D++;
         wp->timer_C = 0;
@@ -114,7 +114,7 @@ void func_80103AA4(STAGE_EV *wp)
             wp->step_D = 0;
         }
     }
-    u0      = D_80105BE0[wp->step_D].frame * 0x30;
+    u0      = st1e_uv_anim_1_frames_tbl[wp->step_D].frame * 0x30;
     uv.b[0] = u0;
     uv.b[2] = u0 + 0x2F;
     uv.b[4] = u0;
@@ -122,14 +122,14 @@ void func_80103AA4(STAGE_EV *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_80103B84(STAGE_EV *wp)
+void st1e_uv_anim_4(STAGE_EV *wp)
 {
     STAGE_UNPACK u;
     STAGE_UV4 uv;
     sint32 x;
     sint32 y;
 
-    if (++wp->timer_C == D_80105C1C[wp->step_D].count)
+    if (++wp->timer_C == st1e_uv_anim_4_frames_tbl[wp->step_D].count)
     {
         wp->step_D++;
         wp->timer_C = 0;
@@ -138,8 +138,8 @@ void func_80103B84(STAGE_EV *wp)
             wp->step_D = 0;
         }
     }
-    x       = (uint8)(D_80105C1C[wp->step_D].frame % 6) * 0x28;
-    y       = (uint8)(D_80105C1C[wp->step_D].frame / 6) * 0x28;
+    x       = (uint8)(st1e_uv_anim_4_frames_tbl[wp->step_D].frame % 6) * 0x28;
+    y       = (uint8)(st1e_uv_anim_4_frames_tbl[wp->step_D].frame / 6) * 0x28;
     u       = Model_poly_group_get((void *)wp->key_1C, 0, 7);
     uv      = Quad_uv_get(u.c, 0);
     uv.b[0] = x + 0x23;

@@ -30,7 +30,7 @@ void st17_uv_anim_open(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_80114854(STAGE_OBJ *wp)
+void st17_uv_anim_0(STAGE_OBJ *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -46,7 +46,7 @@ void func_80114854(STAGE_OBJ *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_801148E0(STAGE_OBJ *wp)
+void st17_uv_anim_1(STAGE_OBJ *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -54,7 +54,7 @@ void func_801148E0(STAGE_OBJ *wp)
 
     u  = Model_poly_group_get((void *)wp->position_fixed.v.x, 0, 4);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->u_C.b.byte_C == D_8011C5B8[wp->u_C.b.byte_D].hold)
+    if (++wp->u_C.b.byte_C == st17_uv_anim_1_frames_tbl[wp->u_C.b.byte_D].hold)
     {
         wp->u_C.b.byte_D++;
         wp->u_C.b.byte_C = 0;
@@ -63,7 +63,7 @@ void func_801148E0(STAGE_OBJ *wp)
             wp->u_C.b.byte_D = 0;
         }
     }
-    u0      = D_8011C5B8[wp->u_C.b.byte_D].frame * 0x30;
+    u0      = st17_uv_anim_1_frames_tbl[wp->u_C.b.byte_D].frame * 0x30;
     uv.b[0] = u0 + 1;
     uv.b[2] = u0 + 0x2E;
     uv.b[4] = u0 + 1;
@@ -71,7 +71,7 @@ void func_801148E0(STAGE_OBJ *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_801149C0(STAGE_OBJ *wp)
+void st17_uv_anim_2(STAGE_OBJ *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -79,7 +79,7 @@ void func_801149C0(STAGE_OBJ *wp)
 
     u  = Model_poly_group_get((void *)wp->position_fixed.v.x, 0, 5);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->u_C.b.byte_C == D_8011C5D4[wp->u_C.b.byte_D].hold)
+    if (++wp->u_C.b.byte_C == st17_uv_anim_2_frames_tbl[wp->u_C.b.byte_D].hold)
     {
         wp->u_C.b.byte_D++;
         wp->u_C.b.byte_C = 0;
@@ -88,7 +88,7 @@ void func_801149C0(STAGE_OBJ *wp)
             wp->u_C.b.byte_D = 0;
         }
     }
-    u0      = D_8011C5B8[wp->u_C.b.byte_D].frame * 0x30; // the first table's frames
+    u0      = st17_uv_anim_1_frames_tbl[wp->u_C.b.byte_D].frame * 0x30; // the first table's frames
     uv.b[0] = u0 + 0x2E;
     uv.b[2] = u0 + 0x2E;
     uv.b[4] = u0 + 1;
@@ -96,7 +96,7 @@ void func_801149C0(STAGE_OBJ *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_80114AA0(STAGE_OBJ *wp)
+void st17_uv_anim_3(STAGE_OBJ *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK u;
@@ -104,7 +104,7 @@ void func_80114AA0(STAGE_OBJ *wp)
 
     u  = Model_poly_group_get((void *)wp->position_fixed.v.x, 0, 6);
     uv = Quad_uv_get(u.c, 0);
-    if (++wp->u_C.b.byte_C == D_8011C5E0[wp->u_C.b.byte_D].hold)
+    if (++wp->u_C.b.byte_C == st17_uv_anim_3_frames_tbl[wp->u_C.b.byte_D].hold)
     {
         wp->u_C.b.byte_D++;
         wp->u_C.b.byte_C = 0;
@@ -113,7 +113,7 @@ void func_80114AA0(STAGE_OBJ *wp)
             wp->u_C.b.byte_D = 0;
         }
     }
-    u0      = D_8011C5B8[wp->u_C.b.byte_D].frame * 0x30; // the first table's frames
+    u0      = st17_uv_anim_1_frames_tbl[wp->u_C.b.byte_D].frame * 0x30; // the first table's frames
     uv.b[0] = u0;
     uv.b[2] = u0 + 0x2F;
     uv.b[4] = u0;
@@ -121,14 +121,14 @@ void func_80114AA0(STAGE_OBJ *wp)
     Quad_uv_set(u.c, 0, uv.w);
 }
 
-void func_80114B80(STAGE_EV *wp)
+void st17_uv_anim_4(STAGE_EV *wp)
 {
     STAGE_UNPACK u;
     STAGE_UV4 uv;
     sint32 x;
     sint32 y;
 
-    if (++wp->timer_C == D_8011C5F4[wp->step_D].hold)
+    if (++wp->timer_C == st17_uv_anim_4_frames_tbl[wp->step_D].hold)
     {
         wp->step_D++;
         wp->timer_C = 0;
@@ -137,8 +137,8 @@ void func_80114B80(STAGE_EV *wp)
             wp->step_D = 0;
         }
     }
-    x       = (uint8)(D_8011C5F4[wp->step_D].frame % 6) * 0x28;
-    y       = (uint8)(D_8011C5F4[wp->step_D].frame / 6) * 0x28;
+    x       = (uint8)(st17_uv_anim_4_frames_tbl[wp->step_D].frame % 6) * 0x28;
+    y       = (uint8)(st17_uv_anim_4_frames_tbl[wp->step_D].frame / 6) * 0x28;
     u       = Model_poly_group_get((void *)wp->key_1C, 0, 7);
     uv      = Quad_uv_get(u.c, 0);
     uv.b[0] = x + 0x23;
@@ -177,12 +177,12 @@ void st17_uv_anim_move(STAGE_OBJ *wp)
     st17_uv_anim_tbl[wp->variant_3](wp);
 }
 
-void func_80114D94(STAGE_OBJ *wp)
+void st17_eve0a_move(STAGE_OBJ *wp)
 {
-    D_8011C620[wp->routine_0](wp);
+    st17_eve0a_tbl[wp->routine_0](wp);
 }
 
-void func_80114DD0(STAGE_OBJ *wp)
+void st17_eve0a_init(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -212,15 +212,15 @@ void func_80114DD0(STAGE_OBJ *wp)
         wp->routine_3          = 0;
         wp->routine_1++;
     }
-    D_8011C630[wp->variant_3](wp);
+    st17_eve0a_init_tbl[wp->variant_3](wp);
 }
 
-void func_80114EC4(STAGE_OBJ *wp)
+void st17_eve0a_main(STAGE_OBJ *wp)
 {
-    D_8011C63C[wp->variant_3](wp);
+    st17_eve0a_main_tbl[wp->variant_3](wp);
 }
 
-void func_80114F00(STAGE_OBJ *wp)
+void st17_eve0a_end(STAGE_OBJ *wp)
 {
     switch (wp->routine_1)
     {
@@ -253,12 +253,12 @@ void func_80114F00(STAGE_OBJ *wp)
     }
 }
 
-void func_80115014(STAGE_OBJ *wp)
+void st17_eve0a_close(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }
 
-void func_80115034(STAGE_OBJ *wp)
+void st17_eve0a_init_0(STAGE_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -309,7 +309,7 @@ void func_80115034(STAGE_OBJ *wp)
     }
 }
 
-void func_80115274(STAGE_OBJ *wp)
+void st17_eve0a_init_1(STAGE_OBJ *wp)
 {
     func_80115C24(wp);
     Player_work.flags_0 |= 3;
@@ -334,7 +334,7 @@ void func_80115274(STAGE_OBJ *wp)
     wp->routine_3                     = 0;
 }
 
-void func_801153D0(STAGE_OBJ *wp)
+void st17_eve0a_init_2(STAGE_OBJ *wp)
 {
     func_80115C24(wp);
     Player_work.flags_0 |= 3;
@@ -363,7 +363,7 @@ void func_801153D0(STAGE_OBJ *wp)
 void func_8011606C(STAGE_OBJ *wp);
 #endif
 
-void func_8011552C(STAGE_OBJ *wp)
+void st17_eve0a_main_0(STAGE_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -449,7 +449,7 @@ void func_8011552C(STAGE_OBJ *wp)
     }
 }
 
-void func_80115780(STAGE_OBJ *wp)
+void st17_eve0a_main_1(STAGE_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -538,7 +538,7 @@ void func_80115780(STAGE_OBJ *wp)
     }
 }
 
-void func_80115A24(STAGE_OBJ *wp)
+void st17_eve0a_main_2(STAGE_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1045,14 +1045,14 @@ sint32 func_80116900(void)
     return 0;
 }
 
-void func_80116930(STAGE_OBJ *wp)
+void st17_eve1b_move(STAGE_OBJ *wp)
 {
-    D_8011C648[wp->variant_3](wp);
+    st17_eve1b_variant_tbl[wp->variant_3](wp);
 }
 
 // `lim` set first puts retail's li a1 in the top delay slot; `shift` taken after the += makes
 // CSE copy that address (retail's move a0,v0), which the scan keeps.
-void func_8011696C(STAGE_OBJ *wp)
+void st17_eve1b_shift(STAGE_OBJ *wp)
 {
     ST17_REC *rec;
     sint32 lim;
@@ -1099,7 +1099,7 @@ next:
     }
 }
 
-void func_80116A64(STAGE_EV *wp)
+void st17_eve1b_restore(STAGE_EV *wp)
 {
     ST17_REC *rec;
     uint16 *shift;

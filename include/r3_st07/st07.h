@@ -54,7 +54,7 @@ extern STAGE_MOUTH *D_80108C30_S __asm__("D_80108C30");
 extern sint16 D_80108C34[];
 extern STAGE_OBJ_FUNC st07_w5a4_0b_16_tbl[];
 
-// A room-script object with a position at +0x38 (child_48 of func_801012A0; func_801043F8).
+// The floater (WORK_50 kind 0x14, st07_floater_move); child_48 of func_801012A0.
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -75,7 +75,7 @@ typedef struct
 } ST07_MOVER;
 
 typedef void (*ST07_MOVER_FUNC)(ST07_MOVER *wp);
-extern ST07_MOVER_FUNC D_80106C08[];
+extern ST07_MOVER_FUNC st07_floater_action_tbl[];
 
 // A talking face (at a work slot's +0x4E0).
 typedef struct
@@ -103,25 +103,25 @@ extern uint8 D_80106448[];
 extern STAGE_ROOM2_FUNC D_80106354[];
 extern STAGE_ROOM2_FUNC D_801065E4[];
 extern STAGE_FX Effect_work_tbl[]; // ROCK_NEO's effect slots
-extern STAGE_OBJ_FUNC D_8010663C[];
-extern STAGE_OBJ_FUNC D_801066A0[];
+extern STAGE_OBJ_FUNC st07_em00_04_action_tbl[];
+extern STAGE_OBJ_FUNC st07_em00_16_pose_tbl[];
 extern STAGE_OBJ_FUNC st07_em0b_0a_variant_tbl[];
-extern STAGE_OBJ_FUNC D_801066D4[];
-extern STAGE_OBJ_FUNC D_801066E4[];
+extern STAGE_OBJ_FUNC st07_em0b_16_pose_tbl[];
+extern STAGE_OBJ_FUNC st07_em2b_16_pose_tbl[];
 extern STAGE_OBJ_FUNC st07_w5a4_09_16_pose_tbl[];
 extern STAGE_OBJ_FUNC st07_w5a4_0b_16_pose_tbl[];
-extern STAGE_FX_FUNC D_80106C14[];
-extern STAGE_FX_FUNC D_80106C1C[];
-extern STAGE_FX_FUNC D_80106C24[];
-extern STAGE_FX_FUNC D_80106C30[];
-extern sint8 *D_80106944[]; // mouth scripts (func_80103A24)
+extern STAGE_FX_FUNC st07_puff_emitter_tbl[];
+extern STAGE_FX_FUNC st07_puff_rise_tbl[];
+extern STAGE_FX_FUNC st07_smoke_emitter_tbl[];
+extern STAGE_FX_FUNC st07_smoke_puff_tbl[];
+extern sint8 *D_80106944[]; // mouth scripts (st07_w5a4_0b_0a_face_start)
 extern sint8 *D_80106950[]; // eye scripts
-void func_80100CD4(uint8 mode);
-void func_80100D38(uint8 mode);
-void func_80101678(uint8 mode);
-void func_80103A24(STAGE_OBJ *wp, ST07_FACE *face, sint32 index);
-void func_80103A6C(STAGE_OBJ *wp, ST07_FACE *face);
-STAGE_FX *func_80104E7C(STCOM_SVECTOR *pos);
+void st07_entry_set_0cd4(uint8 mode);
+void st07_entry_set_0d38(uint8 mode);
+void st07_entry_set_1678(uint8 mode);
+void st07_w5a4_0b_0a_face_start(STAGE_OBJ *wp, ST07_FACE *face, sint32 index);
+void st07_w5a4_0b_0a_face_update(STAGE_OBJ *wp, ST07_FACE *face);
+STAGE_FX *st07_smoke_open(STCOM_SVECTOR *pos);
 void Draw_dist_far(void);
 
 extern STAGE_LIP_CUES D_80108C20;
@@ -152,52 +152,52 @@ void st07_em0b_0a_move(STAGE_OBJ *wp);
 void func_80101A54(STAGE_ROOM *wp);
 void func_8010117C(STAGE_ROOM *wp);
 void func_80101258(STAGE_ROOM *wp);
-void func_80102854(STAGE_OBJ *wp);
+void st07_em00_16_pose_3(STAGE_OBJ *wp);
 void func_80100270(STAGE_ROOM *wp);
-void func_801021DC(STAGE_OBJ *wp);
-void func_801027F8(STAGE_OBJ *wp);
-void func_80102CCC(STAGE_OBJ *wp);
-void func_80103080(STAGE_OBJ *wp);
+void st07_em00_04_action_6(STAGE_OBJ *wp);
+void st07_em00_16_pose_2(STAGE_OBJ *wp);
+void st07_em0b_16_main(STAGE_OBJ *wp);
+void st07_em2b_16_main(STAGE_OBJ *wp);
 void func_801002CC(STAGE_ROOM *wp);
 void func_80101A98(STAGE_ROOM *wp);
-void func_801026F8(STAGE_OBJ *wp);
-void func_80102C18(STAGE_OBJ *wp);
-void func_80102FCC(STAGE_OBJ *wp);
-void func_80102A24(STAGE_OBJ *wp);
+void st07_em00_16_init(STAGE_OBJ *wp);
+void st07_em0b_16_init(STAGE_OBJ *wp);
+void st07_em2b_16_init(STAGE_OBJ *wp);
+void st07_em00_16_main(STAGE_OBJ *wp);
 void func_80100944(STAGE_ROOM *wp);
 void st07_w5a4_09_16_main(STAGE_OBJ *wp);
 void st07_w5a4_0b_16_main(STAGE_OBJ *wp);
 void func_80100C4C(STAGE_ROOM *wp);
-void func_80102238(STAGE_OBJ *wp);
-void func_8010239C(STAGE_OBJ *wp);
-void func_80102678(STAGE_OBJ *wp);
+void st07_em00_04_action_0(STAGE_OBJ *wp);
+void st07_em00_04_action_2(STAGE_OBJ *wp);
+void st07_em00_04_action_24(STAGE_OBJ *wp);
 void func_80100B14(STAGE_ROOM *wp);
 void func_8010136C(STAGE_ROOM *wp);
 void func_80101D5C(STAGE_ROOM *wp);
-void func_80102500(STAGE_OBJ *wp);
+void st07_em00_04_action_5(STAGE_OBJ *wp);
 void func_801011C4(STAGE_ROOM *wp);
-void func_8010212C(STAGE_OBJ *wp);
+void st07_em00_04_init(STAGE_OBJ *wp);
 void func_80100B98(STAGE_ROOM *wp);
 void st07_w5a4_0b_16_init(STAGE_OBJ *wp);
 void func_80100ED0(STAGE_ROOM *wp);
 void func_80101810(STAGE_ROOM *wp);
 void func_80101AFC(STAGE_ROOM *wp);
 void st07_w5a4_09_16_init(STAGE_OBJ *wp);
-void func_80104D34(STAGE_OBJ *wp);
-void func_801049F4(STAGE_FX *wp);
+void st07_smoke_emitter_main(STAGE_OBJ *wp);
+void st07_puff_rise_1(STAGE_FX *wp);
 void func_801012A0(STAGE_ROOM *wp);
 void st07_em00_04_move(STAGE_OBJ *wp);
-void func_8010470C(STAGE_OBJ *wp);
+void st07_puff_emitter_0(STAGE_OBJ *wp);
 void func_8010086C(STAGE_ROOM *wp);
-void func_801022B8(STAGE_OBJ *wp);
-void func_8010241C(STAGE_OBJ *wp);
-void func_80102590(STAGE_OBJ *wp);
-void func_80102B28(STAGE_OBJ *wp);
-void func_80104904(STAGE_OBJ *wp);
+void st07_em00_04_action_1(STAGE_OBJ *wp);
+void st07_em00_04_action_4(STAGE_OBJ *wp);
+void st07_em00_04_action_10(STAGE_OBJ *wp);
+void st07_em0b_0a_run(STAGE_OBJ *wp);
+void st07_puff_emitter_1(STAGE_OBJ *wp);
 void func_801006D8(STAGE_ROOM *wp);
 void st07_em28_0a_move(STAGE_OBJ *wp);
 void st07_em2b_0a_move(STAGE_OBJ *wp);
-void func_801047E0(STAGE_FX *wp);
+void st07_puff_rise_0(STAGE_FX *wp);
 void st07_w5a4_09_16_lips_update(STAGE_OBJ *wp);
 void st07_w5a4_0b_16_lips_update(STAGE_OBJ *wp);
 void func_80101C30(STAGE_ROOM *wp);
@@ -207,9 +207,9 @@ void func_80100598(STAGE_ROOM *wp);
 void st07_w5a4_09_16_lips_cue(STAGE_OBJ *wp);
 void st07_w5a4_0b_16_lips_cue(STAGE_OBJ *wp);
 void func_801009B8(STAGE_ROOM *wp);
-void func_8010453C(ST07_MOVER *wp);
+void st07_floater_move(ST07_MOVER *wp);
 void func_801018CC(STAGE_ROOM *wp);
-void func_80104B34(STAGE_FX *wp);
+void st07_smoke_puff_main(STAGE_FX *wp);
 void st07_w5a4_0b_0a_move(STAGE_OBJ *wp);
 void func_80100F8C(STAGE_ROOM *wp);
 void func_8010036C(STAGE_ROOM *wp);

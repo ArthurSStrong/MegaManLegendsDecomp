@@ -7,7 +7,7 @@ void st17_boss_move(STAGE_OBJ *wp)
     st17_boss_variant_tbl[wp->variant_3](wp, wp->ext_3C0);
 }
 
-void func_8010C6DC(STAGE_OBJ *wp)
+void st17_boss_scene(STAGE_OBJ *wp)
 {
     sint8 step;
     uint8 anim;
@@ -136,7 +136,7 @@ void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
         pos->z = st17_boss_part_pos_tbl[i].z + wp->position.z;
     }
     ext->value_1E  = data->value_9;
-    ext->model_C   = func_80105A0C(wp, 0, &ext->pos_20[0]);
+    ext->model_C   = st17_w5a4_03_open(wp, 0, &ext->pos_20[0]);
     ext->model_10  = st17_smoke_open_variant(wp, 1, &ext->pos_20[3]);
     ext->flags_14  = 2;
     ext->timer_18  = 0;
@@ -1525,7 +1525,7 @@ void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
 }
 
-void func_8010F23C(STAGE_OBJ *wp)
+void st17_w5a4_12_01_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -1550,7 +1550,7 @@ void func_8010F23C(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8010F35C(STAGE_OBJ *wp)
+void st17_w5a4_12_02_move(STAGE_OBJ *wp)
 {
     ST17_RIG2 *rig;
 
@@ -1558,11 +1558,11 @@ void func_8010F35C(STAGE_OBJ *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     rig                     = (ST17_RIG2 *)&wp->ext_3C0[0x40];
-    D_8011BED8[wp->routine_0](wp, rig);
-    func_8010F600(wp, rig);
+    st17_w5a4_12_02_tbl[wp->routine_0](wp, rig);
+    st17_w5a4_12_02_smoke_pos_set(wp, rig);
 }
 
-void func_8010F41C(STAGE_OBJ *wp, ST17_RIG2 *rig)
+void st17_w5a4_12_02_init(STAGE_OBJ *wp, ST17_RIG2 *rig)
 {
     wp->flags_0 |= 2;
     Model_work_init2(wp, 0);
@@ -1573,13 +1573,13 @@ void func_8010F41C(STAGE_OBJ *wp, ST17_RIG2 *rig)
     wp->u_C.b.byte_C     = 0;
     wp->value_44.half[0] = 0;
     wp->value_48.half[0] = 0;
-    rig->slot_0          = func_80105A0C(wp, 1, &rig->pos_8[0]);
-    rig->slot_4          = func_80105A0C(wp, 1, &rig->pos_8[9]);
+    rig->slot_0          = st17_w5a4_03_open(wp, 1, &rig->pos_8[0]);
+    rig->slot_4          = st17_w5a4_03_open(wp, 1, &rig->pos_8[9]);
     EM_Char_Set(wp, 0, 0);
     wp->routine_0++;
 }
 
-void func_8010F4D4(STAGE_OBJ *wp)
+void st17_w5a4_12_02_wait(STAGE_OBJ *wp)
 {
     EM_Char_Move(wp);
     if (STAGE_SCENE_BYTE(9) == 1)
@@ -1588,7 +1588,7 @@ void func_8010F4D4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010F520(STAGE_OBJ *wp)
+void st17_w5a4_12_02_rise(STAGE_OBJ *wp)
 {
     sint16 y;
 
@@ -1612,7 +1612,7 @@ void func_8010F520(STAGE_OBJ *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void func_8010F5D0(STAGE_OBJ *wp)
+void st17_w5a4_12_02_idle(STAGE_OBJ *wp)
 {
     EM_Char_Move2(wp);
     EM_World_Pos_Calc_YXZ(wp);

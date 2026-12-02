@@ -123,10 +123,10 @@ typedef struct
 extern ST1E_GLYPH st1e_glyph_tbl[];
 
 extern uint32 st1e_uv_anim_model_tbl[]; // texture keys (st1e_uv_anim_open)
-extern ST1E_ANIM D_80105BE0[];
-extern ST1E_ANIM D_80105BFC[];
-extern ST1E_ANIM D_80105C08[];
-extern ST1E_ANIM D_80105C1C[];
+extern ST1E_ANIM st1e_uv_anim_1_frames_tbl[];
+extern ST1E_ANIM st1e_uv_anim_2_frames_tbl[];
+extern ST1E_ANIM st1e_uv_anim_3_frames_tbl[];
+extern ST1E_ANIM st1e_uv_anim_4_frames_tbl[];
 extern ST1E_EV_FUNC st1e_uv_anim_tbl[]; // by variant_3 (st1e_uv_anim_move)
 
 void st1e_entry_set(uint8 mode);

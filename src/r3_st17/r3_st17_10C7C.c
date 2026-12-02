@@ -758,9 +758,9 @@ void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part)
     }
 }
 
-void func_80112874(STAGE_OBJ *wp)
+void st17_shl2e_move(STAGE_OBJ *wp)
 {
-    D_8011C248[wp->routine_0](wp);
+    st17_shl2e_tbl[wp->routine_0](wp);
     Solid_mover_set(wp);
 }
 
@@ -965,12 +965,12 @@ void st17_shl02_hit_effect_set(ST17_SHL *wp, sint32 arg)
     }
 }
 
-void func_80113088(STAGE_OBJ *wp)
+void st17_boss_part_fx_move(STAGE_OBJ *wp)
 {
-    D_8011C250[wp->variant_3](wp);
+    st17_boss_part_fx_tbl[wp->variant_3](wp);
 }
 
-void func_801130C4(STAGE_FX *wp)
+void st17_boss_part_fx_0(STAGE_FX *wp)
 {
     if (wp->routine_0 == 0)
     {
@@ -1001,7 +1001,7 @@ void func_801130C4(STAGE_FX *wp)
     }
 }
 
-void func_80113234(ST17_MARK *wp)
+void st17_boss_part_fx_1(ST17_MARK *wp)
 {
     ST17_MARK *ep;
     sint16 r;
@@ -1043,7 +1043,7 @@ void func_80113234(ST17_MARK *wp)
     }
 }
 
-void func_8011338C(ST17_MARK *wp)
+void st17_boss_part_fx_2(ST17_MARK *wp)
 {
     ST17_MARK *ep;
     STCOM_SVECTOR *pos;
@@ -1099,7 +1099,7 @@ void func_8011338C(ST17_MARK *wp)
     }
 }
 
-void func_80113528(ST17_MARK *wp)
+void st17_boss_part_fx_3(ST17_MARK *wp)
 {
     ST17_MARK *ep;
     STCOM_SVECTOR *pos;
@@ -1155,7 +1155,7 @@ void func_80113528(ST17_MARK *wp)
     }
 }
 
-void func_801136C4(ST17_MARK *wp)
+void st17_boss_part_fx_4(ST17_MARK *wp)
 {
     ST17_MARK *ep;
     sint16 r;

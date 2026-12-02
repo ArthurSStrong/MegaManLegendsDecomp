@@ -168,7 +168,7 @@ void st02_w5a4_06_04_init(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_1(STAGE_OBJ *wp);
 void st02_w5a4_05_04_init(STAGE_OBJ *wp);
 void st02_w5a4_05_04_pose_0_1(STAGE_OBJ *wp);
-void func_80106200(STAGE_OBJ *wp);
+void st02_uv_anim_0(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_0(STAGE_OBJ *wp);
 void func_80100694(STAGE_ROOM *wp);
 void func_8010176C(STAGE_ROOM *wp);
@@ -180,9 +180,9 @@ void st02_em0a_04_pose_5(STAGE_OBJ *wp);
 void st02_puff_follow(STAGE_FX *wp);
 void st02_puff_pieces(STAGE_FX *wp);
 void func_80100450(STAGE_ROOM *wp);
-void func_8010628C(STAGE_OBJ *wp);
-void func_8010636C(STAGE_OBJ *wp);
-void func_8010644C(STAGE_OBJ *wp);
+void st02_uv_anim_1(STAGE_OBJ *wp);
+void st02_uv_anim_2(STAGE_OBJ *wp);
+void st02_uv_anim_3(STAGE_OBJ *wp);
 void st02_puff_drift(STAGE_FX *wp);
 void func_80100C90(STAGE_ROOM *wp);
 void st02_puff_rise(STAGE_FX *wp);
@@ -200,7 +200,7 @@ STAGE_FX *st02_puff_open(STAGE_OBJ *wp, sint16 x, sint16 y, sint16 z, uint8 mode
 void st02_w5a4_05_04_lips_update(STAGE_OBJ *wp);
 void st02_w5a4_06_04_lips_update(STAGE_OBJ *wp);
 void st02_w5a4_06_04_obj_tilt(STAGE_OBJ *wp);
-void func_8010652C(STAGE_EV *wp);
+void st02_uv_anim_4(STAGE_EV *wp);
 void func_801015B0(STAGE_ROOM *wp);
 void st02_lens_flare_draw(STAGE_OBJ *wp);
 void st02_event_run(STAGE_ROOM *wp);
@@ -335,9 +335,9 @@ typedef struct
     uint8 hold;
 } ST02_ANIM;
 
-extern ST02_ANIM D_80107E4C[];
-extern ST02_ANIM D_80107E68[];
-extern ST02_ANIM D_80107E74[];
+extern ST02_ANIM st02_uv_anim_1_frames_tbl[];
+extern ST02_ANIM st02_uv_anim_2_frames_tbl[];
+extern ST02_ANIM st02_uv_anim_3_frames_tbl[];
 
 // A sprite piece: an id, a position and a size (st02_puff_piece_draw draws one).
 typedef struct
@@ -357,7 +357,7 @@ extern STAGE_OBJ_FUNC st02_em0a_04_pose_4_tbl[];
 
 extern STAGE_OBJ_FUNC st02_em0a_04_pose_5_tbl[];
 extern uint32 st02_uv_anim_model_tbl[];
-extern STAGE_ANIM D_80107E88[];
+extern STAGE_ANIM st02_uv_anim_4_frames_tbl[];
 extern STAGE_UVW D_80107AC4[];
 extern STAGE_UVW D_80107AD4[];
 // PsyQ's TILE (a flat rectangle), as st02_screen_tile_draw fills it.

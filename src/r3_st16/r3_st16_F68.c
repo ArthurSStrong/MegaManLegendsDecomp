@@ -54,7 +54,7 @@ void st16_em0a_31_pose_1(STAGE_WORK *wp)
     }
 }
 
-void func_801010CC(void)
+void st16_em0a_31_pose_2(void)
 {
 }
 
@@ -83,7 +83,7 @@ void st16_em0a_31_move(STAGE_WORK *wp)
     EM_Char_Set(wp, 0, 0);
 }
 
-void func_801011B4(STAGE_WORK *wp)
+void st16_w5a4_06_31_pose_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -94,7 +94,7 @@ void func_801011B4(STAGE_WORK *wp)
     EM_World_Pos_Calc(wp);
 }
 
-void func_80101210(STAGE_WORK *wp)
+void st16_w5a4_06_31_pose_2(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -104,9 +104,9 @@ void func_80101210(STAGE_WORK *wp)
     EM_Char_Move(wp);
 }
 
-void func_80101264(STAGE_OBJ *wp)
+void st16_w5a4_06_31_main(STAGE_OBJ *wp)
 {
-    D_80103BAC[wp->routine_1](wp);
+    st16_w5a4_06_31_pose_tbl[wp->routine_1](wp);
 }
 
 // The stage's WORK_5A4 table: kind 0x06, id2 0x31.
@@ -134,7 +134,7 @@ void st16_w5a4_06_31_move(STAGE_OBJ *wp)
         st16_face_eyes_set_14cc(wp, face, 0);
         wp->routine_0++;
     }
-    func_80101264(wp);
+    st16_w5a4_06_31_main(wp);
     if (STAGE_SCENE_BYTE(8) == 1)
     {
         switch (STAGE_SCENE_BYTE(9))
@@ -225,7 +225,7 @@ void st16_face_update_14f4(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_8010163C(STAGE_OBJ *wp)
+void st16_em27_31_init(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x200;
@@ -236,11 +236,11 @@ void func_8010163C(STAGE_OBJ *wp)
     wp->value_78       = 0;
     wp->flags_0 |= 3;
     wp->routine_0++;
-    func_801016B0(wp);
+    st16_em27_31_main(wp);
     wp->rotation.z = 0xB4;
 }
 
-void func_801016B0(STAGE_OBJ *wp)
+void st16_em27_31_main(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -264,7 +264,7 @@ void func_801016B0(STAGE_OBJ *wp)
     }
 }
 
-void func_80101770(STAGE_FX *wp)
+void st16_em27_31_close(STAGE_FX *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -272,17 +272,17 @@ void func_80101770(STAGE_FX *wp)
 // The stage's EM (0x3C0-byte slot) table: kind 0x27, id2 0x31.
 void st16_em27_31_move(STAGE_WORK *wp)
 {
-    D_80103BB8[wp->routine_0](wp);
+    st16_em27_31_tbl[wp->routine_0](wp);
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
     EM_Char_Move2(wp);
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void func_801017F4(void)
+void st16_em0a_32_pose_0(void)
 {
 }
 
-void func_801017FC(void)
+void st16_em0a_32_pose_1(void)
 {
 }
 
@@ -405,7 +405,7 @@ void st16_em0a_32_move(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80101C4C(STAGE_OBJ *wp)
+void st16_w5a4_06_32_pose_0(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -430,9 +430,9 @@ void func_80101CE0(void)
 {
 }
 
-void func_80101CE8(STAGE_OBJ *wp)
+void st16_w5a4_06_32_main(STAGE_OBJ *wp)
 {
-    D_80103C5C[wp->routine_1](wp);
+    st16_w5a4_06_32_pose_tbl[wp->routine_1](wp);
 }
 
 // The stage's WORK_5A4 table: kind 0x06, id2 0x32.
@@ -460,7 +460,7 @@ void st16_w5a4_06_32_move(STAGE_OBJ *wp)
         st16_face_eyes_set_1f5c(wp, face, 0);
         wp->routine_0++;
     }
-    func_80101CE8(wp);
+    st16_w5a4_06_32_main(wp);
     if (STAGE_SCENE_BYTE(8) == 1)
     {
         switch (STAGE_SCENE_BYTE(9))
@@ -565,7 +565,7 @@ void st16_face_update_1fd4(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_8010211C(STAGE_OBJ *wp)
+void st16_em27_32_init(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x200;
@@ -576,11 +576,11 @@ void func_8010211C(STAGE_OBJ *wp)
     wp->value_78       = 0;
     wp->flags_0 |= 3;
     wp->routine_0++;
-    func_80102190(wp);
+    st16_em27_32_main(wp);
     wp->rotation.z = 0xB4;
 }
 
-void func_80102190(STAGE_OBJ *wp)
+void st16_em27_32_main(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -604,7 +604,7 @@ void func_80102190(STAGE_OBJ *wp)
     }
 }
 
-void func_8010223C(STAGE_FX *wp)
+void st16_em27_32_close(STAGE_FX *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -612,7 +612,7 @@ void func_8010223C(STAGE_FX *wp)
 // The stage's EM (0x3C0-byte slot) table: kind 0x27, id2 0x32.
 void st16_em27_32_move(STAGE_WORK *wp)
 {
-    D_80103C64[wp->routine_0](wp);
+    st16_em27_32_tbl[wp->routine_0](wp);
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
     EM_Char_Move2(wp);
     EM_World_Pos_Calc_YXZ(wp);
@@ -929,7 +929,7 @@ void func_80102C50(void)
 {
 }
 
-void func_80102C58(STAGE_FX *wp)
+void st16_jet_flame_puffs(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {

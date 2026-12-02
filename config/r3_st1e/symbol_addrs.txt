@@ -13,8 +13,8 @@ stcom02_D_0070 = 0x80105B10;
 stcom02_move_tbl = 0x80105BB0;
 
 // Stage-unique data split into its own tables
-D_80105BFC = 0x80105BFC;
-D_80105C08 = 0x80105C08;
+st1e_uv_anim_2_frames_tbl = 0x80105BFC;
+st1e_uv_anim_3_frames_tbl = 0x80105C08;
 
 // Capcom names (tcrf: EM09_49.C, em1c)
 StXX_em26_49_move = 0x80101554; // type:func
@@ -101,3 +101,11 @@ st1e_em27_main = 0x80101E3C; // type:func
 st1e_em27_close = 0x80101EA4; // type:func
 st1e_em27_pose_tbl = 0x80104A38;
 st1e_em27_pose_4 = 0x80101E28; // type:func
+st1e_em0a_pose_0 = 0x80101B54; // type:func
+st1e_uv_anim_0 = 0x80103858; // type:func
+st1e_uv_anim_1 = 0x801038E4; // type:func
+st1e_uv_anim_2 = 0x801039C4; // type:func
+st1e_uv_anim_3 = 0x80103AA4; // type:func
+st1e_uv_anim_4 = 0x80103B84; // type:func
+st1e_uv_anim_1_frames_tbl = 0x80105BE0;
+st1e_uv_anim_4_frames_tbl = 0x80105C1C;

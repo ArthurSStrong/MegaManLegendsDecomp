@@ -12,9 +12,9 @@ stcom02_D_006E = 0x80107D7A;
 stcom02_D_0070 = 0x80107D7C;
 stcom02_move_tbl = 0x80107E1C;
 // Stage-unique data.
-D_80107E4C = 0x80107E4C; // ST02_ANIM[14]
-D_80107E68 = 0x80107E68; // ST02_ANIM[5]
-D_80107E74 = 0x80107E74; // ST02_ANIM[9]
+st02_uv_anim_1_frames_tbl = 0x80107E4C; // ST02_ANIM[14]
+st02_uv_anim_2_frames_tbl = 0x80107E68; // ST02_ANIM[5]
+st02_uv_anim_3_frames_tbl = 0x80107E74; // ST02_ANIM[9]
 
 // Named after exact twins (tools/propagate_names.py).
 st02_screen_tile_draw = 0x8010032C; // type:func
@@ -171,3 +171,9 @@ st02_spinner_open = 0x80105C28; // type:func
 st02_jet_flame_puffs = 0x80105258; // type:func
 st02_event_script = 0x8010738C;
 st02_event_slot_tbl = 0x80107328;
+st02_uv_anim_0 = 0x80106200; // type:func
+st02_uv_anim_1 = 0x8010628C; // type:func
+st02_uv_anim_2 = 0x8010636C; // type:func
+st02_uv_anim_3 = 0x8010644C; // type:func
+st02_uv_anim_4 = 0x8010652C; // type:func
+st02_uv_anim_4_frames_tbl = 0x80107E88;

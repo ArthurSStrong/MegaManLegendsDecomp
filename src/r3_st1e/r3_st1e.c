@@ -979,7 +979,7 @@ void st1e_em0a_init(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_80101B54(void)
+void st1e_em0a_pose_0(void)
 {
 }
 

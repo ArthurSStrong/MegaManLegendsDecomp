@@ -77,7 +77,7 @@ void func_80100328(STAGE_ROOM_WORK *wp)
 }
 
 // Sets the room-entry request (Room_entry): stage 0x10, room `mode`, at the origin.
-void func_80100374(uint8 mode)
+void st16_entry_set_0374(uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 0x10;
@@ -114,7 +114,7 @@ void func_80100424(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100374(1);
+        st16_entry_set_0374(1);
         wp->child_24->flags_0 &= 0xFC;
         child            = wp->child_28;
         child->routine_1 = 1;
@@ -142,7 +142,7 @@ void func_801004D0(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100374(0);
+        st16_entry_set_0374(0);
         wp->child_28->flags_0 &= 0xFC;
         child = wp->child_2C;
         child->flags_0 &= 0xFD;
@@ -161,7 +161,7 @@ void func_80100560(STAGE_ROOM_WORK *wp)
     if (wp->routine_5 == 0 && Fade_busy == 0)
     {
         Fade_start(3);
-        func_80100374(2);
+        st16_entry_set_0374(2);
         child            = wp->child_24;
         child->routine_0 = 2;
         child->routine_1 = 1;
@@ -280,7 +280,7 @@ void func_801006A8(STAGE_ROOM_WORK *wp)
 }
 
 // Sets the room-entry request (Room_entry): stage 0xA, room `mode`, at the origin.
-void func_80100970(uint8 mode)
+void st16_entry_set_0970(uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 0xA;
@@ -313,7 +313,7 @@ void func_80100A08(STAGE_ROOM_WORK *wp)
 
     if (wp->frame_10 == 0)
     {
-        func_80100970(1);
+        st16_entry_set_0970(1);
         child = wp->child_24;
         child->flags_0 &= 0xFC;
         child = wp->child_28;
@@ -333,7 +333,7 @@ void func_80100A7C(STAGE_ROOM_WORK *wp)
     pl = &Player_work;
     if (wp->frame_10 == 0)
     {
-        func_80100970(2);
+        st16_entry_set_0970(2);
         child            = wp->child_24;
         child->routine_1 = 2;
         child->routine_2 = 0;
@@ -359,7 +359,7 @@ void func_80100B24(STAGE_ROOM_WORK *wp)
         if (Fade_busy == 0)
         {
             Fade_start(3);
-            func_80100970(0);
+            st16_entry_set_0970(0);
             child            = wp->child_24;
             child->routine_1 = 3;
             child->routine_2 = 0;
@@ -482,6 +482,6 @@ void func_80100C84(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100F60(void)
+void st16_em0a_31_pose_0(void)
 {
 }

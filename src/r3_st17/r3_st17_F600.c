@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st17.h"
 
-void func_8010F600(STAGE_OBJ *wp, ST17_RIG2 *rig)
+void st17_w5a4_12_02_smoke_pos_set(STAGE_OBJ *wp, ST17_RIG2 *rig)
 {
     STAGE_MATRIX m;
     STCOM_FIXED_VECTOR scale = {0x1000, 0x1000, 0x1000, 0};
@@ -19,9 +19,9 @@ void func_8010F600(STAGE_OBJ *wp, ST17_RIG2 *rig)
     }
 }
 
-void func_8010F724(STAGE_OBJ *wp)
+void st17_w5a4_12_03_move(STAGE_OBJ *wp)
 {
-    D_8011BF78[wp->routine_1](wp);
+    st17_w5a4_12_03_pose_tbl[wp->routine_1](wp);
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
@@ -29,7 +29,7 @@ void func_8010F724(STAGE_OBJ *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void func_8010F7DC(STAGE_OBJ *wp)
+void st17_w5a4_12_03_pose_0(STAGE_OBJ *wp)
 {
     STCOM_SVECTOR pos[3] = {{-14000, -9000, 4000, 0}, {0, -8000, 0, 0}, {-4000, -8000, 0, 0}};
     sint32 i;
@@ -62,7 +62,7 @@ void func_8010F7DC(STAGE_OBJ *wp)
     EM_Char_Set(wp, 0, 0);
 }
 
-void func_8010F944(STAGE_OBJ *wp)
+void st17_w5a4_12_03_pose_1(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_C == 1)
     {
@@ -75,7 +75,7 @@ void func_8010F944(STAGE_OBJ *wp)
     }
 }
 
-void func_8010F9C8(STAGE_OBJ *wp)
+void st17_w5a4_12_03_pose_2(STAGE_OBJ *wp)
 {
     if (Scene_work.value_10 < 0x30)
     {
@@ -88,7 +88,7 @@ void func_8010F9C8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010FA14(STAGE_OBJ *wp)
+void st17_w5a4_12_03_pose_3(STAGE_OBJ *wp)
 {
     if (Scene_work.value_10 < 0x64)
     {
@@ -105,7 +105,7 @@ void func_8010FA14(STAGE_OBJ *wp)
     }
 }
 
-void func_8010FAA0(STAGE_OBJ *wp)
+void st17_w5a4_12_03_pose_4(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
