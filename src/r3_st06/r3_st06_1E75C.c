@@ -265,12 +265,12 @@ void st06_boat_matrix_set(ST06_BOAT *wp)
     RotMatrixZ(wp->rotation.z, &wp->matrix_8C.m);
 }
 
-void func_8011F2B0(STAGE_OBJ *wp)
+void st06_shl10_move(STAGE_OBJ *wp)
 {
-    D_8012B82C[wp->routine_0](wp);
+    st06_shl10_tbl[wp->routine_0](wp);
 }
 
-void func_8011F2EC(ST06_10C *wp)
+void st06_shl10_init(ST06_10C *wp)
 {
     ST06_10C *obj;
 
@@ -287,7 +287,7 @@ void func_8011F2EC(ST06_10C *wp)
     wp->position_AC = wp->position;
 }
 
-void func_8011F3DC(ST06_10C *wp)
+void st06_shl10_follow(ST06_10C *wp)
 {
     ST06_10C *obj;
 
@@ -298,7 +298,7 @@ void func_8011F3DC(ST06_10C *wp)
     wp->position_AC    = wp->position;
 }
 
-void func_8011F454(ST06_10C *wp)
+void st06_shl10_shake(ST06_10C *wp)
 {
     ST06_10C *obj;
 

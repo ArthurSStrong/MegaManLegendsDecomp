@@ -1007,7 +1007,7 @@ void func_801025F4(sint32 x, sint32 y, sint16 radius, sint16 shade)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_8010282C(ST1A_ROOM_FX *wp, uint8 variant)
+void st1a_wall_shards_open(ST1A_ROOM_FX *wp, uint8 variant)
 {
     STAGE_FX *ep;
 
@@ -1193,7 +1193,7 @@ void func_80102CC8(ST1A_ROOM_FX *wp)
         D_800BBA9C               = 0;
         D_800BBA94               = 0;
         D_800BBA98               = 0xE00000;
-        func_8010282C(wp, 0);
+        st1a_wall_shards_open(wp, 0);
         obj             = Sce_slot_open(&D_8012F7B8);
         obj->rotation.z = 0x140;
         wp->child_24->flags_0 &= ~2;
@@ -1212,7 +1212,7 @@ void func_80102DD8(ST1A_ROOM_FX *wp)
     if (wp->frame_10 == 0)
     {
         Close_EFFECT_WORK(wp->fx_A0);
-        func_8010282C(wp, 1);
+        st1a_wall_shards_open(wp, 1);
         wp->child_28->rotation.y = 0x80;
         Map_layer_tbl[0].flags_0 = 0;
         alpha                    = 0;
@@ -1243,7 +1243,7 @@ void func_80102E8C(ST1A_ROOM_FX *wp)
     if (wp->frame_10 == 0)
     {
         Close_EFFECT_WORK(wp->fx_A0);
-        func_8010282C(wp, 2);
+        st1a_wall_shards_open(wp, 2);
         wp->child_28->rotation.y = 0x800;
         obj                      = Sce_slot_open(&D_8012F7CC);
         obj->u_C.b.byte_C        = wp->child_28->value_1;
@@ -1264,7 +1264,7 @@ void func_80102F20(ST1A_ROOM_FX *wp)
         Close_EM_WORK(wp->child_28);
         Close_WORK_50(wp->child_2C);
         Close_EFFECT_WORK(wp->fx_A0);
-        func_8010282C(wp, 3);
+        st1a_wall_shards_open(wp, 3);
         obj                 = Sce_slot_open(&D_8012F7E0);
         obj->routine_1      = 1;
         obj->value_48.value = 0;
@@ -1794,15 +1794,15 @@ void func_80103ECC(ST1A_ROOM_FX *wp)
             pos.x     = 0x96;
             pos.y     = -0xC1;
             pos.z     = 0x5DC;
-            wp->fx_A0 = func_8012B320(&pos, 0xA, 1, 0x14, -3, 1, 1);
+            wp->fx_A0 = st1a_smoke_column_open(&pos, 0xA, 1, 0x14, -3, 1, 1);
             pos.x     = 0;
             pos.y     = -0xC1;
             pos.z     = 0x898;
-            wp->fx_9C = func_8012B320(&pos, 4, 2, 0x14, -3, 1, 0);
+            wp->fx_9C = st1a_smoke_column_open(&pos, 4, 2, 0x14, -3, 1, 0);
             pos.x     = -0x96;
             pos.y     = -0xC1;
             pos.z     = 0x960;
-            wp->fx_98 = func_8012B320(&pos, 0xA, 1, 0x14, -3, 1, 0);
+            wp->fx_98 = st1a_smoke_column_open(&pos, 0xA, 1, 0x14, -3, 1, 0);
             wp->routine_6++;
             break;
         case 1:
@@ -1823,16 +1823,16 @@ void func_80103ECC(ST1A_ROOM_FX *wp)
     switch (wp->frame_10)
     {
         case 0x1E:
-            func_8012B440(0, 0x50, 0, 0xF, 0x80, 3);
+            st1a_smoke_column_spark_open(0, 0x50, 0, 0xF, 0x80, 3);
             break;
         case 0x28:
-            func_8012B440(0, 0x28, 3, 0x14, 0x60, 4);
+            st1a_smoke_column_spark_open(0, 0x28, 3, 0x14, 0x60, 4);
             break;
         case 0x2D:
-            func_8012B440(0, 0x50, 2, 0x14, 0x80, 4);
+            st1a_smoke_column_spark_open(0, 0x50, 2, 0x14, 0x80, 4);
             // fall through
         case 0x41:
-            func_8012B440(0, 0x32, 1, 0x14, 0x80, 6);
+            st1a_smoke_column_spark_open(0, 0x32, 1, 0x14, 0x80, 6);
             break;
     }
     if (wp->frame_10 > 0x1E && wp->frame_10 < 0x5A)

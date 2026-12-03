@@ -76,7 +76,7 @@ sint32 func_80112488(ST06_ACTOR *wp)
     return 1;
 }
 
-void func_801124BC(ST06_ACTOR *wp)
+void st06_em25_02_move(ST06_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -310,7 +310,7 @@ sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp)
     return 0;
 }
 
-void func_80112B90(ST06_ACTOR *wp)
+void st06_em25_04_move(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
@@ -506,7 +506,7 @@ void func_80113158(ST06_ACTOR *wp)
     }
 }
 
-void func_8011320C(STAGE_OBJ *wp)
+void st06_em25_0b_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -632,7 +632,7 @@ sint32 func_80113548(ST06_ACTOR *wp)
     return 0;
 }
 
-void func_80113678(ST06_ACTOR *wp)
+void st06_em26_04_move(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
@@ -828,7 +828,7 @@ void func_80113C40(ST06_ACTOR *wp)
     }
 }
 
-void func_80113CF4(STAGE_ACTOR *wp)
+void st06_em28_02_move(STAGE_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -952,7 +952,7 @@ void func_801140DC(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801140FC(STAGE_ACTOR *wp)
+void st06_em2a_01_move(STAGE_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -1056,9 +1056,9 @@ void func_80114430(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_80114450(STAGE_OBJ *wp)
+void st06_em2d_move(STAGE_OBJ *wp)
 {
-    D_8012547C[wp->variant_3](wp);
+    st06_em2d_variant_tbl[wp->variant_3](wp);
 }
 
 void func_8011448C(STAGE_OBJ *wp)
@@ -1187,12 +1187,12 @@ void func_80114880(ST06_ACTOR *wp)
     }
 }
 
-void func_8011494C(STAGE_OBJ *wp)
+void st06_em2e_move(STAGE_OBJ *wp)
 {
-    D_8012551C[wp->routine_0](wp);
+    st06_em2e_tbl[wp->routine_0](wp);
 }
 
-void func_80114988(ST06_BEAM *wp)
+void st06_em2e_init(ST06_BEAM *wp)
 {
     STCOM_SVECTOR ahead;
     STCOM_FIXED_VECTOR unused; // retail's frame has room for it
@@ -1238,19 +1238,19 @@ void func_80114AFC(STAGE_OBJ *wp)
     Sound_call2(0xFF, &wp->position);
 }
 
-void func_80114B30(ST06_BEAM *wp)
+void st06_em2e_extend(ST06_BEAM *wp)
 {
     sint32 d;
 
     wp->position_prev = wp->position;
-    func_80114FA8(wp, wp->routine_3);
+    st06_em2e_segment_open(wp, wp->routine_3);
     d              = ++wp->routine_3 * 100;
     wp->position.x = wp->parts_2C8.origin_0.x + ((wp->dir_44.x * d) >> 12);
     wp->position.y = wp->parts_2C8.origin_0.y + ((wp->dir_44.y * d) >> 12);
     wp->position.z = wp->parts_2C8.origin_0.z + ((wp->dir_44.z * d) >> 12);
     EM_Char_Move2(wp);
     EM_World_Pos_Calc_YXZ(wp);
-    if (func_80114F10(wp))
+    if (st06_em2e_wall_check(wp))
     {
         Sound_key_off_voice(0x12);
         Sound_call2(0x140, &wp->position);
@@ -1269,11 +1269,11 @@ void func_80114B30(ST06_BEAM *wp)
         EM_World_Pos_Calc_YXZ(wp);
         wp->routine_2 = 0xF;
     }
-    func_80114F48(wp);
+    st06_em2e_atari_set(wp);
     wp->parts_2C8.lit_14 = wp->routine_3 * 2;
 }
 
-void func_80114CFC(ST06_BEAM *wp)
+void st06_em2e_hold(ST06_BEAM *wp)
 {
     if (wp->value_A7 < 0 && --wp->routine_2 == 0)
     {
@@ -1288,11 +1288,11 @@ void func_80114CFC(ST06_BEAM *wp)
     {
         EM_Char_Move2(wp);
         EM_World_Pos_Calc_YXZ(wp);
-        func_80114F48(wp);
+        st06_em2e_atari_set(wp);
     }
 }
 
-void func_80114DC4(ST06_BEAM *wp)
+void st06_em2e_retract(ST06_BEAM *wp)
 {
     ST06_PARTS *parts;
     sint32 d;
@@ -1301,7 +1301,7 @@ void func_80114DC4(ST06_BEAM *wp)
     if (wp->value_A7 < 0)
     {
         wp->position_prev = wp->position;
-        func_8011505C(wp, wp->routine_3 >> 1);
+        st06_em2e_segment_close(wp, wp->routine_3 >> 1);
         d              = --wp->routine_3 * 0x32;
         wp->position.x = wp->parts_2C8.origin_0.x + ((wp->dir_44.x * d) >> 12);
         wp->position.y = wp->parts_2C8.origin_0.y + ((wp->dir_44.y * d) >> 12);
@@ -1316,14 +1316,14 @@ void func_80114DC4(ST06_BEAM *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void func_80114EE4(STAGE_OBJ *wp)
+void st06_em2e_close(STAGE_OBJ *wp)
 {
     wp->u_C.b.byte_C = 1;
     Close_EM_WORK(wp);
     Sound_key_off_voice(0x12);
 }
 
-sint32 func_80114F10(ST06_BEAM *wp)
+sint32 st06_em2e_wall_check(ST06_BEAM *wp)
 {
     if (!(wp->parts_2C8.hit_8 & 0xFF000000))
     {
@@ -1332,14 +1332,14 @@ sint32 func_80114F10(ST06_BEAM *wp)
     return 1;
 }
 
-void func_80114F48(ST06_BEAM *wp)
+void st06_em2e_atari_set(ST06_BEAM *wp)
 {
     Set_Atari(&wp->pos_1A0, 0x20, 0, 0xA000, wp->value_1, &wp->parts_2C8.hit_8, 0x64000010, 0,
                   0);
     wp->parts_2C8.hit_8 = 0;
 }
 
-void func_80114FA8(ST06_BEAM *wp, uint8 index)
+void st06_em2e_segment_open(ST06_BEAM *wp, uint8 index)
 {
     ST06_10C *part;
 
@@ -1357,12 +1357,12 @@ void func_80114FA8(ST06_BEAM *wp, uint8 index)
     }
 }
 
-void func_8011505C(ST06_BEAM *wp, sint32 arg1)
+void st06_em2e_segment_close(ST06_BEAM *wp, sint32 arg1)
 {
     wp->parts_2C8.mask_10 &= ~(1 << arg1);
 }
 
-void func_80115078(ST06_OBJ *wp)
+void st06_em2f_move(ST06_OBJ *wp)
 {
     sint8 temp_v0;
     uint8 temp_v0_2;
@@ -1371,7 +1371,7 @@ void func_80115078(ST06_OBJ *wp)
     {
         Model_Shadow_Trans(wp, 0x30, 0x100, 0);
     }
-    D_80125538[wp->routine_0](wp);
+    st06_em2f_tbl[wp->routine_0](wp);
     temp_v0          = (uint8)wp->u_E.b.byte_E + 1;
     wp->u_E.b.byte_E = temp_v0;
     if (temp_v0 >= 3)
@@ -1386,7 +1386,7 @@ void func_80115078(ST06_OBJ *wp)
     }
 }
 
-void func_80115128(STAGE_OBJ *wp)
+void st06_em2f_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
@@ -1516,7 +1516,7 @@ void func_801153B0(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_801154E4(STAGE_OBJ *wp)
+void st06_em32_01_move(STAGE_OBJ *wp)
 {
     wp->scale.v.pad = 0x4210;
     D_80125554[wp->routine_0](wp);
@@ -1582,9 +1582,9 @@ void func_8011569C(STAGE_OBJ *wp)
     Obj_pos_adj_round(&obj->position_fixed.v, &obj->position);
 }
 
-void func_80115764(STAGE_OBJ *wp)
+void st06_em3f_move(STAGE_OBJ *wp)
 {
-    D_80125568[wp->variant_3](wp);
+    st06_em3f_variant_tbl[wp->variant_3](wp);
 }
 
 void func_801157A0(ST06_ACTOR *wp)
@@ -1614,7 +1614,7 @@ void func_801157A0(ST06_ACTOR *wp)
     EM_Char_Move(wp);
 }
 
-void func_801158B8(ST06_ACTOR *wp)
+void st06_em42_01_move(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)

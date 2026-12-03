@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st06.h"
 
-void func_8011AD50(STAGE_OBJ *wp)
+void st06_eve07_move(STAGE_OBJ *wp)
 {
-    D_80125A6C[wp->routine_0](wp);
+    st06_eve07_tbl[wp->routine_0](wp);
 }
 
 void func_8011AD8C(STAGE_OBJ *wp)
@@ -70,7 +70,7 @@ void func_8011ADD0(ST06_EVENT *wp)
 
 void st06_stcom34_move(STAGE_OBJ *wp)
 {
-    D_80125A74[wp->routine_0](wp);
+    st06_eve08_tbl[wp->routine_0](wp);
 }
 
 void func_8011B00C(ST06_EVENT *wp)

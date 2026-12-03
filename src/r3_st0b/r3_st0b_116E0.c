@@ -4,12 +4,12 @@
 // The ferries' model scale, copied by several routines.
 const STCOM_FIXED_VECTOR D_80100284 = {0x200, 0x200, 0x200, 0};
 
-void func_801116E0(STAGE_OBJ *wp)
+void st0b_shl10_move(STAGE_OBJ *wp)
 {
-    D_8011B76C[wp->routine_0](wp);
+    st0b_shl10_tbl[wp->routine_0](wp);
 }
 
-void func_8011171C(ST0B_10C_E *wp)
+void st0b_shl10_init(ST0B_10C_E *wp)
 {
     ST0B_10C_E *obj;
 
@@ -26,7 +26,7 @@ void func_8011171C(ST0B_10C_E *wp)
     wp->position_AC = wp->position;
 }
 
-void func_8011180C(ST0B_10C_C *wp)
+void st0b_shl10_follow(ST0B_10C_C *wp)
 {
     ST0B_10C_C *obj;
 
@@ -37,7 +37,7 @@ void func_8011180C(ST0B_10C_C *wp)
     wp->position_AC    = wp->position;
 }
 
-void func_80111884(ST0B_10C_D *wp)
+void st0b_shl10_shake(ST0B_10C_D *wp)
 {
     ST0B_10C_D *obj;
 

@@ -5058,7 +5058,7 @@ void st1a_w5a4_13_02_main(ST1A_OBJ *wp)
             case 6:
                 if (wp->value_6E > 0)
                 {
-                    func_8011C080(wp);
+                    st1a_w5a4_13_02_action_select(wp);
                 }
                 else
                 {
@@ -5413,11 +5413,11 @@ void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
                 wp->anim_AC = 7;
                 wp->routine_2++;
                 bp->hit_0.flags_0.half &= ~0x180;
-                if (func_8011BD08(wp, 0) != 0)
+                if (st1a_w5a4_13_02_beam_open(wp, 0) != 0)
                 {
                     bp->hit_0.flags_0.half |= 0x80;
                 }
-                if (func_8011BD08(wp, 1) != 0)
+                if (st1a_w5a4_13_02_beam_open(wp, 1) != 0)
                 {
                     bp->hit_0.flags_0.half |= 0x100;
                 }
@@ -5429,8 +5429,8 @@ void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
                 wp->value_64.half[0]       = (bp->hit_0.flags_0.h[1] & 1) ? 2 : -2;
                 wp->u_E.b.byte_F |= 0x40;
             }
-            func_8011BDD8(wp, 0);
-            func_8011BDD8(wp, 1);
+            st1a_w5a4_13_02_charge_draw(wp, 0);
+            st1a_w5a4_13_02_charge_draw(wp, 1);
             bp->value_72[0]++;
             bp->value_72[1]++;
             break;
@@ -5439,12 +5439,12 @@ void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
             wp->value_64.words.integer += wp->value_64.half[0];
             if (bp->value_72[0] != 0)
             {
-                func_8011BDD8(wp, 0);
+                st1a_w5a4_13_02_charge_draw(wp, 0);
                 bp->value_72[0]--;
             }
             if (bp->value_72[1] != 0)
             {
-                func_8011BDD8(wp, 1);
+                st1a_w5a4_13_02_charge_draw(wp, 1);
                 bp->value_72[1]--;
             }
             if (wp->value_A7 < 0)
@@ -5688,7 +5688,7 @@ void st1a_w5a4_13_02_action_5(ST1A_OBJ *wp)
             bp->hit_0.value_8 = Work_5A4_param_tbl[wp->kind_2]->value_A;
             wp->value_493     = 0;
             wp->value_492     = 0;
-            if (func_8011E9E8(&Player_work.position) != 0)
+            if (st1a_arena_inner_check(&Player_work.position) != 0)
             {
                 bp->target_38 = Player_work.position;
             }
@@ -5832,7 +5832,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 0xFFF;
             if (bp->hit_0.value_6 == 0)
             {
-                func_8011BDD8(wp, 0);
+                st1a_w5a4_13_02_charge_draw(wp, 0);
                 bp->value_72[0]++;
                 if (bp->hit_0.value_4 == 0)
                 {
@@ -5861,7 +5861,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 0xFFF;
             if (bp->value_72[0] < 0)
             {
-                func_8011BDD8(wp, 0);
+                st1a_w5a4_13_02_charge_draw(wp, 0);
                 bp->value_72[0] -= 4;
             }
             if (--bp->hit_0.value_4 < 0)
@@ -5869,7 +5869,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 wp->routine_2++;
                 wp->u_E.b.byte_E |= 2;
                 bp->hit_0.flags_0.half &= ~0x80;
-                if (func_8011BD08(wp, 0) != 0)
+                if (st1a_w5a4_13_02_beam_open(wp, 0) != 0)
                 {
                     bp->hit_0.flags_0.half |= 0x80;
                 }
@@ -5901,7 +5901,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 (wp->rotation.y + Muku(&wp->part_180[10], &Player_work.position,
                                                 wp->rotation.y, wp->value_64.words.integer)) &
                 0xFFF;
-            func_8011BDD8(wp, 1);
+            st1a_w5a4_13_02_charge_draw(wp, 1);
             bp->value_72[1]++;
             if (bp->hit_0.value_4 == 0)
             {
@@ -5926,7 +5926,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 0xFFF;
             if (bp->value_72[1] < 0)
             {
-                func_8011BDD8(wp, 1);
+                st1a_w5a4_13_02_charge_draw(wp, 1);
                 bp->value_72[1] -= 4;
             }
             if (--bp->hit_0.value_4 < 0)
@@ -5934,7 +5934,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
                 wp->routine_2++;
                 wp->u_E.b.byte_E |= 1;
                 bp->hit_0.flags_0.half &= ~0x100;
-                if (func_8011BD08(wp, 1) != 0)
+                if (st1a_w5a4_13_02_beam_open(wp, 1) != 0)
                 {
                     bp->hit_0.flags_0.half |= 0x100;
                 }
@@ -6054,7 +6054,7 @@ sint32 func_8011BC80(void)
     return 1;
 }
 
-sint32 func_8011BD08(ST1A_OBJ *wp, sint32 i)
+sint32 st1a_w5a4_13_02_beam_open(ST1A_OBJ *wp, sint32 i)
 {
     ST1A_BLOCK *bp = (ST1A_BLOCK *)&wp->hit_440;
 
@@ -6074,7 +6074,7 @@ sint32 func_8011BD08(ST1A_OBJ *wp, sint32 i)
     return 0;
 }
 
-void func_8011BDD8(ST1A_OBJ *wp, uint8 side)
+void st1a_w5a4_13_02_charge_draw(ST1A_OBJ *wp, uint8 side)
 {
     ST1A_BLOCK *bp;
     STCOM23_PACKET *p;
@@ -6130,7 +6130,7 @@ void func_8011BDD8(ST1A_OBJ *wp, uint8 side)
 // Register allocation: the one-pass loop pins the flags load after ai's set, so ai lives 84 insns
 // and ties sum's priority; sum, declared first, has the lower pseudo number and wins the tie (t1).
 // The loop around the routine stores weights i's reference so i outranks its extended copies.
-sint32 func_8011C080(ST1A_OBJ *wp)
+sint32 st1a_w5a4_13_02_action_select(ST1A_OBJ *wp)
 {
     sint16 sum;
     ST1A_AI *ai;
@@ -6705,7 +6705,7 @@ void st1a_w5a4_16_00_action_2(ST1A_OBJ *wp)
                                                 wp->rotation.y & 0xFFF, 0x20);
             }
             Obj_pos_set(wp, 0x400, 0, 0);
-            if (func_8011E9E8(&wp->position) == 0)
+            if (st1a_arena_inner_check(&wp->position) == 0)
             {
                 Sound_call2(0x1ED, &wp->position);
                 wp->routine_2++;
@@ -6759,7 +6759,7 @@ void st1a_w5a4_16_00_action_2(ST1A_OBJ *wp)
             break;
         case 7:
             Obj_pos_set(wp, -0x1E0, 0, 0);
-            if (func_8011EAC0(&wp->position) != 0)
+            if (st1a_arena_circle_check(&wp->position) != 0)
             {
                 wp->routine_2++;
             }
@@ -6830,7 +6830,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
                 if (++aim->timer_C0 >= 0x14)
                 {
                     aim->count_A4++;
-                    if (func_8011EAC0(&wp->position) != 0)
+                    if (st1a_arena_circle_check(&wp->position) != 0)
                     {
                         Sound_call2(0x1F0, &wp->position);
                         aim->value_98 = 1;
@@ -6872,7 +6872,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
                 wp->position.z         = wp->position_fixed.v.z >> 16;
                 break;
             }
-            if (func_8011EA54(&Player_work.position) != 0)
+            if (st1a_arena_outer_check(&Player_work.position) != 0)
             {
                 aim->target_0 = Player_work.position;
             }
@@ -6906,7 +6906,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
                     slot->matrix_8C       = wp->matrix_420;
                 }
             }
-            if (func_8011F150((STAGE_OBJ *)wp, -5) != 0 && wp->value_A7 < 0)
+            if (st1a_w5a4_16_00_y_move((STAGE_OBJ *)wp, -5) != 0 && wp->value_A7 < 0)
             {
                 aim->value_98 = 1;
                 aim->value_9A = 0;
@@ -6916,7 +6916,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
             }
             break;
         case 5:
-            if (func_8011EA54(&Player_work.position) != 0)
+            if (st1a_arena_outer_check(&Player_work.position) != 0)
             {
                 aim->target_0 = Player_work.position;
             }
@@ -6932,7 +6932,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
             }
             wp->rotation.y +=
                 Muku(&wp->position, &aim->target_0, wp->rotation.y & 0xFFF, 0x80);
-            func_8011F150((STAGE_OBJ *)wp, 0);
+            st1a_w5a4_16_00_y_move((STAGE_OBJ *)wp, 0);
             if (wp->value_A7 < 0)
             {
                 aim->value_98 = 1;
@@ -6947,7 +6947,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
             aim->target_0.z = 0x400;
             wp->rotation.y +=
                 Muku(&wp->position, &aim->target_0, wp->rotation.y & 0xFFF, 0x80);
-            func_8011F150((STAGE_OBJ *)wp, 0);
+            st1a_w5a4_16_00_y_move((STAGE_OBJ *)wp, 0);
             if (wp->value_A7 < 0)
             {
                 aim->value_98 = 1;
@@ -7055,7 +7055,7 @@ void st1a_w5a4_16_00_action_4(ST1A_OBJ *wp)
             }
             break;
         case 5:
-            if (func_8011F150((STAGE_OBJ *)wp, -5) != 0)
+            if (st1a_w5a4_16_00_y_move((STAGE_OBJ *)wp, -5) != 0)
             {
                 wp->routine_1 = 1;
                 wp->routine_2 = 0;
@@ -7317,7 +7317,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 Muku(&wp->position, &Player_work.position, wp->rotation.y & 0xFFF, 0x80);
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xA;
                 aim->value_9B = 0;
@@ -7330,7 +7330,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xC;
                 aim->value_9B = 0;
@@ -7344,7 +7344,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xB;
                 aim->value_9B = 0;
@@ -7358,7 +7358,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xC;
                 aim->value_9B = 0;
@@ -7372,7 +7372,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xB;
                 aim->value_9B = 0;
@@ -7386,7 +7386,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xC;
                 aim->value_9B = 0;
@@ -7400,7 +7400,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xB;
                 aim->value_9B = 0;
@@ -7414,7 +7414,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xC;
                 aim->value_9B = 0;
@@ -7428,7 +7428,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xB;
                 aim->value_9B = 0;
@@ -7442,7 +7442,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                 0x40;
             if (wp->value_A7 < 0)
             {
-                func_8011F208();
+                st1a_w5a4_16_00_debris_drop();
                 aim->value_98 = 1;
                 aim->value_9A = 0xC;
                 aim->value_9B = 0;
@@ -7473,7 +7473,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
             }
             break;
         case 16:
-            if (func_8011F150((STAGE_OBJ *)wp, -5) != 0)
+            if (st1a_w5a4_16_00_y_move((STAGE_OBJ *)wp, -5) != 0)
             {
                 wp->routine_1 = 1;
                 wp->routine_2 = 0;
@@ -7491,7 +7491,7 @@ void st1a_w5a4_16_00_action_7(STAGE_OBJ *wp)
     wp->routine_3 = 0;
 }
 
-sint32 func_8011E9E8(STCOM_SVECTOR *pos)
+sint32 st1a_arena_inner_check(STCOM_SVECTOR *pos)
 {
     sint32 x;
     sint32 z;
@@ -7513,7 +7513,7 @@ sint32 func_8011E9E8(STCOM_SVECTOR *pos)
     return 0;
 }
 
-sint32 func_8011EA54(STCOM_SVECTOR *pos)
+sint32 st1a_arena_outer_check(STCOM_SVECTOR *pos)
 {
     sint32 x;
     sint32 z;
@@ -7535,7 +7535,7 @@ sint32 func_8011EA54(STCOM_SVECTOR *pos)
     return 0;
 }
 
-sint32 func_8011EAC0(STCOM_SVECTOR *pos)
+sint32 st1a_arena_circle_check(STCOM_SVECTOR *pos)
 {
     return pos->x * pos->x + (pos->z - 0x400) * (pos->z - 0x400) <= 0xC5C0F;
 }
@@ -7759,7 +7759,7 @@ void st1a_w5a4_16_00_damage(ST1A_OBJ *wp)
     }
 }
 
-sint32 func_8011F150(STAGE_OBJ *wp, sint32 dy)
+sint32 st1a_w5a4_16_00_y_move(STAGE_OBJ *wp, sint32 dy)
 {
     sint32 landed;
 
@@ -7793,7 +7793,7 @@ sint32 func_8011F1AC(STAGE_OBJ *wp, sint32 dy)
     return landed;
 }
 
-void func_8011F208(void)
+void st1a_w5a4_16_00_debris_drop(void)
 {
     STAGE_10C *slot;
 

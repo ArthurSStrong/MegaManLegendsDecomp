@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st06.h"
 
-void func_8010D1F8(ST06_ACTOR *wp)
+void st06_em14_00_move(ST06_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -300,7 +300,7 @@ sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp)
     return 0;
 }
 
-void func_8010D9D4(ST06_ACTOR *wp)
+void st06_em14_01_move(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
@@ -496,7 +496,7 @@ void func_8010DF94(ST06_ACTOR *wp)
     }
 }
 
-void func_8010E048(STAGE_OBJ *wp)
+void st06_em14_02_move(STAGE_OBJ *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
@@ -999,7 +999,7 @@ sint16 func_8010EB68(void)
     return changed;
 }
 
-void func_8010ECE8(STAGE_OBJ *wp)
+void st06_em14_0b_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -1125,7 +1125,7 @@ sint32 func_8010F024(ST06_ACTOR *wp)
     return 0;
 }
 
-void func_8010F154(ST06_CRAB *wp)
+void st06_em20_move(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
 
@@ -1135,7 +1135,7 @@ void func_8010F154(ST06_CRAB *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.random_6        = rand();
-    D_80125204[wp->routine_0](wp);
+    st06_em20_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->ctl.flags_4 & 0x10)
     {
@@ -1175,7 +1175,7 @@ void func_8010F154(ST06_CRAB *wp)
     Pos_Shadow_Trans(&wp->joint_180[0], 0xC0, 0x200, 0);
 }
 
-void func_8010F35C(ST06_CRAB *wp)
+void st06_em20_init(ST06_CRAB *wp)
 {
     wp->rotation.x = 0;
     wp->rotation.z = 0;
@@ -1222,13 +1222,13 @@ void func_8010F35C(ST06_CRAB *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_8010F490(ST06_CRAB *wp)
+void st06_em20_main(ST06_CRAB *wp)
 {
     if (wp->ctl.flags_4 & 2)
     {
         func_80110AF0(wp);
     }
-    D_80125218[wp->routine_1](wp);
+    st06_em20_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_4 & 1)
     {
         func_801107A0(wp);
@@ -1239,7 +1239,7 @@ void func_8010F490(ST06_CRAB *wp)
     wp->ctl.hit_18 = 0;
 }
 
-void func_8010F53C(ST06_CRAB *wp)
+void st06_em20_die(ST06_CRAB *wp)
 {
     switch (wp->routine_2)
     {
@@ -2036,7 +2036,7 @@ sint32 func_80110AF0(ST06_CRAB *wp)
     return 1;
 }
 
-void func_80110BA4(ST06_CRAB *wp)
+void st06_em23_move(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
 
@@ -2047,7 +2047,7 @@ void func_80110BA4(ST06_CRAB *wp)
     wp->scale.v.pad         = 0x4210;
     wp->ctl.random_6        = rand();
     wp->ctl.u_38.dist       = SquareRoot0(wp->dist_80);
-    D_8012524C[wp->routine_0](wp);
+    st06_em23_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -2068,7 +2068,7 @@ void func_80110BA4(ST06_CRAB *wp)
     Pos_Shadow_Trans(&wp->position, 0x100, 0x200, 0);
 }
 
-void func_80110CFC(ST06_CRAB *wp)
+void st06_em23_init(ST06_CRAB *wp)
 {
     wp->rotation.x = 0;
     wp->rotation.z = 0;
@@ -2104,7 +2104,7 @@ void func_80110CFC(ST06_CRAB *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_80110E20(ST06_CRAB *wp)
+void st06_em23_main(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
 
@@ -2113,7 +2113,7 @@ void func_80110E20(ST06_CRAB *wp)
     {
         func_80111DF0(wp);
     }
-    D_8012525C[wp->routine_1](wp);
+    st06_em23_action_tbl[wp->routine_1](wp);
     if (!(wp->ctl.flags_4 & 0x200) && wp->routine_1 != 3)
     {
         if ((wp->ctl.flags_4 & 0x80) && wp->ctl.u_38.dist < 0x800)
@@ -2134,7 +2134,7 @@ void func_80110E20(ST06_CRAB *wp)
     ctl->hit_18 = 0;
 }
 
-void func_80110F18(ST06_CRAB *wp)
+void st06_em23_die(ST06_CRAB *wp)
 {
     STCOM_SVECTOR pos;
     STAGE_OBJ *part;
@@ -2653,9 +2653,9 @@ sint32 func_80111DF0(ST06_CRAB *wp)
     return 1;
 }
 
-void func_80111EA8(STAGE_OBJ *wp)
+void st06_em24_03_move(STAGE_OBJ *wp)
 {
-    D_80125368[wp->routine_0](wp);
+    st06_em24_03_tbl[wp->routine_0](wp);
 }
 
 void func_80111EE4(ST06_ACTOR *wp)

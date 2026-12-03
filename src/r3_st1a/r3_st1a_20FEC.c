@@ -6,7 +6,7 @@ void st1a_shl30_move(STAGE_OBJ *wp)
     st1a_shl30_tbl[wp->routine_0](wp);
 }
 
-void func_80121028(ST1A_PIECES *wp)
+void st1a_shl30_init(ST1A_PIECES *wp)
 {
     sint32 i;
 
@@ -16,7 +16,7 @@ void func_80121028(ST1A_PIECES *wp)
     wp->routine_3 = 0;
     wp->value_F   = 0;
     wp->flags_0 |= 0x46;
-    func_80121164(wp);
+    st1a_shl30_aim(wp);
     wp->color_B4 = 0x02202020;
     Model_work_init(wp, NULL);
     for (i = 15; i >= 0; i--)
@@ -24,10 +24,10 @@ void func_80121028(ST1A_PIECES *wp)
         ((uint32 *)wp->piece_CC)[i] = 0;
     }
     wp->value_78 = (sint32)D_801330D0;
-    func_80121418(wp);
+    st1a_shl30_atari_set(wp);
 }
 
-void func_801210B8(ST1A_PIECES *wp)
+void st1a_shl30_main(ST1A_PIECES *wp)
 {
     sint32 v;
     sint8 f;
@@ -39,12 +39,12 @@ void func_801210B8(ST1A_PIECES *wp)
         Close_SHL_WORK(wp);
         return;
     }
-    v = func_80121710(wp);
+    v = st1a_shl30_wall_check(wp);
     if (v != 0)
     {
         wp->value_F = v;
     }
-    if (func_801218D0(wp))
+    if (st1a_shl30_hit_check(wp))
     {
         wp->color_B4 = 0x02404040;
     }
@@ -52,11 +52,11 @@ void func_801210B8(ST1A_PIECES *wp)
     {
         wp->color_B4 = 0x02202020;
     }
-    func_80121164(wp);
-    func_80121418(wp);
+    st1a_shl30_aim(wp);
+    st1a_shl30_atari_set(wp);
 }
 
-void func_80121164(ST1A_PIECES *wp)
+void st1a_shl30_aim(ST1A_PIECES *wp)
 {
     STCOM_MATRIX m;
     STCOM_FIXED_VECTOR v;
@@ -106,7 +106,7 @@ void func_80121164(ST1A_PIECES *wp)
     ScaleMatrix(&wp->matrix_8C.m, &v);
 }
 
-void func_80121418(ST1A_PIECES *wp)
+void st1a_shl30_atari_set(ST1A_PIECES *wp)
 {
     STCOM_FIXED_VECTOR step;
     STCOM_SVECTOR pos;
@@ -149,7 +149,7 @@ void func_80121418(ST1A_PIECES *wp)
     }
 }
 
-sint32 func_80121710(ST1A_PIECES *wp)
+sint32 st1a_shl30_wall_check(ST1A_PIECES *wp)
 {
     STCOM_FIXED_VECTOR step;
     STCOM_SVECTOR pos;
@@ -186,7 +186,7 @@ sint32 func_80121710(ST1A_PIECES *wp)
     return 0;
 }
 
-sint32 func_801218D0(ST1A_PIECES *wp)
+sint32 st1a_shl30_hit_check(ST1A_PIECES *wp)
 {
     uint8 i;
 
@@ -210,10 +210,10 @@ void st1a_shl32_move(STAGE_OBJ *wp)
 // coord is set in identical arms (merged by jump2) so cse2 can't fold the later coord + 4 to
 // wp + 0x8C; mat is that address, used by both matrix calls.
 #ifdef __wasm32__
-void func_80122000(ST1A_DEBRIS *wp);
+void st1a_shl32_atari_set(ST1A_DEBRIS *wp);
 #endif
 
-void func_80121968(ST1A_DEBRIS *wp)
+void st1a_shl32_init(ST1A_DEBRIS *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST1A_COORD *coord;
@@ -268,7 +268,7 @@ void func_80121968(ST1A_DEBRIS *wp)
         RotMatrixY(wp->routine_1 << 8, mat);
         scale.x = scale.y = scale.z = wp->scale_6E;
         ScaleMatrix(mat, &scale);
-        func_80122000(wp);
+        st1a_shl32_atari_set(wp);
     }
     else
     {
@@ -295,7 +295,7 @@ void func_80121968(ST1A_DEBRIS *wp)
     }
 }
 
-void func_80121C14(ST1A_DEBRIS *wp)
+void st1a_shl32_fall(ST1A_DEBRIS *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST1A_COORD *coord;
@@ -381,12 +381,12 @@ void func_80121C14(ST1A_DEBRIS *wp)
     RotMatrixY(wp->routine_1 << 8, &coord->matrix_4.m);
     scale.x = scale.y = scale.z = wp->scale_6E;
     ScaleMatrix(&coord->matrix_4.m, &scale);
-    func_80122000(wp);
+    st1a_shl32_atari_set(wp);
 }
 
 // coord is assigned in both arms of the first clamp: the join then starts a new CSE block, so
 // the matrix pointer stays coord + 4 (s1/s2) as in retail; the store block pins their order.
-void func_80121ED4(ST1A_DEBRIS *wp)
+void st1a_shl32_shrink(ST1A_DEBRIS *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST1A_COORD *coord;
@@ -436,7 +436,7 @@ void func_80121ED4(ST1A_DEBRIS *wp)
     wp->color_B4 = (c | 0x2000000) | (c << 8) | (c << 16);
 }
 
-void func_80122000(ST1A_DEBRIS *wp)
+void st1a_shl32_atari_set(ST1A_DEBRIS *wp)
 {
     Set_Atari(&wp->position, 0x40, 0, 0xA000, wp->value_1, &wp->hit_C4, 0x4000040, 0, 0x80);
     wp->hit_C4 = 0;
@@ -458,7 +458,7 @@ void func_80122064(STAGE_OBJ *wp)
     }
 }
 
-void func_801220D0(ST1A_SHOT *wp)
+void st1a_shl32_fly(ST1A_SHOT *wp)
 {
     STAGE_OBJ50 *ep;
 
@@ -502,10 +502,10 @@ void st1a_shl33_move(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80122CC8(ST1A_DART *wp);
+void st1a_shl33_matrix_set(ST1A_DART *wp);
 #endif
 
-void func_80122268(ST1A_DART *wp)
+void st1a_shl33_init(ST1A_DART *wp)
 {
     STCOM_MATRIX unused_m; // unused, but retail reserves its frame
     STCOM_SVECTOR unused_v;
@@ -555,7 +555,7 @@ void func_80122268(ST1A_DART *wp)
         wp->position_AC.pad     = 0;
         wp->routine_0++;
         wp->routine_3++;
-        func_80122CC8(wp);
+        st1a_shl33_matrix_set(wp);
         Sound_call2(0x1F4, &wp->position);
     }
 }
@@ -563,7 +563,7 @@ void func_80122268(ST1A_DART *wp)
 // The launch speed is read once, stored, then sign-extended into the same variable as the accel
 // factor. The accel factor is read through an array alias so its load stays after the velocity
 // stores (a scalar global load moves above struct stores).
-void func_80122448(ST1A_DART *wp)
+void st1a_shl33_charge(ST1A_DART *wp)
 {
     STCOM_FIXED_VECTOR v;
     STCOM_SVECTOR dir;
@@ -605,7 +605,7 @@ void func_80122448(ST1A_DART *wp)
         wp->accel.y    = (dir.y * speed) >> 4;
         wp->accel.z    = (dir.z * speed) >> 4;
     }
-    func_80122CC8(wp);
+    st1a_shl33_matrix_set(wp);
 }
 
 void func_801226A8(STAGE_OBJ *wp)
@@ -624,10 +624,10 @@ void func_801226D0(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80122BC8(ST1A_10C *wp);
+void st1a_shl33_atari_set(ST1A_10C *wp);
 #endif
 
-void func_801226E4(ST1A_DART *wp)
+void st1a_shl33_fly(ST1A_DART *wp)
 {
     STCOM_SVECTOR out;
     STCOM_SVECTOR dir;
@@ -714,11 +714,11 @@ void func_801226E4(ST1A_DART *wp)
         wp->routine_0++;
     }
     wp->routine_3++;
-    func_80122CC8(wp);
-    func_80122BC8((ST1A_10C *)wp);
+    st1a_shl33_matrix_set(wp);
+    st1a_shl33_atari_set((ST1A_10C *)wp);
 }
 
-void func_80122A24(ST1A_10C *wp)
+void st1a_shl33_burst(ST1A_10C *wp)
 {
     ST1A_SHOT *shot;
     sint32 i;
@@ -765,7 +765,7 @@ void func_80122A24(ST1A_10C *wp)
     wp->color_B4 = 0x2000000 | c | (c << 8) | (c << 16);
 }
 
-void func_80122BC8(ST1A_10C *wp)
+void st1a_shl33_atari_set(ST1A_10C *wp)
 {
     if (STAGE_GAME.value_5B >= 2)
     {
@@ -796,7 +796,7 @@ void func_80122C5C(STAGE_OBJ *wp)
     }
 }
 
-void func_80122CC8(ST1A_DART *wp)
+void st1a_shl33_matrix_set(ST1A_DART *wp)
 {
     STCOM_SVECTOR rot;
     STCOM_FIXED_VECTOR scale;
@@ -817,7 +817,7 @@ void func_80122CC8(ST1A_DART *wp)
     ScaleMatrix(&wp->matrix_8C.m, &scale);
 }
 
-void func_80122D44(STAGE_10C *wp)
+void st1a_shl33_fade(STAGE_10C *wp)
 {
     sint32 a;
 
@@ -831,7 +831,7 @@ void func_80122D44(STAGE_10C *wp)
     wp->color_B4 = 0x2000000 | (a << 16) | (a << 8) | a;
 }
 
-void func_80122DA4(STAGE_OBJ *wp)
+void st1a_shl33_trail(STAGE_OBJ *wp)
 {
     wp->routine_3 += 8;
     wp->routine_2 += 8;
@@ -843,7 +843,7 @@ void func_80122DA4(STAGE_OBJ *wp)
 
 // Register only: retail puts each second product (pos * i) in t2, not v0 (score 8). The early
 // return (no increment when routine_3 is 0) gives retail's branch to the shared final call.
-void func_80122DEC(STAGE_PROP *wp)
+void st1a_shl33_fog_fade_fd(STAGE_PROP *wp)
 {
     sint32 n;
     sint32 i;
@@ -867,8 +867,8 @@ void func_80122DEC(STAGE_PROP *wp)
     }
 }
 
-// Same as func_80122DEC.
-void func_80122FA0(STAGE_PROP *wp)
+// Same as st1a_shl33_fog_fade_fd.
+void st1a_shl33_fog_fade_fc(STAGE_PROP *wp)
 {
     sint32 n;
     sint32 i;
@@ -894,13 +894,13 @@ void func_80122FA0(STAGE_PROP *wp)
 
 void st1a_shl34_move(ST1A_OBJ *wp)
 {
-    D_80133170[wp->routine_0](wp);
+    st1a_shl34_tbl[wp->routine_0](wp);
     wp->value_D0 = 0;
 }
 
 // Statement order found by search: retail keeps the color 0x808080 in a1 for both the
 // color_B4 store and the call; GCC builds the constant twice (a2 for the store, a1 for the call).
-void func_801231A0(ST1A_COPY *wp)
+void st1a_shl34_init(ST1A_COPY *wp)
 {
     wp->ctl.owner_34      = Obj_id_work(wp->id_C);
     wp->rotation.words[0] = 0;
@@ -921,10 +921,10 @@ void func_801231A0(ST1A_COPY *wp)
     wp->routine_0               = 1;
     wp->routine_1               = 0;
     wp->color_B4                = 0x808080;
-    func_80123260(wp);
+    st1a_shl34_main(wp);
 }
 
-void func_80123260(ST1A_COPY *wp)
+void st1a_shl34_main(ST1A_COPY *wp)
 {
     ST1A_COPY_CTL *ctl;
     uint16 flags;
@@ -1001,7 +1001,7 @@ void func_80123260(ST1A_COPY *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~0x50;
     }
-    D_8013317C[wp->routine_1](wp);
+    st1a_shl34_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 0x40)
     {
         wp->matrix_8C = ctl->owner_34->matrix_240[wp->value_D];
@@ -1020,7 +1020,7 @@ void func_80123260(ST1A_COPY *wp)
     }
 }
 
-void func_8012367C(STAGE_OBJ *wp)
+void st1a_shl34_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
@@ -1029,7 +1029,7 @@ void func_8012369C(void)
 {
 }
 
-void func_801236A4(ST1A_COPY *wp)
+void st1a_shl34_appear(ST1A_COPY *wp)
 {
     ST1A_COPY_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -1130,7 +1130,7 @@ void func_801236A4(ST1A_COPY *wp)
     }
 }
 
-void func_80123A64(ST1A_COPY *wp)
+void st1a_shl34_drop(ST1A_COPY *wp)
 {
     ST1A_COPY_CTL *ctl;
     sint32 ground;
@@ -1175,7 +1175,7 @@ void func_80123A64(ST1A_COPY *wp)
     }
 }
 
-void func_80123C00(ST1A_COPY *wp)
+void st1a_shl34_dash(ST1A_COPY *wp)
 {
     ST1A_COPY_CTL *ctl;
 

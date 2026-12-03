@@ -9,7 +9,7 @@
 // still standing, and the part that is lit (variant * 2, plus 1 while lit).
 typedef struct
 {
-    STCOM_SVECTOR origin_0; // 00: where the shot started (func_80114988)
+    STCOM_SVECTOR origin_0; // 00: where the shot started (st06_em2e_init)
     uint32 hit_8;           // 08: filled by Set_Atari
     sint32 value_C;         // 0C
     uint32 mask_10;         // 10
@@ -30,8 +30,8 @@ typedef struct
 // Player_work's joint positions (ROCK_NEO's SVECTOR pos_3a8[15]).
 #define ST06_PL_JOINT ((STCOM_SVECTOR *)&STAGE_PL_BYTE(0x3A8))
 
-// The 0x3C0-byte slot of func_8011494C's family: a shot that flies from parts_2C8.origin_0 along
-// dir_44, leaving a part (func_80114FA8) at every step.
+// The 0x3C0-byte slot of st06_em2e_move's family: a shot that flies from parts_2C8.origin_0 along
+// dir_44, leaving a part (st06_em2e_segment_open) at every step.
 typedef struct
 {
     sint8 flags_0;                     // 00
@@ -375,7 +375,7 @@ void func_801023D0(uint8 index);
 
 void st06_stcom36_script_run_1a38(void);
 
-void func_80120A0C(STAGE_OBJ *wp);
+void st06_shl16_close(STAGE_OBJ *wp);
 
 void st06_stcom36_script_run_2124(void);
 
@@ -387,7 +387,7 @@ void func_80103DF4(STAGE_ROOM *wp);
 
 void func_80103EA4(STAGE_ROOM *wp);
 
-void func_80114EE4(STAGE_OBJ *wp);
+void st06_em2e_close(STAGE_OBJ *wp);
 
 void func_8010772C(STAGE_OBJ *wp);
 
@@ -423,8 +423,8 @@ void func_8010BDEC(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8012513C[];
 void func_8010BE28(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125164[];
-void func_8010C3CC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em0b_variant_tbl[];
+void st06_em0b_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801251A4[];
 void func_8010DAA4(STAGE_OBJ *wp);
@@ -435,8 +435,8 @@ void func_8010DA68(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_801251CC[];
 void func_8010E0E0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125368[];
-void func_80111EA8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em24_03_tbl[];
+void st06_em24_03_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801253D0[];
 void func_80112C24(STAGE_OBJ *wp);
@@ -450,32 +450,32 @@ void func_80113748(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80125418[];
 void func_8011370C(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8012551C[];
-void func_8011494C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em2e_tbl[];
+void st06_em2e_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8012547C[];
-void func_80114450(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em2d_variant_tbl[];
+void st06_em2d_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801258DC[];
 void func_80118CE4(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125568[];
-void func_80115764(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em3f_variant_tbl[];
+void st06_em3f_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st06_crab_mgr_tbl[];
 void st06_crab_mgr_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125A6C[];
-void func_8011AD50(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_eve07_tbl[];
+void st06_eve07_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80125A74[];
+extern STAGE_OBJ_FUNC st06_eve08_tbl[];
 void st06_stcom34_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8012B82C[];
-void func_8011F2B0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_shl10_tbl[];
+void st06_shl10_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8012B910[];
-void func_801208B0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_shl16_tbl[];
+void st06_shl16_move(STAGE_OBJ *wp);
 
 void func_8010130C(STAGE_ROOM *wp);
 void func_80101470(STAGE_ROOM *wp);
@@ -484,7 +484,7 @@ void func_801012CC(STAGE_ROOM *wp);
 void func_80103240(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC D_80125554[];
-void func_801154E4(STAGE_OBJ *wp);
+void st06_em32_01_move(STAGE_OBJ *wp);
 
 void func_80103B98(STAGE_ROOM *wp);
 
@@ -747,7 +747,8 @@ extern STCOM_SVECTOR D_80125A80[];
 extern uint8 D_8012B7D8[];
 extern uint16 st06_boat_sway_tbl[];
 extern STCOM_FIXED_VECTOR D_8012B838; // the scale
-// A leg of func_80120AAC's route: where it ends along the heading, then the turn per frame (0 ends).
+// A leg of st06_shl29_move's route: where it ends along the heading, then the turn per frame
+// (0 ends).
 typedef struct
 {
     sint16 limit_0; // 0
@@ -789,16 +790,16 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern sint32 D_80164008[];
 
-void func_8011505C(ST06_BEAM *wp, sint32 arg1);
+void st06_em2e_segment_close(ST06_BEAM *wp, sint32 arg1);
 
 void func_801177A4(ST06_OBJ *wp);
 
 void func_80115670(ST06_10C *wp);
 
-void func_80116520(ST06_OBJ *wp);
+void st06_w5a4_0b_pose_10(ST06_OBJ *wp);
 
 extern ST06_OBJ_FUNC D_80125884[];
-void func_8011710C(ST06_OBJ *wp);
+void st06_w5a4_0d_01_move(ST06_OBJ *wp);
 
 void func_8010752C(ST06_OBJ *wp);
 
@@ -807,8 +808,8 @@ void func_80100928(ST06_OBJ *wp);
 
 void func_80102C5C(ST06_OBJ *wp);
 
-extern ST06_OBJ_FUNC D_80125538[];
-void func_80115078(ST06_OBJ *wp);
+extern ST06_OBJ_FUNC st06_em2f_tbl[];
+void st06_em2f_move(ST06_OBJ *wp);
 
 void func_80103998(ST06_OBJ *wp);
 
@@ -971,22 +972,22 @@ extern STAGE_ROOM_FUNC st06_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st06_room_script_tbl[];
 void st06_room_script(void);
 extern ST06_ACTOR_FUNC D_801253BC[];
-void func_801124BC(ST06_ACTOR *wp);
+void st06_em25_02_move(ST06_ACTOR *wp);
 void func_80112ED0(STAGE_OBJ *wp);
 void func_801139B8(STAGE_OBJ *wp);
 extern STAGE_ACTOR_FUNC D_8012544C[];
-void func_80113CF4(STAGE_ACTOR *wp);
+void st06_em28_02_move(STAGE_ACTOR *wp);
 extern STAGE_ACTOR_FUNC D_80125464[];
-void func_801140FC(STAGE_ACTOR *wp);
+void st06_em2a_01_move(STAGE_ACTOR *wp);
 void func_80115A58(STAGE_OBJ *wp);
-extern STAGE_OBJ_FUNC D_801255A0[];
+extern STAGE_OBJ_FUNC st06_w5a4_0b_pose_tbl[];
 void st06_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_80115F34(STAGE_OBJ *wp);
-void func_80120A2C(ST06_10C_B *wp, sint16 scale);
+void st06_w5a4_0b_move(STAGE_OBJ *wp);
+void st06_shl29_matrix_set(ST06_10C_B *wp, sint16 scale);
 void func_8010C090(STAGE_OBJ *wp);
 void func_8010C408(STAGE_OBJ *wp);
 extern ST06_ACTOR_FUNC D_80125184[];
-void func_8010D1F8(ST06_ACTOR *wp);
+void st06_em14_00_move(ST06_ACTOR *wp);
 void func_8010DD0C(STAGE_OBJ *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
@@ -1004,13 +1005,13 @@ void func_8010E11C(ST06_ACTOR *wp);
 extern ST06_ACTOR_FUNC D_801253F0[];
 
 extern ST06_ACTOR_FUNC D_80125438[];
-void func_80113678(ST06_ACTOR *wp);
+void st06_em26_04_move(ST06_ACTOR *wp);
 void func_80113C40(ST06_ACTOR *wp);
 extern ST06_ACTOR_FUNC D_80125150[];
 void func_8010BD58(ST06_ACTOR *wp);
 void func_8010C318(ST06_ACTOR *wp);
 extern ST06_ACTOR_FUNC D_801251B8[];
-void func_8010D9D4(ST06_ACTOR *wp);
+void st06_em14_01_move(ST06_ACTOR *wp);
 void func_8010DF94(ST06_ACTOR *wp);
 
 void func_8010C0F4(ST06_ACTOR *wp);
@@ -1042,7 +1043,7 @@ sint32 Scr_height_check(void *wp);
 void func_801134B8(ST06_ACTOR *wp);
 
 extern ST06_ACTOR_FUNC D_8012556C[];
-void func_801158B8(ST06_ACTOR *wp);
+void st06_em42_01_move(ST06_ACTOR *wp);
 void func_8010EF94(ST06_ACTOR *wp);
 
 // A ROCK_NEO record per object kind (Em_param_tbl).
@@ -1120,8 +1121,8 @@ typedef struct
 
 void func_8011594C(ST06_ACTOR_B *wp);
 
-// The control block at +0x328 of this stage's own 0x3C0-byte enemies (func_8010F35C and
-// func_80110CFC set them up); its tail differs by kind.
+// The control block at +0x328 of this stage's own 0x3C0-byte enemies (st06_em20_init and
+// st06_em23_init set them up); its tail differs by kind.
 typedef struct
 {
     STAGE_OBJ *owner_0;       // 328
@@ -1315,9 +1316,9 @@ extern ST06_CRAB *st06_crab_tbl[]; // the seven crabs
 
 typedef void (*ST06_CRAB_FUNC)(ST06_CRAB *wp);
 
-extern ST06_CRAB_FUNC D_80125218[];
+extern ST06_CRAB_FUNC st06_em20_action_tbl[];
 extern ST06_CRAB_FUNC D_80125234[];
-extern ST06_CRAB_FUNC D_8012525C[];
+extern ST06_CRAB_FUNC st06_em23_action_tbl[];
 void func_8010F7E8(ST06_CRAB *wp);
 void func_80110734(STCOM_SVECTOR *pos);
 void func_801107A0(ST06_CRAB *wp);
@@ -1333,7 +1334,7 @@ sint32 func_80111D54(ST06_CRAB *wp);
 void func_80110498(ST06_CRAB *wp);
 void func_80111C4C(ST06_CRAB *wp);
 sint32 View_check_center(void *a, void *b, STCOM_SVECTOR *size, STCOM_FIXED_VECTOR *out);
-extern ST06_CRAB_FUNC D_80125204[];
+extern ST06_CRAB_FUNC st06_em20_tbl[];
 
 // The scratchpad as the crab writes it: two angles its model's draw reads.
 typedef struct
@@ -1345,7 +1346,7 @@ typedef struct
 } ST06_SCRATCH;
 
 #define ST06_SP ((ST06_SCRATCH *)0x1F800000)
-extern ST06_CRAB_FUNC D_8012524C[];
+extern ST06_CRAB_FUNC st06_em23_tbl[];
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 sint32 SquareRoot0(sint32 v);
 // The crabs pass only two arguments (retail leaves a2 as the call before left it).
@@ -1376,7 +1377,7 @@ sint32 Scr_cell_attr(void *arg);
 
 void func_80104DF8(STAGE_ROOM *wp);
 
-// A 0x3C0-byte slot with a halfword face at +0x4E0 and a byte at +0x10C (func_80116048).
+// A 0x3C0-byte slot with a halfword face at +0x4E0 and a byte at +0x10C (st06_w5a4_0b_pose_1).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1652,9 +1653,9 @@ void ApplyMatrix(STCOM_MATRIX *m, STCOM_SVECTOR *v, STCOM_FIXED_VECTOR *out);
 
 void VectorNormalS(STCOM_FIXED_VECTOR *v0, STCOM_SVECTOR *v1);
 
-sint32 func_80114F10(ST06_BEAM *wp);
-void func_80114F48(ST06_BEAM *wp);
-void func_80114FA8(ST06_BEAM *wp, uint8 index);
+sint32 st06_em2e_wall_check(ST06_BEAM *wp);
+void st06_em2e_atari_set(ST06_BEAM *wp);
+void st06_em2e_segment_open(ST06_BEAM *wp, uint8 index);
 
 sint32 Map_obj_state_get(sint32 row, sint32 bit);
 

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st06.h"
 
-void func_801208B0(STAGE_OBJ *wp)
+void st06_shl16_move(STAGE_OBJ *wp)
 {
-    D_8012B910[wp->routine_0](wp);
+    st06_shl16_tbl[wp->routine_0](wp);
 }
 
-void func_801208EC(ST06_10C *wp)
+void st06_shl16_init(ST06_10C *wp)
 {
     STCOM_MATRIX rot;
 
@@ -23,7 +23,7 @@ void func_801208EC(ST06_10C *wp)
     MulMatrix2(&rot, &wp->matrix_8C.m);
 }
 
-void func_80120968(ST06_10C *wp)
+void st06_shl16_main(ST06_10C *wp)
 {
     ST06_PARTS *parts;
     STCOM_MATRIX rot;
@@ -47,12 +47,12 @@ void func_80120968(ST06_10C *wp)
     }
 }
 
-void func_80120A0C(STAGE_OBJ *wp)
+void st06_shl16_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
 
-void func_80120A2C(ST06_10C_B *wp, sint16 scale)
+void st06_shl29_matrix_set(ST06_10C_B *wp, sint16 scale)
 {
     STCOM_FIXED_VECTOR v;
 
@@ -64,7 +64,7 @@ void func_80120A2C(ST06_10C_B *wp, sint16 scale)
     ScaleMatrix(&wp->matrix, &v);
 }
 
-void func_80120AAC(ST06_10C_B *wp)
+void st06_shl29_move(ST06_10C_B *wp)
 {
     switch (wp->routine_0)
     {
@@ -79,7 +79,7 @@ void func_80120AAC(ST06_10C_B *wp)
             wp->value_74     = 0;
             wp->color_B4     = 0x808080;
             wp->flags_0 |= 6;
-            func_80120A2C(wp, 0x200);
+            st06_shl29_matrix_set(wp, 0x200);
             wp->kind_2    = 4;
             wp->variant_3 = 8;
             Model_work_init(wp, &wp->variant_3);
@@ -119,7 +119,7 @@ void func_80120AAC(ST06_10C_B *wp)
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
             wp->position.y       = Scr_height_check(wp);
             wp->position_fixed.y = wp->position.y << 16;
-            func_80120A2C(wp, 0x200);
+            st06_shl29_matrix_set(wp, 0x200);
             break;
     }
 }

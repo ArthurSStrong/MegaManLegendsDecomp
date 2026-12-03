@@ -339,12 +339,12 @@ void func_80129EC4(STAGE_FX *wp)
     }
 }
 
-void func_8012A0DC(STAGE_OBJ *wp)
+void st1a_blast_move(STAGE_OBJ *wp)
 {
-    D_80138EE8[wp->routine_0](wp);
+    st1a_blast_tbl[wp->routine_0](wp);
 }
 
-void func_8012A118(ST1A_LAMP *wp)
+void st1a_blast_init(ST1A_LAMP *wp)
 {
     uint32 type;
 
@@ -401,7 +401,7 @@ void func_8012A118(ST1A_LAMP *wp)
     }
 }
 
-void func_8012A270(STAGE_OBJ50 *wp)
+void st1a_blast_main(STAGE_OBJ50 *wp)
 {
     sint32 color;
 
@@ -419,7 +419,7 @@ void func_8012A270(STAGE_OBJ50 *wp)
 }
 
 // Packing color within each case preserves the separate brightness clamps.
-void func_8012A374(ST1A_LAMP *wp)
+void st1a_blast_grow(ST1A_LAMP *wp)
 {
     sint32 c;
     sint32 low;
@@ -551,17 +551,17 @@ void func_8012A6CC(void)
 {
 }
 
-void func_8012A6D4(STCOM_EFFECT *arg0)
+void st1a_blast_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
-void func_8012A6F4(STAGE_OBJ *wp)
+void st1a_impact_move(STAGE_OBJ *wp)
 {
-    D_80138F3C[wp->routine_0](wp);
+    st1a_impact_tbl[wp->routine_0](wp);
 }
 
-void func_8012A730(STAGE_FX *wp)
+void st1a_impact_init(STAGE_FX *wp)
 {
     wp->w_24     = 0x20;
     wp->value_C  = -0x80;
@@ -585,7 +585,7 @@ void func_8012A730(STAGE_FX *wp)
     wp->routine_3 = 0;
 }
 
-void func_8012A824(STAGE_FX *wp)
+void st1a_impact_anim(STAGE_FX *wp)
 {
     if (--wp->frame_E == 0)
     {
@@ -611,13 +611,13 @@ void func_8012A824(STAGE_FX *wp)
     }
 }
 
-void func_8012A964(STCOM_EFFECT *arg0)
+void st1a_impact_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
 // retail builds xy_8 before the uv words (loads y, then x) and keeps the products in a2; ours a3
-void func_8012A984(ST1A_SHARDS *wp)
+void st1a_wall_shards_move(ST1A_SHARDS *wp)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -636,8 +636,8 @@ void func_8012A984(ST1A_SHARDS *wp)
             // fall through
         case 1:
             wp->time_28++;
-            rec = D_801393A0[wp->variant_3].list_0;
-            for (i = 0; i < D_801393A0[wp->variant_3].count_4; i++, rec++)
+            rec = st1a_wall_shard_set_tbl[wp->variant_3].list_0;
+            for (i = 0; i < st1a_wall_shard_set_tbl[wp->variant_3].count_4; i++, rec++)
             {
                 pos.x      = (rec->pos_0.x + rec->vel_8.x * wp->time_28) >> 4;
                 pos.y      = (rec->pos_0.y + rec->vel_8.y * wp->time_28) >> 4;
@@ -662,7 +662,7 @@ void func_8012A984(ST1A_SHARDS *wp)
     }
 }
 
-void func_8012ABE0(ST1A_PUFF *wp)
+void st1a_smoke_column_puff(ST1A_PUFF *wp)
 {
     switch (wp->routine_0)
     {
@@ -690,7 +690,7 @@ void func_8012ABE0(ST1A_PUFF *wp)
     }
 }
 
-void func_8012AD08(ST1A_PUFF *wp)
+void st1a_smoke_column_emit(ST1A_PUFF *wp)
 {
     ST1A_PUFF *ep;
     sint32 i;
@@ -718,7 +718,7 @@ void func_8012AD08(ST1A_PUFF *wp)
             ep->u_2C.owner = wp;
             for (i = 0; i < wp->h_26; i++)
             {
-                func_8012ABE0(ep);
+                st1a_smoke_column_puff(ep);
             }
             wp->h_26      = 0;
             wp->routine_3 = rand() & 3;
@@ -726,7 +726,7 @@ void func_8012AD08(ST1A_PUFF *wp)
     }
 }
 
-void func_8012AE60(ST1A_PUFF *wp)
+void st1a_smoke_column_spark(ST1A_PUFF *wp)
 {
     POLY_FT4 *p;
 
@@ -772,29 +772,29 @@ void func_8012AE60(ST1A_PUFF *wp)
     }
 }
 
-void func_8012B284(ST1A_PUFF *wp)
+void st1a_smoke_column_move(ST1A_PUFF *wp)
 {
     switch (wp->variant_3)
     {
         case 0:
             if (wp->routine_0 != 2)
             {
-                func_8012AD08(wp);
+                st1a_smoke_column_emit(wp);
                 return;
             }
             Close_EFFECT_WORK(wp);
             return;
         case 1:
-            func_8012ABE0(wp);
+            st1a_smoke_column_puff(wp);
             return;
         case 2:
-            func_8012AE60(wp);
+            st1a_smoke_column_spark(wp);
             return;
     }
 }
 
-STAGE_FX *func_8012B320(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 count,
-                        sint32 count_28, uint8 attach, uint8 color)
+STAGE_FX *st1a_smoke_column_open(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 count,
+                                 sint32 count_28, uint8 attach, uint8 color)
 {
     ST1A_PUFF *ep;
     sint32 i;
@@ -825,14 +825,15 @@ STAGE_FX *func_8012B320(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 co
         ep->value_28 = count_28;
         for (i = 0; i < (sint16)count; i++)
         {
-            func_8012AD08(ep);
+            st1a_smoke_column_emit(ep);
         }
     }
     return (STAGE_FX *)ep;
 }
 
 // Saved registers differ: retail gives s0..s5 to arg2, x, y, arg3, arg4, arg5; GCC to arg3, arg2, x, y first.
-STAGE_FX *func_8012B440(sint16 x, sint16 y, uint8 arg2, sint16 arg3, sint16 arg4, sint16 arg5)
+STAGE_FX *st1a_smoke_column_spark_open(sint16 x, sint16 y, uint8 arg2, sint16 arg3, sint16 arg4,
+                                       sint16 arg5)
 {
     STAGE_FX *ep;
 

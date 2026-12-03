@@ -428,8 +428,8 @@ void func_8010CC58(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_homing_shot_tbl[];
 void st0b_homing_shot_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011B76C[];
-void func_801116E0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_shl10_tbl[];
+void st0b_shl10_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_smoke_column_puff_tbl[];
 void st0b_smoke_column_puff_move(STAGE_OBJ *wp);
@@ -945,7 +945,7 @@ typedef struct
     uint8 reservedFD[0xF];             // FD
 } ST0B_10C_C;
 
-void func_8011180C(ST0B_10C_C *wp);
+void st0b_shl10_follow(ST0B_10C_C *wp);
 
 void func_80100A64(STAGE_ROOM_WORK *wp);
 
@@ -1019,7 +1019,7 @@ typedef struct
     uint8 reservedFD[0xF];             // FD
 } ST0B_10C_D;
 
-void func_80111884(ST0B_10C_D *wp);
+void st0b_shl10_shake(ST0B_10C_D *wp);
 sint32 st0b_plane_facing_player(STAGE_OBJ *wp);
 
 // A view of STAGE_10C with the fields r3_st06's own code uses named by offset (generated from the
@@ -1092,7 +1092,7 @@ typedef struct
     uint8 reservedFD[0xF];             // FD
 } ST0B_10C_E;
 
-void func_8011171C(ST0B_10C_E *wp);
+void st0b_shl10_init(ST0B_10C_E *wp);
 
 // From r3_st04 (ST04_ACTOR_CTL).
 // A 0x20-byte control block of ST0B_ACTOR (at +0x348 and +0x368).

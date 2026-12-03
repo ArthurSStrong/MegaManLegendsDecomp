@@ -50,8 +50,9 @@ typedef struct
     sint8 value_3;
 } ST1A_PART;
 
-// A 0x48-byte effect slot of the smoke column (kind 0x21, func_8012B284): variant 0 is the
-// emitter (func_8012B320), variant 1 a puff it spawns, variant 2 a spark (func_8012B440).
+// A 0x48-byte effect slot of the smoke column (kind 0x21, st1a_smoke_column_move): variant 0 is
+// the emitter (st1a_smoke_column_open), variant 1 a puff it spawns, variant 2 a spark
+// (st1a_smoke_column_spark_open).
 typedef struct ST1A_PUFF ST1A_PUFF;
 
 struct ST1A_PUFF
@@ -86,7 +87,7 @@ struct ST1A_PUFF
     {
         ST1A_PUFF *owner; // a puff's emitter
         sint32 value;
-        uint32 rise; // a spark's rising speed, in 16ths (func_8012AE60)
+        uint32 rise; // a spark's rising speed, in 16ths (st1a_smoke_column_spark)
     } u_2C;
     sint32 value_30;        // 30
     uint8 reserved34[0x14]; // 34
@@ -319,7 +320,7 @@ typedef struct
     STCOM_SVECTOR pos_24;  // 24
 } ST1A_COORD;
 
-// A 0x10C-byte piece of debris that falls and shrinks (func_80121968, func_80121ED4).
+// A 0x10C-byte piece of debris that falls and shrinks (st1a_shl32_init, st1a_shl32_shrink).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -463,7 +464,7 @@ void func_8011801C(STAGE_OBJ *wp);
 
 void st1a_w5a4_13_02_close(STAGE_OBJ *wp);
 
-void func_8012367C(STAGE_OBJ *wp);
+void st1a_shl34_close(STAGE_OBJ *wp);
 
 void func_801295A0(STCOM_EFFECT *arg0);
 
@@ -471,9 +472,9 @@ void func_801296F4(STCOM_EFFECT *arg0);
 
 void func_80129A04(STCOM_EFFECT *arg0);
 
-void func_8012A6D4(STCOM_EFFECT *arg0);
+void st1a_blast_close(STCOM_EFFECT *arg0);
 
-void func_8012A964(STCOM_EFFECT *arg0);
+void st1a_impact_close(STCOM_EFFECT *arg0);
 
 void eve19_end(STAGE_OBJ *wp);
 
@@ -559,11 +560,11 @@ void func_80129A24(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80138DBC[];
 void func_80129D28(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80138EE8[];
-void func_8012A0DC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_blast_tbl[];
+void st1a_blast_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80138F3C[];
-void func_8012A6F4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_impact_tbl[];
+void st1a_impact_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC eve19_move_tbl[];
 void StXX_eve19_move(STAGE_OBJ *wp);
@@ -583,7 +584,7 @@ void st1a_spark_thrower_lunge(STAGE_OBJ *wp);
 
 void func_801048F8(STAGE_ROOM *wp);
 
-void func_80122DA4(STAGE_OBJ *wp);
+void st1a_shl33_trail(STAGE_OBJ *wp);
 
 void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 
@@ -647,10 +648,10 @@ void func_801021FC(STAGE_ROOM *wp);
 
 void func_80101DC0(STAGE_ROOM *wp);
 
-void func_8012ABE0(ST1A_PUFF *wp);
-void func_8012AD08(ST1A_PUFF *wp);
-void func_8012AE60(ST1A_PUFF *wp);
-void func_8012B284(ST1A_PUFF *wp);
+void st1a_smoke_column_puff(ST1A_PUFF *wp);
+void st1a_smoke_column_emit(ST1A_PUFF *wp);
+void st1a_smoke_column_spark(ST1A_PUFF *wp);
+void st1a_smoke_column_move(ST1A_PUFF *wp);
 
 extern STAGE_SLOT_FUNC *D_8012D648[];
 extern STAGE_SLOT_FUNC *D_8012D7C0[];
@@ -786,7 +787,7 @@ extern uint8 D_80133108[];
 extern uint8 D_8013311C[];
 extern uint16 D_80133128;
 extern sint16 D_8013312C;
-// An array view of D_8013312C: its load stays after struct stores (func_80122448).
+// An array view of D_8013312C: its load stays after struct stores (st1a_shl33_charge).
 extern sint16 D_8013312C_A[] __asm__("D_8013312C");
 extern sint16 D_80133130;
 extern sint16 D_80133160[];
@@ -828,7 +829,7 @@ extern sint32 D_80164008[];
 
 void st1a_room_reset(void);
 
-extern ST1A_OBJ_FUNC D_80133170[];
+extern ST1A_OBJ_FUNC st1a_shl34_tbl[];
 void st1a_shl34_move(ST1A_OBJ *wp);
 
 void func_801022DC(void *wp, sint32 arg);
@@ -1467,7 +1468,7 @@ struct ST1A_FOLLOWER
     ST1A_FOLLOWER *owner_44; // 44
 };
 
-// STAGE_ROOM with the effects the room handlers keep from +0x98 (func_8010282C sets fx_A0).
+// STAGE_ROOM with the effects the room handlers keep from +0x98 (st1a_wall_shards_open sets fx_A0).
 typedef struct
 {
     uint8 reserved00[5];    // 00
@@ -1695,7 +1696,7 @@ typedef void (*ST1A_TALKER_FUNC)(ST1A_TALKER *wp, STAGE_FACE2 *face);
 extern ST1A_TALKER_FUNC st1a_em5b_tbl[];
 void st1a_face_update_11f80(ST1A_TALKER *wp, STAGE_FACE2 *face);
 
-// ST1A_10C as func_801218D0 sees it: eight 8-byte pieces from +0xCC.
+// ST1A_10C as st1a_shl30_hit_check sees it: eight 8-byte pieces from +0xCC.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1750,7 +1751,7 @@ typedef struct
     STCOM_SVECTOR_W piece_CC[8];            // CC: per piece; the top byte of words[0] marks it live
 } ST1A_PIECES;
 
-sint32 func_801218D0(ST1A_PIECES *wp);
+sint32 st1a_shl30_hit_check(ST1A_PIECES *wp);
 
 // A floor rectangle in 512-unit cells: its corner and size (check_block).
 typedef struct
@@ -2216,7 +2217,7 @@ struct ST1A_VIEW_F
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 void st1a_shooter_face(ST1A_VIEW_F *wp);
 
-// The slot a copy draws (func_80123A64): its parts' positions at +0x180, eight bytes apart (the
+// The slot a copy draws (st1a_shl34_drop): its parts' positions at +0x180, eight bytes apart (the
 // pad halfword is the part's palette, STAGE_PAL).
 typedef struct
 {
@@ -2238,8 +2239,8 @@ typedef struct
     STCOM_MATRIX matrix_240[24]; // 240: the parts' matrices
 } ST1A_COPY_SRC;
 
-// A 0x10C-byte slot that faces along its velocity and scales by position_AC.pad (func_80122CC8),
-// launched from its owner's part 15 (func_80122268).
+// A 0x10C-byte slot that faces along its velocity and scales by position_AC.pad
+// (st1a_shl33_matrix_set), launched from its owner's part 15 (st1a_shl33_init).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -2505,13 +2506,13 @@ void func_801255CC(ST1A_50 *wp);
 void st1a_face_mouth_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_eyes_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void func_80121164(ST1A_PIECES *wp);
-void func_80121418(ST1A_PIECES *wp);
+void st1a_shl30_aim(ST1A_PIECES *wp);
+void st1a_shl30_atari_set(ST1A_PIECES *wp);
 void Sce_no_advance(void);
 
-void func_80121164(ST1A_PIECES *wp);
-void func_80121418(ST1A_PIECES *wp);
-sint32 func_80121710(ST1A_PIECES *wp);
+void st1a_shl30_aim(ST1A_PIECES *wp);
+void st1a_shl30_atari_set(ST1A_PIECES *wp);
+sint32 st1a_shl30_wall_check(ST1A_PIECES *wp);
 void Sce_no_advance(void);
 
 // A 0x3C0-byte slot that sends 0x48-byte effects (kind 0x13) from the joint +0x188 of the slot
@@ -3963,12 +3964,13 @@ typedef struct
 STAGE_OBJ *func_8011F27C(void);
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 
-STAGE_FX *func_8012B320(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 count,
-                        sint32 count_28, uint8 attach, uint8 color);
+STAGE_FX *st1a_smoke_column_open(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 count,
+                                 sint32 count_28, uint8 attach, uint8 color);
 
-STAGE_FX *func_8012B440(sint16 x, sint16 y, uint8 arg2, sint16 arg3, sint16 arg4, sint16 arg5);
+STAGE_FX *st1a_smoke_column_spark_open(sint16 x, sint16 y, uint8 arg2, sint16 arg3, sint16 arg4,
+                                       sint16 arg5);
 
-// A sprite frame of func_8012A730's effects: its texture position and frame count.
+// A sprite frame of st1a_impact_init's effects: its texture position and frame count.
 typedef struct
 {
     uint16 u_0;
@@ -4003,7 +4005,7 @@ typedef struct
     uint8 reserved4A[2];     // 106
 } ST1A_COPY_CTL;
 
-// A 0x3C0-byte slot drawing another slot's model (func_801231A0): the owner, its scale and color.
+// A 0x3C0-byte slot drawing another slot's model (st1a_shl34_init): the owner, its scale and color.
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -4044,11 +4046,12 @@ typedef struct
 
 typedef void (*ST1A_COPY_FUNC)(ST1A_COPY *wp);
 
-extern ST1A_COPY_FUNC D_8013317C[]; // routine_1 (func_80123260)
+extern ST1A_COPY_FUNC st1a_shl34_action_tbl[]; // routine_1 (st1a_shl34_main)
 
-void func_80123260(ST1A_COPY *wp);
+void st1a_shl34_main(ST1A_COPY *wp);
 
-// A 0x50-byte slot (STAGE_OBJ50's layout) with two halfwords at +0x44 from D_80138E10 (func_8012A118).
+// A 0x50-byte slot (STAGE_OBJ50's layout) with two halfwords at +0x44 from D_80138E10
+// (st1a_blast_init).
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -4075,7 +4078,7 @@ typedef struct
     sint32 value_4C;       // 4C
 } ST1A_LAMP;
 
-// Two halfwords per entry, four entries per type (func_8012A118).
+// Two halfwords per entry, four entries per type (st1a_blast_init).
 typedef struct
 {
     uint16 value_0;
@@ -4085,7 +4088,7 @@ typedef struct
 extern ST1A_PAIR16 D_80138E10[][4];
 
 // A 0x10C-byte slot (Open_SHL_WORK) that flies along a halfword velocity until it drops below
-// the floor (func_801220D0).
+// the floor (st1a_shl32_fly).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -4160,7 +4163,7 @@ STCOM_MATRIX *MulMatrix2(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 
 void Fog_color_get(STCOM_SVECTOR *pos);
 
-// The boss's attack picker at +0x440 of its slot (func_8011C080), over ST1A_HIT.
+// The boss's attack picker at +0x440 of its slot (st1a_w5a4_13_02_action_select), over ST1A_HIT.
 typedef struct
 {
     uint16 flags_0;        // 440: 0x40 alternates the weight tables
@@ -4261,7 +4264,7 @@ typedef struct
 extern ST1A_UV D_80138D6C[];
 extern ST1A_FLAME D_80138DE8[];
 
-// A flying shard of a breaking wall (func_8012A984): a quad from two corners, each moving.
+// A flying shard of a breaking wall (st1a_wall_shards_move): a quad from two corners, each moving.
 typedef struct
 {
     STCOM_SVECTOR pos_0; // 00: the corners (x0, y0, x1, y1)
@@ -4271,7 +4274,7 @@ typedef struct
     uint8 pad_12[2];     // 12
 } ST1A_SHARD;
 
-// A wall's shards (func_8012A984).
+// A wall's shards (st1a_wall_shards_move).
 typedef struct
 {
     ST1A_SHARD *list_0; // 0
@@ -4284,7 +4287,7 @@ typedef struct
     uint8 u, v, w, h;
 } ST1A_TEX;
 
-// A 0x48-byte effect slot drawing a wall's shards by variant_3 (func_8012A984).
+// A 0x48-byte effect slot drawing a wall's shards by variant_3 (st1a_wall_shards_move).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -4298,7 +4301,7 @@ typedef struct
 } ST1A_SHARDS;
 
 extern ST1A_TEX D_80138F48[];
-extern ST1A_SHARD_SET D_801393A0[];
+extern ST1A_SHARD_SET st1a_wall_shard_set_tbl[];
 
 // The boss's attack picker at +0x440 of its slot (st1a_w5a4_16_00_action_1): a phase and the last
 // four moves.
@@ -4312,13 +4315,13 @@ typedef struct
     uint8 move_A3;         // 4E3
 } ST1A_PICK;
 
-sint32 func_8011E9E8(STCOM_SVECTOR *pos);
+sint32 st1a_arena_inner_check(STCOM_SVECTOR *pos);
 
-sint32 func_8011EAC0(STCOM_SVECTOR *pos);
+sint32 st1a_arena_circle_check(STCOM_SVECTOR *pos);
 
-sint32 func_8011EA54(STCOM_SVECTOR *pos);
+sint32 st1a_arena_outer_check(STCOM_SVECTOR *pos);
 
-void func_8011F208(void);
+void st1a_w5a4_16_00_debris_drop(void);
 
 // The boss's damage block at +0x440 of its slot (st1a_w5a4_13_02_damage), over ST1A_HIT.
 typedef struct
@@ -4336,7 +4339,7 @@ typedef struct
 
 sint32 Player_atari_off(void);
 
-sint32 func_8011BD08(ST1A_OBJ *wp, sint32 i);
+sint32 st1a_w5a4_13_02_beam_open(ST1A_OBJ *wp, sint32 i);
 
 // A hit record in the boss's block (Set_Atari's): the damage in the low 24 bits, then the
 // kind bits.
@@ -4409,14 +4412,14 @@ extern uint32 D_80132DF0[];
 
 void Gauge_life_keep(void);
 
-sint32 func_8011C080(ST1A_OBJ *wp);
+sint32 st1a_w5a4_13_02_action_select(ST1A_OBJ *wp);
 
 sint32 st1a_w5a4_13_02_damage(ST1A_OBJ *wp);
 
-void func_8011BDD8(ST1A_OBJ *wp, uint8 side);
+void st1a_w5a4_13_02_charge_draw(ST1A_OBJ *wp, uint8 side);
 
-// A spark of the boss's hand charge (func_8011BDD8): shown while the hand's count is within 16 of
-// start_0, it closes in on the hand along angle_4.
+// A spark of the boss's hand charge (st1a_w5a4_13_02_charge_draw): shown while the hand's count
+// is within 16 of start_0, it closes in on the hand along angle_4.
 typedef struct
 {
     sint16 start_0; // 0
@@ -4427,7 +4430,7 @@ typedef struct
 
 extern ST1A_CHARGE D_80132DFC[];
 
-// A lamp's flicker parameters by its value_D (func_8012A374): 8 bytes each.
+// A lamp's flicker parameters by its value_D (st1a_blast_grow): 8 bytes each.
 typedef struct
 {
     sint16 low_0;  // 0: the brightness it goes out below
@@ -4436,7 +4439,7 @@ typedef struct
     uint8 reserved6[2];
 } ST1A_FLICKER;
 
-// A lamp's fade parameters by its value_D (func_8012A374): 8 bytes each.
+// A lamp's fade parameters by its value_D (st1a_blast_grow): 8 bytes each.
 typedef struct
 {
     sint16 level_0; // 0
@@ -4448,7 +4451,7 @@ extern ST1A_FLICKER D_80138E80[];
 extern ST1A_FLICKER D_80138EA0[];
 extern ST1A_FADE D_80138EC0[];
 
-// A spark's texture rectangle by its value_C (func_8012AE60).
+// A spark's texture rectangle by its value_C (st1a_smoke_column_spark).
 typedef struct
 {
     uint8 u, v, w, h;
