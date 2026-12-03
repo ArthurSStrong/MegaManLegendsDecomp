@@ -16,3 +16,6 @@ st01_scroll_tbl = 0x80101094;
 st01_scroll_init = 0x801008FC; // type:func
 st01_scroll_draw = 0x80100920; // type:func
 st01_scroll_line_draw = 0x80100A70; // type:func
+st01_em0a_47_move = 0x8010080C; // type:func
+st01_em0a_47_pose_tbl = 0x80100F8C;
+st01_em0a_47_pose_1 = 0x801006A8; // type:func

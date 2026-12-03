@@ -462,7 +462,7 @@ void func_801066D8(STAGE_OBJ *wp)
     D_80113AC4[wp->routine_1](wp);
 }
 
-void func_80106714(STAGE_OBJ *wp)
+void st08_em08_move(STAGE_OBJ *wp)
 {
     if (STAGE_SCENE_BYTE(4) == 0xB)
     {
@@ -470,6 +470,6 @@ void func_80106714(STAGE_OBJ *wp)
     }
     else
     {
-        D_80113ACC[wp->routine_0](wp);
+        st08_em08_tbl[wp->routine_0](wp);
     }
 }

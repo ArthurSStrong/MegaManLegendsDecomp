@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st14.h"
 
-void func_80112C00(STAGE_OBJ *wp)
+void st14_eve17_move(STAGE_OBJ *wp)
 {
-    D_801161F4[wp->routine_0](wp);
+    st14_eve17_tbl[wp->routine_0](wp);
 }
 
-void func_80112C3C(STAGE_OBJ *wp)
+void st14_eve17_init(STAGE_OBJ *wp)
 {
     if (!Sce_flag_test(0x5E))
     {
@@ -45,12 +45,12 @@ void func_80112C3C(STAGE_OBJ *wp)
     }
 }
 
-void func_80112D70(STAGE_OBJ *wp)
+void st14_eve17_main(STAGE_OBJ *wp)
 {
-    D_80116200[wp->routine_1](wp);
+    st14_eve17_action_tbl[wp->routine_1](wp);
 }
 
-void func_80112DAC(STAGE_OBJ *wp)
+void st14_eve17_close(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }

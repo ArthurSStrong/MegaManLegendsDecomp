@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st14.h"
 
-void func_8010C5D4(ST14_ACTOR *wp)
+void st14_em4b_move(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
 
@@ -11,7 +11,7 @@ void func_8010C5D4(ST14_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.random_6        = rand();
-    D_80115C1C[wp->routine_0](wp);
+    st14_em4b_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -31,7 +31,7 @@ void func_8010C5D4(ST14_ACTOR *wp)
     }
 }
 
-void func_8010C70C(ST14_ACTOR *wp)
+void st14_em4b_init(ST14_ACTOR *wp)
 {
     wp->u_E.b.byte_F = 1;
     wp->rotation.x   = 0;
@@ -63,7 +63,7 @@ void func_8010C70C(ST14_ACTOR *wp)
     wp->accel.words[1] = 0;
 }
 
-void func_8010C830(ST14_ACTOR *wp)
+void st14_em4b_main(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     sint32 side;
@@ -81,7 +81,7 @@ void func_8010C830(ST14_ACTOR *wp)
     {
         func_8010DEF8(wp);
     }
-    D_80115C2C[wp->routine_1](wp);
+    st14_em4b_action_tbl[wp->routine_1](wp);
     side = 0;
     if (wp->position_prev.x < -0x500 && wp->position.x >= -0x500)
     {
@@ -891,12 +891,12 @@ sint32 func_8010DEF8(ST14_ACTOR *wp)
     return 1;
 }
 
-void func_8010E03C(ST14_TALKER *wp)
+void st14_w5a4_05_06_move(ST14_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
     face = &wp->face_500;
-    D_80115C58[wp->routine_1](wp);
+    st14_w5a4_05_06_pose_tbl[wp->routine_1](wp);
     if (wp->value_D == 0)
     {
         EM_Char_Move(wp);
@@ -904,7 +904,7 @@ void func_8010E03C(ST14_TALKER *wp)
     st14_face_update((STAGE_OBJ *)wp, face);
 }
 
-void func_8010E0B0(ST14_TALKER *wp)
+void st14_w5a4_05_06_pose_0(ST14_TALKER *wp)
 {
     STAGE_FACE16 *face;
     uint32 i;
@@ -942,7 +942,7 @@ void func_8010E0B0(ST14_TALKER *wp)
     wp->value_D++;
 }
 
-void func_8010E1AC(STAGE_OBJ *wp)
+void st14_w5a4_05_06_pose_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -963,7 +963,7 @@ void func_8010E1AC(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
 }
 
-void func_8010E28C(ST14_TALKER *wp)
+void st14_w5a4_05_06_pose_2(ST14_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -979,7 +979,7 @@ void func_8010E28C(ST14_TALKER *wp)
     }
 }
 
-void func_8010E304(ST14_TALKER *wp)
+void st14_w5a4_05_06_pose_3(ST14_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -1009,7 +1009,7 @@ void func_8010E304(ST14_TALKER *wp)
     }
 }
 
-void func_8010E3EC(ST14_TALKER *wp)
+void st14_w5a4_05_06_pose_4(ST14_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -1022,7 +1022,7 @@ void func_8010E3EC(ST14_TALKER *wp)
     }
 }
 
-void func_8010E454(ST14_TALKER *wp)
+void st14_w5a4_05_06_pose_5(ST14_TALKER *wp)
 {
     STAGE_SCENE_WORK *scene;
     STAGE_FACE16 *face;
@@ -1113,9 +1113,9 @@ void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
     face->prev_8 = face->shape_6;
 }
 
-void func_8010E728(STAGE_OBJ *wp)
+void st14_w5a4_15_move(STAGE_OBJ *wp)
 {
-    D_80115D9C[wp->routine_1](wp);
+    st14_w5a4_15_pose_tbl[wp->routine_1](wp);
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
@@ -1130,7 +1130,7 @@ void func_8010E728(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E800(STAGE_OBJ *wp)
+void st14_w5a4_15_pose_0(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1147,7 +1147,7 @@ void func_8010E800(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E8A0(STAGE_OBJ *wp)
+void st14_w5a4_15_pose_1(STAGE_OBJ *wp)
 {
     if (wp->u_E.b.byte_E == 0)
     {
@@ -1155,7 +1155,7 @@ void func_8010E8A0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E8C8(STAGE_OBJ *wp)
+void st14_w5a4_15_pose_2(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1169,7 +1169,7 @@ void func_8010E8C8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E934(STAGE_OBJ *wp)
+void st14_w5a4_15_pose_3(STAGE_OBJ *wp)
 {
     if (wp->u_E.b.byte_E == 0)
     {
@@ -1177,7 +1177,7 @@ void func_8010E934(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E95C(STAGE_OBJ *wp)
+void st14_w5a4_15_pose_4(STAGE_OBJ *wp)
 {
     if (wp->value_A4 < 0x5E)
     {
@@ -1197,12 +1197,12 @@ void func_8010E95C(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E9DC(STAGE_OBJ *wp)
+void st14_w5a4_17_move(STAGE_OBJ *wp)
 {
-    D_80115DB0[wp->routine_0](wp);
+    st14_w5a4_17_tbl[wp->routine_0](wp);
 }
 
-void func_8010EA18(ST14_VILLAGER *wp)
+void st14_w5a4_17_init(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     uint32 i;
@@ -1247,7 +1247,7 @@ void func_8010EA18(ST14_VILLAGER *wp)
     wp->routine_3 = 0;
 }
 
-void func_8010EB70(ST14_VILLAGER *wp)
+void st14_w5a4_17_main(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     uint32 i;
@@ -1269,7 +1269,7 @@ void func_8010EB70(ST14_VILLAGER *wp)
         }
     }
     ext->value_84 = Calc_distance(&wp->position, &ext->target_4);
-    D_80115DC8[wp->routine_1](wp);
+    st14_w5a4_17_action_tbl[wp->routine_1](wp);
     if (wp->routine_0 != 2)
     {
         if (wp->anim_AC != wp->anim_prev_AD)

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st1d.h"
 
-void func_80112B18(STAGE_OBJ *wp)
+void st1d_eve1a_move(STAGE_OBJ *wp)
 {
-    D_80115584[wp->routine_0](wp);
+    st1d_eve1a_tbl[wp->routine_0](wp);
 }
 
 void func_80112B54(STAGE_OBJ *wp)

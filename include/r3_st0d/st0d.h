@@ -277,7 +277,7 @@ typedef struct
     sint16 base_A;   // A: y at the wave's middle
 } ST0D_BOB;
 
-// A 0x3C0-byte work slot that bobs along (func_8010957C).
+// A 0x3C0-byte work slot that bobs along (st0d_em1d_01_move).
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -591,7 +591,7 @@ extern sint8 *D_8010D748[]; // eye scripts (st0d_face_eyes_set_36b8)
 extern sint8 *D_8010D7B8[]; // mouth scripts (st0d_face_mouth_set_3c90)
 extern STAGE_PART_FUNC st0d_smoke_variant_tbl[];
 extern uint8 st0d_smoke_u_tbl[];
-extern STAGE_OBJ_FUNC D_8010E4D4[];
+extern STAGE_OBJ_FUNC st0d_em55_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_stern_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_bow_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_spray_tbl[];
@@ -694,13 +694,13 @@ void st0d_face_eyes_set_2864(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_mouth_set_3690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_eyes_set_36b8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_mouth_set_3c90(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80109BB0(STAGE_OBJ *wp);
+void st0d_em55_move(STAGE_OBJ *wp);
 void Close_WORK_50(void *wp);
 void st0d_wake_stern_move(STAGE_OBJ *wp);
 void st0d_wake_end(STAGE_OBJ *wp);
 void st0d_wake_bow_move(STAGE_OBJ *wp);
 void st0d_wake_spray_move(STAGE_OBJ *wp);
-void func_80102068(STAGE_OBJ *wp);
+void st0d_w5a4_05_05_move(STAGE_OBJ *wp);
 void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col);
 void func_80101268(STAGE_OBJ *wp);
 void func_8010146C(STAGE_ROOM *wp);

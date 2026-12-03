@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st1d.h"
 
-void func_8010AD08(ST1D_ARM *wp)
+void st1d_em48_move(ST1D_ARM *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -1039,7 +1039,7 @@ void st1d_shooter_fire(ST1D_VIEW *wp, uint8 kind)
     }
 }
 
-void func_8010CD64(STAGE_OBJ *wp)
+void st1d_em59_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;

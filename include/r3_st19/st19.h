@@ -162,7 +162,7 @@ typedef struct
     uint8 reserved34E;        // 34E
     uint8 value_34F;          // 34F
     uint8 reserved350[0x4];   // 350
-    uint8 *data_354;          // 354: a 0x38-byte record by variant (func_80107724)
+    uint8 *data_354;          // 354: a 0x38-byte record by variant (st19_em63_init)
     uint8 *data_358;          // 358
     uint8 value_35C;          // 35C
     uint8 value_35D;          // 35D
@@ -332,7 +332,7 @@ void st19_twin_gun_close(STAGE_OBJ *wp);
 
 void st19_boss_close(STAGE_OBJ *wp);
 
-void func_80108018(STAGE_OBJ *wp);
+void st19_em63_close(STAGE_OBJ *wp);
 
 void st19_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
@@ -340,9 +340,9 @@ void func_80110200(STCOM_EFFECT *arg0);
 
 void func_80110380(STCOM_EFFECT *arg0);
 
-void func_80105390(STAGE_OBJ *wp);
+void st19_em40_01_pose_3(STAGE_OBJ *wp);
 
-void func_80107608(STAGE_OBJ *wp);
+void st19_em41_01_pose_3(STAGE_OBJ *wp);
 
 void func_8011251C(STAGE_ROOM *wp);
 
@@ -354,14 +354,14 @@ void func_80112A60(STAGE_ROOM *wp);
 
 void func_80112ADC(STAGE_ROOM *wp);
 
-void func_801136DC(STAGE_OBJ *wp);
+void st19_w5a4_09_0c_pose_9(STAGE_OBJ *wp);
 
 void func_8011122C(STAGE_ROOM *wp);
 
 void func_80115734(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80117EBC[];
-void func_801076E8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_em63_tbl[];
+void st19_em63_move(STAGE_OBJ *wp);
 
 void st19_smoke_column_puff_main(STAGE_SPARK *wp);
 void st19_smoke_column_puff_init(STAGE_SPARK *wp);
@@ -413,13 +413,13 @@ void st19_boss_map_hit(STCOM_PL_WORK *arg0);
 
 void st19_boss_wreck_start(STAGE_OBJ *wp);
 
-void func_801052E8(STAGE_OBJ *wp);
+void st19_em40_01_pose_1(STAGE_OBJ *wp);
 
-void func_8010533C(STAGE_OBJ *wp);
+void st19_em40_01_pose_2(STAGE_OBJ *wp);
 
-void func_80107560(STAGE_OBJ *wp);
+void st19_em41_01_pose_1(STAGE_OBJ *wp);
 
-void func_801075B4(STAGE_OBJ *wp);
+void st19_em41_01_pose_2(STAGE_OBJ *wp);
 
 void func_80112A88(STAGE_ROOM *wp);
 
@@ -591,22 +591,22 @@ extern uint8 D_8011851C[];
 
 void Sce_slot_close(sint32 flag);
 
-extern STAGE_OBJ_FUNC D_80117AB4[];
+extern STAGE_OBJ_FUNC st19_em40_01_pose_tbl[];
 
 extern uint8 D_801190D8[];
 extern STAGE_ROOM2_FUNC D_801197C0[];
 extern STAGE_SCRIPT_ENTRY D_8011909C[];
 
-extern STAGE_OBJ_FUNC D_80119858[];
+extern STAGE_OBJ_FUNC st19_w5a4_09_0c_pose_tbl[];
 void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face);
-extern STAGE_OBJ_FUNC D_80119D68[];
+extern STAGE_OBJ_FUNC st19_w5a4_0b_07_pose_tbl[];
 void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 void Sound_call(sint32 id, sint32 a1, sint32 a2);
 
 extern STAGE_XYZ D_80118388[];
 
-extern STAGE_OBJ_FUNC D_80117BD4[];
+extern STAGE_OBJ_FUNC st19_em41_01_pose_tbl[];
 
 extern void *D_80116820[];
 extern void *D_80116970[];
@@ -738,8 +738,8 @@ ST19_SPARK *st19_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type
 typedef ST19_SPARK *(*ST19_SPARK_NEW_FUNC)();
 #define ST19_SPARK_NEW ((ST19_SPARK_NEW_FUNC)st19_smoke_column_open)
 
-// Game_work's bytes at +0x78 as func_80107724 reads them (through a pointer, so the address is built
-// once; the word member lets GCC merge the two byte tests into one masked word load).
+// Game_work's bytes at +0x78 as st19_em63_init reads them (through a pointer, so the address is
+// built once; the word member lets GCC merge the two byte tests into one masked word load).
 typedef struct
 {
     sint8 value_0;    // 78
@@ -762,7 +762,7 @@ void st19_homing_shot_init(ST19_10C_B *wp);
 // An absolute value; the subtraction is written out again for the negative case.
 #define ST19_ABS(x) ((x) >= 0 ? (x) : -(x))
 
-// The block at +0x348 of an ST19_OBJ that keeps its home position (func_80107724).
+// The block at +0x348 of an ST19_OBJ that keeps its home position (st19_em63_init).
 typedef struct
 {
     STCOM_SVECTOR pos_0;     // 348
@@ -1460,7 +1460,7 @@ extern uint8 D_80117BF6[];
 extern uint8 D_80117C94[][0x38];
 extern uint8 D_80117EB0[];
 extern uint8 D_8011F494;
-void func_80107DD4(ST19_OBJ *wp);
+void st19_em63_main(ST19_OBJ *wp);
 
 // The smoke a broken gun gives off (st19_twin_gun_damage): st19_smoke_column_open's width,
 // type, count and rise.
@@ -1589,7 +1589,7 @@ extern uint8 st19_boss_cell_tbl[][4];
 extern uint8 D_80117C64[];
 extern sint16 D_80117CC4[][0x1C]; // in D_80117C94's records: the range func_80108CAC checks
 
-extern ST19_OBJ_FUNC D_80117ECC[];
+extern ST19_OBJ_FUNC st19_em63_action_tbl[];
 
 void func_8010896C(ST19_OBJ *wp);
 

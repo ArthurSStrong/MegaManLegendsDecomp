@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st10.h"
 
-void func_8010AC08(ST10_PROP *wp)
+void st10_shl2d_move(ST10_PROP *wp)
 {
     wp->position_fixed_prev = wp->position_fixed;
     wp->position_prev       = wp->position;
@@ -89,7 +89,7 @@ void func_8010AE98(STAGE_OBJ *wp)
     }
 }
 
-void func_8010AF4C(STAGE_OBJ *wp)
+void st10_shl2e_move(STAGE_OBJ *wp)
 {
     D_801148E0[wp->routine_0](wp);
     Solid_mover_set(wp);

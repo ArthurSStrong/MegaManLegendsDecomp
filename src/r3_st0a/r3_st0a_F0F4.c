@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_8010F0F4(STAGE_OBJ *wp)
+void st0a_w5a4_0b_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;

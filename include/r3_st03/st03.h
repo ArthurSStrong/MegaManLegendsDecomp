@@ -515,8 +515,8 @@ typedef union
     sint32 w;
 } ST03_HW;
 
-// A floating prop (func_8010FF4C; routines D_801171E4 and D_801171F0): STAGE_PROP with the
-// fields its movers use named.
+// A floating prop (st03_shl0c_init; routines st03_shl0c_tbl and st03_shl0c_action_tbl): STAGE_PROP
+// with the fields its movers use named.
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -616,14 +616,14 @@ extern STAGE_ROOM_FUNC *st03_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_80115370[];
 extern STAGE_ROOM2_FUNC D_801166A8[];
 extern STAGE_ROOM2_FUNC D_801166B4[];
-extern STAGE_ACTOR_FUNC D_80117168[];
+extern STAGE_ACTOR_FUNC st03_em39_01_tbl[];
 extern STCOM_FIXED_VECTOR D_8011CAE8;
 extern STAGE_OBJ_FUNC D_8011748C[];
 extern STAGE_OBJ_FUNC D_80117060[];
-extern STAGE_OBJ_FUNC D_801170B8[];
-extern STAGE_OBJ_FUNC D_801170E0[];
-extern STAGE_OBJ_FUNC D_80117104[];
-extern STAGE_OBJ_FUNC D_80117140[];
+extern STAGE_OBJ_FUNC st03_em09_02_tbl[];
+extern STAGE_OBJ_FUNC st03_em24_01_tbl[];
+extern STAGE_OBJ_FUNC st03_em25_01_tbl[];
+extern STAGE_OBJ_FUNC st03_em26_01_tbl[];
 extern STAGE_OBJ_FUNC st03_smoke_column_puff_tbl[];
 extern uint8 D_80100108[];
 extern uint8 D_80100244[];
@@ -687,20 +687,20 @@ extern STCOM_SVECTOR D_8011709C;
 extern STCOM_SVECTOR D_801170A4;
 extern sint16 D_801170A8;
 extern uint8 D_801170AC[];
-extern STAGE_SLOT_FUNC D_801170EC[];
+extern STAGE_SLOT_FUNC st03_em24_01_action_tbl[];
 extern uint8 D_801170F8[];
-extern STAGE_SLOT_FUNC D_80117110[];
+extern STAGE_SLOT_FUNC st03_em25_01_action_tbl[];
 extern uint8 D_80117128[];
 extern uint8 D_80117134[];
-extern STAGE_SLOT_FUNC D_8011714C[];
+extern STAGE_SLOT_FUNC st03_em26_01_action_tbl[];
 extern uint8 D_8011715C[];
 extern uint8 D_8011716C[];
-extern STAGE_SLOT_FUNC D_801171E4[];
-extern STAGE_SLOT_FUNC D_801171F0[];
+extern STAGE_SLOT_FUNC st03_shl0c_tbl[];
+extern STAGE_SLOT_FUNC st03_shl0c_action_tbl[];
 extern sint8 D_80117200[];
 extern ST03_PATH D_80117204[];
-extern STAGE_SLOT_FUNC D_80117414[];
-extern STAGE_SLOT_FUNC D_80117420[];
+extern STAGE_SLOT_FUNC st03_shl15_tbl[];
+extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
 extern uint8 D_80117424[];
 extern uint8 D_80117430[];
 extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (func_80101918)
@@ -761,20 +761,20 @@ void st03_room_objs_open_23_167c(STAGE_ROOM *wp);
 void st03_room_objs_open_24_16c0(STAGE_ROOM *wp);
 sint32 func_801018F8(void);
 void func_80101D18(STAGE_ROOM *wp);
-void func_80112220(STAGE_OBJ *wp);
+void st03_shl15_close(STAGE_OBJ *wp);
 void func_80104328(STAGE_ROOM *wp);
 void func_8010489C(STAGE_ROOM *wp);
 void st03_bomber_hidden(uint8 *arg0);
 void func_8010B63C(ST03_ACTOR *wp);
-void func_8010C934(STAGE_OBJ *wp);
+void st03_em24_01_close(STAGE_OBJ *wp);
 void func_8010C954(STAGE_OBJ *wp);
 void st03_stcom37_talk_cab8(ST03_OBJ *wp);
-void func_8010D3C4(STAGE_OBJ *wp);
+void st03_em25_01_close(STAGE_OBJ *wp);
 void st03_stcom37_talk_d730(ST03_OBJ *wp);
-void func_8010DC34(STAGE_OBJ *wp);
+void st03_em26_01_close(STAGE_OBJ *wp);
 void func_8010DC54(STAGE_OBJ *wp);
 void st03_stcom37_talk_e014(ST03_OBJ *wp);
-void func_8010E0A8(STAGE_ACTOR *wp);
+void st03_em39_01_move(STAGE_ACTOR *wp);
 sint32 st03_stcom04_talk_check(ST03_ACTOR *wp);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 void st03_smoke_column_puff_main(STAGE_SPARK *wp);
@@ -782,13 +782,13 @@ void st03_smoke_column_puff_init(STAGE_SPARK *wp);
 void st03_smoke_column_puff_close(STAGE_OBJ *wp);
 void st03_smoke_column_move(STAGE_OBJ *wp);
 void st03_smoke_column_puff_move(STAGE_OBJ *wp);
-void func_80110128(STAGE_OBJ *wp);
+void st03_shl0c_close(STAGE_OBJ *wp);
 void func_801132BC(STAGE_OBJ *wp);
 void func_8010A594(STAGE_OBJ *wp);
-void func_8010B930(STAGE_OBJ *wp);
-void func_8010C66C(STAGE_OBJ *wp);
-void func_8010D0F4(STAGE_OBJ *wp);
-void func_8010D968(STAGE_OBJ *wp);
+void st03_em09_02_move(STAGE_OBJ *wp);
+void st03_em24_01_move(STAGE_OBJ *wp);
+void st03_em25_01_move(STAGE_OBJ *wp);
+void st03_em26_01_move(STAGE_OBJ *wp);
 void st03_smoke_column_emit(ST03_SPARK *wp);
 ST03_SPARK *st03_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
                                    sint32 rise, uint8 flag);
@@ -825,13 +825,13 @@ void func_8010AFC0(ST03_ACTOR *wp);
 void func_8010B444(ST03_ACTOR *wp);
 void func_8010CD68(ST03_ACTOR *wp);
 
-void func_80112190(STAGE_PROP *wp);
-void func_8011006C(ST03_PROP *wp);
+void st03_shl15_main(STAGE_PROP *wp);
+void st03_shl0c_main(ST03_PROP *wp);
 
 // func_8010D3E4's delay-slot nop, which falls through into func_8010D404: st03_bomber_move calls
 // this address (registry alias).
 void func_8010A788(ST03_ACTOR *wp);
-void func_8010D268(ST03_ACTOR *wp);
+void st03_em25_01_main(ST03_ACTOR *wp);
 void func_8010D400(ST03_ACTOR *wp);
 void func_8010D3E4(ST03_ACTOR *wp);
 void func_8010D404(ST03_ACTOR *wp);

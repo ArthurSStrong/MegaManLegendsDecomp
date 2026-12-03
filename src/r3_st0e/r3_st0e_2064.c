@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_80102064(ST0E_VIEW *wp)
+void st0e_em35_01_move(ST0E_VIEW *wp)
 {
     wp->position_prev           = wp->position;
     wp->position_fixed_prev.x   = wp->position_fixed.x;
@@ -10,10 +10,10 @@ void func_80102064(ST0E_VIEW *wp)
     wp->position_fixed_prev.pad = wp->position_fixed.pad;
     wp->rotation_prev           = wp->rotation;
     wp->u_15C.h[1]              = 0x4200;
-    D_801102E0[wp->routine_0](wp);
+    st0e_em35_01_tbl[wp->routine_0](wp);
 }
 
-void func_80102104(ST0E_ACTOR *wp)
+void st0e_em35_01_init(ST0E_ACTOR *wp)
 {
     sint32 life;
 
@@ -38,10 +38,10 @@ void func_80102104(ST0E_ACTOR *wp)
     wp->velocity.v.x = 0;
     wp->velocity.v.z = 0;
     wp->value_4E     = 0x30;
-    func_801021D4(wp);
+    st0e_em35_01_main(wp);
 }
 
-void func_801021D4(ST0E_ACTOR *wp)
+void st0e_em35_01_main(ST0E_ACTOR *wp)
 {
     STAGE_PL_VIEW *pl;
     STCOM_EFFECT *fx;
@@ -149,7 +149,7 @@ void func_801021D4(ST0E_ACTOR *wp)
     }
 }
 
-void func_80102518(STAGE_OBJ *wp)
+void st0e_em35_01_close(STAGE_OBJ *wp)
 {
     if (STAGE_PL.target_184 == wp)
     {

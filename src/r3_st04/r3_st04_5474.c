@@ -217,7 +217,7 @@ sint32 st04_talker_talk_check(ST04_ACTOR *wp)
     return 1;
 }
 
-void func_80105B18(ST04_ACTOR *wp)
+void st04_em0d_02_move(ST04_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -406,7 +406,7 @@ void func_80106048(ST04_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-void func_801060E8(ST04_ACTOR *wp)
+void st04_em0f_02_move(ST04_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -577,7 +577,7 @@ void func_80106568(ST04_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-void func_801065FC(ST04_ACTOR *wp)
+void st04_em13_02_move(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
 
@@ -1181,7 +1181,7 @@ sint32 func_80107850(ST04_ACTOR *wp)
     return 1;
 }
 
-void func_801078A0(ST04_ACTOR *wp)
+void st04_em16_02_move(ST04_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

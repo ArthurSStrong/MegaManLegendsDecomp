@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_801077E8(ST0E_VIEW *wp)
+void st0e_shl1b_move(ST0E_VIEW *wp)
 {
     wp->position_prev           = wp->position;
     wp->position_fixed_prev.x   = wp->position_fixed.x;
@@ -14,10 +14,10 @@ void func_801077E8(ST0E_VIEW *wp)
     {
         wp->u_C.b[0] = 1;
     }
-    D_801104A4[wp->routine_0](wp);
+    st0e_shl1b_tbl[wp->routine_0](wp);
 }
 
-void func_801078A8(ST0E_VIEW *wp)
+void st0e_shl1b_init(ST0E_VIEW *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_MATRIX *m;
@@ -46,7 +46,7 @@ void func_801078A8(ST0E_VIEW *wp)
     wp->hit_CC.flags_8 = 0;
 }
 
-void func_801079BC(ST0E_VIEW *wp)
+void st0e_shl1b_main(ST0E_VIEW *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST0E_HIT *hit;
@@ -78,16 +78,16 @@ void func_801079BC(ST0E_VIEW *wp)
     wp->hit_CC.flags_8 = 0;
 }
 
-void func_80107B94(STAGE_OBJ *wp)
+void st0e_shl1b_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80107BB4(ST0E_10C *wp)
+void st0e_shl1c_move(ST0E_10C *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
-    D_801104B0[wp->variant_3](wp);
+    st0e_shl1c_variant_tbl[wp->variant_3](wp);
     wp->value_D4 = 0;
 }
 

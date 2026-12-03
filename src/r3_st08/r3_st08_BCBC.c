@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st08.h"
 
-void func_8010BCBC(ST08_10C *wp, sint16 scale)
+void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale)
 {
     STCOM_FIXED_VECTOR v;
 
@@ -22,7 +22,7 @@ void func_8010BD3C(ST08_10C *wp)
     wp->hit_BC = 0;
 }
 
-void func_8010BDC0(ST08_10C *wp)
+void st08_shl21_init(ST08_10C *wp)
 {
     wp->position.x        = 0x1F4;
     wp->position.y        = -0x10;
@@ -43,7 +43,7 @@ void func_8010BDC0(ST08_10C *wp)
     wp->position_prev                                = wp->position;
     wp->rotation_prev                                = wp->rotation.v;
     wp->color_B4                                     = 0x808080;
-    func_8010BCBC(wp, 0x200);
+    st08_shl21_matrix_set(wp, 0x200);
     Model_work_init(wp, NULL);
     wp->hit_BC = 0;
     wp->routine_0++;
@@ -99,7 +99,7 @@ void func_8010BECC(ST08_10C *wp)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position.y << 16;
-    func_8010BCBC(wp, 0x200);
+    st08_shl21_matrix_set(wp, 0x200);
     func_8010BD3C(wp);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
@@ -142,7 +142,7 @@ void func_8010C0E4(ST08_10C *wp)
     {
         func_8010BD3C(wp);
     }
-    func_8010BCBC(wp, 0x200);
+    st08_shl21_matrix_set(wp, 0x200);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
@@ -162,11 +162,11 @@ void func_8010C268(ST08_10C *wp)
         Close_SHL_WORK(wp);
         return;
     }
-    func_8010BCBC(wp, 0x200);
+    st08_shl21_matrix_set(wp, 0x200);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_8010C37C(STAGE_10C *wp)
+void st08_shl21_move(STAGE_10C *wp)
 {
     if (STAGE_SCENE_BYTE(4) == 0xB)
     {
@@ -174,7 +174,7 @@ void func_8010C37C(STAGE_10C *wp)
     }
     else
     {
-        D_801140C0[wp->routine_0](wp);
+        st08_shl21_tbl[wp->routine_0](wp);
     }
 }
 
@@ -231,7 +231,7 @@ void func_8010C544(ST08_10C *wp, sint32 angle)
     }
 }
 
-void func_8010C670(ST08_10C *wp)
+void st08_shl26_init(ST08_10C *wp)
 {
     wp->turn_64           = 0;
     wp->rotation.words[0] = 0;
@@ -258,7 +258,7 @@ void func_8010C670(ST08_10C *wp)
     wp->routine_0++;
 }
 
-void func_8010C784(ST08_10C *wp, STAGE_OBJ50 *owner)
+void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
 {
     sint32 hit;
     sint32 ground;
@@ -350,7 +350,7 @@ void func_8010C784(ST08_10C *wp, STAGE_OBJ50 *owner)
     Model_Shadow_Trans(wp, 100 - wp->value_D * 20, 0x200, 0);
 }
 
-void func_8010CB24(STAGE_FX *wp)
+void st08_shl26_move(STAGE_FX *wp)
 {
-    D_801140F4[wp->routine_0](wp, Obj_id_work((uint8)wp->type_F));
+    st08_shl26_tbl[wp->routine_0](wp, Obj_id_work((uint8)wp->type_F));
 }

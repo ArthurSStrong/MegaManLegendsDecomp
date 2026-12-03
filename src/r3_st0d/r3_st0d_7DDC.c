@@ -735,7 +735,7 @@ void st0d_smoke_puff_anim_draw_once(ST0D_CELL *cell, sint32 color)
     }
 }
 
-void func_8010957C(ST0D_BOBBER *wp)
+void st0d_em1d_01_move(ST0D_BOBBER *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -783,7 +783,7 @@ void func_80109714(ST0D_BOBBER *wp, ST0D_BOB *bob)
     }
 }
 
-void func_80109834(STAGE_OBJ *wp)
+void st0d_em46_move(STAGE_OBJ *wp)
 {
     uint8 temp_a1;
     wp->position_prev       = wp->position;
@@ -881,7 +881,7 @@ void func_80109A38(ST0D_MARKER *wp)
     EM_Char_Move(wp);
 }
 
-void func_80109BB0(STAGE_OBJ *wp)
+void st0d_em55_move(STAGE_OBJ *wp)
 {
-    D_8010E4D4[wp->routine_0](wp);
+    st0d_em55_tbl[wp->routine_0](wp);
 }

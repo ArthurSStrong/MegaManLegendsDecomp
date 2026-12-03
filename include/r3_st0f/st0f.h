@@ -165,8 +165,8 @@ sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
 void func_801043CC(ST0F_OBJ *wp);
 void func_80103C28(ST0F_OBJ *wp);
 void func_801043CC(ST0F_OBJ *wp);
-void func_80103984(ST0F_OBJ *wp);
-void func_80103E70(ST0F_OBJ *wp);
+void st0f_em13_03_move(ST0F_OBJ *wp);
+void st0f_em26_02_move(ST0F_OBJ *wp);
 
 extern uint8 D_80106144[];
 extern STCOM_FIXED_VECTOR D_801061A0; // position for Camera_move_set_pause

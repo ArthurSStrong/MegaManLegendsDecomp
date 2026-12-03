@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st04.h"
 
-void func_801083E4(ST04_ROCK *wp)
+void st04_shl2c_move(ST04_ROCK *wp)
 {
     STCOM_SVECTOR unused; // unused: reserves the frame's 8 extra bytes
 

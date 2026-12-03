@@ -116,3 +116,5 @@ st0f_room_list_open_a38 = 0x80100A38; // type:func
 st0f_room_list_open_b34 = 0x80100B34; // type:func
 st0f_room_list_open_c30 = 0x80100C30; // type:func
 st0f_room_list_open_d2c = 0x80100D2C; // type:func
+st0f_em13_03_move = 0x80103984; // type:func
+st0f_em26_02_move = 0x80103E70; // type:func

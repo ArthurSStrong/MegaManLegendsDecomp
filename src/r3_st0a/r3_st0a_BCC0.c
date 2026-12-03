@@ -5,7 +5,7 @@
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 #endif
 
-void func_8010BCC0(ST0A_VIEW *wp)
+void st0a_w5a4_01_00_move(ST0A_VIEW *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -50,7 +50,7 @@ void func_8010BCC0(ST0A_VIEW *wp)
     }
 }
 
-void func_8010BE60(ST0A_EM *wp)
+void st0a_w5a4_01_01_move(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     sint32 i;

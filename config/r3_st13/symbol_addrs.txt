@@ -528,3 +528,6 @@ st13_pl_face = 0x80118D34;
 st13_pl_mouth_tbl = 0x801186E0;
 st13_pl_eyes_tbl = 0x801186F0;
 st13_eve21_move = 0x80115268; // type:func
+st13_eve18_move = 0x80114B8C; // type:func
+st13_eve18_tbl = 0x80118C48;
+st13_eve1c_move = 0x801150F4; // type:func

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_80107428(ST0A_VIEW *wp)
+void st0a_em0b_move(ST0A_VIEW *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

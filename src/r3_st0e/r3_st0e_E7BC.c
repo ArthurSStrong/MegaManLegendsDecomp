@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_8010E7BC(STAGE_OBJ *wp)
+void st0e_eve13_move(STAGE_OBJ *wp)
 {
-    D_80110C60[wp->routine_0](wp);
+    st0e_eve13_tbl[wp->routine_0](wp);
 }
 
-void func_8010E7F8(STAGE_OBJ *wp)
+void st0e_eve13_init(STAGE_OBJ *wp)
 {
     if (STAGE_GAME_VALUE_52 != 3 || STAGE_GAME.value_174 == 0x3F)
     {
@@ -21,12 +21,12 @@ void func_8010E7F8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E844(STAGE_OBJ *wp)
+void st0e_eve13_main(STAGE_OBJ *wp)
 {
-    D_80110C6C[wp->routine_1](wp);
+    st0e_eve13_action_tbl[wp->routine_1](wp);
 }
 
-void func_8010E880(STAGE_OBJ *wp)
+void st0e_eve13_close(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }

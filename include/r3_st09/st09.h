@@ -5,7 +5,7 @@
 #include "stage_common/stage.h"
 #include "stage_common/gte.h"
 
-// From stcom13 (STCOM13_CTL, STCOM13_WORK, STCOM13_FUNC): func_80107CDC is its copy.
+// From stcom13 (STCOM13_CTL, STCOM13_WORK, STCOM13_FUNC): st09_em13_01_move is its copy.
 // The block at +0x348 of the work slot.
 // A room area in world units: corner x, z and its width and depth, tested with unsigned
 // differences (st09_puncher_patrol). As a struct its loads keep source order.
@@ -550,11 +550,11 @@ extern STAGE_SLOT_FUNC D_8011CEF0[];
 extern STAGE_ROOM2_FUNC *st09_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8011DD64[];
 extern STAGE_OBJ_FUNC D_8011E3AC[];
-extern STAGE_OBJ_FUNC D_8011E3BC[];
+extern STAGE_OBJ_FUNC st09_eve02_tbl[];
 extern STAGE_FX_FUNC st09_crate_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
-extern ST09_STCOM13_FUNC D_8011DF34[]; // routine_0 handlers (func_80107CDC)
+extern ST09_STCOM13_FUNC D_8011DF34[]; // routine_0 handlers (st09_em13_01_move)
 extern uint32 D_8011DD60;              // the objects still to be ended, one bit per slot
 extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
 extern sint32 D_8011BBB4[];
@@ -662,7 +662,7 @@ void st09_stcom36_script_run(void);
 void st09_puncher_arm_close(STAGE_OBJ *wp);
 void func_80115BD0(STAGE_OBJ *wp);
 void func_801170B0(STAGE_OBJ *wp);
-void func_8011720C(STAGE_OBJ *wp);
+void st09_eve02_move(STAGE_OBJ *wp);
 void st09_crate_move(STAGE_FX *wp);
 void st09_crate_close(STAGE_OBJ *wp);
 void func_80105D20(STAGE_OBJ *wp);
@@ -747,7 +747,7 @@ typedef struct
 #define ST09_MAP_OBJS ((ST09_MAP_OBJ *)0x8015C000)
 
 // A 0x24-byte event slot of r3_st09_170B0.c: the glowing panels (func_801170B0) and the three
-// lifts (func_8011720C).
+// lifts (st09_eve02_move).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -858,7 +858,7 @@ typedef struct
     sint16 rot_E;    // DA: its starting rotation.y
 } ST09_SLIDER_CTL;
 
-// A platform that slides back and forth (a 0x10C-byte slot, func_80115898).
+// A platform that slides back and forth (a 0x10C-byte slot, st09_shl0b_move).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -904,7 +904,7 @@ typedef void (*ST09_SLIDER_FUNC)(ST09_SLIDER *wp);
 extern ST09_SLIDER_FUNC D_8011E304[];
 extern ST09_SLIDER_FUNC D_8011E310[];
 
-void func_80115898(ST09_SLIDER *wp);
+void st09_shl0b_move(ST09_SLIDER *wp);
 void func_801158E4(ST09_SLIDER *wp);
 void func_80115A0C(ST09_SLIDER *wp);
 void func_80115BF0(ST09_SLIDER *wp);

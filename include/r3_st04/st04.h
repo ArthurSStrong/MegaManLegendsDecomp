@@ -149,8 +149,8 @@ typedef struct
 
 extern STAGE_FUNC D_8010C974[];
 extern STAGE_FUNC st04_talker_tbl[];
-extern STAGE_FUNC D_80111D14[];
-extern STAGE_FUNC D_80111D20[];
+extern STAGE_FUNC st04_eve15_tbl[];
+extern STAGE_FUNC st04_eve16_tbl[];
 extern STAGE_SLOT_FUNC *D_8010A570[];
 extern STAGE_SLOT_FUNC *D_8010A6F0[];
 extern STAGE_SLOT_FUNC D_8010A6F4[];
@@ -163,8 +163,8 @@ void func_80104E08(STAGE_FX *wp);
 void st04_talker_move(STAGE_WORK *wp);
 void st04_talker_close(STAGE_FX *wp);
 void func_80106BCC(STAGE_FX *wp);
-void func_80109FA0(STAGE_WORK *wp);
-void func_8010A248(STAGE_WORK *wp);
+void st04_eve15_move(STAGE_WORK *wp);
+void st04_eve16_move(STAGE_WORK *wp);
 void st04_slot_tbl_set(void);
 void func_80101B44(STAGE_ROOM *wp);
 
@@ -366,7 +366,8 @@ void func_801088BC(ST04_ROCK *wp);
 extern STCOM_SVECTOR D_80111D40; // highest x, y, z
 extern STCOM_SVECTOR D_80111D48; // lowest x, y, z
 
-// routine handlers by variant_3 (func_80104F7C, func_80105B18, func_801060E8, func_801078A0)
+// routine handlers by variant_3 (st04_em09_02_move, st04_em0d_02_move, st04_em0f_02_move,
+// st04_em16_02_move)
 extern ST04_ACTOR_FUNC D_8010C984[];
 extern ST04_ACTOR_FUNC D_8010C9CC[];
 extern ST04_ACTOR_FUNC D_8010CA2C[];

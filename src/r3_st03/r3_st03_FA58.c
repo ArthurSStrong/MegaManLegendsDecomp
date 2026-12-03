@@ -119,7 +119,7 @@ ST03_SPARK *st03_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, 
     return ep;
 }
 
-void func_8010FE24(ST03_PROP *wp)
+void st03_shl0c_move(ST03_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -128,7 +128,7 @@ void func_8010FE24(ST03_PROP *wp)
     wp->rotation_prev       = wp->rotation;
     wp->color_B4            = 0x808080;
     wp->hit_BC.h[1]             = rand();
-    D_801171E4[wp->routine_0](wp);
+    st03_shl0c_tbl[wp->routine_0](wp);
     RotMatrix(&wp->rotation, &wp->matrix_8C.m);
     scale.x = 0x200;
     scale.y = 0x200;
@@ -141,7 +141,7 @@ void func_8010FE24(ST03_PROP *wp)
     Solid_set(wp, 1, -1, 0x1000008);
 }
 
-void func_8010FF4C(ST03_PROP *wp)
+void st03_shl0c_init(ST03_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
     uint8 variant;
@@ -182,15 +182,15 @@ void func_8010FF4C(ST03_PROP *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(&wp->matrix_8C.m, &scale);
-    func_8011006C(wp);
+    st03_shl0c_main(wp);
 }
 
-void func_8011006C(ST03_PROP *wp)
+void st03_shl0c_main(ST03_PROP *wp)
 {
     uint32 *hit;
 
     hit = &wp->hit_BC.w;
-    D_801171F0[wp->routine_1](wp);
+    st03_shl0c_action_tbl[wp->routine_1](wp);
     wp->position_AC = wp->position;
     if (wp->hit_BC.h[0] & 2)
     {
@@ -199,7 +199,7 @@ void func_8011006C(ST03_PROP *wp)
     wp->hit_BC.w = 0;
 }
 
-void func_80110128(STAGE_OBJ *wp)
+void st03_shl0c_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }

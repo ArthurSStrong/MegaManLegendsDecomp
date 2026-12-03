@@ -527,19 +527,19 @@ void st0b_em1d_03_move(ST0B_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     if (wp->routine_0 == 0)
     {
-        func_8010AE94(wp, &wp->ctl);
+        st0b_em1d_03_init(wp, &wp->ctl);
         EM_Char_Set(wp, 0, 0);
         wp->routine_0++;
     }
     else
     {
-        func_8010AF98(wp, &wp->ctl);
+        st0b_em1d_03_main(wp, &wp->ctl);
         EM_Char_Move(wp);
     }
 }
 
 // value_F is unsigned, but retail stores the -0x10 as a signed byte (li -16).
-void func_8010AE94(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl)
+void st0b_em1d_03_init(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -567,7 +567,7 @@ void func_8010AE94(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl)
     ctl->timer_A = wp->position.y;
 }
 
-void func_8010AF98(ST0B_BOBBER *wp, ST0B_BOB_B *bob)
+void st0b_em1d_03_main(ST0B_BOBBER *wp, ST0B_BOB_B *bob)
 {
     Obj_pos_set(wp, bob->speed_0, 0, 0);
     wp->rotation.y = (wp->rotation.y + bob->turn_6) & 0xFFF;
@@ -1542,7 +1542,7 @@ void st0b_em31_move(STAGE_OBJ *wp)
     st0b_em31_tbl[wp->routine_0](wp);
 }
 
-void func_8010CC94(ST0B_OBJ *wp)
+void st0b_em31_init(ST0B_OBJ *wp)
 {
     Model_work_init(wp, NULL);
     wp->scale.words[0] = 0x02000200;
@@ -1566,17 +1566,17 @@ void func_8010CC94(ST0B_OBJ *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 0, 0);
-    func_8010CD90(wp);
+    st0b_em31_main(wp);
 }
 
-void func_8010CD90(ST0B_OBJ *wp)
+void st0b_em31_main(ST0B_OBJ *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->value_34A           = rand();
-    D_8011B438[wp->routine_1](wp);
+    st0b_em31_action_tbl[wp->routine_1](wp);
     if (wp->value_348 & 1)
     {
         wp->routine_1             = 0;
@@ -1593,7 +1593,7 @@ void func_8010CD90(ST0B_OBJ *wp)
     }
 }
 
-void func_8010CEA0(STAGE_OBJ *wp)
+void st0b_em31_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

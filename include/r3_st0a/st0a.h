@@ -900,7 +900,7 @@ extern void *D_80164008[];
 
 void st0a_homing_shot_move(STAGE_OBJ *wp);
 STCOM_SVECTOR st0a_homing_shot_aim(ST0A_10C *wp);
-void func_80113174(STAGE_OBJ *wp);
+void st0a_shl2e_move(STAGE_OBJ *wp);
 void st0a_smoke_column_puff_main(STAGE_SPARK *wp);
 void st0a_smoke_column_puff_init(STAGE_SPARK *wp);
 void st0a_smoke_column_puff_close(STAGE_OBJ *wp);
@@ -909,7 +909,7 @@ void st0a_smoke_column_emit(ST0A_SPARK *wp);
 void st0a_smoke_column_move(STAGE_OBJ *wp);
 ST0A_SPARK *st0a_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
                                    sint32 rise, uint8 flag);
-void func_8011422C(STAGE_OBJ *wp);
+void st0a_eve0d_move(STAGE_OBJ *wp);
 void func_801043B8(ST0A_EN *wp);
 void func_801043D8(ST0A_EN *wp);
 void func_80104154(ST0A_EN *wp);
@@ -957,7 +957,7 @@ void st0a_homing_shot_charge_draw(ST0A_10C *wp);
 
 void st0a_homing_shot_burst_draw(ST0A_10C *wp);
 
-void func_8010BE60(ST0A_EM *wp);
+void st0a_w5a4_01_01_move(ST0A_EM *wp);
 void func_8010BECC(ST0A_EM *wp);
 void func_8010C0A0(ST0A_EM *wp);
 void func_8010CB1C(ST0A_EM *wp);

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st08.h"
 
-void func_801119F0(STAGE_WORK *wp)
+void st08_eve0f_move(STAGE_WORK *wp)
 {
-    D_8011847C[wp->routine_0](wp);
+    st08_eve0f_tbl[wp->routine_0](wp);
 }
 
-void func_80111A2C(ST08_EV *wp)
+void st08_eve0f_init(ST08_EV *wp)
 {
     wp->key_20 = Stage_hed_model_get(0x40100);
     if (wp->key_20 == 0)
@@ -23,7 +23,7 @@ void func_80111A2C(ST08_EV *wp)
     wp->routine_0++;
 }
 
-void func_80111B08(ST08_ANIM_EV *wp)
+void st08_eve0f_main(ST08_ANIM_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK unpack;
@@ -50,9 +50,9 @@ void func_80111B08(ST08_ANIM_EV *wp)
     }
 }
 
-void func_80111D24(STAGE_WORK *wp)
+void st08_eve12_move(STAGE_WORK *wp)
 {
-    D_80118508[wp->routine_0](wp);
+    st08_eve12_tbl[wp->routine_0](wp);
 }
 
 void func_80111D60(ST08_EV1C *wp)

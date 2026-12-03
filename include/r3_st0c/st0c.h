@@ -474,7 +474,7 @@ void func_80101398(ST0C_OBJ *wp);
 void func_801013C0(ST0C_OBJ *wp);
 void func_8010143C(ST0C_OBJ *wp);
 void func_8010148C(ST0C_OBJ *wp);
-void func_8010A590(STAGE_OBJ *wp);
+void st0c_shl2e_move(STAGE_OBJ *wp);
 void func_8010B580(STAGE_OBJ *wp);
 void func_8010B610(STAGE_FX *wp);
 void func_8010B640(STAGE_OBJ *wp);

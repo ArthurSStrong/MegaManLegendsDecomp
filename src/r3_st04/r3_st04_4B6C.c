@@ -120,7 +120,7 @@ void func_80104E28(ST04_ACTOR *wp)
     }
 }
 
-void func_80104F7C(ST04_ACTOR *wp)
+void st04_em09_02_move(ST04_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

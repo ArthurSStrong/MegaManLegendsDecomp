@@ -537,7 +537,7 @@ sint32 st09_puncher_arm_damage(ST09_PART *wp)
     return 1;
 }
 
-void func_80115898(ST09_SLIDER *wp)
+void st09_shl0b_move(ST09_SLIDER *wp)
 {
     D_8011E304[wp->routine_0](wp);
     wp->hit_BC = 0;

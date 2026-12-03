@@ -6,12 +6,12 @@ void func_801085B4(STAGE_OBJ *wp)
     func_80107C58(wp);
 }
 
-void func_801085D4(STAGE_OBJ *wp)
+void st0e_shl1e_move(STAGE_OBJ *wp)
 {
-    D_80110508[wp->routine_0](wp);
+    st0e_shl1e_tbl[wp->routine_0](wp);
 }
 
-void func_80108610(ST0E_VIEW *wp)
+void st0e_shl1e_init(ST0E_VIEW *wp)
 {
     wp->rotation.x = 0;
     wp->rotation.z = 0;
@@ -35,7 +35,7 @@ void func_80108610(ST0E_VIEW *wp)
     wp->routine_3 = 0;
 }
 
-void func_80108694(ST0E_VIEW *wp)
+void st0e_shl1e_main(ST0E_VIEW *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR *rot;
@@ -168,19 +168,19 @@ void func_80108AE4(ST0E_VIEW *wp)
     }
 }
 
-void func_80108C94(STAGE_OBJ *wp)
+void st0e_shl1e_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
 
-void func_80108CB4(ST0E_10C *wp)
+void st0e_shl2a_move(ST0E_10C *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
-    D_8011052C[wp->routine_0](wp);
+    st0e_shl2a_tbl[wp->routine_0](wp);
 }
 
-void func_80108D30(ST0E_ITEM *wp)
+void st0e_shl2a_init(ST0E_ITEM *wp)
 {
     ST0E_ITEM_HIT *hit;
 
@@ -220,7 +220,7 @@ void func_80108D30(ST0E_ITEM *wp)
     hit->flags_8  = 0;
 }
 
-void func_80108E00(ST0E_ITEM *wp)
+void st0e_shl2a_main(ST0E_ITEM *wp)
 {
     ST0E_ITEM_HIT *hit;
 
@@ -293,7 +293,7 @@ void func_80108E00(ST0E_ITEM *wp)
     }
 }
 
-void func_80109038(STAGE_OBJ *wp)
+void st0e_shl2a_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }

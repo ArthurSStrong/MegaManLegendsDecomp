@@ -139,7 +139,7 @@ void func_80100684(void)
 {
 }
 
-void func_8010068C(ST1D_VIEW *wp)
+void st1d_w5a4_14_move(ST1D_VIEW *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st08.h"
 
-void func_8010A6F0(ST08_10C *wp)
+void st08_shl2f_move(ST08_10C *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_MATRIX *m;
@@ -9,7 +9,7 @@ void func_8010A6F0(ST08_10C *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation.v;
-    D_80113FE0[wp->routine_0](wp);
+    st08_shl2f_tbl[wp->routine_0](wp);
     m = &wp->matrix;
     RotMatrixYXZ(&wp->rotation.v, m);
     scale.x = 0x200;
@@ -19,7 +19,7 @@ void func_8010A6F0(ST08_10C *wp)
     Solid_set(wp, 1, -1, 0x1000008);
 }
 
-void func_8010A7E4(ST08_10C *wp)
+void st08_shl2f_init(ST08_10C *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_MATRIX *m;
@@ -56,7 +56,7 @@ void func_8010A8E8(void)
 {
 }
 
-void func_8010A8F0(STAGE_FX *wp)
+void st08_shl2f_close(STAGE_FX *wp)
 {
     Close_SHL_WORK(wp);
 }

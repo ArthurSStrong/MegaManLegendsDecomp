@@ -5,7 +5,7 @@
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 #endif
 
-void func_80102DA8(STAGE_OBJ *wp)
+void st0a_em00_02_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -685,7 +685,7 @@ void func_80103E24(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
     }
 }
 
-void func_80103FE4(ST0A_EN *wp)
+void st0a_em00_06_move(ST0A_EN *wp)
 {
     D_80115970[wp->routine_0](wp);
     wp->ctl.hit_14 = 0;

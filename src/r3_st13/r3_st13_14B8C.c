@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st13.h"
 
-void func_80114B8C(STAGE_OBJ *wp)
+void st13_eve18_move(STAGE_OBJ *wp)
 {
-    D_80118C48[wp->routine_0](wp);
+    st13_eve18_tbl[wp->routine_0](wp);
 }
 
 void func_80114BC8(STAGE_OBJ *wp)
@@ -135,7 +135,7 @@ void func_801150D4(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_801150F4(STAGE_EV *wp)
+void st13_eve1c_move(STAGE_EV *wp)
 {
     switch (wp->routine_0)
     {

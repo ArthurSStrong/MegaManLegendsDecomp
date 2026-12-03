@@ -18,7 +18,7 @@ STAGE_ACTOR *func_80107FF8(void)
     return wp;
 }
 
-void func_80108040(ST08_ACTOR *wp)
+void st08_em4a_01_init(ST08_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -157,19 +157,19 @@ void func_801084C0(STAGE_ACTOR *wp)
     }
 }
 
-void func_80108540(STAGE_OBJ *wp)
+void st08_em4a_01_main(STAGE_OBJ *wp)
 {
-    D_80113B30[wp->routine_1](wp);
+    st08_em4a_01_action_tbl[wp->routine_1](wp);
 }
 
-void func_8010857C(STAGE_FX *wp)
+void st08_em4a_01_close(STAGE_FX *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_8010859C(STAGE_OBJ *wp)
+void st08_em4a_01_move(STAGE_OBJ *wp)
 {
-    D_80113B3C[wp->routine_0](wp);
+    st08_em4a_01_tbl[wp->routine_0](wp);
     if ((uint8)wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x3C, 0x200, 0);

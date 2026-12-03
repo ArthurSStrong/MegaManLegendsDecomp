@@ -2103,7 +2103,7 @@ void st0b_face_update_444c(STAGE_OBJ *wp, STAGE_FACE16 *face)
 
 void st0b_w5a4_0c_01_move(ST0B_OBJ *wp)
 {
-    D_8011AAF8[wp->routine_0](wp);
+    st0b_w5a4_0c_01_tbl[wp->routine_0](wp);
     wp->value_464 = 0;
     wp->value_418 = 0;
     wp->value_398 = 0;
@@ -2112,7 +2112,7 @@ void st0b_w5a4_0c_01_move(ST0B_OBJ *wp)
     wp->value_404 = 0;
 }
 
-void func_801045F8(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_init(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STAGE_OBJ *child;
@@ -2208,11 +2208,11 @@ void func_801045F8(ST0B_OBJ *wp)
     {
         Close_WORK_5A4(wp);
     }
-    func_801048FC(wp);
+    st0b_w5a4_0c_01_main(wp);
 }
 
 // Register only: retail loads routine_1 into v1 for the 0/2 toggle (li v0,2 in the delay slot); here v0 (score 2).
-void func_801048FC(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -2252,7 +2252,7 @@ void func_801048FC(ST0B_OBJ *wp)
     wp->position.y         = (D_800BBCF8[ctl->wave_CC++] >> 8) - 1;
     wp->position_fixed.v.y = wp->position.y << 16;
     ctl->wave_CC &= 0x3F;
-    D_8011AB08[wp->routine_1](wp);
+    st0b_w5a4_0c_01_action_tbl[wp->routine_1](wp);
     for (i = 0; i < 2; i++)
     {
         ctl->index_E = i;
@@ -2417,7 +2417,7 @@ void func_80105118(ST0B_OBJ *wp)
     wp->position.y         = ctl->base_DA + (D_800BBCF8[ctl->wave_CC++] >> 8);
     wp->position_fixed.v.y = wp->position.y << 16;
     ctl->wave_CC &= 0x3F;
-    D_8011AB08[wp->routine_1](wp);
+    st0b_w5a4_0c_01_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 0x400)
     {
         D_8011AB38[ctl->act_A4[2].index_0](wp);
@@ -2469,7 +2469,7 @@ void func_80105118(ST0B_OBJ *wp)
     func_80106E4C(wp);
 }
 
-void func_801053B0(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_close(ST0B_OBJ *wp)
 {
     Close_WORK_5A4(wp);
     Close_EM_WORK(wp->value_450);
@@ -3319,19 +3319,19 @@ void func_80106F6C(ST0B_OBJ *wp)
 
 void func_801070B0(ST0B_OBJ *wp)
 {
-    func_801053B0(wp);
+    st0b_w5a4_0c_01_close(wp);
 }
 
 void st0b_w5a4_0c_02_move(ST0B_PROP *wp)
 {
-    D_8011ABEC[wp->routine_1](wp, &wp->value_380);
+    st0b_w5a4_0c_02_pose_tbl[wp->routine_1](wp, &wp->value_380);
     if (wp->u_C.b.byte_D == 0)
     {
         EM_Char_Move(wp);
     }
 }
 
-void func_80107130(STAGE_OBJ *wp)
+void st0b_w5a4_0c_02_pose_0(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
@@ -3343,7 +3343,7 @@ void func_80107130(STAGE_OBJ *wp)
     wp->routine_2    = 0;
 }
 
-void func_801071A0(STAGE_OBJ *wp)
+void st0b_w5a4_0c_02_pose_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -3353,7 +3353,7 @@ void func_801071A0(STAGE_OBJ *wp)
 }
 
 // The origin array occupies the local stack area; only its first entry is used.
-void func_801071D0(STAGE_OBJ *wp, ST0B_GRID_OBJ **out)
+void st0b_w5a4_0c_02_pose_2(STAGE_OBJ *wp, ST0B_GRID_OBJ **out)
 {
     uint32 i;
     STCOM_SVECTOR *origin[4];

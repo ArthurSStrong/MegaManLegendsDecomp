@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st19.h"
 
-void func_801141F4(STAGE_OBJ *wp)
+void st19_w5a4_09_42_move(STAGE_OBJ *wp)
 {
     STAGE_SCENE_WORK *scene;
     STAGE_FACE *face;
@@ -317,7 +317,7 @@ void func_80114BA0(STAGE_OBJ *wp)
     D_80119D50[wp->routine_1](wp);
 }
 
-void func_80114BDC(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -337,12 +337,12 @@ void func_80114BDC(STAGE_OBJ *wp)
     func_80114BA0(wp);
 }
 
-void func_80114CC0(STAGE_OBJ *wp)
+void st19_w5a4_0b_07_move(STAGE_OBJ *wp)
 {
     STAGE_FACE16 *face;
 
     face = (STAGE_FACE16 *)&wp->u_4E0.face;
-    D_80119D68[wp->routine_1](wp);
+    st19_w5a4_0b_07_pose_tbl[wp->routine_1](wp);
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
@@ -358,7 +358,7 @@ void func_80114CC0(STAGE_OBJ *wp)
     st19_face_update_15008(wp, face);
 }
 
-void func_80114DAC(STAGE_OBJ *wp)
+void st19_w5a4_0b_07_pose_0(STAGE_OBJ *wp)
 {
     STAGE_FACE16 *face;
 
@@ -380,7 +380,7 @@ void func_80114DAC(STAGE_OBJ *wp)
     }
 }
 
-void func_80114E60(STAGE_OBJ *wp)
+void st19_w5a4_0b_07_pose_1(STAGE_OBJ *wp)
 {
     STAGE_FACE16 *face;
 
@@ -728,7 +728,7 @@ void func_80115888(STAGE_OBJ *wp)
     D_8011A3A8[wp->routine_1](wp);
 }
 
-void func_801158C4(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
 {
     STAGE_SCENE_WORK *scene;
     STAGE_FACE *face;

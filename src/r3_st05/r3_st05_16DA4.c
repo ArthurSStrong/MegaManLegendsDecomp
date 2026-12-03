@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st05.h"
 
-void func_80116DA4(ST05_ACTOR *wp)
+void st05_em24_02_action_2(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -255,7 +255,7 @@ void st05_em28_01_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801175E8(STAGE_OBJ *wp)
+void st05_em28_01_action_0(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -267,7 +267,7 @@ void func_801175E8(STAGE_OBJ *wp)
     }
 }
 
-void func_80117608(ST05_ACTOR *wp)
+void st05_em28_01_action_1(ST05_ACTOR *wp)
 {
     switch (wp->routine_2)
     {
@@ -293,7 +293,7 @@ void func_80117608(ST05_ACTOR *wp)
     }
 }
 
-void func_801176C0(ST05_ACTOR *wp)
+void st05_em28_01_action_2(ST05_ACTOR *wp)
 {
     sint32 turn;
 
@@ -324,7 +324,7 @@ void func_801176C0(ST05_ACTOR *wp)
     }
 }
 
-void func_8011777C(ST05_ACTOR *wp)
+void st05_em28_01_action_3(ST05_ACTOR *wp)
 {
     sint32 dx;
     sint32 dz;

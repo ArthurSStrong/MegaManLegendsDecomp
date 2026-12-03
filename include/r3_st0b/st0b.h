@@ -166,7 +166,7 @@ typedef struct
     STAGE_FACE face;                        // 4E0
 } ST0B_OBJ;
 
-// A hit box in ST0B_CTL, registered through Set_Atari (func_801048FC).
+// A hit box in ST0B_CTL, registered through Set_Atari (st0b_w5a4_0c_01_main).
 typedef struct
 {
     STCOM_SVECTOR pos_0; // 00
@@ -187,7 +187,8 @@ typedef struct
     sint16 step_6;  // 6
 } ST0B_ACT;
 
-// ST0B_OBJ's control block at +0x380, which its routines take with the slot (D_8011ABEC).
+// ST0B_OBJ's control block at +0x380, which its routines take with the slot
+// (st0b_w5a4_0c_02_pose_tbl).
 typedef struct
 {
     uint16 flags_0;              // 00 (+0x380)
@@ -361,14 +362,14 @@ typedef void (*ST0B_FX_FUNC)(ST0B_FX *wp);
 void Sce_script_next(void);
 void func_801026E4(void);
 
-void func_801053B0(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_close(ST0B_OBJ *wp);
 void func_801070B0(ST0B_OBJ *wp);
 
 void func_801053E4(STAGE_OBJ *wp);
 
 void st0b_sub_close(STAGE_OBJ *wp);
 
-void func_8010CEA0(STAGE_OBJ *wp);
+void st0b_em31_close(STAGE_OBJ *wp);
 
 void func_8010CEC0(STAGE_OBJ *wp);
 
@@ -384,11 +385,11 @@ void st0b_drop_end(STCOM_EFFECT *arg0);
 
 void st0b_wake_end(STCOM_EFFECT *arg0);
 
-void func_80116A68(STAGE_OBJ *wp);
+void st0b_eve09_close(STAGE_OBJ *wp);
 
 void func_80100F84(STAGE_ROOM *wp);
 
-void func_80117F0C(STAGE_OBJ *wp);
+void st0b_eve0c_init(STAGE_OBJ *wp);
 
 void func_80101048(STAGE_ROOM *wp);
 
@@ -402,7 +403,7 @@ void func_801018E8(STAGE_ROOM *wp);
 
 void func_80101C24(STAGE_ROOM *wp);
 
-void func_801071A0(STAGE_OBJ *wp);
+void st0b_w5a4_0c_02_pose_1(STAGE_OBJ *wp);
 
 void func_8011850C(STAGE_FX *wp);
 
@@ -453,7 +454,7 @@ extern STAGE_OBJ_FUNC st0b_eve09_tbl[];
 void st0b_eve09_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011C178[];
-void func_80116A2C(STAGE_OBJ *wp);
+void st0b_eve09_main(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_eve0c_tbl[];
 void st0b_eve0c_move(STAGE_OBJ *wp);
@@ -497,7 +498,7 @@ void st0b_entry_set(uint8 arg0);
 
 void func_80100D10(STAGE_ROOM *wp);
 
-void func_80107130(STAGE_OBJ *wp);
+void st0b_w5a4_0c_02_pose_0(STAGE_OBJ *wp);
 
 extern uint8 D_80119D04;
 void func_80100C34(STAGE_ROOM *wp);
@@ -624,9 +625,9 @@ void func_80118824(ST0B_OBJ *wp);
 
 void func_801187D4(ST0B_OBJ *wp);
 
-extern ST0B_OBJ_FUNC D_8011AAF8[];
-extern ST0B_OBJ_FUNC D_8011B438[];
-void func_8010CD90(ST0B_OBJ *wp);
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_tbl[];
+extern ST0B_OBJ_FUNC st0b_em31_action_tbl[];
+void st0b_em31_main(ST0B_OBJ *wp);
 void st0b_w5a4_0c_01_move(ST0B_OBJ *wp);
 
 void st0b_smoke_column_move(STAGE_OBJ *wp);
@@ -1366,7 +1367,7 @@ typedef struct
 
 typedef void (*ST0B_PROP_FUNC)(ST0B_PROP *wp, sint32 *value);
 
-extern ST0B_PROP_FUNC D_8011ABEC[];
+extern ST0B_PROP_FUNC st0b_w5a4_0c_02_pose_tbl[];
 
 extern STAGE_OBJ_FUNC st0b_w5a4_0b_06_pose_tbl[];
 
@@ -1773,7 +1774,7 @@ void Search_Player_Reset(void *track);
 
 void st0b_plane_damage(STAGE_OBJ *wp, ST0B_HIT_B *hit);
 
-void func_8010AE94(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl);
+void st0b_em1d_03_init(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl);
 
 void func_80117DD8(ST0B_EVENT *wp);
 // A trigger zone of func_80117B14: which side of an x line, then of a z line, the player must be on.
@@ -2142,7 +2143,7 @@ extern ST0B_BOB_FUNC st0b_sign_tbl[];
 void st0b_sign_move(STAGE_PROP *wp, uint16 *bob);
 
 // The bobbing motion of a ST0B_BOBBER (+0x348): moves forward and turns every frame, and
-// rides a sine wave in y (func_8010AF98).
+// rides a sine wave in y (st0b_em1d_03_main).
 typedef struct
 {
     sint16 speed_0;  // 0
@@ -2180,7 +2181,7 @@ typedef struct
     uint8 reserved354[0x6C];                // 354
 } ST0B_BOBBER;
 
-void func_8010AF98(ST0B_BOBBER *wp, ST0B_BOB_B *bob);
+void st0b_em1d_03_main(ST0B_BOBBER *wp, ST0B_BOB_B *bob);
 
 // From r3_st17 (ST17_PART_D0).
 typedef struct
@@ -2632,7 +2633,7 @@ void Gauge_close(void *wp);
 
 void st0b_wake_bow_draw(ST0B_FLAMES *wp, sint32 angle, sint32 frame);
 
-extern ST0B_OBJ_FUNC D_8011AB08[];
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_action_tbl[];
 extern ST0B_OBJ_FUNC D_8011AB30[];
 extern ST0B_OBJ_FUNC D_8011AB38[];
 extern ST0B_OBJ_FUNC D_8011AB40[];
@@ -2648,11 +2649,11 @@ typedef struct
     uint8 value_2; // 2 (+0x43E)
 } ST0B_SHOOT;
 
-void func_801048FC(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_main(ST0B_OBJ *wp);
 
 sint32 func_80106550(ST0B_OBJ *wp);
 
-// A scratchpad block EM_World_Pos_Calc reads (func_801048FC sets two halfwords).
+// A scratchpad block EM_World_Pos_Calc reads (st0b_w5a4_0c_01_main sets two halfwords).
 typedef struct
 {
     uint8 reserved0[2]; // 0 (0x1F800160)
@@ -2693,7 +2694,7 @@ extern ST0B_OBJ_FUNC D_8011AB1C[];
 void func_80117A74(ST0B_EVENT *wp);
 
 // Game_work's halfword at +0x174 as a plain address: a STAGE_GAME field store is scheduled
-// above the loads before it (func_80116728).
+// above the loads before it (st0b_eve09_init).
 #define ST0B_GAME_174 (*(uint16 *)((uint8 *)&Game_work + 0x174))
 
 extern ST0B_PLACE D_8011C204[];
@@ -2707,7 +2708,7 @@ typedef struct
     u_long code[5];
 } ST0B_DR_MOVE;
 
-// The display link record as func_80117F30 uses it.
+// The display link record as st0b_eve0c_main uses it.
 typedef struct
 {
     uint8 reserved00[0x88];

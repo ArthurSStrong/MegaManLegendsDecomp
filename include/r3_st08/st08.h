@@ -53,13 +53,13 @@ typedef struct
 
 extern ST08_SCALE_SIZES D_801001D8;
 
-extern STAGE_FUNC D_8011847C[];
-extern STAGE_FUNC D_80118508[];
+extern STAGE_FUNC st08_eve0f_tbl[];
+extern STAGE_FUNC st08_eve12_tbl[];
 extern STAGE_OBJ_FUNC D_80113AAC[];
 extern STAGE_OBJ_FUNC D_80113AB4[];
 extern STAGE_OBJ_FUNC D_80113AC4[];
-extern STAGE_OBJ_FUNC D_80113B30[];
-extern STAGE_OBJ_FUNC D_80113B3C[];
+extern STAGE_OBJ_FUNC st08_em4a_01_action_tbl[];
+extern STAGE_OBJ_FUNC st08_em4a_01_tbl[];
 extern STAGE_SLOT_FUNC *D_8011206C[];
 extern STAGE_SLOT_FUNC *D_8011220C[];
 extern STAGE_SLOT_FUNC D_80112210[];
@@ -70,15 +70,15 @@ extern STAGE_ROOM2_FUNC D_80113228[];
 extern STAGE_ROOM2_FUNC D_8011330C[];
 extern STAGE_FX_FUNC D_80114224[];
 extern STAGE_FUNC D_80114394[];
-void func_801119F0(STAGE_WORK *wp);
-void func_80111D24(STAGE_WORK *wp);
+void st08_eve0f_move(STAGE_WORK *wp);
+void st08_eve12_move(STAGE_WORK *wp);
 void func_80105B60(STAGE_OBJ *wp);
 void func_80106218(STAGE_OBJ *wp);
 void func_801066D8(STAGE_OBJ *wp);
-void func_80108540(STAGE_OBJ *wp);
-void func_8010857C(STAGE_FX *wp);
-void func_8010859C(STAGE_OBJ *wp);
-void func_8010A8F0(STAGE_FX *wp);
+void st08_em4a_01_main(STAGE_OBJ *wp);
+void st08_em4a_01_close(STAGE_FX *wp);
+void st08_em4a_01_move(STAGE_OBJ *wp);
+void st08_shl2f_close(STAGE_FX *wp);
 void st08_slot_tbl_set(void);
 void func_80101F84(STAGE_FX *wp);
 void func_80101FA4(STAGE_ROOM *wp);
@@ -103,7 +103,7 @@ void Sce_script_next(void);
 void func_80102328(STAGE_FX *wp);
 
 void func_80107620(STAGE_ACTOR *wp);
-void func_80107560(STAGE_ACTOR *wp);
+void st08_em13_02_init(STAGE_ACTOR *wp);
 
 void func_801104C8(STAGE_OBJ *wp);
 
@@ -137,8 +137,8 @@ void st08_room_list_open_e48(STAGE_ROOM *wp);
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 sint32 Obj_id_work(sint32 arg);
-extern STAGE_OBJ_FUNC D_80113ACC[];
-extern STAGE_SLOT_FUNC D_801140C0[];
+extern STAGE_OBJ_FUNC st08_em08_tbl[];
+extern STAGE_SLOT_FUNC st08_shl21_tbl[];
 extern uint8 D_80113130[][8];
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
@@ -148,10 +148,10 @@ void Moji_amount_set(sint32 arg);
 extern sint32 D_80113220;
 extern uint8 D_80113224;
 extern ST08_PAIR D_80113208[];
-void func_80106714(STAGE_OBJ *wp);
+void st08_em08_move(STAGE_OBJ *wp);
 
 void Sce_flag_off(sint32 flag);
-void func_8010C37C(STAGE_10C *wp);
+void st08_shl21_move(STAGE_10C *wp);
 
 void Sce_flag_off(sint32 flag);
 void st08_room_reset(void);
@@ -173,12 +173,12 @@ void func_80100E94(STAGE_ROOM_WORK *wp);
 void func_80100F48(STAGE_ROOM_WORK *wp);
 void func_80100FFC(STAGE_ROOM_WORK *wp);
 
-extern STAGE_ACTOR_FUNC D_80113AF4[];
-extern STAGE_ACTOR_FUNC D_80113AF8[];
-void func_80107470(STAGE_ACTOR *wp);
-void func_801076BC(STAGE_ACTOR *wp);
+extern STAGE_ACTOR_FUNC st08_em13_02_tbl[];
+extern STAGE_ACTOR_FUNC st08_em1b_01_tbl[];
+void st08_em13_02_move(STAGE_ACTOR *wp);
+void st08_em1b_01_move(STAGE_ACTOR *wp);
 
-extern ST08_FX_ARG_FUNC D_801140F4[];
+extern ST08_FX_ARG_FUNC st08_shl26_tbl[];
 void Sce_flag_off(sint32 flag);
 STAGE_ACTOR *func_80107FF8(void);
 
@@ -186,7 +186,7 @@ void Sce_flag_off(sint32 flag);
 void func_80101858(STAGE_ROOM *wp);
 
 void Sce_flag_off(sint32 flag);
-void func_8010CB24(STAGE_FX *wp);
+void st08_shl26_move(STAGE_FX *wp);
 
 extern uint8 D_801128E4[][8]; // by D_8011295C[room]
 extern uint8 D_80112F78[];
@@ -208,7 +208,7 @@ extern uint8 D_8011837F[];
 extern uint8 D_801183B9[];
 extern uint8 D_801183F3[];
 extern uint8 D_8011842D[];
-void func_80111A2C(ST08_EV *wp);
+void st08_eve0f_init(ST08_EV *wp);
 
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x1C.
 typedef struct
@@ -446,9 +446,9 @@ typedef struct
 
 typedef void (*ST08_10C_FUNC)(ST08_10C *wp);
 
-extern ST08_10C_FUNC D_80113FE0[];
+extern ST08_10C_FUNC st08_shl2f_tbl[];
 
-void func_8010BCBC(ST08_10C *wp, sint16 scale);
+void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale);
 
 void func_8010C3D8(ST08_10C *wp);
 void func_8010C4AC(ST08_10C *wp);
@@ -538,7 +538,7 @@ typedef struct
 
 extern STAGE_CAM D_800BC730;
 
-void func_8010C784(ST08_10C *wp, STAGE_OBJ50 *owner);
+void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner);
 
 // The rock game's script (func_801105AC): its place in the ranking (0xFF: none) and the score calls.
 extern uint8 D_80118598;

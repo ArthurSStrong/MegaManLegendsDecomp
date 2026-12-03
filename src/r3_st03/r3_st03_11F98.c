@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st03.h"
 
-void func_80111F98(STAGE_PROP *wp)
+void st03_shl15_move(STAGE_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -9,7 +9,7 @@ void func_80111F98(STAGE_PROP *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->rand_BE             = rand();
-    D_80117414[wp->routine_0](wp);
+    st03_shl15_tbl[wp->routine_0](wp);
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
     scale.x = 0x200;
     scale.y = 0x200;
@@ -21,7 +21,7 @@ void func_80111F98(STAGE_PROP *wp)
     }
 }
 
-void func_80112098(STAGE_PROP *wp)
+void st03_shl15_init(STAGE_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -49,12 +49,12 @@ void func_80112098(STAGE_PROP *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     wp->color_B4              = 0x808080;
-    func_80112190(wp);
+    st03_shl15_main(wp);
 }
 
-void func_80112190(STAGE_PROP *wp)
+void st03_shl15_main(STAGE_PROP *wp)
 {
-    D_80117420[wp->routine_1](wp);
+    st03_shl15_action_tbl[wp->routine_1](wp);
     wp->position_AC = wp->position;
     if (wp->flags_BC & 1)
     {
@@ -64,7 +64,7 @@ void func_80112190(STAGE_PROP *wp)
     }
 }
 
-void func_80112220(STAGE_OBJ *wp)
+void st03_shl15_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }

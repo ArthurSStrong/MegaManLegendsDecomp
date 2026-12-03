@@ -205,7 +205,7 @@ void func_801006A0(void)
 {
 }
 
-void func_801006A8(STAGE_WORK *wp)
+void st01_em0a_47_pose_1(STAGE_WORK *wp)
 {
     switch (wp->routine_2)
     {
@@ -251,7 +251,7 @@ void func_801006A8(STAGE_WORK *wp)
     }
 }
 
-void func_8010080C(STAGE_WORK *wp)
+void st01_em0a_47_move(STAGE_WORK *wp)
 {
     if (wp->routine_0 == 0)
     {
@@ -265,7 +265,7 @@ void func_8010080C(STAGE_WORK *wp)
         wp->flags_0 |= 2;
         wp->routine_0++;
     }
-    D_80100F8C[wp->routine_1](wp);
+    st01_em0a_47_pose_tbl[wp->routine_1](wp);
     EM_Char_Set(wp, 0, 0);
 }
 

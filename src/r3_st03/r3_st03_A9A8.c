@@ -546,7 +546,7 @@ void func_8010B858(ST03_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
 
-void func_8010B930(STAGE_OBJ *wp)
+void st03_em09_02_move(STAGE_OBJ *wp)
 {
-    D_801170B8[wp->routine_0](wp);
+    st03_em09_02_tbl[wp->routine_0](wp);
 }

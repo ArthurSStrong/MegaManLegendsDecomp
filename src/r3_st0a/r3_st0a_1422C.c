@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_8011422C(STAGE_OBJ *wp)
+void st0a_eve0d_move(STAGE_OBJ *wp)
 {
     D_80116594[wp->variant_3](wp);
 }

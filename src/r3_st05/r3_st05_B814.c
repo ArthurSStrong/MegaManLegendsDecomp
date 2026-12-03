@@ -172,7 +172,7 @@ void st05_em00_05_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010BE64(ST05_ACTOR *wp)
+void st05_em00_05_action_0(ST05_ACTOR *wp)
 {
     switch (wp->routine_2)
     {
@@ -201,7 +201,7 @@ void func_8010BE64(ST05_ACTOR *wp)
     }
 }
 
-void func_8010BF3C(ST05_OBJ *wp)
+void st05_em00_05_action_1(ST05_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -223,7 +223,7 @@ void func_8010BF3C(ST05_OBJ *wp)
     }
 }
 
-void func_8010BFA4(ST05_OBJ *wp)
+void st05_em00_05_action_3(ST05_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -237,7 +237,7 @@ void func_8010BFA4(ST05_OBJ *wp)
     }
 }
 
-void func_8010BFF8(ST05_ACTOR *wp)
+void st05_em00_05_action_2(ST05_ACTOR *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -373,7 +373,7 @@ void st05_em00_06_main(ST05_GUARD *wp)
     }
     if (ctl->flags_0 & 4)
     {
-        func_8010D1A8(wp);
+        st05_em00_06_damage(wp);
     }
     st05_em00_06_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
@@ -449,7 +449,7 @@ void st05_stcom13_wait(ST05_ACTOR *wp)
     }
 }
 
-void func_8010C6D0(ST05_GUARD *wp)
+void st05_em00_06_action_1(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
     sint32 hit;
@@ -512,7 +512,7 @@ void func_8010C6D0(ST05_GUARD *wp)
     }
 }
 
-void func_8010C8A0(ST05_GUARD *wp)
+void st05_em00_06_action_2(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
     sint32 hit;
@@ -584,7 +584,7 @@ void func_8010C8A0(ST05_GUARD *wp)
     }
 }
 
-void func_8010CA98(ST05_GUARD *wp)
+void st05_em00_06_action_3(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
     STAGE_EFFECT *fx;
@@ -691,7 +691,7 @@ void func_8010CA98(ST05_GUARD *wp)
     }
 }
 
-void func_8010CE38(ST05_GUARD *wp)
+void st05_em00_06_action_4(ST05_GUARD *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_ACTOR_CTL *ctl;
@@ -733,7 +733,7 @@ void func_8010CE38(ST05_GUARD *wp)
     }
 }
 
-void func_8010CFC4(ST05_GUARD *wp)
+void st05_em00_06_action_5(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
     sint32 hit;
@@ -799,7 +799,7 @@ void func_8010CFC4(ST05_GUARD *wp)
     }
 }
 
-sint32 func_8010D1A8(ST05_GUARD *wp)
+sint32 st05_em00_06_damage(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
     sint32 dmg;

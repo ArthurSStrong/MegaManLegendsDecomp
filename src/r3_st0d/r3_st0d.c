@@ -1000,7 +1000,7 @@ void func_80101F14(STAGE_ROOM *wp)
     }
 }
 
-void func_80102068(STAGE_OBJ *wp)
+void st0d_w5a4_05_05_move(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
 
@@ -1304,7 +1304,7 @@ void st0d_face_update_288c(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_801029D4(STAGE_OBJ *wp)
+void st0d_w5a4_06_move(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
     wp->position_prev       = wp->position;
@@ -1778,7 +1778,7 @@ void st0d_face_update_36e0(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80103828(STAGE_OBJ *wp)
+void st0d_w5a4_0e_move(STAGE_OBJ *wp)
 {
     STAGE_FACE *face;
     wp->position_prev       = wp->position;

@@ -217,6 +217,6 @@ void st0d_orbit_move(ST0D_ORBITER *wp)
     wp->position_AC = wp->position;
 }
 
-void func_801053C4(void)
+void st0d_shl25_move(void)
 {
 }

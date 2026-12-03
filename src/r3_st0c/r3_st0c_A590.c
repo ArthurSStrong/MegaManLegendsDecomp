@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0c.h"
 
-void func_8010A590(STAGE_OBJ *wp)
+void st0c_shl2e_move(STAGE_OBJ *wp)
 {
     D_8010D7D0[wp->routine_0](wp);
     Solid_mover_set(wp);

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st08.h"
 
-void func_80107470(STAGE_ACTOR *wp)
+void st08_em13_02_move(STAGE_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_80113AF4[wp->routine_0](wp);
+    st08_em13_02_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -21,7 +21,7 @@ void func_80107470(STAGE_ACTOR *wp)
     }
 }
 
-void func_80107560(STAGE_ACTOR *wp)
+void st08_em13_02_init(STAGE_ACTOR *wp)
 {
     uint8 temp_v1;
 
@@ -67,12 +67,12 @@ void func_80107620(STAGE_ACTOR *wp)
     wp->routine_2 = 0;
 }
 
-void func_801076BC(STAGE_ACTOR *wp)
+void st08_em1b_01_move(STAGE_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_80113AF8[wp->routine_0](wp);
+    st08_em1b_01_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -87,7 +87,7 @@ void func_801076BC(STAGE_ACTOR *wp)
     }
 }
 
-void func_801077AC(STAGE_ACTOR *wp)
+void st08_em1b_01_init(STAGE_ACTOR *wp)
 {
     STAGE_CAM *cam;
     STAGE_PL_VIEW *pl;

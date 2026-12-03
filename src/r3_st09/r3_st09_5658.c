@@ -13,7 +13,7 @@ void st09_gunner_move(ST09_VIEW *wp);
 void Obj_item_drop(void *wp, void *obj);
 #endif
 
-void func_80105658(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_move(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_FIXED_VECTOR *scale;
@@ -1161,7 +1161,7 @@ sint32 st09_gunner_base_damage(ST09_VIEW *wp)
     return 1;
 }
 
-void func_80107CDC(ST09_STCOM13_WORK *wp)
+void st09_em13_01_move(ST09_STCOM13_WORK *wp)
 {
     D_8011DF34[wp->routine_0](wp);
     wp->ctl.hit_14 = 0;

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st14.h"
 
-void func_80111C7C(ST14_PROP *wp)
+void st14_shl23_move(ST14_PROP *wp)
 {
     wp->position_prev           = wp->position;
     wp->position_fixed_prev.x   = wp->position_fixed.v.x;
@@ -9,14 +9,14 @@ void func_80111C7C(ST14_PROP *wp)
     wp->position_fixed_prev.z   = wp->position_fixed.v.z;
     wp->position_fixed_prev.pad = wp->position_fixed.v.pad;
     wp->rotation_prev           = wp->rotation;
-    D_80115EC0[wp->routine_0](wp);
+    st14_shl23_tbl[wp->routine_0](wp);
     if ((uint8)wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
 }
 
-void func_80111D48(ST14_PROP *wp)
+void st14_shl23_init(ST14_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -89,12 +89,12 @@ void func_80111E7C(ST14_PROP *wp)
     }
 }
 
-void func_80111FB8(ST14_PROP *wp)
+void st14_shl28_move(ST14_PROP *wp)
 {
-    D_80115ED8[wp->routine_0](wp);
+    st14_shl28_tbl[wp->routine_0](wp);
 }
 
-void func_80111FF4(ST14_PROP *wp)
+void st14_shl28_init(ST14_PROP *wp)
 {
     STCOM_SVECTOR rot;
     STCOM_FIXED_VECTOR scale;

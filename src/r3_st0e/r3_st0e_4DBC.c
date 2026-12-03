@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_80104DBC(STAGE_OBJ *wp)
+void st0e_em3e_move(STAGE_OBJ *wp)
 {
-    D_80110398[wp->routine_0](wp);
+    st0e_em3e_tbl[wp->routine_0](wp);
 }
 
-void func_80104DF8(ST0E_ACTOR *wp)
+void st0e_em3e_init(ST0E_ACTOR *wp)
 {
     wp->scale.v.x  = 0x200;
     wp->scale.v.y  = 0x200;
@@ -41,7 +41,7 @@ void func_80105148(ST0E_ACTOR *wp);
 void func_801051B0(ST0E_ACTOR *wp);
 #endif
 
-void func_80104F10(ST0E_ACTOR *wp)
+void st0e_em3e_main(ST0E_ACTOR *wp)
 {
     ST0E_ACTOR_CTL *ctl;
 
@@ -59,7 +59,7 @@ void func_80104F10(ST0E_ACTOR *wp)
     }
     func_801050A0(wp);
     ctl->value_10 = Search_Player(ctl, wp);
-    D_801103B0[wp->routine_1](wp);
+    st0e_em3e_action_tbl[wp->routine_1](wp);
     if (wp->routine_0 != 2)
     {
         if (wp->anim_AC != wp->anim_prev_AD)
@@ -357,7 +357,7 @@ void func_80105798(STAGE_OBJ *wp)
     }
 }
 
-void func_801057C4(STAGE_OBJ *wp)
+void st0e_em3e_close(STAGE_OBJ *wp)
 {
     D_80110504--;
     Close_EM_WORK(wp);

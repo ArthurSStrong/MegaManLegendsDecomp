@@ -271,12 +271,12 @@ void st05_em1a_close(ST05_OBJ *wp)
     Close_EM_WORK(wp->value_36C);
 }
 
-void func_80112264(STAGE_OBJ *wp)
+void st05_em1a_action_0(STAGE_OBJ *wp)
 {
-    func_80112284(wp);
+    st05_em1a_action_1(wp);
 }
 
-void func_80112284(STAGE_OBJ *obj)
+void st05_em1a_action_1(STAGE_OBJ *obj)
 {
     ST05_WAGON *wp;
     ST05_WAGON_CTL *ctl;
@@ -318,7 +318,7 @@ void func_80112284(STAGE_OBJ *obj)
     }
 }
 
-void func_80112444(ST05_WAGON *wp)
+void st05_em1a_action_2(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
 
@@ -378,7 +378,7 @@ void func_80112444(ST05_WAGON *wp)
     }
 }
 
-void func_801126CC(ST05_WAGON *wp)
+void st05_em1a_action_3(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint16 turn;
@@ -483,7 +483,7 @@ void func_801126CC(ST05_WAGON *wp)
     }
 }
 
-void func_80112B58(ST05_WAGON *wp)
+void st05_em1a_action_6(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint16 turn;
@@ -631,7 +631,7 @@ void func_80112B58(ST05_WAGON *wp)
     }
 }
 
-void func_80113100(ST05_WAGON *wp)
+void st05_em1a_action_7(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint16 turn;
@@ -695,7 +695,7 @@ void func_80113100(ST05_WAGON *wp)
     }
 }
 
-void func_801132AC(ST05_WAGON *wp)
+void st05_em1a_action_8(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint16 turn;
@@ -761,7 +761,7 @@ void func_801132AC(ST05_WAGON *wp)
     }
 }
 
-void func_801134E0(ST05_WAGON *wp)
+void st05_em1a_action_4(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint16 turn;
@@ -804,7 +804,7 @@ void func_801134E0(ST05_WAGON *wp)
     }
 }
 
-void func_8011366C(ST05_WAGON *wp)
+void st05_em1a_action_5(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
 

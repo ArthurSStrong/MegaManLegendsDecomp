@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0f.h"
 
-void func_80103984(ST0F_OBJ *wp)
+void st0f_em13_03_move(ST0F_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -147,7 +147,7 @@ sint32 func_80103E08(void)
     return r;
 }
 
-void func_80103E70(ST0F_OBJ *wp)
+void st0f_em26_02_move(ST0F_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

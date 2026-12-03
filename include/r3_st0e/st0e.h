@@ -99,7 +99,7 @@ typedef struct
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
     STCOM_SVECTOR value_180;                // 180: the talk camera's point
-    STCOM_SVECTOR value_188;                // 188: where its pieces fly from (func_801021D4)
+    STCOM_SVECTOR value_188;                // 188: where its pieces fly from (st0e_em35_01_main)
     uint8 reserved190[0x1B8];               // 190
     ST0E_ACTOR_CTL ctl;                     // 348: and the hit block at 368
     uint8 reserved388[0x38];                // 388
@@ -285,8 +285,8 @@ typedef struct
     uint8 reserved11[3]; // 11
 } ST0E_ITEM_HIT;
 
-// A 0x10C-byte slot drawn as a sprite that jumps out and waits to be hit (func_80108D30,
-// func_80108E00).
+// A 0x10C-byte slot drawn as a sprite that jumps out and waits to be hit (st0e_shl2a_init,
+// st0e_shl2a_main).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -667,23 +667,23 @@ extern STAGE_ROOM2_FUNC *st0e_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8010FF44[];
 extern sint16 *D_8011024C[];
 extern sint16 *D_80110270[];
-extern STAGE_OBJ_FUNC D_80110398[];
+extern STAGE_OBJ_FUNC st0e_em3e_tbl[];
 extern STAGE_OBJ_FUNC D_801104D4[];
-extern STAGE_OBJ_FUNC D_80110508[];
+extern STAGE_OBJ_FUNC st0e_shl1e_tbl[];
 extern STAGE_OBJ_FUNC st0e_spark_spinner_tbl[];
 extern STAGE_OBJ_FUNC D_801106A0[];
 extern STAGE_OBJ_FUNC D_801106B0[];
 extern STAGE_OBJ_FUNC D_801106C4[];
-extern STAGE_OBJ_FUNC D_80110C60[];
-extern STAGE_OBJ_FUNC D_80110C6C[];
+extern STAGE_OBJ_FUNC st0e_eve13_tbl[];
+extern STAGE_OBJ_FUNC st0e_eve13_action_tbl[];
 extern uint16 D_80110504;
 extern STAGE_OBJ_FUNC D_801104F8[];
-extern ST0E_TALKER_FUNC D_80110150[];
+extern ST0E_TALKER_FUNC st0e_w5a4_05_06_pose_tbl[];
 extern STCOM_FIXED_VECTOR st0e_spark_spinner_scale;
 extern STCOM_EFFECT *st0e_spark_spinner_sparks[];
 extern uint16 D_801103C4[];
 extern ST0E_10C_FUNC D_801104EC[];
-extern ST0E_10C_FUNC D_8011052C[];
+extern ST0E_10C_FUNC st0e_shl2a_tbl[];
 extern sint32 D_8010F294[];
 extern void *D_8010FC8C[];
 extern void *D_8010FE18[];
@@ -697,14 +697,14 @@ extern STAGE_ROOM2_FUNC D_80110118[];
 extern STAGE_ROOM2_FUNC D_80110128[];
 extern uint8 D_801102C8[];
 extern uint8 D_801102D4[];
-extern STAGE_SLOT_FUNC D_801102E0[];
+extern STAGE_SLOT_FUNC st0e_em35_01_tbl[];
 extern uint8 D_801103A4[];
-extern STAGE_SLOT_FUNC D_801103B0[];
+extern STAGE_SLOT_FUNC st0e_em3e_action_tbl[];
 extern ST0E_PROP_FUNC st0e_pickup_tbl[];
 extern ST0E_PROP_FUNC st0e_pickup_action_tbl[];
 extern sint16 st0e_pickup_box[];
-extern STAGE_SLOT_FUNC D_801104A4[];
-extern ST0E_10C_FUNC D_801104B0[];
+extern STAGE_SLOT_FUNC st0e_shl1b_tbl[];
+extern ST0E_10C_FUNC st0e_shl1c_variant_tbl[];
 extern STAGE_SLOT_FUNC D_801104E0[];
 extern uint16 D_80110514[];
 extern uint8 D_80110524[];
@@ -735,19 +735,19 @@ void func_80100504(void);
 void func_80100534(void);
 void func_80100564(STAGE_ROOM *wp);
 void st0e_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
-void func_80104DBC(STAGE_OBJ *wp);
+void st0e_em3e_move(STAGE_OBJ *wp);
 void st0e_pickup_close(STAGE_OBJ *wp);
 void func_80105D6C(uint8 *arg0);
 void func_80105D80(uint8 *arg0);
 void st0e_pickup_collect(STAGE_OBJ *wp);
-void func_80107B94(STAGE_OBJ *wp);
+void st0e_shl1b_close(STAGE_OBJ *wp);
 void func_80107C58(STAGE_OBJ *wp);
 void func_80108084(STAGE_OBJ *wp);
 void func_8010857C(STAGE_OBJ *wp);
 void func_801085B4(STAGE_OBJ *wp);
-void func_801085D4(STAGE_OBJ *wp);
-void func_80108C94(STAGE_OBJ *wp);
-void func_80109038(STAGE_OBJ *wp);
+void st0e_shl1e_move(STAGE_OBJ *wp);
+void st0e_shl1e_close(STAGE_OBJ *wp);
+void st0e_shl2a_close(STAGE_OBJ *wp);
 void st0e_spark_spinner_move(STAGE_OBJ *wp);
 void func_8010BC64(STAGE_OBJ *wp);
 void func_8010BCA0(STAGE_OBJ *wp);
@@ -757,14 +757,14 @@ void func_8010C694(STAGE_OBJ *wp);
 void st0e_drop_init(STAGE_OBJ *wp);
 void func_8010D8E4(STAGE_OBJ *wp);
 void st0e_drop_end(STAGE_OBJ *wp);
-void func_8010E7BC(STAGE_OBJ *wp);
-void func_8010E844(STAGE_OBJ *wp);
-void func_8010E880(STAGE_OBJ *wp);
+void st0e_eve13_move(STAGE_OBJ *wp);
+void st0e_eve13_main(STAGE_OBJ *wp);
+void st0e_eve13_close(STAGE_OBJ *wp);
 sint32 func_8010ED60(void);
 void func_80100AC0(STAGE_ROOM *wp);
 void func_8010576C(STAGE_OBJ *wp);
 void func_80105798(STAGE_OBJ *wp);
-void func_801057C4(STAGE_OBJ *wp);
+void st0e_em3e_close(STAGE_OBJ *wp);
 void func_80108540(STAGE_OBJ *wp);
 void func_8010BF34(STAGE_FX *wp);
 void func_80100AE8(STAGE_ROOM *wp);
@@ -773,18 +773,18 @@ void func_801083EC(STAGE_OBJ *wp);
 void func_80105414(ST0E_ACTOR *wp);
 void func_80105490(ST0E_ACTOR *wp);
 void func_801053AC(STAGE_OBJ *wp);
-void func_80100CA8(STAGE_OBJ *wp);
+void st0e_w5a4_05_06_pose_1(STAGE_OBJ *wp);
 void st0e_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void func_8010571C(ST0E_ACTOR *wp);
 void Close_WORK_50(void *wp);
 void func_80105228(ST0E_ACTOR *wp);
 void func_801056B8(ST0E_ACTOR *wp);
-void func_801021D4(ST0E_ACTOR *wp);
+void st0e_em35_01_main(ST0E_ACTOR *wp);
 void func_80105738(ST0E_ACTOR *wp);
-void func_80108610(ST0E_VIEW *wp);
-void func_80102064(ST0E_VIEW *wp);
-void func_801077E8(ST0E_VIEW *wp);
+void st0e_shl1e_init(ST0E_VIEW *wp);
+void st0e_em35_01_move(ST0E_VIEW *wp);
+void st0e_shl1b_move(ST0E_VIEW *wp);
 void func_80108A44(ST0E_VIEW *);
 void func_80108AE4(ST0E_VIEW *);
 void func_80108820(ST0E_VIEW *wp);

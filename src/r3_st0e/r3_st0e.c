@@ -348,12 +348,12 @@ void func_80100AE8(STAGE_ROOM *wp)
     }
 }
 
-void func_80100B38(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_move(ST0E_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
     face = &wp->face_500;
-    D_80110150[wp->routine_1](wp);
+    st0e_w5a4_05_06_pose_tbl[wp->routine_1](wp);
     if (wp->value_D == 0)
     {
         EM_Char_Move(wp);
@@ -361,7 +361,7 @@ void func_80100B38(ST0E_TALKER *wp)
     st0e_face_update((STAGE_OBJ *)wp, face);
 }
 
-void func_80100BAC(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_pose_0(ST0E_TALKER *wp)
 {
     STAGE_FACE16 *face;
     uint32 i;
@@ -399,7 +399,7 @@ void func_80100BAC(ST0E_TALKER *wp)
     wp->value_D++;
 }
 
-void func_80100CA8(STAGE_OBJ *wp)
+void st0e_w5a4_05_06_pose_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -420,7 +420,7 @@ void func_80100CA8(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
 }
 
-void func_80100D88(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_pose_2(ST0E_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -436,7 +436,7 @@ void func_80100D88(ST0E_TALKER *wp)
     }
 }
 
-void func_80100E00(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_pose_3(ST0E_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -466,7 +466,7 @@ void func_80100E00(ST0E_TALKER *wp)
     }
 }
 
-void func_80100EE8(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_pose_4(ST0E_TALKER *wp)
 {
     STAGE_FACE16 *face;
 
@@ -479,7 +479,7 @@ void func_80100EE8(ST0E_TALKER *wp)
     }
 }
 
-void func_80100F50(ST0E_TALKER *wp)
+void st0e_w5a4_05_06_pose_5(ST0E_TALKER *wp)
 {
     STAGE_SCENE_WORK *scene;
     STAGE_FACE16 *face;

@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st04.h"
 
-void func_80109FA0(STAGE_WORK *wp)
+void st04_eve15_move(STAGE_WORK *wp)
 {
-    D_80111D14[wp->routine_0](wp);
+    st04_eve15_tbl[wp->routine_0](wp);
 }
 
 void func_80109FDC(STAGE_OBJ *wp)
@@ -103,9 +103,9 @@ void func_8010A044(STAGE_OBJ50 *wp)
     }
 }
 
-void func_8010A248(STAGE_WORK *wp)
+void st04_eve16_move(STAGE_WORK *wp)
 {
-    D_80111D20[wp->routine_0](wp);
+    st04_eve16_tbl[wp->routine_0](wp);
 }
 
 void func_8010A284(ST04_EV *wp)

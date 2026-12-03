@@ -377,13 +377,13 @@ void func_801100BC(STAGE_OBJ *wp);
 
 void func_801100DC(STAGE_OBJ *wp);
 
-void func_80112264(STAGE_OBJ *wp);
+void st05_em1a_action_0(STAGE_OBJ *wp);
 
 void st05_em0c_06_close(STAGE_OBJ *wp);
 
 void st05_em28_01_close(STAGE_OBJ *wp);
 
-void func_801175E8(STAGE_OBJ *wp);
+void st05_em28_01_action_0(STAGE_OBJ *wp);
 
 void st05_plane_close(STAGE_OBJ *wp);
 
@@ -504,7 +504,7 @@ void st05_shl2e_move(STAGE_OBJ *wp);
 
 void func_80101228(STAGE_ROOM *wp);
 
-void func_8010BFA4(ST05_OBJ *wp);
+void st05_em00_05_action_3(ST05_OBJ *wp);
 
 void st05_pickup_collect(STAGE_OBJ *wp);
 
@@ -602,10 +602,11 @@ extern STCOM_SVECTOR D_80130A3C; // func_80106E38's map cell
 extern uint8 st05_bomber_stay_odds_tbl[];
 extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 D_80130B18[];
-// Where each variant of func_8010BFF8's actor walks to (x, z) and its turn speed (pad).
+// Where each variant of st05_em00_05_action_2's actor walks to (x, z) and its turn speed (pad).
 extern STCOM_SVECTOR D_80130B24[];
 extern uint8 D_80130B6C[];
-extern uint8 D_80130B70[][4]; // joints that spark, by the step in D_80130B6C (func_8010CA98)
+// Joints that spark, by the step in D_80130B6C (st05_em00_06_action_3).
+extern uint8 D_80130B70[][4];
 extern uint8 D_80130B88[];
 extern uint8 D_801313BC[];
 extern sint32 D_801313C8[];
@@ -624,7 +625,7 @@ extern sint32 D_801317D0[];
 extern uint8 D_80131814[];
 extern uint8 D_80131824[];
 extern uint8 D_8013184C[];
-extern STCOM_SVECTOR D_80131858[]; // points func_801176C0 and func_8011777C turn to
+extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
 extern sint16 D_80131864;
 extern sint32 D_80131898;
 extern sint32 D_801318A0;
@@ -740,7 +741,7 @@ extern STCOM_MATRIX D_80137ED0;
 extern STCOM_MATRIX D_80137EF0;
 extern STCOM_MATRIX D_80137F10;
 extern STCOM_SVECTOR
-    D_80137F30[]; // one vector; an array keeps its address in a register (func_80112284)
+    D_80137F30[]; // one vector; an array keeps its address in a register (st05_em1a_action_1)
 extern STCOM_FIXED_VECTOR D_80137F38;
 extern STCOM_FIXED_VECTOR D_80137F58;
 extern sint32 D_80137F6C;
@@ -920,7 +921,7 @@ typedef struct
     uint16 value_1A;        // 1A
     STCOM_SVECTOR from_1C;  // 1C
     uint8 track_24[0x10];   // 24: Search_Player_Init's record
-    sint16 sparks_34;       // 34: spark bursts so far (func_8010CA98)
+    sint16 sparks_34;       // 34: spark bursts so far (st05_em00_06_action_3)
 } ST05_GUARD_CTL;
 
 // A 0x3C0-byte slot of st05_em00_06_init's family: ST05_ACTOR's fields, its block at +0x348, then a
@@ -1294,7 +1295,7 @@ typedef struct
     sint32 joint_48;            // 370: the joint st05_em1a_move turns
     STCOM_EFFECT *fx_4C;        // 374
     struct ST05_PROP_B *obj_50; // 378: a Open_SHL_WORK slot
-    ST05_PL_VIEW *pl_54;        // 37C: the player (func_801134E0)
+    ST05_PL_VIEW *pl_54;        // 37C: the player (st05_em1a_action_4)
     sint32 value_58[2];         // 380
 } ST05_WAGON_CTL;
 
@@ -2446,7 +2447,7 @@ extern ST05_GUARD_FUNC st05_em00_06_action_tbl[];
 
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);
 
-sint32 func_8010D1A8(ST05_GUARD *wp);
+sint32 st05_em00_06_damage(ST05_GUARD *wp);
 
 sint32 Muku_elevation(STCOM_SVECTOR *a, STCOM_SVECTOR *b, sint32 c, sint32 d);
 
@@ -2477,7 +2478,7 @@ typedef struct
     uint8 anim_448;                    // 448
 } ST05_PL_SAVE;
 
-void func_80112284(STAGE_OBJ *wp);
+void st05_em1a_action_1(STAGE_OBJ *wp);
 
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);

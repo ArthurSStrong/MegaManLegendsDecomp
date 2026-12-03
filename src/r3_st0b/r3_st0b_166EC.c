@@ -10,7 +10,7 @@ void st0b_eve09_move(STAGE_OBJ *wp)
 void func_80117938(STAGE_OBJ *wp);
 #endif
 
-void func_80116728(ST0B_EVENT *wp)
+void st0b_eve09_init(ST0B_EVENT *wp)
 {
     ST0B_PL *pl;
 
@@ -107,12 +107,12 @@ void func_80116728(ST0B_EVENT *wp)
     wp->routine_3 = 0;
 }
 
-void func_80116A2C(STAGE_OBJ *wp)
+void st0b_eve09_main(STAGE_OBJ *wp)
 {
     D_8011C178[wp->routine_1](wp);
 }
 
-void func_80116A68(STAGE_OBJ *wp)
+void st0b_eve09_close(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }
@@ -913,7 +913,7 @@ void st0b_eve0c_move(STAGE_OBJ *wp)
     st0b_eve0c_tbl[wp->routine_0](wp);
 }
 
-void func_80117F0C(STAGE_OBJ *wp)
+void st0b_eve0c_init(STAGE_OBJ *wp)
 {
     wp->routine_1    = 0;
     wp->routine_2    = 0;
@@ -924,7 +924,7 @@ void func_80117F0C(STAGE_OBJ *wp)
 }
 
 // Scrolls four textures in VRAM: two 0x40-line strips by 2 lines a frame, two 0x20-line strips by 1.
-void func_80117F30(STAGE_OBJ *wp)
+void st0b_eve0c_main(STAGE_OBJ *wp)
 {
     RECT rect;
     ST0B_DR_MOVE *p;

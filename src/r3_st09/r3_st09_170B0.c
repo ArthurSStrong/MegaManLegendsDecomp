@@ -62,9 +62,9 @@ void func_80117204(void)
 {
 }
 
-void func_8011720C(STAGE_OBJ *wp)
+void st09_eve02_move(STAGE_OBJ *wp)
 {
-    D_8011E3BC[wp->routine_0](wp);
+    st09_eve02_tbl[wp->routine_0](wp);
 }
 
 void func_80117248(ST09_EVENT *wp)

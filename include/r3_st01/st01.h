@@ -20,7 +20,7 @@ extern STAGE_ROOM_FUNC st01_room_script_tbl[]; // room scripts by room
 extern uint8 D_80100F1C[];
 extern uint8 D_80100F30[];
 extern STAGE_ROOM_FUNC D_80100F7C[];
-extern STAGE_FUNC D_80100F8C[];      // routine_1 handlers (func_8010080C)
+extern STAGE_FUNC st01_em0a_47_pose_tbl[];      // routine_1 handlers (st01_em0a_47_move)
 extern STAGE_FUNC st01_scroll_tbl[]; // routine_0 handlers (st01_scroll_move)
 
 // Room model 0's x (STAGE_MODEL_TBL[0]), reached through its own symbol.
