@@ -5,7 +5,7 @@
 void Obj_item_drop_n(void *wp, void *obj, sint32 n);
 #endif
 
-void func_8011216C(ST00_STCOM19_WORK *wp)
+void st00_stcom19_move(ST00_STCOM19_WORK *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;
@@ -1040,12 +1040,12 @@ sint32 st00_crate_damage(ST00_TARGET *wp)
     return 1;
 }
 
-void func_80114424(STAGE_OBJ *wp)
+void st00_trigger_move(STAGE_OBJ *wp)
 {
-    D_8011CB18[wp->routine_0](wp);
+    st00_trigger_tbl[wp->routine_0](wp);
 }
 
-void func_80114460(STAGE_OBJ *wp)
+void st00_trigger_init(STAGE_OBJ *wp)
 {
     sint16 i;
     ST00_BOX *box;
@@ -1053,11 +1053,11 @@ void func_80114460(STAGE_OBJ *wp)
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
-    for (i = 0; D_8011CC9C[i] != (ST00_BOX *)-1; i++)
+    for (i = 0; st00_trigger_room_tbl[i] != (ST00_BOX *)-1; i++)
     {
-        if (D_8011CC9C[i] != NULL)
+        if (st00_trigger_room_tbl[i] != NULL)
         {
-            box = D_8011CC9C[i];
+            box = st00_trigger_room_tbl[i];
             while (box->kind_0 != -1)
             {
                 *(sint32 *)&box->state_8 = 0;
@@ -1067,20 +1067,20 @@ void func_80114460(STAGE_OBJ *wp)
     }
 }
 
-void func_80114504(STAGE_MATRIX_OBJ *wp)
+void st00_trigger_main(STAGE_MATRIX_OBJ *wp)
 {
     ST00_BOX *box;
 
-    box          = D_8011CC9C[STAGE_GAME.value_51];
+    box          = st00_trigger_room_tbl[STAGE_GAME.value_51];
     wp->pos_38.x = STAGE_PL.position.x >> 9;
     wp->pos_38.y = STAGE_PL.position.z >> 9;
     while (box->kind_0 != -1)
     {
-        D_8011CB24[box->kind_0](wp, box++);
+        st00_trigger_kind_tbl[box->kind_0](wp, box++);
     }
 }
 
-void func_801145D4(STAGE_50 *wp)
+void st00_trigger_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }
@@ -1093,7 +1093,7 @@ void func_801145F4(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         {
             case 0:
             case 1:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     Cd_xa_seek_id(0);
@@ -1110,7 +1110,7 @@ void func_8011466C(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1140,7 +1140,7 @@ void func_80114774(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1164,7 +1164,7 @@ void func_80114838(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1190,7 +1190,7 @@ void func_801148F4(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     if (((STAGE_PL.rotation.y - 0x200) & 0xFFF) < 0x400)
@@ -1227,7 +1227,7 @@ void func_80114A34(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         {
             case 0:
             case 1:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     Cd_xa_seek_id(0xA);
@@ -1249,7 +1249,7 @@ void func_80114AAC(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box) && Sce_flag_test(0x607))
+                if (st00_trigger_inside_check(wp, box) && Sce_flag_test(0x607))
                 {
                     box->state_8 = 1;
                     box->timer_C = 0;
@@ -1303,7 +1303,7 @@ void func_80114C88(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1333,7 +1333,7 @@ void func_80114D90(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1363,7 +1363,7 @@ void func_80114E98(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box) && STAGE_PL.position.y == -0xC1)
+                if (st00_trigger_inside_check(wp, box) && STAGE_PL.position.y == -0xC1)
                 {
                     if (box->timer_C >= 0x5A)
                     {
@@ -1404,7 +1404,7 @@ void func_80114FE0(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1433,7 +1433,7 @@ void func_801150CC(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     STAGE_PL.flags_bd |= 0x40;
@@ -1470,7 +1470,7 @@ void func_80115210(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1502,7 +1502,8 @@ void func_80115330(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box) && (!Sce_flag_test(0x608) || !Sce_flag_test(0x609)))
+                if (st00_trigger_inside_check(wp, box) &&
+                    (!Sce_flag_test(0x608) || !Sce_flag_test(0x609)))
                 {
                     box->state_8 = 1;
                     if (Sce_flag_test(0x61B))
@@ -1568,7 +1569,7 @@ void func_801155A4(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box))
+                if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
                     MojiTaskExec2(0, box->value_1);
@@ -1598,7 +1599,7 @@ void func_801156C8(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
         switch (box->state_8)
         {
             case 0:
-                if (func_801159F8(wp, box) && Sce_flag_test(0x620))
+                if (st00_trigger_inside_check(wp, box) && Sce_flag_test(0x620))
                 {
                     box->state_8 = 1;
                     STAGE_PL.flags_bd |= 0x40;
@@ -1646,7 +1647,7 @@ void func_80115848(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
             case 1:
                 if (D_8011CCE0 > 60)
                 {
-                    if (func_801159F8(wp, box))
+                    if (st00_trigger_inside_check(wp, box))
                     {
                         box->state_8 = 2;
                         Fade_start(10);
@@ -1688,7 +1689,7 @@ void func_80115848(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
     }
 }
 
-sint32 func_801159F8(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
+sint32 st00_trigger_inside_check(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
 {
     if ((uint16)(wp->pos_38.x - box->x_2) < box->w_4 &&
         (uint16)(wp->pos_38.y - box->y_3) < box->h_6)

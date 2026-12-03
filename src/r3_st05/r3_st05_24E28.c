@@ -193,21 +193,21 @@ void func_80125600(STAGE_OBJ *wp)
     D_801322B8[wp->routine_0](wp);
 }
 
-void func_8012563C(STAGE_OBJ *wp)
+void st05_shl1f_move(STAGE_OBJ *wp)
 {
     D_801322C4[wp->u_C.b.byte_C](wp);
 }
 
-void func_80125678(ST05_OBJ *wp)
+void st05_shl22_move(ST05_OBJ *wp)
 {
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->position_prev       = wp->position;
     wp->rotation_prev       = wp->rotation;
-    D_801323AC[wp->routine_0](wp);
+    st05_shl22_tbl[wp->routine_0](wp);
     wp->value_BC = 0;
 }
 
-void func_80125724(ST05_PROP *wp)
+void st05_shl22_init(ST05_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -244,7 +244,7 @@ void func_80125724(ST05_PROP *wp)
     wp->routine_3 = 0;
 }
 
-void func_80125880(ST05_PROP *wp)
+void st05_shl22_main(ST05_PROP *wp)
 {
     ST05_DRAW *draw;
     STCOM_PL_WORK *pl;
@@ -254,7 +254,7 @@ void func_80125880(ST05_PROP *wp)
     STCOM_FIXED_VECTOR scale;
     sint32 dy;
 
-    D_801323C0[wp->routine_1](wp);
+    st05_shl22_action_tbl[wp->routine_1](wp);
     pl   = &Player_work;
     draw = &wp->draw_88;
     if (wp->routine_3 != 0 && wp->variant_3 == 0)
@@ -731,7 +731,7 @@ void func_801267B0(STAGE_OBJ *wp, uint8 kind)
     }
 }
 
-void func_80126940(STAGE_OBJ *wp)
+void st05_shl2e_move(STAGE_OBJ *wp)
 {
     D_80132400[wp->routine_0](wp);
     Solid_mover_set(wp);

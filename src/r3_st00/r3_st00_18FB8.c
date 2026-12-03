@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st00.h"
 
-void func_80118FB8(STAGE_OBJ *wp)
+void st00_eve01_move(STAGE_OBJ *wp)
 {
-    D_8011CE74[wp->routine_0](wp);
+    st00_eve01_tbl[wp->routine_0](wp);
 }
 
-void func_80118FF4(STAGE_EVENT *ep)
+void st00_eve01_init(STAGE_EVENT *ep)
 {
     ST00_CLUT_SCROLL *wp;
     uint32 i;
@@ -38,7 +38,7 @@ void func_80118FF4(STAGE_EVENT *ep)
 // k holds the scroll step before it counts the CLUT loop (retail reuses its register). The second
 // CLUT word is read through a pointer at k + 1 plus a byte offset, which keeps the row offset out
 // of loop.c's induction pointer.
-void func_8011917C(ST00_CLUT_SCROLL *wp)
+void st00_eve01_main(ST00_CLUT_SCROLL *wp)
 {
     STAGE_UNPACK u;
     STAGE_UV4 uv;
@@ -95,12 +95,12 @@ void func_8011917C(ST00_CLUT_SCROLL *wp)
     }
 }
 
-void func_80119398(STAGE_OBJ *wp)
+void st00_eve03_move(STAGE_OBJ *wp)
 {
-    D_8011CF48[wp->routine_0](wp);
+    st00_eve03_tbl[wp->routine_0](wp);
 }
 
-void func_801193D4(STCOM02_WORK *wp)
+void st00_eve03_init(STCOM02_WORK *wp)
 {
     wp->script_1C = wp->step_20 = D_8011CF28[wp->index_3];
     wp->count_C                 = wp->step_20->count;
@@ -113,7 +113,7 @@ void func_801193D4(STCOM02_WORK *wp)
     wp->routine_0 = 1;
 }
 
-void func_80119470(STCOM02_WORK *wp)
+void st00_eve03_main(STCOM02_WORK *wp)
 {
     STCOM02_STEP *step;
 

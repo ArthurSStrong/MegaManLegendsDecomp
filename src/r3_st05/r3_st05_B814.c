@@ -5,12 +5,12 @@
 void Obj_item_drop_n(void *wp, void *obj, sint32 n);
 #endif
 
-void func_8010B814(STAGE_OBJ *wp)
+void st05_em00_03_move(STAGE_OBJ *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_80130AF0[wp->routine_0](wp);
+    st05_em00_03_tbl[wp->routine_0](wp);
 }
 
 void func_8010B8B0(ST05_OBJ *wp)
@@ -103,12 +103,12 @@ void func_8010BAD0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010BBC0(STAGE_OBJ *wp)
+void st05_em00_05_move(STAGE_OBJ *wp)
 {
-    D_80130AFC[wp->routine_0](wp);
+    st05_em00_05_tbl[wp->routine_0](wp);
 }
 
-void func_8010BBFC(ST05_ACTOR *wp)
+void st05_em00_05_init(ST05_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR fixed;
 
@@ -135,10 +135,10 @@ void func_8010BBFC(ST05_ACTOR *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 0, 0);
-    func_8010BD0C(wp);
+    st05_em00_05_main(wp);
 }
 
-void func_8010BD0C(ST05_ACTOR *wp)
+void st05_em00_05_main(ST05_ACTOR *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -146,7 +146,7 @@ void func_8010BD0C(ST05_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl2.value_2        = rand();
-    D_80130B08[wp->routine_1](wp);
+    st05_em00_05_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
         wp->routine_1             = 0;
@@ -167,7 +167,7 @@ void func_8010BD0C(ST05_ACTOR *wp)
     }
 }
 
-void func_8010BE44(STAGE_OBJ *wp)
+void st05_em00_05_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -289,13 +289,13 @@ void func_8010BFF8(ST05_ACTOR *wp)
     }
 }
 
-void func_8010C1A8(ST05_OBJ *wp)
+void st05_em00_06_move(ST05_OBJ *wp)
 {
-    D_80130B3C[wp->routine_0](wp);
+    st05_em00_06_tbl[wp->routine_0](wp);
     wp->value_35C = 0;
 }
 
-void func_8010C1F4(ST05_GUARD *wp)
+void st05_em00_06_init(ST05_GUARD *wp)
 {
     sint32 life;
 
@@ -349,10 +349,10 @@ void func_8010C1F4(ST05_GUARD *wp)
             EM_Char_Set(wp, 0x21, 0);
             break;
     }
-    func_8010C37C(wp);
+    st05_em00_06_main(wp);
 }
 
-void func_8010C37C(ST05_GUARD *wp)
+void st05_em00_06_main(ST05_GUARD *wp)
 {
     ST05_GUARD_CTL *ctl;
 
@@ -375,7 +375,7 @@ void func_8010C37C(ST05_GUARD *wp)
     {
         func_8010D1A8(wp);
     }
-    D_80130B48[wp->routine_1](wp);
+    st05_em00_06_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -424,7 +424,7 @@ void func_8010C37C(ST05_GUARD *wp)
     }
 }
 
-void func_8010C644(STAGE_OBJ *wp)
+void st05_em00_06_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

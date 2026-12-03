@@ -25,8 +25,8 @@ typedef struct
     uint8 reserved8[8]; // 8
 } ST05_HIT;
 
-// A talking object's state at +0x500 (func_8011EB14's family): flags (bit 2: the mouth moves),
-// the script's frame count, and the eye and mouth shapes with the last ones drawn.
+// A talking object's state at +0x500 (st05_w5a4_09_06_init's family): flags (bit 2: the mouth
+// moves), the script's frame count, and the eye and mouth shapes with the last ones drawn.
 typedef struct
 {
     uint16 flags_0;       // 00
@@ -369,9 +369,9 @@ void func_80125D5C(STAGE_OBJ *wp);
 
 void func_801253EC(STAGE_OBJ *wp);
 
-void func_8010BE44(STAGE_OBJ *wp);
+void st05_em00_05_close(STAGE_OBJ *wp);
 
-void func_8010C644(STAGE_OBJ *wp);
+void st05_em00_06_close(STAGE_OBJ *wp);
 
 void func_801100BC(STAGE_OBJ *wp);
 
@@ -379,9 +379,9 @@ void func_801100DC(STAGE_OBJ *wp);
 
 void func_80112264(STAGE_OBJ *wp);
 
-void func_80110B78(STAGE_OBJ *wp);
+void st05_em0c_06_close(STAGE_OBJ *wp);
 
-void func_801175C8(STAGE_OBJ *wp);
+void st05_em28_01_close(STAGE_OBJ *wp);
 
 void func_801175E8(STAGE_OBJ *wp);
 
@@ -389,7 +389,7 @@ void st05_plane_close(STAGE_OBJ *wp);
 
 void st05_boss_close(STAGE_OBJ *wp);
 
-void func_8011EBFC(STAGE_OBJ *wp);
+void st05_w5a4_09_06_close(STAGE_OBJ *wp);
 
 void st05_pickup_close(STAGE_OBJ *wp);
 
@@ -409,17 +409,17 @@ void func_801067A0(STAGE_OBJ *wp);
 extern STAGE_ROOM2_FUNC D_8012EF08[];
 void func_80102A6C(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_80130AFC[];
-void func_8010BBC0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_em00_05_tbl[];
+void st05_em00_05_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801317FC[];
-void func_801169F0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_em24_02_tbl[];
+void st05_em24_02_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80131320[];
 void func_8010FE10(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80131830[];
-void func_80117344(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_em28_01_tbl[];
+void st05_em28_01_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801322A0[];
 void func_80125354(STAGE_OBJ *wp);
@@ -431,7 +431,7 @@ extern STAGE_OBJ_FUNC D_801322B8[];
 void func_80125600(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801322C4[];
-void func_8012563C(STAGE_OBJ *wp);
+void st05_shl1f_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801323CC[];
 void func_80125FBC(STAGE_OBJ *wp);
@@ -494,13 +494,13 @@ void func_8012A920(STAGE_OBJ *wp);
 
 void func_8012B8FC(STAGE_OBJ *wp);
 
-extern ST05_OBJ_FUNC D_80131B10[];
-extern ST05_OBJ_FUNC D_80131B1C[];
+extern ST05_OBJ_FUNC st05_w5a4_09_06_tbl[];
+extern ST05_OBJ_FUNC st05_w5a4_09_06_action_tbl[];
 void func_8011F5A0(ST05_OBJ *wp);
-void func_8011EBAC(ST05_OBJ *wp);
+void st05_w5a4_09_06_main(ST05_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80132400[];
-void func_80126940(STAGE_OBJ *wp);
+void st05_shl2e_move(STAGE_OBJ *wp);
 
 void func_80101228(STAGE_ROOM *wp);
 
@@ -677,7 +677,7 @@ extern uint8 st05_pickup_box[];
 extern uint8 D_801322CC[][2]; // points (x, z) in 256-unit steps
 extern uint8 D_801322CD[];
 extern uint8 D_801322E4[][4]; // [0]: a point of D_801322CC
-// Where each variant of func_80125724's prop starts.
+// Where each variant of st05_shl22_init's prop starts.
 extern STCOM_SVECTOR D_8013231C[];
 extern STAGE_SCRIPT_ENTRY D_8013232C[];
 extern STAGE_SCRIPT_ENTRY D_80132354[];
@@ -776,14 +776,14 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern sint32 D_80164008[];
 
-void func_80112230(ST05_OBJ *wp);
+void st05_em1a_close(ST05_OBJ *wp);
 
-extern ST05_OBJ_FUNC D_80130B3C[];
-void func_8010C1A8(ST05_OBJ *wp);
+extern ST05_OBJ_FUNC st05_em00_06_tbl[];
+void st05_em00_06_move(ST05_OBJ *wp);
 
 void st05_stcom37_talk(ST05_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80130AF0[];
+extern STAGE_OBJ_FUNC st05_em00_03_tbl[];
 
 void Close_WORK_50(void *wp);
 
@@ -905,7 +905,7 @@ extern ST05_ACTOR *D_8013808C; // the animal func_801179D4 sets up (D_80138088[1
 
 typedef void (*ST05_ACTOR_FUNC)(ST05_ACTOR *wp);
 
-// ST05_ACTOR_CTL as func_8010C1F4's family uses it: the point it backs away from at +0x1C.
+// ST05_ACTOR_CTL as st05_em00_06_init's family uses it: the point it backs away from at +0x1C.
 typedef struct
 {
     uint16 flags_0;         // 00
@@ -923,7 +923,7 @@ typedef struct
     sint16 sparks_34;       // 34: spark bursts so far (func_8010CA98)
 } ST05_GUARD_CTL;
 
-// A 0x3C0-byte slot of func_8010C1F4's family: ST05_ACTOR's fields, its block at +0x348, then a
+// A 0x3C0-byte slot of st05_em00_06_init's family: ST05_ACTOR's fields, its block at +0x348, then a
 // tracking record at +0x36C.
 typedef struct
 {
@@ -987,10 +987,10 @@ typedef struct
 typedef void (*ST05_GUARD_FUNC)(ST05_GUARD *wp);
 
 extern uint8 D_80130B60[];
-void func_8010C37C(ST05_GUARD *wp);
+void st05_em00_06_main(ST05_GUARD *wp);
 
-extern ST05_ACTOR_FUNC D_80131820[];
-void func_80116E8C(ST05_ACTOR *wp);
+extern ST05_ACTOR_FUNC st05_em26_03_variant_tbl[];
+void st05_em26_03_move(ST05_ACTOR *wp);
 
 void st05_shl02_main(STAGE_SHOT *wp);
 void st05_shl02_atari_set(STAGE_SHOT *wp);
@@ -1271,7 +1271,7 @@ typedef struct
     uint8 reserved449[0x33B];          // 449
 } ST05_PL_VIEW;
 
-// The control block at +0x328 of a wheeled cart's slot (func_80111CEC's family).
+// The control block at +0x328 of a wheeled cart's slot (st05_em1a_init's family).
 typedef struct
 {
     uint16 flags_0;             // 328: bit 0 ends the routine, bit 8 the player is near
@@ -1291,7 +1291,7 @@ typedef struct
     sint16 *value_3C;           // 364: points at value_40
     sint16 value_40[2];         // 368
     STAGE_OBJ *part_44;         // 36C
-    sint32 joint_48;            // 370: the joint func_80111898 turns
+    sint32 joint_48;            // 370: the joint st05_em1a_move turns
     STCOM_EFFECT *fx_4C;        // 374
     struct ST05_PROP_B *obj_50; // 378: a Open_SHL_WORK slot
     ST05_PL_VIEW *pl_54;        // 37C: the player (func_801134E0)
@@ -1399,8 +1399,8 @@ typedef struct
 
 typedef void (*ST05_WAGON_FUNC)(ST05_WAGON *wp);
 
-extern ST05_WAGON_FUNC D_80131380[];
-extern ST05_WAGON_FUNC D_80131398[];
+extern ST05_WAGON_FUNC st05_em1a_tbl[];
+extern ST05_WAGON_FUNC st05_em1a_action_tbl[];
 sint32 Search_Player_Ang(void *track, void *wp, sint32 angle);
 
 typedef void (*ST05_WALKER_FUNC)(ST05_WALKER *wp);
@@ -1427,7 +1427,7 @@ typedef struct
     uint8 life_A[5];     // 0A: by variant, in units of 32
     uint8 track_F;       // 0F
     uint8 reserved10[8]; // 10
-    uint8 life_18;       // 18: func_8010C1F4's guard
+    uint8 life_18;       // 18: st05_em00_06_init's guard
     uint8 limit_19;      // 19: the damage it guards before it backs away
 } ST05_KIND;
 
@@ -1467,7 +1467,7 @@ extern STAGE_OBJ_FUNC D_80137AA4[];
 extern STAGE_SLOT_FUNC st05_pickup_action_tbl[];
 void st05_pickup_main(STAGE_PROP *wp);
 
-// A 0x5A4-byte slot with a word at +0x524 that enables its shadow (func_8011DDF8).
+// A 0x5A4-byte slot with a word at +0x524 that enables its shadow (st05_w5a4_09_05_move).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1554,7 +1554,7 @@ typedef struct
 
 typedef void (*ST05_HOLDER_FUNC)(ST05_HOLDER *wp);
 
-extern ST05_HOLDER_FUNC D_80131A5C[];
+extern ST05_HOLDER_FUNC st05_w5a4_09_05_tbl[];
 
 // A 0x24-byte event slot that cycles two four-color records (func_80127224).
 typedef struct
@@ -1584,28 +1584,28 @@ extern ST05_VARIANT_ANIM D_80131890[];
 // its animation at [i * 2 - 1] (as D_80131A74).
 extern sint32 D_80131894[];
 
-extern ST05_ACTOR_FUNC D_80131358[];
+extern ST05_ACTOR_FUNC st05_em0c_06_tbl[];
 
 typedef void (*ST05_FALL_FUNC)(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall);
 
-extern ST05_FALL_FUNC D_80131344[];
+extern ST05_FALL_FUNC st05_em07_07_tbl[];
 
 extern ST05_ACTOR_FUNC D_8013132C[];
 
-extern ST05_ACTOR_FUNC D_8013183C[];
+extern ST05_ACTOR_FUNC st05_em28_01_action_tbl[];
 
-extern ST05_ACTOR_FUNC D_80131868[];
+extern ST05_ACTOR_FUNC st05_em2a_tbl[];
 
-void func_80117490(ST05_ACTOR *wp);
+void st05_em28_01_main(ST05_ACTOR *wp);
 void func_8010FF58(ST05_ACTOR *wp);
 
-extern ST05_OBJ_FUNC D_801323AC[];
+extern ST05_OBJ_FUNC st05_shl22_tbl[];
 
 extern STAGE_CAM D_800BC730;
 
-void func_8010BD0C(ST05_ACTOR *wp);
-void func_8010BBFC(ST05_ACTOR *wp);
-extern ST05_ACTOR_FUNC D_80130B08[];
+void st05_em00_05_main(ST05_ACTOR *wp);
+void st05_em00_05_init(ST05_ACTOR *wp);
+extern ST05_ACTOR_FUNC st05_em00_05_action_tbl[];
 
 extern STAGE_ROOM_FUNC st05_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st05_room_script_tbl[];
@@ -2003,10 +2003,10 @@ extern STAGE_SLOT_FUNC st05_bomber_action_tbl[];
 
 void st05_bomber_pop_pass(ST05_VILLAGER *wp);
 
-// A face routine of D_80131B9C: the object and its face block at +0x4E0.
+// A face routine of st05_w5a4_09_07_tbl: the object and its face block at +0x4E0.
 typedef void (*ST05_FACE16_FUNC)(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
-extern ST05_FACE16_FUNC D_80131B9C[];
+extern ST05_FACE16_FUNC st05_w5a4_09_07_tbl[];
 void st05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 // The control block at +0x328 of ST05_PLANE.
@@ -2122,12 +2122,12 @@ void st05_plane_shot(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 // The scratchpad angles EM_World_Pos_Calc tilts a model by: x and z.
 #define ST05_SP_TILT ((STCOM_SVECTOR *)0x1F800128)
 
-// The same scratchpad angles as an array by joint (func_80111898): its model's draw reads them.
+// The same scratchpad angles as an array by joint (st05_em1a_move): its model's draw reads them.
 #define ST05_SP_JOINT ((STCOM_SVECTOR *)0x1F800120)
 
 extern ST05_PLANE_FUNC st05_plane_tbl[];
 
-// The talking face at +0x4E0 of the D_80131B9C objects, with their own counters after it.
+// The talking face at +0x4E0 of the st05_w5a4_09_07_tbl objects, with their own counters after it.
 typedef struct
 {
     STAGE_FACE16 face; // 00
@@ -2347,12 +2347,12 @@ extern ST05_BOSS_FUNC st05_boss_action_tbl[];
 void st05_boss_muzzle_fx(ST05_SHOT *wp, uint8 big);
 sint32 st05_boss_turn_to_player(ST05_BOSS *wp, sint16 width, sint32 turn);
 
-void func_80116A2C(ST05_VILLAGER *wp);
+void st05_em24_02_init(ST05_VILLAGER *wp);
 
 typedef void (*ST05_VILLAGER_FUNC)(ST05_VILLAGER *wp);
 
-extern ST05_VILLAGER_FUNC D_80131808[];
-void func_80116B70(ST05_VILLAGER *wp);
+extern ST05_VILLAGER_FUNC st05_em24_02_action_tbl[];
+void st05_em24_02_main(ST05_VILLAGER *wp);
 
 void func_80117130(ST05_ACTOR *wp);
 sint32 func_80117300(void);
@@ -2442,7 +2442,7 @@ void Sce_light_add(sint32 arg);
 
 sint32 Search_Player(void *track, void *wp);
 
-extern ST05_GUARD_FUNC D_80130B48[];
+extern ST05_GUARD_FUNC st05_em00_06_action_tbl[];
 
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);
 
@@ -2544,6 +2544,6 @@ typedef struct
 
 sint32 func_8012AFA0(void);
 
-extern ST05_PROP_FUNC D_801323C0[]; // routine_1 handlers (func_80125880)
+extern ST05_PROP_FUNC st05_shl22_action_tbl[]; // routine_1 handlers (st05_shl22_main)
 
 #endif

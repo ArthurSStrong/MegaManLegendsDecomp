@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st05.h"
 
-void func_801169F0(STAGE_OBJ *wp)
+void st05_em24_02_move(STAGE_OBJ *wp)
 {
-    D_801317FC[wp->routine_0](wp);
+    st05_em24_02_tbl[wp->routine_0](wp);
 }
 
-void func_80116A2C(ST05_VILLAGER *wp)
+void st05_em24_02_init(ST05_VILLAGER *wp)
 {
     ST05_VILLAGER_CTL *ctl;
     wp->flags_0 |= 2;
@@ -41,10 +41,10 @@ void func_80116A2C(ST05_VILLAGER *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 0, 0);
-    func_80116B70(wp);
+    st05_em24_02_main(wp);
 }
 
-void func_80116B70(ST05_VILLAGER *wp)
+void st05_em24_02_main(ST05_VILLAGER *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -52,7 +52,7 @@ void func_80116B70(ST05_VILLAGER *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.value_2         = rand();
-    D_80131808[wp->routine_1](wp);
+    st05_em24_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
         wp->routine_1             = 0;

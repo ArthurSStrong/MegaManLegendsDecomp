@@ -81,7 +81,7 @@ void st06_em25_02_move(ST06_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_801253BC[wp->variant_3](wp);
+    st06_em25_02_variant_tbl[wp->variant_3](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -206,7 +206,7 @@ void func_801125AC(ST06_ACTOR *wp)
     }
 }
 
-void func_8011283C(ST06_ACTOR *wp)
+void st06_em25_02_variant_1(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -317,7 +317,7 @@ void st06_em25_04_move(ST06_ACTOR *wp)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_801253F0[wp->variant_3](wp);
+    st06_em25_04_variant_tbl[wp->variant_3](wp);
     if (wp->routine_1 != 0)
     {
         Solid_set(wp, 3, -1, 0);
@@ -328,17 +328,17 @@ void st06_em25_04_move(ST06_ACTOR *wp)
     }
 }
 
-void func_80112C24(STAGE_OBJ *wp)
+void st06_em25_04_variant_0(STAGE_OBJ *wp)
 {
-    D_801253D0[wp->routine_0](wp);
+    st06_em25_04_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_80112C60(STAGE_OBJ *wp)
+void st06_em25_04_variant_1(STAGE_OBJ *wp)
 {
-    D_801253DC[wp->routine_0](wp);
+    st06_em25_04_variant_1_tbl[wp->routine_0](wp);
 }
 
-void func_80112C9C(ST06_ACTOR *wp)
+void st06_em25_04_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -418,7 +418,7 @@ void func_80112ED0(STAGE_OBJ *wp)
     }
 }
 
-void func_80112F34(ST06_ACTOR *wp)
+void st06_em25_04_variant_1_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -511,7 +511,7 @@ void st06_em25_0b_move(STAGE_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
-    D_80125404[wp->variant_3](wp);
+    st06_em25_0b_variant_tbl[wp->variant_3](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
         EM_Char_Set(wp, wp->anim_AC, 0);
@@ -527,7 +527,7 @@ void st06_em25_0b_move(STAGE_OBJ *wp)
     wp->anim_prev_AD = wp->anim_AC;
 }
 
-void func_80113310(STAGE_OBJ *wp)
+void st06_em25_0b_variant_0(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
@@ -536,7 +536,7 @@ void func_80113310(STAGE_OBJ *wp)
     }
 }
 
-void func_8011335C(ST06_ACTOR *wp)
+void st06_em25_0b_variant_1(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -639,7 +639,7 @@ void st06_em26_04_move(ST06_ACTOR *wp)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_80125438[wp->variant_3](wp);
+    st06_em26_04_variant_tbl[wp->variant_3](wp);
     if (wp->routine_1 != 0)
     {
         Solid_set(wp, 3, -1, 0);
@@ -650,17 +650,17 @@ void st06_em26_04_move(ST06_ACTOR *wp)
     }
 }
 
-void func_8011370C(STAGE_OBJ *wp)
+void st06_em26_04_variant_0(STAGE_OBJ *wp)
 {
-    D_80125418[wp->routine_0](wp);
+    st06_em26_04_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_80113748(STAGE_OBJ *wp)
+void st06_em26_04_variant_1(STAGE_OBJ *wp)
 {
-    D_80125424[wp->routine_0](wp);
+    st06_em26_04_variant_1_tbl[wp->routine_0](wp);
 }
 
-void func_80113784(ST06_ACTOR *wp)
+void st06_em26_04_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -740,7 +740,7 @@ void func_801139B8(STAGE_OBJ *wp)
     }
 }
 
-void func_80113A1C(ST06_ACTOR *wp)
+void st06_em26_04_variant_1_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -833,7 +833,7 @@ void st06_em28_02_move(STAGE_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8012544C[wp->routine_0](wp);
+    st06_em28_02_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -848,7 +848,7 @@ void st06_em28_02_move(STAGE_ACTOR *wp)
     }
 }
 
-void func_80113DE4(ST06_ACTOR *wp)
+void st06_em28_02_init(ST06_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // retail's frame has room for it
 
@@ -875,7 +875,7 @@ void func_80113DE4(ST06_ACTOR *wp)
     EM_Char_Set(wp, 2, 0);
 }
 
-void func_80113EA0(ST06_OBJ *wp)
+void st06_em28_02_main(ST06_OBJ *wp)
 {
     switch (wp->routine_1)
     {
@@ -947,7 +947,7 @@ void func_80113EA0(ST06_OBJ *wp)
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
 }
 
-void func_801140DC(STAGE_OBJ *wp)
+void st06_em28_02_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -957,7 +957,7 @@ void st06_em2a_01_move(STAGE_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_80125464[wp->routine_0](wp);
+    st06_em2a_01_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -972,7 +972,7 @@ void st06_em2a_01_move(STAGE_ACTOR *wp)
     }
 }
 
-void func_801141EC(ST06_ACTOR *wp)
+void st06_em2a_01_init(ST06_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // retail's frame has room for it
 
@@ -999,7 +999,7 @@ void func_801141EC(ST06_ACTOR *wp)
     EM_Char_Set(wp, 2, 0);
 }
 
-void func_801142A8(ST06_OBJ *wp)
+void st06_em2a_01_main(ST06_OBJ *wp)
 {
     switch (wp->routine_1)
     {
@@ -1051,7 +1051,7 @@ void func_801142A8(ST06_OBJ *wp)
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
 }
 
-void func_80114430(STAGE_OBJ *wp)
+void st06_em2a_01_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
@@ -1061,13 +1061,13 @@ void st06_em2d_move(STAGE_OBJ *wp)
     st06_em2d_variant_tbl[wp->variant_3](wp);
 }
 
-void func_8011448C(STAGE_OBJ *wp)
+void st06_em2d_variant_0(STAGE_OBJ *wp)
 {
-    D_80125480[wp->routine_0](wp);
+    st06_em2d_variant_0_tbl[wp->routine_0](wp);
     func_80114880(wp);
 }
 
-void func_801144DC(ST06_OBJ *wp)
+void st06_em2d_variant_0_init(ST06_OBJ *wp)
 {
     ST06_ANIM *anim;
 
@@ -1519,10 +1519,10 @@ void func_801153B0(STAGE_OBJ *wp)
 void st06_em32_01_move(STAGE_OBJ *wp)
 {
     wp->scale.v.pad = 0x4210;
-    D_80125554[wp->routine_0](wp);
+    st06_em32_01_tbl[wp->routine_0](wp);
 }
 
-void func_80115524(STAGE_OBJ *wp)
+void st06_em32_01_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1587,7 +1587,7 @@ void st06_em3f_move(STAGE_OBJ *wp)
     st06_em3f_variant_tbl[wp->variant_3](wp);
 }
 
-void func_801157A0(ST06_ACTOR *wp)
+void st06_em3f_variant_0(ST06_ACTOR *wp)
 {
     if (wp->routine_0 == 0)
     {
@@ -1621,7 +1621,7 @@ void st06_em42_01_move(ST06_ACTOR *wp)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_8012556C[wp->routine_0](wp);
+    st06_em42_01_tbl[wp->routine_0](wp);
     if (wp->routine_1 != 0)
     {
         Solid_set(wp, 3, -1, 0);
@@ -1632,7 +1632,7 @@ void st06_em42_01_move(ST06_ACTOR *wp)
     }
 }
 
-void func_8011594C(ST06_ACTOR_B *wp)
+void st06_em42_01_init(ST06_ACTOR_B *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1667,7 +1667,7 @@ void func_8011594C(ST06_ACTOR_B *wp)
     wp->routine_0++;
 }
 
-void func_80115A58(STAGE_OBJ *wp)
+void st06_em42_01_main(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
     if (wp->u_C.b.byte_D == 0)

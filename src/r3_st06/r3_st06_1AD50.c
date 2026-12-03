@@ -6,7 +6,7 @@ void st06_eve07_move(STAGE_OBJ *wp)
     st06_eve07_tbl[wp->routine_0](wp);
 }
 
-void func_8011AD8C(STAGE_OBJ *wp)
+void st06_eve07_init(STAGE_OBJ *wp)
 {
     uint32 temp_v0;
 
@@ -16,7 +16,7 @@ void func_8011AD8C(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_8011ADD0(ST06_EVENT *wp)
+void st06_eve07_main(ST06_EVENT *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK unpack;

@@ -1,14 +1,14 @@
 #include "common.h"
 #include "st05.h"
 
-void func_80111898(ST05_WAGON *wp)
+void st05_em1a_move(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     ST05_WALKER *link;
 
     if (wp->routine_0 == 0)
     {
-        D_80131380[0](wp);
+        st05_em1a_tbl[0](wp);
     }
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -34,7 +34,7 @@ void func_80111898(ST05_WAGON *wp)
         link                   = (ST05_WALKER *)ctl->link_34;
         wp->rotation.y = (wp->rotation.y + (link->rotation.y - link->rotation_prev.y)) & 0xFFF;
     }
-    D_80131380[wp->routine_0](wp);
+    st05_em1a_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
         EM_Char_Set2(wp, wp->anim_AC, 0);
@@ -83,7 +83,7 @@ void func_80111898(ST05_WAGON *wp)
     ctl->value_14 = 0;
 }
 
-void func_80111CEC(ST05_WAGON *wp)
+void st05_em1a_init(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
     sint32 variant;
@@ -173,7 +173,7 @@ void func_80111CEC(ST05_WAGON *wp)
     }
 }
 
-void func_80111F80(ST05_WAGON *wp)
+void st05_em1a_main(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
 
@@ -186,7 +186,7 @@ void func_80111F80(ST05_WAGON *wp)
     {
         wp->ctl.flags_0 &= ~0x100;
     }
-    D_80131398[wp->routine_1](wp);
+    st05_em1a_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -248,7 +248,7 @@ void func_8011214C(ST05_WAGON *wp)
     {
         wp->ctl.flags_0 &= ~0x100;
     }
-    D_80131398[wp->routine_1](wp);
+    st05_em1a_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         wp->routine_1             = 1;
@@ -265,7 +265,7 @@ void func_8011214C(ST05_WAGON *wp)
     }
 }
 
-void func_80112230(ST05_OBJ *wp)
+void st05_em1a_close(ST05_OBJ *wp)
 {
     Close_EM_WORK(wp);
     Close_EM_WORK(wp->value_36C);

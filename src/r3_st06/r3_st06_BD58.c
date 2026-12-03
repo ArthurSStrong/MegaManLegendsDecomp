@@ -203,7 +203,7 @@ void st06_em0b_move(STAGE_OBJ *wp)
     st06_em0b_variant_tbl[wp->variant_3](wp);
 }
 
-void func_8010C408(STAGE_OBJ *wp)
+void st06_em0b_variant_0(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {

@@ -422,8 +422,8 @@ void func_80101234(STAGE_ROOM *wp);
 extern STAGE_ROOM2_FUNC D_8011A2E8[];
 void func_80102234(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_8011B42C[];
-void func_8010CC58(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_em31_tbl[];
+void st0b_em31_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_homing_shot_tbl[];
 void st0b_homing_shot_move(STAGE_OBJ *wp);
@@ -449,14 +449,14 @@ void st0b_wake_spray_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_8011BE94[];
 void func_80116134(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C16C[];
-void func_801166EC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_eve09_tbl[];
+void st0b_eve09_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011C178[];
 void func_80116A2C(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C404[];
-void func_80117ED0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_eve0c_tbl[];
+void st0b_eve0c_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011C40C[];
 void func_8011847C(STAGE_OBJ *wp);
@@ -475,7 +475,7 @@ void st0b_room_list_open(STAGE_ROOM *wp);
 
 void st0b_actor_anim_2(STAGE_OBJ *wp);
 
-void func_8010B2D4(STAGE_OBJ *wp);
+void st0b_em2b_00_pose_2(STAGE_OBJ *wp);
 
 void st0b_actor_anim_1(STAGE_OBJ *wp);
 
@@ -485,11 +485,11 @@ void func_8010069C(STAGE_ROOM *wp);
 
 void func_80101D40(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_8011B3EC[];
-void func_8010B0B8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_em2b_00_pose_tbl[];
+void st0b_em2b_00_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011B3FC[];
-void func_8010B394(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_em2b_01_pose_tbl[];
+void st0b_em2b_01_move(STAGE_OBJ *wp);
 
 void func_80114F54(STAGE_OBJ *wp);
 
@@ -502,17 +502,17 @@ void func_80107130(STAGE_OBJ *wp);
 extern uint8 D_80119D04;
 void func_80100C34(STAGE_ROOM *wp);
 
-void func_80103FC4(STAGE_OBJ *wp);
+void st0b_w5a4_0b_06_pose_3(STAGE_OBJ *wp);
 
-void func_8010B3F4(STAGE_OBJ *wp);
+void st0b_em2b_01_pose_0(STAGE_OBJ *wp);
 
 void func_8010E574(STAGE_OBJ *wp);
 
-void func_80102F98(STAGE_OBJ *wp);
+void st0b_w5a4_09_09_pose_0(STAGE_OBJ *wp);
 
-void func_801030BC(STAGE_OBJ *wp);
+void st0b_w5a4_09_09_pose_2(STAGE_OBJ *wp);
 
-void func_80103DE0(STAGE_OBJ *wp);
+void st0b_w5a4_0b_06_pose_0(STAGE_OBJ *wp);
 
 void func_80101070(sint32 arg0, uint8 arg1);
 
@@ -627,7 +627,7 @@ void func_801187D4(ST0B_OBJ *wp);
 extern ST0B_OBJ_FUNC D_8011AAF8[];
 extern ST0B_OBJ_FUNC D_8011B438[];
 void func_8010CD90(ST0B_OBJ *wp);
-void func_80104598(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_move(ST0B_OBJ *wp);
 
 void st0b_smoke_column_move(STAGE_OBJ *wp);
 
@@ -812,15 +812,15 @@ void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr);
 void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 void func_801024DC(STAGE_ROOM_WORK *wp);
-extern STAGE_OBJ_FUNC D_8011A420[];
+extern STAGE_OBJ_FUNC st0b_w5a4_09_08_pose_tbl[];
 void st0b_face_update_2dd8(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_801028E8(STAGE_OBJ *wp);
-extern STAGE_OBJ_FUNC D_8011A570[];
+void st0b_w5a4_09_08_move(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_w5a4_09_09_pose_tbl[];
 void st0b_face_update_3410(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_80102F24(STAGE_OBJ *wp);
-extern STAGE_OBJ_FUNC D_8011A75C[];
+void st0b_w5a4_09_09_move(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_w5a4_0b_05_pose_tbl[];
 void st0b_face_update_3c10(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_8010355C(STAGE_OBJ *wp);
+void st0b_w5a4_0b_05_move(STAGE_OBJ *wp);
 void st0b_face_update_444c(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_smoke_column_emit(ST0B_SPARK *wp);
 void st0b_smoke_rows_set(uint8 *wp, sint32 value);
@@ -846,8 +846,8 @@ void func_80118854(STAGE_PL_SCRIPT *wp);
 ST0B_SPARK *st0b_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
                                    sint32 rise, uint8 hide);
 
-void func_8010403C(STAGE_OBJ *wp);
-void func_801041A8(STAGE_OBJ *wp);
+void st0b_w5a4_0b_06_pose_4(STAGE_OBJ *wp);
+void st0b_w5a4_0b_06_pose_6(STAGE_OBJ *wp);
 
 typedef void (*ST0B_10C_FUNC_B)(STAGE_10C *wp, sint32 *part);
 
@@ -1280,7 +1280,7 @@ typedef struct
 
 extern ST0B_KIND10C **Shl_param_tbl;
 
-// A 0x3C0-byte slot whose handlers also get the word at +0x380 (func_801070D0).
+// A 0x3C0-byte slot whose handlers also get the word at +0x380 (st0b_w5a4_0c_02_move).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1368,7 +1368,7 @@ typedef void (*ST0B_PROP_FUNC)(ST0B_PROP *wp, sint32 *value);
 
 extern ST0B_PROP_FUNC D_8011ABEC[];
 
-extern STAGE_OBJ_FUNC D_8011A938[];
+extern STAGE_OBJ_FUNC st0b_w5a4_0b_06_pose_tbl[];
 
 // A 0x3C0-byte slot with its joint positions at +0x180 (func_80106958).
 typedef struct

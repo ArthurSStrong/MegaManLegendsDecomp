@@ -418,7 +418,7 @@ void st06_w5a4_0d_00_move(STAGE_OBJ *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
-    D_8012587C[wp->routine_0](wp, &Scene_work, (ST06_FLOAT *)&wp->ext_3C0[0x80]);
+    st06_w5a4_0d_00_tbl[wp->routine_0](wp, &Scene_work, (ST06_FLOAT *)&wp->ext_3C0[0x80]);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, 0);
@@ -433,7 +433,7 @@ void st06_w5a4_0d_00_move(STAGE_OBJ *wp)
     }
 }
 
-void func_80116D28(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
+void st06_w5a4_0d_00_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
 {
     wp->flags_0 |= 2;
     Model_work_init2(wp, 0);
@@ -451,7 +451,7 @@ void func_80116D28(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
     wp->routine_0++;
 }
 
-void func_80116DD4(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
+void st06_w5a4_0d_00_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
 {
     switch (wp->routine_1)
     {
@@ -554,13 +554,13 @@ void func_80116DD4(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl)
 
 void st06_w5a4_0d_01_move(ST06_OBJ *wp)
 {
-    D_80125884[wp->routine_0](wp);
+    st06_w5a4_0d_01_tbl[wp->routine_0](wp);
     wp->value_458 = 0;
     wp->value_4A0 = 0;
     wp->value_4B0 = 0;
 }
 
-void func_80117160(ST06_CRAB *wp)
+void st06_w5a4_0d_01_init(ST06_CRAB *wp)
 {
     sint16 life;
 
@@ -601,10 +601,10 @@ void func_80117160(ST06_CRAB *wp)
     wp->life_max_B0           = life;
     wp->life_prev_B2          = life;
     EM_Char_Set(wp, 0, wp->u_C.b.byte_C);
-    func_80117290(wp);
+    st06_w5a4_0d_01_main(wp);
 }
 
-void func_80117290(ST06_CRAB *wp)
+void st06_w5a4_0d_01_main(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     STAGE_OBJ *obj;
@@ -627,7 +627,7 @@ void func_80117290(ST06_CRAB *wp)
         wp->body.timer_E = 0xB4;
         wp->body.flags_0 |= 0x400;
     }
-    D_80125890[wp->routine_1](wp);
+    st06_w5a4_0d_01_action_tbl[wp->routine_1](wp);
     if (body->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -734,7 +734,7 @@ void func_80117290(ST06_CRAB *wp)
     body->ground_78 = Scr_collision_check(wp);
 }
 
-void func_80117784(STAGE_OBJ *wp)
+void st06_w5a4_0d_01_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }

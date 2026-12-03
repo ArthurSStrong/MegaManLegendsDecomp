@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st0b.h"
 
-void func_801166EC(STAGE_OBJ *wp)
+void st0b_eve09_move(STAGE_OBJ *wp)
 {
-    D_8011C16C[wp->routine_0](wp);
+    st0b_eve09_tbl[wp->routine_0](wp);
 }
 
 #ifdef __wasm32__
@@ -908,9 +908,9 @@ void func_80117E2C(ST0B_EVENT *wp)
     }
 }
 
-void func_80117ED0(STAGE_OBJ *wp)
+void st0b_eve0c_move(STAGE_OBJ *wp)
 {
-    D_8011C404[wp->routine_0](wp);
+    st0b_eve0c_tbl[wp->routine_0](wp);
 }
 
 void func_80117F0C(STAGE_OBJ *wp)

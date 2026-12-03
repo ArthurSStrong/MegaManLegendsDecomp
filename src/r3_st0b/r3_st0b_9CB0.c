@@ -520,7 +520,7 @@ void st0b_smoke_puff_anim_draw_once(ST0B_CELL *cell, sint32 color)
     }
 }
 
-void func_8010ADC4(ST0B_ACTOR *wp)
+void st0b_em1d_03_move(ST0B_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -581,16 +581,16 @@ void func_8010AF98(ST0B_BOBBER *wp, ST0B_BOB_B *bob)
     }
 }
 
-void func_8010B0B8(STAGE_OBJ *wp)
+void st0b_em2b_00_move(STAGE_OBJ *wp)
 {
-    D_8011B3EC[wp->routine_1](wp);
+    st0b_em2b_00_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b.byte_D == 0)
     {
         EM_Char_Move(wp);
     }
 }
 
-void func_8010B118(STAGE_OBJ *wp)
+void st0b_em2b_00_pose_0(STAGE_OBJ *wp)
 {
     STAGE_SCENE_VIEW *scene;
     STAGE_OBJ *src;
@@ -636,7 +636,7 @@ void st0b_actor_anim_2(STAGE_OBJ *wp)
     }
 }
 
-void func_8010B2D4(STAGE_OBJ *wp)
+void st0b_em2b_00_pose_2(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -646,7 +646,7 @@ void func_8010B2D4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010B320(STAGE_OBJ *wp)
+void st0b_em2b_00_pose_3(STAGE_OBJ *wp)
 {
     STAGE_OBJ *pl;
 
@@ -658,16 +658,16 @@ void func_8010B320(STAGE_OBJ *wp)
     wp->position_fixed.v.y += 0x39A;
 }
 
-void func_8010B394(STAGE_OBJ *wp)
+void st0b_em2b_01_move(STAGE_OBJ *wp)
 {
-    D_8011B3FC[wp->routine_1](wp);
+    st0b_em2b_01_pose_tbl[wp->routine_1](wp);
     if (wp->u_C.b.byte_D == 0)
     {
         EM_Char_Move(wp);
     }
 }
 
-void func_8010B3F4(STAGE_OBJ *wp)
+void st0b_em2b_01_pose_0(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1537,9 +1537,9 @@ void st0b_sub_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010CC58(STAGE_OBJ *wp)
+void st0b_em31_move(STAGE_OBJ *wp)
 {
-    D_8011B42C[wp->routine_0](wp);
+    st0b_em31_tbl[wp->routine_0](wp);
 }
 
 void func_8010CC94(ST0B_OBJ *wp)
