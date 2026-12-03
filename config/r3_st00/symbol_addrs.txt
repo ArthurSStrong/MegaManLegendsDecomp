@@ -238,3 +238,4 @@ st00_smoke_column_puff_tbl = 0x8011CD54;
 st00_smoke_column_puff_init = 0x80116B28; // type:func
 st00_smoke_column_puff_main = 0x80116A9C; // type:func
 st00_smoke_column_puff_close = 0x80116B5C; // type:func
+st00_eve21_move = 0x80119BE8; // type:func

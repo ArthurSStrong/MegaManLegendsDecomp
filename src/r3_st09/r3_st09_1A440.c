@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st09.h"
 
-void func_8011A440(STAGE_EV *wp)
+void st09_eve21_move(STAGE_EV *wp)
 {
     STAGE_EV *ev;
     sint32 i;

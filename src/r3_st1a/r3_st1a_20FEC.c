@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_80120FEC(STAGE_OBJ *wp)
+void st1a_shl30_move(STAGE_OBJ *wp)
 {
-    D_801330DC[wp->routine_0](wp);
+    st1a_shl30_tbl[wp->routine_0](wp);
 }
 
 void func_80121028(ST1A_PIECES *wp)
@@ -202,9 +202,9 @@ sint32 func_801218D0(ST1A_PIECES *wp)
     return 0;
 }
 
-void func_8012192C(STAGE_OBJ *wp)
+void st1a_shl32_move(STAGE_OBJ *wp)
 {
-    D_8013310C[wp->routine_0](wp);
+    st1a_shl32_tbl[wp->routine_0](wp);
 }
 
 // coord is set in identical arms (merged by jump2) so cse2 can't fold the later coord + 4 to
@@ -496,9 +496,9 @@ void func_801220D0(ST1A_SHOT *wp)
     }
 }
 
-void func_8012222C(STAGE_OBJ *wp)
+void st1a_shl33_move(STAGE_OBJ *wp)
 {
-    D_80133134[wp->routine_0](wp);
+    st1a_shl33_tbl[wp->routine_0](wp);
 }
 
 #ifdef __wasm32__
@@ -892,7 +892,7 @@ void func_80122FA0(STAGE_PROP *wp)
     }
 }
 
-void func_80123154(ST1A_OBJ *wp)
+void st1a_shl34_move(ST1A_OBJ *wp)
 {
     D_80133170[wp->routine_0](wp);
     wp->value_D0 = 0;
@@ -1241,7 +1241,7 @@ void func_80123C00(ST1A_COPY *wp)
     }
 }
 
-void func_80123F24(STAGE_PROP *wp)
+void st1a_shl35_move(STAGE_PROP *wp)
 {
     if (wp->routine_0 == 0)
     {

@@ -340,7 +340,7 @@ sint32 check_swing_camera(STAGE_EV *wp)
     return ret;
 }
 
-void func_8012C2EC(STAGE_EV *wp)
+void st1a_eve21_move(STAGE_EV *wp)
 {
     STAGE_OBJ *obj;
     sint32 i;

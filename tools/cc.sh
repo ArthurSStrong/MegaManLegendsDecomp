@@ -107,8 +107,8 @@ case "$target" in
                              JT_FILE_ALIGN="st00_puncher_die st00_puncher_slam st00_puncher_route_slam st00_puncher_punch st00_puncher_route_punch" ;;
                # r3_st00_4474.c: func_80105DEC's local initializer sits in .rodata (D_801000CC): -G0.
                r3_st00_4474) GFLAGS="-G0" ;;
-               r3_st1a_FDE0) JT_UNALIGNED="func_80113460 func_8011C870 func_8011CE4C func_8011DA38 func_8011DCD8"
-                             JT_PACKED="func_80113EE8 func_801146D8 func_80114E90 func_80115B48 func_8011D240 func_8011DE9C" ;;
+               r3_st1a_FDE0) JT_UNALIGNED="st1a_w5a4_05_07_variant_0_main st1a_w5a4_16_00_defeat st1a_w5a4_16_00_action_2 st1a_w5a4_16_00_action_4 st1a_w5a4_16_00_action_5"
+                             JT_PACKED="st1a_w5a4_05_07_variant_1_main st1a_w5a4_06_06_move st1a_w5a4_09_0b_main st1a_w5a4_0b_0b_main st1a_w5a4_16_00_action_3 st1a_w5a4_16_00_action_6" ;;
                r3_st05_11898) JT_PACKED="em1c_move_main" ;;
                # r3_st0b_166EC.c: func_80118D40's table packs at 4 bytes (jtbl_80100364).
                r3_st0b_166EC) JT_PACKED="func_80118D40" ;;

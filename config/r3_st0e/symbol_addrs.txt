@@ -262,3 +262,4 @@ st0e_pickup_bounce = 0x80105D94; // type:func
 st0e_pickup_drop = 0x80105EF0; // type:func
 st0e_pickup_collect = 0x80105FA0; // type:func
 st0e_pickup_box = 0x801103F0;
+st0e_eve21_move = 0x8010ED68; // type:func

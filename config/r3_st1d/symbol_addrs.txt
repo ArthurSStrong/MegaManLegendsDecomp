@@ -274,3 +274,4 @@ st1d_shooter_tbl = 0x80114DC0;
 st1d_shooter_action_tbl = 0x80114DCC;
 st1d_shooter_pick_attack_tbl = 0x80114DE4;
 st1d_shooter_die_tbl = 0x80114DF0;
+st1d_eve21_move = 0x80112F64; // type:func

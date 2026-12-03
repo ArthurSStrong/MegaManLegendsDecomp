@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st00.h"
 
-void func_80119BE8(STAGE_EV *wp)
+void st00_eve21_move(STAGE_EV *wp)
 {
     STAGE_OBJ *obj;
     sint32 i;

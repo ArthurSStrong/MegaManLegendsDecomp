@@ -324,3 +324,4 @@ st14_spark_spinner_close = 0x80101E40; // type:func
 st14_spark_spinner_tbl = 0x801154B0;
 st14_spark_spinner_scale = 0x801154A0;
 st14_spark_spinner_sparks = 0x801162E0;
+st14_eve21_move = 0x80113338; // type:func

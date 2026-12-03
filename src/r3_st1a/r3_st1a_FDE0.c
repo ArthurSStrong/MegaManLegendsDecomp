@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_8010FDE0(ST1A_VIEW *wp)
+void st1a_em49_move(ST1A_VIEW *wp)
 {
     switch (wp->routine_0)
     {
@@ -790,10 +790,10 @@ void st1a_shooter_fire(ST1A_VIEW_H *wp, uint8 kind)
 }
 
 #ifdef __wasm32__
-void func_80111C40(ST1A_TALKER3 *wp, ST1A_FACE *face);
+void st1a_face_update_11c40(ST1A_TALKER3 *wp, ST1A_FACE *face);
 #endif
 
-void func_8011146C(ST1A_TALKER3 *wp)
+void st1a_em58_move(ST1A_TALKER3 *wp)
 {
     ST1A_FACE *face;
 
@@ -802,8 +802,8 @@ void func_8011146C(ST1A_TALKER3 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->face_348;
-    D_80131F80[wp->routine_0](wp, &Scene_work, face);
-    func_80111C40(wp, face);
+    st1a_em58_tbl[wp->routine_0](wp, &Scene_work, face);
+    st1a_face_update_11c40(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, wp->face_348.value_2);
@@ -819,11 +819,11 @@ void func_8011146C(ST1A_TALKER3 *wp)
 }
 
 #ifdef __wasm32__
-void func_80111BF0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index);
-void func_80111C18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index);
+void st1a_face_mouth_set_11bf0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index);
+void st1a_face_eyes_set_11c18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index);
 #endif
 
-void func_801115A0(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_em58_init(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -835,8 +835,8 @@ void func_801115A0(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     face->value_2      = 0;
     face->timer_0      = 0;
     face->shadow_12    = 1;
-    func_80111BF0(wp, face, 1);
-    func_80111C18(wp, face, 1);
+    st1a_face_mouth_set_11bf0(wp, face, 1);
+    st1a_face_eyes_set_11c18(wp, face, 1);
     wp->u_C.b.byte_C = 0;
     wp->routine_0    = 1;
     wp->routine_1    = 0;
@@ -845,10 +845,10 @@ void func_801115A0(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 }
 
 #ifdef __wasm32__
-void func_80111D88(ST1A_TALKER3 *wp);
+void st1a_em58_fx_open(ST1A_TALKER3 *wp);
 #endif
 
-void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_em58_main(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     switch (wp->routine_1)
     {
@@ -873,19 +873,19 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                     case 0x7A:
                     case 0xF0:
                     case 0x140:
-                        func_80111C18(wp, face, 6);
+                        st1a_face_eyes_set_11c18(wp, face, 6);
                         break;
                     case 0x6E:
                     case 0xC8:
                     case 0x127:
                     case 0x181:
-                        func_80111C18(wp, face, 1);
+                        st1a_face_eyes_set_11c18(wp, face, 1);
                         break;
                 }
             }
             else if (scene->u_8.byte[1] == 7 && scene->value_10 == 1)
             {
-                func_80111C18(wp, face, 7);
+                st1a_face_eyes_set_11c18(wp, face, 7);
                 wp->routine_1++;
             }
             break;
@@ -897,13 +897,13 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                     case 0x67:
                     case 0xD5:
                     case 0x125:
-                        func_80111C18(wp, face, 7);
+                        st1a_face_eyes_set_11c18(wp, face, 7);
                         break;
                     case 0x4A:
                     case 0xC3:
                     case 0x111:
                     case 0x193:
-                        func_80111C18(wp, face, 5);
+                        st1a_face_eyes_set_11c18(wp, face, 5);
                         break;
                 }
             }
@@ -911,7 +911,7 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
             {
                 wp->anim_AC   = 3;
                 face->value_2 = 0;
-                func_80111C18(wp, face, 2);
+                st1a_face_eyes_set_11c18(wp, face, 2);
                 wp->routine_1++;
             }
             break;
@@ -924,15 +924,15 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                     case 0xA:
                     case 0x41:
                     case 0x78:
-                        func_80111C18(wp, face, 8);
+                        st1a_face_eyes_set_11c18(wp, face, 8);
                         break;
                     case 0xD2:
                     case 0xFA:
-                        func_80111C18(wp, face, 9);
+                        st1a_face_eyes_set_11c18(wp, face, 9);
                         break;
                     case 0x13E:
                     case 0x186:
-                        func_80111C18(wp, face, 0xA);
+                        st1a_face_eyes_set_11c18(wp, face, 0xA);
                         break;
                     case 0x30:
                     case 0x5A:
@@ -941,13 +941,13 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                     case 0x131:
                     case 0x172:
                     case 0x1AE:
-                        func_80111C18(wp, face, 2);
+                        st1a_face_eyes_set_11c18(wp, face, 2);
                         break;
                 }
             }
             else if (scene->u_8.byte[1] == 0xA && scene->value_10 == 1)
             {
-                func_80111C18(wp, face, 2);
+                st1a_face_eyes_set_11c18(wp, face, 2);
                 wp->routine_1++;
             }
             break;
@@ -957,14 +957,14 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
             {
                 case 0x11:
                 case 0x3C:
-                    func_80111C18(wp, face, 0xB);
+                    st1a_face_eyes_set_11c18(wp, face, 0xB);
                     break;
                 case 0x2D:
                 case 0x96:
-                    func_80111C18(wp, face, 2);
+                    st1a_face_eyes_set_11c18(wp, face, 2);
                     break;
                 case 0xAA:
-                    func_80111C18(wp, face, 0xB);
+                    st1a_face_eyes_set_11c18(wp, face, 0xB);
                     wp->routine_1++;
                     break;
             }
@@ -973,14 +973,14 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
             switch (scene->value_10)
             {
                 case 0xF8:
-                    func_80111C18(wp, face, 2);
+                    st1a_face_eyes_set_11c18(wp, face, 2);
                     break;
                 case 0x118:
-                    func_80111C18(wp, face, 0xB);
+                    st1a_face_eyes_set_11c18(wp, face, 0xB);
                     break;
                 case 0x121:
-                    func_80111BF0(wp, face, 2);
-                    func_80111C18(wp, face, 4);
+                    st1a_face_mouth_set_11bf0(wp, face, 2);
+                    st1a_face_eyes_set_11c18(wp, face, 4);
                     wp->routine_1++;
                     break;
             }
@@ -991,25 +991,25 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 25:
-                        func_80111D88(wp);
+                        st1a_em58_fx_open(wp);
                         wp->u_C.b.byte_C++;
                         break;
                     case 30:
-                        func_80111D88(wp);
+                        st1a_em58_fx_open(wp);
                         wp->u_C.b.byte_C++;
                         break;
                     case 35:
-                        func_80111D88(wp);
+                        st1a_em58_fx_open(wp);
                         wp->u_C.b.byte_C++;
                         break;
                     case 40:
                         wp->flags_0 &= ~2;
                         face->shadow_12 = 0;
-                        func_80111D88(wp);
+                        st1a_em58_fx_open(wp);
                         wp->u_C.b.byte_C++;
                         break;
                     case 45:
-                        func_80111D88(wp);
+                        st1a_em58_fx_open(wp);
                         wp->u_C.b.byte_C++;
                         wp->routine_1++;
                         break;
@@ -1019,7 +1019,7 @@ void func_80111658(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     }
 }
 
-void func_80111BF0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
+void st1a_face_mouth_set_11bf0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
@@ -1027,7 +1027,7 @@ void func_80111BF0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
     face->mouth_4 = D_801320F0[index];
 }
 
-void func_80111C18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
+void st1a_face_eyes_set_11c18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
@@ -1035,7 +1035,7 @@ void func_80111C18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
     face->eyes_8   = D_80132100[index];
 }
 
-void func_80111C40(ST1A_TALKER3 *wp, ST1A_FACE *face)
+void st1a_face_update_11c40(ST1A_TALKER3 *wp, ST1A_FACE *face)
 {
     if (face->mouth_4[face->index_E + 1] != 0x7E)
     {
@@ -1073,7 +1073,7 @@ void func_80111C40(ST1A_TALKER3 *wp, ST1A_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80111D88(ST1A_TALKER3 *wp)
+void st1a_em58_fx_open(ST1A_TALKER3 *wp)
 {
     STCOM_EFFECT *fx;
 
@@ -1090,7 +1090,7 @@ void func_80111D88(ST1A_TALKER3 *wp)
     }
 }
 
-void func_80111E44(ST1A_OBJ *wp)
+void st1a_em5a_move(ST1A_OBJ *wp)
 {
     switch (wp->routine_0)
     {
@@ -1184,10 +1184,10 @@ void func_801120E4(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_801124D0(ST1A_TALKER *wp, STAGE_FACE2 *face);
+void st1a_em5b_main(ST1A_TALKER *wp, STAGE_FACE2 *face);
 #endif
 
-void func_80112134(STAGE_OBJ *wp, STAGE_FACE2 *face)
+void st1a_em5b_init(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1195,7 +1195,7 @@ void func_80112134(STAGE_OBJ *wp, STAGE_FACE2 *face)
     wp->scale.words[1] = 0x42100200;
     wp->value_78       = 0;
     wp->routine_0++;
-    func_801124D0(wp, face);
+    st1a_em5b_main(wp, face);
 }
 
 void func_801121AC(STAGE_OBJ *wp, STAGE_FACE2 *face)
@@ -1289,7 +1289,7 @@ void func_80112494(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_801124D0(ST1A_TALKER *wp, STAGE_FACE2 *face)
+void st1a_em5b_main(ST1A_TALKER *wp, STAGE_FACE2 *face)
 {
     if (D_801321D0[Scene_work.u_8.byte[1]] != NULL)
     {
@@ -1300,20 +1300,20 @@ void func_801124D0(ST1A_TALKER *wp, STAGE_FACE2 *face)
     }
 }
 
-void func_8011259C(ST1A_TALKER *wp)
+void st1a_em5b_move(ST1A_TALKER *wp)
 {
     STAGE_FACE2 *face;
 
     face = &wp->face_348;
-    D_801321F8[wp->routine_0](wp, face);
+    st1a_em5b_tbl[wp->routine_0](wp, face);
     st1a_face_update_11f80(wp, face);
 }
 
 #ifdef __wasm32__
-void func_801130D0(ST1A_WATCHER *wp, ST1A_EYES *face);
+void st1a_face_update_130d0(ST1A_WATCHER *wp, ST1A_EYES *face);
 #endif
 
-void func_801125F8(ST1A_WATCHER *wp)
+void st1a_em5d_move(ST1A_WATCHER *wp)
 {
     ST1A_EYES *face;
     STCOM_SVECTOR pos;
@@ -1323,8 +1323,8 @@ void func_801125F8(ST1A_WATCHER *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->face_348;
-    D_80132200[wp->routine_0](wp, &Scene_work, face);
-    func_801130D0(wp, face);
+    st1a_em5d_tbl[wp->routine_0](wp, &Scene_work, face);
+    st1a_face_update_130d0(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, wp->face_348.speed_2);
@@ -1349,10 +1349,10 @@ void func_801125F8(ST1A_WATCHER *wp)
 }
 
 #ifdef __wasm32__
-void func_801130A8(void *wp, ST1A_EYES *face, sint32 index);
+void st1a_face_eyes_set_130a8(void *wp, ST1A_EYES *face, sint32 index);
 #endif
 
-void func_8011277C(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_init(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1364,19 +1364,19 @@ void func_8011277C(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
     face->speed_2      = 0;
     face->value_0      = 0;
     face->mode_B       = 1;
-    func_801130A8(wp, face, 1);
+    st1a_face_eyes_set_130a8(wp, face, 1);
     wp->routine_0 = 1;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
 }
 
-void func_80112818(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_main(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
-    D_80132208[wp->routine_1](wp, scene, face);
+    st1a_em5d_pose_tbl[wp->routine_1](wp, scene, face);
 }
 
-void func_80112854(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     wp->anim_prev_AD = 0xFF;
     if (scene->u_8.byte[1] == 0x15)
@@ -1384,27 +1384,27 @@ void func_80112854(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
         switch (scene->value_10)
         {
             case 0x6E:
-                func_801130A8(wp, face, 1);
+                st1a_face_eyes_set_130a8(wp, face, 1);
                 break;
             case 0x3C:
             case 0xA0:
-                func_801130A8(wp, face, 8);
+                st1a_face_eyes_set_130a8(wp, face, 8);
                 break;
             case 0xA:
             case 0xE6:
-                func_801130A8(wp, face, 9);
+                st1a_face_eyes_set_130a8(wp, face, 9);
                 break;
         }
     }
     else if (scene->u_8.byte[1] == 0x17 && scene->value_10 == 1)
     {
-        func_801130A8(wp, face, 2);
+        st1a_face_eyes_set_130a8(wp, face, 2);
         wp->routine_1 = 1;
         wp->routine_2 = 0;
     }
 }
 
-void func_80112954(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_1(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     wp->anim_prev_AD = 0xFF;
     if (scene->u_8.byte[1] == 0x17)
@@ -1415,29 +1415,29 @@ void func_80112954(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
             case 0x46:
             case 0x8C:
             case 0xDC:
-                func_801130A8(wp, face, 0xA);
+                st1a_face_eyes_set_130a8(wp, face, 0xA);
                 break;
             case 0x3C:
             case 0x73:
             case 0xD2:
             case 0x102:
-                func_801130A8(wp, face, 2);
+                st1a_face_eyes_set_130a8(wp, face, 2);
                 break;
             case 0x14:
             case 0x113:
-                func_801130A8(wp, face, 0xB);
+                st1a_face_eyes_set_130a8(wp, face, 0xB);
                 break;
         }
     }
     else if (scene->u_8.byte[1] == 0x18 && scene->value_10 == 1)
     {
-        func_801130A8(wp, face, 1);
+        st1a_face_eyes_set_130a8(wp, face, 1);
         wp->routine_1 = 2;
         wp->routine_2 = 0;
     }
 }
 
-void func_80112AA0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_2(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     switch (wp->routine_2)
     {
@@ -1452,7 +1452,7 @@ void func_80112AA0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
                 case 0x122:
                 case 0x172:
                 case 0x19F:
-                    func_801130A8(wp, face, 8);
+                    st1a_face_eyes_set_130a8(wp, face, 8);
                     break;
                 case 0x6E:
                 case 0x82:
@@ -1461,11 +1461,11 @@ void func_80112AA0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
                 case 0x154:
                 case 0x186:
                 case 0x1D1:
-                    func_801130A8(wp, face, 1);
+                    st1a_face_eyes_set_130a8(wp, face, 1);
                     break;
                 case 0x262:
                     wp->anim_AC = 2;
-                    func_801130A8(wp, face, 0xC);
+                    st1a_face_eyes_set_130a8(wp, face, 0xC);
                     wp->routine_2++;
                     break;
             }
@@ -1474,7 +1474,7 @@ void func_80112AA0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
             if (scene->u_8.byte[1] == 0x1A && scene->value_10 == 1)
             {
                 wp->anim_AC = 3;
-                func_801130A8(wp, face, 3);
+                st1a_face_eyes_set_130a8(wp, face, 3);
                 wp->routine_1 = 3;
                 wp->routine_2 = 0;
             }
@@ -1482,25 +1482,25 @@ void func_80112AA0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
     }
 }
 
-void func_80112C98(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_3(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     switch (wp->routine_2)
     {
         case 0:
             if (wp->value_A7 == -1)
             {
-                func_801130A8(wp, face, 4);
+                st1a_face_eyes_set_130a8(wp, face, 4);
                 wp->routine_2++;
             }
             break;
         case 1:
             if (scene->u_8.byte[1] == 0x1A && scene->value_10 == 0x1E)
             {
-                func_801130A8(wp, face, 0xD);
+                st1a_face_eyes_set_130a8(wp, face, 0xD);
             }
             else if (scene->u_8.byte[1] == 0x1F && scene->value_10 == 1)
             {
-                func_801130A8(wp, face, 2);
+                st1a_face_eyes_set_130a8(wp, face, 2);
                 wp->routine_1 = 4;
                 wp->routine_2 = 0;
             }
@@ -1508,20 +1508,20 @@ void func_80112C98(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
     }
 }
 
-void func_80112D7C(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_4(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     if (scene->u_8.byte[1] == 0x20 && scene->value_10 == 1)
     {
         wp->anim_AC   = 6;
         face->speed_2 = 0;
-        func_801130A8(wp, face, 2);
+        st1a_face_eyes_set_130a8(wp, face, 2);
         face->mode_B  = 2;
         wp->routine_1 = 5;
         wp->routine_2 = 0;
     }
 }
 
-void func_80112DF0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_5(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     switch (wp->routine_2)
     {
@@ -1530,10 +1530,10 @@ void func_80112DF0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
             switch (scene->value_10)
             {
                 case 0xA:
-                    func_801130A8(wp, face, 0x10);
+                    st1a_face_eyes_set_130a8(wp, face, 0x10);
                     break;
                 case 0x1E:
-                    func_801130A8(wp, face, 2);
+                    st1a_face_eyes_set_130a8(wp, face, 2);
                     break;
                 case 0x3C:
                     wp->routine_2++;
@@ -1552,7 +1552,7 @@ void func_80112DF0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
                 wp->anim_AC        = 6;
                 wp->anim_prev_AD   = 0xFF;
                 face->speed_2      = 0;
-                func_801130A8(wp, face, 5);
+                st1a_face_eyes_set_130a8(wp, face, 5);
                 wp->routine_1 = 6;
                 wp->routine_2 = 0;
             }
@@ -1560,7 +1560,7 @@ void func_80112DF0(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
     }
 }
 
-void func_80112F48(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
+void st1a_em5d_pose_6(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
 {
     switch (wp->routine_2)
     {
@@ -1585,13 +1585,13 @@ void func_80112F48(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face)
             switch (scene->value_10)
             {
                 case 0x50:
-                    func_801130A8(wp, face, 0xE);
+                    st1a_face_eyes_set_130a8(wp, face, 0xE);
                     break;
                 case 0x7D:
-                    func_801130A8(wp, face, 5);
+                    st1a_face_eyes_set_130a8(wp, face, 5);
                     break;
                 case 0x8C:
-                    func_801130A8(wp, face, 0xF);
+                    st1a_face_eyes_set_130a8(wp, face, 0xF);
                     break;
                 case 0xA4:
                     wp->routine_2++;
@@ -1612,7 +1612,7 @@ void func_801130A0(void)
 {
 }
 
-void func_801130A8(void *wp, ST1A_EYES *face, sint32 index)
+void st1a_face_eyes_set_130a8(void *wp, ST1A_EYES *face, sint32 index)
 {
     face->index_A = 0;
     face->shape_8 = 0;
@@ -1620,7 +1620,7 @@ void func_801130A8(void *wp, ST1A_EYES *face, sint32 index)
     face->eyes_4  = D_8013231C[index];
 }
 
-void func_801130D0(ST1A_WATCHER *wp, ST1A_EYES *face)
+void st1a_face_update_130d0(ST1A_WATCHER *wp, ST1A_EYES *face)
 {
     if (face->eyes_4[face->index_A + 1] != 0x7E)
     {
@@ -1641,9 +1641,9 @@ void func_801130D0(ST1A_WATCHER *wp, ST1A_EYES *face)
     face->prev_9 = face->shape_8;
 }
 
-void func_8011318C(STAGE_OBJ *wp)
+void st1a_w5a4_05_07_move(STAGE_OBJ *wp)
 {
-    D_80132370[wp->variant_3][wp->routine_0](wp, &Scene_work, &wp->u_4E0.face);
+    st1a_w5a4_05_07_variant_tbl[wp->variant_3][wp->routine_0](wp, &Scene_work, &wp->u_4E0.face);
 }
 
 #ifdef __wasm32__
@@ -1652,7 +1652,7 @@ void st1a_face_eyes_set_144a0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void func_80114610(STAGE_OBJ *wp, STAGE_FACE *face);
 #endif
 
-void func_801131DC(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_05_07_variant_0_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     switch (wp->routine_1)
     {
@@ -1725,7 +1725,7 @@ void func_801131DC(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     }
 }
 
-void func_80113460(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_05_07_variant_0_main(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -2041,7 +2041,7 @@ void func_80113460(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     }
 }
 
-void func_80113E04(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_05_07_variant_1_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -2065,7 +2065,7 @@ void func_80113E04(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     EM_Char_Set(wp, wp->anim_AC, face->value_2);
 }
 
-void func_80113EE8(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_05_07_variant_1_main(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
@@ -2351,10 +2351,10 @@ void func_80114610(STAGE_OBJ *wp, STAGE_FACE *face)
 }
 
 #ifdef __wasm32__
-void func_80114A7C(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_w5a4_06_06_init(STAGE_OBJ *wp, STAGE_FACE *face);
 #endif
 
-void func_801146D8(ST1A_OBJ *wp)
+void st1a_w5a4_06_06_move(ST1A_OBJ *wp)
 {
     STAGE_FACE *face;
     STAGE_SCENE_WORK *scene;
@@ -2368,7 +2368,7 @@ void func_801146D8(ST1A_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_80114A7C(wp, face);
+            st1a_w5a4_06_06_init(wp, face);
             break;
         case 1:
             wp->anim_prev_AD = 0xFF;
@@ -2473,7 +2473,7 @@ void func_801146D8(ST1A_OBJ *wp)
     }
 }
 
-void func_80114A7C(STAGE_OBJ *wp, STAGE_FACE *face)
+void st1a_w5a4_06_06_init(STAGE_OBJ *wp, STAGE_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -2543,7 +2543,7 @@ void st1a_face_update_14b70(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80114CB8(ST1A_OBJ *wp)
+void st1a_w5a4_09_0b_move(ST1A_OBJ *wp)
 {
     ST1A_FACE *face;
 
@@ -2552,7 +2552,7 @@ void func_80114CB8(ST1A_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->face;
-    D_801326D8[wp->routine_0](wp, &Scene_work, face);
+    st1a_w5a4_09_0b_tbl[wp->routine_0](wp, &Scene_work, face);
     st1a_face_update_15828(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -2568,7 +2568,7 @@ void func_80114CB8(ST1A_OBJ *wp)
     }
 }
 
-void func_80114DD8(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
+void st1a_w5a4_09_0b_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -2589,7 +2589,7 @@ void func_80114DD8(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
     wp->routine_0++;
 }
 
-void func_80114E90(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
+void st1a_w5a4_09_0b_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
 {
     switch (wp->routine_1)
     {
@@ -2976,7 +2976,7 @@ void st1a_face_update_15828(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80115970(ST1A_OBJ *wp)
+void st1a_w5a4_0b_0b_move(ST1A_OBJ *wp)
 {
     ST1A_FACE *face;
 
@@ -2985,7 +2985,7 @@ void func_80115970(ST1A_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->face;
-    D_80132870[wp->routine_0](wp, &Scene_work, face);
+    st1a_w5a4_0b_0b_tbl[wp->routine_0](wp, &Scene_work, face);
     st1a_face_update_165fc(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -3006,7 +3006,7 @@ void st1a_face_mouth_set_165ac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_eyes_set_165d4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 #endif
 
-void func_80115A90(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
+void st1a_w5a4_0b_0b_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -3027,7 +3027,7 @@ void func_80115A90(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
     wp->routine_0++;
 }
 
-void func_80115B48(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
+void st1a_w5a4_0b_0b_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk)
 {
     STCOM_FIXED_VECTOR fixed;
     STCOM_SVECTOR pos;
@@ -4113,11 +4113,11 @@ void func_80117AB4(STAGE_OBJ *wp, void *face)
     wp->value_78       = 0;
 }
 
-void func_80117B0C(STAGE_OBJ *wp, void *face)
+void st1a_w5a4_13_00_variant_0_init(STAGE_OBJ *wp, void *face)
 {
     func_80117AB4(wp, face);
     wp->routine_0++;
-    func_80118138(wp, face);
+    st1a_w5a4_13_00_variant_0_main(wp, face);
 }
 
 void func_80117B58(STAGE_OBJ *wp, STAGE_FACE2 *face)
@@ -4307,7 +4307,7 @@ void func_8011803C(STAGE_OBJ *wp, STAGE_FACE2 *face)
     }
 }
 
-void func_80118138(STAGE_OBJ *wp, STAGE_FACE2 *face)
+void st1a_w5a4_13_00_variant_0_main(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
     if (D_80132BD4[Scene_work.u_8.byte[1]] != NULL)
     {
@@ -4323,12 +4323,12 @@ void func_80118138(STAGE_OBJ *wp, STAGE_FACE2 *face)
     }
 }
 
-void func_80118234(STAGE_OBJ *wp)
+void st1a_w5a4_13_00_variant_0(STAGE_OBJ *wp)
 {
-    D_80132C18[wp->routine_0](wp, &wp->u_4E0.face);
+    st1a_w5a4_13_00_variant_0_tbl[wp->routine_0](wp, &wp->u_4E0.face);
 }
 
-void func_80118270(STAGE_OBJ *wp, STAGE_FACE2 *face)
+void st1a_w5a4_13_00_variant_1_init(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
     func_80117AB4(wp, face);
     ST1A_FACE_SCRIPTS(face, 4, 7);
@@ -4336,7 +4336,7 @@ void func_80118270(STAGE_OBJ *wp, STAGE_FACE2 *face)
     wp->routine_0++;
 }
 
-void func_801182DC(STAGE_OBJ *wp, STAGE_FACE2 *face)
+void st1a_w5a4_13_00_variant_1_main(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
     if (STAGE_SCENE_BYTE(4) == 1)
     {
@@ -4358,22 +4358,22 @@ void func_801182DC(STAGE_OBJ *wp, STAGE_FACE2 *face)
     EM_Char_Move(wp);
 }
 
-void func_801183A4(STAGE_OBJ *wp, STAGE_FACE2 *face)
+void st1a_w5a4_13_00_variant_1(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
-    D_80132C20[wp->routine_0](wp, &wp->u_4E0.face);
+    st1a_w5a4_13_00_variant_1_tbl[wp->routine_0](wp, &wp->u_4E0.face);
     st1a_face_update_17950(wp, face);
 }
 
-void func_80118404(STAGE_OBJ *wp)
+void st1a_w5a4_13_00_move(STAGE_OBJ *wp)
 {
-    D_80132C28[wp->variant_3](wp, &wp->u_4E0.face);
+    st1a_w5a4_13_00_variant_tbl[wp->variant_3](wp, &wp->u_4E0.face);
 }
 
 #ifdef __wasm32__
-void func_80119114(ST1A_OBJ *wp, ST1A_FACE *face);
+void st1a_face_update_19114(ST1A_OBJ *wp, ST1A_FACE *face);
 #endif
 
-void func_80118440(ST1A_OBJ *wp)
+void st1a_w5a4_13_01_move(ST1A_OBJ *wp)
 {
     ST1A_FACE *face;
 
@@ -4382,8 +4382,8 @@ void func_80118440(ST1A_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->face;
-    D_80132C30[wp->routine_0](wp, &Scene_work, face);
-    func_80119114(wp, face);
+    st1a_w5a4_13_01_tbl[wp->routine_0](wp, &Scene_work, face);
+    st1a_face_update_19114(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, wp->face.value_2);
@@ -4399,11 +4399,11 @@ void func_80118440(ST1A_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_801190C4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index);
-void func_801190EC(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index);
+void st1a_face_mouth_set_190c4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index);
+void st1a_face_eyes_set_190ec(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index);
 #endif
 
-void func_80118560(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_13_01_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -4413,8 +4413,8 @@ void func_80118560(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     wp->anim_prev_AD   = 0xFF;
     face->timer_0      = 0;
     face->value_2      = 0;
-    func_801190C4(wp, face, 0);
-    func_801190EC(wp, face, 0);
+    st1a_face_mouth_set_190c4(wp, face, 0);
+    st1a_face_eyes_set_190ec(wp, face, 0);
     if (wp->variant_3 == 0)
     {
         wp->scale.v.pad = 0x421;
@@ -4434,7 +4434,7 @@ void func_80118560(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
     wp->routine_3 = 0;
 }
 
-void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
+void st1a_w5a4_13_01_main(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
 {
     switch (wp->routine_1)
     {
@@ -4459,12 +4459,12 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
             wp->anim_prev_AD = 0xFF;
             if (scene->u_8.byte[1] == 8 && scene->value_10 == 0x1E)
             {
-                func_801190C4(wp, face, 8);
+                st1a_face_mouth_set_190c4(wp, face, 8);
             }
             else if (scene->u_8.byte[1] == 0xA && scene->value_10 == 0xA)
             {
-                func_801190C4(wp, face, 9);
-                func_801190EC(wp, face, 9);
+                st1a_face_mouth_set_190c4(wp, face, 9);
+                st1a_face_eyes_set_190ec(wp, face, 9);
                 wp->routine_1++;
             }
             break;
@@ -4504,58 +4504,58 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0x1E:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x69:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x7D:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0xC0:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0xD2:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0xEB:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x104:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x14D:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x16D:
-                        func_801190C4(wp, face, 3);
-                        func_801190EC(wp, face, 0xB);
+                        st1a_face_mouth_set_190c4(wp, face, 3);
+                        st1a_face_eyes_set_190ec(wp, face, 0xB);
                         break;
                     case 0x17C:
-                        func_801190EC(wp, face, 0xC);
+                        st1a_face_eyes_set_190ec(wp, face, 0xC);
                         break;
                     case 0x1AE:
-                        func_801190EC(wp, face, 3);
+                        st1a_face_eyes_set_190ec(wp, face, 3);
                         break;
                 }
             }
             else if (scene->u_8.byte[1] == 0xF && scene->value_10 == 1)
             {
-                func_801190C4(wp, face, 4);
-                func_801190EC(wp, face, 4);
+                st1a_face_mouth_set_190c4(wp, face, 4);
+                st1a_face_eyes_set_190ec(wp, face, 4);
             }
             else if (scene->u_8.byte[1] == 0x10 && scene->value_10 == 1)
             {
-                func_801190C4(wp, face, 3);
-                func_801190EC(wp, face, 5);
+                st1a_face_mouth_set_190c4(wp, face, 3);
+                st1a_face_eyes_set_190ec(wp, face, 5);
                 wp->routine_1++;
             }
             break;
@@ -4565,31 +4565,31 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0xA:
-                        func_801190EC(wp, face, 0xC);
+                        st1a_face_eyes_set_190ec(wp, face, 0xC);
                         break;
                     case 0x23:
-                        func_801190EC(wp, face, 5);
+                        st1a_face_eyes_set_190ec(wp, face, 5);
                         break;
                     case 0x50:
-                        func_801190C4(wp, face, 5);
-                        func_801190EC(wp, face, 0xC);
+                        st1a_face_mouth_set_190c4(wp, face, 5);
+                        st1a_face_eyes_set_190ec(wp, face, 0xC);
                         break;
                     case 0x64:
-                        func_801190EC(wp, face, 3);
+                        st1a_face_eyes_set_190ec(wp, face, 3);
                         break;
                     case 0x82:
-                        func_801190C4(wp, face, 5);
-                        func_801190EC(wp, face, 0xC);
+                        st1a_face_mouth_set_190c4(wp, face, 5);
+                        st1a_face_eyes_set_190ec(wp, face, 0xC);
                         break;
                     case 0xB4:
-                        func_801190EC(wp, face, 3);
+                        st1a_face_eyes_set_190ec(wp, face, 3);
                         break;
                     case 0xC8:
-                        func_801190C4(wp, face, 6);
-                        func_801190EC(wp, face, 0xC);
+                        st1a_face_mouth_set_190c4(wp, face, 6);
+                        st1a_face_eyes_set_190ec(wp, face, 0xC);
                         break;
                     case 0x122:
-                        func_801190EC(wp, face, 6);
+                        st1a_face_eyes_set_190ec(wp, face, 6);
                         break;
                     case 0x12C:
                         wp->anim_AC   = 5;
@@ -4604,19 +4604,19 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
             {
                 if (scene->value_10 == 0x140)
                 {
-                    func_801190C4(wp, face, 4);
-                    func_801190EC(wp, face, 0xD);
+                    st1a_face_mouth_set_190c4(wp, face, 4);
+                    st1a_face_eyes_set_190ec(wp, face, 0xD);
                 }
                 else if (scene->value_10 == 0x168)
                 {
-                    func_801190EC(wp, face, 7);
+                    st1a_face_eyes_set_190ec(wp, face, 7);
                 }
             }
             else if (scene->u_8.byte[1] == 0x12 && scene->value_10 == 1)
             {
                 wp->rotation.y = 0x100;
-                func_801190C4(wp, face, 4);
-                func_801190EC(wp, face, 4);
+                st1a_face_mouth_set_190c4(wp, face, 4);
+                st1a_face_eyes_set_190ec(wp, face, 4);
                 wp->anim_AC   = 4;
                 face->value_2 = 0;
                 wp->routine_1++;
@@ -4628,21 +4628,21 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0x1E:
-                        func_801190EC(wp, face, 0xD);
+                        st1a_face_eyes_set_190ec(wp, face, 0xD);
                         break;
                     case 0x78:
                         wp->anim_AC   = 6;
                         face->value_2 = 0;
                         break;
                     case 0xDC:
-                        func_801190EC(wp, face, 4);
+                        st1a_face_eyes_set_190ec(wp, face, 4);
                         break;
                 }
             }
             else if (scene->u_8.byte[1] == 0x14 && scene->value_10 == 1)
             {
-                func_801190C4(wp, face, 1);
-                func_801190EC(wp, face, 1);
+                st1a_face_mouth_set_190c4(wp, face, 1);
+                st1a_face_eyes_set_190ec(wp, face, 1);
                 wp->routine_1++;
             }
             break;
@@ -4652,42 +4652,42 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0x14:
-                        func_801190C4(wp, face, 4);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 4);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x87:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x9F:
-                        func_801190C4(wp, face, 4);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 4);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0xFE:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x116:
-                        func_801190C4(wp, face, 4);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 4);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x1A4:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x1A9:
-                        func_801190C4(wp, face, 7);
+                        st1a_face_mouth_set_190c4(wp, face, 7);
                         wp->anim_AC   = 7;
                         face->value_2 = 0;
                         break;
                     case 0x1AE:
-                        func_801190EC(wp, face, 0xD);
+                        st1a_face_eyes_set_190ec(wp, face, 0xD);
                         break;
                     case 0x217:
-                        func_801190EC(wp, face, 4);
+                        st1a_face_eyes_set_190ec(wp, face, 4);
                         break;
                     case 0x230:
-                        func_801190EC(wp, face, 0xD);
+                        st1a_face_eyes_set_190ec(wp, face, 0xD);
                         break;
                 }
             }
@@ -4696,8 +4696,8 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 wp->rotation.y = 0x400;
                 wp->anim_AC    = 4;
                 face->value_2  = 0;
-                func_801190C4(wp, face, 4);
-                func_801190EC(wp, face, 8);
+                st1a_face_mouth_set_190c4(wp, face, 4);
+                st1a_face_eyes_set_190ec(wp, face, 8);
                 wp->routine_1++;
             }
             break;
@@ -4707,25 +4707,25 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0xA:
-                        func_801190EC(wp, face, 0xE);
+                        st1a_face_eyes_set_190ec(wp, face, 0xE);
                         break;
                     case 0x28:
-                        func_801190EC(wp, face, 8);
+                        st1a_face_eyes_set_190ec(wp, face, 8);
                         break;
                     case 0x3C:
-                        func_801190EC(wp, face, 0xE);
+                        st1a_face_eyes_set_190ec(wp, face, 0xE);
                         break;
                     case 0x69:
-                        func_801190EC(wp, face, 8);
+                        st1a_face_eyes_set_190ec(wp, face, 8);
                         break;
                     case 0x78:
-                        func_801190EC(wp, face, 0xE);
+                        st1a_face_eyes_set_190ec(wp, face, 0xE);
                         break;
                     case 0xBE:
-                        func_801190EC(wp, face, 8);
+                        st1a_face_eyes_set_190ec(wp, face, 8);
                         break;
                     case 0xC8:
-                        func_801190EC(wp, face, 0xE);
+                        st1a_face_eyes_set_190ec(wp, face, 0xE);
                         break;
                 }
             }
@@ -4734,8 +4734,8 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 wp->rotation.y = 0;
                 wp->anim_AC    = 8;
                 face->value_2  = 0;
-                func_801190C4(wp, face, 1);
-                func_801190EC(wp, face, 1);
+                st1a_face_mouth_set_190c4(wp, face, 1);
+                st1a_face_eyes_set_190ec(wp, face, 1);
                 wp->routine_1++;
             }
             break;
@@ -4761,51 +4761,51 @@ void func_80118638(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
                 switch (scene->value_10)
                 {
                     case 0x1E:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x3C:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x5A:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0xDC:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0xFA:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x190:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                     case 0x19A:
-                        func_801190C4(wp, face, 0xA);
-                        func_801190EC(wp, face, 0xA);
+                        st1a_face_mouth_set_190c4(wp, face, 0xA);
+                        st1a_face_eyes_set_190ec(wp, face, 0xA);
                         break;
                     case 0x1D6:
-                        func_801190C4(wp, face, 1);
-                        func_801190EC(wp, face, 1);
+                        st1a_face_mouth_set_190c4(wp, face, 1);
+                        st1a_face_eyes_set_190ec(wp, face, 1);
                         break;
                 }
             }
             else if (scene->u_8.byte[1] == 0x1F && scene->value_10 == 0xA)
             {
-                func_801190C4(wp, face, 0xA);
-                func_801190EC(wp, face, 0xA);
+                st1a_face_mouth_set_190c4(wp, face, 0xA);
+                st1a_face_eyes_set_190ec(wp, face, 0xA);
                 wp->routine_1++;
             }
             break;
         case 15:
             if (scene->u_8.byte[1] == 0x1F && scene->value_10 == 0x14)
             {
-                func_801190C4(wp, face, 1);
-                func_801190EC(wp, face, 1);
+                st1a_face_mouth_set_190c4(wp, face, 1);
+                st1a_face_eyes_set_190ec(wp, face, 1);
             }
             if (wp->value_A4 == 0x27)
             {
@@ -4832,7 +4832,7 @@ void func_801190BC(void)
 {
 }
 
-void func_801190C4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
+void st1a_face_mouth_set_190c4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
@@ -4840,7 +4840,7 @@ void func_801190C4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
     face->mouth_4 = D_80132D38[index];
 }
 
-void func_801190EC(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
+void st1a_face_eyes_set_190ec(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
@@ -4848,7 +4848,7 @@ void func_801190EC(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
     face->eyes_8   = D_80132D64[index];
 }
 
-void func_80119114(ST1A_OBJ *wp, ST1A_FACE *face)
+void st1a_face_update_19114(ST1A_OBJ *wp, ST1A_FACE *face)
 {
     if (face->mouth_4[face->index_E + 1] != 0x7E)
     {
@@ -4886,12 +4886,12 @@ void func_80119114(ST1A_OBJ *wp, ST1A_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_8011925C(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_move(ST1A_OBJ *wp)
 {
     ST1A_HIT *hit;
 
     hit = &wp->hit_440;
-    D_80132DA0[wp->routine_0](wp);
+    st1a_w5a4_13_02_tbl[wp->routine_0](wp);
     if (wp->value_4BA < 2)
     {
         if (Player_work.value_6E <= 0)
@@ -4912,7 +4912,7 @@ void func_8011925C(ST1A_OBJ *wp)
     hit->value_18 = 0;
 }
 
-void func_80119320(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_init(ST1A_OBJ *wp)
 {
     ST1A_BOSS *bp;
     sint32 i;
@@ -5005,10 +5005,10 @@ void func_80119320(ST1A_OBJ *wp)
     *(uint16 *)&wp->routine_2                  = 0;
     EM_Char_Set(wp, 0, 0);
     Gauge_open(wp, 0, 0, 0x81, 0x805058);
-    func_80119714(wp);
+    st1a_w5a4_13_02_main(wp);
 }
 
-void func_80119714(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_main(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     sint32 i;
@@ -5028,9 +5028,9 @@ void func_80119714(ST1A_OBJ *wp)
     wp->u_E.b.byte_F &= 0x11;
     if (bp->hit_0.flags_0.half & 4)
     {
-        func_8011C260(wp);
+        st1a_w5a4_13_02_damage(wp);
     }
-    D_80132DAC[wp->routine_1](wp);
+    st1a_w5a4_13_02_action_tbl[wp->routine_1](wp);
     wp->value_78 = D_80132DE4[bp->value_53];
     if (wp->value_78 != 0)
     {
@@ -5133,12 +5133,12 @@ void func_80119714(ST1A_OBJ *wp)
     }
 }
 
-void func_80119AF8(STAGE_OBJ *wp)
+void st1a_w5a4_13_02_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }
 
-void func_80119B18(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_0(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     ST1A_FLASH *fp;
@@ -5187,7 +5187,7 @@ void func_80119B18(ST1A_OBJ *wp)
     }
 }
 
-void func_80119CA0(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_1(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
 
@@ -5279,7 +5279,7 @@ void func_80119CA0(ST1A_OBJ *wp)
     }
 }
 
-void func_8011A080(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_2(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     sint32 i;
@@ -5373,7 +5373,7 @@ void func_8011A080(ST1A_OBJ *wp)
     }
 }
 
-void func_8011A488(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
 
@@ -5483,7 +5483,7 @@ void func_8011A488(ST1A_OBJ *wp)
     }
 }
 
-void func_8011A8A8(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_4(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     STCOM_EFFECT *fx;
@@ -5669,7 +5669,7 @@ void func_8011A8A8(ST1A_OBJ *wp)
     }
 }
 
-void func_8011B000(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_5(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     STCOM_EFFECT *fx;
@@ -5778,7 +5778,7 @@ void func_8011B000(ST1A_OBJ *wp)
     }
 }
 
-void func_8011B4B4(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
 
@@ -5967,7 +5967,7 @@ void func_8011B4B4(ST1A_OBJ *wp)
     }
 }
 
-void func_8011BA74(ST1A_OBJ *wp)
+void st1a_w5a4_13_02_action_7(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     ST1A_FLASH *fp;
@@ -6207,7 +6207,7 @@ sint32 func_8011C080(ST1A_OBJ *wp)
     return 1;
 }
 
-sint32 func_8011C260(ST1A_OBJ *wp)
+sint32 st1a_w5a4_13_02_damage(ST1A_OBJ *wp)
 {
     ST1A_DAMAGE *dm;
     sint32 damage;
@@ -6297,13 +6297,13 @@ sint32 func_8011C260(ST1A_OBJ *wp)
     return 1;
 }
 
-void func_8011C5C4(STAGE_OBJ *wp)
+void st1a_w5a4_16_00_move(STAGE_OBJ *wp)
 {
-    D_80132EE4[wp->routine_0](wp);
+    st1a_w5a4_16_00_tbl[wp->routine_0](wp);
     Model_Shadow_Trans(wp, 0x100, 0x200, 0);
 }
 
-void func_8011C620(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_init(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
 
@@ -6355,14 +6355,14 @@ void func_8011C620(ST1A_OBJ *wp)
     }
 }
 
-void func_8011C790(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_main(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
 
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
-    func_8011ED6C(wp);
-    D_80132EF0[wp->routine_1](wp);
+    st1a_w5a4_16_00_damage(wp);
+    st1a_w5a4_16_00_action_tbl[wp->routine_1](wp);
     bp = (ST1A_BLOCK *)&wp->hit_440;
     if (wp->value_4D8 > 0)
     {
@@ -6373,10 +6373,10 @@ void func_8011C790(ST1A_OBJ *wp)
     {
         EM_Char_Move(wp);
     }
-    func_8011EAFC(wp, bp->value_9C);
+    st1a_w5a4_16_00_atari_set(wp, bp->value_9C);
 }
 
-void func_8011C870(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_defeat(ST1A_OBJ *wp)
 {
     ST1A_BLOCK *bp;
     ST1A_FLASH *fp;
@@ -6457,7 +6457,7 @@ void func_8011C870(ST1A_OBJ *wp)
     }
 }
 
-void func_8011CAB4(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_0(ST1A_OBJ *wp)
 {
     STAGE_10C *slot;
 
@@ -6493,7 +6493,7 @@ void func_8011CAB4(ST1A_OBJ *wp)
     }
 }
 
-void func_8011CB80(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_1(ST1A_OBJ *wp)
 {
     ST1A_PICK *pick;
     uint32 r;
@@ -6641,7 +6641,7 @@ void func_8011CB80(ST1A_OBJ *wp)
     }
 }
 
-void func_8011CE4C(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_2(ST1A_OBJ *wp)
 {
     ST1A_AIM *aim;
     STCOM_EFFECT *fx;
@@ -6772,7 +6772,7 @@ void func_8011CE4C(ST1A_OBJ *wp)
     }
 }
 
-void func_8011D240(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
 {
     ST1A_AIM *aim;
     ST1A_10C *slot;
@@ -6973,7 +6973,7 @@ void func_8011D240(ST1A_OBJ *wp)
     }
 }
 
-void func_8011DA38(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_4(ST1A_OBJ *wp)
 {
     ST1A_AIM *aim;
     ST1A_DEBRIS *shot;
@@ -7069,7 +7069,7 @@ void func_8011DA38(ST1A_OBJ *wp)
     }
 }
 
-void func_8011DCD8(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_5(ST1A_OBJ *wp)
 {
     ST1A_AIM *aim;
     ST1A_SIGHT *sight;
@@ -7144,7 +7144,7 @@ void func_8011DCD8(ST1A_OBJ *wp)
     }
 }
 
-void func_8011DE9C(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
 {
     ST1A_AIM *aim;
     STCOM_EFFECT *fx;
@@ -7483,7 +7483,7 @@ void func_8011DE9C(ST1A_OBJ *wp)
     }
 }
 
-void func_8011E9D0(STAGE_OBJ *wp)
+void st1a_w5a4_16_00_action_7(STAGE_OBJ *wp)
 {
     wp->routine_0 = 2;
     wp->routine_1 = 0;
@@ -7540,7 +7540,7 @@ sint32 func_8011EAC0(STCOM_SVECTOR *pos)
     return pos->x * pos->x + (pos->z - 0x400) * (pos->z - 0x400) <= 0xC5C0F;
 }
 
-void func_8011EAFC(ST1A_OBJ *wp, sint32 arg)
+void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg)
 {
     ST1A_HITS *hits;
     STCOM_SVECTOR v;
@@ -7569,7 +7569,7 @@ void func_8011EAFC(ST1A_OBJ *wp, sint32 arg)
     }
 }
 
-void func_8011ED6C(ST1A_OBJ *wp)
+void st1a_w5a4_16_00_damage(ST1A_OBJ *wp)
 {
     ST1A_HITS *hits;
     sint32 damage;
@@ -7840,7 +7840,7 @@ STAGE_OBJ *func_8011F27C(void)
     return NULL;
 }
 
-void func_8011F3E0(ST1A_OBJ *wp)
+void st1a_w5a4_16_01_move(ST1A_OBJ *wp)
 {
     switch (wp->routine_0)
     {

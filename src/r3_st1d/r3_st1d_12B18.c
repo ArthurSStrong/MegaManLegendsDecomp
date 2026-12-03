@@ -139,7 +139,7 @@ void func_80112ED0(ST1D_VIEW *wp)
     }
 }
 
-void func_80112F64(STAGE_EV *wp)
+void st1d_eve21_move(STAGE_EV *wp)
 {
     STAGE_EV *ev;
     sint32 i;

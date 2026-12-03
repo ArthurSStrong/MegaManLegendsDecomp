@@ -399,3 +399,4 @@ st09_crate_break = 0x80118DC0; // type:func
 st09_crate_damage = 0x80118FC0; // type:func
 st09_crate_tbl = 0x8011E4D8;
 st09_crate_action_tbl = 0x8011E4E4;
+st09_eve21_move = 0x8011A440; // type:func

@@ -164,7 +164,7 @@ sint32 func_8010ED60(void)
     return 1;
 }
 
-void func_8010ED68(STAGE_EV *wp)
+void st0e_eve21_move(STAGE_EV *wp)
 {
     STAGE_EV *ev;
     sint32 i;

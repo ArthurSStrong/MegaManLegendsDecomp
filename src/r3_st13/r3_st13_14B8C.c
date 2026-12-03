@@ -173,7 +173,7 @@ void func_801150F4(STAGE_EV *wp)
     }
 }
 
-void func_80115268(STAGE_EV *wp)
+void st13_eve21_move(STAGE_EV *wp)
 {
     STAGE_EV *ev;
     sint32 i;

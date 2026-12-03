@@ -684,7 +684,7 @@ void st09_gunner_base_close(ST09_VIEW *wp);
 sint32 st09_gunner_base_damage(ST09_VIEW *wp);
 void st09_gunner_base_main(ST09_VIEW *wp);
 // Open_WORK_50_index is declared in stage_common/stage.h.
-void func_8011A440(STAGE_EV *wp);
+void st09_eve21_move(STAGE_EV *wp);
 void st09_gunner_stand(ST09_VIEW *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);

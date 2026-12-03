@@ -8,14 +8,14 @@
 #include "stage_common/gte.h"
 
 // A 0x5A4-byte slot's hit state at +0x440: flags (bit 9 set while the player is down), and a
-// word at +0x18 cleared every frame (func_8011925C).
+// word at +0x18 cleared every frame (st1a_w5a4_13_02_move).
 typedef struct
 {
     union
     {
         sint32 word;
         uint16 half;
-        uint16 h[2];      // h[1]: a random number each frame (func_80119714)
+        uint16 h[2];      // h[1]: a random number each frame (st1a_w5a4_13_02_main)
     } flags_0;            // 00
     sint16 value_4;       // 04
     sint16 value_6;       // 06
@@ -26,7 +26,7 @@ typedef struct
     sint32 value_18;      // 18
 } ST1A_HIT;
 
-// STAGE_FACE with a flag at +0x12 that turns the shadow on (func_8011146C's objects).
+// STAGE_FACE with a flag at +0x12 that turns the shadow on (st1a_em58_move's objects).
 typedef struct
 {
     sint16 timer_0;  // 0
@@ -358,7 +358,7 @@ typedef struct
 {
     ST1A_HIT hit_0;              // 00
     uint8 reserved1C[0x1C];      // 1C
-    STCOM_SVECTOR target_38;     // 38: where the jump lands (func_8011B000)
+    STCOM_SVECTOR target_38;     // 38: where the jump lands (st1a_w5a4_13_02_action_5)
     STCOM_FIXED_VECTOR fixed_40; // 40
     sint16 value_50;             // 50
     sint8 value_52;              // 52
@@ -385,11 +385,11 @@ typedef struct
 typedef void (*ST1A_SCENE_FUNC)(STAGE_OBJ *wp, void *scene, void *face);
 
 typedef void (*ST1A_OBJ_FUNC)(ST1A_OBJ *wp);
-void func_8011EAFC(ST1A_OBJ *wp, sint32 arg);
+void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg);
 void func_80033500(void *wp);
 void func_800177CC(void *start, void *end);
-void func_8011ED6C(ST1A_OBJ *wp);
-extern ST1A_OBJ_FUNC D_80132EF0[];
+void st1a_w5a4_16_00_damage(ST1A_OBJ *wp);
+extern ST1A_OBJ_FUNC st1a_w5a4_16_00_action_tbl[];
 
 typedef void (*ST1A_10C_FUNC)(ST1A_10C *wp);
 
@@ -449,7 +449,7 @@ void func_801226D0(STAGE_OBJ *wp);
 
 void func_80127F00(STAGE_ROOM *wp);
 
-void func_8011E9D0(STAGE_OBJ *wp);
+void st1a_w5a4_16_00_action_7(STAGE_OBJ *wp);
 
 void func_801058F8(void);
 
@@ -461,7 +461,7 @@ void st1a_spark_thrower_close(STAGE_OBJ *wp);
 
 void func_8011801C(STAGE_OBJ *wp);
 
-void func_80119AF8(STAGE_OBJ *wp);
+void st1a_w5a4_13_02_close(STAGE_OBJ *wp);
 
 void func_8012367C(STAGE_OBJ *wp);
 
@@ -514,14 +514,14 @@ void st1a_spark_thrower_knock_back(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st1a_spark_shot_tbl[];
 void st1a_spark_shot_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801330DC[];
-void func_80120FEC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_shl30_tbl[];
+void st1a_shl30_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8013310C[];
-void func_8012192C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_shl32_tbl[];
+void st1a_shl32_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80133134[];
-void func_8012222C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_shl33_tbl[];
+void st1a_shl33_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801335DC[];
 void func_80126514(STAGE_OBJ *wp);
@@ -612,8 +612,8 @@ void func_8010182C(STAGE_ROOM *wp);
 
 void func_80117AB4(STAGE_OBJ *wp, void *face); // face is unused but passed
 
-extern STAGE_OBJ_FUNC D_80132EE4[];
-void func_8011C5C4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_w5a4_16_00_tbl[];
+void st1a_w5a4_16_00_move(STAGE_OBJ *wp);
 
 void func_80129BD8(STAGE_FX *wp);
 void func_80129B7C(STAGE_OBJ *wp);
@@ -764,7 +764,7 @@ extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
 extern uint8 D_80131F45[];
 extern uint16 D_80131F54[];
 extern uint8 D_80131F74[];
-extern STCOM_SVECTOR D_80132130[]; // func_80111D88's spawn offsets, by wp->u_C.b.byte_C
+extern STCOM_SVECTOR D_80132130[]; // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
 extern sint8 *D_80132164[];
 extern uint8 D_80132AE0[];
 extern uint8 D_80132EBC[];
@@ -829,7 +829,7 @@ extern sint32 D_80164008[];
 void st1a_room_reset(void);
 
 extern ST1A_OBJ_FUNC D_80133170[];
-void func_80123154(ST1A_OBJ *wp);
+void st1a_shl34_move(ST1A_OBJ *wp);
 
 void func_801022DC(void *wp, sint32 arg);
 
@@ -852,8 +852,8 @@ extern sint8 *D_8012FF0C[];
 extern sint8 *D_8012FF50[];
 extern sint8 *D_801314EC[];
 extern sint8 *D_8013154C[];
-extern STAGE_PART_FUNC D_80132C18[];
-extern STAGE_PART_FUNC D_80132C28[];
+extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_0_tbl[];
+extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_tbl[];
 
 extern STAGE_PART_FUNC D_801336C0[];
 
@@ -863,7 +863,7 @@ void func_80106F38(sint32 index);
 void func_80106FBC(sint32 index);
 void func_80106FF4(sint32 index);
 
-extern ST1A_SCENE_FUNC *D_80132370[];
+extern ST1A_SCENE_FUNC *st1a_w5a4_05_07_variant_tbl[];
 
 void st1a_spark_thrower_chase_set(ST1A_OBJ *wp);
 
@@ -946,7 +946,7 @@ void func_801262EC(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot);
 extern ST1A_50_FUNC D_801335C0[];
 void func_80126224(ST1A_50 *wp);
 void func_8012800C(STAGE_FX *wp);
-void func_8012C2EC(STAGE_EV *wp);
+void st1a_eve21_move(STAGE_EV *wp);
 
 void func_80122C5C(STAGE_OBJ *wp);
 
@@ -966,7 +966,7 @@ typedef union
     } b;
 } ST1A_TALK;
 
-void func_80115A90(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk);
+void st1a_w5a4_0b_0b_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk);
 
 void st1a_face_mouth_set_157d8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_eyes_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
@@ -1589,16 +1589,16 @@ typedef struct
 
 typedef void (*ST1A_NPC_FUNC)(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 
-extern ST1A_NPC_FUNC D_80131DC8[];
+extern ST1A_NPC_FUNC st1a_em30_variant_tbl[];
 extern sint32 D_80131DFC[];
 
-extern STAGE_PART_FUNC D_80132C20[];
+extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_1_tbl[];
 void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
 void func_8012806C(ST1A_50 *wp);
 
-// Sets a face's mouth and eye scripts as one statement (the do-while changes func_80118270's
-// register allocation; found by the permuter).
+// Sets a face's mouth and eye scripts as one statement (the do-while changes
+// st1a_w5a4_13_00_variant_1_init's register allocation; found by the permuter).
 #define ST1A_FACE_SCRIPTS(face, mouth, eyes)                                                       \
     do                                                                                             \
     {                                                                                              \
@@ -1606,7 +1606,7 @@ void func_8012806C(ST1A_50 *wp);
         st1a_face_eyes_set_17930(face, eyes);                                                      \
     } while (0)
 
-// A 0x3C0-byte slot with a talking face's scripts at +0x348 (func_8011259C).
+// A 0x3C0-byte slot with a talking face's scripts at +0x348 (st1a_em5b_move).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1692,7 +1692,7 @@ typedef struct
 
 typedef void (*ST1A_TALKER_FUNC)(ST1A_TALKER *wp, STAGE_FACE2 *face);
 
-extern ST1A_TALKER_FUNC D_801321F8[];
+extern ST1A_TALKER_FUNC st1a_em5b_tbl[];
 void st1a_face_update_11f80(ST1A_TALKER *wp, STAGE_FACE2 *face);
 
 // ST1A_10C as func_801218D0 sees it: eight 8-byte pieces from +0xCC.
@@ -2279,7 +2279,7 @@ void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot);
 
 void func_8012748C(ST1A_50 *wp);
 
-// A watching face's eye script at +0x348 (func_801125F8's objects): its first halfword is
+// A watching face's eye script at +0x348 (st1a_em5d_move's objects): its first halfword is
 // cleared with the mode, the second is the animation speed.
 typedef struct
 {
@@ -2382,10 +2382,10 @@ typedef struct
 
 typedef void (*ST1A_EYES_FUNC)(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face);
 
-extern ST1A_EYES_FUNC D_80132200[];
-extern ST1A_EYES_FUNC D_80132208[];
+extern ST1A_EYES_FUNC st1a_em5d_tbl[];
+extern ST1A_EYES_FUNC st1a_em5d_pose_tbl[];
 
-void func_80112818(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face);
+void st1a_em5d_main(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face);
 
 extern ST1A_TALKER_FUNC D_801321D0[]; // by scene: the talker's script step, or NULL
 
@@ -2479,17 +2479,18 @@ typedef struct
 
 typedef void (*ST1A_TALKER3_FUNC)(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face);
 
-extern ST1A_TALKER3_FUNC D_80131F80[];
+extern ST1A_TALKER3_FUNC st1a_em58_tbl[];
 
-extern STAGE_PART_FUNC D_80132BD4[]; // by scene: the step of func_80118138's object, or NULL
+// by scene: the step of st1a_w5a4_13_00_variant_0_main's object, or NULL
+extern STAGE_PART_FUNC D_80132BD4[];
 
-void func_80118138(STAGE_OBJ *wp, STAGE_FACE2 *face);
+void st1a_w5a4_13_00_variant_0_main(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
 typedef void (*ST1A_OBJ_FACE_FUNC)(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face);
 
-extern ST1A_OBJ_FACE_FUNC D_80132C30[];
+extern ST1A_OBJ_FACE_FUNC st1a_w5a4_13_01_tbl[];
 
-extern STAGE_OBJ_FUNC D_80132DA0[];
+extern STAGE_OBJ_FUNC st1a_w5a4_13_02_tbl[];
 
 void func_801273A0(ST1A_50 *wp);
 
@@ -3017,11 +3018,11 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
 void st1a_spark_thrower_knock_fly(ST1A_STCOM27_WORK *wp);
 
-extern ST1A_OBJ_FACE_FUNC D_801326D8[];
-void func_80114CB8(ST1A_OBJ *wp);
+extern ST1A_OBJ_FACE_FUNC st1a_w5a4_09_0b_tbl[];
+void st1a_w5a4_09_0b_move(ST1A_OBJ *wp);
 
-extern ST1A_OBJ_FACE_FUNC D_80132870[];
-void func_80115970(ST1A_OBJ *wp);
+extern ST1A_OBJ_FACE_FUNC st1a_w5a4_0b_0b_tbl[];
+void st1a_w5a4_0b_0b_move(ST1A_OBJ *wp);
 
 typedef struct ST1A_VIEW_H ST1A_VIEW_H;
 
@@ -4105,7 +4106,7 @@ typedef struct
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, void *box, sint32 dy, sint32 kind);
 
 // A 0x10C-byte slot of kind 0x33 as the boss spawns it, with a halfword size at +0x2C
-// (func_80119B18).
+// (st1a_w5a4_13_02_action_0).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -4171,7 +4172,8 @@ typedef struct
     uint8 count_7D;        // 4BD: how many times in a row
 } ST1A_AI;
 
-// The 0x10C-byte slot the aiming boss spawns (func_8011DCD8): it follows a target position.
+// The 0x10C-byte slot the aiming boss spawns (st1a_w5a4_16_00_action_5): it follows a target
+// position.
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -4187,7 +4189,7 @@ typedef struct
     uint8 reservedD8[0x34]; // D8
 } ST1A_SIGHT;
 
-// The aiming boss's block at +0x440 of its slot (func_8011DCD8), over ST1A_HIT.
+// The aiming boss's block at +0x440 of its slot (st1a_w5a4_16_00_action_5), over ST1A_HIT.
 typedef struct
 {
     STCOM_SVECTOR target_0;    // 440: where it turns to
@@ -4197,7 +4199,7 @@ typedef struct
     sint8 value_9B;            // 4DB
     sint16 value_9C;           // 4DC
     uint8 reserved9E[6];       // 4DE
-    sint16 count_A4;           // 4E4: landings (func_8011D240)
+    sint16 count_A4;           // 4E4: landings (st1a_w5a4_16_00_action_3)
     sint16 value_A6;           // 4E6
     STCOM_SVECTOR start_A8;    // 4E8: where the jump started
     STCOM_FIXED_VECTOR dir_B0; // 4F0
@@ -4205,9 +4207,9 @@ typedef struct
     uint8 reservedC2[2];       // 502
     sint16 angle_C4;           // 504
     uint8 reservedC6[2];       // 506
-    sint16 timer_C8;           // 508: frames of the charge (func_8011CE4C)
+    sint16 timer_C8;           // 508: frames of the charge (st1a_w5a4_16_00_action_2)
     uint8 reservedCA[2];       // 50A
-    sint16 count_CC;           // 50C: frames of the breath (func_8011DE9C)
+    sint16 count_CC;           // 50C: frames of the breath (st1a_w5a4_16_00_action_6)
     uint8 reservedCE[2];       // 50E
     STCOM_EFFECT *fx_D0;       // 510: the breath's glow
     uint8 reservedD4[4];       // 514
@@ -4298,7 +4300,8 @@ typedef struct
 extern ST1A_TEX D_80138F48[];
 extern ST1A_SHARD_SET D_801393A0[];
 
-// The boss's attack picker at +0x440 of its slot (func_8011CB80): a phase and the last four moves.
+// The boss's attack picker at +0x440 of its slot (st1a_w5a4_16_00_action_1): a phase and the last
+// four moves.
 typedef struct
 {
     uint8 reserved0[0x9E]; // 440
@@ -4317,7 +4320,7 @@ sint32 func_8011EA54(STCOM_SVECTOR *pos);
 
 void func_8011F208(void);
 
-// The boss's damage block at +0x440 of its slot (func_8011C260), over ST1A_HIT.
+// The boss's damage block at +0x440 of its slot (st1a_w5a4_13_02_damage), over ST1A_HIT.
 typedef struct
 {
     uint16 flags_0;         // 440: 8 counts stagger damage; 0x800, 0x1000, 0x2000 the cries said
@@ -4343,7 +4346,8 @@ typedef struct
     sint32 value_4;  // 4
 } ST1A_HIT_REC;
 
-// The breathing boss's block at +0x440 of its slot (func_8011ED6C): its hit records and cry flags.
+// The breathing boss's block at +0x440 of its slot (st1a_w5a4_16_00_damage): its hit records and
+// cry flags.
 typedef struct
 {
     uint8 reserved0[8];     // 440
@@ -4351,14 +4355,14 @@ typedef struct
     sint16 value_98;        // 4D8
     uint8 reserved9A[0x42]; // 4DA
     uint32 cried_DC;        // 51C: the life thresholds whose cry has played
-    sint32 kind_E0;         // 520: the row of D_80133020 and D_80133040 (func_8011EAFC)
+    sint32 kind_E0;         // 520: the row of D_80133020 and D_80133040 (st1a_w5a4_16_00_atari_set)
 } ST1A_HITS;
 
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 
 void Obj_arc_vel_set(void *shot, void *target, sint32 speed, sint32 arg3, sint32 arg4);
 
-// The boss's block at +0x440 of its slot as its setup writes it (func_80119320).
+// The boss's block at +0x440 of its slot as its setup writes it (st1a_w5a4_13_02_init).
 typedef struct
 {
     uint16 flags_0;       // 440
@@ -4388,9 +4392,9 @@ typedef struct
     uint8 value_7F;       // 4BF
 } ST1A_BOSS;
 
-void func_80119714(ST1A_OBJ *wp);
+void st1a_w5a4_13_02_main(ST1A_OBJ *wp);
 
-// The boss's life thresholds for its cries (func_80119320), at D_80139738.
+// The boss's life thresholds for its cries (st1a_w5a4_13_02_init), at D_80139738.
 typedef struct
 {
     sint32 life_0[4]; // the next one is ST1A_DAMAGE's life_74
@@ -4399,7 +4403,7 @@ typedef struct
 
 extern ST1A_LIFE D_80139738;
 
-extern ST1A_OBJ_FUNC D_80132DAC[];
+extern ST1A_OBJ_FUNC st1a_w5a4_13_02_action_tbl[];
 extern sint32 D_80132DE4[];
 extern uint32 D_80132DF0[];
 
@@ -4407,7 +4411,7 @@ void Gauge_life_keep(void);
 
 sint32 func_8011C080(ST1A_OBJ *wp);
 
-sint32 func_8011C260(ST1A_OBJ *wp);
+sint32 st1a_w5a4_13_02_damage(ST1A_OBJ *wp);
 
 void func_8011BDD8(ST1A_OBJ *wp, uint8 side);
 
@@ -4454,8 +4458,8 @@ extern ST1A_UVWH D_801393C0[];
 
 #define ST1A_PL_U16(pl, offset) (*(uint16 *)((uint8 *)(pl) + (offset)))
 
-// A hit sphere of the breathing boss (D_80132F90, func_8011EAFC): its center in a part's frame,
-// its radius and the part.
+// A hit sphere of the breathing boss (D_80132F90, st1a_w5a4_16_00_atari_set): its center in a
+// part's frame, its radius and the part.
 typedef struct
 {
     sint16 x, y, z; // 0

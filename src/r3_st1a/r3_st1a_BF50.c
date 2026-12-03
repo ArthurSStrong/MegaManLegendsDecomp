@@ -2,11 +2,11 @@
 #include "st1a.h"
 
 #ifdef __wasm32__
-void func_8010C1C8(ST1A_NPC *wp, STAGE_FACE *face);
-void func_8010C254(ST1A_NPC *wp, STAGE_FACE *face);
+void st1a_em11_00_init(ST1A_NPC *wp, STAGE_FACE *face);
+void st1a_em11_00_blink(ST1A_NPC *wp, STAGE_FACE *face);
 #endif
 
-void func_8010BF50(ST1A_NPC *wp)
+void st1a_em11_00_move(ST1A_NPC *wp)
 {
     STAGE_FACE *face;
 
@@ -18,7 +18,7 @@ void func_8010BF50(ST1A_NPC *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_8010C1C8(wp, face);
+            st1a_em11_00_init(wp, face);
             break;
         case 1:
             if (Scene_work.u_8.byte[1] == 14)
@@ -52,7 +52,7 @@ void func_8010BF50(ST1A_NPC *wp)
             }
             break;
     }
-    func_8010C254(wp, face);
+    st1a_em11_00_blink(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, face->timer_0);
@@ -67,7 +67,7 @@ void func_8010BF50(ST1A_NPC *wp)
     }
 }
 
-void func_8010C1C8(ST1A_NPC *wp, STAGE_FACE *face)
+void st1a_em11_00_init(ST1A_NPC *wp, STAGE_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -84,7 +84,7 @@ void func_8010C1C8(ST1A_NPC *wp, STAGE_FACE *face)
     wp->routine_3      = 0;
 }
 
-void func_8010C254(ST1A_NPC *wp, STAGE_FACE *face)
+void st1a_em11_00_blink(ST1A_NPC *wp, STAGE_FACE *face)
 {
     if (face->value_2 == 0)
     {
@@ -98,13 +98,13 @@ void func_8010C254(ST1A_NPC *wp, STAGE_FACE *face)
     wp->u_E.b.byte_E++;
 }
 
-void func_8010C2B0(ST1A_NPC *wp)
+void st1a_em30_move(ST1A_NPC *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
-    D_80131DC8[wp->variant_3](wp, &Scene_work, &wp->face_348);
+    st1a_em30_variant_tbl[wp->variant_3](wp, &Scene_work, &wp->face_348);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, wp->face_348.timer_0);
@@ -119,7 +119,7 @@ void func_8010C2B0(ST1A_NPC *wp)
     }
 }
 
-void func_8010C3CC(ST1A_NPC *wp, STAGE_FACE *face)
+void st1a_em30_init(ST1A_NPC *wp, STAGE_FACE *face)
 {
     wp->flags_0 |= 2;
     wp->kind_2 = D_80131DDC[wp->variant_3];
@@ -137,12 +137,12 @@ void func_8010C3CC(ST1A_NPC *wp, STAGE_FACE *face)
     wp->routine_3      = 0;
 }
 
-void func_8010C484(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st1a_em30_variant_0(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {
         case 0:
-            func_8010C3CC(wp, face);
+            st1a_em30_init(wp, face);
             break;
         case 1:
             if (scene->u_8.byte[1] == 0x11 && scene->value_10 == 1)
@@ -166,15 +166,15 @@ void func_8010C484(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 }
 
 #ifdef __wasm32__
-void func_8010C8A0(ST1A_NPC *wp);
+void st1a_em30_blink(ST1A_NPC *wp);
 #endif
 
-void func_8010C530(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st1a_em30_variant_2(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {
         case 0:
-            func_8010C3CC(wp, face);
+            st1a_em30_init(wp, face);
             wp->face_FC      = 0xC;
             wp->u_C.b.byte_D = 0;
             wp->u_E.b.byte_E = 0x1E;
@@ -210,14 +210,14 @@ void func_8010C530(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
             break;
         case 5:
             wp->anim_prev_AD = 0xFF;
-            func_8010C8A0(wp);
+            st1a_em30_blink(wp);
             if (scene->u_8.byte[1] == 0x10 && scene->value_10 == 0x1E)
             {
                 wp->routine_0++;
             }
             break;
         case 6:
-            func_8010C8A0(wp);
+            st1a_em30_blink(wp);
             if (scene->u_8.byte[1] == 0x11 && scene->value_10 == 1)
             {
                 wp->routine_0++;
@@ -226,12 +226,12 @@ void func_8010C530(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
     }
 }
 
-void func_8010C688(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st1a_em30_variant_3(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {
         case 0:
-            func_8010C3CC(wp, face);
+            st1a_em30_init(wp, face);
             break;
         case 1:
             wp->anim_prev_AD = 0xFF;
@@ -262,12 +262,12 @@ void func_8010C688(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
     }
 }
 
-void func_8010C784(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st1a_em30_variant_4(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {
         case 0:
-            func_8010C3CC(wp, face);
+            st1a_em30_init(wp, face);
             break;
         case 1:
             if (scene->u_8.byte[1] == 0x1B && scene->value_10 == 0x96)
@@ -306,7 +306,7 @@ void func_8010C784(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
     }
 }
 
-void func_8010C8A0(ST1A_NPC *wp)
+void st1a_em30_blink(ST1A_NPC *wp)
 {
     if (wp->u_C.b.byte_D > 0)
     {
