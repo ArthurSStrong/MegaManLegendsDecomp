@@ -145,10 +145,10 @@ void st1d_w5a4_14_move(ST1D_VIEW *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->u_15C.h[1]          = 0x4210;
     wp->value_432           = rand();
-    D_80114A68[wp->routine_0](wp);
+    st1d_w5a4_14_tbl[wp->routine_0](wp);
 }
 
-void func_80100720(ST1D_VIEW *wp)
+void st1d_w5a4_14_init(ST1D_VIEW *wp)
 {
     STAGE_OBJ *obj;
     sint16 life;
@@ -210,7 +210,7 @@ void func_80100720(ST1D_VIEW *wp)
     wp->value_410  = 0;
 }
 
-void func_80100920(ST1D_VIEW *wp)
+void st1d_w5a4_14_main(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *child;
@@ -345,7 +345,7 @@ void func_80100920(ST1D_VIEW *wp)
     spark->hit_18[3].hit = 0;
 }
 
-void func_80100E38(STAGE_OBJ *wp)
+void st1d_w5a4_14_close(STAGE_OBJ *wp)
 {
     Close_WORK_5A4(wp);
 }

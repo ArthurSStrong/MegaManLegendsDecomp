@@ -338,3 +338,4 @@ st00_trigger_close = 0x801145D4; // type:func
 st00_trigger_kind_tbl = 0x8011CB24;
 st00_trigger_room_tbl = 0x8011CC9C;
 st00_trigger_inside_check = 0x801159F8; // type:func
+st00_eve03_close = 0x80119518; // type:func

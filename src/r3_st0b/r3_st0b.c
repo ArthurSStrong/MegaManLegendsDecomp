@@ -2475,7 +2475,7 @@ void st0b_w5a4_0c_01_close(ST0B_OBJ *wp)
     Close_EM_WORK(wp->value_450);
 }
 
-void func_801053E4(STAGE_OBJ *wp)
+void st0b_w5a4_0c_01_action_4(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -2487,7 +2487,7 @@ void func_801053E4(STAGE_OBJ *wp)
     }
 }
 
-void func_80105404(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_action_0(ST0B_OBJ *wp)
 {
     STAGE_PL_VIEW *pl;
     uint16 *flags;
@@ -2530,7 +2530,7 @@ void func_80105404(ST0B_OBJ *wp)
 void func_80106C90(ST0B_OBJ *wp);
 #endif
 
-void func_8010552C(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_action_2(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STCOM_EFFECT *ep;
@@ -2611,7 +2611,7 @@ void func_8010552C(ST0B_OBJ *wp)
     }
 }
 
-void func_80105790(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_action_1(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -2656,7 +2656,7 @@ void func_80105790(ST0B_OBJ *wp)
 void func_80106F6C(ST0B_OBJ *wp);
 #endif
 
-void func_801058E4(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STAGE_PL_VIEW *pl;

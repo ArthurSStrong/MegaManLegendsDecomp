@@ -1400,7 +1400,7 @@ void st19_boss_walk_end(ST19_OBJ *wp)
     }
 }
 
-void func_80106ADC(ST19_TURRET *wp)
+void st19_boss_shell_fire(ST19_TURRET *wp)
 {
     ST19_CTL *ctl;
     ST19_10C *shell;
@@ -1824,7 +1824,7 @@ void st19_em63_init(ST19_OBJ *wp)
     st19_em63_main(wp);
 }
 
-void func_80107898(ST19_OBJ *wp)
+void st19_em63_cmd_read(ST19_OBJ *wp)
 {
     ST19_HOME *home;
     STCOM_PL_WORK *pl;
@@ -1861,7 +1861,7 @@ void func_80107898(ST19_OBJ *wp)
                 if (func_80108CAC(pl->position, wp->position, 100, 100))
                 {
                     home->data_10 += 5;
-                    func_80107898(wp);
+                    st19_em63_cmd_read(wp);
                     return;
                 }
                 wp->anim_AC          = *home->data_10++;
@@ -1992,7 +1992,7 @@ void func_80108038(STAGE_OBJ *wp)
     wp->routine_0 = 1;
 }
 
-void func_80108044(ST19_OBJ *wp)
+void st19_em63_action_1(ST19_OBJ *wp)
 {
     sint16 temp_v0;
 
@@ -2004,7 +2004,7 @@ void func_80108044(ST19_OBJ *wp)
     }
 }
 
-void func_8010806C(ST19_OBJ *wp)
+void st19_em63_action_2(ST19_OBJ *wp)
 {
     uint16 temp_v1;
 
@@ -2020,7 +2020,7 @@ void func_8010806C(ST19_OBJ *wp)
     }
 }
 
-void func_801080C0(ST19_OBJ *wp)
+void st19_em63_action_3(ST19_OBJ *wp)
 {
     STCOM_SVECTOR target;
     STCOM_PL_WORK *pl;
@@ -2054,7 +2054,7 @@ void func_801080C0(ST19_OBJ *wp)
     }
 }
 
-void func_80108270(ST19_OBJ *wp)
+void st19_em63_action_4(ST19_OBJ *wp)
 {
     wp->position.y         = Scr_height_check(wp);
     wp->position_fixed.v.x = wp->position.x << 16;
@@ -2071,7 +2071,7 @@ void func_80108270(ST19_OBJ *wp)
     }
 }
 
-void func_80108374(ST19_OBJ *wp)
+void st19_em63_action_5(ST19_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
     sint32 turn;
@@ -2135,7 +2135,7 @@ void func_80108374(ST19_OBJ *wp)
     }
 }
 
-void func_801085A4(ST19_OBJ *wp)
+void st19_em63_action_6(ST19_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -2183,7 +2183,7 @@ void func_801085A4(ST19_OBJ *wp)
     Obj_pos_set(wp, wp->value_44.half[0], wp->value_44.half[1], 0);
 }
 
-void func_801086F0(ST19_OBJ *wp)
+void st19_em63_action_7(ST19_OBJ *wp)
 {
     sint16 turn;
 
@@ -2195,7 +2195,7 @@ void func_801086F0(ST19_OBJ *wp)
     }
 }
 
-void func_80108750(ST19_OBJ *wp)
+void st19_em63_action_8(ST19_OBJ *wp)
 {
     STCOM_SVECTOR target;
     ST19_HOME *home;

@@ -6,7 +6,7 @@ void st13_eve18_move(STAGE_OBJ *wp)
     st13_eve18_tbl[wp->routine_0](wp);
 }
 
-void func_80114BC8(STAGE_OBJ *wp)
+void st13_eve18_init(STAGE_OBJ *wp)
 {
     STAGE_OBJ *obj;
     uint32 i;
@@ -45,12 +45,12 @@ void func_80114BC8(STAGE_OBJ *wp)
     wp->routine_1 = 0;
 }
 
-void func_80114CF0(STAGE_OBJ *wp)
+void st13_eve18_main(STAGE_OBJ *wp)
 {
-    D_80118C60[wp->routine_1](wp);
+    st13_eve18_action_tbl[wp->routine_1](wp);
 }
 
-void func_80114D2C(STAGE_OBJ *wp)
+void st13_eve18_action_0(STAGE_OBJ *wp)
 {
     if ((uint16)STAGE_PL.position.y > 0xFFD7 && !(STAGE_PL_BYTE(6) & 0x40) && Sound_fade_flags == 0 && Player_control_off(&Player_work))
     {
@@ -75,7 +75,7 @@ void func_80114D2C(STAGE_OBJ *wp)
     }
 }
 
-void func_80114E98(STAGE_OBJ *wp)
+void st13_eve18_action_1(STAGE_OBJ *wp)
 {
     if (!(Moji_flag & 0x8000000))
     {
@@ -91,7 +91,7 @@ void func_80114E98(STAGE_OBJ *wp)
     }
 }
 
-void func_80114F98(STAGE_OBJ *wp)
+void st13_eve18_action_2(STAGE_OBJ *wp)
 {
     sint16 life;
     uint32 i;
@@ -113,7 +113,7 @@ void func_80114F98(STAGE_OBJ *wp)
     }
 }
 
-void func_80115060(STAGE_OBJ *wp)
+void st13_eve18_action_3(STAGE_OBJ *wp)
 {
     if (Sound_fade_flags == 0)
     {
@@ -122,7 +122,7 @@ void func_80115060(STAGE_OBJ *wp)
     }
 }
 
-void func_801150B0(STAGE_OBJ *wp)
+void st13_eve18_action_4(STAGE_OBJ *wp)
 {
     if (!(Moji_flag & 0x08000000))
     {
@@ -130,7 +130,7 @@ void func_801150B0(STAGE_OBJ *wp)
     }
 }
 
-void func_801150D4(STAGE_OBJ *wp)
+void st13_eve18_close(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }

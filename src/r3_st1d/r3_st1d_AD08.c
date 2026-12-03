@@ -9,14 +9,14 @@ void st1d_em48_move(ST1D_ARM *wp)
     wp->ctl.rand_46         = rand();
     wp->rotation.y =
         (Calc_degree2(&Obj_id_work(wp->parent_C)->position, &wp->position) + 0x800) & 0xFFF;
-    D_80114D50[wp->routine_0](wp);
+    st1d_em48_tbl[wp->routine_0](wp);
     wp->ctl.hit_18[0].hit = 0;
     wp->ctl.hit_18[1].hit = 0;
     wp->ctl.hit_18[2].hit = 0;
     wp->ctl.hit_18[3].hit = 0;
 }
 
-void func_8010ADCC(ST1D_ARM *wp)
+void st1d_em48_init(ST1D_ARM *wp)
 {
     ST1D_ARM_OWNER *owner;
     wp->rotation.x = 0;
@@ -40,7 +40,7 @@ void func_8010ADCC(ST1D_ARM *wp)
     wp->flags_E |= 2;
 }
 
-void func_8010AF10(ST1D_ARM *wp)
+void st1d_em48_main(ST1D_ARM *wp)
 {
     ST1D_ARM_CTL *ctl;
     ST1D_ARM_OWNER *parent;
@@ -157,7 +157,7 @@ void func_8010AF10(ST1D_ARM *wp)
             }
         }
     }
-    D_80114D5C[wp->routine_1](wp);
+    st1d_em48_action_tbl[wp->routine_1](wp);
     if (wp->routine_1 != 2)
     {
         EM_Char_Move2(wp);
@@ -214,12 +214,12 @@ void func_8010AF10(ST1D_ARM *wp)
     }
 }
 
-void func_8010B5B4(STAGE_OBJ *wp)
+void st1d_em48_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_8010B5D4(ST1D_ARM *wp)
+void st1d_em48_action_0(ST1D_ARM *wp)
 {
     if (!(((ST1D_ARM_OWNER *)Obj_id_work(wp->parent_C))->flags_C & 1))
     {
@@ -270,7 +270,7 @@ void func_8010B75C(STAGE_OBJ *wp)
     }
 }
 
-void func_8010B77C(ST1D_VIEW *wp)
+void st1d_em48_action_2(ST1D_VIEW *wp)
 {
     ST1D_SPARK2 *spark;
     STCOM_EFFECT *fx;
@@ -1044,10 +1044,10 @@ void st1d_em59_move(STAGE_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->scale.v.pad         = 0x4210;
-    D_80114E2C[wp->routine_0](wp);
+    st1d_em59_tbl[wp->routine_0](wp);
 }
 
-void func_8010CDE4(ST1D_VIEW *wp)
+void st1d_em59_init(ST1D_VIEW *wp)
 {
     STAGE_OBJ *child;
     STAGE_OBJ *owner;
@@ -1098,7 +1098,7 @@ void func_8010CDE4(ST1D_VIEW *wp)
     wp->routine_0       = 1;
 }
 
-void func_8010CF78(ST1D_VIEW *wp)
+void st1d_em59_main(ST1D_VIEW *wp)
 {
     STAGE_OBJ *owner;
     STAGE_OBJ *part[2];
@@ -1133,7 +1133,7 @@ void func_8010CF78(ST1D_VIEW *wp)
     }
 }
 
-void func_8010D084(STAGE_OBJ *wp)
+void st1d_em59_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

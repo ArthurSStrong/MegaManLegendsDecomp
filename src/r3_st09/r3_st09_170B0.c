@@ -67,7 +67,7 @@ void st09_eve02_move(STAGE_OBJ *wp)
     st09_eve02_tbl[wp->routine_0](wp);
 }
 
-void func_80117248(ST09_EVENT *wp)
+void st09_eve02_init(ST09_EVENT *wp)
 {
     uint32 i;
 
@@ -82,7 +82,7 @@ void func_80117248(ST09_EVENT *wp)
     wp->value_4++;
 }
 
-void func_80117300(ST09_EVENT *wp)
+void st09_eve02_main(ST09_EVENT *wp)
 {
     if (Scr_cell_get(&Player_work.position) == wp->cell_C[0])
     {
@@ -90,7 +90,7 @@ void func_80117300(ST09_EVENT *wp)
     }
 }
 
-void func_80117354(ST09_EVENT *wp)
+void st09_eve02_close(ST09_EVENT *wp)
 {
     uint32 i;
 

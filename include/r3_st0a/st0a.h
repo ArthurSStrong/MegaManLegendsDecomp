@@ -506,7 +506,7 @@ typedef struct
 
 #define ST0A_ABS(x) ((x) < 0 ? -(x) : (x))
 
-// An enemy slot (D_80116208's routines): STAGE_OBJ's layout, then its own state at +0x440.
+// An enemy slot (st0a_w5a4_01_01_tbl's routines): STAGE_OBJ's layout, then its own state at +0x440.
 // st0a_smoke_column_open's arguments for the enemy's two spark emitters (D_801161F8).
 typedef struct
 {
@@ -756,7 +756,8 @@ typedef struct
     STAGE_OBJ *owner_40;   // 368: Obj_id_work's object
 } ST0A_EN_CTL;
 
-// A 0x3C0-byte enemy (D_8011597C's routines; stcom13's STCOM13_WORK with its block at +0x328).
+// A 0x3C0-byte enemy (st0a_em00_06_action_tbl's routines; stcom13's STCOM13_WORK with its block
+// at +0x328).
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -830,7 +831,7 @@ extern STAGE_SLOT_FUNC D_80114918[];
 extern STAGE_SLOT_FUNC D_80114950[];
 extern STAGE_ROOM2_FUNC *st0a_room_script_tbl[];
 extern STAGE_OBJ_FUNC st0a_homing_shot_tbl[];
-extern STAGE_OBJ_FUNC D_8011656C[];
+extern STAGE_OBJ_FUNC st0a_shl2e_tbl[];
 extern STAGE_OBJ_FUNC st0a_smoke_column_puff_tbl[];
 extern STAGE_OBJ_FUNC D_80116594[];
 extern uint8 D_80114EE0[];
@@ -864,12 +865,12 @@ extern STAGE_ROOM2_FUNC D_801155A4[];
 extern uint8 D_801155B4[];
 extern STAGE_ROOM2_FUNC D_801158BC[];
 extern ST0A_SCENE_HIT_FUNC D_80115938[];
-extern ST0A_EN_FUNC D_80115970[];
-extern ST0A_EN_FUNC D_8011597C[];
+extern ST0A_EN_FUNC st0a_em00_06_tbl[];
+extern ST0A_EN_FUNC st0a_em00_06_action_tbl[];
 extern sint16 D_80115988[]; // the enemy's hit box
 extern ST0A_SPARK_ARGS D_801161F8[];
-extern ST0A_EM_FUNC D_80116208[];
-extern ST0A_EM_FUNC D_80116218[];
+extern ST0A_EM_FUNC st0a_w5a4_01_01_tbl[];
+extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];
 // The center the enemy circles. An incomplete array: as a complete 8-byte object GCC would treat
 // it as small data and fold its address into the copies.
 extern STCOM_SVECTOR D_80116248[];
@@ -910,9 +911,9 @@ void st0a_smoke_column_move(STAGE_OBJ *wp);
 ST0A_SPARK *st0a_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
                                    sint32 rise, uint8 flag);
 void st0a_eve0d_move(STAGE_OBJ *wp);
-void func_801043B8(ST0A_EN *wp);
-void func_801043D8(ST0A_EN *wp);
-void func_80104154(ST0A_EN *wp);
+void st0a_em00_06_close(ST0A_EN *wp);
+void st0a_em00_06_action_0(ST0A_EN *wp);
+void st0a_em00_06_main(ST0A_EN *wp);
 sint32 func_8010490C(ST0A_EN *wp);
 void Sce_slot_open_list(uint8 *);
 void st0a_room_list_open(STAGE_ROOM *wp);
@@ -958,9 +959,9 @@ void st0a_homing_shot_charge_draw(ST0A_10C *wp);
 void st0a_homing_shot_burst_draw(ST0A_10C *wp);
 
 void st0a_w5a4_01_01_move(ST0A_EM *wp);
-void func_8010BECC(ST0A_EM *wp);
-void func_8010C0A0(ST0A_EM *wp);
-void func_8010CB1C(ST0A_EM *wp);
+void st0a_w5a4_01_01_init(ST0A_EM *wp);
+void st0a_w5a4_01_01_main(ST0A_EM *wp);
+void st0a_w5a4_01_01_close(ST0A_EM *wp);
 void func_8010CBBC(ST0A_EM *wp);
 void func_8010CE0C(ST0A_EM *wp);
 void func_8010CFE8(ST0A_EM *wp);

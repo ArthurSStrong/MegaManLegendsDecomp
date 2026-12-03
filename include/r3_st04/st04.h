@@ -162,13 +162,13 @@ void func_80104B6C(STAGE_WORK *wp);
 void func_80104E08(STAGE_FX *wp);
 void st04_talker_move(STAGE_WORK *wp);
 void st04_talker_close(STAGE_FX *wp);
-void func_80106BCC(STAGE_FX *wp);
+void st04_em13_02_close(STAGE_FX *wp);
 void st04_eve15_move(STAGE_WORK *wp);
 void st04_eve16_move(STAGE_WORK *wp);
 void st04_slot_tbl_set(void);
 void func_80101B44(STAGE_ROOM *wp);
 
-void func_80109FDC(STAGE_OBJ *wp);
+void st04_eve15_init(STAGE_OBJ *wp);
 
 sint32 func_80101B24(void);
 
@@ -191,7 +191,7 @@ void Close_WORK_50(void *wp);
 
 sint32 func_80107850(ST04_ACTOR *wp);
 
-void func_80109FE8(STAGE_OBJ50 *wp);
+void st04_eve15_main(STAGE_OBJ50 *wp);
 
 sint32 func_801077E8(ST04_ACTOR *wp);
 
@@ -214,7 +214,7 @@ void Sce_script_timer_clear(void);
 extern uint8 D_8010BFD4[];
 extern STAGE_ROOM2_FUNC D_8010BFCC[];
 STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
-void func_8010A2D4(ST04_EV *wp);
+void st04_eve16_main(ST04_EV *wp);
 
 STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_room_reset(void);
@@ -353,12 +353,12 @@ void func_801016DC(STAGE_ROOM *wp);
 
 void func_8010188C(STAGE_ROOM *wp);
 
-extern ST04_ACTOR_FUNC D_8010CA4C[];
+extern ST04_ACTOR_FUNC st04_em13_02_action_tbl[];
 
-extern ST04_ROCK_FUNC D_8010CBB0[];
+extern ST04_ROCK_FUNC st04_shl2c_tbl[];
 extern uint8 D_8010CBA4[];
-void func_8010849C(ST04_ROCK *wp);
-void func_801085EC(ST04_ROCK *wp);
+void st04_shl2c_init(ST04_ROCK *wp);
+void st04_shl2c_main(ST04_ROCK *wp);
 sint32 func_80108794(ST04_ROCK *wp);
 void func_801088BC(ST04_ROCK *wp);
 
@@ -427,7 +427,7 @@ void func_8010207C(sint8 index);
 extern ST04_ACTOR_FUNC D_8010C980[];
 void func_80104CB8(ST04_ACTOR *wp);
 
-// A 0x3C0-byte enemy slot of this stage set up by func_801067A8 (its own block at +0x348).
+// A 0x3C0-byte enemy slot of this stage set up by st04_em13_02_init (its own block at +0x348).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -556,7 +556,7 @@ void func_8010754C(ST04_ACTOR *wp);
 // A scratchpad halfword this stage's villagers set before EM_World_Pos_Calc.
 #define ST04_SP_132 (*(uint16 *)0x1F800132)
 
-extern ST04_ACTOR_FUNC D_8010CA34[];
+extern ST04_ACTOR_FUNC st04_em13_02_tbl[];
 
 // The talk camera (func_80107264): ROCK_NEO's camera settings it saves, overrides and restores.
 extern uint8 D_800A395A[];
@@ -573,7 +573,7 @@ void func_80107264(ST04_ACTOR *wp);
 extern uint8 D_8010BFE8[];
 extern STAGE_ROOM2_FUNC D_8010BFD8[];
 
-// The music player (func_8010A044): volume and song by the slot's u_C.b.lo.
+// The music player (st04_eve15_close): volume and song by the slot's u_C.b.lo.
 extern uint8 D_80111D0C[];
 extern uint32 D_80111CF0[];
 extern uint16 D_800C0C26;

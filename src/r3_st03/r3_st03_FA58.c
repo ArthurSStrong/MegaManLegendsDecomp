@@ -204,7 +204,7 @@ void st03_shl0c_close(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_80110148(ST03_PROP *wp)
+void st03_shl0c_action_0(ST03_PROP *wp)
 {
     uint16 *bob;
 
@@ -247,7 +247,7 @@ void func_8011027C(void)
 {
 }
 
-void func_80110284(ST03_PROP *wp)
+void st03_shl0c_action_2(ST03_PROP *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -278,7 +278,7 @@ void func_80110284(ST03_PROP *wp)
     }
 }
 
-void func_801103F0(ST03_PROP *wp)
+void st03_shl0c_action_3(ST03_PROP *wp)
 {
     switch (wp->routine_2)
     {

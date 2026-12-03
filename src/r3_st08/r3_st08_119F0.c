@@ -55,7 +55,7 @@ void st08_eve12_move(STAGE_WORK *wp)
     st08_eve12_tbl[wp->routine_0](wp);
 }
 
-void func_80111D60(ST08_EV1C *wp)
+void st08_eve12_init(ST08_EV1C *wp)
 {
     wp->key_1C = Stage_hed_model_get(0x30100);
     if (wp->key_1C == 0)
@@ -72,7 +72,7 @@ void func_80111D60(ST08_EV1C *wp)
     wp->routine_0++;
 }
 
-void func_80111E3C(ST08_ANIM2_EV *wp)
+void st08_eve12_main(ST08_ANIM2_EV *wp)
 {
     STAGE_UV4 uv;
     STAGE_UNPACK unpack;

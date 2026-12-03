@@ -6,12 +6,12 @@ void st1d_eve1a_move(STAGE_OBJ *wp)
     st1d_eve1a_tbl[wp->routine_0](wp);
 }
 
-void func_80112B54(STAGE_OBJ *wp)
+void st1d_eve1a_init(STAGE_OBJ *wp)
 {
     D_8011558C[wp->variant_3](wp);
 }
 
-void func_80112B90(STAGE_OBJ *wp)
+void st1d_eve1a_main(STAGE_OBJ *wp)
 {
     Close_EVE_WORK(wp);
 }

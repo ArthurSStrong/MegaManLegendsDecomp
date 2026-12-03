@@ -31,7 +31,7 @@ void st0e_eve13_close(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_8010E8A0(STAGE_OBJ *wp)
+void st0e_eve13_action_0(STAGE_OBJ *wp)
 {
     sint8 i;
 
@@ -68,7 +68,7 @@ void func_8010E8A0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010EA14(STAGE_OBJ *wp)
+void st0e_eve13_action_1(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -105,7 +105,7 @@ void func_8010EA14(STAGE_OBJ *wp)
     }
 }
 
-void func_8010EB78(STAGE_OBJ *wp)
+void st0e_eve13_action_2(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {

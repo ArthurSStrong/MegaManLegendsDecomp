@@ -235,3 +235,5 @@ st0d_w5a4_05_05_move = 0x80102068; // type:func
 st0d_w5a4_06_move = 0x801029D4; // type:func
 st0d_w5a4_0e_move = 0x80103828; // type:func
 st0d_shl25_move = 0x801053C4; // type:func
+st0d_em55_init = 0x80109944; // type:func
+st0d_em55_main = 0x80109A38; // type:func

@@ -687,11 +687,11 @@ void func_80103E24(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
 
 void st0a_em00_06_move(ST0A_EN *wp)
 {
-    D_80115970[wp->routine_0](wp);
+    st0a_em00_06_tbl[wp->routine_0](wp);
     wp->ctl.hit_14 = 0;
 }
 
-void func_80104030(ST0A_EN *wp)
+void st0a_em00_06_init(ST0A_EN *wp)
 {
     sint16 life;
 
@@ -724,10 +724,10 @@ void func_80104030(ST0A_EN *wp)
     wp->life_max_B0  = life;
     wp->life_prev_B2 = life;
     EM_Char_Set(wp, 0, 0);
-    func_80104154(wp);
+    st0a_em00_06_main(wp);
 }
 
-void func_80104154(ST0A_EN *wp)
+void st0a_em00_06_main(ST0A_EN *wp)
 {
     ST0A_EN_CTL *ctl;
 
@@ -750,7 +750,7 @@ void func_80104154(ST0A_EN *wp)
     {
         func_8010490C(wp);
     }
-    D_8011597C[wp->routine_1](wp);
+    st0a_em00_06_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -790,12 +790,12 @@ void func_80104154(ST0A_EN *wp)
     }
 }
 
-void func_801043B8(ST0A_EN *wp)
+void st0a_em00_06_close(ST0A_EN *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_801043D8(ST0A_EN *wp)
+void st0a_em00_06_action_0(ST0A_EN *wp)
 {
     uint8 temp_v0;
 
@@ -807,7 +807,7 @@ void func_801043D8(ST0A_EN *wp)
     }
 }
 
-void func_801043F8(ST0A_EN *wp)
+void st0a_em00_06_action_2(ST0A_EN *wp)
 {
     ST0A_EN_CTL *ctl;
     STAGE_PL_VIEW *pl;
@@ -897,7 +897,7 @@ void func_801043F8(ST0A_EN *wp)
     }
 }
 
-void func_80104740(ST0A_EN *wp)
+void st0a_em00_06_action_1(ST0A_EN *wp)
 {
     ST0A_EN_CTL *ctl;
 

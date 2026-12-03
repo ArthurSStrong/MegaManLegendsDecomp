@@ -810,7 +810,7 @@ void st0d_em46_move(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80109944(ST0D_MARKER *wp)
+void st0d_em55_init(ST0D_MARKER *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -840,7 +840,7 @@ void func_80109944(ST0D_MARKER *wp)
     wp->routine_0++;
 }
 
-void func_80109A38(ST0D_MARKER *wp)
+void st0d_em55_main(ST0D_MARKER *wp)
 {
     if (D_800C0C2A & 0x2000)
     {

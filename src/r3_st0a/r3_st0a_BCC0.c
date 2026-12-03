@@ -56,7 +56,7 @@ void st0a_w5a4_01_01_move(ST0A_EM *wp)
     sint32 i;
 
     ext = &wp->ext;
-    D_80116208[wp->routine_0](wp);
+    st0a_w5a4_01_01_tbl[wp->routine_0](wp);
     ext->hit_C.hit_8  = 0;
     ext->hit_48.hit_8 = 0;
     ext->hit_58.hit_8 = 0;
@@ -66,7 +66,7 @@ void st0a_w5a4_01_01_move(ST0A_EM *wp)
     }
 }
 
-void func_8010BECC(ST0A_EM *wp)
+void st0a_w5a4_01_01_init(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     sint32 i;
@@ -129,10 +129,10 @@ void func_8010BECC(ST0A_EM *wp)
     wp->routine_1                 = 0;
     *(uint16 *)&wp->routine_2     = 0;
     EM_Char_Set(wp, 0, 0);
-    func_8010C0A0(wp);
+    st0a_w5a4_01_01_main(wp);
 }
 
-void func_8010C0A0(ST0A_EM *wp)
+void st0a_w5a4_01_01_main(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -184,7 +184,7 @@ void func_8010C0A0(ST0A_EM *wp)
     {
         func_8010EBE8(wp);
     }
-    D_80116218[wp->routine_1](wp);
+    st0a_w5a4_01_01_action_tbl[wp->routine_1](wp);
     y = -2;
     if (STAGE_FRAME & 1)
     {
@@ -385,7 +385,7 @@ void func_8010C0A0(ST0A_EM *wp)
     }
 }
 
-void func_8010CB1C(ST0A_EM *wp)
+void st0a_w5a4_01_01_close(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     sint32 i;
@@ -1504,5 +1504,5 @@ sint32 func_8010EF3C(ST0A_EM *wp)
 
 void func_8010F0D4(STAGE_OBJ *wp)
 {
-    func_8010CB1C(wp);
+    st0a_w5a4_01_01_close(wp);
 }

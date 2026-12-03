@@ -86,7 +86,7 @@ void st03_em24_01_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010C954(STAGE_OBJ *wp)
+void st03_em24_01_action_0(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -98,7 +98,7 @@ void func_8010C954(STAGE_OBJ *wp)
     }
 }
 
-void func_8010C974(ST03_ACTOR *wp)
+void st03_em24_01_action_1(ST03_ACTOR *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -441,7 +441,7 @@ void st03_em25_01_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010D3E4(ST03_ACTOR *wp)
+void st03_em25_01_action_0(ST03_ACTOR *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -450,7 +450,7 @@ void func_8010D3E4(ST03_ACTOR *wp)
     }
 }
 
-void func_8010D404(ST03_ACTOR *wp)
+void st03_em25_01_action_2(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     ctl = &wp->ctl;
@@ -470,7 +470,7 @@ void func_8010D404(ST03_ACTOR *wp)
     }
 }
 
-void func_8010D4C0(ST03_ACTOR *wp)
+void st03_em25_01_action_4(ST03_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST03_ACTOR_CTL *ctl;
@@ -513,7 +513,7 @@ void func_8010D4C0(ST03_ACTOR *wp)
     }
 }
 
-void func_8010D5EC(ST03_ACTOR *wp)
+void st03_em25_01_action_1(ST03_ACTOR *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -581,7 +581,7 @@ void st03_stcom37_talk_d730(ST03_OBJ *wp)
     }
 }
 
-void func_8010D7C4(ST03_ACTOR *wp)
+void st03_em25_01_action_5(ST03_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -708,7 +708,7 @@ void st03_em26_01_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010DC54(STAGE_OBJ *wp)
+void st03_em26_01_action_0(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -720,7 +720,7 @@ void func_8010DC54(STAGE_OBJ *wp)
     }
 }
 
-void func_8010DC74(ST03_ACTOR *wp)
+void st03_em26_01_action_1(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 dx;
@@ -775,7 +775,7 @@ void func_8010DC74(ST03_ACTOR *wp)
     }
 }
 
-void func_8010DE18(ST03_ACTOR *wp)
+void st03_em26_01_action_2(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 turn;

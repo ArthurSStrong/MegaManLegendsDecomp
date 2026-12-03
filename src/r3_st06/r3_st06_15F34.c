@@ -739,7 +739,7 @@ void st06_w5a4_0d_01_close(STAGE_OBJ *wp)
     Close_WORK_5A4(wp);
 }
 
-void func_801177A4(ST06_OBJ *wp)
+void st06_w5a4_0d_01_action_0(ST06_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -752,7 +752,7 @@ void func_801177A4(ST06_OBJ *wp)
     }
 }
 
-void func_801177D0(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     STCOM_PL_WORK *pl;
@@ -849,7 +849,7 @@ void func_801177D0(ST06_CRAB *wp)
     }
 }
 
-void func_80117BF0(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_2(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     STCOM_PL_WORK *pl;
@@ -908,7 +908,7 @@ void func_80117BF0(ST06_CRAB *wp)
     }
 }
 
-void func_80117DF4(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_3(ST06_CRAB *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -949,7 +949,7 @@ void func_80117DF4(ST06_CRAB *wp)
     }
 }
 
-void func_80117F4C(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_4(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     STCOM_EFFECT *fx;
@@ -1002,7 +1002,7 @@ void func_80117F4C(ST06_CRAB *wp)
     }
 }
 
-void func_801180F8(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     STCOM_PL_WORK *pl;
@@ -1084,7 +1084,7 @@ void func_801180F8(ST06_CRAB *wp)
     }
 }
 
-void func_8011837C(ST06_CRAB *wp)
+void st06_w5a4_0d_01_action_6(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     sint16 turn;

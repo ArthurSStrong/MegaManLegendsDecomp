@@ -130,7 +130,7 @@ void st00_eve03_main(STCOM02_WORK *wp)
     func_80119580(wp);
 }
 
-void func_80119518(STCOM02_WORK *wp)
+void st00_eve03_close(STCOM02_WORK *wp)
 {
     if (wp->count_C < ++wp->frame_D && st00_stcom02_step_next(wp) != 0)
     {

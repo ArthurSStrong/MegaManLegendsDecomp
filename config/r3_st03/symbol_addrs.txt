@@ -299,9 +299,9 @@ stcom37_stand = 0x8010A8F4; // type:func
 stcom37_talk = 0x8010A914; // type:func
 // func_8010D3E4 ends with its delay-slot nop at 0x8010D400, and st03_bomber_move calls that address
 // (it falls through into func_8010D404). The call goes through this alias.
-func_8010D3E4 = 0x8010D3E4; // type:func size:0x20
+st03_em25_01_action_0 = 0x8010D3E4; // type:func size:0x20
 func_8010D400 = 0x8010D400; // absolute:True
-func_8010D404 = 0x8010D404; // type:func
+st03_em25_01_action_2 = 0x8010D404; // type:func
 
 // Named after exact twins (tools/propagate_names.py).
 st03_stcom04_talk_check = 0x8010E3A8; // type:func
@@ -419,3 +419,18 @@ st03_shl15_init = 0x80112098; // type:func
 st03_shl15_main = 0x80112190; // type:func
 st03_shl15_close = 0x80112220; // type:func
 st03_shl15_action_tbl = 0x80117420;
+st03_em24_01_action_0 = 0x8010C954; // type:func
+st03_em24_01_action_1 = 0x8010C974; // type:func
+st03_em25_01_action_1 = 0x8010D5EC; // type:func
+st03_em25_01_action_4 = 0x8010D4C0; // type:func
+st03_em25_01_action_5 = 0x8010D7C4; // type:func
+st03_em26_01_action_0 = 0x8010DC54; // type:func
+st03_em26_01_action_1 = 0x8010DC74; // type:func
+st03_em26_01_action_2 = 0x8010DE18; // type:func
+st03_shl0c_action_0 = 0x80110148; // type:func
+st03_shl0c_action_2 = 0x80110284; // type:func
+st03_shl0c_action_3 = 0x801103F0; // type:func
+st03_shl15_action_0 = 0x80112240; // type:func
+st03_em09_02_init = 0x8010B6D0; // type:func
+st03_em09_02_main = 0x8010B7DC; // type:func
+st03_em09_02_close = 0x8010B858; // type:func

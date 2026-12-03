@@ -51,7 +51,7 @@ typedef struct
     uint8 limit_5C;      // 5C
 } ST1D_SPARK;
 
-// The spark block at +0x308 of the second object that throws sparks (func_8010B77C).
+// The spark block at +0x308 of the second object that throws sparks (st1d_em48_action_2).
 typedef struct
 {
     uint8 reserved00[0x38];  // 00
@@ -121,7 +121,7 @@ typedef struct
     ST1D_PANEL_SPAWN *list;
 } ST1D_PANEL_ROOM;
 
-// The control block at +0x308 of an arm (D_80114D50's routines; ST1D_SPARK2 views it too).
+// The control block at +0x308 of an arm (st1d_em48_tbl's routines; ST1D_SPARK2 views it too).
 typedef struct
 {
     STCOM_FIXED_VECTOR pos_0; // 308: pos_10 in 16.16
@@ -136,7 +136,7 @@ typedef struct
     uint8 reserved49[0x6F];   // 351
 } ST1D_ARM_CTL;
 
-// A 0x3C0-byte arm of an object (D_80114D50's routines): placed by its owner's bone matrices.
+// A 0x3C0-byte arm of an object (st1d_em48_tbl's routines): placed by its owner's bone matrices.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -442,7 +442,7 @@ extern void *D_80114858[];
 extern uint8 D_80114870[][0x28];
 extern uint8 D_80114960[][8];
 extern sint32 D_801149E0[];
-extern STAGE_SLOT_FUNC D_80114A68[];
+extern STAGE_SLOT_FUNC st1d_w5a4_14_tbl[];
 extern STAGE_SLOT_FUNC D_80114A74[];
 extern STAGE_SLOT_FUNC D_80114A94[];
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
@@ -458,8 +458,8 @@ extern STAGE_SLOT_FUNC st1d_gunner_base_tbl[];
 extern STAGE_SLOT_FUNC st1d_gunner_base_action_tbl[];
 extern uint8 D_80114C94[];
 extern sint16 st1d_gunner_base_fx_ofs_tbl[];
-extern ST1D_ARM_FUNC D_80114D50[];
-extern ST1D_ARM_FUNC D_80114D5C[];
+extern ST1D_ARM_FUNC st1d_em48_tbl[];
+extern ST1D_ARM_FUNC st1d_em48_action_tbl[];
 extern ST1D_SPARK_POINT D_80114D70[];
 extern STAGE_SLOT_FUNC st1d_shooter_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_action_tbl[];
@@ -468,7 +468,7 @@ extern ST1D_STUN_SPARK st1d_shooter_die_tbl[];
 extern uint8 D_80114DF1[];
 extern uint16 D_80114E00[];
 extern uint8 D_80114E20[];
-extern STAGE_SLOT_FUNC D_80114E2C[];
+extern STAGE_SLOT_FUNC st1d_em59_tbl[];
 extern uint8 D_80114E38[];
 extern STAGE_SLOT_FUNC st1d_stcom16_state_tbl[];
 extern STAGE_PANEL_ROOM D_80114FD0[];
@@ -495,17 +495,17 @@ extern void *D_80164008[];
 extern ST1D_POS_REC D_80114AB0[];
 
 void st1d_slot_tbl_set(void);
-void func_80100E38(STAGE_OBJ *wp);
+void st1d_w5a4_14_close(STAGE_OBJ *wp);
 void func_80100FE0(STAGE_OBJ *wp);
 void func_80111D4C(STAGE_OBJ *wp);
 void func_80111D6C(STAGE_OBJ *wp);
 void st1d_eve1a_move(STAGE_OBJ *wp);
-void func_80112B54(STAGE_OBJ *wp);
-void func_80112B90(STAGE_OBJ *wp);
-void func_8010B5B4(STAGE_OBJ *wp);
+void st1d_eve1a_init(STAGE_OBJ *wp);
+void st1d_eve1a_main(STAGE_OBJ *wp);
+void st1d_em48_close(STAGE_OBJ *wp);
 void func_8010B6BC(STAGE_OBJ *wp);
 void st1d_shooter_close(STAGE_OBJ *wp);
-void func_8010D084(STAGE_OBJ *wp);
+void st1d_em59_close(STAGE_OBJ *wp);
 void st1d_stcom16_erase(STAGE_OBJ *wp);
 void st1d_stcom16_claw(STAGE_OBJ *wp);
 void st1d_stcom16_ground_check(STCOM16_WORK *wp);

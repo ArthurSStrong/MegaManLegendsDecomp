@@ -13,7 +13,7 @@ void st05_em00_03_move(STAGE_OBJ *wp)
     st05_em00_03_tbl[wp->routine_0](wp);
 }
 
-void func_8010B8B0(ST05_OBJ *wp)
+void st05_em00_03_init(ST05_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -43,7 +43,7 @@ void func_8010B8B0(ST05_OBJ *wp)
     }
 }
 
-void func_8010B9E4(STAGE_OBJ *wp)
+void st05_em00_03_main(STAGE_OBJ *wp)
 {
     switch (wp->routine_1)
     {
@@ -74,7 +74,7 @@ void func_8010B9E4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010BAD0(STAGE_OBJ *wp)
+void st05_em00_03_close(STAGE_OBJ *wp)
 {
     switch (wp->routine_1)
     {

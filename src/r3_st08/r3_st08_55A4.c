@@ -150,7 +150,7 @@ void func_80105718(ST08_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x50, 0x200, 0);
 }
 
-void func_80105B60(STAGE_OBJ *wp)
+void st08_em08_init(STAGE_OBJ *wp)
 {
     D_80113AAC[wp->routine_1](wp);
 }
@@ -326,7 +326,7 @@ void func_801060C0(ST08_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_80106218(STAGE_OBJ *wp)
+void st08_em08_main(STAGE_OBJ *wp)
 {
     D_80113AB4[wp->routine_1](wp);
 }
@@ -457,7 +457,7 @@ void func_80106428(ST08_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x50, 0x200, 0);
 }
 
-void func_801066D8(STAGE_OBJ *wp)
+void st08_em08_close(STAGE_OBJ *wp)
 {
     D_80113AC4[wp->routine_1](wp);
 }

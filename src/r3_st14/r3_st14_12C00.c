@@ -55,7 +55,7 @@ void st14_eve17_close(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_80112DCC(STAGE_OBJ *wp)
+void st14_eve17_action_0(STAGE_OBJ *wp)
 {
     sint8 i;
 
@@ -80,7 +80,7 @@ void func_80112DCC(STAGE_OBJ *wp)
     }
 }
 
-void func_80112ECC(STAGE_OBJ *wp)
+void st14_eve17_action_1(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {

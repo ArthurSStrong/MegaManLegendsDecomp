@@ -305,7 +305,7 @@ typedef struct
     uint8 reserved354[0x6C];                // 354
 } ST0D_BOBBER;
 
-// A 0x5A4-byte work slot moved with the second controller's buttons (func_80109A38): a debug
+// A 0x5A4-byte work slot moved with the second controller's buttons (st0d_em55_main): a debug
 // marker.
 typedef struct
 {

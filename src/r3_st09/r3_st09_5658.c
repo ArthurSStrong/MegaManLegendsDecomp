@@ -24,7 +24,7 @@ void st09_em04_move(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.rand_2          = rand();
-    D_8011DEB0[wp->routine_0](wp);
+    st09_em04_tbl[wp->routine_0](wp);
     ctl = &wp->ctl;
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -59,7 +59,7 @@ void st09_em04_move(STAGE_STCOM15_WORK_348 *wp)
     ctl->hit_14 = 0;
 }
 
-void func_80105870(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_init(STAGE_STCOM15_WORK_348 *wp)
 {
     sint32 life;
 
@@ -97,7 +97,7 @@ void func_80105870(STAGE_STCOM15_WORK_348 *wp)
     wp->scale.v.pad = 0x4210;
 }
 
-void func_801059D4(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     uint8 frame;
@@ -135,7 +135,7 @@ void func_801059D4(STAGE_STCOM15_WORK_348 *wp)
         }
         ctl->flags_0 &= ~0x80;
     }
-    D_8011DEBC[wp->routine_1](wp);
+    st09_em04_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
     {
         switch (wp->routine_1)
@@ -210,7 +210,7 @@ void func_80105D20(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_80105D40(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_action_0(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -274,7 +274,7 @@ void func_80105D40(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80105F58(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_action_1(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
 
@@ -356,7 +356,7 @@ void func_80105F58(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80106238(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_action_2(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -394,7 +394,7 @@ void func_80106238(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_801063A4(STAGE_ACTOR *wp)
+void st09_em04_action_3(STAGE_ACTOR *wp)
 {
     STAGE_ACTOR_CTL *ctl;
     ctl = &wp->ctl;
@@ -416,7 +416,7 @@ void func_801063A4(STAGE_ACTOR *wp)
     }
 }
 
-void func_80106424(ST09_ACTOR *wp)
+void st09_em04_action_4(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -455,7 +455,7 @@ void func_80106424(ST09_ACTOR *wp)
     }
 }
 
-void func_80106550(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_action_5(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     STCOM_EFFECT *fx;
@@ -526,7 +526,7 @@ void func_80106550(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_801067E4(ST09_ACTOR *wp)
+void st09_em04_action_6(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     sint32 timer;
@@ -564,7 +564,7 @@ void func_801067E4(ST09_ACTOR *wp)
     }
 }
 
-void func_80106904(STAGE_STCOM15_WORK_348 *wp)
+void st09_em04_action_7(STAGE_STCOM15_WORK_348 *wp)
 {
     STAGE_STCOM15_CTL *ctl;
     sint32 hit;
@@ -613,7 +613,7 @@ void func_80106904(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80106AFC(ST09_ACTOR *wp)
+void st09_em04_action_8(ST09_ACTOR *wp)
 {
     STCOM_EFFECT *fx;
 
@@ -629,7 +629,7 @@ void func_80106AFC(ST09_ACTOR *wp)
     wp->ctl.flags_0 |= 1;
 }
 
-void func_80106B78(ST09_ACTOR *wp)
+void st09_em04_action_9(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     sint16 turn;
@@ -1163,11 +1163,11 @@ sint32 st09_gunner_base_damage(ST09_VIEW *wp)
 
 void st09_em13_01_move(ST09_STCOM13_WORK *wp)
 {
-    D_8011DF34[wp->routine_0](wp);
+    st09_em13_01_tbl[wp->routine_0](wp);
     wp->ctl.hit_14 = 0;
 }
 
-void func_80107D28(ST09_ACTOR *wp)
+void st09_em13_01_init(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     STCOM_FIXED_VECTOR fixed;
@@ -1207,10 +1207,10 @@ void func_80107D28(ST09_ACTOR *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 0x14, 0);
-    func_80107E54(wp);
+    st09_em13_01_main(wp);
 }
 
-void func_80107E54(ST09_ACTOR *wp)
+void st09_em13_01_main(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
 
@@ -1220,7 +1220,7 @@ void func_80107E54(ST09_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.value_2         = rand();
-    D_8011DF40[wp->routine_1](wp);
+    st09_em13_01_action_tbl[wp->routine_1](wp);
     ctl = &wp->ctl;
     if (ctl->flags_0 & 1)
     {
@@ -1270,12 +1270,12 @@ void func_80107E54(ST09_ACTOR *wp)
     }
 }
 
-void func_80108098(STAGE_OBJ *wp)
+void st09_em13_01_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_801080B8(ST09_ACTOR *wp)
+void st09_em13_01_action_0(ST09_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST09_ACTOR_CTL *ctl;
@@ -1364,7 +1364,7 @@ void func_801080B8(ST09_ACTOR *wp)
     }
 }
 
-void func_80108384(ST09_ACTOR *wp)
+void st09_em13_01_action_1(ST09_ACTOR *wp)
 {
     switch (wp->routine_2)
     {
@@ -1385,7 +1385,7 @@ void func_80108384(ST09_ACTOR *wp)
     }
 }
 
-void func_80108430(ST09_ACTOR *wp)
+void st09_em13_01_action_2(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
     STCOM_EFFECT *fx;

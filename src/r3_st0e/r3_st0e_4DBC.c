@@ -163,7 +163,7 @@ void func_80105228(ST0E_ACTOR *wp)
     }
 }
 
-void func_801052EC(STAGE_OBJ *wp)
+void st0e_em3e_action_0(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, wp->value_44.words.integer,
                   (sint16)wp->value_48.words.fraction);
@@ -174,7 +174,7 @@ void func_801052EC(STAGE_OBJ *wp)
     }
 }
 
-void func_80105344(ST0E_ACTOR *wp)
+void st0e_em3e_action_1(ST0E_ACTOR *wp)
 {
     if (--wp->ctl.hit.timer_E == 0)
     {
@@ -190,7 +190,7 @@ void func_80105344(ST0E_ACTOR *wp)
     }
 }
 
-void func_801053AC(STAGE_OBJ *wp)
+void st0e_em3e_action_2(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, wp->value_44.words.integer,
                   (sint16)wp->value_48.words.fraction);
@@ -237,7 +237,7 @@ void func_80105490(ST0E_ACTOR *wp)
 void func_80105580(ST0E_ACTOR *wp);
 #endif
 
-void func_801054F0(STAGE_OBJ *wp)
+void st0e_em3e_action_3(STAGE_OBJ *wp)
 {
     wp->rotation.y = (wp->rotation.y +
                       Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x60)) &
@@ -277,7 +277,7 @@ void func_80105580(ST0E_ACTOR *wp)
     }
 }
 
-void func_801055F8(ST0E_ACTOR *wp)
+void st0e_em3e_action_4(ST0E_ACTOR *wp)
 {
     STCOM_EFFECT *effect;
 

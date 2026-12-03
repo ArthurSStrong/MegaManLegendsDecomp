@@ -6,7 +6,7 @@ void st0f_em13_03_move(ST0F_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_801060F4[wp->routine_0](wp);
+    st0f_em13_03_tbl[wp->routine_0](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);

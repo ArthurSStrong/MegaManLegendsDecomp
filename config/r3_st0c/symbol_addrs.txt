@@ -281,3 +281,4 @@ st0c_entry_set = 0x80101350; // type:func
 st0c_room_list_open_f58 = 0x80100F58; // type:func
 st0c_room_list_open_fac = 0x80100FAC; // type:func
 st0c_shl2e_move = 0x8010A590; // type:func
+st0c_shl2e_tbl = 0x8010D7D0;

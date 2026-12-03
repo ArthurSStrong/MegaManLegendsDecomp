@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st06.h"
 
-void func_8011227C(ST06_ACTOR *wp)
+void st06_em24_03_action_2(ST06_ACTOR *wp)
 {
     sint16 turn;
 
@@ -28,7 +28,7 @@ void func_8011227C(ST06_ACTOR *wp)
     }
 }
 
-void func_8011232C(ST06_ACTOR *wp)
+void st06_em24_03_action_3(ST06_ACTOR *wp)
 {
     sint32 dx;
     sint32 dz;

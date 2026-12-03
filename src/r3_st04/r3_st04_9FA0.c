@@ -6,12 +6,12 @@ void st04_eve15_move(STAGE_WORK *wp)
     st04_eve15_tbl[wp->routine_0](wp);
 }
 
-void func_80109FDC(STAGE_OBJ *wp)
+void st04_eve15_init(STAGE_OBJ *wp)
 {
     wp->routine_0 = 1;
 }
 
-void func_80109FE8(STAGE_OBJ50 *wp)
+void st04_eve15_main(STAGE_OBJ50 *wp)
 {
     if (Message_event[0] != 0 && D_800987B5 < 0x10 && (wp->u_C.b.lo = D_80111CE0[D_800987B5]) != 0)
     {
@@ -21,7 +21,7 @@ void func_80109FE8(STAGE_OBJ50 *wp)
     }
 }
 
-void func_8010A044(STAGE_OBJ50 *wp)
+void st04_eve15_close(STAGE_OBJ50 *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -108,7 +108,7 @@ void st04_eve16_move(STAGE_WORK *wp)
     st04_eve16_tbl[wp->routine_0](wp);
 }
 
-void func_8010A284(ST04_EV *wp)
+void st04_eve16_init(ST04_EV *wp)
 {
     ST04_SLOT *slot;
 
@@ -118,7 +118,7 @@ void func_8010A284(ST04_EV *wp)
     wp->routine_0 = 1;
 }
 
-void func_8010A2D4(ST04_EV *wp)
+void st04_eve16_main(ST04_EV *wp)
 {
     if (wp->slot_1C->routine_2 == 0 && func_8010A484(wp->slot_1C))
     {
@@ -127,7 +127,7 @@ void func_8010A2D4(ST04_EV *wp)
     }
 }
 
-void func_8010A32C(ST04_EV *wp)
+void st04_eve16_close(ST04_EV *wp)
 {
     STCOM_PL_WORK *pl;
 

@@ -657,8 +657,8 @@ extern sint8 D_80131B00[];
 extern sint8 D_80131B01[];
 extern uint8 D_80131B04[];
 extern sint16 *D_80131B84;
-// The five lip-sync scripts D_80131B84..D_80131B94 read as one table (func_8011EC1C): an array
-// element may alias the talk-block stores, so GCC 2.7 keeps the loads in source order.
+// The five lip-sync scripts D_80131B84..D_80131B94 read as one table (st05_w5a4_09_06_action_0):
+// an array element may alias the talk-block stores, so GCC 2.7 keeps the loads in source order.
 #ifdef PORT
 #define D_80131B84_T (&D_80131B84) // native: overlay data keeps the retail layout
 #else

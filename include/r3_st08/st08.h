@@ -72,9 +72,9 @@ extern STAGE_FX_FUNC D_80114224[];
 extern STAGE_FUNC D_80114394[];
 void st08_eve0f_move(STAGE_WORK *wp);
 void st08_eve12_move(STAGE_WORK *wp);
-void func_80105B60(STAGE_OBJ *wp);
-void func_80106218(STAGE_OBJ *wp);
-void func_801066D8(STAGE_OBJ *wp);
+void st08_em08_init(STAGE_OBJ *wp);
+void st08_em08_main(STAGE_OBJ *wp);
+void st08_em08_close(STAGE_OBJ *wp);
 void st08_em4a_01_main(STAGE_OBJ *wp);
 void st08_em4a_01_close(STAGE_FX *wp);
 void st08_em4a_01_move(STAGE_OBJ *wp);
@@ -163,7 +163,7 @@ void func_80102158(STAGE_ROOM_WORK *wp);
 
 void func_80100690(STAGE_ROOM_WORK *wp);
 
-void func_801084C0(STAGE_ACTOR *wp);
+void st08_em4a_01_action_2(STAGE_ACTOR *wp);
 
 void func_80100A94(STAGE_ROOM_WORK *wp);
 void func_80100B94(STAGE_ROOM_WORK *wp);

@@ -554,7 +554,7 @@ extern STAGE_OBJ_FUNC st09_eve02_tbl[];
 extern STAGE_FX_FUNC st09_crate_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
-extern ST09_STCOM13_FUNC D_8011DF34[]; // routine_0 handlers (st09_em13_01_move)
+extern ST09_STCOM13_FUNC st09_em13_01_tbl[]; // routine_0 handlers (st09_em13_01_move)
 extern uint32 D_8011DD60;              // the objects still to be ended, one bit per slot
 extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
 extern sint32 D_8011BBB4[];
@@ -575,8 +575,8 @@ extern uint8 D_8011DE20[];
 extern sint16 st09_gunner_fx_ofs_tbl[];
 extern uint8 st09_gunner_attack_rate_tbl[];
 extern STCOM_SVECTOR D_8011DE34;
-extern STAGE_SLOT_FUNC D_8011DEB0[];
-extern STAGE_SLOT_FUNC D_8011DEBC[];
+extern STAGE_SLOT_FUNC st09_em04_tbl[];
+extern STAGE_SLOT_FUNC st09_em04_action_tbl[];
 extern uint8 D_8011DEE4[];
 extern sint16 D_8011DEF0[];
 extern sint8 D_8011DEF8[];
@@ -660,13 +660,13 @@ void func_8010071C(void);
 void func_8010074C(STAGE_ROOM *wp);
 void st09_stcom36_script_run(void);
 void st09_puncher_arm_close(STAGE_OBJ *wp);
-void func_80115BD0(STAGE_OBJ *wp);
+void st09_shl0b_close(STAGE_OBJ *wp);
 void func_801170B0(STAGE_OBJ *wp);
 void st09_eve02_move(STAGE_OBJ *wp);
 void st09_crate_move(STAGE_FX *wp);
 void st09_crate_close(STAGE_OBJ *wp);
 void func_80105D20(STAGE_OBJ *wp);
-void func_80108098(STAGE_OBJ *wp);
+void st09_em13_01_close(STAGE_OBJ *wp);
 void st09_pouncer_close(STAGE_OBJ *wp);
 void Close_WORK_5A4(void *wp);
 void st09_puncher_arm_move(ST09_PART *wp);
@@ -772,9 +772,9 @@ extern ST09_MODEL_PART *D_8011E9CC;
 
 void func_801170EC(ST09_EVENT *wp);
 void func_80117180(ST09_EVENT *wp);
-void func_80117248(ST09_EVENT *wp);
-void func_80117300(ST09_EVENT *wp);
-void func_80117354(ST09_EVENT *wp);
+void st09_eve02_init(ST09_EVENT *wp);
+void st09_eve02_main(ST09_EVENT *wp);
+void st09_eve02_close(ST09_EVENT *wp);
 
 // What the box keeps in its matrix's translation (as STCOM22_CTL): flags, a random value and
 // its hit bits (Set_Atari).
@@ -901,15 +901,16 @@ typedef struct
 
 typedef void (*ST09_SLIDER_FUNC)(ST09_SLIDER *wp);
 
-extern ST09_SLIDER_FUNC D_8011E304[];
-extern ST09_SLIDER_FUNC D_8011E310[];
+extern ST09_SLIDER_FUNC st09_shl0b_tbl[];
+extern ST09_SLIDER_FUNC st09_shl0b_action_tbl[];
 
 void st09_shl0b_move(ST09_SLIDER *wp);
-void func_801158E4(ST09_SLIDER *wp);
-void func_80115A0C(ST09_SLIDER *wp);
-void func_80115BF0(ST09_SLIDER *wp);
+void st09_shl0b_init(ST09_SLIDER *wp);
+void st09_shl0b_main(ST09_SLIDER *wp);
+void st09_shl0b_action_0(ST09_SLIDER *wp);
 
-// A talk area in map cells (position >> 9): corner x, z and its width and depth (func_801080B8).
+// A talk area in map cells (position >> 9): corner x, z and its width and depth
+// (st09_em13_01_action_0).
 typedef struct
 {
     sint8 x;
@@ -934,7 +935,7 @@ typedef struct
     uint8 track_24[0x10];    // 36C (Search_Player_Init)
     union
     {
-        STCOM_SVECTOR target; // an NPC's walk target (func_80107D28)
+        STCOM_SVECTOR target; // an NPC's walk target (st09_em13_01_init)
         sint16 timer[4];      // [1]: an enemy's frames before it bursts
     } u_34;                   // 37C
     uint8 reserved3C[0x3C];   // 384
@@ -991,21 +992,21 @@ typedef struct
 
 typedef void (*ST09_ACTOR_FUNC)(ST09_ACTOR *wp);
 
-void func_80106AFC(ST09_ACTOR *wp);
-void func_80106B78(ST09_ACTOR *wp);
+void st09_em04_action_8(ST09_ACTOR *wp);
+void st09_em04_action_9(ST09_ACTOR *wp);
 sint32 func_80106C44(ST09_ACTOR *wp);
-void func_801067E4(ST09_ACTOR *wp);
-void func_80106424(ST09_ACTOR *wp);
-void func_80107D28(ST09_ACTOR *wp);
-void func_80107E54(ST09_ACTOR *wp);
+void st09_em04_action_6(ST09_ACTOR *wp);
+void st09_em04_action_4(ST09_ACTOR *wp);
+void st09_em13_01_init(ST09_ACTOR *wp);
+void st09_em13_01_main(ST09_ACTOR *wp);
 void st09_pouncer_main(ST09_ACTOR *wp);
 sint32 Search_Player(void *track, void *wp);
 sint32 st09_pouncer_damage(ST09_ACTOR *wp);
 extern ST09_ACTOR_FUNC st09_pouncer_action_tbl[];
-extern ST09_ACTOR_FUNC D_8011DF40[];
+extern ST09_ACTOR_FUNC st09_em13_01_action_tbl[];
 extern uint8 D_8011DF4C[];
 extern uint8 D_8011DF58[];
-void func_80108384(ST09_ACTOR *wp);
+void st09_em13_01_action_1(ST09_ACTOR *wp);
 sint32 st09_pouncer_pick_move(ST09_ACTOR *wp);
 
 void st09_puncher_turn_around(STAGE_OBJ *wp);
@@ -1064,7 +1065,7 @@ extern ST09_TALK_AREA D_8011DF64;
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 extern uint32 Em_work_used;       // ROCK_NEO: allocation mask of the 0x3C0 slots
 
-void func_801080B8(ST09_ACTOR *wp);
+void st09_em13_01_action_0(ST09_ACTOR *wp);
 
 // A 0x3C0-byte slot seen through its part flags from +0xF8; value_3 is -1 while the part is
 // hidden (st09_puncher_die; r3_st00's ST00_PARTS_VIEW).

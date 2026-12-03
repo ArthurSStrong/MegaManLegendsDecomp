@@ -713,7 +713,7 @@ extern ST0E_LEVER_FUNC D_801106BC[];
 extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];
 extern ST0E_SPARK_TEX st0e_drop_tex_tbl[];
 extern ST0E_GLOW_FUNC st0e_drop_tbl[];
-extern ST0E_TEST_FUNC D_80110C78[]; // whether each box may talk (func_8010E8A0)
+extern ST0E_TEST_FUNC D_80110C78[]; // whether each box may talk (st0e_eve13_action_0)
 extern ST0E_BOX D_80110C90[];
 extern sint32 D_80110CA8[];
 extern uint8 D_80110CC0[];
@@ -768,11 +768,11 @@ void st0e_em3e_close(STAGE_OBJ *wp);
 void func_80108540(STAGE_OBJ *wp);
 void func_8010BF34(STAGE_FX *wp);
 void func_80100AE8(STAGE_ROOM *wp);
-void func_801052EC(STAGE_OBJ *wp);
+void st0e_em3e_action_0(STAGE_OBJ *wp);
 void func_801083EC(STAGE_OBJ *wp);
 void func_80105414(ST0E_ACTOR *wp);
 void func_80105490(ST0E_ACTOR *wp);
-void func_801053AC(STAGE_OBJ *wp);
+void st0e_em3e_action_2(STAGE_OBJ *wp);
 void st0e_w5a4_05_06_pose_1(STAGE_OBJ *wp);
 void st0e_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 // Open_WORK_50_index is declared in stage_common/stage.h.

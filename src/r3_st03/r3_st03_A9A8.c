@@ -478,7 +478,7 @@ void func_8010B63C(ST03_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-void func_8010B6D0(ST03_OBJ *wp)
+void st03_em09_02_init(ST03_OBJ *wp)
 {
     wp->variant_3                  = 1;
     wp->scale.words[1]             = 0x200;
@@ -506,7 +506,7 @@ void func_8010B6D0(ST03_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_8010B7DC(STAGE_OBJ *wp)
+void st03_em09_02_main(STAGE_OBJ *wp)
 {
     if (Player_work.position.z < -0x5153)
     {
@@ -518,7 +518,7 @@ void func_8010B7DC(STAGE_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010B858(ST03_ACTOR *wp)
+void st03_em09_02_close(ST03_ACTOR *wp)
 {
     if (wp->velocity.v.x != 0)
     {

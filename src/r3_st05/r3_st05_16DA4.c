@@ -3953,7 +3953,7 @@ void st05_w5a4_09_06_close(STAGE_OBJ *wp)
     Close_WORK_5A4(wp);
 }
 
-void func_8011EC1C(ST05_OBJ *wp)
+void st05_w5a4_09_06_action_0(ST05_OBJ *wp)
 {
     ST05_TALK *talk;
 
@@ -4105,7 +4105,7 @@ void func_8011EC1C(ST05_OBJ *wp)
     }
 }
 
-void func_8011EFF8(ST05_OBJ *wp)
+void st05_w5a4_09_06_action_1(ST05_OBJ *wp)
 {
     ST05_TALK *talk;
 

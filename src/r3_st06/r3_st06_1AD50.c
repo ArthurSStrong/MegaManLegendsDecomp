@@ -73,7 +73,7 @@ void st06_stcom34_move(STAGE_OBJ *wp)
     st06_eve08_tbl[wp->routine_0](wp);
 }
 
-void func_8011B00C(ST06_EVENT *wp)
+void st06_eve08_init(ST06_EVENT *wp)
 {
     ST06_SLOT50 *slot;
     ST06_SHOT *shot;
@@ -128,7 +128,7 @@ void func_8011B00C(ST06_EVENT *wp)
     wp->routine_0++;
 }
 
-void func_8011B164(ST06_EVENT *wp)
+void st06_eve08_main(ST06_EVENT *wp)
 {
     sint32 level;
 
@@ -188,7 +188,7 @@ void func_8011B164(ST06_EVENT *wp)
     }
 }
 
-void func_8011B3E0(STAGE_EVENT *wp)
+void st06_eve08_close(STAGE_EVENT *wp)
 {
     sint32 i;
 

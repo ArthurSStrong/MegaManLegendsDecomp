@@ -532,14 +532,14 @@ void st19_pl_face2_eyes_set(sint32 index);
 
 void st19_boss_walk_end(ST19_OBJ *wp);
 
-void func_80108044(ST19_OBJ *wp);
+void st19_em63_action_1(ST19_OBJ *wp);
 
 void st19_boss_wreck_wait(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_wait(ST19_OBJ *wp);
 
 void func_80108D18(ST19_OBJ *wp);
-void func_8010806C(ST19_OBJ *wp);
+void st19_em63_action_2(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_start(ST19_OBJ *wp);
 

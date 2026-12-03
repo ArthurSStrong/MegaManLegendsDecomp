@@ -365,13 +365,13 @@ void func_801026E4(void);
 void st0b_w5a4_0c_01_close(ST0B_OBJ *wp);
 void func_801070B0(ST0B_OBJ *wp);
 
-void func_801053E4(STAGE_OBJ *wp);
+void st0b_w5a4_0c_01_action_4(STAGE_OBJ *wp);
 
 void st0b_sub_close(STAGE_OBJ *wp);
 
 void st0b_em31_close(STAGE_OBJ *wp);
 
-void func_8010CEC0(STAGE_OBJ *wp);
+void st0b_em31_action_0(STAGE_OBJ *wp);
 
 void st0b_plane_close(STAGE_OBJ *wp);
 

@@ -693,7 +693,8 @@ extern uint8 D_8012526C[];
 extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
 extern uint8 D_80125384[];
 extern uint8 D_80125390[];
-extern STCOM_SVECTOR D_8012539C[]; // walk targets by value_D, the turn speed in pad (func_8011232C)
+// Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
+extern STCOM_SVECTOR D_8012539C[];
 extern STCOM_SVECTOR D_801253AC;
 extern uint32 D_801253B4[]; // squared arrival distances by value_D
 extern uint8 D_801253C4[];
@@ -722,7 +723,7 @@ typedef struct
 
 extern ST06_CUE D_801254C8[];
 extern uint8 D_801258AC[];
-extern STCOM_SVECTOR D_801258B8; // the point the crab family heads for (func_8011837C)
+extern STCOM_SVECTOR D_801258B8; // the point the crab family heads for (st06_w5a4_0d_01_action_6)
 extern sint16 D_801258C0;
 extern sint16 D_801258C2;
 extern sint16 D_801258C4;
@@ -792,7 +793,7 @@ extern sint32 D_80164008[];
 
 void st06_em2e_segment_close(ST06_BEAM *wp, sint32 arg1);
 
-void func_801177A4(ST06_OBJ *wp);
+void st06_w5a4_0d_01_action_0(ST06_OBJ *wp);
 
 void func_80115670(ST06_10C *wp);
 
@@ -1053,7 +1054,7 @@ typedef struct
     uint8 life_8;  // 08: in units of 8 or 16
     uint8 limit_9; // 09: a damage threshold (func_80118B2C)
     uint8 value_A; // 0A
-    uint8 value_B; // 0B: Map_obj_hit_damage's amount (func_801180F8)
+    uint8 value_B; // 0B: Map_obj_hit_damage's amount (st06_w5a4_0d_01_action_5)
 } ST06_KIND;
 
 extern ST06_KIND **Em_param_tbl;
@@ -1211,7 +1212,7 @@ typedef struct
     sint32 hit_7C;                     // 4BC: Scr_line_calc's result
     uint16 timer_80;                   // 4C0
     uint16 timer_82;                   // 4C2
-    STAGE_OBJ *child_84;               // 4C4: func_80117BF0
+    STAGE_OBJ *child_84;               // 4C4: st06_w5a4_0d_01_action_2
     uint16 value_88;                   // 4C8
     uint8 reserved8A[2];               // 4CA
     sint32 area_8C;                    // 4CC: Scr_cell_get's result
@@ -1670,7 +1671,7 @@ void Moji_amount_set(sint32 price);
 
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, void *arg1, sint32 arg2, sint32 arg3);
 
-// A 0x50-byte slot (Open_WORK_50) as func_8011B00C starts it.
+// A 0x50-byte slot (Open_WORK_50) as st06_eve08_init starts it.
 typedef struct
 {
     uint8 flags_0;          // 00

@@ -79,7 +79,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST10_ACTOR;
 
-// A 0x10C-byte slot (Open_SHL_WORK) of a turning model with a hit box (D_801148CC).
+// A 0x10C-byte slot (Open_SHL_WORK) of a turning model with a hit box (st10_shl2d_tbl).
 typedef struct ST10_PROP ST10_PROP;
 typedef void (*ST10_PROP_FUNC)(ST10_PROP *wp);
 
@@ -378,12 +378,12 @@ extern STAGE_OBJ_FUNC st10_talker_tbl[];
 extern uint8 D_80110074[];
 extern uint8 D_8011007C[];
 extern STAGE_ROOM2_FUNC D_80110138[];
-extern STAGE_OBJ_FUNC D_801148E0[];
+extern STAGE_OBJ_FUNC st10_shl2e_tbl[];
 extern uint8 D_80110094[];
 extern uint8 D_8011009C[][8];
 extern STAGE_SCRIPT_ENTRY D_801149C0[];
 extern STAGE_SCRIPT_ENTRY D_801100FC[];
-extern ST10_PROP_FUNC D_801148CC[];
+extern ST10_PROP_FUNC st10_shl2d_tbl[];
 extern uint8 D_8011004C[];
 extern uint8 D_801101B4[];
 extern uint8 D_80110174[];

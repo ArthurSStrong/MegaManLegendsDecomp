@@ -561,7 +561,7 @@ typedef struct
     uint8 reservedD2[0x3A];  // D2
 } ST03_PROP;
 
-// A path entry of the props that walk (func_80110284).
+// A path entry of the props that walk (st03_shl0c_action_2).
 typedef struct
 {
     STCOM_SVECTOR target; // 00: x, y, z and the speed in pad
@@ -767,12 +767,12 @@ void func_8010489C(STAGE_ROOM *wp);
 void st03_bomber_hidden(uint8 *arg0);
 void func_8010B63C(ST03_ACTOR *wp);
 void st03_em24_01_close(STAGE_OBJ *wp);
-void func_8010C954(STAGE_OBJ *wp);
+void st03_em24_01_action_0(STAGE_OBJ *wp);
 void st03_stcom37_talk_cab8(ST03_OBJ *wp);
 void st03_em25_01_close(STAGE_OBJ *wp);
 void st03_stcom37_talk_d730(ST03_OBJ *wp);
 void st03_em26_01_close(STAGE_OBJ *wp);
-void func_8010DC54(STAGE_OBJ *wp);
+void st03_em26_01_action_0(STAGE_OBJ *wp);
 void st03_stcom37_talk_e014(ST03_OBJ *wp);
 void st03_em39_01_move(STAGE_ACTOR *wp);
 sint32 st03_stcom04_talk_check(ST03_ACTOR *wp);
@@ -828,13 +828,13 @@ void func_8010CD68(ST03_ACTOR *wp);
 void st03_shl15_main(STAGE_PROP *wp);
 void st03_shl0c_main(ST03_PROP *wp);
 
-// func_8010D3E4's delay-slot nop, which falls through into func_8010D404: st03_bomber_move calls
-// this address (registry alias).
+// st03_em25_01_action_0's delay-slot nop, which falls through into st03_em25_01_action_2:
+// st03_bomber_move calls this address (registry alias).
 void func_8010A788(ST03_ACTOR *wp);
 void st03_em25_01_main(ST03_ACTOR *wp);
 void func_8010D400(ST03_ACTOR *wp);
-void func_8010D3E4(ST03_ACTOR *wp);
-void func_8010D404(ST03_ACTOR *wp);
+void st03_em25_01_action_0(ST03_ACTOR *wp);
+void st03_em25_01_action_2(ST03_ACTOR *wp);
 
 STAGE_OBJ *Obj_id_work(sint32 id); // ROCK_NEO.EXE: the spawned slot with this id (index_1)
 

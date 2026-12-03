@@ -519,7 +519,7 @@ void func_8010F9AC(STAGE_OBJ *wp);
 sint32 func_80113290(STAGE_OBJ *wp);
 void st14_w5a4_15_pose_2(STAGE_OBJ *wp);
 void func_80101024(STAGE_ROOM *wp);
-void func_8010F9F8(STAGE_OBJ *wp);
+void st14_w5a4_17_close(STAGE_OBJ *wp);
 void st14_w5a4_15_pose_0(STAGE_OBJ *wp);
 void st14_w5a4_05_06_pose_1(STAGE_OBJ *wp);
 void Sce_exit_lock_list(void *a, void *b);
@@ -557,7 +557,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
 // Obj_item_drop as func_8010C9CC calls it: without the effect (retail passes whatever a2 holds).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
-// Obj_pos_set as func_8010CDB0 calls it: without a prototype, so an int result is set in v0.
+// Obj_pos_set as st14_em4b_action_2 calls it: without a prototype, so an int result is set in v0.
 sint32 func_8002FEA4_int(void *wp, sint32 x, sint32 y, sint32 z) __asm__("Obj_pos_set");
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, sint16 *box, sint32 dy, sint32 kind);
 STAGE_OBJ *Open_WORK_5A4(void);

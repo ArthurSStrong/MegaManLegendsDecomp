@@ -48,7 +48,7 @@ void st08_em4a_01_init(ST08_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_80108180(ST08_ACTOR *wp)
+void st08_em4a_01_action_0(ST08_ACTOR *wp)
 {
     if (Player_work.target_184 == wp)
     {
@@ -88,7 +88,7 @@ void func_80108180(ST08_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801082F0(ST08_ACTOR *wp)
+void st08_em4a_01_action_1(ST08_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR cam;
     ST08_PL_WORK *pl;
@@ -138,7 +138,7 @@ void func_801082F0(ST08_ACTOR *wp)
     }
 }
 
-void func_801084C0(STAGE_ACTOR *wp)
+void st08_em4a_01_action_2(STAGE_ACTOR *wp)
 {
     if (wp->velocity.v.x != 0)
     {

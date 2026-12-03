@@ -37,7 +37,7 @@ void st14_shl23_init(ST14_PROP *wp)
     wp->routine_0++;
 }
 
-void func_80111E10(STAGE_OBJ *wp)
+void st14_shl23_main(STAGE_OBJ *wp)
 {
     if (STAGE_PL.target_184 == wp && !Sce_flag_test(0x635))
     {
@@ -48,7 +48,7 @@ void func_80111E10(STAGE_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80111E7C(ST14_PROP *wp)
+void st14_shl23_close(ST14_PROP *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -137,7 +137,7 @@ void st14_shl28_init(ST14_PROP *wp)
     wp->routine_0++;
 }
 
-void func_801121D0(ST14_PROP *wp)
+void st14_shl28_main(ST14_PROP *wp)
 {
     ST14_MODEL *model;
     STCOM_SVECTOR rot;

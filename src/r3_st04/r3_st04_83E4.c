@@ -5,14 +5,14 @@ void st04_shl2c_move(ST04_ROCK *wp)
 {
     STCOM_SVECTOR unused; // unused: reserves the frame's 8 extra bytes
 
-    D_8010CBB0[wp->routine_0](wp);
+    st04_shl2c_tbl[wp->routine_0](wp);
     wp->hit_BC[0] = 0;
     wp->pos_AC    = wp->position;
     Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, wp->hit_BC, 0x4000000, 0, 0x80);
     Model_Shadow_Trans(wp, 0x14, 0x200, 0);
 }
 
-void func_8010849C(ST04_ROCK *wp)
+void st04_shl2c_init(ST04_ROCK *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -53,7 +53,7 @@ void func_8010849C(ST04_ROCK *wp)
     wp->routine_0++;
 }
 
-void func_801085EC(ST04_ROCK *wp)
+void st04_shl2c_main(ST04_ROCK *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR unused; // unused: reserves the frame's 8 extra bytes

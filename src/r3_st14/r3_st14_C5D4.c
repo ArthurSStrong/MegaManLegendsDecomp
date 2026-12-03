@@ -148,7 +148,7 @@ void func_8010CAA4(STAGE_OBJ *wp)
     wp->anim_AC = 0;
 }
 
-void func_8010CAAC(ST14_ACTOR *wp)
+void st14_em4b_action_0(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     sint32 dir;
@@ -182,7 +182,7 @@ void func_8010CAAC(ST14_ACTOR *wp)
     }
 }
 
-void func_8010CB98(ST14_ACTOR *wp)
+void st14_em4b_action_1(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     sint32 r;
@@ -258,7 +258,7 @@ void func_8010CB98(ST14_ACTOR *wp)
     }
 }
 
-void func_8010CDB0(ST14_ACTOR *wp)
+void st14_em4b_action_2(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     sint32 angle;
@@ -420,7 +420,7 @@ void func_8010CDB0(ST14_ACTOR *wp)
     }
 }
 
-void func_8010D1E4(ST14_ACTOR *wp)
+void st14_em4b_action_3(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
 
@@ -475,7 +475,7 @@ void func_8010D1E4(ST14_ACTOR *wp)
     }
 }
 
-void func_8010D374(ST14_ACTOR *wp)
+void st14_em4b_action_4(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     STCOM_PL_WORK *pl;
@@ -552,7 +552,7 @@ void func_8010D374(ST14_ACTOR *wp)
     }
 }
 
-void func_8010D6C0(ST14_ACTOR *wp)
+void st14_em4b_action_5(ST14_ACTOR *wp)
 {
     switch (wp->routine_3)
     {
@@ -589,7 +589,7 @@ void func_8010D6C0(ST14_ACTOR *wp)
     }
 }
 
-void func_8010D7D8(ST14_VILLAGER *wp)
+void st14_em4b_action_6(ST14_VILLAGER *wp)
 {
     switch (wp->routine_3)
     {
@@ -606,7 +606,7 @@ void func_8010D7D8(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010D834(ST14_VILLAGER *wp)
+void st14_em4b_action_7(ST14_VILLAGER *wp)
 {
     switch (wp->routine_3)
     {
@@ -1409,7 +1409,7 @@ void func_8010F0F0(STAGE_OBJ *wp)
     func_8010F888(wp);
 }
 
-void func_8010F110(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_1(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     STCOM_PL_WORK *pl;
@@ -1467,7 +1467,7 @@ void func_8010F110(ST14_VILLAGER *wp)
     Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
 }
 
-void func_8010F268(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_2(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     STCOM_PL_WORK *pl;
@@ -1517,7 +1517,7 @@ void func_8010F268(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010F424(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_3(ST14_VILLAGER *wp)
 {
     if (func_8010F934(wp) == 0)
     {
@@ -1535,7 +1535,7 @@ void func_8010F424(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010F4C4(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_4(ST14_VILLAGER *wp)
 {
     if (wp->value_A7 != 0)
     {
@@ -1543,7 +1543,7 @@ void func_8010F4C4(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010F4F4(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_5(ST14_VILLAGER *wp)
 {
     STCOM_EFFECT *effect;
 
@@ -1739,7 +1739,7 @@ void func_8010F9AC(STAGE_OBJ *wp)
                      0xFFF;
 }
 
-void func_8010F9F8(STAGE_OBJ *wp)
+void st14_w5a4_17_close(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {

@@ -380,7 +380,7 @@ void func_80125D5C(STAGE_OBJ *wp)
     wp->routine_1 = 1;
 }
 
-void func_80125D68(ST05_PROP *wp)
+void st05_shl22_action_1(ST05_PROP *wp)
 {
     STCOM_SVECTOR target;
     uint8 *row;
@@ -403,7 +403,7 @@ void func_80125D68(ST05_PROP *wp)
     }
 }
 
-void func_80125E58(ST05_PROP *wp)
+void st05_shl22_action_2(ST05_PROP *wp)
 {
     STCOM_SVECTOR target;
     uint8 *row;

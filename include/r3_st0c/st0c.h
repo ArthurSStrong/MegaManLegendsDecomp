@@ -422,7 +422,7 @@ extern uint8 D_8010CBA0[][8];
 extern STAGE_ROOM_FUNC st0c_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st0c_room_script_tbl[];
 extern uint8 D_8010CB40[];
-extern STAGE_OBJ_FUNC D_8010D7D0[];
+extern STAGE_OBJ_FUNC st0c_shl2e_tbl[];
 extern STAGE_OBJ_FUNC D_8010D81C[];
 extern STAGE_OBJ_FUNC D_8010D82C[];
 extern uint8 D_8010CB48;

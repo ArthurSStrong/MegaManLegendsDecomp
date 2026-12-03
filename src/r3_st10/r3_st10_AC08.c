@@ -6,10 +6,10 @@ void st10_shl2d_move(ST10_PROP *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->position_prev       = wp->position;
     wp->rotation_prev       = wp->rotation;
-    D_801148CC[wp->routine_0](wp);
+    st10_shl2d_tbl[wp->routine_0](wp);
 }
 
-void func_8010ACA4(ST10_PROP *wp)
+void st10_shl2d_init(ST10_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
     wp->rotation.x = 0;
@@ -38,7 +38,7 @@ void func_8010ACA4(ST10_PROP *wp)
 void func_8010AE98(STAGE_OBJ *wp);
 #endif
 
-void func_8010AD74(ST10_PROP *wp)
+void st10_shl2d_main(ST10_PROP *wp)
 {
     STCOM_SVECTOR pos;
     STCOM_FIXED_VECTOR scale;
@@ -91,7 +91,7 @@ void func_8010AE98(STAGE_OBJ *wp)
 
 void st10_shl2e_move(STAGE_OBJ *wp)
 {
-    D_801148E0[wp->routine_0](wp);
+    st10_shl2e_tbl[wp->routine_0](wp);
     Solid_mover_set(wp);
 }
 

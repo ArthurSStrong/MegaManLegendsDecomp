@@ -1598,7 +1598,7 @@ void st0b_em31_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010CEC0(STAGE_OBJ *wp)
+void st0b_em31_action_0(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 

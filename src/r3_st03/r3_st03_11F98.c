@@ -69,7 +69,7 @@ void st03_shl15_close(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_80112240(STAGE_PROP *wp)
+void st03_shl15_action_0(STAGE_PROP *wp)
 {
     STCOM_PL_WORK *pl;
 

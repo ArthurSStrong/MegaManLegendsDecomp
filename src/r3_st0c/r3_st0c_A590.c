@@ -3,7 +3,7 @@
 
 void st0c_shl2e_move(STAGE_OBJ *wp)
 {
-    D_8010D7D0[wp->routine_0](wp);
+    st0c_shl2e_tbl[wp->routine_0](wp);
     Solid_mover_set(wp);
 }
 

@@ -394,3 +394,7 @@ st10_talker_talk_check = 0x80105360; // type:func
 st10_talker_box = 0x80114670;
 st10_shl2d_move = 0x8010AC08; // type:func
 st10_shl2e_move = 0x8010AF4C; // type:func
+st10_shl2d_tbl = 0x801148CC;
+st10_shl2d_init = 0x8010ACA4; // type:func
+st10_shl2d_main = 0x8010AD74; // type:func
+st10_shl2e_tbl = 0x801148E0;

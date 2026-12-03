@@ -539,11 +539,11 @@ sint32 st09_puncher_arm_damage(ST09_PART *wp)
 
 void st09_shl0b_move(ST09_SLIDER *wp)
 {
-    D_8011E304[wp->routine_0](wp);
+    st09_shl0b_tbl[wp->routine_0](wp);
     wp->hit_BC = 0;
 }
 
-void func_801158E4(ST09_SLIDER *wp)
+void st09_shl0b_init(ST09_SLIDER *wp)
 {
     STCOM_FIXED_VECTOR scale;
     uint8 variant;
@@ -576,10 +576,10 @@ void func_801158E4(ST09_SLIDER *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(&wp->matrix_8C.m, &scale);
-    func_80115A0C(wp);
+    st09_shl0b_main(wp);
 }
 
-void func_80115A0C(ST09_SLIDER *wp)
+void st09_shl0b_main(ST09_SLIDER *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -590,7 +590,7 @@ void func_80115A0C(ST09_SLIDER *wp)
     {
         Sound_call2(0xA3, &wp->position);
     }
-    D_8011E310[wp->routine_1](wp);
+    st09_shl0b_action_tbl[wp->routine_1](wp);
     wp->pos_AC = wp->position;
     RotMatrix(&wp->rotation, &wp->matrix_8C.m);
     D_8011E9B8[0].x = 0x200;
@@ -608,12 +608,12 @@ void func_80115A0C(ST09_SLIDER *wp)
     }
 }
 
-void func_80115BD0(STAGE_OBJ *wp)
+void st09_shl0b_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
 
-void func_80115BF0(ST09_SLIDER *wp)
+void st09_shl0b_action_0(ST09_SLIDER *wp)
 {
     ST09_SLIDER_CTL *ctl;
 
