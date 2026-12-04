@@ -188,3 +188,6 @@ st02_shl_kind_tbl = 0x80106864;
 st02_w48_kind_tbl = 0x80106868;
 st02_eve_kind_tbl = 0x8010688C;
 st02_w50_kind_tbl = 0x801068A8;
+st02_jet_flame_charge_uv_tbl = 0x80107AC4;
+st02_jet_flame_burn_uv_tbl = 0x80107AD4;
+st02_jet_flame_puff_color_tbl = 0x80107AE4;

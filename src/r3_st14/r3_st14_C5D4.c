@@ -242,7 +242,7 @@ void st14_em4b_action_1(ST14_ACTOR *wp)
     }
     wp->rotation.y = (wp->rotation.y + ctl->value_3C) & 0xFFF;
     Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-    if (func_8010DCCC(wp) != 0)
+    if (st14_em4b_edge_check(wp) != 0)
     {
         wp->position         = wp->position_prev;
         wp->position_fixed.v = wp->position_fixed_prev;
@@ -792,7 +792,7 @@ void st14_em4b_pick_move(ST14_ACTOR *wp)
     }
 }
 
-sint16 func_8010DCCC(ST14_ACTOR *wp)
+sint16 st14_em4b_edge_check(ST14_ACTOR *wp)
 {
     STCOM_SVECTOR pos;
     sint32 blocked;

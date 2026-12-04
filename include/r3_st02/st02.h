@@ -211,7 +211,7 @@ extern sint32 D_800BBAD0;
 extern sint8 D_800BBC18;
 extern sint8 D_800BBCC0;
 
-extern sint32 D_80107AE4[];
+extern sint32 st02_jet_flame_puff_color_tbl[];
 
 // A work slot whose +0x44 points at the object that made it (func_80103850).
 typedef struct
@@ -358,8 +358,8 @@ extern STAGE_OBJ_FUNC st02_em0a_04_pose_4_tbl[];
 extern STAGE_OBJ_FUNC st02_em0a_04_pose_5_tbl[];
 extern uint32 st02_uv_anim_model_tbl[];
 extern STAGE_ANIM st02_uv_anim_4_frames_tbl[];
-extern STAGE_UVW D_80107AC4[];
-extern STAGE_UVW D_80107AD4[];
+extern STAGE_UVW st02_jet_flame_charge_uv_tbl[];
+extern STAGE_UVW st02_jet_flame_burn_uv_tbl[];
 // PsyQ's TILE (a flat rectangle), as st02_screen_tile_draw fills it.
 typedef struct
 {

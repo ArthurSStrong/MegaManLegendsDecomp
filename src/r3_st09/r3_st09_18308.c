@@ -13,7 +13,7 @@ void Close_WORK_50(void *wp);
 void ApplyMatrix(void *matrix, void *vector, void *output);
 #endif
 
-void func_80118308(STAGE_PANEL_WORK *wp)
+void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;
@@ -389,10 +389,10 @@ sint32 st09_crate_damage(ST09_BOX *wp)
 }
 
 #ifdef __wasm32__
-void func_801196C0(void);
+void st09_stcom19_spawn(void);
 #endif
 
-void func_80119074(STAGE_PANEL_WORK *wp)
+void st09_stcom19_move(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;
@@ -405,7 +405,7 @@ void func_80119074(STAGE_PANEL_WORK *wp)
     STAGE_PANEL_MATRIX m;
     if (wp->value_3 == 0xFF)
     {
-        func_801196C0();
+        st09_stcom19_spawn();
         Close_WORK_50(wp);
         return;
     }
@@ -555,7 +555,7 @@ void st09_stcom19_cell_block(STAGE_PANEL_WORK *wp)
 }
 
 // Spawns the room's turning panel pairs on the cells whose attribute matches a record.
-void func_801196C0(void)
+void st09_stcom19_spawn(void)
 {
     STCOM_SVECTOR pos;
     sint32 x0;

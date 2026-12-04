@@ -11,8 +11,8 @@ typedef struct
     sint32 scale_97;
 } SHL06_SCALE;
 
-extern SHL_BOX D_800D9090;
-extern SHL06_SCALE D_800D909C[6];
+extern SHL_BOX shl06_box;
+extern SHL06_SCALE shl06_scale_tbl[6];
 extern SHL_FUNC shl06_move_tbl[]; // routine_0 handlers
 
 void shl06_explosion_set(SHL_WORK *wp);

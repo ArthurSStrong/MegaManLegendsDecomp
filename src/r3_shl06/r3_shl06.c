@@ -99,8 +99,8 @@ void shl06_main(SHL_WORK *wp)
     {
         wp->routine_1 = 0;
     }
-    wp->draw.spr.scale_96 = D_800D909C[wp->routine_1].scale_96;
-    wp->draw.spr.scale_97 = D_800D909C[wp->routine_1].scale_97;
+    wp->draw.spr.scale_96 = shl06_scale_tbl[wp->routine_1].scale_96;
+    wp->draw.spr.scale_97 = shl06_scale_tbl[wp->routine_1].scale_97;
 }
 
 // Opens an Effect_explosion (effect 0x80) at the shot, sized by the weapon level (up to 2).
@@ -186,7 +186,7 @@ void shl06_shot_launch(SHL_WORK *wp, sint32 rx, sint32 ry)
     MATRIX m;
     sint32 speed;
 
-    wp->box_78 = &D_800D9090;
+    wp->box_78 = &shl06_box;
     wp->col_c4 = 0;
     wp->col_c8 = 0;
     wp->flags_0 |= 2;
@@ -217,8 +217,8 @@ void shl06_shot_launch(SHL_WORK *wp, sint32 rx, sint32 ry)
     wp->draw.spr.z_94 = wp->pos.vz = wp->fpos.h.z;
     wp->old_fpos                   = wp->fpos;
     wp->old_pos                    = wp->pos;
-    wp->draw.spr.scale_96          = D_800D909C[0].scale_96;
-    wp->draw.spr.scale_97          = D_800D909C[0].scale_97;
+    wp->draw.spr.scale_96          = shl06_scale_tbl[0].scale_96;
+    wp->draw.spr.scale_97          = shl06_scale_tbl[0].scale_97;
     wp->draw.spr.size_98           = 0x18;
     wp->timer_b                    = 0;
     func_800D8CB8(wp, &m);

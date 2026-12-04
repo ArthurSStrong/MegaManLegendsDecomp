@@ -7,3 +7,7 @@ shl08_main = 0x800D8AE0; // type:func
 shl08_atari_set = 0x800D8E38; // type:func
 shl08_explosion_set = 0x800D8F0C; // type:func
 shl08_trail_draw = 0x800D8F98; // type:func
+shl08_box = 0x800D90CC;
+shl08_speed_tbl = 0x800D90D8;
+shl08_explosion_size_tbl = 0x800D90F0;
+shl08_trail_color_tbl = 0x800D90F8;

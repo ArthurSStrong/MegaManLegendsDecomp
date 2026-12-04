@@ -35,7 +35,7 @@ void st10_shl2d_init(ST10_PROP *wp)
 }
 
 #ifdef __wasm32__
-void func_8010AE98(STAGE_OBJ *wp);
+void st10_shl2d_puff_emit(STAGE_OBJ *wp);
 #endif
 
 void st10_shl2d_main(ST10_PROP *wp)
@@ -43,7 +43,7 @@ void st10_shl2d_main(ST10_PROP *wp)
     STCOM_SVECTOR pos;
     STCOM_FIXED_VECTOR scale;
     sint16 angle;
-    func_8010AE98((STAGE_OBJ *)wp);
+    st10_shl2d_puff_emit((STAGE_OBJ *)wp);
     wp->position_AC = wp->position;
     RotMatrixYXZ(&wp->rotation, &wp->matrix);
     scale.x = 0x200;
@@ -60,7 +60,7 @@ void st10_shl2d_main(ST10_PROP *wp)
     wp->hit_BC = 0;
 }
 
-void func_8010AE98(STAGE_OBJ *wp)
+void st10_shl2d_puff_emit(STAGE_OBJ *wp)
 {
     STAGE_FX *fx;
 

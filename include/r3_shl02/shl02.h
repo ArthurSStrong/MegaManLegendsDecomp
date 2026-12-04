@@ -4,7 +4,7 @@
 #include "common.h"
 #include "shl/shl.h"
 
-extern SHL_BOX D_800D9008;
+extern SHL_BOX shl02_box;
 extern SHL_FUNC shl02_move_tbl[]; // routine_0 handlers
 
 void shl02_atari_set(SHL_WORK *wp);

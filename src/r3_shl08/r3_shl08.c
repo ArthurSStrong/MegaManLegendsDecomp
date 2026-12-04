@@ -14,7 +14,7 @@ void shl08_init(SHL08_WORK *wp)
     SVECTOR rot;
     VECTOR v;
 
-    wp->box_78 = &D_800D90CC;
+    wp->box_78 = &shl08_box;
     wp->col_c4 = 0;
     wp->col_c8 = 0;
     wp->flags_0 |= 6;
@@ -108,7 +108,7 @@ void shl08_main(SHL08_WORK *wp)
                 wp->type_3 = 0;
             }
         }
-        speed = D_800D90D8[Player_work.value_536];
+        speed = shl08_speed_tbl[Player_work.value_536];
         wp->fpos.w.x += (wp->vel.vx * speed) << 4;
         wp->fpos.w.y += (wp->vel.vy * speed) << 4;
         wp->fpos.w.z += (wp->vel.vz * speed) << 4;
@@ -151,7 +151,7 @@ void shl08_atari_set(SHL08_WORK *wp)
     }
 }
 
-// Opens an Effect_explosion (effect 0x80) at the shot, sized by D_800D90F0[level].
+// Opens an Effect_explosion (effect 0x80) at the shot, sized by shl08_explosion_size_tbl[level].
 void shl08_explosion_set(SHL08_WORK *wp)
 {
     SHL_FX *fx;
@@ -162,7 +162,7 @@ void shl08_explosion_set(SHL08_WORK *wp)
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
         fx->flag_3    = 2;
-        fx->value_d   = D_800D90F0[Player_work.value_534];
+        fx->value_d   = shl08_explosion_size_tbl[Player_work.value_534];
         fx->value_e   = 1;
         fx->pos_38.vx = wp->pos.vx;
         fx->pos_38.vy = wp->pos.vy;
@@ -171,7 +171,7 @@ void shl08_explosion_set(SHL08_WORK *wp)
 }
 
 // Draws the shot's trail: four gouraud lines through pos and trail[0..3], fading by
-// D_800D90F8.
+// shl08_trail_color_tbl.
 void shl08_trail_draw(SHL08_WORK *wp)
 {
     SHL08_LINE *lp;
@@ -181,9 +181,9 @@ void shl08_trail_draw(SHL08_WORK *wp)
     if (lp)
     {
         lp->xy0       = *(uint32 *)&wp->pos;
-        lp->code_rgb0 = D_800D90F8[1] | 0x52000000;
+        lp->code_rgb0 = shl08_trail_color_tbl[1] | 0x52000000;
         lp->xy1       = *(uint32 *)&wp->trail[0];
-        lp->rgb1      = D_800D90F8[0];
+        lp->rgb1      = shl08_trail_color_tbl[0];
         lp->z0z1      = (wp->pos.vz << 16) | (uint16)wp->trail[0].vz;
         lp->tpage     = 0xE1000020;
     }
@@ -193,9 +193,9 @@ void shl08_trail_draw(SHL08_WORK *wp)
         if (lp)
         {
             lp->xy0       = *(uint32 *)&wp->trail[i];
-            lp->code_rgb0 = D_800D90F8[i + 2] | 0x52000000;
+            lp->code_rgb0 = shl08_trail_color_tbl[i + 2] | 0x52000000;
             lp->xy1       = *(uint32 *)&wp->trail[i + 1];
-            lp->rgb1      = D_800D90F8[i + 1];
+            lp->rgb1      = shl08_trail_color_tbl[i + 1];
             lp->z0z1      = (wp->trail[i].vz << 16) | (uint16)(wp->trail + i + 1)->vz;
             lp->tpage     = 0xE1000020;
         }

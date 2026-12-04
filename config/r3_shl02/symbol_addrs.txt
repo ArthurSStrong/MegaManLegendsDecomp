@@ -6,3 +6,4 @@ shl02_init = 0x800D8854; // type:func
 shl02_main = 0x800D8C4C; // type:func
 shl02_atari_set = 0x800D8DC4; // type:func
 shl02_hit_effect_set = 0x800D8F08; // type:func
+shl02_box = 0x800D9008;

@@ -8,3 +8,5 @@ shl0b_explosion_set = 0x800D8EF4; // type:func
 shl0b_init = 0x800D8854; // type:func
 shl0b_bounce = 0x800D8AAC; // type:func
 shl0b_wait = 0x800D8C1C; // type:func
+shl0b_box = 0x800D8F7C;
+shl0b_explosion_size_tbl = 0x800D8F98;

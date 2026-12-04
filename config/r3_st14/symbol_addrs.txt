@@ -423,3 +423,4 @@ st14_w5a4_17_action_6_0 = 0x8010F5E8; // type:func
 st14_w5a4_17_action_6_1 = 0x8010F660; // type:func
 st14_w5a4_17_action_6_2 = 0x8010F6C8; // type:func
 st14_w5a4_17_action_6_3 = 0x8010F7BC; // type:func
+st14_em4b_edge_check = 0x8010DCCC; // type:func

@@ -543,7 +543,7 @@ void st1d_w5a4_14_turn_step(ST1D_VIEW *wp);
 void st1d_w5a4_14_node_snap(ST1D_VIEW *wp);
 void st1d_w5a4_14_turn_start(ST1D_VIEW *wp);
 void st1d_shooter_move(ST1D_VIEW *wp);
-void func_801113A4(void);
+void st1d_stcom19_spawn(void);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void st1d_stcom16_turn_back(STCOM16_WORK *wp);
 void st1d_stcom16_charge_stop(STCOM16_WORK *wp);

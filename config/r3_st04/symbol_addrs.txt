@@ -301,3 +301,6 @@ st04_shl_kind_tbl = 0x8010A6F4;
 st04_w48_kind_tbl = 0x8010A7A8;
 st04_eve_kind_tbl = 0x8010A7AC;
 st04_w50_kind_tbl = 0x8010A808;
+st04_em09_02_msg_get = 0x801053BC; // type:func
+st04_em0d_02_init = 0x80106048; // type:func
+st04_em16_02_init = 0x80107C24; // type:func

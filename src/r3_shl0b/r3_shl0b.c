@@ -14,7 +14,7 @@ void shl0b_init(SHL_WORK *wp)
     VECTOR v;
 
     Homing_target_clear(wp->bit_d);
-    wp->box_78   = &D_800D8F7C;
+    wp->box_78   = &shl0b_box;
     wp->value_74 = 1;
     wp->value_cc = 0xF0;
     wp->col_bc   = 0;
@@ -195,7 +195,7 @@ void shl0b_atari_set(SHL_WORK *wp, uint16 arg)
     wp->col_c8 = 0;
 }
 
-// Opens an Effect_explosion (effect 0x80) at the shot, sized by D_800D8F98[value_d0].
+// Opens an Effect_explosion (effect 0x80) at the shot, sized by shl0b_explosion_size_tbl[value_d0].
 void shl0b_explosion_set(SHL_WORK *wp)
 {
     SHL_FX *fx;
@@ -207,7 +207,7 @@ void shl0b_explosion_set(SHL_WORK *wp)
         fx->kind_2    = 0x80;
         fx->flag_3    = 2;
         fx->value_c   = 1;
-        fx->value_d   = D_800D8F98[wp->value_d0];
+        fx->value_d   = shl0b_explosion_size_tbl[wp->value_d0];
         fx->value_e   = 1;
         fx->pos_38    = wp->pos;
     }

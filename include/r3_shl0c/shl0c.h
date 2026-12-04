@@ -15,10 +15,10 @@ typedef struct
 
 extern SHL0C_OBJ Shl_work_tbl[32];
 
-extern SHL_BOX D_800D9080;
-extern sint32 D_800D908C[];       // scale by value_f
-extern sint32 D_800D90AC[];       // hit size by value_f
-extern uint32 D_800D90CC[];       // aim range by value_f
+extern SHL_BOX shl0c_box;
+extern sint32 shl0c_scale_tbl[];       // scale by value_f
+extern sint32 shl0c_atari_size_tbl[];       // hit size by value_f
+extern uint32 shl0c_range_tbl[];       // aim range by value_f
 extern SHL_FUNC shl0c_move_tbl[]; // routine_0 handlers
 
 uint8 func_800D8D28(void);

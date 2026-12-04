@@ -2323,8 +2323,8 @@ void st02_jet_flame_charge_main(STAGE_FX *wp)
     }
     wp->h_26 = (wp->h_26 + 1) & 3;
     wp->w_24 = wp->z_34.value >> 16;
-    wp->u_22 = D_80107AC4[wp->h_26].u;
-    wp->v_23 = D_80107AC4[wp->h_26].v;
+    wp->u_22 = st02_jet_flame_charge_uv_tbl[wp->h_26].u;
+    wp->v_23 = st02_jet_flame_charge_uv_tbl[wp->h_26].v;
     if (++wp->frame_E == 4)
     {
         ep = (STAGE_FX *)Open_EFFECT_WORK();
@@ -2408,9 +2408,9 @@ void st02_jet_flame_burn_main(STAGE_FX *wp)
     {
         wp->h_26 = 0;
     }
-    wp->u_22 = D_80107AD4[wp->h_26].u;
-    wp->v_23 = D_80107AD4[wp->h_26].v;
-    wp->w_24 = D_80107AD4[wp->h_26].w;
+    wp->u_22 = st02_jet_flame_burn_uv_tbl[wp->h_26].u;
+    wp->v_23 = st02_jet_flame_burn_uv_tbl[wp->h_26].v;
+    wp->w_24 = st02_jet_flame_burn_uv_tbl[wp->h_26].w;
 }
 
 void st02_jet_flame_burn(STAGE_FX *wp)
@@ -2435,7 +2435,7 @@ void st02_jet_flame_puff_main(STAGE_FX *wp)
         Close_EFFECT_WORK(wp);
         return;
     }
-    wp->color_18 = D_80107AE4[frame];
+    wp->color_18 = st02_jet_flame_puff_color_tbl[frame];
     wp->w_24 += 0x10;
     if (wp->w_24 > 0x120)
     {

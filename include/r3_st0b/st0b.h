@@ -2552,7 +2552,7 @@ void Sce_no_advance(void);
 
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
-// Where func_80117C50 places a spawned object: a position and a heading.
+// Where st0b_eve09_em_open places a spawned object: a position and a heading.
 typedef struct
 {
     sint16 x, y, z;
@@ -2578,7 +2578,7 @@ extern ST0B_SETUP_2C D_8011C334[];
 extern STAGE_OBJ *D_8012036C[]; // the kind 0x2C objects by index
 extern STAGE_OBJ *D_801203D4[]; // the kind 0x32 objects by index
 
-void func_80117C50(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place);
+void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place);
 
 extern ST0B_BOB2_FUNC st0b_sub_action_tbl[];
 void st0b_sub_course(STAGE_OBJ *wp, ST0B_BOB *bob);

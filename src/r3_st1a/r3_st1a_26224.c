@@ -82,22 +82,22 @@ void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot)
     RotMatrixY(wp->angle_C << 6, &wp->matrix_18.m);
 }
 
-void func_801264AC(STAGE_OBJ *wp)
+void st1a_door_move(STAGE_OBJ *wp)
 {
-    D_801335D0[wp->routine_0](wp);
-    func_801273A0(wp);
+    st1a_door_tbl[wp->routine_0](wp);
+    st1a_door_matrix_set(wp);
     if (wp->u_E.b.byte_F != 0)
     {
         func_8012751C(wp);
     }
 }
 
-void func_80126514(STAGE_OBJ *wp)
+void st1a_door_init(STAGE_OBJ *wp)
 {
-    D_801335DC[wp->variant_3](wp);
+    st1a_door_init_tbl[wp->variant_3](wp);
 }
 
-void func_80126550(STAGE_OBJ *wp)
+void st1a_locked_door_0_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5A))
@@ -107,14 +107,14 @@ void func_80126550(STAGE_OBJ *wp)
         wp->routine_0 = 2;
         return;
     }
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     wp->u_E.b.byte_F = 1;
-    func_8012748C(wp);
+    st1a_door_part_open(wp);
 }
 
-void func_801265F4(STAGE_OBJ *wp)
+void st1a_locked_door_1_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5B))
@@ -124,14 +124,14 @@ void func_801265F4(STAGE_OBJ *wp)
         wp->routine_0 = 2;
         return;
     }
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     wp->u_E.b.byte_F = 1;
-    func_8012748C(wp);
+    st1a_door_part_open(wp);
 }
 
-void func_80126698(STAGE_OBJ *wp)
+void st1a_locked_door_2_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
     if (Sce_flag_test(0x5C))
@@ -141,24 +141,24 @@ void func_80126698(STAGE_OBJ *wp)
         wp->routine_0 = 2;
         return;
     }
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     wp->u_E.b.byte_F = 1;
-    func_8012748C(wp);
+    st1a_door_part_open(wp);
 }
 
-void func_8012673C(STAGE_OBJ *wp)
+void st1a_auto_door_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     wp->u_E.b.byte_F = 1;
-    func_8012748C(wp);
+    st1a_door_part_open(wp);
 }
 
-void func_80126780(STAGE_OBJ *wp)
+void st1a_event_door_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
     if (Sce_flag_test(0x56))
@@ -169,21 +169,21 @@ void func_80126780(STAGE_OBJ *wp)
         return;
     }
     wp->kind_2 = 0x2F;
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->kind_2       = 0x36;
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     wp->u_E.b.byte_F = 1;
-    func_8012748C(wp);
+    st1a_door_part_open(wp);
 }
 
-void func_80126830(ST1A_FX *wp)
+void st1a_door_part_init(ST1A_FX *wp)
 {
     if (wp->owner_44->variant_3 == 4)
     {
         wp->kind_2 = 0x2F;
     }
-    func_8012742C((STAGE_FX *)wp);
+    st1a_door_setup((STAGE_FX *)wp);
     wp->kind_2  = 0x36;
     wp->value_C = 1;
     wp->timer_D = 1;
@@ -193,15 +193,15 @@ void func_80126830(ST1A_FX *wp)
 void func_80126890(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
-    func_8012742C(wp);
+    st1a_door_setup(wp);
     wp->u_C.b.byte_C = 2;
     wp->u_E.b.byte_F = 0;
     wp->u_C.b.byte_D = wp->variant_3 != 6;
 }
 
-void func_801268D8(STAGE_OBJ *wp)
+void st1a_door_main(STAGE_OBJ *wp)
 {
-    D_801335FC[wp->variant_3](wp);
+    st1a_door_main_tbl[wp->variant_3](wp);
 }
 
 // Variant 0, a locked door: when touched (Game_work +0x174 bit 0) shows message 0xB; with scene
@@ -463,7 +463,7 @@ void st1a_event_door(STAGE_EV *wp)
     }
 }
 
-void func_801272A4(ST1A_FOLLOWER *wp)
+void st1a_door_part(ST1A_FOLLOWER *wp)
 {
     ST1A_FOLLOWER *owner;
 
@@ -502,12 +502,12 @@ void func_801272F8(STAGE_FX *wp)
     }
 }
 
-void func_80127380(STAGE_50 *wp)
+void st1a_door_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }
 
-void func_801273A0(ST1A_50 *wp)
+void st1a_door_matrix_set(ST1A_50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -520,7 +520,7 @@ void func_801273A0(ST1A_50 *wp)
     RotMatrixY((wp->value_D != 0) << 11, &wp->matrix_18.m);
 }
 
-void func_8012742C(STAGE_FX *wp)
+void st1a_door_setup(STAGE_FX *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
@@ -532,7 +532,7 @@ void func_8012742C(STAGE_FX *wp)
     wp->routine_3 = 0;
 }
 
-void func_8012748C(ST1A_50 *wp)
+void st1a_door_part_open(ST1A_50 *wp)
 {
     ST1A_50 *child;
 

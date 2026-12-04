@@ -252,7 +252,7 @@ void st04_em0d_02_variant_0(ST04_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_80106048(wp);
+            st04_em0d_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -384,7 +384,7 @@ void st04_em0d_02_variant_0(ST04_ACTOR *wp)
     }
 }
 
-void func_80106048(ST04_ACTOR *wp)
+void st04_em0d_02_init(ST04_ACTOR *wp)
 {
     sint16 temp_v0;
 
@@ -1214,7 +1214,7 @@ void st04_em16_02_variant_0(ST04_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_80107C24(wp);
+            st04_em16_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -1299,7 +1299,7 @@ void st04_em16_02_variant_0(ST04_ACTOR *wp)
     }
 }
 
-void func_80107C24(ST04_ACTOR *wp)
+void st04_em16_02_init(ST04_ACTOR *wp)
 {
     sint16 temp_v0;
 

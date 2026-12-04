@@ -21,7 +21,7 @@ void shl0a_init(SHL_WORK *wp)
     Homing_target_clear(wp->bit_d);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = &D_800D8F04;
+    wp->box_78 = &shl0a_box;
     rot.vx     = Camera_pitch_get() - 0x80;
     rot.vy     = wp->rot_y & 0xFFF;
     rot.vz     = 0;
@@ -50,7 +50,7 @@ void shl0a_init(SHL_WORK *wp)
     wp->old_pos                    = wp->pos;
     wp->draw.spr.scale_96          = 0;
     wp->draw.spr.scale_97          = 0;
-    wp->draw.spr.size_98           = D_800D8F10[Player_work.value_544];
+    wp->draw.spr.size_98           = shl0a_size_tbl[Player_work.value_544];
     wp->hit_7c                     = 0;
     wp->timer_b                    = 0;
     wp->routine_1                  = 0;
@@ -96,8 +96,8 @@ void shl0a_main(SHL_WORK *wp)
     wp->draw.spr.y_92 = wp->pos.vy = wp->fpos.h.y;
     wp->draw.spr.z_94 = wp->pos.vz = wp->fpos.h.z;
     i                              = ++wp->timer_b & 7;
-    wp->draw.spr.scale_96          = D_800D8F40[i].scale_96;
-    wp->draw.spr.scale_97          = D_800D8F40[i].scale_97;
+    wp->draw.spr.scale_96          = shl0a_scale_tbl[i].scale_96;
+    wp->draw.spr.scale_97          = shl0a_scale_tbl[i].scale_97;
     shl0a_atari_set(wp);
 }
 

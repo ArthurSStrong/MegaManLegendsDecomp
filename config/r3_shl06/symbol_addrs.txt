@@ -9,3 +9,5 @@ shl06_smoke_set = 0x800D8CC0; // type:func
 shl06_atari_set = 0x800D8D28; // type:func
 shl06_shot_copy = 0x800D8DD8; // type:func
 shl06_shot_launch = 0x800D8E44; // type:func
+shl06_box = 0x800D9090;
+shl06_scale_tbl = 0x800D909C;

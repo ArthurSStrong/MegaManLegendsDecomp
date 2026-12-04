@@ -61,11 +61,11 @@ typedef struct
 
 typedef void (*SHL08_FUNC)(SHL08_WORK *wp);
 
-extern SHL_BOX D_800D90CC;
-extern uint16 D_800D90D8[];         // speed by Player_work.value_536
+extern SHL_BOX shl08_box;
+extern uint16 shl08_speed_tbl[];         // speed by Player_work.value_536
 extern SHL08_FUNC shl08_move_tbl[]; // routine_0 handlers
-extern uint8 D_800D90F0[];          // effect value by Player_work.value_534
-extern uint32 D_800D90F8[];         // trail colours
+extern uint8 shl08_explosion_size_tbl[];          // effect value by Player_work.value_534
+extern uint32 shl08_trail_color_tbl[];         // trail colours
 
 SHL08_LINE *Line_alloc(void);
 

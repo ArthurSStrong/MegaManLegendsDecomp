@@ -5,11 +5,11 @@
 void Sce_flag_off(sint32 flag);
 #endif
 
-void func_80111300(STAGE_OBJ50 *wp)
+void st1d_stcom19_move(STAGE_OBJ50 *wp)
 {
     if (wp->variant_3 == 0xFF)
     {
-        func_801113A4();
+        st1d_stcom19_spawn();
         Close_WORK_50(wp);
         return;
     }
@@ -28,7 +28,7 @@ void func_80111300(STAGE_OBJ50 *wp)
     }
 }
 
-void func_801113A4(void)
+void st1d_stcom19_spawn(void)
 {
     STCOM_SVECTOR pos;
     sint32 x0;

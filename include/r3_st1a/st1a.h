@@ -524,11 +524,11 @@ void st1a_shl32_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st1a_shl33_tbl[];
 void st1a_shl33_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801335DC[];
-void func_80126514(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_door_init_tbl[];
+void st1a_door_init(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801335FC[];
-void func_801268D8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_door_main_tbl[];
+void st1a_door_main(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80133678[];
 void func_80127814(STAGE_OBJ *wp);
@@ -588,7 +588,7 @@ void st1a_shl33_trail(STAGE_OBJ *wp);
 
 void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 
-void func_8012742C(STAGE_FX *wp);
+void st1a_door_setup(STAGE_FX *wp);
 void func_80126890(STAGE_OBJ *wp);
 
 void func_80102290(STAGE_OBJ *wp);
@@ -630,8 +630,8 @@ void func_80103B34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg
 
 void func_801029E8(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_801335D0[];
-void func_801264AC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_door_tbl[];
+void st1a_door_move(STAGE_OBJ *wp);
 
 void func_80129D64(STAGE_OBJ *wp);
 
@@ -2278,7 +2278,7 @@ sint32 ratan2(sint32 y, sint32 x);
 
 void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot);
 
-void func_8012748C(ST1A_50 *wp);
+void st1a_door_part_open(ST1A_50 *wp);
 
 // A watching face's eye script at +0x348 (st1a_em5d_move's objects): its first halfword is
 // cleared with the mode, the second is the animation speed.
@@ -2493,7 +2493,7 @@ extern ST1A_OBJ_FACE_FUNC st1a_w5a4_13_01_tbl[];
 
 extern STAGE_OBJ_FUNC st1a_w5a4_13_02_tbl[];
 
-void func_801273A0(ST1A_50 *wp);
+void st1a_door_matrix_set(ST1A_50 *wp);
 
 void *Obj_id_work(sint32 id); // the work slot with that id
 

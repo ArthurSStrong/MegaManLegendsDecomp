@@ -7,3 +7,6 @@ shl03_main = 0x800D8A7C; // type:func
 shl03_explosion_set = 0x800D8C6C; // type:func
 shl03_smoke_set = 0x800D8CF4; // type:func
 shl03_atari_set = 0x800D8D5C; // type:func
+shl03_box = 0x800D8E18;
+shl03_size_tbl = 0x800D8E24;
+shl03_explosion_size_tbl = 0x800D8E2C;

@@ -4,9 +4,9 @@
 #include "common.h"
 #include "shl/shl.h"
 
-extern SHL_BOX D_800D8E18;
-extern uint8 D_800D8E24[];        // sprite size by Player_work.value_50c
-extern uint8 D_800D8E2C[];        // effect value by Player_work.value_50c
+extern SHL_BOX shl03_box;
+extern uint8 shl03_size_tbl[];        // sprite size by Player_work.value_50c
+extern uint8 shl03_explosion_size_tbl[];        // effect value by Player_work.value_50c
 extern SHL_FUNC shl03_move_tbl[]; // routine_0 handlers
 
 void shl03_explosion_set(SHL_WORK *wp);

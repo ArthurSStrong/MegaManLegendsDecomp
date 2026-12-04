@@ -16,7 +16,7 @@ void shl02_init(SHL_WORK *wp)
 
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = &D_800D9008;
+    wp->box_78 = &shl02_box;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     if (wp->type_3 & 0x40)

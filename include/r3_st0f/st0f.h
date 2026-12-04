@@ -175,7 +175,7 @@ sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed)
 sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 
 sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
-sint32 func_801045C0(void);
+sint32 st0f_em26_02_msg_get(void);
 sint16 Muku_angle(sint32 goal, sint32 rot, sint32 speed);
 sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 void st0f_em13_03_model_init(ST0F_OBJ *wp);

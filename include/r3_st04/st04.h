@@ -197,13 +197,13 @@ sint32 func_801077E8(ST04_ACTOR *wp);
 
 void st04_em13_02_action_0(ST04_ACTOR *wp);
 
-void func_80107C24(ST04_ACTOR *wp);
+void st04_em16_02_init(ST04_ACTOR *wp);
 
 void func_80106568(ST04_ACTOR *wp);
 
 void func_801051EC(ST04_ACTOR *wp);
 
-void func_80106048(ST04_ACTOR *wp);
+void st04_em0d_02_init(ST04_ACTOR *wp);
 
 uint8 func_8010A484(ST04_SLOT *slot);
 void Sce_exit_lock_list(void *a, void *b);
@@ -382,7 +382,7 @@ extern STCOM_FIXED_VECTOR D_80111D50;
 sint32 st04_em13_02_pick_move(ST04_ACTOR *wp);
 
 sint32 st04_stcom04_talk_check(ST04_ACTOR *wp);
-sint32 func_801053BC(void);
+sint32 st04_em09_02_msg_get(void);
 
 STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
 

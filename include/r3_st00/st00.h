@@ -811,7 +811,7 @@ extern uint8 D_8011CDCF[];
 extern uint8 D_8011CE11[];
 extern uint8 D_8011CE21[];
 extern uint16 D_8011CE22[];
-extern sint32 D_8011CE30[];
+extern sint32 st00_jet_flame_puff_color_tbl[];
 extern uint32 D_8011CE7C[];
 extern STCOM02_STEP *D_8011CF28[]; // palette fade scripts, by index_3 (st00_eve03_init)
 
@@ -823,8 +823,9 @@ extern sint16 D_8012245C;
 extern STAGE_LIP_CUES D_80122470;
 extern STAGE_LIP_CUES D_80122488;
 extern STAGE_LIP_CUES D_801224A0;
-extern STCOM_SVECTOR D_801224C4;      // the player's position, saved (st00_puncher_arm_fly_off)
-extern STCOM_FIXED_VECTOR D_801224CC; // and its 16.16 copy
+// The player's position and its 16.16 copy, saved (st00_puncher_arm_fly_off).
+extern STCOM_SVECTOR st00_puncher_arm_pl_pos;
+extern STCOM_FIXED_VECTOR st00_puncher_arm_pl_fixed;
 
 extern uint32 D_80122640[6][8];
 extern uint8 D_80164004[];
@@ -1030,10 +1031,10 @@ typedef struct
 
 void st00_stcom19_wait_close(ST00_STCOM19_WORK *wp);
 
-extern STAGE_UVW D_8011CE10[];
+extern STAGE_UVW st00_jet_flame_charge_uv_tbl[];
 void st00_jet_flame_charge_main(STAGE_FX *wp);
 
-extern STAGE_UVW D_8011CE20[];
+extern STAGE_UVW st00_jet_flame_burn_uv_tbl[];
 void st00_jet_flame_burn_main(STAGE_FX *wp);
 
 void st00_w5a4_05_01_lips_update(STAGE_OBJ *wp);

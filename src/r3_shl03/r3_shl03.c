@@ -21,7 +21,7 @@ void shl03_init(SHL_WORK *wp)
     Homing_target_clear(wp->bit_d);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = &D_800D8E18;
+    wp->box_78 = &shl03_box;
     rot.vx     = Camera_pitch_get();
     rot.vy     = wp->rot_y & 0xFFF;
     rot.vz     = 0;
@@ -49,7 +49,7 @@ void shl03_init(SHL_WORK *wp)
     wp->old_pos                    = wp->pos;
     wp->draw.spr.scale_96          = 0x80;
     wp->draw.spr.scale_97          = 0x80;
-    wp->draw.spr.size_98           = D_800D8E24[Player_work.value_50c];
+    wp->draw.spr.size_98           = shl03_size_tbl[Player_work.value_50c];
     wp->hit_7c                     = 0;
     wp->timer_b                    = 0;
     wp->routine_1                  = 0;
@@ -118,7 +118,7 @@ void shl03_main(SHL_WORK *wp)
     }
 }
 
-// Opens an Effect_explosion (effect 0x80) at the shot, sized by D_800D8E2C[level].
+// Opens an Effect_explosion (effect 0x80) at the shot, sized by shl03_explosion_size_tbl[level].
 void shl03_explosion_set(SHL_WORK *wp)
 {
     SHL_FX *fx;
@@ -129,7 +129,7 @@ void shl03_explosion_set(SHL_WORK *wp)
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
         fx->flag_3    = 2;
-        fx->value_d   = D_800D8E2C[Player_work.value_50c];
+        fx->value_d   = shl03_explosion_size_tbl[Player_work.value_50c];
         fx->value_e   = 1;
         fx->pos_38    = wp->pos;
     }

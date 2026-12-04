@@ -142,8 +142,8 @@ void st00_puncher_arm_fly_off(ST00_PART *wp)
     {
         case 0:
             wp->routine_2          = 1;
-            D_801224C4             = pl->position;
-            D_801224CC             = Player_work.position_fixed;
+            st00_puncher_arm_pl_pos             = pl->position;
+            st00_puncher_arm_pl_fixed             = Player_work.position_fixed;
             rot                    = Player_work.rotation.y;
             wp->rotation.x         = 0;
             wp->rotation.z         = 0xC00;
@@ -165,8 +165,8 @@ void st00_puncher_arm_fly_off(ST00_PART *wp)
             } while (0);
             wp->velocity.x     = (pl->position.x - wp->position.x) / 32;
             wp->velocity.z     = (pl->position.z - wp->position.z) / 32;
-            pl->position       = D_801224C4;
-            pl->position_fixed = D_801224CC;
+            pl->position       = st00_puncher_arm_pl_pos;
+            pl->position_fixed = st00_puncher_arm_pl_fixed;
             pl->rotation.y     = rot;
             ctl->timer_4       = 0x15;
             ctl->value_8       = 0;

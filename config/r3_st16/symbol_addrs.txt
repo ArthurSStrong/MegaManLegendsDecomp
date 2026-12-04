@@ -89,3 +89,6 @@ st16_shl_kind_tbl = 0x8010348C;
 st16_w48_kind_tbl = 0x80103490;
 st16_eve_kind_tbl = 0x801034AC;
 st16_w50_kind_tbl = 0x801034C0;
+st16_jet_flame_charge_uv_tbl = 0x80103C70;
+st16_jet_flame_burn_uv_tbl = 0x80103C80;
+st16_jet_flame_puff_color_tbl = 0x80103C90;

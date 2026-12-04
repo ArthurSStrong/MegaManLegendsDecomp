@@ -28,9 +28,9 @@ void shl0d_init(SHL0D_WORK *wp)
     wp->beam.len_bd   = 8;
     wp->beam.value_be = D_800D9260[level];
     wp->beam.value_bf = D_800D9258[level];
-    wp->beam.size_c0  = D_800D9268[level];
+    wp->beam.size_c0  = shl0d_beam_size_tbl[level];
     wp->beam.flags_c4 = Player_weapon_attack_calc(&Player_work, 0xD);
-    wp->beam.scale_c8 = D_800D9288[level];
+    wp->beam.scale_c8 = shl0d_beam_scale_tbl[level];
     shl0d_beam_aim(wp);
     wp->color_b4 = 0x02808080;
     Model_work_init(wp, 0);
@@ -38,7 +38,7 @@ void shl0d_init(SHL0D_WORK *wp)
     {
         wp->beam.hit[i] = 0;
     }
-    wp->box_78 = &D_800D92A8;
+    wp->box_78 = &shl0d_box;
     shl0d_beam_atari_set(wp);
     Sound_call2(0x136, &wp->pos);
 }
@@ -208,7 +208,7 @@ sint32 shl0d_beam_wall_check(SHL0D_WORK *wp)
         b.vx = (wp->fpos.w.x + step.vx * i) >> 16;
         b.vy = (wp->fpos.w.y + step.vy * i) >> 16;
         b.vz = (wp->fpos.w.z + step.vz * i) >> 16;
-        if (Scr_line_calc(&a, &b, &D_800D92A8, 0xFFFF))
+        if (Scr_line_calc(&a, &b, &shl0d_box, 0xFFFF))
         {
             if ((SHL_FRAME & 3) == 0)
             {

@@ -137,3 +137,4 @@ st0f_shl_kind_tbl = 0x801049DC;
 st0f_w48_kind_tbl = 0x80104A24;
 st0f_eve_kind_tbl = 0x80104A28;
 st0f_w50_kind_tbl = 0x80104A2C;
+st0f_em26_02_msg_get = 0x801045C0; // type:func

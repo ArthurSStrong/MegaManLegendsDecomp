@@ -1034,7 +1034,7 @@ void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
                 {
                     Swing_Camera2(0x10, 0x400, 0x2000, &wp->position);
                     Map_obj_hit_damage(body->hit_7C, Work_5A4_param_tbl[wp->kind_2]->value_B);
-                    func_801187D4(wp);
+                    st06_w5a4_0d_01_explosion_set(wp);
                 }
             }
             break;
@@ -1052,7 +1052,7 @@ void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
                 {
                     Swing_Camera2(0x10, 0x400, 0x2000, &wp->position);
                     Map_obj_hit_damage(body->hit_7C, Work_5A4_param_tbl[wp->kind_2]->value_B);
-                    func_801187D4(wp);
+                    st06_w5a4_0d_01_explosion_set(wp);
                 }
             }
             break;
@@ -1220,7 +1220,7 @@ sint32 st06_w5a4_0d_01_obj_ahead_check(ST06_CRAB *wp)
     return 0;
 }
 
-sint32 func_801187D4(ST06_CRAB *wp)
+sint32 st06_w5a4_0d_01_explosion_set(ST06_CRAB *wp)
 {
     STCOM_EFFECT *fx;
 

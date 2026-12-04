@@ -573,8 +573,8 @@ void func_801059A0(STAGE_ROOM *wp);
 
 void func_80103CD8(STAGE_ROOM *wp);
 
-extern STAGE_FX_FUNC D_8012B94C[];
-extern STAGE_FX_FUNC D_8012B950[];
+extern STAGE_FX_FUNC st06_smoke_plume_init_tbl[];
+extern STAGE_FX_FUNC st06_smoke_plume_main_tbl[];
 extern STAGE_SLOT_FUNC *st06_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st06_w5a4_kind_tbl[];
 extern STAGE_SLOT_FUNC st06_shl_kind_tbl[];
@@ -757,8 +757,8 @@ typedef struct
 } ST06_LEG;
 
 extern ST06_LEG D_8012B91C[];
-// Where each of func_801215CC's particle columns starts.
-extern STCOM_SVECTOR D_8012B954[];
+// Where each of st06_smoke_plume_init's particle columns starts.
+extern STCOM_SVECTOR st06_smoke_plume_src_tbl[];
 extern uint16 D_8012B984[];
 extern uint8 D_8012BA00;
 extern sint16 D_8012BA08;
@@ -781,8 +781,8 @@ extern uint8 D_8012BAA4;
 extern uint8 D_8012BAA8;
 extern STCOM_EFFECT *D_8012BB20[]; // six effect slots
 extern sint32 D_8012BB3C[];
-// Sixteen particle positions per column (func_801215CC).
-extern STCOM_SVECTOR D_8012BB88[][16];
+// Sixteen particle positions per column (st06_smoke_plume_init).
+extern STCOM_SVECTOR st06_smoke_plume_puffs[][16];
 extern STAGE_OBJ *D_8012BE94; // D_8012BE88[3]
 extern STAGE_OBJ *D_8012BE98;
 extern uint8 D_80164004[];
@@ -1645,7 +1645,7 @@ typedef struct
 
 sint32 st06_w5a4_0d_01_obj_ahead_check(ST06_CRAB *wp);
 
-sint32 func_801187D4(ST06_CRAB *wp);
+sint32 st06_w5a4_0d_01_explosion_set(ST06_CRAB *wp);
 
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 

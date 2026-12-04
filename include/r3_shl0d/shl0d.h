@@ -54,9 +54,9 @@ typedef void (*SHL0D_FUNC)(SHL0D_WORK *wp);
 
 extern uint8 D_800D9258[];  // beam value_bf by level
 extern uint8 D_800D9260[];  // beam value_be by level
-extern sint32 D_800D9268[]; // beam size by level
-extern sint32 D_800D9288[]; // beam scale by level
-extern SHL_BOX D_800D92A8;
+extern sint32 shl0d_beam_size_tbl[]; // beam size by level
+extern sint32 shl0d_beam_scale_tbl[]; // beam scale by level
+extern SHL_BOX shl0d_box;
 extern SHL0D_FUNC shl0d_move_tbl[]; // routine_0 handlers
 
 sint32 Scr_line_calc(SVECTOR *a, SVECTOR *b, SHL_BOX *box, sint32 mask);

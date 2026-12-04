@@ -6,3 +6,7 @@ shl0c_init = 0x800D8840; // type:func
 shl0c_main = 0x800D8A88; // type:func
 shl0c_atari_set = 0x800D8D74; // type:func
 shl0c_enemy_shot_check = 0x800D8E8C; // type:func
+shl0c_box = 0x800D9080;
+shl0c_scale_tbl = 0x800D908C;
+shl0c_atari_size_tbl = 0x800D90AC;
+shl0c_range_tbl = 0x800D90CC;

@@ -14,7 +14,7 @@ void shl0c_init(SHL_WORK *wp)
     SVECTOR p;
     VECTOR v;
 
-    wp->box_78 = &D_800D9080;
+    wp->box_78 = &shl0c_box;
     wp->col_bc = 0;
     wp->col_c0 = 0;
     wp->col_c4 = 0;
@@ -27,7 +27,7 @@ void shl0c_init(SHL_WORK *wp)
     rot.vy      = Player_work.rot.vy & 0xFFF;
     rot.vz      = 0;
     RotMatrixYXZ(&rot, &wp->draw.mdl.mtx_8c);
-    v.vx = v.vy = v.vz = D_800D908C[wp->value_f];
+    v.vx = v.vy = v.vz = shl0c_scale_tbl[wp->value_f];
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
     rot.vx = 0;
     rot.vy = 0;
@@ -90,7 +90,7 @@ void shl0c_main(SHL_WORK *wp)
     rot.vy = Player_work.rot.vy & 0xFFF;
     rot.vz = 0;
     RotMatrixYXZ(&rot, &wp->draw.mdl.mtx_8c);
-    v.vx = v.vy = v.vz = D_800D908C[wp->value_f];
+    v.vx = v.vy = v.vz = shl0c_scale_tbl[wp->value_f];
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
     rot.vx = 0;
     rot.vy = 0;
@@ -128,9 +128,10 @@ void shl0c_atari_set(SHL_WORK *wp)
     p.vx = (wp->fpos.w.x + (wp->vel.vx << 10)) >> 16;
     p.vy = (wp->fpos.w.y + (wp->vel.vy << 10)) >> 16;
     p.vz = (wp->fpos.w.z + (wp->vel.vz << 10)) >> 16;
-    Set_Atari(&p, D_800D90AC[wp->value_f], 0, 0, wp->value_1, &wp->col_c4, 0x2000001, 0, 0x80);
-    Set_Atari(&p, D_800D90AC[wp->value_f], 0, 0x4000, wp->value_1, &wp->col_bc, 0x28000001, 0,
+    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0, wp->value_1, &wp->col_c4, 0x2000001, 0,
               0x80);
+    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0x4000, wp->value_1, &wp->col_bc,
+              0x28000001, 0, 0x80);
     wp->col_bc = 0;
     wp->col_c0 = 0;
     wp->col_c4 = 0;
@@ -138,7 +139,7 @@ void shl0c_atari_set(SHL_WORK *wp)
 }
 
 // 1 if an enemy shot (Shl_work_tbl) is within 1000 units of the player and inside the arc
-// D_800D90CC[level] around the player's facing.
+// shl0c_range_tbl[level] around the player's facing.
 uint8 shl0c_enemy_shot_check(SHL_WORK *wp)
 {
     SVECTOR p;
@@ -153,7 +154,7 @@ uint8 shl0c_enemy_shot_check(SHL_WORK *wp)
 
     p     = Player_work.pos;
     r     = Player_work.rot;
-    range = D_800D90CC[wp->value_f];
+    range = shl0c_range_tbl[wp->value_f];
     for (i = 0; i < 32; i++)
     {
         obj = &Shl_work_tbl[i];

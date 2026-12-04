@@ -66,7 +66,7 @@ void shl05_init(SHL_WORK *wp)
     wp->old_fpos.w.y = wp->fpos.w.y;
     wp->old_fpos.w.z = wp->fpos.w.z - (wp->vel.vz << 10);
     Obj_pos_adj_round(&wp->old_fpos, &wp->old_pos);
-    wp->box_78            = &D_800D95B0;
+    wp->box_78            = &shl05_box;
     wp->draw.spr.scale_96 = shl05_scale_tbl[0].scale_96;
     wp->draw.spr.scale_97 = shl05_scale_tbl[0].scale_97;
     wp->draw.spr.size_98  = 0x18;

@@ -163,7 +163,7 @@ void func_8010506C(ST04_ACTOR *wp)
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if ((sint16)step == 0 && !Camera_moving())
             {
-                Message_event_set(&wp->position, 3, 0, func_801053BC());
+                Message_event_set(&wp->position, 3, 0, st04_em09_02_msg_get());
                 EM_Char_Set(wp, 8, 0);
                 wp->routine_1 = 0;
                 wp->routine_0++;
@@ -239,7 +239,7 @@ sint32 st04_stcom04_talk_check(ST04_ACTOR *wp)
     return 0;
 }
 
-sint32 func_801053BC(void)
+sint32 st04_em09_02_msg_get(void)
 {
     sint32 script;
 

@@ -143,7 +143,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 1:
             if (trigger != 0)
             {
-                func_80117C50((STAGE_OBJ *)wp, 0x2C, 0, &D_8011C204[0]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 0, &D_8011C204[0]);
                 wp->value_C++;
                 wp->timer_1C = 0;
                 if (Moji_flag & 0x800000)
@@ -187,7 +187,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 1; i < 4; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 wp->value_C++;
                 wp->routine_2++;
@@ -198,11 +198,11 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 4; i < 7; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 for (i = 0; i < 4; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
                 }
                 MojiTaskExec2(4, 0x19);
                 wp->value_C++;
@@ -222,7 +222,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
                 }
                 for (i = 7; i < 10; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -244,7 +244,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 4; i < 8; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
                 }
                 MojiTaskExec2(4, 0x1B);
                 wp->timer_1C = 0;
@@ -257,7 +257,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 10; i < 13; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -270,7 +270,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 13; i < 17; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 MojiTaskExec2(4, 0x19);
                 wp->timer_1C = 0;
@@ -295,7 +295,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 17; i < 20; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -308,7 +308,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 20; i < 24; i++)
                 {
-                    func_80117C50((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
                 }
                 wp->timer_1C = 0;
                 wp->value_C++;
@@ -318,7 +318,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 13:
             if (trigger != 0)
             {
-                func_80117C50((STAGE_OBJ *)wp, 0x2C, 24, &D_8011C204[24]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 24, &D_8011C204[24]);
                 wp->timer_1C = 0;
                 wp->value_C++;
                 wp->routine_2++;
@@ -327,7 +327,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 14:
             if (trigger != 0)
             {
-                func_80117C50((STAGE_OBJ *)wp, 0x2C, 25, &D_8011C204[25]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 25, &D_8011C204[25]);
                 for (i = 4; i < 8; i++)
                 {
                     if (D_801203D4[i]->flags_0 != 0 && D_801203D4[i]->kind_2 == 0x32)
@@ -819,7 +819,7 @@ sint32 func_80117B14(ST0B_EVENT *wp, sint32 arg)
     return ret;
 }
 
-void func_80117C50(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place)
+void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place)
 {
     STAGE_OBJ *obj;
     ST0B_SETUP_2C *setup;

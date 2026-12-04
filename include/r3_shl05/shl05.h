@@ -33,7 +33,7 @@ typedef struct
 
 extern SHL05_LEVEL D_80089C6C[];
 
-extern SHL_BOX D_800D95B0;
+extern SHL_BOX shl05_box;
 extern SHL05_SCALE shl05_scale_tbl[6];
 extern SHL_FUNC shl05_move_tbl[]; // routine_0 handlers
 extern uint32 shl05_player_dist;  // distance to the player, scaled to 0x80

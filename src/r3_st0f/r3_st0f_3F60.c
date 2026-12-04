@@ -26,7 +26,7 @@ void st0f_em26_02_variant_0(ST0F_OBJ *wp)
             {
                 if (Camera_moving() == 0)
                 {
-                    Message_event_set(&wp->position, 3, 0, func_801045C0());
+                    Message_event_set(&wp->position, 3, 0, st0f_em26_02_msg_get());
                     EM_Char_Set(wp, 8, 0);
                     wp->routine_1 = 0;
                     wp->routine_0++;
@@ -204,7 +204,7 @@ sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp)
 }
 
 // The scene for the next talk, from the story flags.
-sint32 func_801045C0(void)
+sint32 st0f_em26_02_msg_get(void)
 {
     sint32 r;
 

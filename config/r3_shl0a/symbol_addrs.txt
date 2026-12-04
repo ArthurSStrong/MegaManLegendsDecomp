@@ -6,3 +6,6 @@ shl0a_init = 0x800D8854; // type:func
 shl0a_main = 0x800D8A88; // type:func
 shl0a_explosion_ring_set = 0x800D8BE8; // type:func
 shl0a_atari_set = 0x800D8E48; // type:func
+shl0a_box = 0x800D8F04;
+shl0a_size_tbl = 0x800D8F10;
+shl0a_scale_tbl = 0x800D8F40;

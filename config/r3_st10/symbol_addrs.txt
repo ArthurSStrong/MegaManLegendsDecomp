@@ -416,3 +416,4 @@ st10_shl_kind_tbl = 0x8010F1F0;
 st10_w48_kind_tbl = 0x8010F2AC;
 st10_eve_kind_tbl = 0x8010F2EC;
 st10_w50_kind_tbl = 0x8010F2F0;
+st10_shl2d_puff_emit = 0x8010AE98; // type:func
