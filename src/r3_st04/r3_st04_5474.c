@@ -222,7 +222,7 @@ void st04_em0d_02_move(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010C9CC[wp->variant_3](wp);
+    st04_em0d_02_variant_tbl[wp->variant_3](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -237,7 +237,7 @@ void st04_em0d_02_move(ST04_ACTOR *wp)
     }
 }
 
-void func_80105C08(ST04_ACTOR *wp)
+void st04_em0d_02_variant_0(ST04_ACTOR *wp)
 {
     STCOM_SVECTOR pos;
     STCOM_FIXED_VECTOR cam;
@@ -411,7 +411,7 @@ void st04_em0f_02_move(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010CA2C[wp->variant_3](wp);
+    st04_em0f_02_variant_tbl[wp->variant_3](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -666,7 +666,7 @@ void st04_em13_02_main(ST04_ACTOR *wp)
     ctl = &wp->ctl;
     if (wp->ctl.flags_0 & 0x10)
     {
-        func_80107850(wp);
+        st04_em13_02_talk_check(wp);
     }
     st04_em13_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.timer_A != 0)
@@ -700,7 +700,7 @@ void st04_em13_02_variant_2_main(ST04_ACTOR *wp)
     ctl = &wp->ctl;
     if (wp->ctl.flags_0 & 0x10)
     {
-        func_80107850(wp);
+        st04_em13_02_talk_check(wp);
     }
     st04_em13_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.timer_A != 0)
@@ -734,7 +734,7 @@ void st04_em13_02_variant_1_main(ST04_ACTOR *wp)
 {
     if (wp->ctl.flags_0 & 0x10)
     {
-        func_80107850(wp);
+        st04_em13_02_talk_check(wp);
     }
     st04_em13_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.timer_A != 0)
@@ -1169,7 +1169,7 @@ sint32 func_801077E8(ST04_ACTOR *wp)
     return 1;
 }
 
-sint32 func_80107850(ST04_ACTOR *wp)
+sint32 st04_em13_02_talk_check(ST04_ACTOR *wp)
 {
     if (Player_work.target_184 == wp)
     {
@@ -1186,7 +1186,7 @@ void st04_em16_02_move(ST04_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010CAA8[wp->variant_3](wp);
+    st04_em16_02_variant_tbl[wp->variant_3](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -1201,7 +1201,7 @@ void st04_em16_02_move(ST04_ACTOR *wp)
     }
 }
 
-void func_80107990(ST04_ACTOR *wp)
+void st04_em16_02_variant_0(ST04_ACTOR *wp)
 {
     ST04_PL_WORK *pl;
     sint16 step;

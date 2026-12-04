@@ -166,7 +166,7 @@ void func_80105B9C(ST08_ACTOR *wp, ST08_HIT *hit)
     hit->value_8 = 0;
 }
 
-void func_80105C2C(ST08_ACTOR *wp)
+void st08_em08_action_0(ST08_ACTOR *wp)
 {
     wp->position.x        = 0x1F4;
     wp->position.y        = -1;
@@ -197,7 +197,7 @@ void func_80105C2C(ST08_ACTOR *wp)
 }
 
 // Retail sets up the hit pointer (s2) before the position pointer (s0); GCC the other way round.
-void func_80105D54(ST08_ACTOR *wp)
+void st08_em08_action_1(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     STAGE_10C *obj;
@@ -241,7 +241,7 @@ void func_80105D54(ST08_ACTOR *wp)
 }
 
 // Retail computes &wp->hit early into a2 and the position into a1 (Sound_call2's argument); GCC swaps the two registers and adds a move.
-void func_80105F1C(ST08_ACTOR *wp)
+void st08_em08_action_2(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     sint16 id;
@@ -295,7 +295,7 @@ void func_80105F1C(ST08_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_801060C0(ST08_ACTOR *wp)
+void st08_em08_action_3(ST08_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
@@ -328,7 +328,7 @@ void func_801060C0(ST08_ACTOR *wp)
 
 void st08_em08_main(STAGE_OBJ *wp)
 {
-    D_80113AB4[wp->routine_1](wp);
+    st08_em08_action_tbl[wp->routine_1](wp);
 }
 
 void func_80106254(ST08_ACTOR *wp)

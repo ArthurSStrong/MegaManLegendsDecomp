@@ -83,7 +83,7 @@ typedef struct
     uint8 reservedDC[0x30];                 // DC
 } ST0D_ORBITER;
 
-// Scene_work's halfword at +4, read on its own by the talk routines (func_80102210).
+// Scene_work's halfword at +4, read on its own by the talk routines (st0d_w5a4_05_05_main).
 #define ST0D_SCENE_HALF_4(scene) (*(uint16 *)((uint8 *)(scene) + 4))
 
 // A signed byte of a STAGE_OBJ that STAGE_OBJ leaves reserved (+0x143 and +0x147: func_80102C00).
@@ -595,7 +595,7 @@ extern STAGE_OBJ_FUNC st0d_em55_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_stern_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_bow_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_spray_tbl[];
-extern ST0D_TALK_FUNC D_8010D440[];
+extern ST0D_TALK_FUNC st0d_w5a4_05_05_tbl[];
 extern ST0D_GRID6_FUNC st0d_smoke_puff_tbl[];
 extern ST0D_CELL_FUNC st0d_smoke_draw_tbl[];
 extern uint8 D_8010C7A0;

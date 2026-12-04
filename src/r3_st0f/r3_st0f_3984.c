@@ -152,7 +152,7 @@ void st0f_em26_02_move(ST0F_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    D_8010612C[wp->variant_3](wp);
+    st0f_em26_02_variant_tbl[wp->variant_3](wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);

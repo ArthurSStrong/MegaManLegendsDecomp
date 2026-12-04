@@ -30,13 +30,13 @@ void st00_em0a_02_pose_0(void)
 {
 }
 
-void func_8010452C(STAGE_OBJ *wp)
+void st00_em0a_02_pose_1_0(STAGE_OBJ *wp)
 {
     wp->u_C.timer = 500;
     wp->routine_2++;
 }
 
-void func_80104544(STAGE_OBJ *wp)
+void st00_em0a_02_pose_1_1(STAGE_OBJ *wp)
 {
     if (--wp->u_C.timer == 0)
     {
@@ -48,7 +48,7 @@ void func_80104544(STAGE_OBJ *wp)
     wp->position_fixed.v.y -= 0x30750;
 }
 
-void func_801045EC(STAGE_OBJ *wp)
+void st00_em0a_02_pose_1_2(STAGE_OBJ *wp)
 {
     if (--wp->u_C.timer == 0x1C)
     {
@@ -72,7 +72,7 @@ void func_801045EC(STAGE_OBJ *wp)
     wp->rotation.y += 3;
 }
 
-void func_80104730(STAGE_OBJ *wp)
+void st00_em0a_02_pose_1_3(STAGE_OBJ *wp)
 {
     wp->rotation.y += 0xC;
     Obj_pos_set(wp, 0x900, -0xFA, 0);
@@ -90,7 +90,7 @@ void st00_em0a_02_pose_1(ST00_MOVER *wp)
     wp->position_fixed_prev.z  = wp->position_fixed.v.z;
     wp->rotation_prev.words[0] = wp->rotation.words[0];
     wp->rotation_prev.words[1] = wp->rotation.words[1];
-    D_8011BF10[wp->routine_2](wp);
+    st00_em0a_02_pose_1_tbl[wp->routine_2](wp);
     Ride_carry(STAGE_SCENE.slot_24[0], wp);
 }
 

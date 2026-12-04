@@ -7,7 +7,7 @@ void st0a_w5a4_0b_move(STAGE_OBJ *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
-    D_801162B0[wp->variant_3](wp, &Scene_work, (STAGE_FACE *)&wp->ext_3C0[0xC0]);
+    st0a_w5a4_0b_variant_tbl[wp->variant_3](wp, &Scene_work, (STAGE_FACE *)&wp->ext_3C0[0xC0]);
     st0a_face_update(wp, (STAGE_FACE *)&wp->ext_3C0[0xC0]);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -23,7 +23,7 @@ void st0a_w5a4_0b_move(STAGE_OBJ *wp)
 void st0a_face_set(ST0A_VIEW *wp, STAGE_FACE *face, sint32 index);
 #endif
 
-void func_8010F1F0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {
@@ -201,7 +201,7 @@ void func_8010F1F0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 void func_8010FBD0(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder);
 #endif
 
-void func_8010F774(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {

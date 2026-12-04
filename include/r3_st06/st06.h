@@ -432,7 +432,7 @@ void st06_em14_01_variant_1(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st06_em14_01_variant_0_tbl[];
 void st06_em14_01_variant_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801251CC[];
+extern STAGE_OBJ_FUNC st06_em14_02_variant_0_tbl[];
 void st06_em14_02_variant_0(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st06_em24_03_tbl[];
@@ -1041,11 +1041,11 @@ sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp);
 
 sint32 Scr_height_check(void *wp);
 
-void func_801134B8(ST06_ACTOR *wp);
+void st06_em25_0b_model_init(ST06_ACTOR *wp);
 
 extern ST06_ACTOR_FUNC st06_em42_01_tbl[];
 void st06_em42_01_move(ST06_ACTOR *wp);
-void func_8010EF94(ST06_ACTOR *wp);
+void st06_em14_0b_model_init(ST06_ACTOR *wp);
 
 // A ROCK_NEO record per object kind (Em_param_tbl).
 typedef struct
@@ -1199,7 +1199,7 @@ typedef struct
     sint32 value_1C;                   // 45C
     uint8 reserved20[8];               // 460
     uint8 track_28[0x10];              // 468: Search_Player_Init
-    STCOM_SVECTOR_W probe_38;          // 478: a point ahead (func_80118708), or a rotation
+    STCOM_SVECTOR_W probe_38;          // 478: a point ahead (_obj_ahead_check), or a rotation
     STCOM_FIXED_VECTOR probe_fixed_40; // 480: or a scale (st06_w5a4_0d_01_homing_fire)
     STCOM_SVECTOR target_50;           // 490: the point it turns to
     STCOM_SVECTOR hit_pos_58;          // 498: joint 5
@@ -1643,7 +1643,7 @@ typedef struct
     uint8 reservedBC[0x50]; // BC
 } ST06_HOMER;
 
-sint32 func_80118708(ST06_CRAB *wp);
+sint32 st06_w5a4_0d_01_obj_ahead_check(ST06_CRAB *wp);
 
 sint32 func_801187D4(ST06_CRAB *wp);
 

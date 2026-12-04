@@ -393,7 +393,7 @@ void st17_eve0a_main_0(STAGE_OBJ *wp)
             func_801161C8(wp);
             break;
         case 3:
-            func_80116510(wp);
+            st17_eve0a_life_check(wp);
             if (wp->u_C.b.byte_C != wp->u_C.b.byte_D && st17_eve0a_flyers_check(wp) != 0)
             {
                 if (st17_eve0a_gauge_check() != 0)
@@ -474,7 +474,7 @@ void st17_eve0a_main_1(STAGE_OBJ *wp)
             }
             break;
         case 2:
-            func_80116510(wp);
+            st17_eve0a_life_check(wp);
             if (D_80122B50->timer_C == 1)
             {
                 if (st17_eve0a_gauge_check() == 0)
@@ -561,7 +561,7 @@ void st17_eve0a_main_2(STAGE_OBJ *wp)
             }
             break;
         case 2:
-            func_80116510(wp);
+            st17_eve0a_life_check(wp);
             if (D_80122B50->timer_C == 1)
             {
                 if (st17_eve0a_gauge_check() != 0)
@@ -909,7 +909,7 @@ void func_801161C8(STAGE_OBJ *wp)
     }
 }
 
-void func_80116510(STAGE_OBJ *wp)
+void st17_eve0a_life_check(STAGE_OBJ *wp)
 {
     sint16 life;
     sint16 max;

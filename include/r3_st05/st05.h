@@ -499,7 +499,7 @@ extern ST05_OBJ_FUNC st05_w5a4_09_06_action_tbl[];
 void func_8011F5A0(ST05_OBJ *wp);
 void st05_w5a4_09_06_main(ST05_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80132400[];
+extern STAGE_OBJ_FUNC st05_shl2e_tbl[];
 void st05_shl2e_move(STAGE_OBJ *wp);
 
 void func_80101228(STAGE_ROOM *wp);

@@ -45,7 +45,7 @@ typedef struct
     uint32 key_20;         // 20
 } ST08_EV;
 
-// Scale choices copied to the stack by func_8010C3D8.
+// Scale choices copied to the stack by st08_shl26_matrix_set.
 typedef struct
 {
     sint16 value[3];
@@ -56,7 +56,7 @@ extern ST08_SCALE_SIZES D_801001D8;
 extern STAGE_FUNC st08_eve0f_tbl[];
 extern STAGE_FUNC st08_eve12_tbl[];
 extern STAGE_OBJ_FUNC D_80113AAC[];
-extern STAGE_OBJ_FUNC D_80113AB4[];
+extern STAGE_OBJ_FUNC st08_em08_action_tbl[];
 extern STAGE_OBJ_FUNC D_80113AC4[];
 extern STAGE_OBJ_FUNC st08_em4a_01_action_tbl[];
 extern STAGE_OBJ_FUNC st08_em4a_01_tbl[];
@@ -450,7 +450,7 @@ extern ST08_10C_FUNC st08_shl2f_tbl[];
 
 void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale);
 
-void func_8010C3D8(ST08_10C *wp);
+void st08_shl26_matrix_set(ST08_10C *wp);
 void func_8010C4AC(ST08_10C *wp);
 
 void st08_shl26_split_open(ST08_10C *wp, sint32 angle);

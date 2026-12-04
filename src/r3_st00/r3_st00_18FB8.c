@@ -127,7 +127,7 @@ void st00_eve03_main(STCOM02_WORK *wp)
         wp->script_1C = wp->step_20 = D_8011CF28[1];
         wp->routine_0               = 2;
     }
-    func_80119580(wp);
+    st00_eve03_clut_blend(wp);
 }
 
 void st00_eve03_close(STCOM02_WORK *wp)
@@ -136,10 +136,10 @@ void st00_eve03_close(STCOM02_WORK *wp)
     {
         Close_EFFECT_WORK(wp);
     }
-    func_80119580(wp);
+    st00_eve03_clut_blend(wp);
 }
 
-void func_80119580(STCOM02_WORK *wp)
+void st00_eve03_clut_blend(STCOM02_WORK *wp)
 {
     sint32 unused[2];
     sint32 src;

@@ -453,7 +453,7 @@ void func_80116134(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_eve09_tbl[];
 void st0b_eve09_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C178[];
+extern STAGE_OBJ_FUNC st0b_eve09_action_tbl[];
 void st0b_eve09_main(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_eve0c_tbl[];
@@ -1723,7 +1723,8 @@ STAGE_OBJ *Open_WORK_5A4(void);
 
 void st0b_sub_damage(ST0B_OBJ *wp, ST0B_BOB *bob);
 
-// The slot func_8011754C runs (a timed event with D_80120368's object), with its frame counter.
+// The slot st0b_eve09_action_4 runs (a timed event with D_80120368's object), with its frame
+// counter.
 typedef struct
 {
     uint8 flags_0;         // 00

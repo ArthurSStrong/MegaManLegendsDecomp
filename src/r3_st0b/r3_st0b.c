@@ -2527,7 +2527,7 @@ void st0b_w5a4_0c_01_action_0(ST0B_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80106C90(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_splash_near_player(ST0B_OBJ *wp);
 #endif
 
 void st0b_w5a4_0c_01_action_2(ST0B_OBJ *wp)
@@ -2579,7 +2579,7 @@ void st0b_w5a4_0c_01_action_2(ST0B_OBJ *wp)
                     ep->sprite.pos_8[2] =
                         ((STCOM_SVECTOR *)((uint8 *)wp + (joint << 3) + 0x180))->z;
                 }
-                func_80106C90(wp);
+                st0b_w5a4_0c_01_splash_near_player(wp);
                 wp->routine_2++;
                 Set_Atari(&pl->position, 0x60, 0, 0x8000, wp->value_1, &wp->value_464,
                           Work_5A4_param_tbl[wp->kind_2]->hit_E | 0x04000000, 0, 0x80);
@@ -2729,7 +2729,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
             {
                 if (ctl->count_6 == 0)
                 {
-                    func_80106C90(wp);
+                    st0b_w5a4_0c_01_splash_near_player(wp);
                 }
                 ctl->count_6 = (ctl->count_6 + 1) & 0x3F;
                 ctl->flags_0 |= 0x400;
@@ -3216,7 +3216,7 @@ sint32 func_80106B08(ST0B_OBJ *wp, sint32 side)
     return 0;
 }
 
-void func_80106C90(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_splash_near_player(ST0B_OBJ *wp)
 {
     STCOM_EFFECT *ep;
     sint32 dist;

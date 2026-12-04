@@ -596,3 +596,5 @@ st1a_arena_outer_check = 0x8011EA54; // type:func
 st1a_arena_circle_check = 0x8011EAC0; // type:func
 st1a_w5a4_16_00_y_move = 0x8011F150; // type:func
 st1a_w5a4_16_00_debris_drop = 0x8011F208; // type:func
+st1a_w5a4_13_00_model_init = 0x80117AB4; // type:func
+st1a_blast_action_tbl = 0x80138EF4;

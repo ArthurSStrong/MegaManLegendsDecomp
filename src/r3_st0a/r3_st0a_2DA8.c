@@ -11,7 +11,8 @@ void st0a_em00_02_move(STAGE_OBJ *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
-    D_80115938[wp->variant_3](wp, &Scene_work, (STCOM_SVECTOR *)&wp->reserved30C[0x3C]);
+    st0a_em00_02_variant_tbl[wp->variant_3](wp, &Scene_work,
+                                            (STCOM_SVECTOR *)&wp->reserved30C[0x3C]);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
         EM_Char_Set(wp, wp->anim_AC, 0);
@@ -22,7 +23,7 @@ void st0a_em00_02_move(STAGE_OBJ *wp)
     }
 }
 
-void func_80102E8C(STAGE_OBJ *wp, STAGE_OBJ *arg1)
+void st0a_em00_02_variant_0(STAGE_OBJ *wp, STAGE_OBJ *arg1)
 {
     switch (wp->routine_0)
     {
@@ -50,7 +51,7 @@ void func_80102E8C(STAGE_OBJ *wp, STAGE_OBJ *arg1)
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_80102F58(STAGE_OBJ *wp, STAGE_OBJ *arg1)
+void st0a_em00_02_variant_1(STAGE_OBJ *wp, STAGE_OBJ *arg1)
 {
     uint8 temp_v1;
 
@@ -78,9 +79,9 @@ void func_80102F58(STAGE_OBJ *wp, STAGE_OBJ *arg1)
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_80103028(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
+void st0a_em00_02_variant_2(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
 {
-    D_80115948[wp->routine_0](wp, arg, hit);
+    st0a_em00_02_variant_2_tbl[wp->routine_0](wp, arg, hit);
     if (hit->y != 0)
     {
         Model_Shadow_Trans(wp, 0x28, 0x200, 0);
@@ -394,9 +395,9 @@ void func_80103630(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
     }
 }
 
-void func_8010387C(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
+void st0a_em00_02_variant_3(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
 {
-    D_80115960[wp->routine_0](wp, arg, hit);
+    st0a_em00_02_variant_3_tbl[wp->routine_0](wp, arg, hit);
     if (hit->y != 0)
     {
         Model_Shadow_Trans(wp, 0x28, 0x200, 0);

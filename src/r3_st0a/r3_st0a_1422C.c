@@ -3,10 +3,10 @@
 
 void st0a_eve0d_move(STAGE_OBJ *wp)
 {
-    D_80116594[wp->variant_3](wp);
+    st0a_eve0d_variant_tbl[wp->variant_3](wp);
 }
 
-void func_80114268(ST0A_EV *wp)
+void st0a_eve0d_variant_0(ST0A_EV *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -66,7 +66,7 @@ void func_80114268(ST0A_EV *wp)
     }
 }
 
-void func_801143F8(ST0A_EV *wp)
+void st0a_eve0d_variant_1(ST0A_EV *wp)
 {
     STAGE_PL_VIEW *pl;
 

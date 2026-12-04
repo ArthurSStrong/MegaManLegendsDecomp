@@ -791,7 +791,7 @@ void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
             wp->value_4C.half[1] = pl->position.y - (sint16)(wp->position.y + 0x40);
             Obj_pos_set(wp, wp->value_4C.half[0] << 4,
                           (D_800BBCF8[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
-            if (func_80118708(wp))
+            if (st06_w5a4_0d_01_obj_ahead_check(wp))
             {
                 wp->routine_2 = 5;
                 body->flags_0 |= 0x20;
@@ -1025,7 +1025,7 @@ void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
             }
             if (wp->value_A6 != 0)
             {
-                if ((body->flags_0 & 0x800) || func_80118708(wp) == 0)
+                if ((body->flags_0 & 0x800) || st06_w5a4_0d_01_obj_ahead_check(wp) == 0)
                 {
                     wp->anim_AC = 0xA;
                     wp->routine_2 += 2;
@@ -1041,7 +1041,7 @@ void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
         case 2:
             if (wp->value_A6 != 0)
             {
-                if ((body->flags_0 & 0x800) || func_80118708(wp) == 0)
+                if ((body->flags_0 & 0x800) || st06_w5a4_0d_01_obj_ahead_check(wp) == 0)
                 {
                     wp->anim_AC = 0xA;
                     wp->routine_2++;
@@ -1152,7 +1152,7 @@ void st06_w5a4_0d_01_action_6(ST06_CRAB *wp)
                 }
                 body->flags_0 |= 1;
             }
-            else if (func_80118708(wp))
+            else if (st06_w5a4_0d_01_obj_ahead_check(wp))
             {
                 wp->u_C.b.byte_D = 5;
                 body->flags_0 |= 1;
@@ -1203,7 +1203,7 @@ void st06_w5a4_0d_01_action_6(ST06_CRAB *wp)
     }
 }
 
-sint32 func_80118708(ST06_CRAB *wp)
+sint32 st06_w5a4_0d_01_obj_ahead_check(ST06_CRAB *wp)
 {
     if (wp->body.timer_82 != 0)
     {

@@ -733,7 +733,7 @@ void func_801267B0(STAGE_OBJ *wp, uint8 kind)
 
 void st05_shl2e_move(STAGE_OBJ *wp)
 {
-    D_80132400[wp->routine_0](wp);
+    st05_shl2e_tbl[wp->routine_0](wp);
     Solid_mover_set(wp);
 }
 

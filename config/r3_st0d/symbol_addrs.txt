@@ -239,3 +239,7 @@ st0d_em55_init = 0x80109944; // type:func
 st0d_em55_main = 0x80109A38; // type:func
 st0d_em1d_01_bob_init = 0x8010964C; // type:func
 st0d_em1d_01_bob_move = 0x80109714; // type:func
+st0d_w5a4_05_05_tbl = 0x8010D440;
+st0d_w5a4_05_05_init = 0x80102168; // type:func
+st0d_w5a4_05_05_main = 0x80102210; // type:func
+st0d_w5a4_05_05_close = 0x80102628; // type:func

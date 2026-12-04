@@ -132,7 +132,7 @@ void st14_shl28_init(ST14_PROP *wp)
     wp->position_prev          = wp->position;
     wp->model.color_B4         = 0x2808080;
     Model_work_init(wp, NULL);
-    func_801123AC(wp);
+    st14_shl28_atari_set(wp);
     wp->count_F = 0;
     wp->routine_0++;
 }
@@ -176,11 +176,11 @@ void st14_shl28_main(ST14_PROP *wp)
     model->pos_AC.z = wp->position.z = wp->position_fixed.f.z.words.integer;
     if (wp->count_F < 0x3C)
     {
-        func_801123AC(wp);
+        st14_shl28_atari_set(wp);
     }
 }
 
-void func_801123AC(ST14_PROP *wp)
+void st14_shl28_atari_set(ST14_PROP *wp)
 {
     Set_Atari(&wp->position, wp->count_F * 3 + 0x40, 0, 0xA000, wp->value_1, &wp->hit_BC,
                   0x8000020, 0, 0x80);

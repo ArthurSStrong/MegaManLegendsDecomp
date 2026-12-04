@@ -531,7 +531,7 @@ void st06_em25_0b_variant_0(STAGE_OBJ *wp)
 {
     if (wp->routine_0 == 0)
     {
-        func_801134B8(wp);
+        st06_em25_0b_model_init(wp);
         wp->routine_0++;
     }
 }
@@ -545,7 +545,7 @@ void st06_em25_0b_variant_1(ST06_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801134B8(wp);
+            st06_em25_0b_model_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -583,7 +583,7 @@ void st06_em25_0b_variant_1(ST06_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801134B8(ST06_ACTOR *wp)
+void st06_em25_0b_model_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);

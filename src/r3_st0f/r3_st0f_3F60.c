@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0f.h"
 
-void func_80103F60(ST0F_OBJ *wp)
+void st0f_em26_02_variant_0(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -52,7 +52,7 @@ void func_80103F60(ST0F_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801040E0(ST0F_OBJ *wp)
+void st0f_em26_02_variant_1(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -105,7 +105,7 @@ void func_801040E0(ST0F_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80104264(ST0F_OBJ *wp)
+void st0f_em26_02_variant_2(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 

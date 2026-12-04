@@ -10,7 +10,8 @@
 // Talk routines: the work slot, the scene's script position and the slot's face.
 typedef void (*ST0A_TALK_FUNC)(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 
-// The routines of D_80115938: the work slot, the scene's script position and the slot's +0x348.
+// The routines of st0a_em00_02_variant_tbl: the work slot, the scene's script position and the
+// slot's +0x348.
 typedef void (*ST0A_SCENE_HIT_FUNC)(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit);
 
 // From r3_st17 (ST17_SPRITE).
@@ -833,7 +834,7 @@ extern STAGE_ROOM2_FUNC *st0a_room_script_tbl[];
 extern STAGE_OBJ_FUNC st0a_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC st0a_shl2e_tbl[];
 extern STAGE_OBJ_FUNC st0a_smoke_column_puff_tbl[];
-extern STAGE_OBJ_FUNC D_80116594[];
+extern STAGE_OBJ_FUNC st0a_eve0d_variant_tbl[];
 extern uint8 D_80114EE0[];
 extern STAGE_ROOM2_FUNC D_80114F50[];
 extern STAGE_PART_FUNC st0a_smoke_variant_tbl[];
@@ -843,8 +844,8 @@ extern ST0A_GRID6_FUNC st0a_smoke_puff_tbl[];
 extern ST0A_CELL_FUNC st0a_smoke_draw_tbl[];
 extern uint8 D_80114EE8[];
 extern uint8 D_80114EF0[][8];
-extern ST0A_HIT_FUNC D_80115948[];
-extern ST0A_HIT_FUNC D_80115960[];
+extern ST0A_HIT_FUNC st0a_em00_02_variant_2_tbl[];
+extern ST0A_HIT_FUNC st0a_em00_02_variant_3_tbl[];
 extern void *D_8011499C[];
 extern void *D_801149C8[];
 extern void *D_80114A14[];
@@ -864,7 +865,7 @@ extern uint8 D_80115558[];
 extern STAGE_ROOM2_FUNC D_801155A4[];
 extern uint8 D_801155B4[];
 extern STAGE_ROOM2_FUNC D_801158BC[];
-extern ST0A_SCENE_HIT_FUNC D_80115938[];
+extern ST0A_SCENE_HIT_FUNC st0a_em00_02_variant_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_action_tbl[];
 extern sint16 D_80115988[]; // the enemy's hit box
@@ -878,7 +879,7 @@ extern STCOM_FIXED_VECTOR D_80116250; // the same point in 16.16
 extern STCOM_SVECTOR D_80116260[6];   // the six hit points' offsets, in 16ths
 extern sint16 D_80116290[];
 extern sint16 D_80116292[];
-extern ST0A_TALK_FUNC D_801162B0[];
+extern ST0A_TALK_FUNC st0a_w5a4_0b_variant_tbl[];
 extern void *D_80116334[];
 extern void *D_80116360[];
 extern void *D_8011638C[];
@@ -926,7 +927,7 @@ void func_8010E584(STAGE_OBJ *wp);
 void func_80100DE8(STAGE_ROOM *wp);
 void func_80100E34(STAGE_ROOM *wp);
 void func_801015D4(STAGE_OBJ *wp);
-void func_80102F58(STAGE_OBJ *wp, STAGE_OBJ *arg1);
+void st0a_em00_02_variant_1(STAGE_OBJ *wp, STAGE_OBJ *arg1);
 void func_80103530(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);

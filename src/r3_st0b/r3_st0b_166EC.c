@@ -109,7 +109,7 @@ void st0b_eve09_init(ST0B_EVENT *wp)
 
 void st0b_eve09_main(STAGE_OBJ *wp)
 {
-    D_8011C178[wp->routine_1](wp);
+    st0b_eve09_action_tbl[wp->routine_1](wp);
 }
 
 void st0b_eve09_close(STAGE_OBJ *wp)
@@ -117,7 +117,7 @@ void st0b_eve09_close(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_80116A88(ST0B_EVENT *wp)
+void st0b_eve09_action_0(ST0B_EVENT *wp)
 {
     ST0B_PL *pl;
     sint32 trigger;
@@ -353,7 +353,7 @@ void func_80116A88(ST0B_EVENT *wp)
     func_80117DD8(wp);
 }
 
-void func_801170A8(ST0B_EVENT *wp)
+void st0b_eve09_action_1(ST0B_EVENT *wp)
 {
     ST0B_PL *pl;
 
@@ -416,7 +416,7 @@ void func_801170A8(ST0B_EVENT *wp)
     }
 }
 
-void func_80117220(ST0B_EVENT *wp)
+void st0b_eve09_action_2(ST0B_EVENT *wp)
 {
     switch (wp->routine_2)
     {
@@ -449,7 +449,7 @@ void func_80117220(ST0B_EVENT *wp)
     }
 }
 
-void func_80117300(ST0B_EVENT *wp)
+void st0b_eve09_action_3(ST0B_EVENT *wp)
 {
     ST0B_PL *pl;
 
@@ -544,7 +544,7 @@ void func_80117300(ST0B_EVENT *wp)
     }
 }
 
-void func_8011754C(ST0B_EVENT *wp)
+void st0b_eve09_action_4(ST0B_EVENT *wp)
 {
     ST0B_PL *pl;
 
@@ -650,7 +650,7 @@ void func_8011754C(ST0B_EVENT *wp)
     }
 }
 
-void func_80117830(STAGE_OBJ *wp)
+void st0b_eve09_action_5(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {

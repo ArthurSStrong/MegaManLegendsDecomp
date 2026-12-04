@@ -611,7 +611,7 @@ void func_801283CC(STAGE_OBJ *wp);
 
 void func_8010182C(STAGE_ROOM *wp);
 
-void func_80117AB4(STAGE_OBJ *wp, void *face); // face is unused but passed
+void st1a_w5a4_13_00_model_init(STAGE_OBJ *wp, void *face); // face is unused but passed
 
 extern STAGE_OBJ_FUNC st1a_w5a4_16_00_tbl[];
 void st1a_w5a4_16_00_move(STAGE_OBJ *wp);
@@ -811,7 +811,7 @@ extern uint8 D_80138D5D[];
 extern sint32 D_80138DC8[];
 extern sint32 D_80138DD8[];
 extern uint8 D_80138EE0[][4];
-extern STAGE_OBJ50_FUNC D_80138EF4[];
+extern STAGE_OBJ50_FUNC st1a_blast_action_tbl[];
 extern STAGE_OBJ50_FUNC D_801336B8[];
 extern sint16 D_801396F4;
 extern uint16 D_801396F8;

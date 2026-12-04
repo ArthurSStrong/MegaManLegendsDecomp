@@ -635,3 +635,4 @@ st05_shl22_point_check = 0x80125F34; // type:func
 em1c_ck_atari2 = 0x80116380; // type:func
 em1c_ck_atari = 0x80116254; // type:func
 em1c_change = 0x80116528; // type:func
+st05_shl2e_tbl = 0x80132400;

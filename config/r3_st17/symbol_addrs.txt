@@ -408,3 +408,4 @@ st17_eve0a_flyers_open = 0x8011606C; // type:func
 st17_eve0a_flyers_check = 0x801166C8; // type:func
 st17_eve0a_gauge_check = 0x80116900; // type:func
 st17_w5a4_0f_00_shell_fire = 0x8010BE04; // type:func
+st17_eve0a_life_check = 0x80116510; // type:func

@@ -393,31 +393,31 @@ void func_80101DAC(STAGE_ROOM *wp);
 
 void func_80101F44(STAGE_ROOM *wp);
 
-void func_8010CACC(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_2(STAGE_OBJ *wp);
 
-void func_8010CB4C(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_4(STAGE_OBJ *wp);
 
-void func_8010CC58(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_8(STAGE_OBJ *wp);
 
-void func_8010D334(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_9_1(STAGE_OBJ *wp);
 
-void func_8010D430(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_10_1(STAGE_OBJ *wp);
 
-void func_8010D6E8(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_12_3(STAGE_OBJ *wp);
 
-void func_8010EA04(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_1(STAGE_OBJ *wp);
 
-void func_8010E31C(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_10_2(STAGE_OBJ *wp);
 
 void func_80100A3C(STAGE_ROOM *wp);
 
-void func_80104730(STAGE_OBJ *wp);
+void st00_em0a_02_pose_1_3(STAGE_OBJ *wp);
 
-void func_8010CB7C(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_5(STAGE_OBJ *wp);
 
 void func_80112AC0(STAGE_OBJ *wp);
 
-void func_8010E2E8(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_10_1(STAGE_OBJ *wp);
 
 void func_80112AF4(STAGE_OBJ *wp);
 
@@ -436,37 +436,37 @@ void func_801016B0(STAGE_ROOM *wp);
 
 void func_80101844(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_8011C440[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_1_tbl[];
 void st00_w5a4_05_01_pose_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C47C[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_6_tbl[];
 void st00_w5a4_05_01_pose_6(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C48C[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_7_tbl[];
 void st00_w5a4_05_01_pose_7(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C498[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_9_tbl[];
 void st00_w5a4_05_01_pose_9(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C4A8[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_10_tbl[];
 void st00_w5a4_05_01_pose_10(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C4C4[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_12_tbl[];
 void st00_w5a4_05_01_pose_12(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C6F4[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_2_tbl[];
 void st00_w5a4_05_02_pose_2(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C70C[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_8_tbl[];
 void st00_w5a4_05_02_pose_8(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C7C4[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_03_pose_1_tbl[];
 void st00_w5a4_05_03_pose_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C7E4[];
+extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_1_tbl[];
 void st00_w5a4_08_02_pose_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C7F0[];
+extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_2_tbl[];
 void st00_w5a4_08_02_pose_2(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011CA10[];
@@ -530,27 +530,27 @@ void st00_em0a_02_move(STAGE_OBJ *wp);
 
 void st00_em1d_02_move(STAGE_OBJ *wp);
 
-void func_8010CD60(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_11(STAGE_OBJ *wp);
 
-void func_8010D144(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_6_2(STAGE_OBJ *wp);
 
 void func_8010CF0C(ST00_OBJ *wp);
 void func_8010CF60(STAGE_OBJ *wp);
 void st00_w5a4_05_01_pose_4(STAGE_OBJ *wp);
 
-void func_8010D364(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_9_2(STAGE_OBJ *wp);
 
-void func_8010D460(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_10_2(STAGE_OBJ *wp);
 
-void func_8010D6A8(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_12_2(STAGE_OBJ *wp);
 
-void func_8010E9C4(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_0(STAGE_OBJ *wp);
 
-void func_8010EDD4(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_1_0(STAGE_OBJ *wp);
 
-void func_8010EAA0(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_3(STAGE_OBJ *wp);
 
-void func_8010EEE0(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_2_0(STAGE_OBJ *wp);
 
 void st00_w5a4_08_02_init(ST00_OBJ *wp);
 void st00_w5a4_08_02_main(STAGE_OBJ *wp);
@@ -572,43 +572,43 @@ void func_80118814(ST00_POINT_FX *wp);
 void func_80118960(ST00_POINT_FX *wp);
 void func_80118AA0(STAGE_OBJ *wp);
 
-void func_8010CBB0(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_6(STAGE_OBJ *wp);
 
-void func_8010D210(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_7_1(STAGE_OBJ *wp);
 
-void func_8010D664(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_12_1(STAGE_OBJ *wp);
 
 void func_80113B2C(STAGE_FX *wp);
 
 void func_80100BE8(STAGE_ROOM *wp);
 
-void func_8010CDE4(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_2_0(STAGE_OBJ *wp);
 
-void func_8010D09C(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_6_0(STAGE_OBJ *wp);
 
-void func_8010D1C8(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_7_0(STAGE_OBJ *wp);
 
-void func_8010D3E8(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_10_0(STAGE_OBJ *wp);
 
-void func_8010D2EC(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_9_0(STAGE_OBJ *wp);
 
-void func_8010D61C(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_12_0(STAGE_OBJ *wp);
 
-void func_8010D718(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_12_4(STAGE_OBJ *wp);
 
-void func_8010DEA4(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_3_0(STAGE_OBJ *wp);
 
-void func_8010E34C(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_10_3(STAGE_OBJ *wp);
 
 void st00_jet_flame_spark(STAGE_FX *wp);
 
 void func_801008D4(STAGE_ROOM *wp);
 
-void func_8010CA18(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_0(STAGE_OBJ *wp);
 
-void func_8010E198(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_8_1(STAGE_OBJ *wp);
 
-void func_8010E29C(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_10_0(STAGE_OBJ *wp);
 
 void st00_actor_anim_0_ed88(STAGE_OBJ *wp);
 
@@ -623,7 +623,7 @@ void func_801015C8(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_0(STAGE_OBJ *wp);
 
-void func_8010CAFC(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_3(STAGE_OBJ *wp);
 
 void func_80101794(STAGE_ROOM *wp);
 
@@ -631,7 +631,7 @@ void st00_w5a4_05_01_pose_3(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_8(STAGE_OBJ *wp);
 
-void func_8010D4A0(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_10_3(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_4(STAGE_OBJ *wp);
 
@@ -641,19 +641,19 @@ void st00_w5a4_05_02_pose_6(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_9(STAGE_OBJ *wp);
 
-void func_8010EF20(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_2_1(STAGE_OBJ *wp);
 
 void st00_jet_flame_burn_init(STAGE_FX *wp);
 void st00_jet_flame_burn(STAGE_FX *wp);
 
 void func_80115C4C(STAGE_OBJ *wp);
 
-void func_8010CD04(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_10(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st00_jet_flame_tbl[];
 void st00_jet_flame_move(STAGE_OBJ *wp);
 
-void func_8010D0E4(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_6_1(STAGE_OBJ *wp);
 
 void st00_w5a4_08_03_pose_0(STAGE_OBJ *wp);
 
@@ -661,30 +661,30 @@ void st00_w5a4_08_03_pose_1(STAGE_OBJ *wp);
 
 void st00_w5a4_08_03_pose_2(STAGE_OBJ *wp);
 
-void func_8010CBF4(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_1_7(STAGE_OBJ *wp);
 
-void func_8010EAE0(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_4(STAGE_OBJ *wp);
 
-void func_8010EB44(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_5(STAGE_OBJ *wp);
 
 void st00_jet_flame_charge_init(STAGE_FX *wp);
 void st00_jet_flame_charge(STAGE_FX *wp);
 
-void func_8010DEEC(STAGE_OBJ *wp);
+void st00_w5a4_05_02_pose_3_1(STAGE_OBJ *wp);
 
-void func_8010EE14(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_1_1(STAGE_OBJ *wp);
 
-void func_8010EA34(STAGE_OBJ *wp);
+void st00_w5a4_05_03_pose_1_2(STAGE_OBJ *wp);
 
 void func_80115BD8(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C474[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_2_tbl[];
 void st00_w5a4_05_01_pose_2(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C4BC[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_11_tbl[];
 void st00_w5a4_05_01_pose_11(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C6EC[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_1_tbl[];
 void st00_w5a4_05_02_pose_1(STAGE_OBJ *wp);
 
 void func_801175C4(STAGE_OBJ *wp);
@@ -859,9 +859,9 @@ void Close_WORK_50(void *wp);
 extern STAGE_OBJ_FUNC D_8011CA3C[];
 void Close_WORK_5A4(void *wp);
 
-extern STAGE_OBJ_FUNC D_8011C700[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_3_tbl[];
 
-extern STAGE_OBJ_FUNC D_8011C718[];
+extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_10_tbl[];
 
 void Sound_call(sint32 id, sint32 a1, sint32 a2);
 void Swing_Camera(sint32 arg);
@@ -1135,7 +1135,7 @@ typedef void (*ST00_ACTOR_FUNC)(ST00_ACTOR *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_08_03_pose_tbl[];
 sint32 st00_stcom02_step_next(STCOM02_WORK *wp);
-void func_80119580(STCOM02_WORK *wp);
+void st00_eve03_clut_blend(STCOM02_WORK *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_03_pose_tbl[];
 extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_tbl[];
@@ -1356,7 +1356,7 @@ typedef struct
 
 typedef void (*ST00_MOVER_FUNC)(ST00_MOVER *wp);
 
-extern ST00_MOVER_FUNC D_8011BF10[];
+extern ST00_MOVER_FUNC st00_em0a_02_pose_1_tbl[];
 void Ride_carry(STAGE_OBJ *target, void *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_tbl[];
@@ -2077,8 +2077,8 @@ void Cd_read_sync(void);
 
 void func_80117740(STAGE_FX *wp);
 
-// A palette range of r3_st00's blend (func_80119580): D_800AD168[offset], 16 colors; blend 0
-// copies whole steps instead.
+// A palette range of r3_st00's blend (st00_eve03_clut_blend): D_800AD168[offset], 16 colors;
+// blend 0 copies whole steps instead.
 typedef struct
 {
     uint16 offset;

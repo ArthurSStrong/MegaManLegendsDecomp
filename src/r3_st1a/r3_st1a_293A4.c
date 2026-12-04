@@ -405,7 +405,7 @@ void st1a_blast_main(STAGE_OBJ50 *wp)
 {
     sint32 color;
 
-    D_80138EF4[wp->routine_1](wp);
+    st1a_blast_action_tbl[wp->routine_1](wp);
     if (STAGE_GAME.value_5B >= 2)
     {
         color = D_80138EE0[wp->value_E][wp->u_C.b.hi];

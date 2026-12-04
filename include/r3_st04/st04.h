@@ -189,7 +189,7 @@ extern uint8 D_800987B5; // Message_event[5]
 extern sint8 D_80111CE0[];
 void Close_WORK_50(void *wp);
 
-sint32 func_80107850(ST04_ACTOR *wp);
+sint32 st04_em13_02_talk_check(ST04_ACTOR *wp);
 
 void st04_eve15_main(STAGE_OBJ50 *wp);
 
@@ -368,10 +368,10 @@ extern STCOM_SVECTOR D_80111D48; // lowest x, y, z
 
 // routine handlers by variant_3 (st04_em09_02_move, st04_em0d_02_move, st04_em0f_02_move,
 // st04_em16_02_move)
-extern ST04_ACTOR_FUNC D_8010C984[];
-extern ST04_ACTOR_FUNC D_8010C9CC[];
-extern ST04_ACTOR_FUNC D_8010CA2C[];
-extern ST04_ACTOR_FUNC D_8010CAA8[];
+extern ST04_ACTOR_FUNC st04_em09_02_variant_tbl[];
+extern ST04_ACTOR_FUNC st04_em0d_02_variant_tbl[];
+extern ST04_ACTOR_FUNC st04_em0f_02_variant_tbl[];
+extern ST04_ACTOR_FUNC st04_em16_02_variant_tbl[];
 
 // The turn step toward a point (ROCK_NEO); this stage uses the int result unnarrowed.
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);

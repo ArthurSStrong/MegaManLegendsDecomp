@@ -178,7 +178,7 @@ void st08_shl21_move(STAGE_10C *wp)
     }
 }
 
-void func_8010C3D8(ST08_10C *wp)
+void st08_shl26_matrix_set(ST08_10C *wp)
 {
     ST08_SCALE_SIZES size = D_801001D8;
     STCOM_FIXED_VECTOR scale;
@@ -251,7 +251,7 @@ void st08_shl26_init(ST08_10C *wp)
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
     wp->data_78                                      = D_801140D0[wp->value_D];
-    func_8010C3D8(wp);
+    st08_shl26_matrix_set(wp);
     wp->variant_3 = wp->value_C * 4;
     Model_work_init(wp, &wp->variant_3);
     func_8010C4AC(wp);
@@ -345,7 +345,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         wp->value_E = 1;
         Scr_vec_reflect(&wp->velocity.v, ground);
     }
-    func_8010C3D8(wp);
+    st08_shl26_matrix_set(wp);
     func_8010C4AC(wp);
     Model_Shadow_Trans(wp, 100 - wp->value_D * 20, 0x200, 0);
 }

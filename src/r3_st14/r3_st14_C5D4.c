@@ -154,7 +154,7 @@ void st14_em4b_action_0(ST14_ACTOR *wp)
     sint32 dir;
 
     ctl = &wp->ctl;
-    dir = func_8010DA30(wp, 2, 8);
+    dir = st14_em4b_face_player(wp, 2, 8);
     switch (wp->routine_3)
     {
         case 0:
@@ -569,7 +569,7 @@ void st14_em4b_action_5(ST14_ACTOR *wp)
             }
             break;
         case 2:
-            func_8010DA30(wp, 2, 0x10);
+            st14_em4b_face_player(wp, 2, 0x10);
             if (!(wp->ctl.u_8.h[0] & 0xF))
             {
                 st14_shl28_open(wp);
@@ -684,7 +684,7 @@ void func_8010D984(ST14_ACTOR *wp, sint32 side)
     ST14_SOUND_CALL2((n & 1) == 0 ? 0x192 : 0x195, &wp->position);
 }
 
-sint32 func_8010DA30(ST14_ACTOR *wp, sint32 width, sint32 turn)
+sint32 st14_em4b_face_player(ST14_ACTOR *wp, sint32 width, sint32 turn)
 {
     STCOM_FIXED_VECTOR out;
     STCOM_SVECTOR size;
@@ -1417,7 +1417,7 @@ void st14_w5a4_17_action_1(ST14_VILLAGER *wp)
 
     ext = &wp->ext;
     pl  = &Player_work;
-    if (func_8010F934(wp) != 0)
+    if (st14_w5a4_17_damage_react(wp) != 0)
     {
         return;
     }
@@ -1519,7 +1519,7 @@ void st14_w5a4_17_action_2(ST14_VILLAGER *wp)
 
 void st14_w5a4_17_action_3(ST14_VILLAGER *wp)
 {
-    if (func_8010F934(wp) == 0)
+    if (st14_w5a4_17_damage_react(wp) == 0)
     {
         wp->rotation.y = (wp->rotation.y + 8) & 0xFFF;
         if (wp->value_A4 == 0xD)
@@ -1701,7 +1701,7 @@ void func_8010F900(ST14_VILLAGER *wp)
     wp->routine_2                           = 0;
 }
 
-sint32 func_8010F934(ST14_VILLAGER *wp)
+sint32 st14_w5a4_17_damage_react(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     uint32 i;

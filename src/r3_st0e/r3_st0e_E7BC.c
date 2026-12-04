@@ -46,7 +46,7 @@ void st0e_eve13_action_0(STAGE_OBJ *wp)
     wp->position.z   = STAGE_PL.position.z >> 9;
     while (i < 6)
     {
-        if (func_8010ECB0(wp, &D_80110C90[i]))
+        if (st0e_eve13_box_check(wp, &D_80110C90[i]))
         {
             wp->u_C.b.byte_C = i;
             break;
@@ -77,7 +77,7 @@ void st0e_eve13_action_1(STAGE_OBJ *wp)
             {
                 wp->position.x = STAGE_PL.position.x >> 9;
                 wp->position.z = STAGE_PL.position.z >> 9;
-                if (func_8010ECB0(wp, &D_80110C90[wp->u_C.b.byte_C]))
+                if (st0e_eve13_box_check(wp, &D_80110C90[wp->u_C.b.byte_C]))
                 {
                     wp->routine_2++;
                 }
@@ -114,7 +114,7 @@ void st0e_eve13_action_2(STAGE_OBJ *wp)
             {
                 wp->position.x = STAGE_PL.position.x >> 9;
                 wp->position.z = STAGE_PL.position.z >> 9;
-                if (func_8010ECB0(wp, &D_80110C90[wp->u_C.b.byte_C]))
+                if (st0e_eve13_box_check(wp, &D_80110C90[wp->u_C.b.byte_C]))
                 {
                     wp->routine_2++;
                 }
@@ -140,7 +140,7 @@ void st0e_eve13_action_2(STAGE_OBJ *wp)
     }
 }
 
-sint32 func_8010ECB0(STAGE_OBJ *wp, ST0E_BOX *box)
+sint32 st0e_eve13_box_check(STAGE_OBJ *wp, ST0E_BOX *box)
 {
     if ((uint16)((sint8)wp->position.x - box->x) < box->w &&
         (uint16)((sint8)wp->position.z - box->z) < box->h)

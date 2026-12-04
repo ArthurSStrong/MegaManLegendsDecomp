@@ -156,7 +156,7 @@ extern uint8 D_80105900[][8];
 sint16 Scr_height_check(void *wp);
 void Sce_flag_off(sint32 flag);
 extern ST0F_OBJ_FUNC st0f_em13_03_tbl[];
-extern ST0F_OBJ_FUNC D_8010612C[];
+extern ST0F_OBJ_FUNC st0f_em26_02_variant_tbl[];
 uint8 func_80104798(void);
 uint8 func_801047D8(void);
 void st0f_room_reset(void);

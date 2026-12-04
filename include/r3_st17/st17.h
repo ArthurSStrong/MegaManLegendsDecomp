@@ -682,7 +682,7 @@ extern STAGE_EV *D_80122B50;
 void Moji_task_kill(sint32 arg);
 void Gauge_boss_clear(void);
 void Gauge_close(void *wp);
-void func_80116510(STAGE_OBJ *wp);
+void st17_eve0a_life_check(STAGE_OBJ *wp);
 void Game_logo_kill(sint32 index);
 sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp);
 extern STAGE_OBJ *D_80122B4C;

@@ -4103,7 +4103,7 @@ void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face)
     }
 }
 
-void func_80117AB4(STAGE_OBJ *wp, void *face)
+void st1a_w5a4_13_00_model_init(STAGE_OBJ *wp, void *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -4115,7 +4115,7 @@ void func_80117AB4(STAGE_OBJ *wp, void *face)
 
 void st1a_w5a4_13_00_variant_0_init(STAGE_OBJ *wp, void *face)
 {
-    func_80117AB4(wp, face);
+    st1a_w5a4_13_00_model_init(wp, face);
     wp->routine_0++;
     st1a_w5a4_13_00_variant_0_main(wp, face);
 }
@@ -4330,7 +4330,7 @@ void st1a_w5a4_13_00_variant_0(STAGE_OBJ *wp)
 
 void st1a_w5a4_13_00_variant_1_init(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
-    func_80117AB4(wp, face);
+    st1a_w5a4_13_00_model_init(wp, face);
     ST1A_FACE_SCRIPTS(face, 4, 7);
     EM_Char_Set(wp, 0x16, 0);
     wp->routine_0++;
