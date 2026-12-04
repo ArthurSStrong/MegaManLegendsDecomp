@@ -55,17 +55,17 @@ extern ST08_SCALE_SIZES D_801001D8;
 
 extern STAGE_FUNC st08_eve0f_tbl[];
 extern STAGE_FUNC st08_eve12_tbl[];
-extern STAGE_OBJ_FUNC D_80113AAC[];
+extern STAGE_OBJ_FUNC st08_em08_init_tbl[];
 extern STAGE_OBJ_FUNC st08_em08_action_tbl[];
-extern STAGE_OBJ_FUNC D_80113AC4[];
+extern STAGE_OBJ_FUNC st08_em08_close_tbl[];
 extern STAGE_OBJ_FUNC st08_em4a_01_action_tbl[];
 extern STAGE_OBJ_FUNC st08_em4a_01_tbl[];
-extern STAGE_SLOT_FUNC *D_8011206C[];
-extern STAGE_SLOT_FUNC *D_8011220C[];
-extern STAGE_SLOT_FUNC D_80112210[];
-extern STAGE_SLOT_FUNC D_801122D0[];
-extern STAGE_SLOT_FUNC D_80112300[];
-extern STAGE_SLOT_FUNC D_8011234C[];
+extern STAGE_SLOT_FUNC *st08_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st08_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st08_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st08_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st08_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st08_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC D_80113228[];
 extern STAGE_ROOM2_FUNC D_8011330C[];
 extern STAGE_FX_FUNC D_80114224[];
@@ -523,7 +523,7 @@ extern ST08_DROP_SET D_80114374[];
 
 void func_80110150(STAGE_OBJ *wp);
 
-// Scene_work as the shooting game (func_80106428) reads it.
+// Scene_work as the shooting game (st08_em08_close_1) reads it.
 typedef struct
 {
     uint8 reserved00[4]; // 00

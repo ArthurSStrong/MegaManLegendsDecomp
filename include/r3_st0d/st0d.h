@@ -573,12 +573,12 @@ struct ST0D_VIEW
     uint8 reserved4E4[0xC0];  // 4E4
 };
 
-extern STAGE_SLOT_FUNC *D_8010BC98[];
-extern STAGE_SLOT_FUNC *D_8010BDF0[];
-extern STAGE_SLOT_FUNC D_8010BE2C[];
-extern STAGE_SLOT_FUNC D_8010BEC4[];
-extern STAGE_SLOT_FUNC D_8010BF1C[];
-extern STAGE_SLOT_FUNC D_8010BF30[];
+extern STAGE_SLOT_FUNC *st0d_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0d_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0d_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0d_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0d_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0d_w50_kind_tbl[];
 extern uint8 D_8010C7D8[];
 extern uint8 D_8010C7E0[][8];
 extern STAGE_ROOM2_FUNC *st0d_room_script_tbl[];
@@ -610,7 +610,7 @@ extern uint8 D_8010C7B8;
 extern uint8 D_8010C778;
 extern uint8 D_8010C790;
 extern ST0D_10C_FUNC st0d_float_variant_tbl[];
-extern ST0D_TALK_FUNC D_8010D5E0[];
+extern ST0D_TALK_FUNC st0d_w5a4_06_variant_0_tbl[];
 extern STAGE_OBJ_FUNC st0d_wake_variant_tbl[];
 extern uint8 D_8010C888[];
 extern uint8 D_8010CF74[];
@@ -650,7 +650,7 @@ extern STAGE_ROOM2_FUNC D_8010D258[];
 extern uint8 D_8010D278[];
 extern uint8 D_8010D2C4[];
 extern STAGE_ROOM2_FUNC D_8010D430[];
-extern ST0D_TALK_FUNC D_8010D5D8[];
+extern ST0D_TALK_FUNC st0d_w5a4_06_variant_tbl[];
 extern ST0D_PATH_STEP st0d_ferry_steps[];
 extern ST0D_PATH_STEP st0d_ferry_path1[];
 extern ST0D_PATH_STEP st0d_ferry_path0[];

@@ -507,7 +507,7 @@ void st0b_w5a4_0b_06_pose_3(STAGE_OBJ *wp);
 
 void st0b_em2b_01_pose_0(STAGE_OBJ *wp);
 
-void func_8010E574(STAGE_OBJ *wp);
+void st0b_em32_04_init(STAGE_OBJ *wp);
 
 void st0b_w5a4_09_09_pose_0(STAGE_OBJ *wp);
 
@@ -517,12 +517,12 @@ void st0b_w5a4_0b_06_pose_0(STAGE_OBJ *wp);
 
 void func_80101070(sint32 arg0, uint8 arg1);
 
-extern STAGE_SLOT_FUNC *D_801190DC[];
-extern STAGE_SLOT_FUNC *D_801191A8[];
-extern STAGE_SLOT_FUNC D_801191DC[];
-extern STAGE_SLOT_FUNC D_80119260[];
-extern STAGE_SLOT_FUNC D_801192C8[];
-extern STAGE_SLOT_FUNC D_801192FC[];
+extern STAGE_SLOT_FUNC *st0b_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0b_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0b_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0b_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0b_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0b_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st0b_room_script_tbl[];
 
 extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
@@ -2591,7 +2591,7 @@ extern ST0B_HIT_B_FUNC st0b_plane_action_tbl[];
 void st0b_plane_bank(STAGE_OBJ *wp, ST0B_HIT_B *ctl);
 void st0b_plane_height(ST0B_OBJ *wp, ST0B_HIT_B *ctl);
 
-extern STAGE_OBJ_FUNC D_8011B4A8[];
+extern STAGE_OBJ_FUNC st0b_em32_04_action_tbl[];
 
 extern ST0B_BOB2_FUNC st0b_sub_tbl[];
 

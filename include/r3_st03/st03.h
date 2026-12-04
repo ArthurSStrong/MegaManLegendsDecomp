@@ -605,12 +605,12 @@ typedef struct
 // Player_work through ST03_PL.
 #define ST03_PL_PTR ((ST03_PL *)&Player_work)
 
-extern STAGE_SLOT_FUNC *D_80114350[];
-extern STAGE_SLOT_FUNC *D_801144E4[];
-extern STAGE_SLOT_FUNC D_801144E8[];
-extern STAGE_SLOT_FUNC D_80114568[];
-extern STAGE_SLOT_FUNC D_8011458C[];
-extern STAGE_SLOT_FUNC D_801145E0[];
+extern STAGE_SLOT_FUNC *st03_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st03_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st03_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st03_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st03_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st03_w50_kind_tbl[];
 extern STAGE_ROOM_FUNC st03_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st03_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_80115370[];

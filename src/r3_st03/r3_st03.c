@@ -8,12 +8,12 @@ void stcom36_objs_open(sint8 room);
 
 void st03_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_80114350;
-    STAGE_TABLE_5A4 = D_801144E4;
-    STAGE_TABLE_10C = D_801144E8;
-    STAGE_TABLE_48  = D_80114568;
-    STAGE_TABLE_24  = D_8011458C;
-    STAGE_TABLE_50  = D_801145E0;
+    STAGE_TABLE_3C0 = st03_em_kind_tbl;
+    STAGE_TABLE_5A4 = st03_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st03_shl_kind_tbl;
+    STAGE_TABLE_48  = st03_w48_kind_tbl;
+    STAGE_TABLE_24  = st03_eve_kind_tbl;
+    STAGE_TABLE_50  = st03_w50_kind_tbl;
 }
 
 // Sets up the current room: map, spawns.

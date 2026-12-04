@@ -8,7 +8,7 @@ void st1d_eve1a_move(STAGE_OBJ *wp)
 
 void st1d_eve1a_init(STAGE_OBJ *wp)
 {
-    D_8011558C[wp->variant_3](wp);
+    st1d_eve1a_init_tbl[wp->variant_3](wp);
 }
 
 void st1d_eve1a_main(STAGE_OBJ *wp)
@@ -16,7 +16,7 @@ void st1d_eve1a_main(STAGE_OBJ *wp)
     Close_EVE_WORK(wp);
 }
 
-void func_80112BB0(STAGE_OBJ *wp)
+void st1d_eve1a_init_0(STAGE_OBJ *wp)
 {
     switch (wp->routine_1)
     {
@@ -70,7 +70,7 @@ void func_80112BB0(STAGE_OBJ *wp)
     }
 }
 
-void func_80112D3C(STAGE_OBJ *wp)
+void st1d_eve1a_init_1(STAGE_OBJ *wp)
 {
     sint8 i;
     sint32 count;
@@ -123,7 +123,7 @@ void func_80112D3C(STAGE_OBJ *wp)
     }
 }
 
-void func_80112ED0(ST1D_VIEW *wp)
+void st1d_eve1a_init_2(ST1D_VIEW *wp)
 {
     if (wp->routine_1 == 0)
     {

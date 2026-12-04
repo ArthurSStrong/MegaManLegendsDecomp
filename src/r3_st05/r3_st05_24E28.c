@@ -12,7 +12,7 @@ void func_80124E28(ST05_PROP *wp, sint32 scale)
     ScaleMatrix(&wp->draw_88.matrix_4.m, &v);
 }
 
-void func_80124E88(ST05_PROP *wp)
+void st05_shl1f_kind_0_init(ST05_PROP *wp)
 {
     sint16 y;
 
@@ -138,9 +138,9 @@ void func_80125390(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_801253B0(STAGE_OBJ *wp)
+void st05_shl1f_kind_0(STAGE_OBJ *wp)
 {
-    D_801322A8[wp->routine_0](wp);
+    st05_shl1f_kind_0_tbl[wp->routine_0](wp);
 }
 
 void func_801253EC(STAGE_OBJ *wp)
@@ -188,14 +188,14 @@ void func_8012551C(ST05_PROP *wp)
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
 
-void func_80125600(STAGE_OBJ *wp)
+void st05_shl1f_kind_1(STAGE_OBJ *wp)
 {
-    D_801322B8[wp->routine_0](wp);
+    st05_shl1f_kind_1_tbl[wp->routine_0](wp);
 }
 
 void st05_shl1f_move(STAGE_OBJ *wp)
 {
-    D_801322C4[wp->u_C.b.byte_C](wp);
+    st05_shl1f_kind_tbl[wp->u_C.b.byte_C](wp);
 }
 
 void st05_shl22_move(ST05_OBJ *wp)

@@ -67,12 +67,12 @@ void st1c_curator_main(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st1c_curator_move_tbl[];
 void st1c_curator_move(STAGE_OBJ *wp);
 
-extern STAGE_SLOT_FUNC *D_80103650[];
-extern STAGE_SLOT_FUNC *D_80103790[];
-extern STAGE_SLOT_FUNC D_801037A4[];
-extern STAGE_SLOT_FUNC D_801037A8[];
-extern STAGE_SLOT_FUNC D_801037E0[];
-extern STAGE_SLOT_FUNC D_801037E4[];
+extern STAGE_SLOT_FUNC *st1c_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st1c_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st1c_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st1c_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st1c_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st1c_w50_kind_tbl[];
 extern STAGE_ROOM_FUNC *st1c_room_script_tbl[];
 void st1c_slot_tbl_set(void);
 void st1c_room_script(void);

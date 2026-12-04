@@ -754,7 +754,7 @@ void st04_em13_02_close(STAGE_FX *wp)
     Close_EM_WORK(wp);
 }
 
-void func_80106BEC(ST04_ACTOR *wp)
+void st04_em13_02_action_0(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
 
@@ -776,7 +776,7 @@ void func_80106BEC(ST04_ACTOR *wp)
     }
 }
 
-void func_80106C5C(ST04_ACTOR *wp)
+void st04_em13_02_action_2(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
     uint16 idx;
@@ -833,7 +833,7 @@ void func_80106C5C(ST04_ACTOR *wp)
     }
 }
 
-void func_80106E84(ST04_ACTOR *wp)
+void st04_em13_02_action_3(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
 
@@ -873,7 +873,7 @@ void func_80106E84(ST04_ACTOR *wp)
     }
 }
 
-void func_80106F90(ST04_ACTOR *wp)
+void st04_em13_02_action_5(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
     sint32 hit;
@@ -989,7 +989,7 @@ void func_80106F90(ST04_ACTOR *wp)
     }
 }
 
-void func_80107264(ST04_ACTOR *wp)
+void st04_em13_02_action_1(ST04_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST04_ACTOR_CTL *ctl;
@@ -1070,7 +1070,7 @@ void func_80107264(ST04_ACTOR *wp)
     }
 }
 
-void func_8010754C(ST04_ACTOR *wp)
+void st04_em13_02_action_4(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
 

@@ -8,7 +8,7 @@
 typedef union
 {
     uint32 hit;         // damage in the low 24 bits, kind bits above
-    STCOM_SVECTOR goal; // the waypoint being walked to (func_8010754C)
+    STCOM_SVECTOR goal; // the waypoint being walked to (st04_em13_02_action_4)
 } ST04_ACTOR_CTL_14;
 
 // A 0x20-byte control block of ST04_ACTOR (at +0x348 and +0x368).
@@ -151,12 +151,12 @@ extern STAGE_FUNC D_8010C974[];
 extern STAGE_FUNC st04_talker_tbl[];
 extern STAGE_FUNC st04_eve15_tbl[];
 extern STAGE_FUNC st04_eve16_tbl[];
-extern STAGE_SLOT_FUNC *D_8010A570[];
-extern STAGE_SLOT_FUNC *D_8010A6F0[];
-extern STAGE_SLOT_FUNC D_8010A6F4[];
-extern STAGE_SLOT_FUNC D_8010A7A8[];
-extern STAGE_SLOT_FUNC D_8010A7AC[];
-extern STAGE_SLOT_FUNC D_8010A808[];
+extern STAGE_SLOT_FUNC *st04_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st04_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st04_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st04_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st04_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st04_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC D_8010AFC0[];
 void func_80104B6C(STAGE_WORK *wp);
 void func_80104E08(STAGE_FX *wp);
@@ -195,7 +195,7 @@ void st04_eve15_main(STAGE_OBJ50 *wp);
 
 sint32 func_801077E8(ST04_ACTOR *wp);
 
-void func_80106BEC(ST04_ACTOR *wp);
+void st04_em13_02_action_0(ST04_ACTOR *wp);
 
 void func_80107C24(ST04_ACTOR *wp);
 
@@ -540,7 +540,8 @@ void Sce_light_add(sint32 arg);
 
 void st04_talker_face_player(ST04_ACTOR *wp);
 
-// Waypoint areas by ctl2.value_1C: a corner and the size (func_8010754C, func_80106C5C).
+// Waypoint areas by ctl2.value_1C: a corner and the size (st04_em13_02_action_4,
+// st04_em13_02_action_2).
 typedef struct
 {
     sint16 x;
@@ -551,14 +552,15 @@ typedef struct
 
 extern ST04_AREA D_8010CA7C[];
 
-void func_8010754C(ST04_ACTOR *wp);
+void st04_em13_02_action_4(ST04_ACTOR *wp);
 
 // A scratchpad halfword this stage's villagers set before EM_World_Pos_Calc.
 #define ST04_SP_132 (*(uint16 *)0x1F800132)
 
 extern ST04_ACTOR_FUNC st04_em13_02_tbl[];
 
-// The talk camera (func_80107264): ROCK_NEO's camera settings it saves, overrides and restores.
+// The talk camera (st04_em13_02_action_1): ROCK_NEO's camera settings it saves, overrides and
+// restores.
 extern uint8 D_800A395A[];
 extern sint32 D_800A3964;
 extern sint32 D_800A3988[]; // [0]: the talk camera distance
@@ -568,7 +570,7 @@ extern STCOM_FIXED_VECTOR D_800A39D0; // the talk camera's point
 extern uint8 D_80111D60;              // the saved D_800A395A[0]
 extern uint8 D_80111D64;              // the saved D_800A395A[1]
 
-void func_80107264(ST04_ACTOR *wp);
+void st04_em13_02_action_1(ST04_ACTOR *wp);
 
 extern uint8 D_8010BFE8[];
 extern STAGE_ROOM2_FUNC D_8010BFD8[];

@@ -417,16 +417,16 @@ typedef struct
     uint8 value_9;  // 9
 } ST1D_POS_REC;
 
-extern STAGE_SLOT_FUNC *D_801140A4[];
-extern STAGE_SLOT_FUNC *D_80114244[];
-extern STAGE_SLOT_FUNC D_801142A4[];
-extern STAGE_SLOT_FUNC D_801142CC[];
-extern STAGE_SLOT_FUNC D_8011430C[];
-extern STAGE_SLOT_FUNC D_80114394[];
+extern STAGE_SLOT_FUNC *st1d_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st1d_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st1d_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st1d_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st1d_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st1d_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st1d_room_script_tbl[];
 extern STAGE_OBJ_FUNC D_80114A80[];
 extern STAGE_OBJ_FUNC st1d_eve1a_tbl[];
-extern STAGE_OBJ_FUNC D_8011558C[];
+extern STAGE_OBJ_FUNC st1d_eve1a_init_tbl[];
 extern STAGE_OBJ_FUNC D_80114D68[];
 extern STAGE_OBJ_FUNC st1d_stcom16_claw_tbl[];
 extern STCOM16_FUNC st1d_stcom16_move_tbl[]; // routine_0 handlers (st1d_stcom16_move)

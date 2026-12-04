@@ -4,12 +4,12 @@
 // Installs the stage's slot routine tables.
 void st18_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0      = D_80101DF0;
-    STAGE_TABLE_5A4      = D_80101E1C;
-    STAGE_TABLE_10C      = D_80101E38;
-    STAGE_TABLE_48       = D_80101E3C;
-    STAGE_TABLE_24       = D_80101E78;
-    STAGE_TABLE_50       = D_80101EA8;
+    STAGE_TABLE_3C0      = st18_em_kind_tbl;
+    STAGE_TABLE_5A4      = st18_w5a4_kind_tbl;
+    STAGE_TABLE_10C      = st18_shl_kind_tbl;
+    STAGE_TABLE_48       = st18_w48_kind_tbl;
+    STAGE_TABLE_24       = st18_eve_kind_tbl;
+    STAGE_TABLE_50       = st18_w50_kind_tbl;
     STAGE_PL_BYTE(0x170) = 0;
 }
 

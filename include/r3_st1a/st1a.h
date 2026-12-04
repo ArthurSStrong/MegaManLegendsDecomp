@@ -653,12 +653,12 @@ void st1a_smoke_column_emit(ST1A_PUFF *wp);
 void st1a_smoke_column_spark(ST1A_PUFF *wp);
 void st1a_smoke_column_move(ST1A_PUFF *wp);
 
-extern STAGE_SLOT_FUNC *D_8012D648[];
-extern STAGE_SLOT_FUNC *D_8012D7C0[];
-extern STAGE_SLOT_FUNC D_8012D81C[];
-extern STAGE_SLOT_FUNC D_8012D8FC[];
-extern STAGE_SLOT_FUNC D_8012D984[];
-extern STAGE_SLOT_FUNC D_8012DA0C[];
+extern STAGE_SLOT_FUNC *st1a_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st1a_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st1a_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st1a_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st1a_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st1a_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st1a_room_script_tbl[];
 extern sint8 *D_801320F0[];
 extern sint8 *D_80132100[];

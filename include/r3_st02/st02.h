@@ -13,12 +13,12 @@ extern void *D_80106968[];       // exit list by room
 extern uint8 D_80106978[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80106A18[][8];    // by D_80106C18[room]
 extern sint32 D_80106C18[];
-extern STAGE_SLOT_FUNC *D_801067A4[];
-extern STAGE_SLOT_FUNC *D_80106844[];
-extern STAGE_SLOT_FUNC D_80106864[];
-extern STAGE_SLOT_FUNC D_80106868[];
-extern STAGE_SLOT_FUNC D_8010688C[];
-extern STAGE_SLOT_FUNC D_801068A8[];
+extern STAGE_SLOT_FUNC *st02_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st02_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st02_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st02_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st02_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st02_w50_kind_tbl[];
 extern STAGE_OBJ_FUNC st02_em27_04_tbl[];
 extern STAGE_OBJ_FUNC st02_w5a4_05_04_pose_tbl[];
 void st02_jet_flame_spark_main(STAGE_FX *wp);

@@ -4,12 +4,12 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-extern STAGE_SLOT_FUNC *D_80103DC8[];
-extern STAGE_SLOT_FUNC *D_80103F3C[];
-extern STAGE_SLOT_FUNC D_80103F58[];
-extern STAGE_SLOT_FUNC D_8010403C[];
-extern STAGE_SLOT_FUNC D_801040C8[];
-extern STAGE_SLOT_FUNC D_801040E4[];
+extern STAGE_SLOT_FUNC *st1e_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st1e_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st1e_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st1e_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st1e_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st1e_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st1e_room_script_tbl[];
 extern STAGE_OBJ_FUNC st1e_em0a_pose_tbl[];
 void st1e_em0a_init(STAGE_OBJ *wp);

@@ -2280,15 +2280,15 @@ void st0b_plane_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8010E36C(STAGE_OBJ *wp)
+void st0b_em32_04_move(STAGE_OBJ *wp)
 {
     sint16 height[5] = {-2197, -3000, -3400, -2800, -3500};
 
     if (wp->routine_1 == 0)
     {
-        func_8010E574(wp);
+        st0b_em32_04_init(wp);
     }
-    D_8011B4A8[wp->u_C.b.byte_C](wp);
+    st0b_em32_04_action_tbl[wp->u_C.b.byte_C](wp);
     if (wp->u_C.b.byte_C != 0)
     {
         if (wp->u_C.b.byte_D != 0)
@@ -2315,7 +2315,7 @@ void func_8010E36C(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8010E574(STAGE_OBJ *wp)
+void st0b_em32_04_init(STAGE_OBJ *wp)
 {
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;
@@ -2329,7 +2329,7 @@ void func_8010E574(STAGE_OBJ *wp)
     wp->routine_1++;
 }
 
-void func_8010E5F0(STAGE_OBJ *wp)
+void st0b_em32_04_action_0(STAGE_OBJ *wp)
 {
     STAGE_SCENE_WORK *scene;
 
@@ -2353,7 +2353,7 @@ void func_8010E5F0(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E698(STAGE_OBJ *wp)
+void st0b_em32_04_action_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -2373,7 +2373,7 @@ void func_8010E698(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E72C(STAGE_OBJ *wp)
+void st0b_em32_04_action_2(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -2393,7 +2393,7 @@ void func_8010E72C(STAGE_OBJ *wp)
     }
 }
 
-void func_8010E7C0(STAGE_OBJ *wp)
+void st0b_em32_04_action_3(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {

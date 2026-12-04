@@ -300,12 +300,12 @@ void func_80100A40(STAGE_ROOM *wp)
 
 void st0c_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_8010C0BC;
-    STAGE_TABLE_5A4 = D_8010C1FC;
-    STAGE_TABLE_10C = D_8010C200;
-    STAGE_TABLE_48  = D_8010C2BC;
-    STAGE_TABLE_24  = D_8010C2FC;
-    STAGE_TABLE_50  = D_8010C300;
+    STAGE_TABLE_3C0 = st0c_em_kind_tbl;
+    STAGE_TABLE_5A4 = st0c_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st0c_shl_kind_tbl;
+    STAGE_TABLE_48  = st0c_w48_kind_tbl;
+    STAGE_TABLE_24  = st0c_eve_kind_tbl;
+    STAGE_TABLE_50  = st0c_w50_kind_tbl;
 }
 
 // Sets up the current room: map, spawns.

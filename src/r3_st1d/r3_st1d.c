@@ -3,12 +3,12 @@
 
 void st1d_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0      = D_801140A4;
-    STAGE_TABLE_5A4      = D_80114244;
-    STAGE_TABLE_10C      = D_801142A4;
-    STAGE_TABLE_48       = D_801142CC;
-    STAGE_TABLE_24       = D_8011430C;
-    STAGE_TABLE_50       = D_80114394;
+    STAGE_TABLE_3C0      = st1d_em_kind_tbl;
+    STAGE_TABLE_5A4      = st1d_w5a4_kind_tbl;
+    STAGE_TABLE_10C      = st1d_shl_kind_tbl;
+    STAGE_TABLE_48       = st1d_w48_kind_tbl;
+    STAGE_TABLE_24       = st1d_eve_kind_tbl;
+    STAGE_TABLE_50       = st1d_w50_kind_tbl;
     STAGE_PL_BYTE(0x170) = 0;
 }
 

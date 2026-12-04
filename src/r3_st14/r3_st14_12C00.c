@@ -71,7 +71,7 @@ void st14_eve17_action_0(STAGE_OBJ *wp)
     for (; i < 7; i++)
     {
         wp->u_C.b.byte_C = i;
-        if (D_80116208[i](wp) && !((STAGE_GAME.value_174 >> wp->u_C.b.byte_C) & 1))
+        if (st14_eve17_box_test_tbl[i](wp) && !((STAGE_GAME.value_174 >> wp->u_C.b.byte_C) & 1))
         {
             wp->routine_1 = 1;
             wp->routine_2 = 0;
@@ -94,7 +94,7 @@ void st14_eve17_action_1(STAGE_OBJ *wp)
                     wp->u_C.b.byte_D = 0;
                     wp->routine_2++;
                 }
-                else if (func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]))
+                else if (st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]))
                 {
                     wp->routine_2++;
                 }
@@ -128,7 +128,7 @@ void st14_eve17_action_1(STAGE_OBJ *wp)
     }
 }
 
-sint32 func_80113084(STAGE_OBJ *wp, ST14_BOX *box)
+sint32 st14_eve17_box_check(STAGE_OBJ *wp, ST14_BOX *box)
 {
     if ((uint16)((sint8)wp->position.x - box->x) < box->w &&
         (uint16)((sint8)wp->position.z - box->z) < box->h &&
@@ -139,14 +139,14 @@ sint32 func_80113084(STAGE_OBJ *wp, ST14_BOX *box)
     return 0;
 }
 
-sint32 func_80113110(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_0(STAGE_OBJ *wp)
 {
-    return func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]) != 0;
+    return st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]) != 0;
 }
 
-sint32 func_80113148(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_5(STAGE_OBJ *wp)
 {
-    if (func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]) && Sce_flag_test(0x41))
+    if (st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]) && Sce_flag_test(0x41))
     {
         Sce_flag_on(0x5E);
         return 1;
@@ -154,9 +154,9 @@ sint32 func_80113148(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_801131A4(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_3(STAGE_OBJ *wp)
 {
-    if (func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]))
+    if (st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]))
     {
         Sce_flag_on(0x5D);
         return 1;
@@ -164,9 +164,9 @@ sint32 func_801131A4(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_801131F0(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_2(STAGE_OBJ *wp)
 {
-    if (func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]))
+    if (st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]))
     {
         Sce_flag_on(0x6E);
         return 1;
@@ -174,16 +174,16 @@ sint32 func_801131F0(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_8011323C(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_4(STAGE_OBJ *wp)
 {
-    if (!func_80113084(wp, &D_80116224[wp->u_C.b.byte_C]) || Sce_flag_test(0x521))
+    if (!st14_eve17_box_check(wp, &st14_eve17_box_tbl[wp->u_C.b.byte_C]) || Sce_flag_test(0x521))
     {
         return 0;
     }
     return 1;
 }
 
-sint32 func_80113290(STAGE_OBJ *wp)
+sint32 st14_eve17_box_test_1(STAGE_OBJ *wp)
 {
     if ((Sce_flag_test(0x531) != 0) || (Sce_flag_test(0x532) != 0) || (Sce_flag_test(0x533) != 0))
     {
@@ -193,7 +193,7 @@ sint32 func_80113290(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_801132F4(void)
+sint32 st14_eve17_box_test_6(void)
 {
     if (Sce_flag_test(0x529) && ST14_SCENE_BYTE_0 == 0)
     {

@@ -549,7 +549,7 @@ void func_8010E11C(ST06_ACTOR *wp)
     wp->value_D = 0;
 }
 
-void func_8010E234(ST06_ACTOR *wp)
+void st06_em14_02_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);

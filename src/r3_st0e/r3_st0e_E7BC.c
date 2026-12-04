@@ -46,7 +46,7 @@ void st0e_eve13_action_0(STAGE_OBJ *wp)
     wp->position.z   = STAGE_PL.position.z >> 9;
     while (i < 6)
     {
-        if (st0e_eve13_box_check(wp, &D_80110C90[i]))
+        if (st0e_eve13_box_check(wp, &st0e_eve13_box_tbl[i]))
         {
             wp->u_C.b.byte_C = i;
             break;
@@ -54,7 +54,8 @@ void st0e_eve13_action_0(STAGE_OBJ *wp)
         i++;
     }
     if (wp->u_C.b.byte_C != -1 && !((STAGE_GAME.value_174 >> wp->u_C.b.byte_C) & 1) &&
-        D_80110C78[wp->u_C.b.byte_C](wp) && !Sce_flag_test(D_80110CA8[wp->u_C.b.byte_C]))
+        st0e_eve13_box_test_tbl[wp->u_C.b.byte_C](wp) &&
+        !Sce_flag_test(st0e_eve13_box_flag_tbl[wp->u_C.b.byte_C]))
     {
         if ((3 >> wp->u_C.b.byte_C) & 1)
         {
@@ -77,7 +78,7 @@ void st0e_eve13_action_1(STAGE_OBJ *wp)
             {
                 wp->position.x = STAGE_PL.position.x >> 9;
                 wp->position.z = STAGE_PL.position.z >> 9;
-                if (st0e_eve13_box_check(wp, &D_80110C90[wp->u_C.b.byte_C]))
+                if (st0e_eve13_box_check(wp, &st0e_eve13_box_tbl[wp->u_C.b.byte_C]))
                 {
                     wp->routine_2++;
                 }
@@ -114,7 +115,7 @@ void st0e_eve13_action_2(STAGE_OBJ *wp)
             {
                 wp->position.x = STAGE_PL.position.x >> 9;
                 wp->position.z = STAGE_PL.position.z >> 9;
-                if (st0e_eve13_box_check(wp, &D_80110C90[wp->u_C.b.byte_C]))
+                if (st0e_eve13_box_check(wp, &st0e_eve13_box_tbl[wp->u_C.b.byte_C]))
                 {
                     wp->routine_2++;
                 }
@@ -150,7 +151,7 @@ sint32 st0e_eve13_box_check(STAGE_OBJ *wp, ST0E_BOX *box)
     return 0;
 }
 
-sint32 func_8010ED14(void)
+sint32 st0e_eve13_box_test_5(void)
 {
     if (Sce_flag_test(0x604) && Sce_flag_test(0x605) && Sce_flag_test(0x606))
     {

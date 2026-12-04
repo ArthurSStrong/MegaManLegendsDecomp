@@ -11,12 +11,12 @@ extern uint8 D_80105780[][0x28]; // by room (Fog_room_set)
 extern uint8 D_801058C0[][8];    // by D_80105B00[room]
 extern sint32 D_80105B00[];
 void st07_room_reset(void);
-extern STAGE_SLOT_FUNC *D_801054D4[];
-extern STAGE_SLOT_FUNC *D_80105584[];
-extern STAGE_SLOT_FUNC D_801055B4[];
-extern STAGE_SLOT_FUNC D_801055B8[];
-extern STAGE_SLOT_FUNC D_801055F0[];
-extern STAGE_SLOT_FUNC D_80105604[];
+extern STAGE_SLOT_FUNC *st07_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st07_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st07_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st07_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st07_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st07_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st07_room_script_tbl[];
 extern STAGE_OBJ_FUNC st07_em00_16_tbl[];
 extern STAGE_OBJ_FUNC st07_em0b_16_tbl[];

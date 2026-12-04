@@ -185,12 +185,12 @@ void func_8010076C(STAGE_ROOM *wp)
 
 void st1b_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0      = D_8010C608;
-    STAGE_TABLE_5A4      = D_8010C79C;
-    STAGE_TABLE_10C      = D_8010C7B8;
-    STAGE_TABLE_48       = D_8010C80C;
-    STAGE_TABLE_24       = D_8010C810;
-    STAGE_TABLE_50       = D_8010C884;
+    STAGE_TABLE_3C0      = st1b_em_kind_tbl;
+    STAGE_TABLE_5A4      = st1b_w5a4_kind_tbl;
+    STAGE_TABLE_10C      = st1b_shl_kind_tbl;
+    STAGE_TABLE_48       = st1b_w48_kind_tbl;
+    STAGE_TABLE_24       = st1b_eve_kind_tbl;
+    STAGE_TABLE_50       = st1b_w50_kind_tbl;
     STAGE_PL_BYTE(0x170) = 0;
 }
 

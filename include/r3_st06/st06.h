@@ -575,12 +575,12 @@ void func_80103CD8(STAGE_ROOM *wp);
 
 extern STAGE_FX_FUNC D_8012B94C[];
 extern STAGE_FX_FUNC D_8012B950[];
-extern STAGE_SLOT_FUNC *D_80121BD8[];
-extern STAGE_SLOT_FUNC *D_80121D14[];
-extern STAGE_SLOT_FUNC D_80121D4C[];
-extern STAGE_SLOT_FUNC D_80121E0C[];
-extern STAGE_SLOT_FUNC D_80121E40[];
-extern STAGE_SLOT_FUNC D_80121E64[];
+extern STAGE_SLOT_FUNC *st06_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st06_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st06_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st06_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st06_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st06_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 extern sint32 D_800987E0;
@@ -1019,7 +1019,7 @@ void func_8010C0F4(ST06_ACTOR *wp);
 void func_8010C20C(ST06_ACTOR *wp);
 void st06_em14_01_variant_1_init(ST06_ACTOR *wp);
 void func_8010DE88(ST06_ACTOR *wp);
-void func_8010E234(ST06_ACTOR *wp);
+void st06_em14_02_variant_0_init(ST06_ACTOR *wp);
 
 extern STAGE_PL_SCRIPT_FUNC D_801245AC[];
 

@@ -4,12 +4,12 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-extern STAGE_SLOT_FUNC *D_80100C88[];
-extern STAGE_SLOT_FUNC *D_80100CC8[];
-extern STAGE_SLOT_FUNC D_80100CCC[];
-extern STAGE_SLOT_FUNC D_80100CD0[];
-extern STAGE_SLOT_FUNC D_80100CD4[];
-extern STAGE_SLOT_FUNC D_80100D58[];
+extern STAGE_SLOT_FUNC *st01_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st01_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st01_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st01_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st01_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st01_w50_kind_tbl[];
 extern void *D_80100D5C[];       // model table by room (Map_layer_set)
 extern void *D_80100D88[];       // spawn list by room
 extern void *D_80100DA4[];       // exit list by room

@@ -313,7 +313,7 @@ typedef struct
 
 #define ST14_PL (*(ST14_PL_VIEW *)&Player_work)
 
-// A test on an event slot (D_80116208): nonzero when it holds.
+// A test on an event slot (st14_eve17_box_test_tbl): nonzero when it holds.
 typedef sint32 (*ST14_TEST_FUNC)(STAGE_OBJ *wp);
 
 // A splash's growth: a speed added to a size each frame, itself changed by an acceleration.
@@ -415,12 +415,12 @@ struct ST14_PROP
 
 extern ST14_KIND **Work_5A4_param_tbl;
 extern ST14_KIND2 **Em_param_tbl;
-extern STAGE_SLOT_FUNC *D_801144F4[];
-extern STAGE_SLOT_FUNC *D_80114634[];
-extern STAGE_SLOT_FUNC D_80114694[];
-extern STAGE_SLOT_FUNC D_80114754[];
-extern STAGE_SLOT_FUNC D_801147D4[];
-extern STAGE_SLOT_FUNC D_8011485C[];
+extern STAGE_SLOT_FUNC *st14_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st14_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st14_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st14_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st14_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st14_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st14_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_80115088[];
 extern STAGE_ROOM2_FUNC D_80115244[];
@@ -439,7 +439,7 @@ extern uint8 D_80115004[][8];
 extern STCOM_FIXED_VECTOR st14_spark_spinner_scale;
 extern STCOM_EFFECT *st14_spark_spinner_sparks[];
 extern ST14_TALKER_FUNC st14_w5a4_05_06_pose_tbl[];
-extern ST14_BOX D_80116224[];
+extern ST14_BOX st14_eve17_box_tbl[];
 extern sint32 D_80113F94[];
 extern void *D_80114C64[];
 extern void *D_80114E70[];
@@ -479,7 +479,7 @@ extern uint16 D_80115E28[];
 extern sint16 D_80115EB4[];
 extern ST14_PROP_FUNC st14_shl23_tbl[];
 extern sint16 D_80115ECC[];
-extern ST14_TEST_FUNC D_80116208[];
+extern ST14_TEST_FUNC st14_eve17_box_test_tbl[];
 extern uint8 D_80116248[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -516,7 +516,7 @@ void st14_w5a4_15_pose_1(STAGE_OBJ *wp);
 void st14_w5a4_15_pose_3(STAGE_OBJ *wp);
 void func_801010A8(STAGE_ROOM *wp);
 void func_8010F9AC(STAGE_OBJ *wp);
-sint32 func_80113290(STAGE_OBJ *wp);
+sint32 st14_eve17_box_test_1(STAGE_OBJ *wp);
 void st14_w5a4_15_pose_2(STAGE_OBJ *wp);
 void func_80101024(STAGE_ROOM *wp);
 void st14_w5a4_17_close(STAGE_OBJ *wp);
@@ -541,7 +541,7 @@ sint32 st14_w5a4_17_damage_react(ST14_VILLAGER *wp);
 void func_8010F8B8(ST14_VILLAGER *wp);
 void func_8010F8E4(ST14_VILLAGER *wp);
 void func_8010F900(ST14_VILLAGER *wp);
-sint32 func_80113084(STAGE_OBJ *wp, ST14_BOX *box);
+sint32 st14_eve17_box_check(STAGE_OBJ *wp, ST14_BOX *box);
 void st14_shl23_move(ST14_PROP *wp);
 void st14_shl28_atari_set(ST14_PROP *wp);
 

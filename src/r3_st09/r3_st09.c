@@ -3,12 +3,12 @@
 
 void st09_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_8011CCBC;
-    STAGE_TABLE_5A4 = D_8011CDCC;
-    STAGE_TABLE_10C = D_8011CDD8;
-    STAGE_TABLE_48  = D_8011CE28;
-    STAGE_TABLE_24  = D_8011CE68;
-    STAGE_TABLE_50  = D_8011CEF0;
+    STAGE_TABLE_3C0 = st09_em_kind_tbl;
+    STAGE_TABLE_5A4 = st09_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st09_shl_kind_tbl;
+    STAGE_TABLE_48  = st09_w48_kind_tbl;
+    STAGE_TABLE_24  = st09_eve_kind_tbl;
+    STAGE_TABLE_50  = st09_w50_kind_tbl;
 }
 
 // Sets up the current room: map, spawns.

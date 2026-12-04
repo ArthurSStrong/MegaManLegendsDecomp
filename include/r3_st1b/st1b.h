@@ -358,12 +358,12 @@ typedef struct
 typedef void (*ST1B_TALKER_FUNC)(ST1B_TALKER *wp);
 
 extern STAGE_ROOM2_FUNC D_8010C574[];
-extern STAGE_SLOT_FUNC *D_8010C608[];
-extern STAGE_SLOT_FUNC *D_8010C79C[];
-extern STAGE_SLOT_FUNC D_8010C7B8[];
-extern STAGE_SLOT_FUNC D_8010C80C[];
-extern STAGE_SLOT_FUNC D_8010C810[];
-extern STAGE_SLOT_FUNC D_8010C884[];
+extern STAGE_SLOT_FUNC *st1b_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st1b_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st1b_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st1b_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st1b_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st1b_w50_kind_tbl[];
 extern uint8 D_8010DAA0[];
 extern uint8 D_8010DAA8[][8];
 extern uint8 D_8010D938[];

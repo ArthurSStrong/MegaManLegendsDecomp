@@ -8,12 +8,12 @@ INCLUDE_RODATA("asm/r3_st16/nonmatchings/r3_st16", D_80100000);
 // Installs the stage's slot routine tables.
 void st16_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0      = D_801033D0;
-    STAGE_TABLE_5A4      = D_80103470;
-    STAGE_TABLE_10C      = D_8010348C;
-    STAGE_TABLE_48       = D_80103490;
-    STAGE_TABLE_24       = D_801034AC;
-    STAGE_TABLE_50       = D_801034C0;
+    STAGE_TABLE_3C0      = st16_em_kind_tbl;
+    STAGE_TABLE_5A4      = st16_w5a4_kind_tbl;
+    STAGE_TABLE_10C      = st16_shl_kind_tbl;
+    STAGE_TABLE_48       = st16_w48_kind_tbl;
+    STAGE_TABLE_24       = st16_eve_kind_tbl;
+    STAGE_TABLE_50       = st16_w50_kind_tbl;
     STAGE_PL_BYTE(0x170) = 0;
 }
 

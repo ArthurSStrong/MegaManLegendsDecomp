@@ -3,12 +3,12 @@
 
 void st0d_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_8010BC98;
-    STAGE_TABLE_5A4 = D_8010BDF0;
-    STAGE_TABLE_10C = D_8010BE2C;
-    STAGE_TABLE_48  = D_8010BEC4;
-    STAGE_TABLE_24  = D_8010BF1C;
-    STAGE_TABLE_50  = D_8010BF30;
+    STAGE_TABLE_3C0 = st0d_em_kind_tbl;
+    STAGE_TABLE_5A4 = st0d_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st0d_shl_kind_tbl;
+    STAGE_TABLE_48  = st0d_w48_kind_tbl;
+    STAGE_TABLE_24  = st0d_eve_kind_tbl;
+    STAGE_TABLE_50  = st0d_w50_kind_tbl;
 }
 
 // Sets up the current room: map, spawns.
@@ -1312,7 +1312,7 @@ void st0d_w5a4_06_move(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->u_4E0.face;
-    D_8010D5D8[wp->variant_3](wp, &Scene_work, face);
+    st0d_w5a4_06_variant_tbl[wp->variant_3](wp, &Scene_work, face);
     st0d_face_update_36e0(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -1324,13 +1324,14 @@ void st0d_w5a4_06_move(STAGE_OBJ *wp)
     }
 }
 
-// Called through D_8010D5D8 with (wp, scene, face); face passes through to the second table.
-void func_80102AD4(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+// Called through st0d_w5a4_06_variant_tbl with (wp, scene, face); face passes through to the
+// second table.
+void st0d_w5a4_06_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
-    D_8010D5E0[wp->routine_0](wp, &Scene_work, face);
+    st0d_w5a4_06_variant_0_tbl[wp->routine_0](wp, &Scene_work, face);
 }
 
-void func_80102B14(STAGE_OBJ *wp, sint32 arg, STAGE_FACE *face)
+void st0d_w5a4_06_variant_0_init(STAGE_OBJ *wp, sint32 arg, STAGE_FACE *face)
 {
     sint8 i;
 
@@ -1667,7 +1668,7 @@ void func_80102F88(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
     }
 }
 
-void func_80103474(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st0d_w5a4_06_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_0)
     {

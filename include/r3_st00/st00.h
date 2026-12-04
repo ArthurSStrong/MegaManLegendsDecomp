@@ -288,14 +288,14 @@ typedef struct
 typedef struct
 {
     sint8 kind_0;        // 0
-    sint8 value_1;       // 1: a message (func_80114838)
+    sint8 value_1;       // 1: a message (st00_trigger_kind_3)
     sint8 x_2;           // 2
     sint8 y_3;           // 3
     uint16 w_4;          // 4
     uint16 h_6;          // 6
-    sint8 state_8;       // 8: 1 once the player is inside (func_801145F4)
+    sint8 state_8;       // 8: 1 once the player is inside (st00_trigger_kind_0)
     uint8 reserved09[3]; // 9
-    sint16 timer_C;      // C: frames the player has stood inside (func_80114E98)
+    sint16 timer_C;      // C: frames the player has stood inside (st00_trigger_kind_9)
     uint8 reserved0E[2]; // E
 } ST00_BOX;
 
@@ -707,12 +707,12 @@ void func_80100738(STAGE_ROOM *wp);
 
 void func_80100C30(STAGE_ROOM *wp);
 
-extern STAGE_SLOT_FUNC *D_8011A4D0[];
-extern STAGE_SLOT_FUNC *D_8011A5B0[];
-extern STAGE_SLOT_FUNC D_8011A5D4[];
-extern STAGE_SLOT_FUNC D_8011A604[];
-extern STAGE_SLOT_FUNC D_8011A644[];
-extern STAGE_SLOT_FUNC D_8011A6CC[];
+extern STAGE_SLOT_FUNC *st00_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st00_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st00_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st00_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st00_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st00_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 
@@ -1944,7 +1944,7 @@ void Sce_flag_off(sint32 flag);
 void Gauge_clear(void);
 void Pl_life_full(void);
 
-// Scr_height_check as func_801150CC calls it: the int result compared unnarrowed.
+// Scr_height_check as st00_trigger_kind_11 calls it: the int result compared unnarrowed.
 sint32 func_80048E6C_int(void *wp) __asm__("Scr_height_check");
 
 sint32 st00_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp);

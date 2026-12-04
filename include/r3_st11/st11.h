@@ -5,12 +5,12 @@
 #include "stage_common/stage.h"
 
 extern STAGE_OBJ_FUNC st11_shl02_move_tbl[];
-extern STAGE_SLOT_FUNC *D_8010945C[];
-extern STAGE_SLOT_FUNC *D_80109568[];
-extern STAGE_SLOT_FUNC D_80109584[];
-extern STAGE_SLOT_FUNC D_80109644[];
-extern STAGE_SLOT_FUNC D_80109684[];
-extern STAGE_SLOT_FUNC D_801096C4[];
+extern STAGE_SLOT_FUNC *st11_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st11_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st11_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st11_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st11_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st11_w50_kind_tbl[];
 void st11_shl02_move(STAGE_OBJ *wp);
 void st11_slot_tbl_set(void);
 

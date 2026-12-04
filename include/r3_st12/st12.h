@@ -40,12 +40,12 @@ struct ST12_OBJ50
     uint8 reserved44[0xC]; // 44
 };
 
-extern STAGE_SLOT_FUNC *D_80107E38[];
-extern STAGE_SLOT_FUNC *D_80107FC4[];
-extern STAGE_SLOT_FUNC D_80107FE0[];
-extern STAGE_SLOT_FUNC D_80108034[];
-extern STAGE_SLOT_FUNC D_8010804C[];
-extern STAGE_SLOT_FUNC D_80108050[];
+extern STAGE_SLOT_FUNC *st12_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st12_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st12_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st12_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st12_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st12_w50_kind_tbl[];
 void st12_slot_tbl_set(void);
 void st12_event_step_call(STAGE_ROOM_WORK *wp);
 

@@ -538,12 +538,12 @@ typedef struct
 
 typedef void (*ST13_REC_FUNC)(STAGE_OBJ *wp, ST13_REC10 *rec);
 
-extern STAGE_SLOT_FUNC *D_8011607C[];
-extern STAGE_SLOT_FUNC *D_8011621C[];
-extern STAGE_SLOT_FUNC D_80116264[];
-extern STAGE_SLOT_FUNC D_801162B4[];
-extern STAGE_SLOT_FUNC D_80116304[];
-extern STAGE_SLOT_FUNC D_8011638C[];
+extern STAGE_SLOT_FUNC *st13_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st13_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st13_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st13_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st13_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st13_w50_kind_tbl[];
 extern STAGE_ROOM_FUNC st13_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st13_room_script_tbl[];
 extern uint8 D_80117294[];

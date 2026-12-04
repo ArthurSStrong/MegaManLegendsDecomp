@@ -541,12 +541,12 @@ typedef struct
     STCOM_SVECTOR position; // 0C
 } ST09_SPAWN_REC;
 
-extern STAGE_SLOT_FUNC *D_8011CCBC[];
-extern STAGE_SLOT_FUNC *D_8011CDCC[];
-extern STAGE_SLOT_FUNC D_8011CDD8[];
-extern STAGE_SLOT_FUNC D_8011CE28[];
-extern STAGE_SLOT_FUNC D_8011CE68[];
-extern STAGE_SLOT_FUNC D_8011CEF0[];
+extern STAGE_SLOT_FUNC *st09_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st09_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st09_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st09_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st09_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st09_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st09_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8011DD64[];
 extern STAGE_OBJ_FUNC D_8011E3AC[];

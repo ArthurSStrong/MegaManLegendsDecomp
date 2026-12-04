@@ -8,12 +8,12 @@ void stcom36_objs_open(sint8 room);
 // Installs the stage's slot routine tables.
 void st04_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_8010A570;
-    STAGE_TABLE_5A4 = D_8010A6F0;
-    STAGE_TABLE_10C = D_8010A6F4;
-    STAGE_TABLE_48  = D_8010A7A8;
-    STAGE_TABLE_24  = D_8010A7AC;
-    STAGE_TABLE_50  = D_8010A808;
+    STAGE_TABLE_3C0 = st04_em_kind_tbl;
+    STAGE_TABLE_5A4 = st04_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st04_shl_kind_tbl;
+    STAGE_TABLE_48  = st04_w48_kind_tbl;
+    STAGE_TABLE_24  = st04_eve_kind_tbl;
+    STAGE_TABLE_50  = st04_w50_kind_tbl;
 }
 
 // Sets up the current room: models, map, spawns.

@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st08.h"
 
-void func_801055A4(ST08_ACTOR *wp)
+void st08_em08_init_0(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     STAGE_OBJ50 *ep;
@@ -53,7 +53,7 @@ void func_801055A4(ST08_ACTOR *wp)
     wp->routine_1++;
 }
 
-void func_80105718(ST08_ACTOR *wp)
+void st08_em08_init_1(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     STCOM_SVECTOR pos;
@@ -152,7 +152,7 @@ void func_80105718(ST08_ACTOR *wp)
 
 void st08_em08_init(STAGE_OBJ *wp)
 {
-    D_80113AAC[wp->routine_1](wp);
+    st08_em08_init_tbl[wp->routine_1](wp);
 }
 
 // Registers the actor's hit box (30 units under its position) with the hit record at hit + 8.
@@ -331,7 +331,7 @@ void st08_em08_main(STAGE_OBJ *wp)
     st08_em08_action_tbl[wp->routine_1](wp);
 }
 
-void func_80106254(ST08_ACTOR *wp)
+void st08_em08_close_0(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     STAGE_OBJ50 *ep;
@@ -390,7 +390,7 @@ void func_80106254(ST08_ACTOR *wp)
     wp->routine_1++;
 }
 
-void func_80106428(ST08_ACTOR *wp)
+void st08_em08_close_1(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;
     STCOM_SVECTOR pos;
@@ -459,7 +459,7 @@ void func_80106428(ST08_ACTOR *wp)
 
 void st08_em08_close(STAGE_OBJ *wp)
 {
-    D_80113AC4[wp->routine_1](wp);
+    st08_em08_close_tbl[wp->routine_1](wp);
 }
 
 void st08_em08_move(STAGE_OBJ *wp)

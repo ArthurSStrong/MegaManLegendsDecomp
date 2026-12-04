@@ -363,12 +363,12 @@ typedef struct
 // Player_work's signed bytes past STCOM_PL_WORK's fields.
 #define ST10_PL_SBYTE(offset) (*((sint8 *)&Player_work + (offset)))
 
-extern STAGE_SLOT_FUNC *D_8010F048[];
-extern STAGE_SLOT_FUNC *D_8010F1D4[];
-extern STAGE_SLOT_FUNC D_8010F1F0[];
-extern STAGE_SLOT_FUNC D_8010F2AC[];
-extern STAGE_SLOT_FUNC D_8010F2EC[];
-extern STAGE_SLOT_FUNC D_8010F2F0[];
+extern STAGE_SLOT_FUNC *st10_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st10_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st10_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st10_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st10_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st10_w50_kind_tbl[];
 extern STAGE_ROOM_FUNC st10_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st10_room_script_tbl[];
 extern uint8 D_8011005C[];

@@ -3,12 +3,12 @@
 
 void st14_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_801144F4;
-    STAGE_TABLE_5A4 = D_80114634;
-    STAGE_TABLE_10C = D_80114694;
-    STAGE_TABLE_48  = D_80114754;
-    STAGE_TABLE_24  = D_801147D4;
-    STAGE_TABLE_50  = D_8011485C;
+    STAGE_TABLE_3C0 = st14_em_kind_tbl;
+    STAGE_TABLE_5A4 = st14_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st14_shl_kind_tbl;
+    STAGE_TABLE_48  = st14_w48_kind_tbl;
+    STAGE_TABLE_24  = st14_eve_kind_tbl;
+    STAGE_TABLE_50  = st14_w50_kind_tbl;
 }
 
 #ifdef __wasm32__

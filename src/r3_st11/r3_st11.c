@@ -4,12 +4,12 @@
 // Installs the stage's slot routine tables.
 void st11_slot_tbl_set(void)
 {
-    STAGE_TABLE_3C0 = D_8010945C;
-    STAGE_TABLE_5A4 = D_80109568;
-    STAGE_TABLE_10C = D_80109584;
-    STAGE_TABLE_48  = D_80109644;
-    STAGE_TABLE_24  = D_80109684;
-    STAGE_TABLE_50  = D_801096C4;
+    STAGE_TABLE_3C0 = st11_em_kind_tbl;
+    STAGE_TABLE_5A4 = st11_w5a4_kind_tbl;
+    STAGE_TABLE_10C = st11_shl_kind_tbl;
+    STAGE_TABLE_48  = st11_w48_kind_tbl;
+    STAGE_TABLE_24  = st11_eve_kind_tbl;
+    STAGE_TABLE_50  = st11_w50_kind_tbl;
 }
 
 // Sets up the current room: models, map, spawns.

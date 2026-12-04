@@ -413,7 +413,7 @@ void func_8010CBB4(void)
 {
 }
 
-void func_8010CBBC(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_0(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -474,7 +474,7 @@ void func_8010CBBC(ST0A_EM *wp)
     }
 }
 
-void func_8010CE0C(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_1(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -534,7 +534,7 @@ void func_8010CE0C(ST0A_EM *wp)
     }
 }
 
-void func_8010CFE8(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_2(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STCOM_SVECTOR *center;
@@ -614,7 +614,7 @@ void func_8010CFE8(ST0A_EM *wp)
     }
 }
 
-void func_8010D2F4(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_3(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -723,7 +723,7 @@ void func_8010D2F4(ST0A_EM *wp)
     }
 }
 
-void func_8010D6C0(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_4(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -832,7 +832,7 @@ void func_8010D6C0(ST0A_EM *wp)
     }
 }
 
-void func_8010DAA8(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_5(ST0A_EM *wp)
 {
     sint32 i;
 
@@ -878,7 +878,7 @@ void func_8010DAA8(ST0A_EM *wp)
     }
 }
 
-void func_8010DC08(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_10(ST0A_EM *wp)
 {
     switch (wp->routine_2)
     {
@@ -914,7 +914,7 @@ void func_8010DC08(ST0A_EM *wp)
     }
 }
 
-void func_8010DD20(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_6(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -1007,7 +1007,7 @@ void func_8010DD20(ST0A_EM *wp)
     }
 }
 
-void func_8010E164(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_7(ST0A_EM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -1041,7 +1041,7 @@ void func_8010E164(ST0A_EM *wp)
     }
 }
 
-void func_8010E254(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_8(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STCOM_EFFECT *fx;
@@ -1137,7 +1137,7 @@ void func_8010E584(STAGE_OBJ *wp)
     wp->anim_AC = 0xA;
 }
 
-void func_8010E590(ST0A_EM *wp)
+void st0a_w5a4_01_01_action_11(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;

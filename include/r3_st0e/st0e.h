@@ -657,12 +657,12 @@ struct ST0E_VIEW
     uint8 reserved374[0x4C];  // 374
 };
 
-extern STAGE_SLOT_FUNC *D_8010F508[];
-extern STAGE_SLOT_FUNC *D_8010F608[];
-extern STAGE_SLOT_FUNC D_8010F624[];
-extern STAGE_SLOT_FUNC D_8010F6E4[];
-extern STAGE_SLOT_FUNC D_8010F748[];
-extern STAGE_SLOT_FUNC D_8010F7D0[];
+extern STAGE_SLOT_FUNC *st0e_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0e_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0e_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0e_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0e_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0e_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st0e_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8010FF44[];
 extern sint16 *D_8011024C[];
@@ -713,9 +713,9 @@ extern ST0E_LEVER_FUNC D_801106BC[];
 extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];
 extern ST0E_SPARK_TEX st0e_drop_tex_tbl[];
 extern ST0E_GLOW_FUNC st0e_drop_tbl[];
-extern ST0E_TEST_FUNC D_80110C78[]; // whether each box may talk (st0e_eve13_action_0)
-extern ST0E_BOX D_80110C90[];
-extern sint32 D_80110CA8[];
+extern ST0E_TEST_FUNC st0e_eve13_box_test_tbl[]; // whether each box may talk (st0e_eve13_action_0)
+extern ST0E_BOX st0e_eve13_box_tbl[];
+extern sint32 st0e_eve13_box_flag_tbl[];
 extern uint8 D_80110CC0[];
 extern ST0E_UV8 D_80110CF4[][16]; // face coordinates by variant (func_8010BFB4)
 extern ST0E_UV8 D_80110D74[][16]; // D_80110CF4[1]: by variant - 1 (func_8010C1C0)

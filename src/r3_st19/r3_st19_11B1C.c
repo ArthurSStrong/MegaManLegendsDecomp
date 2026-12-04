@@ -1257,7 +1257,7 @@ void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face)
     face->prev_8 = face->shape_6;
 }
 
-void func_80113B78(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_0(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1269,7 +1269,7 @@ void func_80113B78(STAGE_OBJ *wp)
     EM_World_Pos_Calc(wp);
 }
 
-void func_80113BDC(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -1279,7 +1279,7 @@ void func_80113BDC(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80113C30(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_2(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1303,7 +1303,7 @@ void func_80113C30(STAGE_OBJ *wp)
     }
 }
 
-void func_80113CEC(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_3(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1323,7 +1323,7 @@ void func_80113CEC(STAGE_OBJ *wp)
     }
 }
 
-void func_80113D78(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_4(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1343,7 +1343,7 @@ void func_80113D78(STAGE_OBJ *wp)
     }
 }
 
-void func_80113E04(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_5(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1363,7 +1363,7 @@ void func_80113E04(STAGE_OBJ *wp)
     }
 }
 
-void func_80113E90(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_6(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1383,7 +1383,7 @@ void func_80113E90(STAGE_OBJ *wp)
     }
 }
 
-void func_80113F24(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_7(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1401,7 +1401,7 @@ void func_80113F24(STAGE_OBJ *wp)
     }
 }
 
-void func_80113FA0(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_8(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1417,7 +1417,7 @@ void func_80113FA0(STAGE_OBJ *wp)
     }
 }
 
-void func_8011400C(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_9(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1433,7 +1433,7 @@ void func_8011400C(STAGE_OBJ *wp)
     }
 }
 
-void func_80114078(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_10(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1449,7 +1449,7 @@ void func_80114078(STAGE_OBJ *wp)
     }
 }
 
-void func_801140E4(STAGE_OBJ *wp)
+void st19_w5a4_09_42_action_11(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -1477,7 +1477,7 @@ void func_801140E4(STAGE_OBJ *wp)
     }
 }
 
-void func_801141B8(STAGE_OBJ *wp)
+void st19_w5a4_09_42_main(STAGE_OBJ *wp)
 {
-    D_80119D20[wp->routine_1](wp);
+    st19_w5a4_09_42_action_tbl[wp->routine_1](wp);
 }

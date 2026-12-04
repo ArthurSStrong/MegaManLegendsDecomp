@@ -27,7 +27,7 @@ void st19_w5a4_09_42_move(STAGE_OBJ *wp)
         st19_face_eyes_set_14690(wp, face, 0);
         wp->routine_0++;
     }
-    func_801141B8(wp);
+    st19_w5a4_09_42_main(wp);
     switch (Scene_work.u_8.byte[0])
     {
         case 0:
@@ -191,7 +191,7 @@ void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80114800(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_0(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -203,7 +203,7 @@ void func_80114800(STAGE_OBJ *wp)
     EM_World_Pos_Calc(wp);
 }
 
-void func_80114864(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_1(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -227,7 +227,7 @@ void func_80114864(STAGE_OBJ *wp)
     }
 }
 
-void func_80114920(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_2(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -248,7 +248,7 @@ void func_80114920(STAGE_OBJ *wp)
     }
 }
 
-void func_801149BC(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_3(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -266,7 +266,7 @@ void func_801149BC(STAGE_OBJ *wp)
     }
 }
 
-void func_80114A38(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_4(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -289,7 +289,7 @@ void func_80114A38(STAGE_OBJ *wp)
     }
 }
 
-void func_80114AEC(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_action_5(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -312,9 +312,9 @@ void func_80114AEC(STAGE_OBJ *wp)
     }
 }
 
-void func_80114BA0(STAGE_OBJ *wp)
+void st19_w5a4_0a_42_main(STAGE_OBJ *wp)
 {
-    D_80119D50[wp->routine_1](wp);
+    st19_w5a4_0a_42_action_tbl[wp->routine_1](wp);
 }
 
 void st19_w5a4_0a_42_move(STAGE_OBJ *wp)
@@ -334,7 +334,7 @@ void st19_w5a4_0a_42_move(STAGE_OBJ *wp)
         wp->anim_prev_AD   = 0xFF;
         wp->routine_0++;
     }
-    func_80114BA0(wp);
+    st19_w5a4_0a_42_main(wp);
 }
 
 void st19_w5a4_0b_07_move(STAGE_OBJ *wp)
@@ -461,7 +461,7 @@ void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face)
     face->prev_8 = face->shape_6;
 }
 
-void func_80115154(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_0(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -473,7 +473,7 @@ void func_80115154(STAGE_OBJ *wp)
     EM_World_Pos_Calc(wp);
 }
 
-void func_801151B8(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_1(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -483,7 +483,7 @@ void func_801151B8(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8011520C(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_2(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -493,7 +493,7 @@ void func_8011520C(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80115260(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_3(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -504,7 +504,7 @@ void func_80115260(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_801152BC(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_4(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -526,7 +526,7 @@ void func_80115320(void)
 {
 }
 
-void func_80115328(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_8(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -562,7 +562,7 @@ void func_801153D4(void)
 {
 }
 
-void func_801153DC(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_10(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -583,7 +583,7 @@ void func_801153DC(STAGE_OBJ *wp)
     }
 }
 
-void func_80115480(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_11(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -603,7 +603,7 @@ void func_80115480(STAGE_OBJ *wp)
     }
 }
 
-void func_8011551C(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_12(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -624,7 +624,7 @@ void func_8011551C(STAGE_OBJ *wp)
     }
 }
 
-void func_801155C0(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_13(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -641,7 +641,7 @@ void func_801155C0(STAGE_OBJ *wp)
     }
 }
 
-void func_80115634(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_14(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -659,7 +659,7 @@ void func_80115634(STAGE_OBJ *wp)
     }
 }
 
-void func_801156B8(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_15(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -677,13 +677,13 @@ void func_801156B8(STAGE_OBJ *wp)
     }
 }
 
-void func_80115734(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_16(STAGE_OBJ *wp)
 {
     Model_key_unpack(wp);
     EM_World_Pos_Calc(wp);
 }
 
-void func_80115764(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_17(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -699,7 +699,7 @@ void func_80115764(STAGE_OBJ *wp)
     }
 }
 
-void func_801157D0(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_action_18(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -723,9 +723,9 @@ void func_801157D0(STAGE_OBJ *wp)
     }
 }
 
-void func_80115888(STAGE_OBJ *wp)
+void st19_w5a4_0b_42_main(STAGE_OBJ *wp)
 {
-    D_8011A3A8[wp->routine_1](wp);
+    st19_w5a4_0b_42_action_tbl[wp->routine_1](wp);
 }
 
 void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
@@ -754,7 +754,7 @@ void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
         st19_face_eyes_set_16038(wp, face, 0x1B);
         wp->routine_0++;
     }
-    func_80115888(wp);
+    st19_w5a4_0b_42_main(wp);
     switch (Scene_work.u_8.byte[0])
     {
         case 0:

@@ -59,12 +59,12 @@ struct ST0F_OBJ
     ST0F_CTL ctl;                           // 348
 };
 
-extern STAGE_SLOT_FUNC *D_80104840[];
-extern STAGE_SLOT_FUNC *D_801049C0[];
-extern STAGE_SLOT_FUNC D_801049DC[];
-extern STAGE_SLOT_FUNC D_80104A24[];
-extern STAGE_SLOT_FUNC D_80104A28[];
-extern STAGE_SLOT_FUNC D_80104A2C[];
+extern STAGE_SLOT_FUNC *st0f_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0f_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0f_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0f_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0f_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0f_w50_kind_tbl[];
 void st0f_slot_tbl_set(void);
 
 sint32 func_80100F54(void);

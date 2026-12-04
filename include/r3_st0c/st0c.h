@@ -411,12 +411,12 @@ typedef struct
 #define ST0C_PL_SBYTE(offset) (*((sint8 *)&Player_work + (offset)))
 
 extern STAGE_ROOM2_FUNC D_8010BE80[];
-extern STAGE_SLOT_FUNC *D_8010C0BC[];
-extern STAGE_SLOT_FUNC *D_8010C1FC[];
-extern STAGE_SLOT_FUNC D_8010C200[];
-extern STAGE_SLOT_FUNC D_8010C2BC[];
-extern STAGE_SLOT_FUNC D_8010C2FC[];
-extern STAGE_SLOT_FUNC D_8010C300[];
+extern STAGE_SLOT_FUNC *st0c_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0c_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0c_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0c_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0c_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0c_w50_kind_tbl[];
 extern uint8 D_8010CB98[];
 extern uint8 D_8010CBA0[][8];
 extern STAGE_ROOM_FUNC st0c_first_script_tbl[];

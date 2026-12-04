@@ -358,7 +358,7 @@ void st19_w5a4_09_0c_pose_9(STAGE_OBJ *wp);
 
 void func_8011122C(STAGE_ROOM *wp);
 
-void func_80115734(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_16(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st19_em63_tbl[];
 void st19_em63_move(STAGE_OBJ *wp);
@@ -384,14 +384,14 @@ void func_8010FE88(STAGE_OBJ *wp);
 extern STAGE_ROOM2_FUNC D_80118510[];
 void func_801103A0(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_80119D50[];
-void func_80114BA0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w5a4_0a_42_action_tbl[];
+void st19_w5a4_0a_42_main(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80119D20[];
-void func_801141B8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w5a4_09_42_action_tbl[];
+void st19_w5a4_09_42_main(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011A3A8[];
-void func_80115888(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w5a4_0b_42_action_tbl[];
+void st19_w5a4_0b_42_main(STAGE_OBJ *wp);
 
 void func_80112738(STAGE_ROOM *wp);
 
@@ -423,13 +423,13 @@ void st19_em41_01_pose_2(STAGE_OBJ *wp);
 
 void func_80112A88(STAGE_ROOM *wp);
 
-void func_80113BDC(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_1(STAGE_OBJ *wp);
 
-void func_801151B8(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_1(STAGE_OBJ *wp);
 
-void func_8011520C(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_2(STAGE_OBJ *wp);
 
-void func_801152BC(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_4(STAGE_OBJ *wp);
 
 void func_801008F0(STAGE_ROOM *wp);
 
@@ -438,7 +438,7 @@ void func_80111144(STAGE_ROOM *wp);
 extern uint8 D_80117198[];
 void func_80100AD0(STAGE_ROOM *wp);
 
-void func_80115260(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_3(STAGE_OBJ *wp);
 
 void st19_smoke_column_move(STAGE_OBJ *wp);
 
@@ -446,71 +446,71 @@ void func_80100C6C(STAGE_ROOM *wp);
 
 void func_80111FE4(uint8 arg0);
 
-void func_80113B78(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_0(STAGE_OBJ *wp);
 
-void func_80114800(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_0(STAGE_OBJ *wp);
 
-void func_80115154(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_0(STAGE_OBJ *wp);
 
 void st19_pl_face2_update(void);
 void func_801123F8(STAGE_OBJ *wp);
 
 void func_801126CC(STAGE_ROOM *wp);
 
-void func_80113FA0(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_8(STAGE_OBJ *wp);
 
-void func_8011400C(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_9(STAGE_OBJ *wp);
 
-void func_80114078(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_10(STAGE_OBJ *wp);
 
-void func_80115764(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_17(STAGE_OBJ *wp);
 
-void func_801155C0(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_13(STAGE_OBJ *wp);
 
-void func_80113F24(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_7(STAGE_OBJ *wp);
 
-void func_801149BC(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_3(STAGE_OBJ *wp);
 
-void func_801156B8(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_15(STAGE_OBJ *wp);
 
-void func_80115634(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_14(STAGE_OBJ *wp);
 
-void func_80113CEC(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_3(STAGE_OBJ *wp);
 
-void func_80113D78(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_4(STAGE_OBJ *wp);
 
-void func_80113E04(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_5(STAGE_OBJ *wp);
 
-void func_80113E90(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_6(STAGE_OBJ *wp);
 
-void func_80114920(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_2(STAGE_OBJ *wp);
 
-void func_80115480(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_11(STAGE_OBJ *wp);
 
-void func_801153DC(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_10(STAGE_OBJ *wp);
 
-void func_8011551C(STAGE_OBJ *wp);
+void st19_w5a4_0b_42_action_12(STAGE_OBJ *wp);
 
-void func_80114A38(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_4(STAGE_OBJ *wp);
 
-void func_80114AEC(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_5(STAGE_OBJ *wp);
 
-void func_80113C30(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_2(STAGE_OBJ *wp);
 
-void func_80114864(STAGE_OBJ *wp);
+void st19_w5a4_0a_42_action_1(STAGE_OBJ *wp);
 
 void func_80112B04(STAGE_ROOM *wp);
 
-void func_801140E4(STAGE_OBJ *wp);
+void st19_w5a4_09_42_action_11(STAGE_OBJ *wp);
 
 void func_80112048(STAGE_ROOM *wp);
 
-extern STAGE_SLOT_FUNC *D_80116514[];
-extern STAGE_SLOT_FUNC *D_801166A4[];
-extern STAGE_SLOT_FUNC D_801166D4[];
-extern STAGE_SLOT_FUNC D_8011671C[];
-extern STAGE_SLOT_FUNC D_8011679C[];
-extern STAGE_SLOT_FUNC D_801167A0[];
+extern STAGE_SLOT_FUNC *st19_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st19_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st19_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st19_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st19_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st19_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st19_room_script_tbl[];
 
 extern sint8 *D_80119CCC[];

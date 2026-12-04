@@ -424,13 +424,13 @@ void st05_em28_01_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_801322A0[];
 void func_80125354(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801322A8[];
-void func_801253B0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_shl1f_kind_0_tbl[];
+void st05_shl1f_kind_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801322B8[];
-void func_80125600(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_shl1f_kind_1_tbl[];
+void st05_shl1f_kind_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801322C4[];
+extern STAGE_OBJ_FUNC st05_shl1f_kind_tbl[];
 void st05_shl1f_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_801323CC[];
@@ -538,12 +538,12 @@ extern sint8 D_8012E45C[]; // mouth shapes, every second byte (eyes in D_8012E45
 extern sint8 D_8012E45D[];
 void func_8010127C(STAGE_ROOM *wp);
 
-extern STAGE_SLOT_FUNC *D_8012D9C4[];
-extern STAGE_SLOT_FUNC *D_8012DB04[];
-extern STAGE_SLOT_FUNC D_8012DB2C[];
-extern STAGE_SLOT_FUNC D_8012DBEC[];
-extern STAGE_SLOT_FUNC D_8012DC1C[];
-extern STAGE_SLOT_FUNC D_8012DC30[];
+extern STAGE_SLOT_FUNC *st05_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st05_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st05_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st05_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st05_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st05_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 extern uint8 D_800987B5;

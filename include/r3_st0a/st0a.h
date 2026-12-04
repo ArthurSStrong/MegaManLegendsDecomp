@@ -643,9 +643,9 @@ typedef struct
     uint8 reserved30[0xC]; // 30
 } ST0A_MODEL;
 
-// A 0x10C-byte flying bomb (SHL kind 3, st0a_drone_tbl's routines; func_8010D6C0 releases four):
-// it is thrown out, homes in on the player buzzing and drops, cycling through four models
-// (routine_2 picks the one drawn).
+// A 0x10C-byte flying bomb (SHL kind 3, st0a_drone_tbl's routines; st0a_w5a4_01_01_action_4
+// releases four): it is thrown out, homes in on the player buzzing and drops, cycling through
+// four models (routine_2 picks the one drawn).
 typedef struct ST0A_PIECE ST0A_PIECE;
 typedef void (*ST0A_PIECE_FUNC)(ST0A_PIECE *wp);
 
@@ -824,12 +824,12 @@ extern ST0A_EN_KIND **Em_param_tbl;
 void *Obj_id_work(sint32 kind);
 sint32 Search_Player(void *track, void *wp);
 
-extern STAGE_SLOT_FUNC *D_801146A8[];
-extern STAGE_SLOT_FUNC *D_801147E8[];
-extern STAGE_SLOT_FUNC D_80114818[];
-extern STAGE_SLOT_FUNC D_801148D8[];
-extern STAGE_SLOT_FUNC D_80114918[];
-extern STAGE_SLOT_FUNC D_80114950[];
+extern STAGE_SLOT_FUNC *st0a_em_kind_tbl[];
+extern STAGE_SLOT_FUNC *st0a_w5a4_kind_tbl[];
+extern STAGE_SLOT_FUNC st0a_shl_kind_tbl[];
+extern STAGE_SLOT_FUNC st0a_w48_kind_tbl[];
+extern STAGE_SLOT_FUNC st0a_eve_kind_tbl[];
+extern STAGE_SLOT_FUNC st0a_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st0a_room_script_tbl[];
 extern STAGE_OBJ_FUNC st0a_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC st0a_shl2e_tbl[];
@@ -963,17 +963,17 @@ void st0a_w5a4_01_01_move(ST0A_EM *wp);
 void st0a_w5a4_01_01_init(ST0A_EM *wp);
 void st0a_w5a4_01_01_main(ST0A_EM *wp);
 void st0a_w5a4_01_01_close(ST0A_EM *wp);
-void func_8010CBBC(ST0A_EM *wp);
-void func_8010CE0C(ST0A_EM *wp);
-void func_8010CFE8(ST0A_EM *wp);
-void func_8010D2F4(ST0A_EM *wp);
-void func_8010D6C0(ST0A_EM *wp);
-void func_8010DAA8(ST0A_EM *wp);
-void func_8010DC08(ST0A_EM *wp);
-void func_8010DD20(ST0A_EM *wp);
-void func_8010E164(ST0A_EM *wp);
-void func_8010E254(ST0A_EM *wp);
-void func_8010E590(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_0(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_1(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_2(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_3(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_4(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_5(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_10(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_6(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_7(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_8(ST0A_EM *wp);
+void st0a_w5a4_01_01_action_11(ST0A_EM *wp);
 sint32 func_8010E8A0(ST0A_EM *wp);
 sint32 func_8010E95C(ST0A_EM *wp);
 void func_8010ED90(ST0A_EM *wp, sint32 index);
