@@ -7,7 +7,8 @@
 #include "stage_common/stcom23.h"
 #include "stage_common/stcom18.h"
 
-// An absolute value; GCC 2.7 reserves an 8-byte stack temporary for each use (func_801081AC).
+// An absolute value; GCC 2.7 reserves an 8-byte stack temporary for each use
+// (st0e_shl1c_variant_3_action_2).
 #define ST0E_ABS(x) ((x) >= 0 ? (x) : -(x))
 
 // The hit block at +0x368 of ST0E_ACTOR (+0x20 of its control block; registered through
@@ -259,7 +260,7 @@ typedef struct
     uint8 reserved0C[4]; // 0C
 } ST0E_HIT;
 
-// The block at +0xCC of ST0E_VIEW as func_80107DE0 reaches it: its hit block first.
+// The block at +0xCC of ST0E_VIEW as st0e_shl1c_variant_3_main reaches it: its hit block first.
 typedef struct
 {
     ST0E_HIT hit;         // 00
@@ -609,7 +610,7 @@ struct ST0E_VIEW
     } u_C0;                  // C0
     uint8 reservedC4[0x8];   // C4
     ST0E_HIT hit_CC;         // CC
-    uint8 data_DC[0x4];      // DC: Calc_hit_side's second argument (func_80107DE0)
+    uint8 data_DC[0x4];      // DC: Calc_hit_side's second argument (st0e_shl1c_variant_3_main)
     STCOM_SVECTOR vec_E0;    // E0
     sint32 value_E8;         // E8
     sint32 value_EC;         // EC
@@ -668,7 +669,7 @@ extern STAGE_ROOM2_FUNC D_8010FF44[];
 extern sint16 *D_8011024C[];
 extern sint16 *D_80110270[];
 extern STAGE_OBJ_FUNC st0e_em3e_tbl[];
-extern STAGE_OBJ_FUNC D_801104D4[];
+extern STAGE_OBJ_FUNC st0e_shl1c_variant_3_tbl[];
 extern STAGE_OBJ_FUNC st0e_shl1e_tbl[];
 extern STAGE_OBJ_FUNC st0e_spark_spinner_tbl[];
 extern STAGE_OBJ_FUNC D_801106A0[];
@@ -677,12 +678,12 @@ extern STAGE_OBJ_FUNC D_801106C4[];
 extern STAGE_OBJ_FUNC st0e_eve13_tbl[];
 extern STAGE_OBJ_FUNC st0e_eve13_action_tbl[];
 extern uint16 D_80110504;
-extern STAGE_OBJ_FUNC D_801104F8[];
+extern STAGE_OBJ_FUNC st0e_shl1c_variant_4_action_tbl[];
 extern ST0E_TALKER_FUNC st0e_w5a4_05_06_pose_tbl[];
 extern STCOM_FIXED_VECTOR st0e_spark_spinner_scale;
 extern STCOM_EFFECT *st0e_spark_spinner_sparks[];
 extern uint16 D_801103C4[];
-extern ST0E_10C_FUNC D_801104EC[];
+extern ST0E_10C_FUNC st0e_shl1c_variant_4_tbl[];
 extern ST0E_10C_FUNC st0e_shl2a_tbl[];
 extern sint32 D_8010F294[];
 extern void *D_8010FC8C[];
@@ -705,7 +706,7 @@ extern ST0E_PROP_FUNC st0e_pickup_action_tbl[];
 extern sint16 st0e_pickup_box[];
 extern STAGE_SLOT_FUNC st0e_shl1b_tbl[];
 extern ST0E_10C_FUNC st0e_shl1c_variant_tbl[];
-extern STAGE_SLOT_FUNC D_801104E0[];
+extern STAGE_SLOT_FUNC st0e_shl1c_variant_3_action_tbl[];
 extern uint16 D_80110514[];
 extern uint8 D_80110524[];
 extern uint32 D_80110698[]; // the panel model key (func_8010BFB4)
@@ -741,9 +742,9 @@ void func_80105D6C(uint8 *arg0);
 void func_80105D80(uint8 *arg0);
 void st0e_pickup_collect(STAGE_OBJ *wp);
 void st0e_shl1b_close(STAGE_OBJ *wp);
-void func_80107C58(STAGE_OBJ *wp);
-void func_80108084(STAGE_OBJ *wp);
-void func_8010857C(STAGE_OBJ *wp);
+void st0e_shl1c_variant_3(STAGE_OBJ *wp);
+void st0e_shl1c_variant_3_close(STAGE_OBJ *wp);
+void st0e_shl1c_variant_4_close(STAGE_OBJ *wp);
 void func_801085B4(STAGE_OBJ *wp);
 void st0e_shl1e_move(STAGE_OBJ *wp);
 void st0e_shl1e_close(STAGE_OBJ *wp);
@@ -755,7 +756,7 @@ void func_8010BE04(STAGE_OBJ *wp);
 void func_8010BF78(STAGE_OBJ *wp);
 void func_8010C694(STAGE_OBJ *wp);
 void st0e_drop_init(STAGE_OBJ *wp);
-void func_8010D8E4(STAGE_OBJ *wp);
+void st0e_drop_rise(STAGE_OBJ *wp);
 void st0e_drop_end(STAGE_OBJ *wp);
 void st0e_eve13_move(STAGE_OBJ *wp);
 void st0e_eve13_main(STAGE_OBJ *wp);
@@ -765,11 +766,11 @@ void func_80100AC0(STAGE_ROOM *wp);
 void func_8010576C(STAGE_OBJ *wp);
 void func_80105798(STAGE_OBJ *wp);
 void st0e_em3e_close(STAGE_OBJ *wp);
-void func_80108540(STAGE_OBJ *wp);
+void st0e_shl1c_variant_4_action_1(STAGE_OBJ *wp);
 void func_8010BF34(STAGE_FX *wp);
 void func_80100AE8(STAGE_ROOM *wp);
 void st0e_em3e_action_0(STAGE_OBJ *wp);
-void func_801083EC(STAGE_OBJ *wp);
+void st0e_shl1c_variant_4_main(STAGE_OBJ *wp);
 void func_80105414(ST0E_ACTOR *wp);
 void func_80105490(ST0E_ACTOR *wp);
 void st0e_em3e_action_2(STAGE_OBJ *wp);

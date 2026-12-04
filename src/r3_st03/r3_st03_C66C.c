@@ -216,7 +216,7 @@ void st03_em24_05_move(ST03_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    func_8010CD68(wp);
+    st03_em24_05_run(wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -231,7 +231,7 @@ void st03_em24_05_move(ST03_ACTOR *wp)
     }
 }
 
-void func_8010CD68(ST03_ACTOR *wp)
+void st03_em24_05_run(ST03_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used: retail's frame reserves it
     sint16 turn;
@@ -239,7 +239,7 @@ void func_8010CD68(ST03_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_8010D020(wp);
+            st03_em24_05_init(wp);
             EM_Char_Set(wp, 1, 0);
             wp->routine_1 = 0;
             wp->routine_2 = 0x46;
@@ -247,7 +247,7 @@ void func_8010CD68(ST03_ACTOR *wp)
             break;
         case 1:
             Obj_pos_set(wp, 0x50, 0, 0);
-            func_8010D0B4(wp);
+            st03_em24_05_step_sound(wp);
             if (--wp->routine_2 == 0)
             {
                 EM_Char_Set(wp, 8, 0);
@@ -316,7 +316,7 @@ void func_8010CD68(ST03_ACTOR *wp)
             // fall through
         case 9:
             Obj_pos_set(wp, 0x50, 0, 0);
-            func_8010D0B4(wp);
+            st03_em24_05_step_sound(wp);
             if (--wp->routine_2 == 0)
             {
                 Sce_script_next();
@@ -330,7 +330,7 @@ void func_8010CD68(ST03_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010D020(ST03_ACTOR *wp)
+void st03_em24_05_init(ST03_ACTOR *wp)
 {
     sint16 y;
 
@@ -351,7 +351,7 @@ void func_8010D020(ST03_ACTOR *wp)
     wp->routine_1 = 0;
 }
 
-void func_8010D0B4(ST03_ACTOR *wp)
+void st03_em24_05_step_sound(ST03_ACTOR *wp)
 {
     if (wp->value_A4 == 7 || wp->value_A4 == 0x17)
     {

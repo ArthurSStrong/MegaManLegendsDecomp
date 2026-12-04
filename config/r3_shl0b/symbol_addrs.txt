@@ -5,3 +5,6 @@ shl0b_move_tbl = 0x800D8F88;
 shl0b_fuse = 0x800D8D14; // type:func
 shl0b_atari_set = 0x800D8E64; // type:func
 shl0b_explosion_set = 0x800D8EF4; // type:func
+shl0b_init = 0x800D8854; // type:func
+shl0b_bounce = 0x800D8AAC; // type:func
+shl0b_wait = 0x800D8C1C; // type:func

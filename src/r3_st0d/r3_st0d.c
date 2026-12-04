@@ -1787,7 +1787,7 @@ void st0d_w5a4_0e_move(STAGE_OBJ *wp)
     wp->rotation_prev       = wp->rotation;
     wp->anim_prev_AD        = wp->anim_AC;
     face                    = &wp->u_4E0.face;
-    func_8010390C(wp, &Scene_work, face);
+    st0d_w5a4_0e_run(wp, &Scene_work, face);
     st0d_face_update_3cb8(wp, face);
     if (wp->anim_AC != wp->anim_prev_AD)
     {
@@ -1799,7 +1799,7 @@ void st0d_w5a4_0e_move(STAGE_OBJ *wp)
     }
 }
 
-void func_8010390C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st0d_w5a4_0e_run(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     STCOM_FIXED_VECTOR step;
     STCOM_SVECTOR move;

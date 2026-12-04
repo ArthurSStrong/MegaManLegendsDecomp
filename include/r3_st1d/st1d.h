@@ -9,7 +9,7 @@
 
 // A view of the work slots r3_st1d's remaining routines take, with the fields named by offset
 // (generated from their accesses; the objects differ, so a field may mean different things).
-// A spark point (func_80102B54): the joint it starts from and its offset.
+// A spark point (st1d_w5a4_14_action_2): the joint it starts from and its offset.
 typedef struct
 {
     uint8 joint_0;          // 00
@@ -24,7 +24,7 @@ typedef struct
     uint32 value_4;
 } ST1D_HIT;
 
-// The block at +0x3E0 of the object that throws sparks (func_80102B54).
+// The block at +0x3E0 of the object that throws sparks (st1d_w5a4_14_action_2).
 typedef struct
 {
     STCOM_FIXED_VECTOR pos_0; // 00: pos_10 in 16.16
@@ -44,7 +44,7 @@ typedef struct
         uint8 b;         // the spark point, and the spark's look in the low two bits
     } rand_52;           // 52
     uint8 reserved54[4]; // 54
-    uint8 node_58;       // 58: the view's value_438, an index into D_80114AB0
+    uint8 node_58;       // 58: the view's value_438, an index into st1d_w5a4_14_node_tbl
     uint8 child_59;      // 59: the view's value_439
     uint8 partner_5A;    // 5A: the view's value_43A
     uint8 routine_5B;    // 5B: the view's value_43B
@@ -424,10 +424,10 @@ extern STAGE_SLOT_FUNC st1d_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st1d_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st1d_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st1d_room_script_tbl[];
-extern STAGE_OBJ_FUNC D_80114A80[];
+extern STAGE_OBJ_FUNC st1d_w5a4_14_action_1_tbl[];
 extern STAGE_OBJ_FUNC st1d_eve1a_tbl[];
 extern STAGE_OBJ_FUNC st1d_eve1a_init_tbl[];
-extern STAGE_OBJ_FUNC D_80114D68[];
+extern STAGE_OBJ_FUNC st1d_em48_action_1_tbl[];
 extern STAGE_OBJ_FUNC st1d_stcom16_claw_tbl[];
 extern STCOM16_FUNC st1d_stcom16_move_tbl[]; // routine_0 handlers (st1d_stcom16_move)
 extern STCOM16_FUNC st1d_stcom16_patrol_tbl[]; // routine_2 handlers (st1d_stcom16_patrol)
@@ -443,10 +443,10 @@ extern uint8 D_80114870[][0x28];
 extern uint8 D_80114960[][8];
 extern sint32 D_801149E0[];
 extern STAGE_SLOT_FUNC st1d_w5a4_14_tbl[];
-extern STAGE_SLOT_FUNC D_80114A74[];
-extern STAGE_SLOT_FUNC D_80114A94[];
+extern STAGE_SLOT_FUNC st1d_w5a4_14_action_tbl[];
+extern STAGE_SLOT_FUNC st1d_w5a4_14_spawn_tbl[];
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
-extern STAGE_SLOT_FUNC D_80114AA8[];
+extern STAGE_SLOT_FUNC st1d_w5a4_14_path_tbl[];
 extern uint16 D_80114AB4[];
 extern uint16 D_80114AB6[];
 extern ST1D_SPARK_POINT D_80114B50[];
@@ -492,18 +492,18 @@ extern uint8 D_80164005[];
 extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
-extern ST1D_POS_REC D_80114AB0[];
+extern ST1D_POS_REC st1d_w5a4_14_node_tbl[];
 
 void st1d_slot_tbl_set(void);
 void st1d_w5a4_14_close(STAGE_OBJ *wp);
-void func_80100FE0(STAGE_OBJ *wp);
+void st1d_w5a4_14_action_1(STAGE_OBJ *wp);
 void func_80111D4C(STAGE_OBJ *wp);
 void func_80111D6C(STAGE_OBJ *wp);
 void st1d_eve1a_move(STAGE_OBJ *wp);
 void st1d_eve1a_init(STAGE_OBJ *wp);
 void st1d_eve1a_main(STAGE_OBJ *wp);
 void st1d_em48_close(STAGE_OBJ *wp);
-void func_8010B6BC(STAGE_OBJ *wp);
+void st1d_em48_action_1(STAGE_OBJ *wp);
 void st1d_shooter_close(STAGE_OBJ *wp);
 void st1d_em59_close(STAGE_OBJ *wp);
 void st1d_stcom16_erase(STAGE_OBJ *wp);
@@ -522,10 +522,10 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
 // Obj_item_drop as st1d_shooter_die calls it: with two arguments (retail leaves a2 unset).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
-void func_8010B75C(STAGE_OBJ *wp);
+void st1d_em48_action_1_1(STAGE_OBJ *wp);
 void func_80111BA8(STAGE_OBJ *wp);
-void func_80102B08(STAGE_OBJ *wp);
-void func_8010B6F8(STAGE_OBJ *wp);
+void st1d_w5a4_14_action_1_4(STAGE_OBJ *wp);
+void st1d_em48_action_1_0(STAGE_OBJ *wp);
 void st1d_gunner_stand(ST1D_VIEW *wp);
 void st1d_stcom16_charge_wait(ST1D_VIEW *wp);
 void st1d_gunner_close(ST1D_VIEW *wp);
@@ -535,13 +535,13 @@ void st1d_stcom16_look_end(ST1D_VIEW *wp);
 void st1d_stcom16_vanish_run_start(ST1D_VIEW *wp);
 void st1d_stcom16_jump_land(ST1D_VIEW *wp);
 void st1d_em59_move(STAGE_OBJ *wp);
-void func_801029F4(ST1D_VIEW *wp);
+void st1d_w5a4_14_action_1_2(ST1D_VIEW *wp);
 void st1d_shooter_recover(ST1D_VIEW *wp);
 sint32 st1d_gunner_base_damage(ST1D_VIEW *wp);
 void st1d_gunner_base_main(ST1D_VIEW *wp);
-void func_80102E10(ST1D_VIEW *wp);
-void func_80102EC0(ST1D_VIEW *wp);
-void func_80102D5C(ST1D_VIEW *wp);
+void st1d_w5a4_14_turn_step(ST1D_VIEW *wp);
+void st1d_w5a4_14_node_snap(ST1D_VIEW *wp);
+void st1d_w5a4_14_turn_start(ST1D_VIEW *wp);
 void st1d_shooter_move(ST1D_VIEW *wp);
 void func_801113A4(void);
 // Open_WORK_50_index is declared in stage_common/stage.h.

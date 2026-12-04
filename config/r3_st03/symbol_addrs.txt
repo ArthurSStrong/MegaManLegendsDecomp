@@ -450,3 +450,6 @@ st03_shl_kind_tbl = 0x801144E8;
 st03_w48_kind_tbl = 0x80114568;
 st03_eve_kind_tbl = 0x8011458C;
 st03_w50_kind_tbl = 0x801145E0;
+st03_em24_05_run = 0x8010CD68; // type:func
+st03_em24_05_init = 0x8010D020; // type:func
+st03_em24_05_step_sound = 0x8010D0B4; // type:func

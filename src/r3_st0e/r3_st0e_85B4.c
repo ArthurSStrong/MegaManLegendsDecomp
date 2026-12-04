@@ -3,7 +3,7 @@
 
 void func_801085B4(STAGE_OBJ *wp)
 {
-    func_80107C58(wp);
+    st0e_shl1c_variant_3(wp);
 }
 
 void st0e_shl1e_move(STAGE_OBJ *wp)

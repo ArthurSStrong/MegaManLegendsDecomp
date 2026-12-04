@@ -8,7 +8,7 @@ void shl0b_move(SHL_WORK *wp)
     Solid_mover_set(wp);
 }
 
-void func_800D8854(SHL_WORK *wp)
+void shl0b_init(SHL_WORK *wp)
 {
     SVECTOR rot;
     VECTOR v;
@@ -72,7 +72,7 @@ void func_800D8854(SHL_WORK *wp)
     wp->routine_0 = 1;
 }
 
-void func_800D8AAC(SHL_WORK *wp)
+void shl0b_bounce(SHL_WORK *wp)
 {
     sint32 hit;
 
@@ -109,7 +109,7 @@ void func_800D8AAC(SHL_WORK *wp)
     shl0b_atari_set(wp, 0x4000);
 }
 
-void func_800D8C1C(SHL_WORK *wp)
+void shl0b_wait(SHL_WORK *wp)
 {
     if (Shot_map_check(wp, 0) == 0x7FFF)
     {

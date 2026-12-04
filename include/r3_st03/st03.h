@@ -792,7 +792,7 @@ void st03_em26_01_move(STAGE_OBJ *wp);
 void st03_smoke_column_emit(ST03_SPARK *wp);
 ST03_SPARK *st03_smoke_column_open(STAGE_XYZ *pos, sint32 width, sint32 growth, sint16 count,
                                    sint32 rise, uint8 flag);
-void func_8010D0B4(ST03_ACTOR *wp);
+void st03_em24_05_step_sound(ST03_ACTOR *wp);
 void st03_room_objs_open_1c(STAGE_OBJ *wp);
 void st03_room_objs_open_1d(STAGE_OBJ *wp);
 void st03_room_objs_open_1e(STAGE_OBJ *wp);
@@ -810,7 +810,7 @@ sint32 func_801017D8(STAGE_OBJ *wp);
 void func_8010A9A8(STAGE_OBJ *wp);
 void Sce_slot_open_keep(uint8 *);
 sint32 func_80101838(ST03_VIEW *wp);
-void func_8010D020(ST03_ACTOR *wp);
+void st03_em24_05_init(ST03_ACTOR *wp);
 void func_8010B2CC(ST03_ACTOR *wp);
 void st03_em39_01_model_init(ST03_VIEW *wp);
 void func_80104A74(ST03_PL *wp);
@@ -823,7 +823,7 @@ void stcom36_objs_end(); // no parameters, but func_80100BF8 passes a 0
 
 void func_8010AFC0(ST03_ACTOR *wp);
 void func_8010B444(ST03_ACTOR *wp);
-void func_8010CD68(ST03_ACTOR *wp);
+void st03_em24_05_run(ST03_ACTOR *wp);
 
 void st03_shl15_main(STAGE_PROP *wp);
 void st03_shl0c_main(ST03_PROP *wp);

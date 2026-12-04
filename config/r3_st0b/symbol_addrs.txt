@@ -495,3 +495,4 @@ st0b_em32_04_action_0 = 0x8010E5F0; // type:func
 st0b_em32_04_action_1 = 0x8010E698; // type:func
 st0b_em32_04_action_2 = 0x8010E72C; // type:func
 st0b_em32_04_action_3 = 0x8010E7C0; // type:func
+st0b_drop_rise = 0x80114F54; // type:func

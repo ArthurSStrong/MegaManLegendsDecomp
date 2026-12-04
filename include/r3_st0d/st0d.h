@@ -748,7 +748,7 @@ void Sce_script_timer_clear(void);
 void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk);
 void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk);
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-void func_8010390C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
+void st0d_w5a4_0e_run(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 void st0d_face_update_3cb8(STAGE_OBJ *wp, STAGE_FACE *face);
 void st0d_face_update_288c(STAGE_OBJ *wp, STAGE_FACE *face);
 void st0d_face_update_36e0(STAGE_OBJ *wp, STAGE_FACE *face);

@@ -291,7 +291,7 @@ void st1d_w5a4_14_main(ST1D_VIEW *wp)
     {
         spark->routine_5B = 1;
     }
-    D_80114A74[spark->routine_5B](wp);
+    st1d_w5a4_14_action_tbl[spark->routine_5B](wp);
     if (spark->routine_5B != 2)
     {
         child           = Obj_id_work(spark->child_59);
@@ -350,7 +350,7 @@ void st1d_w5a4_14_close(STAGE_OBJ *wp)
     Close_WORK_5A4(wp);
 }
 
-void func_80100E58(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_0(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     sint8 count37;
@@ -377,10 +377,10 @@ void func_80100E58(ST1D_VIEW *wp)
     if (spark->count_4E == 0x3C)
     {
         wp->value_C |= 1;
-        D_80114A94[wp->routine_2](wp);
+        st1d_w5a4_14_spawn_tbl[wp->routine_2](wp);
         return;
     }
-    D_80114AA8[wp->routine_1](wp);
+    st1d_w5a4_14_path_tbl[wp->routine_1](wp);
     if (wp->value_D < 0)
     {
         spark->limit_5C = 9;
@@ -395,12 +395,12 @@ void func_80100E58(ST1D_VIEW *wp)
     }
 }
 
-void func_80100FE0(STAGE_OBJ *wp)
+void st1d_w5a4_14_action_1(STAGE_OBJ *wp)
 {
-    D_80114A80[wp->routine_3](wp);
+    st1d_w5a4_14_action_1_tbl[wp->routine_3](wp);
 }
 
-void func_8010101C(ST1D_VIEW *wp)
+void st1d_w5a4_14_path_run(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *child;
@@ -422,14 +422,14 @@ void func_8010101C(ST1D_VIEW *wp)
         }
         if (wp->u_64.h[0] == 0)
         {
-            if (D_80114AB0[spark->node_58].value_8 == 2)
+            if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 2)
             {
-                if (wp->position.z >= D_80114AB0[spark->node_58].z)
+                if (wp->position.z >= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
                     if (spark->rand_52.h & 1)
                     {
                         spark->node_58 = 8;
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58++;
                         wp->u_64.h[0] = 1;
                         wp->routine_1++;
@@ -439,7 +439,7 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                     else
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58++;
                         wp->routine_1++;
                         spark->angle_48 = 0xC00;
@@ -448,11 +448,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 0)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 0)
             {
-                if (wp->position.x >= D_80114AB0[spark->node_58].x)
+                if (wp->position.x >= st1d_w5a4_14_node_tbl[spark->node_58].x)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58++;
                     wp->routine_1++;
                     spark->angle_48 = 0;
@@ -460,11 +460,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 1, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 3)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 3)
             {
-                if (wp->position.z <= D_80114AB0[spark->node_58].z)
+                if (wp->position.z <= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58++;
                     wp->routine_1++;
                     spark->angle_48 = 0x400;
@@ -472,15 +472,15 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 1, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 1 &&
-                     wp->position.x <= D_80114AB0[spark->node_58].x)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 1 &&
+                     wp->position.x <= st1d_w5a4_14_node_tbl[spark->node_58].x)
             {
                 if (spark->rand_52.h & 1)
                 {
                     spark->node_58 = 0xD;
                     return;
                 }
-                func_80102D5C(wp);
+                st1d_w5a4_14_turn_start(wp);
                 spark->node_58++;
                 wp->routine_1++;
                 spark->angle_48 = 0x800;
@@ -489,11 +489,11 @@ void func_8010101C(ST1D_VIEW *wp)
             }
             else
             {
-                if (D_80114AB0[spark->node_58].value_8 == 7)
+                if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 7)
                 {
-                    if (wp->position.x <= D_80114AB0[spark->node_58].x)
+                    if (wp->position.x <= st1d_w5a4_14_node_tbl[spark->node_58].x)
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58--;
                         wp->routine_1++;
                         spark->angle_48 = 0x800;
@@ -501,11 +501,11 @@ void func_8010101C(ST1D_VIEW *wp)
                         EM_Char_Set(child, 1, 0);
                     }
                 }
-                else if (D_80114AB0[spark->node_58].value_8 == 4)
+                else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 4)
                 {
-                    if (wp->position.z >= D_80114AB0[spark->node_58].z)
+                    if (wp->position.z >= st1d_w5a4_14_node_tbl[spark->node_58].z)
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58--;
                         wp->routine_1++;
                         spark->angle_48 = 0xC00;
@@ -513,13 +513,13 @@ void func_8010101C(ST1D_VIEW *wp)
                         EM_Char_Set(child, 1, 0);
                     }
                 }
-                else if (D_80114AB0[spark->node_58].value_8 == 6)
+                else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 6)
                 {
-                    if (wp->position.x >= D_80114AB0[spark->node_58].x)
+                    if (wp->position.x >= st1d_w5a4_14_node_tbl[spark->node_58].x)
                     {
                         if (spark->rand_52.h & 1)
                         {
-                            func_80102D5C(wp);
+                            st1d_w5a4_14_turn_start(wp);
                             spark->node_58--;
                             wp->routine_1++;
                             spark->angle_48 = 0;
@@ -532,14 +532,14 @@ void func_8010101C(ST1D_VIEW *wp)
                         }
                     }
                 }
-                else if (D_80114AB0[spark->node_58].value_8 == 5)
+                else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 5)
                 {
-                    if (wp->position.z <= D_80114AB0[spark->node_58].z)
+                    if (wp->position.z <= st1d_w5a4_14_node_tbl[spark->node_58].z)
                     {
                         if (spark->rand_52.h & 1)
                         {
                             spark->node_58 = 7;
-                            func_80102D5C(wp);
+                            st1d_w5a4_14_turn_start(wp);
                             spark->node_58--;
                             wp->u_64.h[0] = 1;
                             wp->routine_1++;
@@ -549,7 +549,7 @@ void func_8010101C(ST1D_VIEW *wp)
                         }
                         else
                         {
-                            func_80102D5C(wp);
+                            st1d_w5a4_14_turn_start(wp);
                             spark->node_58--;
                             wp->routine_1++;
                             spark->angle_48 = 0x400;
@@ -563,14 +563,14 @@ void func_8010101C(ST1D_VIEW *wp)
         else
         {
             spark->turn_46 = -0xF;
-            if (D_80114AB0[spark->node_58].value_8 == 1)
+            if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 1)
             {
-                if (wp->position.z <= D_80114AB0[spark->node_58].z)
+                if (wp->position.z <= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
                     if (spark->rand_52.h & 1)
                     {
                         spark->node_58 = 0xF;
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58--;
                         wp->u_64.h[0] = 0;
                         wp->routine_1++;
@@ -580,7 +580,7 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                     else
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58--;
                         wp->routine_1++;
                         spark->angle_48 = 0xC00;
@@ -589,11 +589,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 3)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 3)
             {
-                if (wp->position.x >= D_80114AB0[spark->node_58].x)
+                if (wp->position.x >= st1d_w5a4_14_node_tbl[spark->node_58].x)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58--;
                     wp->routine_1++;
                     spark->angle_48 = 0x800;
@@ -601,11 +601,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 4, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 0)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 0)
             {
-                if (wp->position.z >= D_80114AB0[spark->node_58].z)
+                if (wp->position.z >= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58--;
                     wp->routine_1++;
                     spark->angle_48 = 0x400;
@@ -613,13 +613,13 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 4, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 2)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 2)
             {
-                if (wp->position.x <= D_80114AB0[spark->node_58].x)
+                if (wp->position.x <= st1d_w5a4_14_node_tbl[spark->node_58].x)
                 {
                     if (spark->rand_52.h & 1)
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58--;
                         wp->routine_1++;
                         spark->angle_48 = 0;
@@ -632,11 +632,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 4)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 4)
             {
-                if (wp->position.x <= D_80114AB0[spark->node_58].x)
+                if (wp->position.x <= st1d_w5a4_14_node_tbl[spark->node_58].x)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58++;
                     wp->routine_1++;
                     spark->angle_48 = 0;
@@ -644,11 +644,11 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 4, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 7)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 7)
             {
-                if (wp->position.z <= D_80114AB0[spark->node_58].z)
+                if (wp->position.z <= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
-                    func_80102D5C(wp);
+                    st1d_w5a4_14_turn_start(wp);
                     spark->node_58++;
                     wp->routine_1++;
                     spark->angle_48 = 0xC00;
@@ -656,13 +656,13 @@ void func_8010101C(ST1D_VIEW *wp)
                     EM_Char_Set(child, 4, 0);
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 5)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 5)
             {
-                if (wp->position.x >= D_80114AB0[spark->node_58].x)
+                if (wp->position.x >= st1d_w5a4_14_node_tbl[spark->node_58].x)
                 {
                     if (spark->rand_52.h & 1)
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58++;
                         wp->routine_1++;
                         spark->angle_48 = 0x800;
@@ -675,14 +675,14 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                 }
             }
-            else if (D_80114AB0[spark->node_58].value_8 == 6)
+            else if (st1d_w5a4_14_node_tbl[spark->node_58].value_8 == 6)
             {
-                if (wp->position.z >= D_80114AB0[spark->node_58].z)
+                if (wp->position.z >= st1d_w5a4_14_node_tbl[spark->node_58].z)
                 {
                     if (spark->rand_52.h & 1)
                     {
                         spark->node_58 = 0;
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58++;
                         wp->u_64.h[0] = 0;
                         wp->routine_1++;
@@ -692,7 +692,7 @@ void func_8010101C(ST1D_VIEW *wp)
                     }
                     else
                     {
-                        func_80102D5C(wp);
+                        st1d_w5a4_14_turn_start(wp);
                         spark->node_58++;
                         wp->routine_1++;
                         spark->angle_48 = 0x400;
@@ -705,7 +705,7 @@ void func_8010101C(ST1D_VIEW *wp)
     }
 }
 
-void func_80101904(ST1D_VIEW *wp)
+void st1d_w5a4_14_path_turn(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *child;
@@ -751,230 +751,230 @@ void func_80101904(ST1D_VIEW *wp)
         }
         if (wp->u_64.h[0] == 0)
         {
-            dir = D_80114AB0[spark->node_58].value_8;
+            dir = st1d_w5a4_14_node_tbl[spark->node_58].value_8;
             if (dir == 2)
             {
                 if (spark->angle_48 < 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0xC00;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 0)
             {
                 if (spark->angle_48 >= 0x400)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 3)
             {
                 if (spark->angle_48 >= 0x800)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0x400;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 1)
             {
                 if (spark->angle_48 > 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58 = 0;
                     wp->rotation.y = 0x800;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 7)
             {
                 if (spark->angle_48 > 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0x800;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 4)
             {
                 if (spark->angle_48 < 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0xC00;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 6)
             {
                 if (spark->angle_48 > 0x400)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58 = 0xF;
                     wp->rotation.y = 0;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 5)
             {
                 if (spark->angle_48 > 0x800)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0x400;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
         }
         else
         {
-            dir = D_80114AB0[spark->node_58].value_8;
+            dir = st1d_w5a4_14_node_tbl[spark->node_58].value_8;
             if (dir == 1)
             {
                 if (spark->angle_48 < 0x800)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0xC00;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 3)
             {
                 if (spark->angle_48 < 0x400)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0x800;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 0)
             {
                 if (spark->angle_48 > 0x400)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58--;
                     wp->rotation.y = 0x400;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 2)
             {
                 if (spark->angle_48 < 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58 = 7;
                     wp->rotation.y = 0;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 4)
             {
                 if (spark->angle_48 < 0xC00)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 7)
             {
                 if (spark->angle_48 < 0x800)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0xC00;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 5)
             {
                 if (spark->angle_48 < 0x400)
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58 = 8;
                     wp->rotation.y = 0x800;
                     wp->routine_1--;
                 }
                 else
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
             }
             else if (dir == 6)
             {
                 if (spark->angle_48 <= 0x400)
                 {
-                    func_80102E10(wp);
+                    st1d_w5a4_14_turn_step(wp);
                 }
                 else
                 {
-                    func_80102EC0(wp);
+                    st1d_w5a4_14_node_snap(wp);
                     spark->node_58++;
                     wp->rotation.y = 0x400;
                     wp->routine_1--;
@@ -984,7 +984,7 @@ void func_80101904(ST1D_VIEW *wp)
     }
 }
 
-void func_80101DFC(ST1D_VIEW *wp)
+void st1d_w5a4_14_spawn_0(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *obj;
@@ -1018,7 +1018,7 @@ void func_80101DFC(ST1D_VIEW *wp)
     wp->routine_2++;
 }
 
-void func_80101F08(ST1D_VIEW *wp)
+void st1d_w5a4_14_spawn_1(ST1D_VIEW *wp)
 {
     ST1D_VIEW *obj;
 
@@ -1062,7 +1062,7 @@ void func_80101F08(ST1D_VIEW *wp)
     }
 }
 
-void func_80102070(ST1D_VIEW *wp)
+void st1d_w5a4_14_spawn_2(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *obj;
@@ -1260,7 +1260,7 @@ void func_80102070(ST1D_VIEW *wp)
     spark->timer_50 = 0;
 }
 
-void func_8010253C(ST1D_VIEW *wp)
+void st1d_w5a4_14_spawn_3(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STAGE_OBJ *obj;
@@ -1288,7 +1288,7 @@ void func_8010253C(ST1D_VIEW *wp)
     }
 }
 
-void func_80102614(ST1D_VIEW *wp)
+void st1d_w5a4_14_spawn_4(ST1D_VIEW *wp)
 {
     ST1D_VIEW *obj;
 
@@ -1342,7 +1342,7 @@ void func_80102614(ST1D_VIEW *wp)
     }
 }
 
-void func_801027AC(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_1_0(ST1D_VIEW *wp)
 {
     if (wp->value_43A == 0xFF)
     {
@@ -1363,7 +1363,7 @@ void func_801027AC(ST1D_VIEW *wp)
     wp->routine_3++;
 }
 
-void func_80102864(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_1_1(ST1D_VIEW *wp)
 {
     ST1D_VIEW *obj;
     sint8 done;
@@ -1413,7 +1413,7 @@ void func_80102864(ST1D_VIEW *wp)
     }
 }
 
-void func_801029F4(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_1_2(ST1D_VIEW *wp)
 {
     if (wp->value_430 >= 0x5A)
     {
@@ -1422,11 +1422,11 @@ void func_801029F4(ST1D_VIEW *wp)
         wp->routine_3++;
         return;
     }
-    D_80114AA8[wp->routine_1](wp);
+    st1d_w5a4_14_path_tbl[wp->routine_1](wp);
     wp->value_430++;
 }
 
-void func_80102A84(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_1_3(ST1D_VIEW *wp)
 {
     if (wp->value_A7 == -1)
     {
@@ -1442,7 +1442,7 @@ void func_80102A84(ST1D_VIEW *wp)
     }
 }
 
-void func_80102B08(STAGE_OBJ *wp)
+void st1d_w5a4_14_action_1_4(STAGE_OBJ *wp)
 {
     if (wp->value_A7 == -1)
     {
@@ -1452,7 +1452,7 @@ void func_80102B08(STAGE_OBJ *wp)
     }
 }
 
-void func_80102B54(ST1D_VIEW *wp)
+void st1d_w5a4_14_action_2(ST1D_VIEW *wp)
 {
     ST1D_SPARK *spark;
     STCOM_EFFECT *fx;
@@ -1513,17 +1513,17 @@ void func_80102B54(ST1D_VIEW *wp)
     }
 }
 
-void func_80102D5C(ST1D_VIEW *wp)
+void st1d_w5a4_14_turn_start(ST1D_VIEW *wp)
 {
-    wp->position.x       = D_80114AB0[wp->value_438].x;
-    wp->position.z       = D_80114AB0[wp->value_438].z;
+    wp->position.x       = st1d_w5a4_14_node_tbl[wp->value_438].x;
+    wp->position.z       = st1d_w5a4_14_node_tbl[wp->value_438].z;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.x = wp->position.x << 16;
-    wp->value_420        = wp->position.x + D_80114AB0[wp->value_438].value_4;
-    wp->value_424        = wp->position.z + D_80114AB0[wp->value_438].value_6;
+    wp->value_420        = wp->position.x + st1d_w5a4_14_node_tbl[wp->value_438].value_4;
+    wp->value_424        = wp->position.z + st1d_w5a4_14_node_tbl[wp->value_438].value_6;
 }
 
-void func_80102E10(ST1D_VIEW *wp)
+void st1d_w5a4_14_turn_step(ST1D_VIEW *wp)
 {
     sint32 temp_lo;
 
@@ -1536,10 +1536,10 @@ void func_80102E10(ST1D_VIEW *wp)
     wp->position_fixed.z = wp->position.z << 0x10;
 }
 
-void func_80102EC0(ST1D_VIEW *wp)
+void st1d_w5a4_14_node_snap(ST1D_VIEW *wp)
 {
-    wp->position.x       = D_80114AB0[wp->value_438].x;
-    wp->position.z       = D_80114AB0[wp->value_438].z;
+    wp->position.x       = st1d_w5a4_14_node_tbl[wp->value_438].x;
+    wp->position.z       = st1d_w5a4_14_node_tbl[wp->value_438].z;
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position.z << 16;
 }

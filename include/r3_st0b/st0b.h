@@ -492,7 +492,7 @@ void st0b_em2b_00_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_em2b_01_pose_tbl[];
 void st0b_em2b_01_move(STAGE_OBJ *wp);
 
-void func_80114F54(STAGE_OBJ *wp);
+void st0b_drop_rise(STAGE_OBJ *wp);
 
 void st0b_entry_set(uint8 arg0);
 

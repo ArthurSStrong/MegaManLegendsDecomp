@@ -33,7 +33,7 @@ void st0e_drop_init(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_8010D8E4(STAGE_OBJ *wp)
+void st0e_drop_rise(STAGE_OBJ *wp)
 {
     sint16 temp_v0;
 

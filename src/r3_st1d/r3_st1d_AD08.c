@@ -243,12 +243,12 @@ void st1d_em48_action_0(ST1D_ARM *wp)
     }
 }
 
-void func_8010B6BC(STAGE_OBJ *wp)
+void st1d_em48_action_1(STAGE_OBJ *wp)
 {
-    D_80114D68[wp->routine_2](wp);
+    st1d_em48_action_1_tbl[wp->routine_2](wp);
 }
 
-void func_8010B6F8(STAGE_OBJ *wp)
+void st1d_em48_action_1_0(STAGE_OBJ *wp)
 {
     if (!((uint8)wp->u_E.b.byte_E & 4))
     {
@@ -261,7 +261,7 @@ void func_8010B6F8(STAGE_OBJ *wp)
     wp->routine_1 = 0;
 }
 
-void func_8010B75C(STAGE_OBJ *wp)
+void st1d_em48_action_1_1(STAGE_OBJ *wp)
 {
     if (wp->value_A7 == -1)
     {
