@@ -748,7 +748,7 @@ void st0a_em00_06_main(ST0A_EN *wp)
     }
     if (ctl->flags_0 & 4)
     {
-        func_8010490C(wp);
+        st0a_em00_06_damage(wp);
     }
     st0a_em00_06_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
@@ -947,7 +947,7 @@ void st0a_em00_06_action_1(ST0A_EN *wp)
     }
 }
 
-sint32 func_8010490C(ST0A_EN *wp)
+sint32 st0a_em00_06_damage(ST0A_EN *wp)
 {
     sint32 damage;
 

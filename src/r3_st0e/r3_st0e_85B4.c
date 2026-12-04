@@ -44,7 +44,7 @@ void st0e_shl1e_main(ST0E_VIEW *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->value_B4            = 0x808080;
-    func_80108820(wp);
+    st0e_shl1e_damage(wp);
     rot = &wp->rotation;
     if (wp->routine_0 != 2)
     {
@@ -66,7 +66,7 @@ void st0e_shl1e_main(ST0E_VIEW *wp)
     }
 }
 
-void func_80108820(ST0E_VIEW *wp)
+void st0e_shl1e_damage(ST0E_VIEW *wp)
 {
     STCOM_EFFECT *fx;
     sint32 damage;

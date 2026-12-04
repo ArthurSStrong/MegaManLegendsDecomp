@@ -2241,7 +2241,7 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
     Gauge_life_keep();
     if (ctl->flags_0 & 0x40)
     {
-        func_80106550(wp);
+        st0b_w5a4_0c_01_damage(wp);
     }
     if ((ctl->flags_0 & 0x1000) && Angle_range_check2(&wp->position, wp->rotation.y, 0x20,
                                                       &pl->position, pl->rotation.y, 0x800) != 0)
@@ -2653,7 +2653,7 @@ void st0b_w5a4_0c_01_action_1(ST0B_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80106F6C(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_splash_open(ST0B_OBJ *wp);
 #endif
 
 void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
@@ -2759,7 +2759,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
                 ctl->base_DA -= 0x20;
                 if ((*(uint16 *)0x1F800002 & 0xF) < 8)
                 {
-                    func_80106F6C(wp);
+                    st0b_w5a4_0c_01_splash_open(wp);
                 }
                 if (wp->routine_3 != 4 && --ctl->index_4 == 0)
                 {
@@ -2999,7 +2999,7 @@ void func_80106278(ST0B_OBJ *wp)
     }
 }
 
-sint32 func_80106550(ST0B_OBJ *wp)
+sint32 st0b_w5a4_0c_01_damage(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     ST0B_HITBOX *hit;
@@ -3287,7 +3287,7 @@ void func_80106E4C(ST0B_OBJ *wp)
     ctl->count_DC = (ctl->count_DC + 1) & 0xF;
 }
 
-void func_80106F6C(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_splash_open(ST0B_OBJ *wp)
 {
     STCOM_EFFECT *ep;
 

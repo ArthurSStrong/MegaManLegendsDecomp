@@ -120,3 +120,5 @@ st0f_em13_03_move = 0x80103984; // type:func
 st0f_em26_02_move = 0x80103E70; // type:func
 st0f_em13_03_tbl = 0x801060F4;
 st0f_em13_03_main = 0x80103A74; // type:func
+st0f_em13_03_model_init = 0x80103C28; // type:func
+st0f_em13_03_msg_get = 0x80103E08; // type:func

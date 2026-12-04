@@ -716,7 +716,7 @@ void st04_em13_02_variant_2_main(ST04_ACTOR *wp)
                 break;
             case 3:
             case 4:
-                func_801076F0(wp);
+                st04_em13_02_pick_move(wp);
                 break;
             case 1:
                 wp->routine_1 = 4;
@@ -1116,7 +1116,7 @@ void func_8010754C(ST04_ACTOR *wp)
     }
 }
 
-sint32 func_801076F0(ST04_ACTOR *wp)
+sint32 st04_em13_02_pick_move(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
     sint16 sum;

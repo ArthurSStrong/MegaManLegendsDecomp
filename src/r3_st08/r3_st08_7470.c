@@ -29,7 +29,7 @@ void st08_em13_02_init(STAGE_ACTOR *wp)
     switch (temp_v1)
     {
         case 0:
-            func_80107620(wp);
+            st08_em13_02_model_init(wp);
             wp->routine_1++;
             return;
         case 1:
@@ -44,7 +44,7 @@ void st08_em13_02_init(STAGE_ACTOR *wp)
     }
 }
 
-void func_80107620(STAGE_ACTOR *wp)
+void st08_em13_02_model_init(STAGE_ACTOR *wp)
 {
     sint16 y;
 
@@ -99,7 +99,7 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
     switch (wp->routine_1)
     {
         case 0:
-            func_80107AE4(wp);
+            st08_em1b_01_model_init(wp);
             Sce_camera_start(0, 0, 0);
             cam->pos_10 = -0x93 << 16;
             cam->pos_14 = -0xE0 << 16;
@@ -199,7 +199,7 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
     }
 }
 
-void func_80107AE4(STAGE_ACTOR *wp)
+void st08_em1b_01_model_init(STAGE_ACTOR *wp)
 {
     sint16 temp_v0;
 

@@ -79,7 +79,7 @@ void st14_em4b_main(ST14_ACTOR *wp)
     }
     if (ctl->flags_4 & 2)
     {
-        func_8010DEF8(wp);
+        st14_em4b_damage(wp);
     }
     st14_em4b_action_tbl[wp->routine_1](wp);
     side = 0;
@@ -105,7 +105,7 @@ void st14_em4b_main(ST14_ACTOR *wp)
     }
     if (ctl->flags_4 & 1)
     {
-        func_8010DB28(wp);
+        st14_em4b_pick_move(wp);
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_4 &= ~1;
     }
@@ -711,7 +711,7 @@ sint32 func_8010DA30(ST14_ACTOR *wp, sint32 width, sint32 turn)
     return side;
 }
 
-void func_8010DB28(ST14_ACTOR *wp)
+void st14_em4b_pick_move(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
 
@@ -847,7 +847,7 @@ sint32 st14_em4b_atari_set(ST14_ACTOR *wp)
     return 1;
 }
 
-sint32 func_8010DEF8(ST14_ACTOR *wp)
+sint32 st14_em4b_damage(ST14_ACTOR *wp)
 {
     ST14_ACTOR_CTL *ctl;
     sint32 hit;
@@ -1259,7 +1259,7 @@ void st14_w5a4_17_main(ST14_VILLAGER *wp)
     wp->scale.pad           = 0x4210;
     wp->anim_prev_AD        = wp->anim_AC;
     wp->value_75            = wp->value_74;
-    func_8010ED0C(wp);
+    st14_w5a4_17_damage(wp);
     wp->ext.value_8C = 0;
     for (i = 0; i < 6; i++)
     {
@@ -1281,7 +1281,7 @@ void st14_w5a4_17_main(ST14_VILLAGER *wp)
             EM_Char_Move(wp);
         }
         func_8010EFF8(wp);
-        func_8010EE98(wp);
+        st14_w5a4_17_atari_set(wp);
         if (wp->flags_0 & 2)
         {
             Model_Shadow_Trans(wp, 0x138, 0x200, 0);
@@ -1289,7 +1289,7 @@ void st14_w5a4_17_main(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010ED0C(ST14_VILLAGER *wp)
+void st14_w5a4_17_damage(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     sint32 i;
@@ -1342,7 +1342,7 @@ void func_8010ED0C(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010EE98(ST14_VILLAGER *wp)
+void st14_w5a4_17_atari_set(ST14_VILLAGER *wp)
 {
     ST14_VILLAGER_EXT *ext;
     uint32 i;

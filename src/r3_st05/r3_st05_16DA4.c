@@ -64,7 +64,7 @@ void st05_em26_03_variant_0(ST05_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_80117130(wp);
+            st05_em26_03_model_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -80,7 +80,7 @@ void st05_em26_03_variant_0(ST05_ACTOR *wp)
             {
                 if (Camera_moving() == 0)
                 {
-                    Message_event_set(&wp->position, 3, 0, func_80117300());
+                    Message_event_set(&wp->position, 3, 0, st05_em26_03_msg_get());
                     EM_Char_Set(wp, 8, 0);
                     wp->routine_1 = 0;
                     wp->routine_0++;
@@ -113,7 +113,7 @@ void st05_em26_03_variant_0(ST05_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80117130(ST05_ACTOR *wp)
+void st05_em26_03_model_init(ST05_ACTOR *wp)
 {
     sint16 y;
 
@@ -164,7 +164,7 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp)
     return 0;
 }
 
-sint32 func_80117300(void)
+sint32 st05_em26_03_msg_get(void)
 {
     sint32 id;
 

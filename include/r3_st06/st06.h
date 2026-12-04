@@ -1032,12 +1032,12 @@ void func_80102288(sint8 index);
 void st06_em23_explosion_open(STCOM_SVECTOR *pos);
 
 extern STCOM_FIXED_VECTOR D_8012BA78;
-sint32 func_80113548(ST06_ACTOR *wp);
+sint32 st06_em25_0b_talk_start(ST06_ACTOR *wp);
 
 void func_80113B34(ST06_ACTOR *wp);
 
 extern STCOM_FIXED_VECTOR D_8012BA40;
-sint32 func_8010F024(ST06_ACTOR *wp);
+sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp);
 
 sint32 Scr_height_check(void *wp);
 
@@ -1052,7 +1052,7 @@ typedef struct
 {
     uint8 reserved00[8];
     uint8 life_8;  // 08: in units of 8 or 16
-    uint8 limit_9; // 09: a damage threshold (func_80118B2C)
+    uint8 limit_9; // 09: a damage threshold (st06_w5a4_0d_01_damage)
     uint8 value_A; // 0A
     uint8 value_B; // 0B: Map_obj_hit_damage's amount (st06_w5a4_0d_01_action_5)
 } ST06_KIND;
@@ -1200,7 +1200,7 @@ typedef struct
     uint8 reserved20[8];               // 460
     uint8 track_28[0x10];              // 468: Search_Player_Init
     STCOM_SVECTOR_W probe_38;          // 478: a point ahead (func_80118708), or a rotation
-    STCOM_FIXED_VECTOR probe_fixed_40; // 480: or a scale (func_801189B4)
+    STCOM_FIXED_VECTOR probe_fixed_40; // 480: or a scale (st06_w5a4_0d_01_homing_fire)
     STCOM_SVECTOR target_50;           // 490: the point it turns to
     STCOM_SVECTOR hit_pos_58;          // 498: joint 5
     uint32 hit_60;                     // 4A0
@@ -1623,11 +1623,11 @@ sint32 Map_obj_state_alive(sint32 area);
 
 sint32 Player_atari_off(void);
 
-sint32 func_80118B2C(ST06_CRAB *wp);
+sint32 st06_w5a4_0d_01_damage(ST06_CRAB *wp);
 
-sint32 func_801189B4(ST06_CRAB *wp);
+sint32 st06_w5a4_0d_01_homing_fire(ST06_CRAB *wp);
 
-// A 0x10C-byte slot that func_801189B4 throws: it homes on target_B8.
+// A 0x10C-byte slot that st06_w5a4_0d_01_homing_fire throws: it homes on target_B8.
 typedef struct
 {
     uint8 flags_0;          // 00

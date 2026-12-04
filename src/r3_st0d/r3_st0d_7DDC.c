@@ -742,18 +742,18 @@ void st0d_em1d_01_move(ST0D_BOBBER *wp)
     wp->rotation_prev       = wp->rotation;
     if (wp->routine_0 == 0)
     {
-        func_8010964C(wp, &wp->bob);
+        st0d_em1d_01_bob_init(wp, &wp->bob);
         EM_Char_Set(wp, 0, 0);
         wp->routine_0++;
     }
     else
     {
-        func_80109714(wp, &wp->bob);
+        st0d_em1d_01_bob_move(wp, &wp->bob);
         EM_Char_Move(wp);
     }
 }
 
-void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob)
+void st0d_em1d_01_bob_init(ST0D_BOBBER *wp, ST0D_BOB *bob)
 {
     wp->flags_0 |= 2;
     Model_work_init2(wp, 0);
@@ -769,7 +769,7 @@ void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob)
     bob->base_A        = wp->position.y;
 }
 
-void func_80109714(ST0D_BOBBER *wp, ST0D_BOB *bob)
+void st0d_em1d_01_bob_move(ST0D_BOBBER *wp, ST0D_BOB *bob)
 {
     Obj_pos_set(wp, bob->speed_0, 0, 0);
     wp->rotation.y = (wp->rotation.y + bob->turn_6) & 0xFFF;

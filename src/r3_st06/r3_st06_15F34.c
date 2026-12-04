@@ -619,7 +619,7 @@ void st06_w5a4_0d_01_main(ST06_CRAB *wp)
     body = &wp->body;
     if (wp->body.flags_0 & 4)
     {
-        func_80118B2C(wp);
+        st06_w5a4_0d_01_damage(wp);
     }
     if (!(wp->body.flags_0 & 0x400) && st06_w5a4_0d_01_area_check(wp) != 0 &&
         Map_obj_state_alive(wp->body.area_8C) > 0)
@@ -934,7 +934,7 @@ void st06_w5a4_0d_01_action_3(ST06_CRAB *wp)
         case 2:
             if (wp->value_A7 < 0)
             {
-                func_801189B4(wp);
+                st06_w5a4_0d_01_homing_fire(wp);
                 wp->anim_AC = 3;
                 wp->routine_2++;
             }
@@ -1282,7 +1282,7 @@ sint32 func_801188E4(ST06_CRAB *wp)
     return 1;
 }
 
-sint32 func_801189B4(ST06_CRAB *wp)
+sint32 st06_w5a4_0d_01_homing_fire(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     ST06_HOMER *shot;
@@ -1323,7 +1323,7 @@ sint32 func_801189B4(ST06_CRAB *wp)
     return 0;
 }
 
-sint32 func_80118B2C(ST06_CRAB *wp)
+sint32 st06_w5a4_0d_01_damage(ST06_CRAB *wp)
 {
     ST06_CRAB_BODY *body;
     uint32 hit;

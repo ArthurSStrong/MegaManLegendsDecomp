@@ -526,13 +526,13 @@ void Sce_exit_lock_list(void *a, void *b);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void func_8010F888(ST14_VILLAGER *wp);
-void func_8010ED0C(ST14_VILLAGER *wp);
+void st14_w5a4_17_damage(ST14_VILLAGER *wp);
 void func_8010EFF8(ST14_VILLAGER *wp);
-void func_8010EE98(ST14_VILLAGER *wp);
+void st14_w5a4_17_atari_set(ST14_VILLAGER *wp);
 sint32 st14_em4b_atari_set(ST14_ACTOR *wp);
 void func_8010D984(ST14_ACTOR *wp, sint32 side);
-sint32 func_8010DEF8(ST14_ACTOR *wp);
-void func_8010DB28(ST14_ACTOR *wp);
+sint32 st14_em4b_damage(ST14_ACTOR *wp);
+void st14_em4b_pick_move(ST14_ACTOR *wp);
 sint16 func_8010DCCC(ST14_ACTOR *wp);
 sint32 func_8010DA30(ST14_ACTOR *wp, sint32 a1, sint32 a2);
 void func_8010D890(STCOM_SVECTOR *pos);

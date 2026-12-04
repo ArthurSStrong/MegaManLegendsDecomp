@@ -436,3 +436,5 @@ st09_em13_01_action_2 = 0x80108430; // type:func
 st09_shl0b_action_0 = 0x80115BF0; // type:func
 st09_shl0b_main = 0x80115A0C; // type:func
 st09_em13_01_main = 0x80107E54; // type:func
+st09_em04_pick_move = 0x80106C44; // type:func
+st09_em04_damage = 0x80106D1C; // type:func

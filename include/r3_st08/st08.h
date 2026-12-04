@@ -102,7 +102,7 @@ void func_8010159C(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 void Sce_script_next(void);
 void func_80102328(STAGE_FX *wp);
 
-void func_80107620(STAGE_ACTOR *wp);
+void st08_em13_02_model_init(STAGE_ACTOR *wp);
 void st08_em13_02_init(STAGE_ACTOR *wp);
 
 void func_801104C8(STAGE_OBJ *wp);
@@ -191,7 +191,7 @@ void st08_shl26_move(STAGE_FX *wp);
 extern uint8 D_801128E4[][8]; // by D_8011295C[room]
 extern uint8 D_80112F78[];
 
-void func_80107AE4(STAGE_ACTOR *wp);
+void st08_em1b_01_model_init(STAGE_ACTOR *wp);
 
 void Sce_slot_open_keep(void *entry);
 void Sce_light_add(sint32 arg);
@@ -453,7 +453,7 @@ void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale);
 void func_8010C3D8(ST08_10C *wp);
 void func_8010C4AC(ST08_10C *wp);
 
-void func_8010C544(ST08_10C *wp, sint32 angle);
+void st08_shl26_split_open(ST08_10C *wp, sint32 angle);
 
 void func_8010BD3C(ST08_10C *wp);
 

@@ -32,7 +32,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
     switch (wp->routine_1)
     {
         case 0:
-            func_80103C28(wp);
+            st0f_em13_03_model_init(wp);
             wp->routine_1++;
             break;
         case 1:
@@ -48,7 +48,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
             {
                 if (Camera_moving() == 0)
                 {
-                    Message_event_set(&wp->position, 3, 0, func_80103E08());
+                    Message_event_set(&wp->position, 3, 0, st0f_em13_03_msg_get());
                     EM_Char_Set(wp, 8, 0);
                     wp->routine_2 = 0;
                     wp->routine_1++;
@@ -79,7 +79,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_80103C28(ST0F_OBJ *wp)
+void st0f_em13_03_model_init(ST0F_OBJ *wp)
 {
     wp->value_64   = 0x80;
     wp->rotation.z = 0;
@@ -123,7 +123,7 @@ sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
     return 0;
 }
 
-sint32 func_80103E08(void)
+sint32 st0f_em13_03_msg_get(void)
 {
     sint32 r;
 

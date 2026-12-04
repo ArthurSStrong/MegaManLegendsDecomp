@@ -434,3 +434,4 @@ st03_shl15_action_0 = 0x80112240; // type:func
 st03_em09_02_init = 0x8010B6D0; // type:func
 st03_em09_02_main = 0x8010B7DC; // type:func
 st03_em09_02_close = 0x8010B858; // type:func
+st03_em39_01_model_init = 0x8010E300; // type:func

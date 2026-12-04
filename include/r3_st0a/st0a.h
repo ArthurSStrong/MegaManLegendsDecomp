@@ -914,7 +914,7 @@ void st0a_eve0d_move(STAGE_OBJ *wp);
 void st0a_em00_06_close(ST0A_EN *wp);
 void st0a_em00_06_action_0(ST0A_EN *wp);
 void st0a_em00_06_main(ST0A_EN *wp);
-sint32 func_8010490C(ST0A_EN *wp);
+sint32 st0a_em00_06_damage(ST0A_EN *wp);
 void Sce_slot_open_list(uint8 *);
 void st0a_room_list_open(STAGE_ROOM *wp);
 void func_80100824(STAGE_ROOM *wp);
@@ -990,8 +990,8 @@ void Ride_clear(void *wp);
 void Gauge_close(void *wp);
 // Declared returning int here: retail narrows the result at each use (rock_neo.h).
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-sint32 func_8010EBE8(ST0A_EM *wp);
-sint32 func_8010EF3C(ST0A_EM *wp);
+sint32 st0a_w5a4_01_01_damage(ST0A_EM *wp);
+sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp);
 sint16 *Model_vertex_get(void *model, sint32 id);
 
 sint32 func_80101BB4(sint32 arg);

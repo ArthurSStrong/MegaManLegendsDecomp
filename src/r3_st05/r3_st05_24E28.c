@@ -397,7 +397,7 @@ void st05_shl22_action_1(ST05_PROP *wp)
     wp->rotation.y =
         (wp->rotation.y + Muku(&wp->position, &target, wp->rotation.y, wp->turn_64)) &
         0xFFF;
-    if ((sint16)func_80125F34(wp) != 0)
+    if ((sint16)st05_shl22_point_check(wp) != 0)
     {
         wp->routine_1 = 2;
     }
@@ -427,7 +427,7 @@ void st05_shl22_action_2(ST05_PROP *wp)
 
 // Builtin abs() (bgez with an unfilled delay slot). The coordinates are read into locals
 // before the first test, as retail loads them.
-sint32 func_80125F34(STAGE_OBJ *wp)
+sint32 st05_shl22_point_check(STAGE_OBJ *wp)
 {
     sint32 point;
     sint32 x;

@@ -178,11 +178,11 @@ void st0a_w5a4_01_01_main(ST0A_EM *wp)
     }
     if (ext->flags_0 & 0x1000)
     {
-        func_8010EF3C(wp);
+        st0a_w5a4_01_01_parts_damage(wp);
     }
     if (ext->flags_0 & 4)
     {
-        func_8010EBE8(wp);
+        st0a_w5a4_01_01_damage(wp);
     }
     st0a_w5a4_01_01_action_tbl[wp->routine_1](wp);
     y = -2;
@@ -1335,7 +1335,7 @@ sint32 func_8010EB40(void)
     return 1;
 }
 
-sint32 func_8010EBE8(ST0A_EM *wp)
+sint32 st0a_w5a4_01_01_damage(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     sint32 i;
@@ -1442,7 +1442,7 @@ sint32 func_8010EE60(ST0A_EM *wp, sint32 index)
     return 0;
 }
 
-sint32 func_8010EF3C(ST0A_EM *wp)
+sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     sint32 i;

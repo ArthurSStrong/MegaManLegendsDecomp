@@ -1068,7 +1068,7 @@ extern STAGE_ROOM_FUNC D_8012F458[];
 
 void func_80105220(STAGE_ROOM_WORK *wp);
 
-// A node of the course the r3_st05 walker follows (func_80116528): its id, a position and the
+// A node of the course the r3_st05 walker follows (em1c_change): its id, a position and the
 // neighbouring node in each of four directions (-1: none).
 typedef struct
 {
@@ -1413,9 +1413,9 @@ extern ST05_WALKER_FUNC em1c_walk_tbl[];
 extern ST05_WALKER_FUNC em1c_attack_tbl[];
 void em1c_move_walk(ST05_WALKER *wp);
 void em1c_move_attack(ST05_WALKER *wp);
-sint32 func_80116254(ST05_WALKER *wp);
-sint32 func_80116380(ST05_WALKER *wp);
-void func_80116528(ST05_WALKER *wp);
+sint32 em1c_ck_atari(ST05_WALKER *wp);
+sint32 em1c_ck_atari2(ST05_WALKER *wp);
+void em1c_change(ST05_WALKER *wp);
 void Search_Player_Reset(void *track);
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 sint32 Scr_height_check(void *wp);
@@ -2356,8 +2356,8 @@ typedef void (*ST05_VILLAGER_FUNC)(ST05_VILLAGER *wp);
 extern ST05_VILLAGER_FUNC st05_em24_02_action_tbl[];
 void st05_em24_02_main(ST05_VILLAGER *wp);
 
-void func_80117130(ST05_ACTOR *wp);
-sint32 func_80117300(void);
+void st05_em26_03_model_init(ST05_ACTOR *wp);
+sint32 st05_em26_03_msg_get(void);
 
 // Game_work's 0x30-byte records from +0x90 (the shop counters' states, by work slot value_F).
 typedef struct

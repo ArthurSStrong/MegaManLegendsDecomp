@@ -553,3 +553,7 @@ st06_w5a4_0d_01_area_check = 0x80118884; // type:func
 st06_crab_part_open = 0x80119B78; // type:func
 st06_eve08_life_min = 0x8011B444; // type:func
 st06_eve08_effects_set = 0x8011B4E0; // type:func
+st06_em14_0b_talk_start = 0x8010F024; // type:func
+st06_em25_0b_talk_start = 0x80113548; // type:func
+st06_w5a4_0d_01_homing_fire = 0x801189B4; // type:func
+st06_w5a4_0d_01_damage = 0x80118B2C; // type:func

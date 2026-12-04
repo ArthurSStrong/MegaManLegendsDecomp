@@ -5161,7 +5161,7 @@ void st17_w5a4_0f_00_action_0(STAGE_OBJ *wp)
             wp->u_4E0.face16.index_4 = 0xF;
             wp->u_4E0.face16.shape_6++;
         }
-        func_8010BE04(wp);
+        st17_w5a4_0f_00_shell_fire(wp);
         Sound_call(0x1A3, 0, 0);
     }
     else
@@ -5698,7 +5698,7 @@ void st17_w5a4_0f_00_spread_shot(STAGE_OBJ *wp, sint32 index)
     }
 }
 
-void func_8010BE04(STAGE_OBJ *wp)
+void st17_w5a4_0f_00_shell_fire(STAGE_OBJ *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR rot;

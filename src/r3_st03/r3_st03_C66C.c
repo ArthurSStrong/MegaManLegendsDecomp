@@ -891,7 +891,7 @@ void st03_em39_01_init(ST03_ACTOR *wp)
     switch (wp->routine_1)
     {
         case 0:
-            func_8010E300(wp);
+            st03_em39_01_model_init(wp);
             wp->routine_1++;
             break;
         case 1:
@@ -939,7 +939,7 @@ void st03_em39_01_init(ST03_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010E300(ST03_VIEW *wp)
+void st03_em39_01_model_init(ST03_VIEW *wp)
 {
     sint16 temp_v0;
 

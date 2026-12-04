@@ -266,7 +266,7 @@ typedef struct
 } ST0D_ENTRY;
 
 // The bobbing motion of a ST0D_BOBBER (+0x348): moves forward and turns every frame, and
-// rides a sine wave in y (func_80109714).
+// rides a sine wave in y (st0d_em1d_01_bob_move).
 typedef struct
 {
     sint16 speed_0;  // 0
@@ -733,8 +733,8 @@ void func_80100BA4(sint32 arg);
 void Sce_slot_open_list(uint8 *script);
 void st0d_entry_mode_set(sint32 mode, uint8 arg);
 void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob);
-void func_8010964C(ST0D_BOBBER *wp, ST0D_BOB *bob);
-void func_80109714(ST0D_BOBBER *wp, ST0D_BOB *bob);
+void st0d_em1d_01_bob_init(ST0D_BOBBER *wp, ST0D_BOB *bob);
+void st0d_em1d_01_bob_move(ST0D_BOBBER *wp, ST0D_BOB *bob);
 sint32 Scr_height_check(void *wp);
 void st0d_wake_stern_draw(ST0D_FLAMES *wp, sint16 angle, sint8 frame);
 void st0d_wake_bow_draw(ST0D_FLAMES *wp, sint32 angle, sint8 frame);

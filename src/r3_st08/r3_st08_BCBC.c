@@ -202,7 +202,7 @@ void func_8010C4AC(ST08_10C *wp)
 }
 
 // Spawns a kind-0x26 slot at wp's position, thrown toward `angle` - 0x400.
-void func_8010C544(ST08_10C *wp, sint32 angle)
+void st08_shl26_split_open(ST08_10C *wp, sint32 angle)
 {
     ST08_10C *obj;
     sint32 dir;
@@ -324,7 +324,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         dir              = angle + 0x400;
         wp->velocity.v.x = (uint32)(rsin(dir) * wp->speed_CC) >> 12;
         wp->velocity.v.z = (uint32)(rcos(dir) * wp->speed_CC) >> 12;
-        func_8010C544(wp, angle);
+        st08_shl26_split_open(wp, angle);
     }
     else if (hit & 0x4000000)
     {

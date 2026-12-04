@@ -114,7 +114,7 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80106D1C(wp);
+        st09_em04_damage(wp);
     }
     if (ctl->flags_0 & 0x40)
     {
@@ -174,7 +174,7 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
                 }
                 else
                 {
-                    func_80106C44((ST09_ACTOR *)wp);
+                    st09_em04_pick_move((ST09_ACTOR *)wp);
                 }
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
@@ -653,7 +653,7 @@ void st09_em04_action_9(ST09_ACTOR *wp)
     }
 }
 
-sint32 func_80106C44(ST09_ACTOR *wp)
+sint32 st09_em04_pick_move(ST09_ACTOR *wp)
 {
     sint16 sum;
     sint16 i;
@@ -686,7 +686,7 @@ sint32 func_80106C44(ST09_ACTOR *wp)
     return 1;
 }
 
-sint32 func_80106D1C(STAGE_STCOM15_WORK_348 *wp)
+sint32 st09_em04_damage(STAGE_STCOM15_WORK_348 *wp)
 {
     STCOM_SVECTOR origin = {0, 0, 0, 0};
     STAGE_STCOM15_CTL *ctl;
@@ -2101,7 +2101,7 @@ sint32 st09_pouncer_pick_move(ST09_ACTOR *wp)
 sint32 st09_pouncer_damage(ST09_ACTOR *wp)
 {
     ST09_ACTOR_CTL *ctl;
-    STCOM_SVECTOR origin = {0}; // not {0, 0, 0, 0}: a separate constant from func_80106D1C's
+    STCOM_SVECTOR origin = {0}; // not {0, 0, 0, 0}: a separate constant from st09_em04_damage's
     STCOM_SVECTOR *from;
     uint32 damage;
     sint16 turn;

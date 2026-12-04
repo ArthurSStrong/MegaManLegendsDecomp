@@ -182,7 +182,7 @@ extern uint8 D_8010C98C[];
 extern uint8 st04_talker_box[];
 extern uint8 D_8010C9D0[];
 extern uint8 D_8010CA70[];
-extern uint8 D_8010CA9C[][3]; // by ctl2.value_1C: three weights (func_801076F0)
+extern uint8 D_8010CA9C[][3]; // by ctl2.value_1C: three weights (st04_em13_02_pick_move)
 extern uint8 D_80111D2C[];    // scene command (Sce_slot_open)
 
 extern uint8 D_800987B5; // Message_event[5]
@@ -379,7 +379,7 @@ sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed)
 // The talk camera's point (st04_stcom04_talk_check).
 extern STCOM_FIXED_VECTOR D_80111D50;
 
-sint32 func_801076F0(ST04_ACTOR *wp);
+sint32 st04_em13_02_pick_move(ST04_ACTOR *wp);
 
 sint32 st04_stcom04_talk_check(ST04_ACTOR *wp);
 sint32 func_801053BC(void);

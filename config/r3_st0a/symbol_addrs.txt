@@ -327,3 +327,6 @@ st0a_w5a4_01_01_init = 0x8010BECC; // type:func
 st0a_w5a4_01_01_main = 0x8010C0A0; // type:func
 st0a_w5a4_01_01_close = 0x8010CB1C; // type:func
 st0a_w5a4_01_01_action_tbl = 0x80116218;
+st0a_em00_06_damage = 0x8010490C; // type:func
+st0a_w5a4_01_01_damage = 0x8010EBE8; // type:func
+st0a_w5a4_01_01_parts_damage = 0x8010EF3C; // type:func

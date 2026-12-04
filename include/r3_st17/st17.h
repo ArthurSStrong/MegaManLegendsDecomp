@@ -1345,7 +1345,7 @@ void st17_face_eyes_set_8354(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_face_mouth_set_971c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_face_eyes_set_9744(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0f_00_side_fire(STAGE_OBJ *wp);
-void func_8010BE04(STAGE_OBJ *wp);
+void st17_w5a4_0f_00_shell_fire(STAGE_OBJ *wp);
 extern uint8 D_801227D4[];
 extern STAGE_ROOM2_FUNC D_80122A34[];
 extern sint32 D_80122B98;

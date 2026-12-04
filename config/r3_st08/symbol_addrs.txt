@@ -354,3 +354,6 @@ st08_em08_main = 0x80106218; // type:func
 st08_em08_close = 0x801066D8; // type:func
 st08_eve12_init = 0x80111D60; // type:func
 st08_eve12_main = 0x80111E3C; // type:func
+st08_em13_02_model_init = 0x80107620; // type:func
+st08_em1b_01_model_init = 0x80107AE4; // type:func
+st08_shl26_split_open = 0x8010C544; // type:func

@@ -812,7 +812,7 @@ void Sce_slot_open_keep(uint8 *);
 sint32 func_80101838(ST03_VIEW *wp);
 void func_8010D020(ST03_ACTOR *wp);
 void func_8010B2CC(ST03_ACTOR *wp);
-void func_8010E300(ST03_VIEW *wp);
+void st03_em39_01_model_init(ST03_VIEW *wp);
 void func_80104A74(ST03_PL *wp);
 void func_80104EBC(ST03_PL *wp);
 

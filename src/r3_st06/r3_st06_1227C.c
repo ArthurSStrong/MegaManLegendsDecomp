@@ -549,7 +549,7 @@ void st06_em25_0b_variant_1(ST06_ACTOR *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (func_80113548(wp))
+            if (st06_em25_0b_talk_start(wp))
             {
                 wp->routine_0++;
             }
@@ -601,7 +601,7 @@ void func_801134B8(ST06_ACTOR *wp)
     wp->anim_prev_AD     = 0xFF;
 }
 
-sint32 func_80113548(ST06_ACTOR *wp)
+sint32 st06_em25_0b_talk_start(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
 

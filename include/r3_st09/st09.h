@@ -923,7 +923,7 @@ typedef struct
 typedef struct
 {
     uint16 flags_0;          // 348
-    uint16 value_2;          // 34A: low nibble picks the turn (func_80106C44)
+    uint16 value_2;          // 34A: low nibble picks the turn (st09_em04_pick_move)
     uint16 timer_4;          // 34C
     uint8 reserved06[2];     // 34E
     sint16 value_8;          // 350
@@ -994,7 +994,7 @@ typedef void (*ST09_ACTOR_FUNC)(ST09_ACTOR *wp);
 
 void st09_em04_action_8(ST09_ACTOR *wp);
 void st09_em04_action_9(ST09_ACTOR *wp);
-sint32 func_80106C44(ST09_ACTOR *wp);
+sint32 st09_em04_pick_move(ST09_ACTOR *wp);
 void st09_em04_action_6(ST09_ACTOR *wp);
 void st09_em04_action_4(ST09_ACTOR *wp);
 void st09_em13_01_init(ST09_ACTOR *wp);

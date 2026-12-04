@@ -2651,7 +2651,7 @@ typedef struct
 
 void st0b_w5a4_0c_01_main(ST0B_OBJ *wp);
 
-sint32 func_80106550(ST0B_OBJ *wp);
+sint32 st0b_w5a4_0c_01_damage(ST0B_OBJ *wp);
 
 // A scratchpad block EM_World_Pos_Calc reads (st0b_w5a4_0c_01_main sets two halfwords).
 typedef struct

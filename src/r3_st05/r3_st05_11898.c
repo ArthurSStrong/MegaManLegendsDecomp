@@ -1103,7 +1103,7 @@ void em1c_move_main(ST05_WALKER *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80116254(wp);
+        em1c_ck_atari(wp);
     }
     em1c_move01_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
@@ -1117,7 +1117,7 @@ void em1c_move_main(ST05_WALKER *wp)
                 if (Angle_ck(&wp->position_fixed.v, wp->rotation.y, 0x400,
                                   &ST05_PL.position_fixed, ST05_PL.rotation.y, 0x800))
                 {
-                    func_80116528(wp);
+                    em1c_change(wp);
                 }
                 else
                 {
@@ -1177,7 +1177,7 @@ void em1c_move_opening(ST05_WALKER *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80116254(wp);
+        em1c_ck_atari(wp);
     }
     em1c_move01_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
@@ -1211,7 +1211,7 @@ void em1c_move_type2(ST05_WALKER *wp)
     }
     if (ctl->flags_0 & 2)
     {
-        func_80116380(wp);
+        em1c_ck_atari2(wp);
     }
     em1c_move01_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 1)
@@ -1536,7 +1536,7 @@ void em1c_es_walk(ST05_WALKER *wp)
             if (ctl->value_52 == 0 && (ctl->flags_0 & 0x10))
             {
                 ctl->flags_0 |= 0x21;
-                func_80116528(wp);
+                em1c_change(wp);
             }
             break;
     }
@@ -1753,7 +1753,7 @@ void em1c_es_attack(ST05_WALKER *wp)
                 {
                     ctl->mask_50 |= 0x8000 >> ((ctl->dir_4A + 2) & 3);
                 }
-                func_80116528(wp);
+                em1c_change(wp);
                 ctl->value_52 = 0x78;
                 ctl->flags_0 &= ~0x40;
             }
@@ -1860,7 +1860,7 @@ void em1c_st_attack(ST05_WALKER *wp)
                 {
                     ctl->mask_50 |= 0x8000 >> ((ctl->dir_4A + 2) & 3);
                 }
-                func_80116528(wp);
+                em1c_change(wp);
                 ctl->value_52 = 0x78;
                 ctl->flags_0 &= ~0x40;
             }
@@ -2092,7 +2092,7 @@ sint16 func_801160F8(ST05_WALKER *wp)
     return i;
 }
 
-sint32 func_80116254(ST05_WALKER *wp)
+sint32 em1c_ck_atari(ST05_WALKER *wp)
 {
     ST05_WALKER_CTL *ctl;
     sint32 damage;
@@ -2129,7 +2129,7 @@ sint32 func_80116254(ST05_WALKER *wp)
     return 1;
 }
 
-sint32 func_80116380(ST05_WALKER *wp)
+sint32 em1c_ck_atari2(ST05_WALKER *wp)
 {
     ST05_WALKER_CTL *ctl;
     sint32 damage;
@@ -2178,7 +2178,7 @@ sint32 func_80116380(ST05_WALKER *wp)
     return 1;
 }
 
-void func_80116528(ST05_WALKER *wp)
+void em1c_change(ST05_WALKER *wp)
 {
     ST05_NODE *node;
 
