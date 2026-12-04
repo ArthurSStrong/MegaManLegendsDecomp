@@ -7,7 +7,7 @@ void st0b_eve09_move(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80117938(STAGE_OBJ *wp);
+void st0b_shl12_open(STAGE_OBJ *wp);
 #endif
 
 void st0b_eve09_init(ST0B_EVENT *wp)
@@ -48,10 +48,10 @@ void st0b_eve09_init(ST0B_EVENT *wp)
     }
     Sound_call(0x100, 0, 0);
     Gauge_boss_set(0, 0, Shl_param_tbl[0x12]->value_A);
-    func_80117938((STAGE_OBJ *)wp);
+    st0b_shl12_open((STAGE_OBJ *)wp);
     if (wp->variant_3 != 0)
     {
-        func_80117A74(wp);
+        st0b_w5a4_0c_open(wp);
     }
     pl            = ST0B_PL_PTR;
     pl->value_449 = -1;
@@ -681,7 +681,7 @@ void func_80117830(STAGE_OBJ *wp)
     }
 }
 
-void func_80117938(STAGE_OBJ *wp)
+void st0b_shl12_open(STAGE_OBJ *wp)
 {
     STAGE_OBJ *obj;
 
@@ -721,7 +721,7 @@ void func_80117938(STAGE_OBJ *wp)
     }
 }
 
-void func_80117A74(ST0B_EVENT *wp)
+void st0b_w5a4_0c_open(ST0B_EVENT *wp)
 {
     STAGE_OBJ *obj;
 

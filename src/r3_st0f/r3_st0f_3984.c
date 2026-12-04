@@ -21,7 +21,7 @@ void st0f_em13_03_move(ST0F_OBJ *wp)
     }
 }
 
-void func_80103A74(ST0F_OBJ *wp)
+void st0f_em13_03_main(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
     ST0F_CTL *ctl;

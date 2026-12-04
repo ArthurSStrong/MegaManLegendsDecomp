@@ -359,8 +359,8 @@ extern ST04_ROCK_FUNC st04_shl2c_tbl[];
 extern uint8 D_8010CBA4[];
 void st04_shl2c_init(ST04_ROCK *wp);
 void st04_shl2c_main(ST04_ROCK *wp);
-sint32 func_80108794(ST04_ROCK *wp);
-void func_801088BC(ST04_ROCK *wp);
+sint32 st04_shl2c_bounce(ST04_ROCK *wp);
+void st04_shl2c_velocity_apply(ST04_ROCK *wp);
 
 // The box func_8010A484 tests a slot's position against.
 extern STCOM_SVECTOR D_80111D40; // highest x, y, z

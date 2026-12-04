@@ -459,3 +459,6 @@ st0b_w5a4_0c_01_action_2 = 0x8010552C; // type:func
 st0b_w5a4_0c_01_action_3 = 0x801058E4; // type:func
 st0b_w5a4_0c_01_action_4 = 0x801053E4; // type:func
 st0b_em31_action_0 = 0x8010CEC0; // type:func
+st0b_w5a4_0c_01_variant_0_main = 0x80105118; // type:func
+st0b_shl12_open = 0x80117938; // type:func
+st0b_w5a4_0c_open = 0x80117A74; // type:func

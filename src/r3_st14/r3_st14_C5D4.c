@@ -27,7 +27,7 @@ void st14_em4b_move(ST14_ACTOR *wp)
     }
     if (ctl->flags_4 & 8)
     {
-        func_8010DDD0(wp);
+        st14_em4b_atari_set(wp);
     }
 }
 
@@ -116,7 +116,7 @@ void st14_em4b_main(ST14_ACTOR *wp)
     ctl->hit_18 = 0;
 }
 
-void func_8010C9CC(ST14_ACTOR *wp)
+void st14_em4b_die(ST14_ACTOR *wp)
 {
     switch (wp->routine_3)
     {
@@ -572,7 +572,7 @@ void st14_em4b_action_5(ST14_ACTOR *wp)
             func_8010DA30(wp, 2, 0x10);
             if (!(wp->ctl.u_8.h[0] & 0xF))
             {
-                func_8010D8FC(wp);
+                st14_shl28_open(wp);
             }
             if (--wp->ctl.u_8.h[0] == 0)
             {
@@ -639,7 +639,7 @@ void func_8010D890(STCOM_SVECTOR *pos)
     }
 }
 
-void func_8010D8FC(ST14_ACTOR *wp)
+void st14_shl28_open(ST14_ACTOR *wp)
 {
     ST14_PIECE *piece;
 
@@ -828,7 +828,7 @@ sint16 func_8010DCCC(ST14_ACTOR *wp)
     return blocked;
 }
 
-sint32 func_8010DDD0(ST14_ACTOR *wp)
+sint32 st14_em4b_atari_set(ST14_ACTOR *wp)
 {
     if (wp->routine_1 == 6 && wp->routine_3 == 1)
     {

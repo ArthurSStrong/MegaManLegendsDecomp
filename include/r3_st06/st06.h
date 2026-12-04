@@ -1318,21 +1318,21 @@ extern ST06_CRAB *st06_crab_tbl[]; // the seven crabs
 typedef void (*ST06_CRAB_FUNC)(ST06_CRAB *wp);
 
 extern ST06_CRAB_FUNC st06_em20_action_tbl[];
-extern ST06_CRAB_FUNC D_80125234[];
+extern ST06_CRAB_FUNC st06_em20_carry_tbl[];
 extern ST06_CRAB_FUNC st06_em23_action_tbl[];
-void func_8010F7E8(ST06_CRAB *wp);
+void st06_em20_carry(ST06_CRAB *wp);
 void st06_em20_explosion_open(STCOM_SVECTOR *pos);
 void st06_em20_action_set(ST06_CRAB *wp);
 sint32 st06_em20_damage(ST06_CRAB *wp);
 void st06_em23_action_0(ST06_CRAB *wp);
-void func_80111A30(ST06_CRAB *wp);
-void func_80111AFC(ST06_CRAB *wp);
+void st06_em23_height_follow(ST06_CRAB *wp);
+void st06_em23_height_hold(ST06_CRAB *wp);
 void st06_em23_action_set(ST06_CRAB *wp);
 sint32 st06_em23_damage(ST06_CRAB *wp);
 void Ride_clear(void *wp);
 sint32 st06_em20_atari_set(ST06_CRAB *wp);
 sint32 st06_em23_atari_set(ST06_CRAB *wp);
-void func_80110498(ST06_CRAB *wp);
+void st06_em20_carry_follow(ST06_CRAB *wp);
 void st06_em23_shot_open(ST06_CRAB *wp);
 sint32 View_check_center(void *a, void *b, STCOM_SVECTOR *size, STCOM_FIXED_VECTOR *out);
 extern ST06_CRAB_FUNC st06_em20_tbl[];
@@ -1576,7 +1576,7 @@ extern STAGE_OBJ_FUNC st06_em14_0b_variant_tbl[];
 extern STAGE_OBJ_FUNC st06_em25_0b_variant_tbl[];
 
 extern ST06_ACTOR_FUNC st06_em24_03_action_tbl[];
-sint32 func_80112488(ST06_ACTOR *wp);
+sint32 st06_em24_03_talk_check(ST06_ACTOR *wp);
 
 void st06_em24_03_main(ST06_ACTOR *wp);
 
@@ -1613,7 +1613,7 @@ extern ST06_CRAB_FUNC st06_w5a4_0d_01_action_tbl[];
 
 void st06_w5a4_0d_01_main(ST06_CRAB *wp);
 
-sint32 func_80118884(ST06_CRAB *wp);
+sint32 st06_w5a4_0d_01_area_check(ST06_CRAB *wp);
 
 void Gauge_life_keep(void);
 
@@ -1696,15 +1696,15 @@ typedef struct
     uint8 reserved20[4];    // 20
 } ST06_EVENT;
 
-sint32 func_8011B444(void);
+sint32 st06_eve08_life_min(void);
 
-void func_8011B4E0(sint32 level);
+void st06_eve08_effects_set(sint32 level);
 
 void func_8005D4D4(void);
 
 void Gauge_life_auto_hide(void);
 
-void func_80119B78(ST06_CRAB *wp, sint16 slot, uint8 variant);
+void st06_crab_part_open(ST06_CRAB *wp, sint16 slot, uint8 variant);
 
 extern uint8 *D_80122894;
 extern uint8 *D_80122898;

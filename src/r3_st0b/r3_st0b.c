@@ -2390,7 +2390,7 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
     func_80106E4C(wp);
 }
 
-void func_80105118(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_variant_0_main(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     sint32 i;

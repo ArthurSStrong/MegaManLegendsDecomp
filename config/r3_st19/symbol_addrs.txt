@@ -434,3 +434,6 @@ st19_em63_action_6 = 0x801085A4; // type:func
 st19_em63_action_7 = 0x801086F0; // type:func
 st19_em63_action_8 = 0x80108750; // type:func
 st19_boss_shell_fire = 0x80106ADC; // type:func
+st19_em63_box_block = 0x80108DB4; // type:func
+st19_em63_alert_check = 0x8010896C; // type:func
+st19_em63_sound_step = 0x80108D18; // type:func

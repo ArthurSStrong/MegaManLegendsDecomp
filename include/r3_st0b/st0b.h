@@ -606,7 +606,7 @@ extern uint8 D_8011BE84[];
 extern uint8 D_8011BE8C[];
 extern sint16 D_8012034C;
 extern STCOM_FIXED_VECTOR D_80120350;
-extern STAGE_OBJ *D_80120364; // the slot func_80117938 spawns
+extern STAGE_OBJ *D_80120364; // the slot st0b_shl12_open spawns
 extern STAGE_OBJ *D_80120368;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -2691,7 +2691,7 @@ extern ST0B_OBJ_FUNC D_8011AB1C[];
 // ST0B_OBJ's control block.
 #define ST0B_OBJ_CTL(wp) ((ST0B_CTL *)&(wp)->value_380)
 
-void func_80117A74(ST0B_EVENT *wp);
+void st0b_w5a4_0c_open(ST0B_EVENT *wp);
 
 // Game_work's halfword at +0x174 as a plain address: a STAGE_GAME field store is scheduled
 // above the loads before it (st0b_eve09_init).

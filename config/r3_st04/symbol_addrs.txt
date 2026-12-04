@@ -273,3 +273,5 @@ st04_em13_02_close = 0x80106BCC; // type:func
 st04_em13_02_variant_2_main = 0x80106A24; // type:func
 st04_em13_02_variant_1_main = 0x80106B28; // type:func
 st04_em13_02_action_tbl = 0x8010CA4C;
+st04_shl2c_bounce = 0x80108794; // type:func
+st04_shl2c_velocity_apply = 0x801088BC; // type:func

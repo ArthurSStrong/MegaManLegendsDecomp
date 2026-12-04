@@ -381,3 +381,6 @@ st14_w5a4_17_close = 0x8010F9F8; // type:func
 st14_shl23_main = 0x80111E10; // type:func
 st14_shl23_close = 0x80111E7C; // type:func
 st14_shl28_main = 0x801121D0; // type:func
+st14_em4b_die = 0x8010C9CC; // type:func
+st14_shl28_open = 0x8010D8FC; // type:func
+st14_em4b_atari_set = 0x8010DDD0; // type:func

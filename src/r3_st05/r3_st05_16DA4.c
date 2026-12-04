@@ -383,7 +383,7 @@ void st05_em2a_move(ST05_ACTOR *wp)
     Solid_set(wp, 3, -1, 0);
 }
 
-void func_801179D4(ST05_ACTOR *wp)
+void st05_em2a_init(ST05_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -411,7 +411,7 @@ void func_801179D4(ST05_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_80117AD8(ST05_ACTOR *wp)
+void st05_em2a_main(ST05_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -484,7 +484,7 @@ void func_80117AD8(ST05_ACTOR *wp)
     }
 }
 
-void func_80117CFC(ST05_ACTOR *wp)
+void st05_em2a_hop(ST05_ACTOR *wp)
 {
     EM_Char_Move(wp);
     wp->value_E++;
@@ -514,7 +514,7 @@ void func_80117CFC(ST05_ACTOR *wp)
     }
 }
 
-void func_80117DFC(ST05_ACTOR *wp)
+void st05_em2a_talk(ST05_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR cam;
     STCOM_PL_WORK *pl;
@@ -761,10 +761,10 @@ void func_80118684(STAGE_OBJ *wp)
     }
 }
 
-void func_801186FC(STAGE_OBJ *wp)
+void st05_em2a_scene(STAGE_OBJ *wp)
 {
     EM_Char_Move(wp);
-    D_801318D8[wp->routine_1](wp);
+    st05_em2a_scene_tbl[wp->routine_1](wp);
 }
 
 void func_80118748(STAGE_OBJ *wp)
@@ -813,7 +813,7 @@ void func_801187DC(ST05_ACTOR *wp)
     }
 }
 
-void func_801188C0(ST05_ACTOR *wp)
+void st05_em2a_fly(ST05_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     ST05_SPARK *ep;
@@ -3551,7 +3551,7 @@ void st05_w5a4_09_05_move(ST05_HOLDER *wp)
     }
 }
 
-void func_8011DE74(ST05_HOLDER *wp)
+void st05_w5a4_09_05_init(ST05_HOLDER *wp)
 {
     sint16 i;
 
@@ -3585,7 +3585,7 @@ void func_8011DE74(ST05_HOLDER *wp)
 }
 
 // Keep the separate step-advance cases: their bodies and order reproduce retail's jump table.
-void func_8011DFD4(ST05_HOLDER *wp)
+void st05_w5a4_09_05_main(ST05_HOLDER *wp)
 {
     STCOM_PL_WORK *pl;
 

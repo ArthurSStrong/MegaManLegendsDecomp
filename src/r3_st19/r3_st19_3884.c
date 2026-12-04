@@ -1949,7 +1949,7 @@ void st19_em63_main(ST19_OBJ *wp)
         wp->rotation_prev       = wp->rotation;
         wp->scale.v.pad         = 0x4210;
         st19_em63_action_tbl[wp->routine_1](wp);
-        func_8010896C(wp);
+        st19_em63_alert_check(wp);
         if (wp->anim_prev_AD != wp->anim_AC)
         {
             EM_Char_Set(wp, wp->anim_AC, 0);
@@ -1973,7 +1973,7 @@ void st19_em63_main(ST19_OBJ *wp)
         home->value_18 = Scr_collision_check(wp);
         if (D_8011F494 != 0)
         {
-            home->value_18 |= func_80108DB4(wp);
+            home->value_18 |= st19_em63_box_block(wp);
         }
         if (wp->flags_0 & 2)
         {
@@ -2012,7 +2012,7 @@ void st19_em63_action_2(ST19_OBJ *wp)
     wp->value_35E = temp_v1 + 1;
     if (temp_v1 != 0)
     {
-        func_80108D18(wp);
+        st19_em63_sound_step(wp);
         if (wp->value_A7 < 0)
         {
             wp->routine_0 = 1;
@@ -2219,7 +2219,7 @@ void st19_em63_action_8(ST19_OBJ *wp)
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
-    func_80108D18(wp);
+    st19_em63_sound_step(wp);
     dx = wp->position.x - target.x;
     dz = wp->position.z - target.z;
     if (dx * dx + dz * dz < wp->value_364 * wp->value_364)
@@ -2236,7 +2236,7 @@ void st19_em63_action_8(ST19_OBJ *wp)
     }
 }
 
-void func_8010896C(ST19_OBJ *wp)
+void st19_em63_alert_check(ST19_OBJ *wp)
 {
     ST19_HOME *home;
 
@@ -2297,7 +2297,7 @@ uint8 func_80108CAC(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d)
 
 // Steps a sound script of (id, delay) pairs; 0xFFFF jumps back. Retail calls Sound_call2
 // without a prototype (ST19_SOUND_CALL2): the shared sint16 prototype would sign-extend the id.
-void func_80108D18(ST19_OBJ *wp)
+void st19_em63_sound_step(ST19_OBJ *wp)
 {
     if (--wp->value_378 == 0)
     {
@@ -2314,7 +2314,7 @@ void func_80108D18(ST19_OBJ *wp)
     }
 }
 
-uint8 func_80108DB4(ST19_OBJ *wp)
+uint8 st19_em63_box_block(ST19_OBJ *wp)
 {
     STCOM_SVECTOR pos;
     uint8 hit;

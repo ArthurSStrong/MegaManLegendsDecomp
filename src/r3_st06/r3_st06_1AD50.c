@@ -132,8 +132,8 @@ void st06_eve08_main(ST06_EVENT *wp)
 {
     sint32 level;
 
-    level = func_8011B444();
-    func_8011B4E0(level);
+    level = st06_eve08_life_min();
+    st06_eve08_effects_set(level);
     if (wp->routine_1 == 0)
     {
         if (STAGE_SCENE_BYTE(0) == 0)
@@ -199,7 +199,7 @@ void st06_eve08_close(STAGE_EVENT *wp)
     Close_EVE_WORK(wp);
 }
 
-sint32 func_8011B444(void)
+sint32 st06_eve08_life_min(void)
 {
     sint32 i;
     sint32 best;
@@ -219,7 +219,7 @@ sint32 func_8011B444(void)
     return best;
 }
 
-void func_8011B4E0(sint32 level)
+void st06_eve08_effects_set(sint32 level)
 {
     sint32 i;
 

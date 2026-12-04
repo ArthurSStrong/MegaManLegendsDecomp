@@ -313,3 +313,5 @@ st0e_em3e_action_4 = 0x801055F8; // type:func
 st0e_eve13_action_0 = 0x8010E8A0; // type:func
 st0e_eve13_action_1 = 0x8010EA14; // type:func
 st0e_eve13_action_2 = 0x8010EB78; // type:func
+st0e_em3e_damage = 0x801050A0; // type:func
+st0e_em3e_atari_set = 0x801051B0; // type:func

@@ -62,7 +62,7 @@ void st04_shl2c_main(ST04_ROCK *wp)
 
     wp->position_fixed_prev = wp->position_fixed;
     wp->position_prev       = wp->position;
-    func_801088BC(wp);
+    st04_shl2c_velocity_apply(wp);
     if (wp->routine_2 != 0)
     {
         wp->value_74   = 1;
@@ -77,7 +77,7 @@ void st04_shl2c_main(ST04_ROCK *wp)
     RotMatrixYXZ(&wp->rotation, &wp->matrix.m);
     scale.x = scale.y = scale.z = 0x200;
     ScaleMatrix(&wp->matrix.m, &scale);
-    func_80108794(wp);
+    st04_shl2c_bounce(wp);
     if (wp->hit_BC[0] & 0x20000000)
     {
         speed            = (rand() & 0xF) + 0x20;
@@ -94,7 +94,7 @@ void st04_shl2c_main(ST04_ROCK *wp)
 
 // Retail's bounce branch starts with the velocity reload; GCC schedules the sound id and
 // position argument earlier and fills the delay slots differently.
-sint32 func_80108794(ST04_ROCK *wp)
+sint32 st04_shl2c_bounce(ST04_ROCK *wp)
 {
     sint32 hit;
     sint32 landed;
@@ -142,7 +142,7 @@ sint32 func_80108794(ST04_ROCK *wp)
     return landed;
 }
 
-void func_801088BC(ST04_ROCK *wp)
+void st04_shl2c_velocity_apply(ST04_ROCK *wp)
 {
     wp->velocity.v.x += wp->accel.x;
     wp->velocity.v.y += wp->accel.y;

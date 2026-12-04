@@ -66,7 +66,7 @@ void st06_em24_03_action_3(ST06_ACTOR *wp)
     }
 }
 
-sint32 func_80112488(ST06_ACTOR *wp)
+sint32 st06_em24_03_talk_check(ST06_ACTOR *wp)
 {
     if (STAGE_PL.target_184 == wp)
     {

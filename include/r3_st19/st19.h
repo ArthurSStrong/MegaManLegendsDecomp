@@ -538,7 +538,7 @@ void st19_boss_wreck_wait(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_wait(ST19_OBJ *wp);
 
-void func_80108D18(ST19_OBJ *wp);
+void st19_em63_sound_step(ST19_OBJ *wp);
 void st19_em63_action_2(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_start(ST19_OBJ *wp);
@@ -749,7 +749,8 @@ typedef struct
     sint32 reserved4; // 7C
 } ST19_GAME_78;
 
-// Sound_call2 as func_80108D18's file saw it: without a prototype, so the id goes unextended.
+// Sound_call2 as st19_em63_sound_step's file saw it: without a prototype, so the id goes
+// unextended.
 typedef void (*ST19_SOUND_CALL2_FUNC)();
 #define ST19_SOUND_CALL2 ((ST19_SOUND_CALL2_FUNC)Sound_call2)
 
@@ -771,7 +772,7 @@ typedef struct
     uint8 *data_C;           // 354: ST19_OBJ's data_354
     uint8 *data_10;          // 358: ST19_OBJ's data_358
     uint8 flags_14;          // 35C
-    uint8 hit_15;            // 35D: nonzero while its hit box is live (its stage, func_8010896C)
+    uint8 hit_15;            // 35D: nonzero while its hit box is live (st19_em63_alert_check)
     uint16 timer_16;         // 35E: frames left in the script step
     sint32 value_18;         // 360: nonzero to stop
     sint16 x_1C;             // 364: the point it walks to
@@ -1239,7 +1240,7 @@ void st19_twin_gun_damage(ST19_WHEELS *wp);
 
 extern STCOM_SVECTOR D_80117EF0[]; // a box center for func_80108CAC
 
-// D_80117EF0 as func_80108DB4 passes it: a plain object (not an array element) whose type was
+// D_80117EF0 as st19_em63_box_block passes it: a plain object (not an array element) whose type was
 // still incomplete when it was declared, so GCC does not take the 8-byte struct for small data.
 // Each word of the by-value argument then gets its own address register, and CSE keeps them
 // relative to one saved register (halves at 0 and 4 through s3, 2 and 6 absolute). The calls
@@ -1591,9 +1592,9 @@ extern sint16 D_80117CC4[][0x1C]; // in D_80117C94's records: the range func_801
 
 extern ST19_OBJ_FUNC st19_em63_action_tbl[];
 
-void func_8010896C(ST19_OBJ *wp);
+void st19_em63_alert_check(ST19_OBJ *wp);
 
-uint8 func_80108DB4(ST19_OBJ *wp);
+uint8 st19_em63_box_block(ST19_OBJ *wp);
 
 void Solid_set(void *wp, sint32 a1, sint32 a2, sint32 a3);
 

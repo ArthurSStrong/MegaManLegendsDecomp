@@ -36,9 +36,9 @@ void st0e_em3e_init(ST0E_ACTOR *wp)
 }
 
 #ifdef __wasm32__
-void func_801050A0(ST0E_ACTOR *wp);
+void st0e_em3e_damage(ST0E_ACTOR *wp);
 void func_80105148(ST0E_ACTOR *wp);
-void func_801051B0(ST0E_ACTOR *wp);
+void st0e_em3e_atari_set(ST0E_ACTOR *wp);
 #endif
 
 void st0e_em3e_main(ST0E_ACTOR *wp)
@@ -57,7 +57,7 @@ void st0e_em3e_main(ST0E_ACTOR *wp)
         wp->routine_1 = 0;
         return;
     }
-    func_801050A0(wp);
+    st0e_em3e_damage(wp);
     ctl->value_10 = Search_Player(ctl, wp);
     st0e_em3e_action_tbl[wp->routine_1](wp);
     if (wp->routine_0 != 2)
@@ -73,7 +73,7 @@ void st0e_em3e_main(ST0E_ACTOR *wp)
         func_80105148(wp);
         if (wp->value_6E != 0)
         {
-            func_801051B0(wp);
+            st0e_em3e_atari_set(wp);
         }
         if (wp->flags_0 & 2)
         {
@@ -82,7 +82,7 @@ void st0e_em3e_main(ST0E_ACTOR *wp)
     }
 }
 
-void func_801050A0(ST0E_ACTOR *wp)
+void st0e_em3e_damage(ST0E_ACTOR *wp)
 {
     uint32 hit;
     sint32 damage;
@@ -126,7 +126,7 @@ void func_80105148(ST0E_ACTOR *wp)
     }
 }
 
-void func_801051B0(ST0E_ACTOR *wp)
+void st0e_em3e_atari_set(ST0E_ACTOR *wp)
 {
     wp->ctl.hit.flags_0 = 0;
     wp->ctl.pos_18  = wp->position;

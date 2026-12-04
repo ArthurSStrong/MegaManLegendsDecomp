@@ -1269,7 +1269,7 @@ void st06_em20_die(ST06_CRAB *wp)
     }
 }
 
-void func_8010F618(ST06_CRAB *wp)
+void st06_em20_scene(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
 
@@ -1311,7 +1311,7 @@ void func_8010F618(ST06_CRAB *wp)
             }
             break;
         case 2:
-            func_80110498(wp);
+            st06_em20_carry_follow(wp);
             if (wp->ctl.value_A == 0 || wp->ctl.value_A == 1400)
             {
                 wp->flags_0 &= ~2;
@@ -1328,13 +1328,13 @@ void func_8010F618(ST06_CRAB *wp)
     ctl->value_A++;
 }
 
-void func_8010F7E8(ST06_CRAB *wp)
+void st06_em20_carry(ST06_CRAB *wp)
 {
     if (wp->ctl.flags_4 & 2)
     {
         st06_em20_damage(wp);
     }
-    D_80125234[wp->routine_1](wp);
+    st06_em20_carry_tbl[wp->routine_1](wp);
     wp->ctl.hit_18 = 0;
 }
 
@@ -1774,7 +1774,7 @@ void st06_em20_action_6(ST06_CRAB *wp)
     }
 }
 
-void func_80110498(ST06_CRAB *wp)
+void st06_em20_carry_follow(ST06_CRAB *wp)
 {
     STAGE_OBJ *owner;
 
@@ -1792,7 +1792,7 @@ void func_80110498(ST06_CRAB *wp)
     wp->ctl.flags_4 &= ~8;
 }
 
-void func_80110514(ST06_CRAB *wp)
+void st06_em20_carry_drop(ST06_CRAB *wp)
 {
     sint16 ground;
 
@@ -1850,7 +1850,7 @@ void func_80110514(ST06_CRAB *wp)
     }
 }
 
-void func_801106A4(ST06_CRAB *wp)
+void st06_em20_carry_fall(ST06_CRAB *wp)
 {
     wp->anim_AC = 0xC;
     wp->value_44.half[1] += 0x30;
@@ -2118,11 +2118,11 @@ void st06_em23_main(ST06_CRAB *wp)
     {
         if ((wp->ctl.flags_4 & 0x80) && wp->ctl.u_38.dist < 0x800)
         {
-            func_80111A30(wp);
+            st06_em23_height_follow(wp);
         }
         else
         {
-            func_80111AFC(wp);
+            st06_em23_height_hold(wp);
         }
     }
     if (ctl->flags_4 & 1)
@@ -2182,7 +2182,7 @@ void st06_em23_die(ST06_CRAB *wp)
     }
 }
 
-void func_801110D8(ST06_CRAB *wp)
+void st06_em23_scene(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
 
@@ -2498,7 +2498,7 @@ void st06_em23_action_3(ST06_CRAB *wp)
     }
 }
 
-void func_80111A30(ST06_CRAB *wp)
+void st06_em23_height_follow(ST06_CRAB *wp)
 {
     sint16 ground;
     sint32 dy;
@@ -2519,7 +2519,7 @@ void func_80111A30(ST06_CRAB *wp)
     wp->position_fixed.v.y = wp->position.y << 16;
 }
 
-void func_80111AFC(ST06_CRAB *wp)
+void st06_em23_height_hold(ST06_CRAB *wp)
 {
     sint16 ground;
     sint16 step;
@@ -2707,7 +2707,7 @@ void st06_em24_03_main(ST06_ACTOR *wp)
     wp->ctl.value_2         = rand();
     if (wp->ctl.flags_0 & 2)
     {
-        func_80112488(wp);
+        st06_em24_03_talk_check(wp);
     }
     st06_em24_03_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)

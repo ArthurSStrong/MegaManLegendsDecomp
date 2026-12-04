@@ -145,7 +145,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
                     {
                         if (!((st06_crab_alive >> j) & 1))
                         {
-                            func_80119B78(crab, j, variant);
+                            st06_crab_part_open(crab, j, variant);
                             break;
                         }
                     }
@@ -218,7 +218,7 @@ void st06_crab_mgr_end(ST06_WAIT *wp)
     }
 }
 
-void func_80119B78(ST06_CRAB *wp, sint16 slot, uint8 variant)
+void st06_crab_part_open(ST06_CRAB *wp, sint16 slot, uint8 variant)
 {
     ST06_CRAB *part;
 

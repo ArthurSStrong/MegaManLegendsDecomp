@@ -238,7 +238,7 @@ void st05_em07_07_move(ST05_OBJ *wp)
     Model_Shadow_Trans(wp, 0x100, 0x200, 0);
 }
 
-void func_8011049C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
+void st05_em07_07_init(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     sint16 y;
 
@@ -257,7 +257,7 @@ void func_8011049C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     wp->routine_0++;
 }
 
-void func_80110550(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
+void st05_em07_07_descend(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     if (fall->speed_4.value > 0x8000)
     {
@@ -279,7 +279,7 @@ void func_80110550(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     EM_Char_Move(wp);
 }
 
-void func_8011061C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
+void st05_em07_07_tilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     sint16 value;
 
@@ -311,7 +311,7 @@ void func_8011061C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     EM_World_Pos_Calc(wp);
 }
 
-void func_8011070C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
+void st05_em07_07_untilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     sint16 value;
 
@@ -339,7 +339,7 @@ void func_8011070C(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     EM_World_Pos_Calc(wp);
 }
 
-void func_801107D8(STAGE_OBJ *wp, void *arg1, ST05_FALL *fall)
+void st05_em07_07_rise(STAGE_OBJ *wp, void *arg1, ST05_FALL *fall)
 {
     wp->position.y -= fall->speed_4.value >> 16;
     wp->position_fixed.v.y -= fall->speed_4.value;

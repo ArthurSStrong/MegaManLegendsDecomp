@@ -4,8 +4,8 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-// A falling speed that grows by half a unit every five frames (func_801107D8), and a
-// scratchpad value that eases in and out (func_8011061C, func_8011070C).
+// A falling speed that grows by half a unit every five frames (st05_em07_07_rise), and a
+// scratchpad value that eases in and out (st05_em07_07_tilt, st05_em07_07_untilt).
 typedef struct
 {
     sint16 count_0;      // 0
@@ -484,8 +484,8 @@ void st05_room_objs_open_c_and_19(STAGE_ROOM *wp);
 
 void st05_room_objs_open_e_and_19(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_801318D8[];
-void func_801186FC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_em2a_scene_tbl[];
+void st05_em2a_scene(STAGE_OBJ *wp);
 
 void func_8011E704(STAGE_OBJ *wp);
 
@@ -648,8 +648,9 @@ extern uint8 D_80131A1B[];
 extern sint16 D_80131A20;
 extern uint8 st05_boss_attack_tbl[][4]; // the boss's next attack: by distance, then at random
 extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
-// The holder's animation steps (func_8011DE74): anim, frames, anim, frames, ... from D_80131A70,
-// read from the first frame count: step i's frames at [i * 2], its animation at [i * 2 - 1].
+// The holder's animation steps (st05_w5a4_09_05_init): anim, frames, anim, frames, ... from
+// D_80131A70, read from the first frame count: step i's frames at [i * 2], its animation at
+// [i * 2 - 1].
 extern sint32 D_80131A74[];
 extern sint32 D_80131A88;
 extern sint32 D_80131AC0;
@@ -767,7 +768,7 @@ extern sint32 D_80138048;
 extern sint32 D_8013804C;
 extern sint16 D_8013807C;
 extern uint8 D_80138084;
-extern STAGE_OBJ *D_80138088[2]; // [1] is D_8013808C, the animal func_801179D4 sets up
+extern STAGE_OBJ *D_80138088[2]; // [1] is D_8013808C, the animal st05_em2a_init sets up
 extern sint32 D_80138098;
 extern sint32 D_801380A8;
 extern sint32 D_801380AC;
@@ -902,7 +903,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST05_ACTOR;
 
-extern ST05_ACTOR *D_8013808C; // the animal func_801179D4 sets up (D_80138088[1])
+extern ST05_ACTOR *D_8013808C; // the animal st05_em2a_init sets up (D_80138088[1])
 
 typedef void (*ST05_ACTOR_FUNC)(ST05_ACTOR *wp);
 
@@ -1581,8 +1582,8 @@ typedef struct
 } ST05_VARIANT_ANIM;
 
 extern ST05_VARIANT_ANIM D_80131890[];
-// The same table read from the first value, as func_80117AD8 reads it: variant i's value at [i * 2],
-// its animation at [i * 2 - 1] (as D_80131A74).
+// The same table read from the first value, as st05_em2a_main reads it: variant i's value at
+// [i * 2], its animation at [i * 2 - 1] (as D_80131A74).
 extern sint32 D_80131894[];
 
 extern ST05_ACTOR_FUNC st05_em0c_06_tbl[];

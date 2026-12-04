@@ -140,7 +140,7 @@ typedef struct
     sint8 room; // 4
 } ST14_BOX;
 
-// A 0x10C-byte slot (Open_SHL_WORK) with a rotation at +0x64 (the pieces func_8010D8FC spawns).
+// A 0x10C-byte slot (Open_SHL_WORK) with a rotation at +0x64 (the pieces st14_shl28_open spawns).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -529,14 +529,14 @@ void func_8010F888(ST14_VILLAGER *wp);
 void func_8010ED0C(ST14_VILLAGER *wp);
 void func_8010EFF8(ST14_VILLAGER *wp);
 void func_8010EE98(ST14_VILLAGER *wp);
-sint32 func_8010DDD0(ST14_ACTOR *wp);
+sint32 st14_em4b_atari_set(ST14_ACTOR *wp);
 void func_8010D984(ST14_ACTOR *wp, sint32 side);
 sint32 func_8010DEF8(ST14_ACTOR *wp);
 void func_8010DB28(ST14_ACTOR *wp);
 sint16 func_8010DCCC(ST14_ACTOR *wp);
 sint32 func_8010DA30(ST14_ACTOR *wp, sint32 a1, sint32 a2);
 void func_8010D890(STCOM_SVECTOR *pos);
-void func_8010D8FC(ST14_ACTOR *wp);
+void st14_shl28_open(ST14_ACTOR *wp);
 sint32 func_8010F934(ST14_VILLAGER *wp);
 void func_8010F8B8(ST14_VILLAGER *wp);
 void func_8010F8E4(ST14_VILLAGER *wp);
@@ -555,7 +555,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
 #else
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
-// Obj_item_drop as func_8010C9CC calls it: without the effect (retail passes whatever a2 holds).
+// Obj_item_drop as st14_em4b_die calls it: without the effect (retail passes whatever a2 holds).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
 // Obj_pos_set as st14_em4b_action_2 calls it: without a prototype, so an int result is set in v0.
 sint32 func_8002FEA4_int(void *wp, sint32 x, sint32 y, sint32 z) __asm__("Obj_pos_set");

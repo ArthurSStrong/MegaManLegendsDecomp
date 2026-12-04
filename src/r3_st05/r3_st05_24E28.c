@@ -350,7 +350,7 @@ void st05_shl22_main(ST05_PROP *wp)
     wp->hit_BC = 0;
 }
 
-void func_80125C54(STAGE_OBJ *wp)
+void st05_shl22_close(STAGE_OBJ *wp)
 {
     Ride_clear(wp);
     Close_SHL_WORK(wp);
