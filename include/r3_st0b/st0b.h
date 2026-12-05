@@ -587,7 +587,7 @@ extern uint8 st0b_ferry_path1[];
 extern uint8 st0b_ferry_path0[];
 extern uint16 D_8011BB50;
 extern STCOM_SVECTOR D_8011BBB8;
-extern uint8 D_8011BBC0[];
+extern uint8 st0b_sign_box[];
 extern sint32 st0b_sign_msg_tbl[];
 extern sint32 st0b_sign_flag_on_tbl[];
 extern sint32 st0b_sign_flag_tbl[];

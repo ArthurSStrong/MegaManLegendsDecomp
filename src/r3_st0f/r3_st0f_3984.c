@@ -96,7 +96,7 @@ void st0f_em13_03_model_init(ST0F_OBJ *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_801060F8;
+    wp->data_10          = st0f_em13_03_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_2 = 0;
 }

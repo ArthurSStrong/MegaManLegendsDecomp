@@ -696,7 +696,7 @@ extern uint8 D_8010FF78[];
 extern uint8 D_8010FFC8[];
 extern STAGE_ROOM2_FUNC D_80110118[];
 extern STAGE_ROOM2_FUNC D_80110128[];
-extern uint8 D_801102C8[];
+extern uint8 st0e_em35_01_box[];
 extern uint8 D_801102D4[];
 extern STAGE_SLOT_FUNC st0e_em35_01_tbl[];
 extern uint8 D_801103A4[];

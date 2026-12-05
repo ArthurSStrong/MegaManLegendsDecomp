@@ -691,7 +691,7 @@ extern STAGE_SLOT_FUNC st03_em24_01_action_tbl[];
 extern uint8 D_801170F8[];
 extern STAGE_SLOT_FUNC st03_em25_01_action_tbl[];
 extern uint8 D_80117128[];
-extern uint8 D_80117134[];
+extern uint8 st03_em25_01_box[];
 extern STAGE_SLOT_FUNC st03_em26_01_action_tbl[];
 extern uint8 D_8011715C[];
 extern uint8 D_8011716C[];
@@ -702,7 +702,7 @@ extern ST03_PATH D_80117204[];
 extern STAGE_SLOT_FUNC st03_shl15_tbl[];
 extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
 extern uint8 D_80117424[];
-extern uint8 D_80117430[];
+extern uint8 st03_shl15_box[];
 extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (func_80101918)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots

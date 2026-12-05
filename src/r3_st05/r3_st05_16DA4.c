@@ -130,7 +130,7 @@ void st05_em26_03_model_init(ST05_ACTOR *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_80131824;
+    wp->data_10          = st05_em26_03_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
 }
@@ -388,7 +388,7 @@ void st05_em2a_init(ST05_ACTOR *wp)
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
     wp->data_78          = D_801318CC;
-    wp->data_10          = D_801318C0;
+    wp->data_10          = st05_em2a_box;
     wp->position.y       = Scr_height_check(wp);
     wp->scale.words[0]   = 0x02000200;
     wp->rotation.y       = 0x400;
@@ -3565,7 +3565,7 @@ void st05_w5a4_09_05_init(ST05_HOLDER *wp)
     wp->scale.words[1]     = 0x200;
     wp->scale.v.pad        = 0x4210;
     wp->value_78           = 0;
-    wp->data_10            = D_80131B04;
+    wp->data_10            = st05_w5a4_09_05_box;
     wp->position.y         = Scr_height_check(wp);
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->u_C.b.byte_D       = 0;

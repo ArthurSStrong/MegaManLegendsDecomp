@@ -623,14 +623,14 @@ extern uint8 D_801317C8[];
 extern uint8 D_801317CC[];
 extern sint32 D_801317D0[];
 extern uint8 D_80131814[];
-extern uint8 D_80131824[];
+extern uint8 st05_em26_03_box[];
 extern uint8 D_8013184C[];
 extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
 extern sint16 D_80131864;
 extern sint32 D_80131898;
 extern sint32 D_801318A0;
 extern uint16 D_801318B8[];
-extern uint8 D_801318C0[];
+extern uint8 st05_em2a_box[];
 extern uint8 D_801318CC[];
 extern STCOM_SVECTOR st05_plane_start_tbl[]; // the planes' start points (pad: heading), by index_C
 extern sint16 D_80131920[];                  // the plane's box (its data_78; Scr_height_calc)
@@ -656,7 +656,7 @@ extern sint32 D_80131A88;
 extern sint32 D_80131AC0;
 extern sint8 D_80131B00[];
 extern sint8 D_80131B01[];
-extern uint8 D_80131B04[];
+extern uint8 st05_w5a4_09_05_box[];
 extern sint16 *D_80131B84;
 // The five lip-sync scripts D_80131B84..D_80131B94 read as one table (st05_w5a4_09_06_action_0):
 // an array element may alias the talk-block stores, so GCC 2.7 keeps the loads in source order.

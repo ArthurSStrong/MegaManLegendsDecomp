@@ -624,7 +624,7 @@ extern uint8 D_8010C874[];
 extern uint8 D_8010C89C[];
 extern ST0D_ENTRY Room_entry;
 extern uint8 D_8010C780[];
-extern uint8 D_8010DC08[];
+extern uint8 st0d_sign_box[];
 extern uint8 D_80100004[];
 extern const STCOM_FIXED_VECTOR D_801000F0; // a model scale
 extern const STCOM_FIXED_VECTOR D_80100118; // st0d_orbit_move's scale
@@ -664,7 +664,7 @@ extern sint32 st0d_sign_msg_tbl[];            // messages (0x7FFFFFFF: none)
 extern sint32 st0d_sign_flag_on_tbl[];        // scene flags to set
 extern ST0D_ENTRY_DEST *st0d_sign_dest_tbl[]; // (0x7FFFFFFF: none)
 extern sint32 st0d_sign_flag_tbl[];           // scene flags to test
-extern uint8 D_8010E41C[];
+extern uint8 st0d_villager_box[];
 extern sint32 st0d_villager_msg_tbl[];
 extern sint32 st0d_villager_flag_on_tbl[];
 extern ST0D_ENTRY_DEST *st0d_villager_dest_tbl[];

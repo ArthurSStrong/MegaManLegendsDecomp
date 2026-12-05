@@ -401,7 +401,7 @@ void st04_em0d_02_init(ST04_ACTOR *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_8010C9D0;
+    wp->data_10          = st04_em0d_02_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
 }
@@ -631,7 +631,7 @@ void st04_em13_02_init(ST04_GUARD *wp)
     wp->value_386    = 0;
     life             = Em_param_tbl[wp->kind_2]->life_8;
     wp->data_78      = D_8010CA64;
-    wp->data_10      = D_8010CA70;
+    wp->data_10      = st04_em13_02_box;
     wp->life_6E      = life;
     wp->life_max_B0  = life;
     wp->life_prev_B2 = life;

@@ -123,3 +123,4 @@ st1c_shl_kind_tbl = 0x801037A4;
 st1c_w48_kind_tbl = 0x801037A8;
 st1c_eve_kind_tbl = 0x801037E0;
 st1c_w50_kind_tbl = 0x801037E4;
+st1c_curator_box = 0x80104460;

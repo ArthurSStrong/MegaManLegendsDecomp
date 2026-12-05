@@ -458,3 +458,4 @@ st09_w50_kind_tbl = 0x8011CEF0;
 st09_stcom19_move_18308 = 0x80118308; // type:func
 st09_stcom19_move = 0x80119074; // type:func
 st09_stcom19_spawn = 0x801196C0; // type:func
+st09_em13_01_box = 0x8011DF58;

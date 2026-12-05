@@ -2316,7 +2316,7 @@ void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob)
         Model_work_init(wp, NULL);
     }
     wp->color_B4     = 0x808080;
-    wp->data_10      = D_8010DC08;
+    wp->data_10      = st0d_sign_box;
     wp->timer_C      = 0;
     wp->value_E      = 1;
     bob[0]           = 0;

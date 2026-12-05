@@ -387,7 +387,7 @@ void st03_em25_01_init(ST03_ACTOR *wp)
     wp->rotation.z        = 0;
     wp->velocity.words[0] = 0;
     wp->velocity.words[1] = 0;
-    wp->data_10           = D_80117134;
+    wp->data_10           = st03_em25_01_box;
     if (wp->variant_3 == 0)
     {
         wp->routine_0 = 1;

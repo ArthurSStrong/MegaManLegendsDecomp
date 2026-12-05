@@ -684,23 +684,23 @@ extern uint8 D_80124824[];
 extern STAGE_SCRIPT_ENTRY D_801248E4[];
 extern STAGE_ROOM2_FUNC D_80124934[];
 extern uint8 D_80125158[];
-extern uint8 D_8012518C[];
-extern uint8 D_801251C0[];
-extern uint8 D_801251E4[];
-extern uint8 D_801251F8[];
+extern uint8 st06_em14_00_box[];
+extern uint8 st06_em14_01_box[];
+extern uint8 st06_em14_02_box[];
+extern uint8 st06_em14_0b_box[];
 extern uint8 D_80125240[];
 extern uint8 D_8012526C[];
 extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
 extern uint8 D_80125384[];
-extern uint8 D_80125390[];
+extern uint8 st06_em24_03_box[];
 // Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
 extern STCOM_SVECTOR D_8012539C[];
 extern STCOM_SVECTOR D_801253AC;
 extern uint32 D_801253B4[]; // squared arrival distances by value_D
 extern uint8 D_801253C4[];
-extern uint8 D_801253F8[];
-extern uint8 D_8012540C[];
-extern uint8 D_80125440[];
+extern uint8 st06_em25_04_box[];
+extern uint8 st06_em25_0b_box[];
+extern uint8 st06_em26_04_box[];
 extern uint8 D_80125458[];
 extern uint8 D_80125470[];
 // An animation and its argument for EM_Char_Set, by routine (func_80114798).

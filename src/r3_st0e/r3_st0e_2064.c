@@ -28,10 +28,10 @@ void st0e_em35_01_init(ST0E_ACTOR *wp)
     wp->value_6E       = life;
     wp->scale.v.pad    = 0x4210;
     wp->value_74       = 1;
-    wp->data_78        = D_801102C8;
+    wp->data_78        = st0e_em35_01_box;
     wp->value_B0       = life;
     wp->value_B2       = life;
-    wp->data_10        = D_801102C8;
+    wp->data_10        = st0e_em35_01_box;
     wp->anim_AC        = 0;
     EM_Char_Set(wp, 0, 0);
     wp->velocity.v.y = 0;
@@ -101,7 +101,7 @@ void st0e_em35_01_main(ST0E_ACTOR *wp)
     EM_Char_Move(wp);
     wp->data_78 = D_801102D4;
     Scr_event_check(wp);
-    wp->data_78 = D_801102C8;
+    wp->data_78 = st0e_em35_01_box;
     Solid_set(wp, 1, 0, 0);
     if (wp->routine_1 != 0)
     {

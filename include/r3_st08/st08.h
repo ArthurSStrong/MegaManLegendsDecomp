@@ -119,7 +119,7 @@ extern uint8 D_80113128[];
 extern uint8 D_80113190[];
 extern uint8 D_801131B8[];
 extern uint8 D_801132EC[];
-extern uint8 D_80113B24[];
+extern uint8 st08_em4a_01_box[];
 extern uint8 D_80113FEC[];
 extern uint8 D_801140D0[][0xC];
 extern uint8 D_801143A8[];

@@ -90,7 +90,7 @@ extern uint8
 void Sce_slot_open_list(void *entry);
 void Sce_slot_close(sint32 arg);
 uint8 st1c_exhibit_level(void);
-extern uint8 D_80104460[];
+extern uint8 st1c_curator_box[];
 void st1c_curator_init(ST1C_OBJ *wp);
 uint8 st1c_donation_find(void);
 void st1c_curator_wait(ST1C_OBJ *wp);

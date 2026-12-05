@@ -180,8 +180,8 @@ extern uint8 D_8010AC64[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8010AF44[];
 extern uint8 D_8010C98C[];
 extern uint8 st04_talker_box[];
-extern uint8 D_8010C9D0[];
-extern uint8 D_8010CA70[];
+extern uint8 st04_em0d_02_box[];
+extern uint8 st04_em13_02_box[];
 extern uint8 D_8010CA9C[][3]; // by ctl2.value_1C: three weights (st04_em13_02_pick_move)
 extern uint8 D_80111D2C[];    // scene command (Sce_slot_open)
 

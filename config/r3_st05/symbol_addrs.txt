@@ -669,3 +669,6 @@ st05_shl_kind_tbl = 0x8012DB2C;
 st05_w48_kind_tbl = 0x8012DBEC;
 st05_eve_kind_tbl = 0x8012DC1C;
 st05_w50_kind_tbl = 0x8012DC30;
+st05_em26_03_box = 0x80131824;
+st05_em2a_box = 0x801318C0;
+st05_w5a4_09_05_box = 0x80131B04;

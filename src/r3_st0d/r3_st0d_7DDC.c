@@ -50,7 +50,7 @@ void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk)
     wp->value_78         = 0;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    wp->data_10          = D_8010E41C;
+    wp->data_10          = st0d_villager_box;
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;

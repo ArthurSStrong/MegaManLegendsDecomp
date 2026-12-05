@@ -33,7 +33,7 @@ void st14_shl23_init(ST14_PROP *wp)
     wp->model.color_B4 = 0x808080;
     Model_work_init(wp, &wp->variant_3);
     wp->data_78 = NULL;
-    wp->data_10 = D_80115EB4;
+    wp->data_10 = st14_shl23_box;
     wp->routine_0++;
 }
 

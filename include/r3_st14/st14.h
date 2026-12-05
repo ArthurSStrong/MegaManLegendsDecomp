@@ -476,7 +476,7 @@ extern sint16 D_80115E04[];
 extern sint16 D_80115E0E;
 extern sint16 D_80115E20[];
 extern uint16 D_80115E28[];
-extern sint16 D_80115EB4[];
+extern sint16 st14_shl23_box[];
 extern ST14_PROP_FUNC st14_shl23_tbl[];
 extern sint16 D_80115ECC[];
 extern ST14_TEST_FUNC st14_eve17_box_test_tbl[];

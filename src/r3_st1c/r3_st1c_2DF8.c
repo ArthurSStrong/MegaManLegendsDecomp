@@ -40,7 +40,7 @@ void st1c_curator_init(ST1C_OBJ *wp)
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
     EM_Char_Set(wp, 0, 0);
     wp->data_78 = NULL;
-    wp->data_10 = D_80104460;
+    wp->data_10 = st1c_curator_box;
     wp->routine_0++;
 }
 

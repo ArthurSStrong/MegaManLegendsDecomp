@@ -92,7 +92,7 @@ extern uint8 D_801058E0[];
 extern uint8 D_801058E8[];
 extern uint8 D_801058F0[];
 extern uint8 D_801058F8[];
-extern uint8 D_801060F8[];
+extern uint8 st0f_em13_03_box[];
 extern uint8 D_80106104[];
 extern uint8 D_80106118[];
 extern uint8 D_80106138[];

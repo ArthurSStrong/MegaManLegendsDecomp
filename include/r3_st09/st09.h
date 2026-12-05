@@ -1005,7 +1005,7 @@ sint32 st09_pouncer_damage(ST09_ACTOR *wp);
 extern ST09_ACTOR_FUNC st09_pouncer_action_tbl[];
 extern ST09_ACTOR_FUNC st09_em13_01_action_tbl[];
 extern uint8 D_8011DF4C[];
-extern uint8 D_8011DF58[];
+extern uint8 st09_em13_01_box[];
 void st09_em13_01_action_1(ST09_ACTOR *wp);
 sint32 st09_pouncer_pick_move(ST09_ACTOR *wp);
 

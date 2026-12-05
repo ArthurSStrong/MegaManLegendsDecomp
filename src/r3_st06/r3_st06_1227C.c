@@ -342,7 +342,7 @@ void st06_em25_04_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_10               = D_801253F8;
+    wp->data_10               = st06_em25_04_box;
     wp->scale.words[0]        = 0x2000200;
     wp->scale.words[1]        = 0x200;
     wp->rotation.x            = 0;
@@ -422,7 +422,7 @@ void st06_em25_04_variant_1_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_10               = D_801253F8;
+    wp->data_10               = st06_em25_04_box;
     wp->scale.words[0]        = 0x2000200;
     wp->scale.words[1]        = 0x200;
     wp->rotation.x            = 0;
@@ -593,7 +593,7 @@ void st06_em25_0b_model_init(ST06_ACTOR *wp)
     wp->value_78         = 0;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    wp->data_10          = D_8012540C;
+    wp->data_10          = st06_em25_0b_box;
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
@@ -664,7 +664,7 @@ void st06_em26_04_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_10               = D_80125440;
+    wp->data_10               = st06_em26_04_box;
     wp->scale.words[0]        = 0x1D701D7;
     wp->scale.words[1]        = 0x1D7;
     wp->rotation.x            = 0;
@@ -744,7 +744,7 @@ void st06_em26_04_variant_1_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_10               = D_80125440;
+    wp->data_10               = st06_em26_04_box;
     wp->scale.words[0]        = 0x1D701D7;
     wp->scale.words[1]        = 0x1D7;
     wp->rotation.x            = 0;

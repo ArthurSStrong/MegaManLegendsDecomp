@@ -43,7 +43,7 @@ void st08_em4a_01_init(ST08_ACTOR *wp)
     wp->hold_359                                     = D_80113B1C[wp->index_35A].hold;
     EM_Char_Set(wp, wp->anim_358, 0);
     wp->data_78                 = NULL;
-    wp->data_10                 = D_80113B24;
+    wp->data_10                 = st08_em4a_01_box;
     *(sint32 *)&wp->hit.flags_0 = 0;
     wp->routine_0++;
 }

@@ -263,3 +263,5 @@ st0d_w48_kind_tbl = 0x8010BEC4;
 st0d_eve_kind_tbl = 0x8010BF1C;
 st0d_w50_kind_tbl = 0x8010BF30;
 st0d_w5a4_0e_run = 0x8010390C; // type:func
+st0d_sign_box = 0x8010DC08;
+st0d_villager_box = 0x8010E41C;

@@ -44,7 +44,7 @@ void st03_shl15_init(STAGE_PROP *wp)
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->value_6E              = 0x400;
     wp->data_78               = D_80117424;
-    wp->data_10               = D_80117430;
+    wp->data_10               = st03_shl15_box;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;

@@ -1199,7 +1199,7 @@ void st09_em13_01_init(ST09_ACTOR *wp)
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
     wp->data_78               = D_8011DF4C;
-    wp->data_10               = D_8011DF58;
+    wp->data_10               = st09_em13_01_box;
     wp->velocity.v.x          = 0;
     wp->velocity.v.y          = 0;
     wp->velocity.v.z          = 0;
