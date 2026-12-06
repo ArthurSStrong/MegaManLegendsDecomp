@@ -764,10 +764,10 @@ typedef struct
 extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
 extern uint8 D_80131F45[];
 extern uint16 D_80131F54[];
-extern uint8 D_80131F74[];
+extern uint8 st1a_shooter_box[];
 extern STCOM_SVECTOR D_80132130[]; // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
 extern sint8 *D_80132164[];
-extern uint8 D_80132AE0[];
+extern uint8 st1a_spark_thrower_box[];
 extern uint8 D_80132EBC[];
 extern uint8 D_80132EC4[];
 extern uint8 D_80132ECC[];
@@ -778,20 +778,20 @@ extern uint8 D_80132F20[];
 extern uint8 D_80132F3C[];
 extern uint8 D_80132F58[];
 extern uint8 D_801330D0[];
-extern uint8 D_801330E4[];
+extern uint8 st1a_shl32_box[];
 extern uint16 st1a_shl32_speed_tbl[];
 extern sint16 D_801330F4[];
 extern uint16 st1a_shl32_accel_tbl[];
 extern sint16 st1a_shl32_max_speed_tbl[];
 extern uint8 D_80133108[];
-extern uint8 D_8013311C[];
+extern uint8 st1a_shl33_box[];
 extern uint16 D_80133128;
 extern sint16 D_8013312C;
 // An array view of D_8013312C: its load stays after struct stores (st1a_shl33_charge).
 extern sint16 D_8013312C_A[] __asm__("D_8013312C");
 extern sint16 D_80133130;
 extern sint16 D_80133160[];
-extern uint8 D_8013318C[];
+extern uint8 st1a_shl34_box[];
 extern STCOM_FIXED_VECTOR D_80133198;
 extern uint16 D_80133264[];
 extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]

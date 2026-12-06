@@ -98,7 +98,7 @@ void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->value_18            = 0;
     Search_Player_Init(ctl->track_24, Work_5A4_param_tbl[wp->kind_2][wp->variant_3].value_F, -0x60);
     life                 = Work_5A4_param_tbl[wp->kind_2][wp->variant_3].life_8 << 5;
-    wp->data_78          = D_8011E1A4;
+    wp->data_78          = st09_puncher_box;
     wp->data_10          = NULL;
     wp->life_6E          = life;
     wp->life_max_B0      = life;

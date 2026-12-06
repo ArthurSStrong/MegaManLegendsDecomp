@@ -125,7 +125,7 @@ void st05_em00_05_init(ST05_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->data_78               = D_80130B18;
+    wp->data_78               = st05_em00_05_box;
     wp->data_10               = NULL;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
@@ -317,7 +317,7 @@ void st05_em00_06_init(ST05_GUARD *wp)
     wp->ctl.sparks_34            = 0;
     Search_Player_Init(wp->ctl.track_24, 0, -0x60);
     life         = Em_param_tbl[wp->kind_2]->life_18;
-    wp->data_78  = D_80130B60;
+    wp->data_78  = st05_em00_06_box;
     wp->value_6E = life;
     wp->value_B0 = life;
     wp->value_B2 = life;

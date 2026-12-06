@@ -291,7 +291,7 @@ void st13_spark_thrower_init(ST13_STCOM27_WORK *wp)
     wp->flags_0 |= 2;
     Model_work_init(wp, &wp->variant_3);
     Search_Player_Init(wp->ctl.track_0, 7, -0x60);
-    wp->data_78 = D_8011750C;
+    wp->data_78 = st13_spark_thrower_box;
     wp->life_6E = wp->life_max_B0 = Work_5A4_param_tbl[wp->kind_2]->life_8 << 4;
     wp->damage_B2                 = 0;
     wp->jump_74                   = 0;

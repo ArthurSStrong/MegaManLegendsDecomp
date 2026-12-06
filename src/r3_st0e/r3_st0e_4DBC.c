@@ -20,7 +20,7 @@ void st0e_em3e_init(ST0E_ACTOR *wp)
     wp->value_4C = wp->value_4E = wp->value_50 = 0;
     Model_work_init(wp, NULL);
     Search_Player_Init(&wp->ctl, 9, -0x60);
-    wp->data_78          = D_801103A4;
+    wp->data_78          = st0e_em3e_box;
     wp->value_6E = wp->value_B0 = Em_param_tbl[wp->kind_2]->life_8 * 16;
     wp->position.y       = -0x200;
     wp->value_74         = 1;

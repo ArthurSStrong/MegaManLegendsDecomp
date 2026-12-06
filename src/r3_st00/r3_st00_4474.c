@@ -159,7 +159,7 @@ void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp)
     wp->ctl.timer_34 = wp->position.pad;
     wp->position.pad = 0;
     life             = Em_param_tbl[wp->kind_2]->life_8;
-    wp->data_78      = D_8011BF50;
+    wp->data_78      = st00_pouncer_box;
     wp->data_10      = NULL;
     wp->life_6E      = life;
     wp->life_max_B0  = life;

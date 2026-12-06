@@ -47,7 +47,7 @@ void st04_shl2c_init(ST04_ROCK *wp)
     wp->color_B4            = 0x808080;
     wp->position_fixed_prev = wp->position_fixed;
     wp->position_prev       = wp->position;
-    wp->data_78             = D_8010CBA4;
+    wp->data_78             = st04_shl2c_box;
     Scr_collision_check(wp);
     wp->value_74 = 0;
     wp->routine_0++;

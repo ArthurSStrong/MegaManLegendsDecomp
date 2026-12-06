@@ -592,7 +592,7 @@ void st06_w5a4_0d_01_init(ST06_CRAB *wp)
     wp->body.value_88         = 0;
     wp->body.area_8C          = Scr_cell_get(&D_801258B8);
     life                      = Work_5A4_param_tbl[wp->kind_2]->life_8 << 5;
-    wp->data_78               = D_801258AC;
+    wp->data_78               = st06_w5a4_0d_01_box;
     wp->routine_0             = 1;
     wp->value_10              = 0;
     wp->routine_1             = 6;

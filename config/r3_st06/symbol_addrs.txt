@@ -616,3 +616,7 @@ st06_room_exit_tbl = 0x80122208;
 st06_room_fog_tbl = 0x80122220;
 st06_exit_lock_ids = 0x801226A4;
 st06_exit_lock_tbl = 0x801226AC;
+st06_em20_box = 0x80125240;
+st06_em23_box = 0x8012526C;
+st06_w5a4_0d_01_box = 0x801258AC;
+st06_boat_box = 0x8012B7D8;

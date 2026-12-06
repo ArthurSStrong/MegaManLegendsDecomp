@@ -356,7 +356,7 @@ void func_8010188C(STAGE_ROOM *wp);
 extern ST04_ACTOR_FUNC st04_em13_02_action_tbl[];
 
 extern ST04_ROCK_FUNC st04_shl2c_tbl[];
-extern uint8 D_8010CBA4[];
+extern uint8 st04_shl2c_box[];
 void st04_shl2c_init(ST04_ROCK *wp);
 void st04_shl2c_main(ST04_ROCK *wp);
 sint32 st04_shl2c_bounce(ST04_ROCK *wp);
@@ -529,7 +529,7 @@ typedef struct
 } ST04_KIND;
 
 extern ST04_KIND **Em_param_tbl;
-extern uint8 D_8010CA64[];
+extern uint8 st04_em13_02_box2[];
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
 extern ST04_ACTOR_FUNC st04_talker_action_tbl[];

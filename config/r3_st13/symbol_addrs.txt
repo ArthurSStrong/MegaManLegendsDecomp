@@ -560,3 +560,5 @@ st13_room_fog_tbl = 0x80116FB0;
 st13_exit_lock_ids = 0x80117490;
 st13_exit_lock_tbl = 0x80117498;
 st13_event_script = 0x801186F4;
+st13_spark_thrower_box = 0x8011750C;
+st13_bomb_thrower_box = 0x8011860C;

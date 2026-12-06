@@ -82,7 +82,7 @@ void st09_em04_init(STAGE_STCOM15_WORK_348 *wp)
     *(uint32 *)&wp->ctl.value_8  = 0;
     Search_Player_Init(wp->ctl.track_24, Em_param_tbl[wp->kind_2]->value_F, -0x60);
     life                      = Em_param_tbl[wp->kind_2]->life_8;
-    wp->data_78               = D_8011DEE4;
+    wp->data_78               = st09_em04_box;
     wp->data_10               = NULL;
     wp->life_6E               = life;
     wp->life_max_B0           = life;
@@ -937,7 +937,7 @@ void st09_gunner_base_init(ST09_VIEW_B *wp)
     ext->value_18            = 0;
     ext->u_24.w[1]           = 0;
     life                     = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78              = D_8011DF24;
+    wp->data_78              = st09_gunner_base_box;
     wp->value_6E             = life;
     wp->value_B0             = life;
     wp->value_B2             = life;
@@ -1198,7 +1198,7 @@ void st09_em13_01_init(ST09_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->data_78               = D_8011DF4C;
+    wp->data_78               = st09_em13_01_box2;
     wp->data_10               = st09_em13_01_box;
     wp->velocity.v.x          = 0;
     wp->velocity.v.y          = 0;
@@ -1509,7 +1509,7 @@ void st09_pouncer_init(STAGE_STCOM15_WORK_348 *wp)
     wp->ctl.timer_34 = wp->position.pad;
     wp->position.pad = 0;
     life             = Em_param_tbl[wp->kind_2]->life_8;
-    wp->data_78      = D_8011DFAC;
+    wp->data_78      = st09_pouncer_box;
     wp->data_10      = NULL;
     wp->life_6E      = life;
     wp->life_max_B0  = life;

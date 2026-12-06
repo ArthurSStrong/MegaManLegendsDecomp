@@ -354,3 +354,5 @@ st0e_em35_01_box = 0x801102C8;
 st0e_room_spawn_tbl = 0x8010FC8C;
 st0e_room_exit_tbl = 0x8010FE18;
 st0e_room_fog_tbl = 0x8010FE24;
+st0e_em3e_box = 0x801103A4;
+st0e_em35_01_box2 = 0x801102D4;

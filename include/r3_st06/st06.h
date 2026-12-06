@@ -688,8 +688,8 @@ extern uint8 st06_em14_00_box[];
 extern uint8 st06_em14_01_box[];
 extern uint8 st06_em14_02_box[];
 extern uint8 st06_em14_0b_box[];
-extern uint8 D_80125240[];
-extern uint8 D_8012526C[];
+extern uint8 st06_em20_box[];
+extern uint8 st06_em23_box[];
 extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
 extern uint8 D_80125384[];
 extern uint8 st06_em24_03_box[];
@@ -722,7 +722,7 @@ typedef struct
 } ST06_CUE;
 
 extern ST06_CUE D_801254C8[];
-extern uint8 D_801258AC[];
+extern uint8 st06_w5a4_0d_01_box[];
 extern STCOM_SVECTOR D_801258B8; // the point the crab family heads for (st06_w5a4_0d_01_action_6)
 extern sint16 D_801258C0;
 extern sint16 D_801258C2;
@@ -745,7 +745,7 @@ typedef struct
 extern ST06_CRAB_START st06_crab_open_tbl[]; // the crabs' first spawn (st06_crab_mgr_open)
 extern ST06_CRAB_START st06_crab_start_tbl[];
 extern STCOM_SVECTOR D_80125A80[];
-extern uint8 D_8012B7D8[];
+extern uint8 st06_boat_box[];
 extern uint16 st06_boat_sway_tbl[];
 extern STCOM_FIXED_VECTOR D_8012B838; // the scale
 // A leg of st06_shl29_move's route: where it ends along the heading, then the turn per frame

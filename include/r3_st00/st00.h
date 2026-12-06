@@ -739,10 +739,10 @@ extern STAGE_ROOM2_FUNC D_8011BA4C[];
 extern STAGE_SCRIPT_ENTRY D_8011BB14[];
 extern uint8 D_8011BB3C[];
 extern STAGE_ROOM2_FUNC D_8011BE44[];
-extern uint8 D_8011BF50[];
+extern uint8 st00_pouncer_box[];
 extern uint8 st00_pouncer_move_rate_tbl[];
 extern uint8 D_8011C014[];
-extern uint8 D_8011C0A4[];
+extern uint8 st00_puncher_box[];
 extern sint16 D_8011C0B6;
 extern sint16 D_8011C0B8;
 extern sint16 D_8011C0BA;
@@ -773,7 +773,7 @@ extern sint16 D_8011C14A;
 extern uint16 D_8011C15C[];
 extern sint16 D_8011C168[]; // forward steps (st00_puncher_slam)
 extern sint16 D_8011C170[]; // forward steps (st00_puncher_route_slam)
-extern uint8 D_8011C1B4[];
+extern uint8 st00_bomb_thrower_box[];
 extern sint16 D_8011C1C0;
 extern sint16 D_8011C1C2;
 extern sint16 D_8011C1C4;

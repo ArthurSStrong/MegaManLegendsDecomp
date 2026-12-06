@@ -103,7 +103,7 @@ void st1a_shooter_init(ST1A_VIEW_H *wp)
     wp->u_74.b[0]                              = 0;
     wp->u_15C.h[1]                             = 0x4210;
     wp->value_AC                               = 0;
-    wp->data_78                                = D_80131F74;
+    wp->data_78                                = st1a_shooter_box;
     wp->u_44.h[0]                              = 0x140;
     wp->value_AD                               = 0;
     EM_Char_Set(wp, wp->value_AC, 0);
@@ -3451,7 +3451,7 @@ void st1a_spark_thrower_init(ST1A_STCOM27_WORK_C *wp)
     wp->flags_0 |= 2;
     Model_work_init(wp, &wp->variant_3);
     Search_Player_Init(wp->ctl.track_0, 7, -0x60);
-    wp->data_78 = D_80132AE0;
+    wp->data_78 = st1a_spark_thrower_box;
     wp->life_6E = wp->life_max_B0 = Work_5A4_param_tbl[wp->kind_2]->life_8 << 4;
     wp->damage_B2                 = 0;
     wp->jump_74                   = 0;

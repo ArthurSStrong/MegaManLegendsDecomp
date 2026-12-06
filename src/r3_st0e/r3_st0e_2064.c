@@ -99,7 +99,7 @@ void st0e_em35_01_main(ST0E_ACTOR *wp)
         }
     }
     EM_Char_Move(wp);
-    wp->data_78 = D_801102D4;
+    wp->data_78 = st0e_em35_01_box2;
     Scr_event_check(wp);
     wp->data_78 = st0e_em35_01_box;
     Solid_set(wp, 1, 0, 0);

@@ -375,3 +375,4 @@ st0a_room_exit_tbl = 0x80114A14;
 st0a_room_fog_tbl = 0x80114A18;
 st0a_exit_lock_ids = 0x80114EE8;
 st0a_exit_lock_tbl = 0x80114EF0;
+st0a_em00_06_box = 0x80115988;

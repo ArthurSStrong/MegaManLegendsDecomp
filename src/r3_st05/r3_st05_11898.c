@@ -129,7 +129,7 @@ void st05_em1a_init(ST05_WAGON *wp)
     wp->value_6E           = 0;
     wp->value_B0           = 0;
     wp->value_B2           = 0;
-    wp->data_78            = D_801313BC;
+    wp->data_78            = st05_em1a_box;
     wp->value_10           = 0;
     wp->position.y         = Scr_height_check(wp);
     wp->position_fixed.v.y = wp->position.y << 16;

@@ -630,7 +630,7 @@ void st04_em13_02_init(ST04_GUARD *wp)
     wp->value_384    = 0;
     wp->value_386    = 0;
     life             = Em_param_tbl[wp->kind_2]->life_8;
-    wp->data_78      = D_8010CA64;
+    wp->data_78      = st04_em13_02_box2;
     wp->data_10      = st04_em13_02_box;
     wp->life_6E      = life;
     wp->life_max_B0  = life;

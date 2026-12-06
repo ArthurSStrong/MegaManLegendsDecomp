@@ -104,7 +104,7 @@ void st00_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->value_18            = 0;
     Search_Player_Init(ctl->track_24, Work_5A4_param_tbl[wp->kind_2][wp->variant_3].value_F, -0x60);
     life                 = Work_5A4_param_tbl[wp->kind_2][wp->variant_3].life_8 << 5;
-    wp->data_78          = D_8011C0A4;
+    wp->data_78          = st00_puncher_box;
     wp->data_10          = NULL;
     wp->life_6E          = life;
     wp->life_max_B0      = life;
@@ -1546,7 +1546,7 @@ void st00_bomb_thrower_init(STAGE_STCOM15_WORK_4E0 *wp)
     *(uint32 *)&wp->ctl.timer_38 = 0;
     wp->ctl.u_3C.flag            = wp->position.pad;
     life                         = Work_5A4_param_tbl[wp->kind_2][wp->param_D].life_8 << 4;
-    wp->data_78                  = D_8011C1B4;
+    wp->data_78                  = st00_bomb_thrower_box;
     wp->data_10                  = NULL;
     wp->life_6E                  = life;
     wp->life_max_B0              = life;

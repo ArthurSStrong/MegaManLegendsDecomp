@@ -601,7 +601,7 @@ void st0b_torpedo_init(ST0B_TRAIL5 *wp)
 {
     STCOM_FIXED_VECTOR unused;
 
-    wp->data_78             = D_8011BC40;
+    wp->data_78             = st0b_torpedo_box;
     wp->sprite.mode_0       = 0x3DC8002A;
     wp->sprite.color_4.word = 0x2E808080;
     wp->flags_0 |= 2;

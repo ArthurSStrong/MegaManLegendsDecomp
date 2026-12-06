@@ -716,7 +716,7 @@ void st0a_em00_06_init(ST0A_EN *wp)
     wp->ctl.held_3C  = NULL;
     wp->ctl.owner_40 = Obj_id_work(wp->byte_C);
     life             = Em_param_tbl[wp->kind_2]->life_28;
-    wp->data_78      = D_80115988;
+    wp->data_78      = st0a_em00_06_box;
     wp->routine_0    = 1;
     wp->data_10      = NULL;
     wp->routine_1    = 2;

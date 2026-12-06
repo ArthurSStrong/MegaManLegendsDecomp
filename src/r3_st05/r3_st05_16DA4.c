@@ -208,7 +208,7 @@ void st05_em28_01_init(ST05_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->data_78               = D_8013184C;
+    wp->data_78               = st05_em28_01_box;
     wp->data_10               = NULL;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
@@ -387,7 +387,7 @@ void st05_em2a_init(ST05_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_78          = D_801318CC;
+    wp->data_78          = st05_em2a_box2;
     wp->data_10          = st05_em2a_box;
     wp->position.y       = Scr_height_check(wp);
     wp->scale.words[0]   = 0x02000200;
@@ -1056,7 +1056,7 @@ void st05_plane_init(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
     wp->turn_64.w        = 0;
     wp->anim_AC          = 0;
     life                 = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->data_78          = D_80131920;
+    wp->data_78          = st05_plane_box;
     wp->routine_0        = 1;
     wp->routine_1        = 0;
     wp->routine_2        = 0;
@@ -1488,7 +1488,7 @@ void st05_plane_height(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
     ofs.x += wp->position_fixed.x;
     ofs.z += wp->position_fixed.z;
     Obj_pos_adj_round(&ofs, &pos);
-    if (Scr_height_calc(&pos, D_80131920, 0, 0xFFFF) >= -0x27F)
+    if (Scr_height_calc(&pos, st05_plane_box, 0, 0xFFFF) >= -0x27F)
     {
         floor = -0x340;
     }
@@ -1710,7 +1710,7 @@ void st05_plane_crash(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
             if (st05_plane_out_of_area(pos.x, pos.z, ((wp->rotation.y + 0x200) & 0xFFF) / 0x400) ==
                 0)
             {
-                if (Scr_height_calc(&pos, D_80131920, 0, 0xFFFF) >= -0x27F)
+                if (Scr_height_calc(&pos, st05_plane_box, 0, 0xFFFF) >= -0x27F)
                 {
                     ctl->count_A = 0;
                     ctl->flags_0 |= 0x400;

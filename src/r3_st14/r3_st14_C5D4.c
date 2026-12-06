@@ -50,7 +50,7 @@ void st14_em4b_init(ST14_ACTOR *wp)
     wp->ctl.u_28.w[1] = 0;
     wp->ctl.value_3E  = 0;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->data_78                                      = D_80115C4C;
+    wp->data_78                                      = st14_em4b_box;
     wp->routine_0                                    = 1;
     wp->routine_1                                    = 1;
     *(uint16 *)&wp->routine_2                        = 0;
@@ -1222,7 +1222,7 @@ void st14_w5a4_17_init(ST14_VILLAGER *wp)
     Model_work_init(wp, NULL);
     ext = &wp->ext;
     func_8005D4D4();
-    wp->data_78 = D_80115DBC;
+    wp->data_78 = st14_w5a4_17_box;
     wp->life_6E = wp->life_max_B0 = Work_5A4_param_tbl[wp->kind_2]->life_8 * 16;
     wp->value_B2                  = 0;
     wp->value_74                  = 0;

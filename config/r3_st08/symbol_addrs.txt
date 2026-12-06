@@ -390,3 +390,4 @@ st08_room_exit_tbl = 0x801127DC;
 st08_room_fog_tbl = 0x801127F4;
 st08_exit_lock_ids = 0x80113128;
 st08_exit_lock_tbl = 0x80113130;
+st08_shl2f_box = 0x80113FEC;

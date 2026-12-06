@@ -576,13 +576,13 @@ extern uint8 D_801171E0[][8];
 extern sint32 D_80117220[];
 extern uint8 D_801174F8[];
 extern uint8 D_801174FC[];
-extern uint8 D_8011750C[];
+extern uint8 st13_spark_thrower_box[];
 extern STAGE_SLOT_FUNC st13_spark_thrower_action_tbl[];
 extern ST13_UV st13_spark_uv_tbl[]; // a spark's texture u, v by frame
 extern uint8 D_80117654[];
 extern STAGE_STCOM15_FUNC_4E0 st13_bomb_thrower_tbl[];
 extern STAGE_SLOT_FUNC st13_bomb_thrower_action_tbl[];
-extern uint8 D_8011860C[];
+extern uint8 st13_bomb_thrower_box[];
 extern sint16 D_80118618;
 extern sint16 D_8011861A;
 extern sint16 D_8011861C;

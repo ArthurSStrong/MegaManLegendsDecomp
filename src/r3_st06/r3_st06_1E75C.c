@@ -31,7 +31,7 @@ void st06_boat_wait(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->position_AC = wp->position;
             Model_work_init(wp, NULL);
             wp->color_B4     = 0x808080;
-            wp->data_78      = D_8012B7D8;
+            wp->data_78      = st06_boat_box;
             wp->sway_D       = 0;
             wp->timer_C      = 0;
             ctl->flags_0     = 1;

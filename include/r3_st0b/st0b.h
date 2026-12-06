@@ -591,7 +591,7 @@ extern uint8 st0b_sign_box[];
 extern sint32 st0b_sign_msg_tbl[];
 extern sint32 st0b_sign_flag_on_tbl[];
 extern sint32 st0b_sign_flag_tbl[];
-extern uint8 D_8011BC40[];     // ST0B_TRAIL5 data_78
+extern uint8 st0b_torpedo_box[];     // ST0B_TRAIL5 data_78
 extern sint16 D_8011BCD0[][4]; // ST0B_SPLASH sizes by variant and value_C
 extern sint16 D_8011BCE8[][4]; // and their growth
 extern sint16 D_8011BD00[];    // variant 0's second size by value_C

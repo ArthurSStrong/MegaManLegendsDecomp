@@ -312,3 +312,5 @@ st04_room_exit_tbl = 0x8010AC4C;
 st04_room_fog_tbl = 0x8010AC64;
 st04_exit_lock_ids = 0x8010AF44;
 st04_exit_lock_tbl = 0x8010AF4C;
+st04_shl2c_box = 0x8010CBA4;
+st04_em13_02_box2 = 0x8010CA64;

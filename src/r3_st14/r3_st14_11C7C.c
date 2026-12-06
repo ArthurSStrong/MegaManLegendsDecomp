@@ -99,7 +99,7 @@ void st14_shl28_init(ST14_PROP *wp)
     STCOM_SVECTOR rot;
     STCOM_FIXED_VECTOR scale;
 
-    wp->data_78 = D_80115ECC;
+    wp->data_78 = st14_shl28_box;
     wp->hit_BC  = 0;
     wp->hit_C0  = 0;
     wp->hit_C4  = 0;

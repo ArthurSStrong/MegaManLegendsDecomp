@@ -701,7 +701,7 @@ extern sint8 D_80117200[];
 extern ST03_PATH D_80117204[];
 extern STAGE_SLOT_FUNC st03_shl15_tbl[];
 extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
-extern uint8 D_80117424[];
+extern uint8 st03_shl15_box2[];
 extern uint8 st03_shl15_box[];
 extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (func_80101918)
 extern sint16 D_8011CA84;

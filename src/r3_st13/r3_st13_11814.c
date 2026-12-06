@@ -64,7 +64,7 @@ void st13_bomb_thrower_init(STAGE_STCOM15_WORK_4E0 *wp)
     wp->ctl.u_3C.flag            = wp->position.pad;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E =
         Work_5A4_param_tbl[wp->kind_2][wp->param_D].life_8 << 4;
-    wp->data_78 = D_8011860C;
+    wp->data_78 = st13_bomb_thrower_box;
     wp->data_10 = NULL;
     if (!(wp->variant_3 & 0x7F))
     {

@@ -161,7 +161,7 @@ void st1d_gunner_base_init(ST1D_VIEW *wp)
     ext->value_18            = 0;
     ext->u_24.w[1]           = 0;
     life                     = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78              = D_80114C94;
+    wp->data_78              = st1d_gunner_base_box;
     wp->value_6E             = life;
     wp->value_B0             = life;
     wp->value_B2             = life;

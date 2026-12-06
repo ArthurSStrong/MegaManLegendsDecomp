@@ -1632,7 +1632,7 @@ void st1d_gunner_init(ST1D_VIEW *wp)
     wp->ext.u_44.fx[0]        = (STAGE_FX *)Obj_id_work(wp->ext.obj_40->u_C.b.byte_D);
     wp->ext.u_44.fx[1]        = (STAGE_FX *)Obj_id_work(wp->ext.obj_40->u_E.b.byte_E);
     life                      = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78               = D_80114BEC;
+    wp->data_78               = st1d_gunner_box;
     wp->value_10              = 0;
     wp->routine_0             = 1;
     wp->routine_1             = 0;

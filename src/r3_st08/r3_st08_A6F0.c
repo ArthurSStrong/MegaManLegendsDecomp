@@ -46,7 +46,7 @@ void st08_shl2f_init(ST08_10C *wp)
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
     wp->value_6E = 0x400;
-    wp->data_78  = D_80113FEC;
+    wp->data_78  = st08_shl2f_box;
     wp->data_10  = NULL;
     wp->color_B4 = 0x808080;
     wp->routine_0++;

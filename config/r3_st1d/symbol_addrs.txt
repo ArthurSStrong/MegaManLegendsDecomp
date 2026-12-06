@@ -350,3 +350,7 @@ st1d_room_layer_tbl = 0x80114474;
 st1d_room_spawn_tbl = 0x80114798;
 st1d_room_exit_tbl = 0x80114858;
 st1d_room_fog_tbl = 0x80114870;
+st1d_gunner_box = 0x80114BEC;
+st1d_gunner_base_box = 0x80114C94;
+st1d_shooter_box = 0x80114E20;
+st1d_stcom16_box = 0x80114E38;

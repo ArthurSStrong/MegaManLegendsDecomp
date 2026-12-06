@@ -356,7 +356,7 @@ void st1d_shooter_init(ST1D_VIEW *wp)
     wp->u_74.b[0]                              = 0;
     wp->u_15C.h[1]                             = 0x4210;
     wp->value_AC                               = 0;
-    wp->data_78                                = D_80114E20;
+    wp->data_78                                = st1d_shooter_box;
     wp->u_44.h[0]                              = 0x140;
     wp->value_AD                               = 0;
     EM_Char_Set(wp, wp->value_AC, 0);
@@ -1198,7 +1198,7 @@ void st1d_stcom16_move_init(STCOM16_WORK *wp)
     wp->kind_2              = 0x67;
     wp->scale.words[0]      = 0x1800180;
     wp->scale.words[1]      = 0x180;
-    wp->data_78             = D_80114E38;
+    wp->data_78             = st1d_stcom16_box;
     *(uint32 *)&wp->fade    = 0;
     *(uint32 *)wp->value_70 = 0;
     *(uint32 *)&wp->jump_74 = 0;

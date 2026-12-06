@@ -1200,7 +1200,7 @@ void st06_em20_init(ST06_CRAB *wp)
     {
         wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 * 8;
     }
-    wp->data_78      = D_80125240;
+    wp->data_78      = st06_em20_box;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E;
     if (wp->u_C.b.byte_C & 2)
     {
@@ -2088,7 +2088,7 @@ void st06_em23_init(ST06_CRAB *wp)
     wp->ctl.u_3C.b.rec_0        = D_80125278[wp->variant_3];
     wp->ctl.u_3C.b.flag_6       = wp->ctl.random_6 & 1;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->data_78                                      = D_8012526C;
+    wp->data_78                                      = st06_em23_box;
     if (wp->u_C.b.byte_C & 0x10)
     {
         wp->routine_0 = 3;

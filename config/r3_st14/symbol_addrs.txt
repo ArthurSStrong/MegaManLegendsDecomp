@@ -432,3 +432,6 @@ st14_exit_lock_ids = 0x80114FFC;
 st14_exit_lock_tbl = 0x80115004;
 st14_w5a4_17_atari_joint_tbl = 0x80115DFC;
 st14_w5a4_17_atari_size_tbl = 0x80115E04;
+st14_em4b_box = 0x80115C4C;
+st14_w5a4_17_box = 0x80115DBC;
+st14_shl28_box = 0x80115ECC;

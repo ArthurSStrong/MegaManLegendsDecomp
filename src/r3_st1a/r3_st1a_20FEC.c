@@ -221,7 +221,7 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
 
     if (wp->variant_3 < 2)
     {
-        wp->data_78  = D_801330E4;
+        wp->data_78  = st1a_shl32_box;
         wp->value_BC = 0;
         wp->value_C0 = 0;
         wp->hit_C4   = 0;
@@ -275,7 +275,7 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
         wp->velocity.x          = (wp->velocity.x * D_801330F4[0]) >> 8;
         wp->velocity.y          = 0;
         wp->velocity.z          = (wp->velocity.z * D_801330F4[0]) >> 8;
-        wp->data_78             = D_801330E4;
+        wp->data_78             = st1a_shl32_box;
         wp->accel.x             = 0;
         wp->accel.y             = 0;
         wp->accel.z             = 0;
@@ -538,7 +538,7 @@ void st1a_shl33_init(ST1A_DART *wp)
         wp->value_BC[1] = 0;
         wp->value_BC[2] = 0;
         wp->value_BC[3] = 0;
-        wp->data_78     = D_8013311C;
+        wp->data_78     = st1a_shl33_box;
         wp->flags_0 |= 6;
         wp->dir_CC = wp->velocity;
         Model_work_init(wp, &wp->variant_3);
@@ -917,7 +917,7 @@ void st1a_shl34_init(ST1A_COPY *wp)
     wp->ctl.scale_3C            = 0x1000;
     wp->ctl.scale_40            = 0x1000;
     wp->life_6E                 = 0x400;
-    wp->data_78                 = D_8013318C;
+    wp->data_78                 = st1a_shl34_box;
     wp->routine_0               = 1;
     wp->routine_1               = 0;
     wp->color_B4                = 0x808080;

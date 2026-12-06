@@ -461,3 +461,4 @@ st03_room_exit_tbl = 0x80114B7C;
 st03_room_fog_tbl = 0x80114BA0;
 st03_exit_lock_ids = 0x801152E4;
 st03_exit_lock_tbl = 0x801152EC;
+st03_shl15_box2 = 0x80117424;

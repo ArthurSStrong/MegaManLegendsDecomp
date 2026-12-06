@@ -460,3 +460,6 @@ st00_stcom19_blink_color_tbl = 0x8011C918;
 st00_eve01_set_key_tbl = 0x8011CE7C;
 st00_eve01_uv_scroll_tbl = 0x8011CE88;
 st00_eve01_clut_save = 0x80122640;
+st00_pouncer_box = 0x8011BF50;
+st00_puncher_box = 0x8011C0A4;
+st00_bomb_thrower_box = 0x8011C1B4;

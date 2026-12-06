@@ -868,7 +868,7 @@ extern STAGE_ROOM2_FUNC D_801158BC[];
 extern ST0A_SCENE_HIT_FUNC st0a_em00_02_variant_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_action_tbl[];
-extern sint16 D_80115988[]; // the enemy's hit box
+extern sint16 st0a_em00_06_box[]; // the enemy's hit box
 extern ST0A_SPARK_ARGS D_801161F8[];
 extern ST0A_EM_FUNC st0a_w5a4_01_01_tbl[];
 extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];

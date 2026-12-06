@@ -51,7 +51,7 @@ void st19_twin_gun_init(ST19_OBJ *wp)
     Search_Player_Init(wp->track_300, 0, -0x60);
     wp->value_330   = 0;
     wp->value_332   = 0;
-    wp->data_78     = D_801179CC;
+    wp->data_78     = st19_twin_gun_box;
     wp->u_70.b[3]   = Em_param_tbl[0x41]->value_A;
     wp->u_32C.h[0]  = Em_param_tbl[0x41]->life_C * 16;
     wp->u_32C.h[1]  = Em_param_tbl[0x41]->life_C * 16;
@@ -818,7 +818,7 @@ void st19_boss_init(ST19_OBJ *wp)
     wp->u_64.w[0]      = 0;
     wp->u_70.w[0]      = 0;
     wp->value_74       = 0;
-    wp->data_78        = D_80117ACC;
+    wp->data_78        = st19_boss_box;
     Search_Player_Init(ST19_OBJ_CTL(wp)->track_4C, 0, -0x60);
     ctl           = ST19_OBJ_CTL(wp);
     wp->u_70.b[3] = Em_param_tbl[wp->kind_2]->value_A;
@@ -858,7 +858,7 @@ void st19_boss_init(ST19_OBJ *wp)
         child->position_fixed.v.z = child->position.z << 16;
     }
     wp->u_C.b.byte_C   = child->value_1;
-    wp->data_78        = D_80117ACC;
+    wp->data_78        = st19_boss_box;
     ctl->timer_7C      = 0x14;
     ctl->value_80      = 0xC;
     ctl->value_81      = 8;
@@ -1813,7 +1813,7 @@ void st19_em63_init(ST19_OBJ *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_78          = D_80117EB0;
+    wp->data_78          = st19_em63_box;
     wp->value_10         = 0;
     wp->routine_1        = 0;
     wp->routine_2        = 0;

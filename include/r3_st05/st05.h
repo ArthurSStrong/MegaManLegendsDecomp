@@ -601,14 +601,14 @@ extern uint8 D_80130A34[];
 extern STCOM_SVECTOR D_80130A3C; // func_80106E38's map cell
 extern uint8 st05_bomber_stay_odds_tbl[];
 extern uint8 st05_bomber_walk_odds_tbl[];
-extern uint8 D_80130B18[];
+extern uint8 st05_em00_05_box[];
 // Where each variant of st05_em00_05_action_2's actor walks to (x, z) and its turn speed (pad).
 extern STCOM_SVECTOR D_80130B24[];
 extern uint8 D_80130B6C[];
 // Joints that spark, by the step in D_80130B6C (st05_em00_06_action_3).
 extern uint8 D_80130B70[][4];
 extern uint8 D_80130B88[];
-extern uint8 D_801313BC[];
+extern uint8 st05_em1a_box[];
 extern sint32 D_801313C8[];
 extern uint8 D_801313D4[];
 extern uint8 D_801313D8[];
@@ -624,16 +624,16 @@ extern uint8 D_801317CC[];
 extern sint32 D_801317D0[];
 extern uint8 D_80131814[];
 extern uint8 st05_em26_03_box[];
-extern uint8 D_8013184C[];
+extern uint8 st05_em28_01_box[];
 extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
 extern sint16 D_80131864;
 extern sint32 D_80131898;
 extern sint32 D_801318A0;
 extern uint16 st05_em2a_bounce_speed_tbl[];
 extern uint8 st05_em2a_box[];
-extern uint8 D_801318CC[];
+extern uint8 st05_em2a_box2[];
 extern STCOM_SVECTOR st05_plane_start_tbl[]; // the planes' start points (pad: heading), by index_C
-extern sint16 D_80131920[];                  // the plane's box (its data_78; Scr_height_calc)
+extern sint16 st05_plane_box[];                  // the plane's box (its data_78; Scr_height_calc)
 extern sint16 D_8013192C[];                  // 36 roll angles
 extern uint8 D_801319C8[];
 extern sint8 st05_boss_zone_tbl[][4]; // the boss's areas: x0, z0, x1, z1 in units of 0x200
@@ -988,7 +988,7 @@ typedef struct
 
 typedef void (*ST05_GUARD_FUNC)(ST05_GUARD *wp);
 
-extern uint8 D_80130B60[];
+extern uint8 st05_em00_06_box[];
 void st05_em00_06_main(ST05_GUARD *wp);
 
 extern ST05_ACTOR_FUNC st05_em26_03_variant_tbl[];

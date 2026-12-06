@@ -1454,12 +1454,12 @@ typedef struct
 } ST19_KIND;
 
 extern ST19_KIND **Em_param_tbl;
-extern uint8 D_801179CC[];
+extern uint8 st19_twin_gun_box[];
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
 extern uint8 D_80117BF6[];
 extern uint8 D_80117C94[][0x38];
-extern uint8 D_80117EB0[];
+extern uint8 st19_em63_box[];
 extern uint8 D_8011F494;
 void st19_em63_main(ST19_OBJ *wp);
 
@@ -1615,7 +1615,7 @@ void Sce_script_next(void);
 
 void Map_obj_remove(sint32 id);
 
-extern uint8 D_80117ACC[];
+extern uint8 st19_boss_box[];
 
 // An ST19_OBJ's block at +0x2E8.
 #define ST19_OBJ_CTL(wp) ((ST19_CTL *)&(wp)->reserved2E6[2])
