@@ -6,10 +6,10 @@
 #include "stage_common/stcom18.h"
 #include "stage_common/stcom23.h"
 
-extern void *D_8011ABB8[];       // model table by room (Map_layer_set)
-extern void *D_8011AD1C[];       // spawn list by room
-extern void *D_8011AD44[];       // exit list by room
-extern uint8 D_8011AD54[][0x28]; // by room (Fog_room_set)
+extern void *st17_room_layer_tbl[];       // model table by room (Map_layer_set)
+extern void *st17_room_spawn_tbl[];       // spawn list by room
+extern void *st17_room_exit_tbl[];       // exit list by room
+extern uint8 st17_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8011ADF4[][8];    // by D_8011AE74[room]
 extern sint32 D_8011AE74[];
 void st17_room_reset(void);
@@ -647,8 +647,8 @@ void st17_smoke_puff_update(ST17_GRID6 *grid, uint8 row, uint8 col);
 
 extern ST17_HIT D_80122AC8[];       // hits taken this frame (8 records)
 extern STCOM_SVECTOR D_80122A88[8]; // their hit boxes' positions
-extern sint8 D_8011BCF0[8];         // the joints they sit on
-extern sint16 D_8011BCF8[8];        // their sizes
+extern sint8 st17_w5a4_0f_00_atari_joint_tbl[8];         // the joints they sit on
+extern sint16 st17_w5a4_0f_00_atari_size_tbl[8];        // their sizes
 extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0f_00_main)
 void st17_w5a4_0f_00_damage(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);

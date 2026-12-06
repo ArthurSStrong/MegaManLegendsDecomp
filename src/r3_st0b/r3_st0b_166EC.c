@@ -1381,10 +1381,10 @@ void st0b_event_init(STAGE_ROOM *wp)
     {
         D_800BC7F0 = D_80120114;
     }
-    wp->tbl_A4 = D_80120324;
+    wp->tbl_A4 = st0b_event_script;
     for (i = 0; i < 10; i++)
     {
-        Sce_slot_open(&D_801200D8[i]);
+        Sce_slot_open(&st0b_event_slot_tbl[i]);
     }
     STAGE_PL.routine_0 = 3;
     STAGE_PL.routine_1 = 1;

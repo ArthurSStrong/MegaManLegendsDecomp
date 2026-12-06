@@ -98,8 +98,8 @@ extern STAGE_MOUTH_CUE D_801051E8[];
 extern STAGE_OBJ_FUNC st1e_em27_pose_tbl[]; // routine_1 handlers (st1e_em27_main)
 extern STAGE_OBJ_FUNC st1e_em27_tbl[]; // routine_0 handlers (st1e_em27_move)
 extern uint8 D_8010444C[];
-extern STAGE_SCRIPT_ENTRY D_8010487C[];
-extern uint8 D_8010496C[];
+extern STAGE_SCRIPT_ENTRY st1e_event_slot_tbl[];
+extern uint8 st1e_event_script[];
 extern STAGE_XYZ st1e_panel_pos_tbl[];
 
 // A texture animation step: frame `frame` held `count` frames.
@@ -139,10 +139,10 @@ void st1e_w5a4_06_init(STAGE_OBJ *wp);
 void st1e_w5a4_06_main(STAGE_OBJ *wp);
 void st1e_panel_init(ST1E_PANEL *wp);
 
-extern void *D_80104190[];       // model table by room
-extern void *D_80104238[];       // spawn list by room
-extern void *D_8010426C[];       // exit list by room
-extern uint8 D_80104288[][0x28]; // by room (Fog_room_set)
+extern void *st1e_room_layer_tbl[];       // model table by room
+extern void *st1e_room_spawn_tbl[];       // spawn list by room
+extern void *st1e_room_exit_tbl[];       // exit list by room
+extern uint8 st1e_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_801043A0[][8];    // by D_801043B8[room]
 extern sint32 D_801043B8[];
 void st1e_room_reset(void);

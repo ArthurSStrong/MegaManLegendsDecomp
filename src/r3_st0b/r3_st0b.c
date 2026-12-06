@@ -20,7 +20,7 @@ void st0b_room_init(void)
     void *spawns;
 
     mw = STAGE_MAP_WORK_PTR;
-    Map_layer_set(D_80119354[Game_work.value_51]);
+    Map_layer_set(st0b_room_layer_tbl[Game_work.value_51]);
     room                 = Game_work.value_51;
     mw->w                = STAGE_MAP_TBL[room].w;
     mw->h                = STAGE_MAP_TBL[room].h;
@@ -39,7 +39,7 @@ void st0b_room_init(void)
     spawns    = D_80119554[room];
     mw->exits = D_801195EC[room];
     Obj_spawn_list(spawns, D_800C356D);
-    Fog_room_set(D_8011974C[D_80119774[Game_work.value_51]], D_8011960C[Game_work.value_51]);
+    Fog_room_set(D_8011974C[D_80119774[Game_work.value_51]], st0b_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st0b_room_reset();
 }

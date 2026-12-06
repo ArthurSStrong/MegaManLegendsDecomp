@@ -4,10 +4,10 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-extern void *D_801034C4[];       // model table by room (Map_layer_set)
-extern void *D_80103570[];       // spawn list by room
-extern void *D_80103594[];       // exit list by room
-extern uint8 D_801035A0[][0x28]; // by room (Fog_room_set)
+extern void *st16_room_layer_tbl[];       // model table by room (Map_layer_set)
+extern void *st16_room_spawn_tbl[];       // spawn list by room
+extern void *st16_room_exit_tbl[];       // exit list by room
+extern uint8 st16_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80103618[][8];    // by D_80103698[room]
 extern sint32 D_80103698[];
 void st16_room_reset(void);

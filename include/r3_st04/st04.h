@@ -176,8 +176,8 @@ void func_80100AE0(STAGE_ROOM *wp);
 
 sint32 func_80101AC4(void);
 
-extern uint8 D_8010AC64[][0x28]; // by room (Fog_room_set)
-extern uint8 D_8010AF44[];
+extern uint8 st04_room_fog_tbl[][0x28]; // by room (Fog_room_set)
+extern uint8 st04_exit_lock_ids[];
 extern uint8 D_8010C98C[];
 extern uint8 st04_talker_box[];
 extern uint8 st04_em0d_02_box[];
@@ -207,7 +207,7 @@ void st04_em0d_02_init(ST04_ACTOR *wp);
 
 uint8 func_8010A484(ST04_SLOT *slot);
 void Sce_exit_lock_list(void *a, void *b);
-extern uint8 D_8010AF4C[][8];
+extern uint8 st04_exit_lock_tbl[][8];
 extern STAGE_ROOM_FUNC st04_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st04_room_script_tbl[];
 void Sce_script_timer_clear(void);
@@ -414,11 +414,11 @@ void Moji_task_kill(sint32 arg);
 
 #define ST04_PL ((ST04_PL_WORK *)&Player_work)
 
-extern void *D_8010A8C8[]; // room models by room
+extern void *st04_room_layer_tbl[]; // room models by room
 extern uint8 D_8010AABB;
 extern uint8 D_8010AAA2;
-extern void *D_8010AA84[]; // spawn list by room
-extern void *D_8010AC4C[]; // exit list by room
+extern void *st04_room_spawn_tbl[]; // spawn list by room
+extern void *st04_room_exit_tbl[]; // exit list by room
 extern sint32 D_8010AD9C[];
 extern uint8 D_8010AD54[][8]; // by D_8010AD9C[room]
 

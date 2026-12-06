@@ -408,11 +408,11 @@ void st1a_blast_main(STAGE_OBJ50 *wp)
     st1a_blast_action_tbl[wp->routine_1](wp);
     if (STAGE_GAME.value_5B >= 2)
     {
-        color = D_80138EE0[wp->value_E][wp->u_C.b.hi];
+        color = st1a_blast_color_tbl[wp->value_E][wp->u_C.b.hi];
     }
     else
     {
-        color = D_80138EE0[wp->value_E][wp->u_C.b.hi] + 0x20;
+        color = st1a_blast_color_tbl[wp->value_E][wp->u_C.b.hi] + 0x20;
     }
     Set_Atari(&wp->pos_38, wp->pos_38.pad / 2, 0, 0xA000, wp->index_1, D_801397DC,
                   color | 0x10000000, 0, 0x80);
@@ -432,7 +432,7 @@ void st1a_blast_grow(ST1A_LAMP *wp)
             wp->pos_38.pad += wp->value_44;
             if (wp->value_44 <= 0)
             {
-                low = D_80138E80[wp->value_D].low_0;
+                low = st1a_blast_flicker_tbl[wp->value_D].low_0;
                 if (wp->pos_38.pad < low)
                 {
                     wp->routine_0++;
@@ -440,8 +440,8 @@ void st1a_blast_grow(ST1A_LAMP *wp)
                     return;
                 }
                 wp->value_46 = 0;
-                wp->value_44 = D_80138E80[wp->value_D].kick_2;
-                if (wp->pos_38.pad > D_80138E80[wp->value_D].high_4)
+                wp->value_44 = st1a_blast_flicker_tbl[wp->value_D].kick_2;
+                if (wp->pos_38.pad > st1a_blast_flicker_tbl[wp->value_D].high_4)
                 {
                     c = 0x80;
                 }

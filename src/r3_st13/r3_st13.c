@@ -35,10 +35,10 @@ void st13_room_init(void)
         STAGE_PL_BYTE(0x44E) = 0;
         Sce_flag_off(0x642);
     }
-    spawn                     = D_80116AF0[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = D_80116F78[Game_work.value_51];
+    spawn                     = st13_room_spawn_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st13_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_801171E0[D_80117220[Game_work.value_51]], D_80116FB0[Game_work.value_51]);
+    Fog_room_set(D_801171E0[D_80117220[Game_work.value_51]], st13_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(D_80115C64[Game_work.value_51]);
     st13_room_reset();
 }
@@ -46,7 +46,7 @@ void st13_room_init(void)
 // Locks the exits for Game_work.value_52 and resets the room script's routines.
 void st13_room_reset(void)
 {
-    Sce_exit_lock_list(D_80117490, D_80117498[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st13_exit_lock_ids, st13_exit_lock_tbl[STAGE_GAME_VALUE_52]);
     *(uint32 *)&D_800989F8.routine_4 = 0;
 }
 

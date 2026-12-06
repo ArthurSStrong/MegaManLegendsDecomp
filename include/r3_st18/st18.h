@@ -10,10 +10,10 @@ extern STAGE_SLOT_FUNC st18_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st18_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st18_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st18_w50_kind_tbl[];
-extern void *D_80101F18[];       // model table by room
-extern void *D_80101F9C[];       // spawn list by room
-extern void *D_80101FC0[];       // exit list by room
-extern uint8 D_80101FCC[][0x28]; // by room (Fog_room_set)
+extern void *st18_room_layer_tbl[];       // model table by room
+extern void *st18_room_spawn_tbl[];       // spawn list by room
+extern void *st18_room_exit_tbl[];       // exit list by room
+extern uint8 st18_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80102044[][8];    // by D_801020C4[room]
 extern sint32 D_801020C4[];
 extern STAGE_ROOM_FUNC *st18_room_script_tbl[];  // room scripts by script set, then room

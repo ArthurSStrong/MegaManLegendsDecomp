@@ -191,3 +191,7 @@ st02_w50_kind_tbl = 0x801068A8;
 st02_jet_flame_charge_uv_tbl = 0x80107AC4;
 st02_jet_flame_burn_uv_tbl = 0x80107AD4;
 st02_jet_flame_puff_color_tbl = 0x80107AE4;
+st02_room_layer_tbl = 0x801068E0;
+st02_room_spawn_tbl = 0x80106940;
+st02_room_exit_tbl = 0x80106968;
+st02_room_fog_tbl = 0x80106978;

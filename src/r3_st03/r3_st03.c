@@ -23,7 +23,7 @@ void st03_room_init(void)
     void *spawns;
     sint32 room;
 
-    Map_layer_set(D_801146C4[Game_work.value_51]);
+    Map_layer_set(st03_room_layer_tbl[Game_work.value_51]);
     room                      = Game_work.value_51;
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[room].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[room].h;
@@ -86,10 +86,10 @@ void st03_room_init(void)
                 break;
         }
     }
-    spawns                    = D_80114918[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = D_80114B7C[Game_work.value_51];
+    spawns                    = st03_room_spawn_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st03_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawns, D_800C356D);
-    Fog_room_set(D_80114D08[D_80114F08[Game_work.value_51]], D_80114BA0[Game_work.value_51]);
+    Fog_room_set(D_80114D08[D_80114F08[Game_work.value_51]], st03_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st03_room_reset();
 }
@@ -99,20 +99,20 @@ void st03_room_init(void)
 void st03_room_reset(void)
 {
     Sce_slot_list_clear();
-    Sce_exit_lock_list(D_801152E4, D_801152EC[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st03_exit_lock_ids, st03_exit_lock_tbl[STAGE_GAME_VALUE_52]);
     if (STAGE_GAME_VALUE_52 == 0)
     {
         if (Sce_flag_test(2))
         {
-            Sce_exit_lock_list(D_801152E4, D_801152EC[14]);
+            Sce_exit_lock_list(st03_exit_lock_ids, st03_exit_lock_tbl[14]);
         }
         else if (Sce_flag_test(0xE))
         {
-            Sce_exit_lock_list(D_801152E4, D_801152EC[13]);
+            Sce_exit_lock_list(st03_exit_lock_ids, st03_exit_lock_tbl[13]);
         }
         else if (Sce_flag_test(0))
         {
-            Sce_exit_lock_list(D_801152E4, D_801152EC[12]);
+            Sce_exit_lock_list(st03_exit_lock_ids, st03_exit_lock_tbl[12]);
         }
     }
     *(uint32 *)&D_800989F8.routine_4 = 0;

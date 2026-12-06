@@ -10,16 +10,16 @@ extern STAGE_SLOT_FUNC st01_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st01_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st01_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st01_w50_kind_tbl[];
-extern void *D_80100D5C[];       // model table by room (Map_layer_set)
-extern void *D_80100D88[];       // spawn list by room
-extern void *D_80100DA4[];       // exit list by room
-extern uint8 D_80100DA8[][0x28]; // by room (Fog_room_set)
+extern void *st01_room_layer_tbl[];       // model table by room (Map_layer_set)
+extern void *st01_room_spawn_tbl[];       // spawn list by room
+extern void *st01_room_exit_tbl[];       // exit list by room
+extern uint8 st01_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80100E20[][8];    // by D_80100EF8[room]
 extern sint32 D_80100EF8[];
 extern STAGE_ROOM_FUNC st01_room_script_tbl[]; // room scripts by room
-extern uint8 D_80100F1C[];
+extern uint8 st01_event_slot_tbl[];
 extern uint8 D_80100F30[];
-extern STAGE_ROOM_FUNC D_80100F7C[];
+extern STAGE_ROOM_FUNC st01_event_script[];
 extern STAGE_FUNC st01_em0a_47_pose_tbl[];      // routine_1 handlers (st01_em0a_47_move)
 extern STAGE_FUNC st01_scroll_tbl[]; // routine_0 handlers (st01_scroll_move)
 

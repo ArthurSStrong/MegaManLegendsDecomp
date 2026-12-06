@@ -411,16 +411,16 @@ void func_80107DB4(void);
 // Locks the exits for Game_work.value_52 and resets the room script's routines.
 void st05_room_reset(void)
 {
-    Sce_exit_lock_list(D_801309B4, D_801309BC[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[STAGE_GAME_VALUE_52]);
     if (STAGE_GAME_VALUE_52 == 0)
     {
         if (Sce_flag_test(1))
         {
-            Sce_exit_lock_list(D_801309B4, D_801309BC[13]);
+            Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[13]);
         }
         else if (Sce_flag_test(2))
         {
-            Sce_exit_lock_list(D_801309B4, D_801309BC[12]);
+            Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[12]);
         }
     }
     if ((uint8)(STAGE_GAME_VALUE_52 - 9) < 2 && Game_work.value_51 == 0)
@@ -496,7 +496,7 @@ void func_80106CCC(STAGE_ROOM_WORK *wp)
             {
                 Sce_event_start(5);
                 Sce_flag_on(1);
-                Sce_exit_lock_list(D_801309B4, D_80130A24);
+                Sce_exit_lock_list(st05_exit_lock_ids, D_80130A24);
                 wp->routine_4 = 0xFF;
                 func_80105E2C(1);
                 func_80105E2C(2);
@@ -524,7 +524,7 @@ void func_80106E38(STAGE_ROOM *wp)
             else
             {
                 Sce_event_start(0xE);
-                Sce_exit_lock_list(D_801309B4, D_80130A2C);
+                Sce_exit_lock_list(st05_exit_lock_ids, D_80130A2C);
                 Scene_work.reserved00[4] = 1;
                 func_80107CEC();
                 wp->routine_4++;
@@ -547,7 +547,7 @@ void func_80106E38(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            Sce_exit_lock_list(D_801309B4, D_80130A2C);
+            Sce_exit_lock_list(st05_exit_lock_ids, D_80130A2C);
             wp->routine_4++;
             break;
         case 4:
@@ -560,7 +560,7 @@ void func_80106E38(STAGE_ROOM *wp)
             break;
         case 5:
             stcom36_objs_open(6);
-            Sce_exit_lock_list(D_801309B4, D_80130A34);
+            Sce_exit_lock_list(st05_exit_lock_ids, D_80130A34);
             wp->routine_4 = 0xFF;
             break;
         case 0xFF:

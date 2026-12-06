@@ -1088,7 +1088,7 @@ void st13_event_init(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
     D_800BC7F0 = D_8011862C;
-    wp->tbl_A4 = D_801186F4;
+    wp->tbl_A4 = st13_event_script;
 }
 
 void st13_event_step_call(STAGE_ROOM_WORK *wp)

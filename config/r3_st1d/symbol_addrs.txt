@@ -346,3 +346,7 @@ st1d_em48_action_1_0 = 0x8010B6F8; // type:func
 st1d_em48_action_1_1 = 0x8010B75C; // type:func
 st1d_stcom19_move = 0x80111300; // type:func
 st1d_stcom19_spawn = 0x801113A4; // type:func
+st1d_room_layer_tbl = 0x80114474;
+st1d_room_spawn_tbl = 0x80114798;
+st1d_room_exit_tbl = 0x80114858;
+st1d_room_fog_tbl = 0x80114870;

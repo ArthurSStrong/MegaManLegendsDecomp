@@ -498,3 +498,7 @@ st0b_em32_04_action_3 = 0x8010E7C0; // type:func
 st0b_drop_rise = 0x80114F54; // type:func
 st0b_eve09_em_open = 0x80117C50; // type:func
 st0b_sign_box = 0x8011BBC0;
+st0b_room_layer_tbl = 0x80119354;
+st0b_room_fog_tbl = 0x8011960C;
+st0b_event_script = 0x80120324;
+st0b_event_slot_tbl = 0x801200D8;

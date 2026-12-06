@@ -7,10 +7,10 @@
 // A scratchpad frame counter (stcom08's STCOM08_FRAME).
 #define ST02_FRAME (*(uint16 *)0x1F800002)
 
-extern void *D_801068E0[];       // model table by room (Map_layer_set)
-extern void *D_80106940[];       // spawn list by room
-extern void *D_80106968[];       // exit list by room
-extern uint8 D_80106978[][0x28]; // by room (Fog_room_set)
+extern void *st02_room_layer_tbl[];       // model table by room (Map_layer_set)
+extern void *st02_room_spawn_tbl[];       // spawn list by room
+extern void *st02_room_exit_tbl[];       // exit list by room
+extern uint8 st02_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80106A18[][8];    // by D_80106C18[room]
 extern sint32 D_80106C18[];
 extern STAGE_SLOT_FUNC *st02_em_kind_tbl[];

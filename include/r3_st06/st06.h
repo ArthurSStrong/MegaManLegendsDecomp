@@ -595,8 +595,8 @@ extern sint32 D_801224F0[];
 extern uint8 D_80122668[];
 extern uint8 D_80122678[];
 extern uint8 D_80122680[];
-extern uint8 D_801226A4[];
-extern uint8 D_801226AC[][8];
+extern uint8 st06_exit_lock_ids[];
+extern uint8 st06_exit_lock_tbl[][8];
 // A record func_801011D8 spawns an object from: kind, handler, variant, a word for +0xC, and the
 // position with the angle in pad.
 typedef struct
@@ -825,10 +825,10 @@ void func_801011D8(ST06_SPAWN *rec);
 extern ST06_SPAWN D_80122688[];
 extern void *D_80123188[];
 
-extern void *D_80121EE4[];
-extern void *D_801220A0[];
-extern void *D_80122208[];
-extern uint8 D_80122220[][0x28];
+extern void *st06_room_layer_tbl[];
+extern void *st06_room_spawn_tbl[];
+extern void *st06_room_exit_tbl[];
+extern uint8 st06_room_fog_tbl[][0x28];
 extern uint8 D_80122310[][8];
 
 void Sound_key_off_voice(sint32 voice);

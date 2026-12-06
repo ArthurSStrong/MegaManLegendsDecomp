@@ -15,7 +15,7 @@ void st00_eve01_init(STAGE_EVENT *ep)
     wp = (ST00_CLUT_SCROLL *)ep;
     for (i = 0; i < 3; i++)
     {
-        set = Stage_hed_model_get(D_8011CE7C[i]);
+        set = Stage_hed_model_get(st00_eve01_set_key_tbl[i]);
         if (set == 0)
         {
             Close_EVE_WORK(ep);
@@ -27,12 +27,12 @@ void st00_eve01_init(STAGE_EVENT *ep)
     wp->scroll_C = 0;
     wp->value_14 = 0;
     wp->timer_B  = 0;
-    func_800176DC((void *)(wp->set_18[0]->clut_18->data_8 & 0xFFFFFF), D_80122640[0], 1);
-    func_800176DC((void *)(wp->set_18[0]->clut_1C->data_8 & 0xFFFFFF), D_80122640[1], 1);
-    func_800176DC((void *)(wp->set_18[1]->clut_18->data_8 & 0xFFFFFF), D_80122640[2], 1);
-    func_800176DC((void *)(wp->set_18[1]->clut_1C->data_8 & 0xFFFFFF), D_80122640[3], 1);
-    func_800176DC((void *)(wp->set_18[2]->clut_18->data_8 & 0xFFFFFF), D_80122640[4], 1);
-    func_800176DC((void *)(wp->set_18[2]->clut_1C->data_8 & 0xFFFFFF), D_80122640[5], 1);
+    func_800176DC((void *)(wp->set_18[0]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[0], 1);
+    func_800176DC((void *)(wp->set_18[0]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[1], 1);
+    func_800176DC((void *)(wp->set_18[1]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[2], 1);
+    func_800176DC((void *)(wp->set_18[1]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[3], 1);
+    func_800176DC((void *)(wp->set_18[2]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[4], 1);
+    func_800176DC((void *)(wp->set_18[2]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[5], 1);
 }
 
 // k holds the scroll step before it counts the CLUT loop (retail reuses its register). The second
@@ -67,16 +67,16 @@ void st00_eve01_main(ST00_CLUT_SCROLL *wp)
         dst = (uint32 *)(wp->set_18[i]->clut_18->data_8 & 0xFFFFFF);
         for (k = 0; k < 8; k += 2)
         {
-            dst[k]     = D_80122640[i * 2][k] + add;
-            src        = D_80122640[0] + k + 1;
+            dst[k]     = st00_eve01_clut_save[i * 2][k] + add;
+            src        = st00_eve01_clut_save[0] + k + 1;
             dst[k + 1] = *(uint32 *)((uint8 *)src + (i << 6)) + add;
         }
     }
     for (i = 0; i < 4; i++)
     {
-        u = Model_poly_group_get((void *)Stage_hed_model_get(D_8011CE88[i].key), D_8011CE88[i].i,
-                                 D_8011CE88[i].j);
-        for (k = 0; k < D_8011CE88[i].count; k++)
+        u = Model_poly_group_get((void *)Stage_hed_model_get(st00_eve01_uv_scroll_tbl[i].key),
+                                 st00_eve01_uv_scroll_tbl[i].i, st00_eve01_uv_scroll_tbl[i].j);
+        for (k = 0; k < st00_eve01_uv_scroll_tbl[i].count; k++)
         {
             uv = Quad_uv_get(u.c, k);
             uv.b[0]++;

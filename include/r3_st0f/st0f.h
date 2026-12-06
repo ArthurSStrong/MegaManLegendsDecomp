@@ -91,7 +91,7 @@ extern uint8 D_801058D8[];
 extern uint8 D_801058E0[];
 extern uint8 D_801058E8[];
 extern uint8 D_801058F0[];
-extern uint8 D_801058F8[];
+extern uint8 st0f_exit_lock_ids[];
 extern uint8 st0f_em13_03_box[];
 extern uint8 D_80106104[];
 extern uint8 D_80106118[];
@@ -152,7 +152,7 @@ void st0f_room_script(void);
 sint32 Map_obj_state_get(sint32 row, sint32 bit);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
-extern uint8 D_80105900[][8];
+extern uint8 st0f_exit_lock_tbl[][8];
 sint16 Scr_height_check(void *wp);
 void Sce_flag_off(sint32 flag);
 extern ST0F_OBJ_FUNC st0f_em13_03_tbl[];
@@ -185,9 +185,9 @@ void func_801043CC(ST0F_OBJ *wp);
 void Moji_amount_set(sint32 arg);
 void Sce_flag_select(sint32 arg);
 
-extern void *D_80104B24[];       // spawn list by room
-extern void *D_80104C54[];       // exit list by room
-extern uint8 D_80104C64[][0x28]; // by room (Fog_room_set)
+extern void *st0f_room_spawn_tbl[];       // spawn list by room
+extern void *st0f_room_exit_tbl[];       // exit list by room
+extern uint8 st0f_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80104D04[][8];    // by D_80104D14[room]
 extern sint32 D_80104D14[];      // by room
 #endif                           // ST0F_H

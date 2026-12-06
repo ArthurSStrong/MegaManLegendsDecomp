@@ -77,9 +77,9 @@ extern STAGE_ROOM_FUNC *st1c_room_script_tbl[];
 void st1c_slot_tbl_set(void);
 void st1c_room_script(void);
 
-extern void *D_801038C0[];       // spawn list by room
-extern void *D_80103940[];       // exit list by room
-extern uint8 D_80103948[][0x28]; // by room (Fog_room_set)
+extern void *st1c_room_spawn_tbl[];       // spawn list by room
+extern void *st1c_room_exit_tbl[];       // exit list by room
+extern uint8 st1c_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80103998[][8];    // by D_80103A18[room]
 extern sint32 D_80103A18[];
 void st1c_room_reset(void);

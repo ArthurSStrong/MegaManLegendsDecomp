@@ -7549,23 +7549,23 @@ void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg)
     hits = (ST1A_HITS *)&wp->hit_440;
     for (i = 0; i < 8; i++)
     {
-        ApplyMatrixSV(&(&wp->matrix_240)[D_80132F90[i].part_7].m, (STCOM_SVECTOR *)&D_80132F90[i],
-                      &v);
-        v.x += wp->part_180[D_80132F90[i].part_7].x;
-        v.y += wp->part_180[D_80132F90[i].part_7].y;
-        v.z += wp->part_180[D_80132F90[i].part_7].z;
-        Set_Atari(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->value_1, &hits->hit_8[i],
-                      D_80133020[hits->kind_E0][arg], 0, 0);
+        ApplyMatrixSV(&(&wp->matrix_240)[st1a_w5a4_16_00_atari_tbl[i].part_7].m,
+                      (STCOM_SVECTOR *)&st1a_w5a4_16_00_atari_tbl[i], &v);
+        v.x += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].x;
+        v.y += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].y;
+        v.z += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].z;
+        Set_Atari(&v, st1a_w5a4_16_00_atari_tbl[i].radius_6, 0, 0x8000, wp->value_1,
+                  &hits->hit_8[i], D_80133020[hits->kind_E0][arg], 0, 0);
     }
     for (i = 8; i < 18; i++)
     {
-        ApplyMatrixSV(&(&wp->matrix_240)[D_80132F90[i].part_7].m, (STCOM_SVECTOR *)&D_80132F90[i],
-                      &v);
-        v.x += wp->part_180[D_80132F90[i].part_7].x;
-        v.y += wp->part_180[D_80132F90[i].part_7].y;
-        v.z += wp->part_180[D_80132F90[i].part_7].z;
-        Set_Atari(&v, D_80132F90[i].radius_6, 0, 0x8000, wp->value_1, &hits->hit_8[i],
-                      D_80133040[hits->kind_E0][arg], 0, 0x80);
+        ApplyMatrixSV(&(&wp->matrix_240)[st1a_w5a4_16_00_atari_tbl[i].part_7].m,
+                      (STCOM_SVECTOR *)&st1a_w5a4_16_00_atari_tbl[i], &v);
+        v.x += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].x;
+        v.y += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].y;
+        v.z += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].z;
+        Set_Atari(&v, st1a_w5a4_16_00_atari_tbl[i].radius_6, 0, 0x8000, wp->value_1,
+                  &hits->hit_8[i], D_80133040[hits->kind_E0][arg], 0, 0x80);
     }
 }
 

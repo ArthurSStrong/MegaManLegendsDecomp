@@ -64,10 +64,10 @@ void st09_room_init(void)
             break;
     }
     pl->value_44E   = 1;
-    spawn           = D_8011D488[Game_work.value_51];
+    spawn           = st09_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_EXITS = D_8011DAAC[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_8011DC38[D_8011DC90[Game_work.value_51]], D_8011DAD0[Game_work.value_51]);
+    Fog_room_set(D_8011DC38[D_8011DC90[Game_work.value_51]], st09_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(D_8011BBB4[Game_work.value_51]);
     st09_room_reset();
 }

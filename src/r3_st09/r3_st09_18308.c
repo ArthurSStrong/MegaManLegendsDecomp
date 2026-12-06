@@ -124,7 +124,7 @@ void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
         *ST09_PACKET_PTR                 = p + 10;
         Billboard_count++;
         frame             = wp->reserved09[0];
-        color             = D_8011E4B0[frame];
+        color             = st09_stcom19_blink_color_tbl[frame];
         wp->reserved09[0] = (frame + 1) & 0xF;
         p[1]              = color | 0x2E000000;
         pos.v.x           = 0x4F80;

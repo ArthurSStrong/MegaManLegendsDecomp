@@ -723,10 +723,10 @@ extern uint32 *Billboard_queue[];
 extern uint8 D_800C3588;
 extern uint8 D_801000CC[];
 extern sint32 D_8011A0FC[];      // by room (Automap_room_set)
-extern void *D_8011A6F0[];       // model table by room (Map_layer_set)
-extern void *D_8011AB3C[];       // spawn list by room
-extern void *D_8011AC40[];       // exit list by room
-extern uint8 D_8011AC54[][0x28]; // by room (Fog_room_set)
+extern void *st00_room_layer_tbl[];       // model table by room (Map_layer_set)
+extern void *st00_room_spawn_tbl[];       // spawn list by room
+extern void *st00_room_exit_tbl[];       // exit list by room
+extern uint8 st00_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8011AD1C[][8];    // by D_8011ADE4[room]
 extern sint32 D_8011ADE4[];
 extern STAGE_SCRIPT_ENTRY D_8011AE0C[];
@@ -786,7 +786,7 @@ extern STAGE_MOUTH_CUE D_8011C684[];
 extern STAGE_MOUTH_CUE D_8011C798[];
 extern STAGE_MOUTH_CUE D_8011C7B0[];
 extern uint8 D_8011C880[];
-extern uint8 D_8011C918[];
+extern uint8 st00_stcom19_blink_color_tbl[];
 extern uint16 D_8011C940[];
 extern uint16 D_8011C942[];
 extern uint16 D_8011C944[];
@@ -812,7 +812,7 @@ extern uint8 D_8011CE11[];
 extern uint8 D_8011CE21[];
 extern uint16 D_8011CE22[];
 extern sint32 st00_jet_flame_puff_color_tbl[];
-extern uint32 D_8011CE7C[];
+extern uint32 st00_eve01_set_key_tbl[];
 extern STCOM02_STEP *D_8011CF28[]; // palette fade scripts, by index_3 (st00_eve03_init)
 
 extern uint8 D_80122424;
@@ -827,7 +827,7 @@ extern STAGE_LIP_CUES D_801224A0;
 extern STCOM_SVECTOR st00_puncher_arm_pl_pos;
 extern STCOM_FIXED_VECTOR st00_puncher_arm_pl_fixed;
 
-extern uint32 D_80122640[6][8];
+extern uint32 st00_eve01_clut_save[6][8];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -2050,7 +2050,7 @@ typedef struct
     uint32 count; // C
 } ST00_UV_SCROLL;
 
-extern ST00_UV_SCROLL D_8011CE88[4];
+extern ST00_UV_SCROLL st00_eve01_uv_scroll_tbl[4];
 
 extern ST00_ACTOR_FUNC_B st00_em1f_tbl[];
 

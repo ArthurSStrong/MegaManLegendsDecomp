@@ -15,7 +15,7 @@ void st12_slot_tbl_set(void)
 // Sets up the current room: models, map, spawns.
 void st12_room_init(void)
 {
-    Map_layer_set(D_801080D4[Game_work.value_51]);
+    Map_layer_set(st12_room_layer_tbl[Game_work.value_51]);
     STAGE_MAP_AREA_SP.w  = STAGE_MAP_TBL[Game_work.value_51].w;
     STAGE_MAP_AREA_SP.h  = STAGE_MAP_TBL[Game_work.value_51].h;
     STAGE_MAP_AREA_SP.x0 = STAGE_MAP_TBL[Game_work.value_51].x0;
@@ -30,8 +30,8 @@ void st12_room_init(void)
     }
     STAGE_PL_BYTE(0x44E) = 0;
     STAGE_MAP_EXITS      = D_801081D4[Game_work.value_51];
-    Obj_spawn_list(D_80108160[Game_work.value_51], D_800C356D);
-    Fog_room_set(D_801082B0[D_80108330[Game_work.value_51]], D_801081E8[Game_work.value_51]);
+    Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], D_800C356D);
+    Fog_room_set(D_801082B0[D_80108330[Game_work.value_51]], st12_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st12_room_reset();
 }
@@ -343,10 +343,10 @@ void st12_event_init(STAGE_ROOM *wp)
 
     Sce_camera_start(0, 0, 0);
     D_800BC7F0 = D_801088F4;
-    wp->tbl_A4 = D_80108AF0;
+    wp->tbl_A4 = st12_event_script;
     for (i = 0; i < 0xC; i++)
     {
-        Sce_slot_open(&D_80108804[i]);
+        Sce_slot_open(&st12_event_slot_tbl[i]);
     }
 }
 

@@ -232,10 +232,10 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
         wp->scale_6E            = 0;
         wp->kind_2              = 0x32;
         wp->velocity.x          = 0;
-        wp->velocity.y          = D_801330F0[wp->variant_3];
+        wp->velocity.y          = st1a_shl32_speed_tbl[wp->variant_3];
         wp->velocity.z          = 0;
         wp->accel.x             = 0;
-        wp->accel.y             = D_801330F8[wp->variant_3];
+        wp->accel.y             = st1a_shl32_accel_tbl[wp->variant_3];
         wp->accel.z             = 0;
         wp->position_fixed.v.x  = wp->position.x << 16;
         wp->coord_88.pos_24.x   = wp->position.x;
@@ -333,16 +333,16 @@ void st1a_shl32_fall(ST1A_DEBRIS *wp)
     wp->velocity.y += wp->accel.y;
     if (wp->variant_3 == 0)
     {
-        if (wp->velocity.y < D_80133100[0])
+        if (wp->velocity.y < st1a_shl32_max_speed_tbl[0])
         {
-            wp->velocity.y = D_80133100[0];
+            wp->velocity.y = st1a_shl32_max_speed_tbl[0];
         }
     }
     else
     {
-        if (wp->velocity.y > D_80133100[wp->variant_3])
+        if (wp->velocity.y > st1a_shl32_max_speed_tbl[wp->variant_3])
         {
-            wp->velocity.y = D_80133100[wp->variant_3];
+            wp->velocity.y = st1a_shl32_max_speed_tbl[wp->variant_3];
         }
     }
     wp->position.y        = wp->position_fixed.v.y += wp->velocity.y << 10;

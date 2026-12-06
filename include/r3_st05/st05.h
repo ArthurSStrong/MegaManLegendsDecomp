@@ -593,8 +593,8 @@ extern uint8 D_80130774[];
 extern uint8 D_80130788[];
 extern uint8 D_80130984[];
 extern STAGE_SCRIPT_ENTRY D_8013098C[];
-extern uint8 D_801309B4[];
-extern uint8 D_801309BC[][8];
+extern uint8 st05_exit_lock_ids[];
+extern uint8 st05_exit_lock_tbl[][8];
 extern uint8 D_80130A24[];
 extern uint8 D_80130A2C[];
 extern uint8 D_80130A34[];
@@ -629,7 +629,7 @@ extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28
 extern sint16 D_80131864;
 extern sint32 D_80131898;
 extern sint32 D_801318A0;
-extern uint16 D_801318B8[];
+extern uint16 st05_em2a_bounce_speed_tbl[];
 extern uint8 st05_em2a_box[];
 extern uint8 D_801318CC[];
 extern STCOM_SVECTOR st05_plane_start_tbl[]; // the planes' start points (pad: heading), by index_C
@@ -812,10 +812,10 @@ sint32 Scr_cell_attr(void *arg);
 void func_80105E2C(sint8 index);
 uint8 func_80107D68(void);
 
-extern void *D_8012DCFC[];
-extern void *D_8012DFB8[];
-extern void *D_8012E1F4[];
-extern uint8 D_8012E208[][0x28];
+extern void *st05_room_layer_tbl[];
+extern void *st05_room_spawn_tbl[];
+extern void *st05_room_exit_tbl[];
+extern uint8 st05_room_fog_tbl[][0x28];
 extern uint8 D_8012E2D0[][8];
 extern STCOM_SVECTOR D_8012E44C[];
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);

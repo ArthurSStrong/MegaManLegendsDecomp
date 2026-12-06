@@ -10,10 +10,10 @@ extern STAGE_SLOT_FUNC st15_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st15_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st15_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st15_w50_kind_tbl[];
-extern void *D_80102654[];       // model table by room
-extern void *D_801026C0[];       // spawn list by room
-extern void *D_801026E0[];       // exit list by room
-extern uint8 D_801026E8[][0x28]; // by room (Fog_room_set)
+extern void *st15_room_layer_tbl[];       // model table by room
+extern void *st15_room_spawn_tbl[];       // spawn list by room
+extern void *st15_room_exit_tbl[];       // exit list by room
+extern uint8 st15_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80102738[][8];    // by D_80102760[room]
 extern sint32 D_80102760[];
 extern STAGE_ROOM_FUNC *st15_room_script_tbl[];
@@ -30,8 +30,8 @@ void st15_em00_main(STAGE_WORK *wp);
 void st15_em5f_init(STAGE_WORK *wp);
 void st15_em5f_main(STAGE_WORK *wp);
 extern uint8 D_801027B8[];
-extern STAGE_SCRIPT_ENTRY D_80102A00[];
-extern STAGE_ROOM_FUNC D_80102A78[];
+extern STAGE_SCRIPT_ENTRY st15_event_slot_tbl[];
+extern STAGE_ROOM_FUNC st15_event_script[];
 extern STAGE_FUNC st15_em00_pose_tbl[];
 extern STAGE_FUNC st15_em0a_pose_tbl[];
 extern STAGE_FUNC st15_em5f_pose_tbl[];

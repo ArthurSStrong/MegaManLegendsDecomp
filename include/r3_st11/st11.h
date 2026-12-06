@@ -19,7 +19,7 @@ extern uint8 D_80109B94[];
 extern uint8 D_80109B9C[];
 extern uint8 D_80109BA4[];
 extern uint8 D_80109BAC[];
-extern uint8 D_80109BB4[];
+extern uint8 st11_exit_lock_ids[];
 extern uint8 D_8010A484[];
 extern uint8 D_8010E1B8[];
 
@@ -38,7 +38,7 @@ void func_801003C4(STAGE_ROOM *wp);
 
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
-extern uint8 D_80109BBC[][8];
+extern uint8 st11_exit_lock_tbl[][8];
 extern STAGE_ROOM_FUNC st11_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st11_room_script_tbl[];
 void Sce_slot_open_keep(void *entry);
@@ -47,10 +47,10 @@ void st11_room_reset(void);
 void st11_room_script(void);
 sint32 st11_first_script(void);
 
-extern void *D_80109768[];       // model table by room
-extern void *D_80109820[];       // exit list by room
-extern void *D_801097BC[];       // spawn list by room
-extern uint8 D_80109824[][0x28]; // by room (Fog_room_set)
+extern void *st11_room_layer_tbl[];       // model table by room
+extern void *st11_room_exit_tbl[];       // exit list by room
+extern void *st11_room_spawn_tbl[];       // spawn list by room
+extern uint8 st11_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8010984C[][8];    // by D_801098E4[room]
 extern sint32 D_801098E4[];
 void st11_shl02_main(STAGE_SHOT *wp);

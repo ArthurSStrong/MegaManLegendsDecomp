@@ -1359,16 +1359,16 @@ void st14_w5a4_17_atari_set(ST14_VILLAGER *wp)
     for (i = 0; i < 6; i++)
     {
         ext->hit_3C[i].flags = 0;
-        ext->pos_C[i]        = wp->joint_180[D_80115DFC[i]];
+        ext->pos_C[i]        = wp->joint_180[st14_w5a4_17_atari_joint_tbl[i]];
         if (i == 0)
         {
-            Set_Atari(&ext->pos_C[0], D_80115E04[0], 0, 0x8000, wp->value_1, &ext->hit_3C[0],
-                          ext->value_6C[0] | 0x4080000, 0, 0);
+            Set_Atari(&ext->pos_C[0], st14_w5a4_17_atari_size_tbl[0], 0, 0x8000, wp->value_1,
+                      &ext->hit_3C[0], ext->value_6C[0] | 0x4080000, 0, 0);
         }
         else
         {
-            Set_Atari(&ext->pos_C[i], D_80115E04[i], 0, 0x8000, wp->value_1, &ext->hit_3C[i],
-                          ext->value_6C[i] | 0x4080000, 0, 0x80);
+            Set_Atari(&ext->pos_C[i], st14_w5a4_17_atari_size_tbl[i], 0, 0x8000, wp->value_1,
+                      &ext->hit_3C[i], ext->value_6C[i] | 0x4080000, 0, 0x80);
         }
     }
 }

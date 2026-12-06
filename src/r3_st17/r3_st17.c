@@ -19,7 +19,7 @@ void st17_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    Map_layer_set(D_8011ABB8[Game_work.value_51]);
+    Map_layer_set(st17_room_layer_tbl[Game_work.value_51]);
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
     STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
@@ -28,12 +28,12 @@ void st17_room_init(void)
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
     cells                     = STAGE_MAP_TBL[Game_work.value_51].cells;
     STAGE_PL_BYTE(0x44E)      = 1;
-    spawn                     = D_8011AD1C[Game_work.value_51];
+    spawn                     = st17_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
-    STAGE_MAP_WORK_PTR->exits = D_8011AD44[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st17_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_8011ADF4[D_8011AE74[Game_work.value_51]], D_8011AD54[Game_work.value_51]);
+    Fog_room_set(D_8011ADF4[D_8011AE74[Game_work.value_51]], st17_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st17_room_reset();
 }
@@ -5118,16 +5118,16 @@ void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp)
     for (i = 0; i < 8; i++)
     {
         D_80122AC8[i].value_0 = 0;
-        D_80122A88[i]         = ST17_JOINT(wp)[D_8011BCF0[i]];
+        D_80122A88[i]         = ST17_JOINT(wp)[st17_w5a4_0f_00_atari_joint_tbl[i]];
         if (i == 0)
         {
-            Set_Atari(&D_80122A88[0], D_8011BCF8[0], 0, 0x8000, wp->value_1, &D_80122AC8[0],
-                      0x4080000, 0, 0);
+            Set_Atari(&D_80122A88[0], st17_w5a4_0f_00_atari_size_tbl[0], 0, 0x8000, wp->value_1,
+                      &D_80122AC8[0], 0x4080000, 0, 0);
         }
         else
         {
-            Set_Atari(&D_80122A88[i], D_8011BCF8[i], 0, 0x8000, wp->value_1, &D_80122AC8[i],
-                      0x4080000, 0, 0x80);
+            Set_Atari(&D_80122A88[i], st17_w5a4_0f_00_atari_size_tbl[i], 0, 0x8000, wp->value_1,
+                      &D_80122AC8[i], 0x4080000, 0, 0x80);
         }
     }
 }

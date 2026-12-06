@@ -559,12 +559,12 @@ extern uint32 D_8011DD60;              // the objects still to be ended, one bit
 extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
 extern sint32 D_8011BBB4[];
 extern ST09_SPAWN_REC D_8011C9A0[];
-extern void *D_8011D488[];
+extern void *st09_room_spawn_tbl[];
 extern uint8 D_8011D4B2;
 extern uint8 D_8011D542;
 extern uint8 D_8011D67B;
 extern void *D_8011DAAC[];
-extern uint8 D_8011DAD0[][0x28];
+extern uint8 st09_room_fog_tbl[][0x28];
 extern uint8 D_8011DC38[][8];
 extern sint32 D_8011DC90[];
 extern STAGE_ROOM_FUNC D_8011DD7C[];
@@ -623,7 +623,7 @@ extern sint16 D_8011E268[]; // the three dust puffs' offsets (st09_puncher_slam)
 extern sint16 D_8011E270[]; // the three dust puffs' offsets (st09_puncher_route_slam)
 extern STCOM_SVECTOR D_8011E2F8[];
 extern STCOM_SVECTOR D_8011E3C8[3];
-extern uint8 D_8011E4B0[];
+extern uint8 st09_stcom19_blink_color_tbl[];
 extern STAGE_SLOT_FUNC st09_stcom19_move_tbl_1e4c0[];
 extern STAGE_SLOT_FUNC st09_crate_action_tbl[];
 extern sint32 D_8011E4EC[];

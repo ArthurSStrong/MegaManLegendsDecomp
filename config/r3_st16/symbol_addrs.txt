@@ -92,3 +92,7 @@ st16_w50_kind_tbl = 0x801034C0;
 st16_jet_flame_charge_uv_tbl = 0x80103C70;
 st16_jet_flame_burn_uv_tbl = 0x80103C80;
 st16_jet_flame_puff_color_tbl = 0x80103C90;
+st16_room_layer_tbl = 0x801034C4;
+st16_room_spawn_tbl = 0x80103570;
+st16_room_exit_tbl = 0x80103594;
+st16_room_fog_tbl = 0x801035A0;

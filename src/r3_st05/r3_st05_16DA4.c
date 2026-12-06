@@ -827,7 +827,7 @@ void st05_em2a_fly(ST05_ACTOR *wp)
             EM_Char_Set(wp, 0x16, 0);
             wp->velocity.v.z = -(rcos(Player_work.rotation.y) << 10) >> 12;
             wp->velocity.v.x = -(rsin(Player_work.rotation.y) << 10) >> 12;
-            wp->velocity.v.y = D_801318B8[0];
+            wp->velocity.v.y = st05_em2a_bounce_speed_tbl[0];
             wp->accel_4C.y   = 0x80;
             wp->value_E      = 0;
             wp->value_F++;
@@ -877,7 +877,7 @@ void st05_em2a_fly(ST05_ACTOR *wp)
                 return;
             }
             wp->value_E++;
-            wp->velocity.v.y = D_801318B8[wp->value_E];
+            wp->velocity.v.y = st05_em2a_bounce_speed_tbl[wp->value_E];
             wp->velocity.v.x = (wp->velocity.v.x << 10) >> 12;
             wp->velocity.v.z = (wp->velocity.v.z << 10) >> 12;
             ep               = (ST05_SPARK *)Open_EFFECT_WORK();

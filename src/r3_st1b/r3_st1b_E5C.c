@@ -563,10 +563,10 @@ void st1b_event_init(STAGE_ROOM_WORK *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    Sce_script_set(D_8010DD68, D_8010DB10);
+    Sce_script_set(st1b_event_script, D_8010DB10);
     for (i = 0; i < 7; i++)
     {
-        Sce_slot_open(&D_8010DCF0[i]);
+        Sce_slot_open(&st1b_event_slot_tbl[i]);
     }
 }
 

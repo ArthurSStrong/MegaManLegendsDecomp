@@ -559,8 +559,8 @@ extern uint8 D_80118370[][2];
 
 void st19_pl_face_update(STAGE_PL_VIEW *pl);
 
-extern uint8 D_801171D0[];
-extern uint8 D_801171D8[][8];
+extern uint8 st19_exit_lock_ids[];
+extern uint8 st19_exit_lock_tbl[][8];
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(uint8 *ids, uint8 *flags);
 
@@ -594,8 +594,8 @@ void Sce_slot_close(sint32 flag);
 extern STAGE_OBJ_FUNC st19_em40_01_pose_tbl[];
 
 extern uint8 D_801190D8[];
-extern STAGE_ROOM2_FUNC D_801197C0[];
-extern STAGE_SCRIPT_ENTRY D_8011909C[];
+extern STAGE_ROOM2_FUNC st19_event_script[];
+extern STAGE_SCRIPT_ENTRY st19_event_slot_tbl[];
 
 extern STAGE_OBJ_FUNC st19_w5a4_09_0c_pose_tbl[];
 void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face);
@@ -608,10 +608,10 @@ extern STAGE_XYZ D_80118388[];
 
 extern STAGE_OBJ_FUNC st19_em41_01_pose_tbl[];
 
-extern void *D_80116820[];
-extern void *D_80116970[];
-extern void *D_80116A88[];
-extern uint8 D_80116A98[][0x28];
+extern void *st19_room_layer_tbl[];
+extern void *st19_room_spawn_tbl[];
+extern void *st19_room_exit_tbl[];
+extern uint8 st19_room_fog_tbl[][0x28];
 extern uint8 D_80116B38[][8];
 extern sint32 D_80116B90[];
 

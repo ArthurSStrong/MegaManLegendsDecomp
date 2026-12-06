@@ -436,10 +436,10 @@ extern STCOM16_KIND **Em_param_tbl;
 extern STCOM16_FUNC st1d_stcom16_jump_tbl[]; // routine_2 handlers (st1d_stcom16_jump)
 extern STCOM16_FUNC st1d_stcom16_vanish_tbl[]; // routine_2 handlers (st1d_stcom16_vanish)
 extern ST1D_SPAWN_REC D_80113FC0[];
-extern void *D_80114474[];
-extern void *D_80114798[];
-extern void *D_80114858[];
-extern uint8 D_80114870[][0x28];
+extern void *st1d_room_layer_tbl[];
+extern void *st1d_room_spawn_tbl[];
+extern void *st1d_room_exit_tbl[];
+extern uint8 st1d_room_fog_tbl[][0x28];
 extern uint8 D_80114960[][8];
 extern sint32 D_801149E0[];
 extern STAGE_SLOT_FUNC st1d_w5a4_14_tbl[];

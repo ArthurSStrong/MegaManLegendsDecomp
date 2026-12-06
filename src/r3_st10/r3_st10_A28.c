@@ -226,10 +226,10 @@ void st10_event_init(STAGE_ROOM *wp)
 
     Sce_camera_start(0, 0, 0);
     D_800BC7F0 = D_80110174;
-    wp->tbl_A4 = D_801101C8;
-    slot       = Sce_slot_open(&D_801101A0[0]);
+    wp->tbl_A4 = st10_event_script;
+    slot       = Sce_slot_open(&st10_event_slot_tbl[0]);
     slot->flags_6 &= ~0x20;
-    slot = Sce_slot_open(&D_801101A0[1]);
+    slot = Sce_slot_open(&st10_event_slot_tbl[1]);
     slot->flags_6 &= ~0x20;
     STAGE_PL.routine_0 = 3;
     STAGE_PL.routine_1 = 0;

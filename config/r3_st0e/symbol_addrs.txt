@@ -351,3 +351,6 @@ st0e_shl1c_variant_4_action_0 = 0x80108448; // type:func
 st0e_shl1c_variant_4_action_1 = 0x80108540; // type:func
 st0e_drop_rise = 0x8010D8E4; // type:func
 st0e_em35_01_box = 0x801102C8;
+st0e_room_spawn_tbl = 0x8010FC8C;
+st0e_room_exit_tbl = 0x8010FE18;
+st0e_room_fog_tbl = 0x8010FE24;

@@ -579,8 +579,8 @@ extern STAGE_SLOT_FUNC st0d_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st0d_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st0d_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st0d_w50_kind_tbl[];
-extern uint8 D_8010C7D8[];
-extern uint8 D_8010C7E0[][8];
+extern uint8 st0d_exit_lock_ids[];
+extern uint8 st0d_exit_lock_tbl[][8];
 extern STAGE_ROOM2_FUNC *st0d_room_script_tbl[];
 extern STAGE_ROOM2_FUNC D_8010C840[];
 extern STAGE_ROOM2_FUNC D_8010CF54[];
@@ -628,10 +628,10 @@ extern uint8 st0d_sign_box[];
 extern uint8 D_80100004[];
 extern const STCOM_FIXED_VECTOR D_801000F0; // a model scale
 extern const STCOM_FIXED_VECTOR D_80100118; // st0d_orbit_move's scale
-extern void *D_8010BFA4[];
-extern void *D_8010C0D4[];
-extern void *D_8010C1DC[];
-extern uint8 D_8010C1F4[][0x28];
+extern void *st0d_room_layer_tbl[];
+extern void *st0d_room_spawn_tbl[];
+extern void *st0d_room_exit_tbl[];
+extern uint8 st0d_room_fog_tbl[][0x28];
 extern uint8 D_8010C2E4[][8];
 extern sint32 D_8010C2F4[];
 extern uint8 D_8010C84C[];

@@ -21,7 +21,7 @@ void st10_room_init(void)
     STAGE_PL_VIEW *pl;
     void *spawn;
     sint16 *cells;
-    Map_layer_set(D_8010F394[Game_work.value_51]);
+    Map_layer_set(st10_room_layer_tbl[Game_work.value_51]);
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
     STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
@@ -58,10 +58,10 @@ void st10_room_init(void)
     {
         pl->value_44E = 0;
     }
-    spawn                     = D_8010F58C[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = D_8010F754[Game_work.value_51];
+    spawn                     = st10_room_spawn_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st10_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_8010F85C[D_8010F8F4[Game_work.value_51]], D_8010F76C[Game_work.value_51]);
+    Fog_room_set(D_8010F85C[D_8010F8F4[Game_work.value_51]], st10_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st10_room_reset();
 }
@@ -72,7 +72,7 @@ void st10_room_reset(void)
 {
     *(uint32 *)&D_800989F8.routine_4 = 0;
     Sce_slot_list_clear();
-    Sce_exit_lock_list(D_80110094, D_8011009C[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st10_exit_lock_ids, st10_exit_lock_tbl[STAGE_GAME_VALUE_52]);
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).

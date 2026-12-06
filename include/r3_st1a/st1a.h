@@ -779,10 +779,10 @@ extern uint8 D_80132F3C[];
 extern uint8 D_80132F58[];
 extern uint8 D_801330D0[];
 extern uint8 D_801330E4[];
-extern uint16 D_801330F0[];
+extern uint16 st1a_shl32_speed_tbl[];
 extern sint16 D_801330F4[];
-extern uint16 D_801330F8[];
-extern sint16 D_80133100[];
+extern uint16 st1a_shl32_accel_tbl[];
+extern sint16 st1a_shl32_max_speed_tbl[];
 extern uint8 D_80133108[];
 extern uint8 D_8013311C[];
 extern uint16 D_80133128;
@@ -810,7 +810,7 @@ extern uint8 D_80138D5C[];
 extern uint8 D_80138D5D[];
 extern sint32 D_80138DC8[];
 extern sint32 D_80138DD8[];
-extern uint8 D_80138EE0[][4];
+extern uint8 st1a_blast_color_tbl[][4];
 extern STAGE_OBJ50_FUNC st1a_blast_action_tbl[];
 extern STAGE_OBJ50_FUNC D_801336B8[];
 extern sint16 D_801396F4;
@@ -868,10 +868,10 @@ extern ST1A_SCENE_FUNC *st1a_w5a4_05_07_variant_tbl[];
 
 void st1a_spark_thrower_chase_set(ST1A_OBJ *wp);
 
-extern void *D_8012DAFC[];
-extern void *D_8012E0E0[];
-extern void *D_8012E4CC[];
-extern uint8 D_8012E510[][0x28];
+extern void *st1a_room_layer_tbl[];
+extern void *st1a_room_spawn_tbl[];
+extern void *st1a_room_exit_tbl[];
+extern uint8 st1a_room_fog_tbl[][0x28];
 extern uint8 D_8012E7B8[][8];
 extern sint32 D_8012E810[];
 extern sint32 D_8012CF28[];
@@ -4354,7 +4354,7 @@ typedef struct
 typedef struct
 {
     uint8 reserved0[8];     // 440
-    ST1A_HIT_REC hit_8[18]; // 448: by hit sphere (D_80132F90)
+    ST1A_HIT_REC hit_8[18]; // 448: by hit sphere (st1a_w5a4_16_00_atari_tbl)
     sint16 value_98;        // 4D8
     uint8 reserved9A[0x42]; // 4DA
     uint32 cried_DC;        // 51C: the life thresholds whose cry has played
@@ -4447,7 +4447,7 @@ typedef struct
     uint8 reserved3[5];
 } ST1A_FADE;
 
-extern ST1A_FLICKER D_80138E80[];
+extern ST1A_FLICKER st1a_blast_flicker_tbl[];
 extern ST1A_FLICKER D_80138EA0[];
 extern ST1A_FADE D_80138EC0[];
 
@@ -4461,8 +4461,8 @@ extern ST1A_UVWH D_801393C0[];
 
 #define ST1A_PL_U16(pl, offset) (*(uint16 *)((uint8 *)(pl) + (offset)))
 
-// A hit sphere of the breathing boss (D_80132F90, st1a_w5a4_16_00_atari_set): its center in a
-// part's frame, its radius and the part.
+// A hit sphere of the breathing boss (st1a_w5a4_16_00_atari_tbl, st1a_w5a4_16_00_atari_set): its
+// center in a part's frame, its radius and the part.
 typedef struct
 {
     sint16 x, y, z; // 0
@@ -4470,7 +4470,7 @@ typedef struct
     uint8 part_7;   // 7
 } ST1A_SPHERE_REC;
 
-extern ST1A_SPHERE_REC D_80132F90[18]; // the boss's hit spheres
+extern ST1A_SPHERE_REC st1a_w5a4_16_00_atari_tbl[18]; // the boss's hit spheres
 extern uint32 D_80133020[][4];         // hit kinds of spheres 0-7, by kind_E0 and attack
 extern uint32 D_80133040[][4];         // of spheres 8-17
 

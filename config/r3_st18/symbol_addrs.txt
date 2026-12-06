@@ -76,3 +76,7 @@ st18_shl_kind_tbl = 0x80101E38;
 st18_w48_kind_tbl = 0x80101E3C;
 st18_eve_kind_tbl = 0x80101E78;
 st18_w50_kind_tbl = 0x80101EA8;
+st18_room_layer_tbl = 0x80101F18;
+st18_room_spawn_tbl = 0x80101F9C;
+st18_room_exit_tbl = 0x80101FC0;
+st18_room_fog_tbl = 0x80101FCC;

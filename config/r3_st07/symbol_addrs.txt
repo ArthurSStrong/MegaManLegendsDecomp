@@ -147,3 +147,7 @@ st07_shl_kind_tbl = 0x801055B4;
 st07_w48_kind_tbl = 0x801055B8;
 st07_eve_kind_tbl = 0x801055F0;
 st07_w50_kind_tbl = 0x80105604;
+st07_room_layer_tbl = 0x80105658;
+st07_room_spawn_tbl = 0x80105728;
+st07_room_exit_tbl = 0x80105760;
+st07_room_fog_tbl = 0x80105780;

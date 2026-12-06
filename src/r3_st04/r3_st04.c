@@ -23,7 +23,7 @@ void st04_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    Map_layer_set(D_8010A8C8[Game_work.value_51]);
+    Map_layer_set(st04_room_layer_tbl[Game_work.value_51]);
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
     STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
@@ -54,10 +54,10 @@ void st04_room_init(void)
         }
     }
     pl->value_44E             = 0;
-    spawn                     = D_8010AA84[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = D_8010AC4C[Game_work.value_51];
+    spawn                     = st04_room_spawn_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st04_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_8010AD54[D_8010AD9C[Game_work.value_51]], D_8010AC64[Game_work.value_51]);
+    Fog_room_set(D_8010AD54[D_8010AD9C[Game_work.value_51]], st04_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st04_room_reset();
 }
@@ -65,16 +65,16 @@ void st04_room_init(void)
 // Locks the exits for Game_work.value_52 and resets the room script's routines.
 void st04_room_reset(void)
 {
-    Sce_exit_lock_list(D_8010AF44, D_8010AF4C[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[STAGE_GAME_VALUE_52]);
     if (STAGE_GAME_VALUE_52 == 0)
     {
         if (Sce_flag_test(2))
         {
-            Sce_exit_lock_list(D_8010AF44, D_8010AF4C[13]);
+            Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[13]);
         }
         else if (Sce_flag_test(0x46))
         {
-            Sce_exit_lock_list(D_8010AF44, D_8010AF4C[12]);
+            Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[12]);
         }
     }
     *(uint32 *)&D_800989F8.routine_4 = 0;

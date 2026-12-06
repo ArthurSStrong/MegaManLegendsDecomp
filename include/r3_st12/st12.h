@@ -79,8 +79,8 @@ extern uint32 D_80108AE0[];
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 extern uint8 D_801088F4[];
-extern STAGE_ROOM2_FUNC D_80108AF0[];
-extern STAGE_SCRIPT_ENTRY D_80108804[];
+extern STAGE_ROOM2_FUNC st12_event_script[];
+extern STAGE_SCRIPT_ENTRY st12_event_slot_tbl[];
 void st12_room_reset(void);
 void st12_room_script(void);
 sint32 st12_first_script(void);
@@ -102,10 +102,10 @@ void func_80100510(STAGE_ROOM_WORK *wp);
 extern sint32 D_80108BA0[];          // y rotation by variant_3 (func_801019EC)
 extern ST12_OBJ50_FUNC D_80108B94[]; // routine_1 handlers (func_801019EC)
 STCOM_MATRIX *MulMatrix(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
-extern void *D_801080D4[];       // model table by room
+extern void *st12_room_layer_tbl[];       // model table by room
 extern void *D_801081D4[];       // exit list by room
-extern void *D_80108160[];       // spawn list by room
-extern uint8 D_801081E8[][0x28]; // by room (Fog_room_set)
+extern void *st12_room_spawn_tbl[];       // spawn list by room
+extern uint8 st12_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_801082B0[][8];    // by D_80108330[room]
 extern sint32 D_80108330[];
 // The circle a ST12_ORBITER runs round (+0xCC).

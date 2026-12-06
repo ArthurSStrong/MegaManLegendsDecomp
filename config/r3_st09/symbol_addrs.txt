@@ -459,3 +459,6 @@ st09_stcom19_move_18308 = 0x80118308; // type:func
 st09_stcom19_move = 0x80119074; // type:func
 st09_stcom19_spawn = 0x801196C0; // type:func
 st09_em13_01_box = 0x8011DF58;
+st09_room_spawn_tbl = 0x8011D488;
+st09_room_fog_tbl = 0x8011DAD0;
+st09_stcom19_blink_color_tbl = 0x8011E4B0;

@@ -653,10 +653,10 @@ void st0b_face_set_4404(void *wp, STAGE_FACE16 *face, sint32 index);
 
 void Close_WORK_5A4(void *wp);
 
-extern void *D_80119354[];
+extern void *st0b_room_layer_tbl[];
 extern void *D_80119554[];
 extern void *D_801195EC[];
-extern uint8 D_8011960C[][0x28];
+extern uint8 st0b_room_fog_tbl[][0x28];
 extern uint8 D_8011974C[][8];
 
 sint32 Search_Player(void *track, void *wp);
@@ -1224,8 +1224,8 @@ void func_80118B38(STAGE_ROOM *wp);
 
 extern uint8 D_80120214[];
 extern uint8 D_80120114[];
-extern STAGE_ROOM2_FUNC D_80120324[];
-extern STAGE_SCRIPT_ENTRY D_801200D8[];
+extern STAGE_ROOM2_FUNC st0b_event_script[];
+extern STAGE_SCRIPT_ENTRY st0b_event_slot_tbl[];
 void st0b_event_init(STAGE_ROOM *wp);
 
 // The control block st0b_sub_watch and st0b_sub_attack take with their slot: flags, an angle, a

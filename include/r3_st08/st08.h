@@ -107,7 +107,7 @@ void st08_em13_02_init(STAGE_ACTOR *wp);
 
 void func_801104C8(STAGE_OBJ *wp);
 
-extern uint8 D_801127F4[][0x28]; // by room (Fog_room_set)
+extern uint8 st08_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80112F70[];
 extern uint8 D_80112F80[];
 extern uint8 D_80112F88[];
@@ -115,7 +115,7 @@ extern uint8 D_80112F90[];
 extern uint8 D_80112F98[];
 extern uint8 D_80112FA0[];
 extern uint8 D_80112FA8[];
-extern uint8 D_80113128[];
+extern uint8 st08_exit_lock_ids[];
 extern uint8 D_80113190[];
 extern uint8 D_801131B8[];
 extern uint8 D_801132EC[];
@@ -139,7 +139,7 @@ extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 sint32 Obj_id_work(sint32 arg);
 extern STAGE_OBJ_FUNC st08_em08_tbl[];
 extern STAGE_SLOT_FUNC st08_shl21_tbl[];
-extern uint8 D_80113130[][8];
+extern uint8 st08_exit_lock_tbl[][8];
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
 void Sce_exit_lock(sint32 a0, sint32 a1, sint32 a2);
@@ -314,9 +314,9 @@ extern uint8 D_80118514;
 
 void Sce_flag_select(sint32 a0);
 
-extern void *D_80112434[]; // room models by room
-extern void *D_8011262C[]; // spawn list by room
-extern void *D_801127DC[]; // exit list by room
+extern void *st08_room_layer_tbl[]; // room models by room
+extern void *st08_room_spawn_tbl[]; // spawn list by room
+extern void *st08_room_exit_tbl[]; // exit list by room
 extern sint32 D_8011295C[];
 extern STCOM_SVECTOR D_80112974;
 

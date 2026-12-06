@@ -313,7 +313,7 @@ void st0c_room_init(void)
 {
     STAGE_PL_VIEW *pl;
     void *spawn;
-    Map_layer_set(D_8010C3A4[Game_work.value_51]);
+    Map_layer_set(st0c_room_layer_tbl[Game_work.value_51]);
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
     STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
@@ -346,10 +346,10 @@ void st0c_room_init(void)
         }
         pl->value_44E = 1;
     }
-    spawn                     = D_8010C468[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = D_8010C4D8[Game_work.value_51];
+    spawn                     = st0c_room_spawn_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st0c_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawn, D_800C356D);
-    Fog_room_set(D_8010C588[D_8010C788[Game_work.value_51]], D_8010C4E8[Game_work.value_51]);
+    Fog_room_set(D_8010C588[D_8010C788[Game_work.value_51]], st0c_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st0c_room_reset();
 }
@@ -359,7 +359,7 @@ void st0c_room_init(void)
 void st0c_room_reset(void)
 {
     Sce_slot_list_clear();
-    Sce_exit_lock_list(D_8010CB98, D_8010CBA0[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st0c_exit_lock_ids, st0c_exit_lock_tbl[STAGE_GAME_VALUE_52]);
     *(uint32 *)&D_800989F8.routine_4 = 0;
 }
 
@@ -438,7 +438,7 @@ void func_80101000(STAGE_ROOM *wp)
             if (Sce_flag_test(0x30))
             {
                 Map_obj_remove(0x19D);
-                Sce_exit_lock_list(D_8010CB98, D_8010CBC0);
+                Sce_exit_lock_list(st0c_exit_lock_ids, D_8010CBC0);
                 wp->routine_4 = 0xFF;
             }
             break;
@@ -762,10 +762,10 @@ void st0c_event_init(STAGE_ROOM *wp)
     {
         D_800BC7F0 = D_8010CC3C;
     }
-    wp->tbl_A4 = D_8010CE4C;
+    wp->tbl_A4 = st0c_event_script;
     for (i = 0; i < 10; i++)
     {
-        Sce_slot_open(&D_8010CC00[i]);
+        Sce_slot_open(&st0c_event_slot_tbl[i]);
     }
     STAGE_PL.routine_0 = 3;
     STAGE_PL.routine_1 = 1;

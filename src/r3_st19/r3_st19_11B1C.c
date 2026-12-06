@@ -748,7 +748,7 @@ void st19_event_init(STAGE_ROOM *wp)
     sint32 i;
 
     D_800BC7F0 = D_801190D8;
-    wp->tbl_A4 = D_801197C0;
+    wp->tbl_A4 = st19_event_script;
     for (i = 0; i < 9; i++)
     {
         fx = (STAGE_FX *)Open_EFFECT_WORK();
@@ -773,7 +773,7 @@ void st19_event_init(STAGE_ROOM *wp)
     }
     for (i = 0; i < 3; i++)
     {
-        Sce_slot_open(&D_8011909C[i]);
+        Sce_slot_open(&st19_event_slot_tbl[i]);
     }
 }
 
