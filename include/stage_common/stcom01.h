@@ -78,7 +78,7 @@ typedef struct
     sint32 a, b, c;
 } STCOM01_PARAM3;
 
-extern uint8 stcom01_D_0550[];               // data_10 (stcom01_move_init)
+extern uint8 stcom01_box[];                  // data_10 (stcom01_move_init)
 extern STCOM01_FUNC stcom01_move01_tbl[];    // routine_1 handlers (stcom01_move_main)
 extern STCOM01_FUNC stcom01_move00_tbl[];    // routine_0 handlers (stcom01_move)
 extern STCOM01_FUNC stcom01_stand_tbl[];     // routine_2 handlers (stcom01_move_stand)

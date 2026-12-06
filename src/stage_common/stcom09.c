@@ -33,7 +33,7 @@ void stcom09_work_init(STCOM09_WORK *wp)
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
     wp->data_78          = stcom09_D_0028;
-    wp->data_10          = stcom09_D_001C;
+    wp->data_10          = stcom09_box;
     wp->velocity.x       = 10;
     wp->velocity.y       = 0;
     wp->velocity.z       = 0;

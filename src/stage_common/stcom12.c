@@ -57,7 +57,7 @@ void stcom12_move_init(STCOM12_WORK *wp)
     wp->position.y                                = Scr_height_check(wp);
     wp->position_fixed.y                          = wp->position.y << 16;
     wp->ctl.home_24                               = wp->position;
-    wp->data_10                                   = stcom12_D_0020;
+    wp->data_10                                   = stcom12_box;
     wp->ctl.dist_8                                = 0x7FFFFFFF;
     wp->value_6E                                  = 0;
     wp->value_B0                                  = 0;

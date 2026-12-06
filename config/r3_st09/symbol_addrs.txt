@@ -47,7 +47,7 @@ stcom09_R_0030 = 0x801001B8;
 stcom09_R_0048 = 0x801001D0;
 stcom09_type_tbl = 0x8011DFBC;
 stcom09_trap_tbl = 0x8011DFC4;
-stcom09_D_001C = 0x8011DFD8;
+stcom09_box = 0x8011DFD8;
 stcom09_D_0028 = 0x8011DFE4;
 // stcom10 (src/stage_common/stcom10.c): this stage's copy, under the shared names.
 stcom10_move = 0x80117878; // type:func

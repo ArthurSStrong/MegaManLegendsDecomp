@@ -62,7 +62,7 @@ void stcom01_move_init(STCOM01_WORK *wp)
     }
     ctl->pos_C     = wp->position;
     ctl->value_A   = wp->rotation.y;
-    wp->data_10    = stcom01_D_0550;
+    wp->data_10    = stcom01_box;
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->velocity.x = 0;

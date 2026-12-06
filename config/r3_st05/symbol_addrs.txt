@@ -73,7 +73,7 @@ stcom01_speed = 0x8010FD18; // type:func
 stcom01_player_near = 0x8010FD68; // type:func
 stcom01_shadow_tbl = 0x80130B8C;
 stcom01_speed_tbl = 0x8013106C;
-stcom01_D_0550 = 0x801310DC;
+stcom01_box = 0x801310DC;
 stcom01_move00_tbl = 0x801310E8;
 stcom01_move01_tbl = 0x801310F4;
 stcom01_stand_tbl = 0x80131118;
@@ -160,7 +160,7 @@ stcom05_waypoint_tbl = 0x801321F0;
 stcom05_D_0044 = 0x801321F8;
 stcom05_hint_tbl = 0x80132260;
 stcom05_D_00B0 = 0x80132264;
-stcom05_D_00BC = 0x80132270;
+stcom05_box = 0x80132270;
 // stcom06 (src/stage_common/stcom06.c): this stage's copy, under the shared names.
 stcom06_move = 0x80121A48; // type:func
 stcom06_move_init = 0x80121B70; // type:func
