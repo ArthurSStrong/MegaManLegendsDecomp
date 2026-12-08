@@ -1678,7 +1678,7 @@ extern ST19_TURRET_FUNC st19_boss_gun_tbl[]; // by ctl.count_7D
 
 extern uint8 D_800A395F;
 
-extern uint16 D_80117E8C[][2]; // sound scripts: (id, frames) pairs
+extern uint16 st19_em63_sound_tbl[][2]; // sound scripts: (id, frames) pairs
 
 void st19_face_eyes_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 

@@ -26,7 +26,7 @@ void stcom28_move_init(STCOM28_WORK *wp)
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
     Search_Player_Init(wp->ctl.track_C, 9, -0x60);
-    wp->data_78       = stcom28_D_000C;
+    wp->data_78       = stcom28_box;
     wp->jump_74       = 0;
     wp->ctl.counter_0 = 0;
     wp->ctl.sees_1C   = 0;

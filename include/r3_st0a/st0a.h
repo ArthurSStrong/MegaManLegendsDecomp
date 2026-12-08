@@ -890,9 +890,9 @@ extern uint32 st0a_homing_shot_damage_tbl[]; // Map_obj_hit_damage's amounts, by
 extern sint16 D_80116422[];
 extern uint16 D_80116424[];
 extern sint16 D_80116426[];
-extern sint16 D_801164E0[]; // the pieces' hit box
+extern sint16 st0a_drone_box[]; // the pieces' hit box
 extern ST0A_PIECE_FUNC st0a_drone_tbl[];
-extern uint8 D_80116560[];
+extern uint8 st0a_shl02_box[];
 extern uint8 D_8011B604;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];

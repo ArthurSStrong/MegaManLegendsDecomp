@@ -102,7 +102,7 @@ void st10_shl02_init(ST10_SHL *wp)
 
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = D_801148D4;
+    wp->box_78 = st10_shl02_box;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     if (wp->type_3 & 0x40)

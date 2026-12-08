@@ -23,7 +23,7 @@ void stcom20_move_init(STCOM20_WORK *wp)
 
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
-    wp->data_78            = stcom20_D_0000;
+    wp->data_78            = stcom20_box;
     wp->value_74           = 1;
     wp->param_C            = 0;
     wp->velocity.v.x       = 0;

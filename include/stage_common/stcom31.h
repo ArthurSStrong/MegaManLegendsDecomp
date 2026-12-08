@@ -62,7 +62,7 @@ typedef void (*STCOM31_FUNC)(STCOM31_WORK *wp);
 
 extern STCOM31_FUNC stcom31_move_tbl[];        // routine_0 handlers (stcom31_move)
 extern STCOM31_FUNC stcom31_state_tbl[];       // routine_1 handlers (stcom31_move_main)
-extern uint32 stcom31_D_0014[];                // data_78
+extern uint32 stcom31_box[];                   // data_78
 extern STCOM31_WAYPOINT stcom31_course0_tbl[]; // the first course
 extern STCOM31_WAYPOINT stcom31_course1_tbl[]; // the second course (param_F & 0x40)
 extern STCOM_SVECTOR stcom31_D_0078[4][4];     // exhaust offsets: four sets of four

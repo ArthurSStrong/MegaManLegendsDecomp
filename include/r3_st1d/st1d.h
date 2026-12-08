@@ -466,7 +466,7 @@ extern STAGE_SLOT_FUNC st1d_shooter_action_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_pick_attack_tbl[];
 extern ST1D_STUN_SPARK st1d_shooter_die_tbl[];
 extern uint8 D_80114DF1[];
-extern uint16 D_80114E00[];
+extern uint16 st1d_shooter_fire_angle_tbl[];
 extern uint8 st1d_shooter_box[];
 extern STAGE_SLOT_FUNC st1d_em59_tbl[];
 extern uint8 st1d_stcom16_box[];

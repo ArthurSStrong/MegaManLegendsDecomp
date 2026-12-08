@@ -516,7 +516,7 @@ void st00_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp)
                         fx->flags_0   = 5;
                         fx->kind_2    = 0x80;
                         fx->variant_3 = 0x42;
-                        Obj_pos_set(wp, D_8011C14C[i], 0, 0);
+                        Obj_pos_set(wp, st00_puncher_charge_dust_offset_tbl[i], 0, 0);
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = Scr_height_check(wp);
                         wp->position          = wp->position_prev;
@@ -602,7 +602,7 @@ void st00_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
                         fx->kind_2    = 0x80;
                         fx->variant_3 = 0x42;
                         fx->value_D   = 2;
-                        Obj_pos_set(wp, D_8011C154[i], 0, 0);
+                        Obj_pos_set(wp, st00_puncher_route_charge_dust_offset_tbl[i], 0, 0);
                         fx->sprite.position   = wp->position;
                         fx->sprite.position.y = Scr_height_check(wp);
                         wp->position          = wp->position_prev;
@@ -630,7 +630,7 @@ void st00_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
                         fx->kind_2    = 0x80;
                         fx->variant_3 = 0x42;
                         fx->value_D   = 2;
-                        Obj_pos_set(wp, D_8011C154[i], 0, 0);
+                        Obj_pos_set(wp, st00_puncher_route_charge_dust_offset_tbl[i], 0, 0);
                         fx->sprite.position = wp->position;
                         wp->position        = wp->position_prev;
                         wp->position_fixed  = wp->position_fixed_prev;
@@ -998,7 +998,7 @@ void st00_puncher_slam(STAGE_STCOM15_WORK_4E0 *wp)
                             fx->flags_0   = 5;
                             fx->kind_2    = 0x80;
                             fx->variant_3 = 0x42;
-                            Obj_pos_set(wp, D_8011C168[i], 0, 0);
+                            Obj_pos_set(wp, st00_puncher_slam_dust_offset_tbl[i], 0, 0);
                             fx->sprite.position = wp->position;
                             wp->position        = wp->position_prev;
                             wp->position_fixed  = wp->position_fixed_prev;
@@ -1085,7 +1085,7 @@ void st00_puncher_route_slam(STAGE_STCOM15_WORK_4E0 *wp)
                             fx->kind_2    = 0x80;
                             fx->variant_3 = 0x42;
                             fx->value_D   = 2;
-                            Obj_pos_set(wp, D_8011C170[i], 0, 0);
+                            Obj_pos_set(wp, st00_puncher_route_slam_dust_offset_tbl[i], 0, 0);
                             fx->sprite.position = wp->position;
                             wp->position        = wp->position_prev;
                             wp->position_fixed  = wp->position_fixed_prev;

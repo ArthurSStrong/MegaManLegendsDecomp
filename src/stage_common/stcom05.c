@@ -58,7 +58,7 @@ void stcom05_walker_init(STCOM05_WORK *wp)
     scale.z = 0x200;
     ScaleMatrix(&wp->matrix, &scale);
     wp->value_6E     = 0x400;
-    wp->data_78      = stcom05_D_00B0;
+    wp->data_78      = stcom05_box2;
     wp->data_10      = stcom05_box;
     wp->routine_0    = 1;
     wp->routine_1    = 0;
@@ -565,7 +565,7 @@ void stcom05_talker_init(STCOM05_WORK *wp)
     wp->value_74          = 0;
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
-    wp->data_78 = stcom05_D_00B0;
+    wp->data_78 = stcom05_box2;
     wp->data_10 = stcom05_box;
     if (wp->param_D != 0)
     {

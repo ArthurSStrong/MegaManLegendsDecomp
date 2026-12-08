@@ -691,7 +691,7 @@ extern uint8 st06_em14_0b_box[];
 extern uint8 st06_em20_box[];
 extern uint8 st06_em23_box[];
 extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
-extern uint8 D_80125384[];
+extern uint8 st06_em24_03_box2[];
 extern uint8 st06_em24_03_box[];
 // Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
 extern STCOM_SVECTOR D_8012539C[];
@@ -701,8 +701,8 @@ extern uint8 D_801253C4[];
 extern uint8 st06_em25_04_box[];
 extern uint8 st06_em25_0b_box[];
 extern uint8 st06_em26_04_box[];
-extern uint8 D_80125458[];
-extern uint8 D_80125470[];
+extern uint8 st06_em28_02_box[];
+extern uint8 st06_em2a_01_box[];
 // An animation and its argument for EM_Char_Set, by routine (func_80114798).
 typedef struct
 {
@@ -744,7 +744,7 @@ typedef struct
 
 extern ST06_CRAB_START st06_crab_open_tbl[]; // the crabs' first spawn (st06_crab_mgr_open)
 extern ST06_CRAB_START st06_crab_start_tbl[];
-extern STCOM_SVECTOR D_80125A80[];
+extern STCOM_SVECTOR st06_eve08_pos_tbl[];
 extern uint8 st06_boat_box[];
 extern uint16 st06_boat_sway_tbl[];
 extern STCOM_FIXED_VECTOR D_8012B838; // the scale
@@ -780,7 +780,7 @@ extern uint16 st06_crab_alive;
 extern uint8 D_8012BAA4;
 extern uint8 D_8012BAA8;
 extern STCOM_EFFECT *D_8012BB20[]; // six effect slots
-extern sint32 D_8012BB3C[];
+extern sint32 st06_eve08_life[];
 // Sixteen particle positions per column (st06_smoke_plume_init).
 extern STCOM_SVECTOR st06_smoke_plume_puffs[][16];
 extern STAGE_OBJ *D_8012BE94; // D_8012BE88[3]
@@ -992,10 +992,10 @@ void st06_em14_00_move(ST06_ACTOR *wp);
 void func_8010DD0C(STAGE_OBJ *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-extern STCOM_FIXED_VECTOR D_8012BA60;
+extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_12a60;
 sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp);
 
-extern STCOM_FIXED_VECTOR D_8012BA20;
+extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_d8a4;
 sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp);
 
 void func_801138A0(ST06_ACTOR *wp);
@@ -1031,12 +1031,12 @@ void func_80102288(sint8 index);
 
 void st06_em23_explosion_open(STCOM_SVECTOR *pos);
 
-extern STCOM_FIXED_VECTOR D_8012BA78;
+extern STCOM_FIXED_VECTOR st06_em25_0b_cam_target;
 sint32 st06_em25_0b_talk_start(ST06_ACTOR *wp);
 
 void func_80113B34(ST06_ACTOR *wp);
 
-extern STCOM_FIXED_VECTOR D_8012BA40;
+extern STCOM_FIXED_VECTOR st06_em14_0b_cam_target;
 sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp);
 
 sint32 Scr_height_check(void *wp);

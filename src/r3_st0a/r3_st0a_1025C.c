@@ -339,7 +339,7 @@ void st0a_drone_init(ST0A_PIECE *wp)
     model      = &wp->model;
     wp->hit_C4 = 0;
     wp->hit_C8 = 0;
-    wp->box_78 = D_801164E0;
+    wp->box_78 = st0a_drone_box;
     wp->flags_0 |= 6;
     for (variant = 0; variant < 4; variant++)
     {

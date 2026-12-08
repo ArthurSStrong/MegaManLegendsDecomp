@@ -558,7 +558,7 @@ extern uint8 D_8011A3C4[];
 extern STAGE_ROOM2_FUNC D_8011A410[];
 extern uint8 D_8011AAF0[];
 extern STCOM_SVECTOR D_8011AB24[][4];
-extern uint8 D_8011AB48[];
+extern uint8 st0b_w5a4_0c_01_box[];
 extern STCOM_SVECTOR D_8011AB54;
 extern sint16 D_8011AB56;
 extern sint16 D_8011AB58;
@@ -575,7 +575,7 @@ extern sint16 D_8011ABE8;
 extern uint8 D_8011ABFC[];
 extern uint8 st0b_smoke_u_tbl[];
 extern sint16 D_8011B424[]; // st0b_sub_dive: the glow level per palette slot
-extern uint8 D_8011B454[];
+extern uint8 st0b_plane_box[];
 extern sint16 st0b_plane_wobble_tbl[];
 extern sint32 st0b_homing_shot_atari_tbl[];
 extern sint32 st0b_homing_shot_damage_tbl[];
@@ -654,8 +654,8 @@ void st0b_face_set_4404(void *wp, STAGE_FACE16 *face, sint32 index);
 void Close_WORK_5A4(void *wp);
 
 extern void *st0b_room_layer_tbl[];
-extern void *D_80119554[];
-extern void *D_801195EC[];
+extern void *st0b_room_spawn_tbl[];
+extern void *st0b_room_exit_tbl[];
 extern uint8 st0b_room_fog_tbl[][0x28];
 extern uint8 D_8011974C[][8];
 
@@ -2698,9 +2698,9 @@ void st0b_w5a4_0c_open(ST0B_EVENT *wp);
 // above the loads before it (st0b_eve09_init).
 #define ST0B_GAME_174 (*(uint16 *)((uint8 *)&Game_work + 0x174))
 
-extern ST0B_PLACE D_8011C204[];
+extern ST0B_PLACE st0b_eve09_em2c_place_tbl[];
 
-extern ST0B_PLACE D_8011C2D4[];
+extern ST0B_PLACE st0b_eve09_em32_place_tbl[];
 
 // PsyQ's DR_MOVE (a VRAM-to-VRAM move primitive, 0x18 bytes).
 typedef struct

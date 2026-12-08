@@ -111,7 +111,7 @@ typedef struct
 
 typedef void (*STCOM24_FUNC)(STCOM24_WORK *wp);
 
-extern sint16 stcom24_D_0000[];          // data_78
+extern sint16 stcom24_box[];             // data_78
 extern STCOM24_FUNC stcom24_move_tbl[];  // routine_0 handlers (stcom24_move)
 extern STCOM24_FUNC stcom24_shoot_tbl[]; // routine_1 handlers (stcom24_shoot)
 extern STCOM24_FUNC stcom24_guard_tbl[]; // routine_1 handlers (stcom24_guard)

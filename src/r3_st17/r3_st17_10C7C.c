@@ -771,7 +771,7 @@ void st17_shl02_init(ST17_SHL *wp)
 
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = D_8011C23C;
+    wp->box_78 = st17_shl02_box;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     if (wp->type_3 & 0x40)
@@ -977,7 +977,7 @@ void st17_boss_part_fx_0(STAGE_FX *wp)
         wp->flags_0 |= 2;
         wp->mode_14  = 0x3D48000E;
         wp->color_18 = 0x2E808080;
-        wp->u_22     = D_8011C264[0];
+        wp->u_22     = st17_boss_part_fx_0_uv_tbl[0];
         wp->v_23     = D_8011C265[0];
         wp->w_24     = 0x60;
         wp->value_C  = 0;
@@ -987,7 +987,7 @@ void st17_boss_part_fx_0(STAGE_FX *wp)
     if (wp->value_C < 12)
     {
         wp->timer_D = (wp->value_C >> 1) % 6;
-        wp->u_22    = D_8011C264[wp->timer_D * 2];
+        wp->u_22    = st17_boss_part_fx_0_uv_tbl[wp->timer_D * 2];
         wp->v_23    = D_8011C265[wp->timer_D * 2];
         wp->y_1E -= 6 + (rand() & 7);
         wp->z_20 += 12 + (rand() & 7);
@@ -1224,14 +1224,14 @@ void st17_burst_flash_init(STAGE_FX *wp)
     wp->color_18 = 0x2E404040;
     wp->mode_14  = 0x3D080029;
     wp->frame_E  = 2;
-    wp->u_22     = D_8011C270[wp->type_F * 2];
+    wp->u_22     = st17_burst_flash_uv_tbl[wp->type_F * 2];
     wp->v_23     = D_8011C271[wp->type_F * 2];
     wp->w_24     = 0x30;
     owner        = Obj_id_work(wp->value_C);
     m            = owner->matrix_1E8[wp->timer_D];
-    v.x          = D_8011C2A4[wp->timer_D - 1].x;
+    v.x          = st17_burst_flash_offset_tbl[wp->timer_D - 1].x;
     v.y          = 0;
-    v.z          = D_8011C2A4[wp->timer_D - 1].z;
+    v.z          = st17_burst_flash_offset_tbl[wp->timer_D - 1].z;
     ApplyMatrix(&m, &v, &out);
     joint = owner->joint_180[wp->timer_D];
     out.x += joint.x;
@@ -1268,7 +1268,7 @@ void st17_burst_flash_anim(STAGE_FX *wp)
     {
         wp->frame_E = 2;
         wp->type_F++;
-        wp->u_22 = D_8011C270[wp->type_F * 2];
+        wp->u_22 = st17_burst_flash_uv_tbl[wp->type_F * 2];
         wp->v_23 = D_8011C271[wp->type_F * 2];
         if (wp->type_F == 2)
         {

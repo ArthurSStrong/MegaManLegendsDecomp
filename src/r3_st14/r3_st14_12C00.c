@@ -106,7 +106,7 @@ void st14_eve17_action_1(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            MojiTaskExec2(4, D_80116248[wp->u_C.b.byte_C]);
+            MojiTaskExec2(4, st14_eve17_msg_tbl[wp->u_C.b.byte_C]);
             if ((0x48 >> wp->u_C.b.byte_C) & 1)
             {
                 STAGE_PL.flags_bd |= 0x40;

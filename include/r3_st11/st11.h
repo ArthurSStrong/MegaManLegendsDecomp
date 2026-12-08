@@ -20,7 +20,7 @@ extern uint8 D_80109B9C[];
 extern uint8 D_80109BA4[];
 extern uint8 D_80109BAC[];
 extern uint8 st11_exit_lock_ids[];
-extern uint8 D_8010A484[];
+extern uint8 st11_shl02_box[];
 extern uint8 D_8010E1B8[];
 
 void Sce_slot_open_list(uint8 *);

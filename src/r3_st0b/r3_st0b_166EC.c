@@ -143,7 +143,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 1:
             if (trigger != 0)
             {
-                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 0, &D_8011C204[0]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 0, &st0b_eve09_em2c_place_tbl[0]);
                 wp->value_C++;
                 wp->timer_1C = 0;
                 if (Moji_flag & 0x800000)
@@ -187,7 +187,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 1; i < 4; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 wp->value_C++;
                 wp->routine_2++;
@@ -198,11 +198,11 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 4; i < 7; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 for (i = 0; i < 4; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &st0b_eve09_em32_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x19);
                 wp->value_C++;
@@ -222,7 +222,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
                 }
                 for (i = 7; i < 10; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -244,7 +244,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 4; i < 8; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &D_8011C2D4[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x32, i, &st0b_eve09_em32_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x1B);
                 wp->timer_1C = 0;
@@ -257,7 +257,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 10; i < 13; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -270,7 +270,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 13; i < 17; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x19);
                 wp->timer_1C = 0;
@@ -295,7 +295,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 17; i < 20; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 MojiTaskExec2(4, 0x1A);
                 wp->timer_1C = 0;
@@ -308,7 +308,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 20; i < 24; i++)
                 {
-                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &D_8011C204[i]);
+                    st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, i, &st0b_eve09_em2c_place_tbl[i]);
                 }
                 wp->timer_1C = 0;
                 wp->value_C++;
@@ -318,7 +318,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 13:
             if (trigger != 0)
             {
-                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 24, &D_8011C204[24]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 24, &st0b_eve09_em2c_place_tbl[24]);
                 wp->timer_1C = 0;
                 wp->value_C++;
                 wp->routine_2++;
@@ -327,7 +327,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
         case 14:
             if (trigger != 0)
             {
-                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 25, &D_8011C204[25]);
+                st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 25, &st0b_eve09_em2c_place_tbl[25]);
                 for (i = 4; i < 8; i++)
                 {
                     if (D_801203D4[i]->flags_0 != 0 && D_801203D4[i]->kind_2 == 0x32)

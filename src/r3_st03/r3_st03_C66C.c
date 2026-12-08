@@ -38,7 +38,7 @@ void st03_em24_01_init(ST03_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->value_78              = (sint32)D_801170F8;
+    wp->value_78              = (sint32)st03_em24_01_box;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
@@ -382,7 +382,7 @@ void st03_em25_01_init(ST03_ACTOR *wp)
     wp->value_6E          = 0x80;
     wp->value_B0          = 0x80;
     wp->value_B2          = 0x80;
-    wp->value_78          = (sint32)D_80117128;
+    wp->value_78          = (sint32)st03_em25_01_box2;
     wp->rotation.x        = 0;
     wp->rotation.z        = 0;
     wp->velocity.words[0] = 0;
@@ -660,7 +660,7 @@ void st03_em26_01_init(ST03_ACTOR *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->value_78              = (sint32)D_8011715C;
+    wp->value_78              = (sint32)st03_em26_01_box;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
@@ -982,10 +982,10 @@ sint32 st03_stcom04_talk_check(ST03_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        D_8011CAE8.x = wp->value_180[0].x;
-        D_8011CAE8.y = wp->value_180[0].y - 0x20;
-        D_8011CAE8.z = wp->value_180[0].z;
-        Camera_move_set_pause(&D_8011CAE8, 0x100,
+        st03_stcom04_cam_target.x = wp->value_180[0].x;
+        st03_stcom04_cam_target.y = wp->value_180[0].y - 0x20;
+        st03_stcom04_cam_target.z = wp->value_180[0].z;
+        Camera_move_set_pause(&st03_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }

@@ -23,7 +23,7 @@ void st1a_shl30_init(ST1A_PIECES *wp)
     {
         ((uint32 *)wp->piece_CC)[i] = 0;
     }
-    wp->value_78 = (sint32)D_801330D0;
+    wp->value_78 = (sint32)st1a_shl30_box;
     st1a_shl30_atari_set(wp);
 }
 
@@ -168,7 +168,7 @@ sint32 st1a_shl30_wall_check(ST1A_PIECES *wp)
         prev.x = (wp->position_fixed.v.x + step.x * i) >> 16;
         prev.y = (wp->position_fixed.v.y + step.y * i) >> 16;
         prev.z = (wp->position_fixed.v.z + step.z * i) >> 16;
-        if (Scr_line_calc(&pos, &prev, D_801330D0, 0xFFFF))
+        if (Scr_line_calc(&pos, &prev, st1a_shl30_box, 0xFFFF))
         {
             fx = Open_EFFECT_WORK();
             if (fx != NULL)
@@ -749,9 +749,9 @@ void st1a_shl33_burst(ST1A_10C *wp)
                     shot->flags_0    = 1;
                     shot->kind_2     = 0x32;
                     shot->variant_3  = 3;
-                    shot->velocity.x = rsin(angle + D_80133160[i]);
+                    shot->velocity.x = rsin(angle + st1a_shl33_burst_angle_tbl[i]);
                     shot->velocity.y = 0;
-                    shot->velocity.z = rcos(angle + D_80133160[i]);
+                    shot->velocity.z = rcos(angle + st1a_shl33_burst_angle_tbl[i]);
                     shot->position   = wp->position;
                 }
             }

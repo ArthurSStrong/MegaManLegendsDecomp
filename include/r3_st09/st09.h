@@ -557,13 +557,13 @@ extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
 extern ST09_STCOM13_FUNC st09_em13_01_tbl[]; // routine_0 handlers (st09_em13_01_move)
 extern uint32 D_8011DD60;              // the objects still to be ended, one bit per slot
 extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
-extern sint32 D_8011BBB4[];
+extern sint32 st09_room_automap_tbl[];
 extern ST09_SPAWN_REC D_8011C9A0[];
 extern void *st09_room_spawn_tbl[];
 extern uint8 D_8011D4B2;
 extern uint8 D_8011D542;
 extern uint8 D_8011D67B;
-extern void *D_8011DAAC[];
+extern void *st09_room_exit_tbl[];
 extern uint8 st09_room_fog_tbl[][0x28];
 extern uint8 D_8011DC38[][8];
 extern sint32 D_8011DC90[];
@@ -616,11 +616,15 @@ extern uint8 D_8011E244[];
 extern sint16 D_8011E246;
 extern sint16 D_8011E248;
 extern sint16 D_8011E24A;
-extern sint16 D_8011E24C[]; // the three dust puffs' offsets (st09_puncher_charge)
-extern sint16 D_8011E254[]; // the three dust puffs' offsets (st09_puncher_route_charge)
+// The three dust puffs' offsets (st09_puncher_charge).
+extern sint16 st09_puncher_charge_dust_offset_tbl[];
+// The three dust puffs' offsets (st09_puncher_route_charge).
+extern sint16 st09_puncher_route_charge_dust_offset_tbl[];
 extern uint16 D_8011E25C[];
-extern sint16 D_8011E268[]; // the three dust puffs' offsets (st09_puncher_slam)
-extern sint16 D_8011E270[]; // the three dust puffs' offsets (st09_puncher_route_slam)
+// The three dust puffs' offsets (st09_puncher_slam).
+extern sint16 st09_puncher_slam_dust_offset_tbl[];
+// The three dust puffs' offsets (st09_puncher_route_slam).
+extern sint16 st09_puncher_route_slam_dust_offset_tbl[];
 extern STCOM_SVECTOR D_8011E2F8[];
 extern STCOM_SVECTOR D_8011E3C8[3];
 extern uint8 st09_stcom19_blink_color_tbl[];

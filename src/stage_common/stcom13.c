@@ -37,7 +37,7 @@ void stcom13_move_init(STCOM13_WORK *wp)
     Search_Player_Init(ctl->track_24, 0, -0x60);
     ctl->timer_36    = 300;
     life             = Em_param_tbl[wp->kind_2]->life_18;
-    wp->data_78      = stcom13_D_0020;
+    wp->data_78      = stcom13_box;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = life;
     wp->data_10                                      = NULL;
     switch (wp->variant_3)

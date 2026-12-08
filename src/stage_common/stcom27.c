@@ -30,7 +30,7 @@ void stcom27_move_init(STCOM27_WORK *wp)
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
     Search_Player_Init(wp->ctl.track_0, 4, -0x60);
-    wp->data_78 = stcom27_D_000C;
+    wp->data_78 = stcom27_box;
     wp->life_6E = wp->life_max_B0 = Em_param_tbl[wp->kind_2]->life_8 << 4;
     wp->jump_74                   = 0;
     wp->damage_B2                 = 0;

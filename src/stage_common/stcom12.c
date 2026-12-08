@@ -52,7 +52,7 @@ void stcom12_move_init(STCOM12_WORK *wp)
     Model_work_init(wp, NULL);
     scale           = stcom12_scale_tbl[wp->param_E];
     wp->scale.v.pad = 0x4210;
-    wp->data_78     = stcom12_D_002C;
+    wp->data_78     = stcom12_box2;
     wp->scale.v.x = wp->scale.v.y = wp->scale.v.z = scale;
     wp->position.y                                = Scr_height_check(wp);
     wp->position_fixed.y                          = wp->position.y << 16;

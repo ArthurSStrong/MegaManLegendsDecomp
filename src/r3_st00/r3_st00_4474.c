@@ -920,7 +920,7 @@ void st00_em1f_init(ST00_OBJ *wp)
     wp->value_360      = 0;
     Search_Player_Init(wp->track_36C, 0, -0x60);
     life                      = Em_param_tbl[wp->kind_2]->life_8;
-    wp->value_78              = D_8011C014;
+    wp->value_78              = st00_em1f_box;
     wp->value_10              = 0;
     wp->routine_0             = 1;
     wp->routine_1             = 0;

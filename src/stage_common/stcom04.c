@@ -29,7 +29,7 @@ void stcom04_work_init(STCOM04_WORK *wp)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->data_78          = stcom04_D_0010;
+    wp->data_78          = stcom04_box;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
     wp->ctl.rot_speed.x  = 10;

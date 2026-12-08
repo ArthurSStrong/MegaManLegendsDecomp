@@ -749,8 +749,8 @@ extern STAGE_SCRIPT_ENTRY D_8013064C[];
 extern uint8 D_80130674[];
 extern STAGE_ROOM2_FUNC D_80131270[];
 extern uint16 D_801315A0[];
-extern sint32 D_80131DDC[];
-extern uint16 D_80131DF0[];
+extern sint32 st1a_em30_kind_tbl[];
+extern uint16 st1a_em30_anim_tbl[];
 extern uint8 D_80131EFC[];
 extern uint8 D_80131EFD[];
 extern uint8 D_80131EFE[];
@@ -763,7 +763,7 @@ typedef struct
 
 extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
 extern uint8 D_80131F45[];
-extern uint16 D_80131F54[];
+extern uint16 st1a_shooter_fire_angle_tbl[];
 extern uint8 st1a_shooter_box[];
 extern STCOM_SVECTOR D_80132130[]; // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
 extern sint8 *D_80132164[];
@@ -777,7 +777,7 @@ extern uint8 D_80132F10[];
 extern uint8 D_80132F20[];
 extern uint8 D_80132F3C[];
 extern uint8 D_80132F58[];
-extern uint8 D_801330D0[];
+extern uint8 st1a_shl30_box[];
 extern uint8 st1a_shl32_box[];
 extern uint16 st1a_shl32_speed_tbl[];
 extern sint16 D_801330F4[];
@@ -790,7 +790,7 @@ extern sint16 D_8013312C;
 // An array view of D_8013312C: its load stays after struct stores (st1a_shl33_charge).
 extern sint16 D_8013312C_A[] __asm__("D_8013312C");
 extern sint16 D_80133130;
-extern sint16 D_80133160[];
+extern sint16 st1a_shl33_burst_angle_tbl[];
 extern uint8 st1a_shl34_box[];
 extern STCOM_FIXED_VECTOR D_80133198;
 extern uint16 D_80133264[];
@@ -874,7 +874,7 @@ extern void *st1a_room_exit_tbl[];
 extern uint8 st1a_room_fog_tbl[][0x28];
 extern uint8 D_8012E7B8[][8];
 extern sint32 D_8012E810[];
-extern sint32 D_8012CF28[];
+extern sint32 st1a_room_automap_tbl[];
 void Pl00_shot_enable_off(void *pl);
 void Pl00_shot_enable_on(void *pl);
 

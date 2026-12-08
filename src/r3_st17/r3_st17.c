@@ -1415,7 +1415,7 @@ void st17_em32_03_init(STAGE_OBJ *wp, ST17_PART28 *part)
     wp->value_44.half[1]    = 0;
     wp->value_44.half[0]    = 0;
     life                    = Em_param_tbl[wp->kind_2]->life_C * 16;
-    wp->value_78            = (sint32)D_8011B054;
+    wp->value_78            = (sint32)st17_em32_03_box;
     wp->routine_0           = 1;
     wp->routine_1           = 0;
     wp->routine_2           = 0;
@@ -3139,7 +3139,7 @@ void st17_w5a4_03_draw_1(ST17_CELL *cell, sint32 color)
     STCOM23_PACKET *p;
     sint32 u;
 
-    u          = D_8011B534[cell->frame_6 >> 2];
+    u          = st17_w5a4_03_u_tbl[cell->frame_6 >> 2];
     p          = Billboard_alloc();
     p->code_4  = color - cell->shade_5 * 0x10101;
     p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);
@@ -3159,7 +3159,7 @@ void st17_w5a4_03_draw_2(ST17_CELL *cell, sint32 color)
 
     if (cell->state_4 < 2)
     {
-        u          = D_8011B534[cell->frame_6 >> 2];
+        u          = st17_w5a4_03_u_tbl[cell->frame_6 >> 2];
         p          = Billboard_alloc();
         p->code_4  = color - cell->shade_5 * 0x10101;
         p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);
@@ -3178,7 +3178,7 @@ void st17_w5a4_03_draw_3(ST17_CELL *cell, sint32 color)
     STCOM23_PACKET *p;
     sint32 u;
 
-    u          = D_8011B534[cell->frame_6 >> 2];
+    u          = st17_w5a4_03_u_tbl[cell->frame_6 >> 2];
     p          = Billboard_alloc();
     p->code_4  = color - cell->shade_5 * 0x10101;
     p->xy_8    = (uint16)cell->x_A | (cell->y_C << 16);
@@ -5556,7 +5556,7 @@ void st17_w5a4_0f_00_wreck_update(STAGE_OBJ *wp)
         wp->u_4E0.hw.value_4 = D_8011BD48[rand() & 7];
         for (i = 0; i < 3; i++)
         {
-            joint = D_8011BD50[rand() & 0xF];
+            joint = st17_w5a4_0f_00_wreck_joint_tbl[rand() & 0xF];
             fx    = Open_EFFECT_WORK();
             if (fx != NULL)
             {
@@ -5619,11 +5619,13 @@ void st17_w5a4_0f_00_side_shot(STAGE_OBJ *wp, sint32 side, sint32 level)
 
     if (side == 0)
     {
-        Calc_local_vec(&fixed, (wp->rotation.y - D_8011BD64[level]) & 0xFFF, 0x400, 0, 0);
+        Calc_local_vec(&fixed, (wp->rotation.y - st17_w5a4_0f_00_side_angle_tbl[level]) & 0xFFF,
+                       0x400, 0, 0);
     }
     else
     {
-        Calc_local_vec(&fixed, (wp->rotation.y + D_8011BD64[level]) & 0xFFF, 0x400, 0, 0);
+        Calc_local_vec(&fixed, (wp->rotation.y + st17_w5a4_0f_00_side_angle_tbl[level]) & 0xFFF,
+                       0x400, 0, 0);
     }
     Obj_pos_adj_round(&fixed, &v);
     shot = Open_SHL_WORK();
@@ -5633,14 +5635,15 @@ void st17_w5a4_0f_00_side_shot(STAGE_OBJ *wp, sint32 side, sint32 level)
         shot->kind_2             = 1;
         shot->value_4            = 0;
         shot->value_F            = 4;
-        shot->position.x         = ST17_JOINT(wp)[D_8011BD60[side]].x;
-        shot->position.y         = ST17_JOINT(wp)[D_8011BD60[side]].y - 8;
-        shot->position.z         = ST17_JOINT(wp)[D_8011BD60[side]].z;
+        shot->position.x         = ST17_JOINT(wp)[st17_w5a4_0f_00_side_joint_tbl[side]].x;
+        shot->position.y         = ST17_JOINT(wp)[st17_w5a4_0f_00_side_joint_tbl[side]].y - 8;
+        shot->position.z         = ST17_JOINT(wp)[st17_w5a4_0f_00_side_joint_tbl[side]].z;
         shot->position_fixed.v.x = shot->position.x << 16;
         shot->position_fixed.v.y = shot->position.y << 16;
         shot->position_fixed.v.z = shot->position.z << 16;
-        Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y, D_8011BD6C[side].x,
-                     0, D_8011BD6C[side].z);
+        Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y,
+                     st17_w5a4_0f_00_side_offset_tbl[side].x, 0,
+                     st17_w5a4_0f_00_side_offset_tbl[side].z);
         shot->value_44.half[0] = v.x << 8;
         shot->value_44.half[1] = 0x3000;
         shot->value_48.half[0] = v.z << 8;
@@ -5672,7 +5675,8 @@ void st17_w5a4_0f_00_spread_shot(STAGE_OBJ *wp, sint32 index)
     STCOM_SVECTOR v;
     ST17_SHOT *shot;
 
-    Calc_local_vec(&fixed, (wp->rotation.y + D_8011BD9C[rand() & 7]) & 0xFFF, 0x400, 0, 0);
+    Calc_local_vec(&fixed, (wp->rotation.y + st17_w5a4_0f_00_spread_angle_tbl[rand() & 7]) & 0xFFF,
+                   0x400, 0, 0);
     Obj_pos_adj_round(&fixed, &v);
     shot = Open_SHL_WORK();
     if (shot != NULL)
@@ -5682,15 +5686,17 @@ void st17_w5a4_0f_00_spread_shot(STAGE_OBJ *wp, sint32 index)
         shot->value_4            = 0;
         shot->value_F            = 4;
         shot->position.x         = ST17_JOINT(wp)[5].x;
-        shot->position.y         = ST17_JOINT(wp)[5].y - D_8011BD94[index & 3];
+        shot->position.y =
+            ST17_JOINT(wp)[5].y - st17_w5a4_0f_00_spread_height_tbl[index & 3];
         shot->position.z         = ST17_JOINT(wp)[5].z;
         shot->position_fixed.v.x = shot->position.x << 16;
         shot->position_fixed.v.y = shot->position.y << 16;
         shot->position_fixed.v.z = shot->position.z << 16;
-        Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y, D_8011BD74[index].x,
-                     0, D_8011BD74[index].z);
+        Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y,
+                     st17_w5a4_0f_00_spread_offset_tbl[index].x, 0,
+                     st17_w5a4_0f_00_spread_offset_tbl[index].z);
         shot->value_44.half[0] = v.x << 8;
-        shot->value_44.half[1] = D_8011BDAC[rand() & 7];
+        shot->value_44.half[1] = st17_w5a4_0f_00_spread_speed_tbl[rand() & 7];
         shot->value_48.half[0] = v.z << 8;
         shot->value_4C.half[0] = 0;
         shot->value_4C.half[1] = 0;

@@ -154,10 +154,10 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        D_80137F68.x = wp->value_180.x;
-        D_80137F68.y = wp->value_180.y - 0x20;
-        D_80137F68.z = wp->value_180.z;
-        Camera_move_set_pause(&D_80137F68, 0x100,
+        st05_stcom04_cam_target.x = wp->value_180.x;
+        st05_stcom04_cam_target.y = wp->value_180.y - 0x20;
+        st05_stcom04_cam_target.z = wp->value_180.z;
+        Camera_move_set_pause(&st05_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }
@@ -1465,7 +1465,7 @@ void st05_plane_bank(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
     }
     else
     {
-        wp->rotation.z = D_8013192C[ctl->roll_C % 36];
+        wp->rotation.z = st05_plane_bank_roll_tbl[ctl->roll_C % 36];
         ctl->roll_C    = (ctl->roll_C + 1) & 0x7FFF;
     }
 }
@@ -2021,7 +2021,7 @@ void st05_boss_init(ST05_BOSS *wp)
     }
     Search_Player_Init(ctl->track_A0, 0xA, -0x1F4);
     wp->value_B2 = wp->value_B0 = wp->value_6E = Work_5A4_param_tbl[wp->kind_2]->life_8 << 6;
-    wp->value_78                               = (sint32)D_801319C8;
+    wp->value_78                               = (sint32)st05_boss_box;
     switch (wp->variant_3)
     {
         case 0:

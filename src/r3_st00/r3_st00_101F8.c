@@ -31,7 +31,7 @@ void st00_puncher_arm_init(ST00_FOLLOWER *wp)
     wp->scale_F8              = 0x1000;
     wp->scale_FC              = 0x1000;
     wp->value_6E              = 0x400;
-    wp->value_78              = D_8011C880;
+    wp->value_78              = st00_puncher_arm_box;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;

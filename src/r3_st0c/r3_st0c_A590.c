@@ -14,7 +14,7 @@ void st0c_shl02_init(ST0C_SHL *wp)
 
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = D_8010D7C4;
+    wp->box_78 = st0c_shl02_box;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     if (wp->type_3 & 0x40)

@@ -169,8 +169,8 @@ void st0f_em13_03_move(ST0F_OBJ *wp);
 void st0f_em26_02_move(ST0F_OBJ *wp);
 
 extern uint8 D_80106144[];
-extern STCOM_FIXED_VECTOR D_801061A0; // position for Camera_move_set_pause
-extern STCOM_FIXED_VECTOR D_801061B0; // position for Camera_move_set_pause
+extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_3cd8; // position for Camera_move_set_pause
+extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_4490; // position for Camera_move_set_pause
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 

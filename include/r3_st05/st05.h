@@ -610,19 +610,19 @@ extern uint8 D_80130B70[][4];
 extern uint8 D_80130B88[];
 extern uint8 st05_em1a_box[];
 extern sint32 D_801313C8[];
-extern uint8 D_801313D4[];
-extern uint8 D_801313D8[];
+extern uint8 st05_em1a_action_3_timer_tbl[];
+extern uint8 st05_em1a_action_6_timer_tbl[];
 extern uint8 em1c_adjust_size[];
-extern sint16 D_8013179C[];
-extern uint16 D_801317AC[];
+extern sint16 spd_tbl[];
+extern uint16 dir_tbl[];
 extern uint8 D_801317B4[];
 extern uint8 D_801317B7[];
 extern uint8 D_801317BA[];
-extern uint8 D_801317C0[3][2]; // the pairs of walkers that can meet
+extern uint8 touch_tbl[3][2]; // the pairs of walkers that can meet
 extern uint8 D_801317C8[];
 extern uint8 D_801317CC[];
 extern sint32 D_801317D0[];
-extern uint8 D_80131814[];
+extern uint8 st05_em24_02_box[];
 extern uint8 st05_em26_03_box[];
 extern uint8 st05_em28_01_box[];
 extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
@@ -634,8 +634,8 @@ extern uint8 st05_em2a_box[];
 extern uint8 st05_em2a_box2[];
 extern STCOM_SVECTOR st05_plane_start_tbl[]; // the planes' start points (pad: heading), by index_C
 extern sint16 st05_plane_box[];                  // the plane's box (its data_78; Scr_height_calc)
-extern sint16 D_8013192C[];                  // 36 roll angles
-extern uint8 D_801319C8[];
+extern sint16 st05_plane_bank_roll_tbl[];    // 36 roll angles
+extern uint8 st05_boss_box[];
 extern sint8 st05_boss_zone_tbl[][4]; // the boss's areas: x0, z0, x1, z1 in units of 0x200
 extern sint8 D_801319D5[];
 extern sint8 D_801319D6[];
@@ -676,17 +676,17 @@ extern uint8 D_80131CAC[];
 extern uint8 D_80131CB4[];
 extern uint8 D_80131CBC[];
 extern uint8 st05_pickup_box[];
-extern uint8 D_801322CC[][2]; // points (x, z) in 256-unit steps
+extern uint8 st05_shl22_point_tbl[][2]; // points (x, z) in 256-unit steps
 extern uint8 D_801322CD[];
-extern uint8 D_801322E4[][4]; // [0]: a point of D_801322CC
+extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
 // Where each variant of st05_shl22_init's prop starts.
 extern STCOM_SVECTOR D_8013231C[];
 extern STAGE_SCRIPT_ENTRY D_8013232C[];
 extern STAGE_SCRIPT_ENTRY D_80132354[];
-extern uint16 D_80132390[];
+extern uint16 st05_shl22_turn_tbl[];
 extern uint8 D_801323A0[];
 extern uint8 D_801323A8[];
-extern uint8 D_801323F4[];
+extern uint8 st05_shl02_box[];
 extern uint8 D_80137760[];
 extern STAGE_SCRIPT_ENTRY D_8013776C[];
 extern STAGE_SCRIPT_ENTRY D_80137780[]; // by STAGE_FRAME & 3
@@ -1002,7 +1002,7 @@ sint32 SquareRoot0(sint32 v);
 sint32 st05_calc_distance(STCOM_SVECTOR *a, STCOM_SVECTOR *b);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-extern STCOM_FIXED_VECTOR D_80137F68;
+extern STCOM_FIXED_VECTOR st05_stcom04_cam_target;
 sint32 st05_stcom04_talk_check(ST05_ACTOR *wp);
 
 extern uint32 stcom36_obj_bits;
@@ -1083,7 +1083,7 @@ typedef struct
 } ST05_NODE;
 
 extern ST05_NODE *em1c_move_tbl[]; // each variant's course
-extern sint16 D_801317A4[];
+extern sint16 add_tbl[];
 
 // A flag per direction (the walker's open ways); D_801004E0 holds all zeros.
 typedef struct
@@ -1438,12 +1438,12 @@ extern ST05_KIND **Work_5A4_param_tbl; // the boss's kinds (st05_boss_atari_set 
 
 // The walkers' shared state outside the module.
 extern STAGE_10C *Mixer_key;
-extern STAGE_OBJ *D_801380A0[]; // each variant's part
-extern STAGE_OBJ *D_801380A4;   // D_801380A0[1]
+extern STAGE_OBJ *Mixer_ptr[];  // each variant's part
+extern STAGE_OBJ *D_801380A4;   // Mixer_ptr[1]
 
-// D_801380A0 as st05_bomber_pop_pass reads it: the parts are villagers.
-#define ST05_VILLAGERS ((ST05_VILLAGER **)D_801380A0)
-extern ST05_WALKER *D_801380B8[];
+// Mixer_ptr as st05_bomber_pop_pass reads it: the parts are villagers.
+#define ST05_VILLAGERS ((ST05_VILLAGER **)Mixer_ptr)
+extern ST05_WALKER *Mixer_ptr2[];
 
 // The walker passes only two arguments (retail leaves a2 as the call before left it).
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
@@ -1451,16 +1451,16 @@ sint32 func_80115E98(ST05_WALKER *wp); // callers copy v0 unextended: an int res
 sint16 func_801160F8(ST05_WALKER *wp);
 
 // Fixed data area words outside the module (scene state).
-extern sint32 D_80138020;
-extern sint32 D_80138078;
-extern sint32 D_80138080;
+extern sint32 Mixer_flag;
+extern sint32 Mixer_touch_flag;
+extern sint32 Mixer_touch_timer;
 
 // The pair of walkers em1c_move_main checks, with their parts, and the distances of all pairs.
 extern STAGE_OBJ *D_80137F48;
 extern STAGE_OBJ *D_80137F4C;
 extern ST05_WALKER *D_80137F50;
 extern ST05_WALKER *D_80137F54;
-extern uint32 D_80138028[3];
+extern uint32 Mixer_dist[3];
 
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 
@@ -2020,7 +2020,7 @@ typedef struct
     sint16 timer_6;       // 06
     uint16 count_8;       // 08
     sint16 count_A;       // 0A: frames in st05_plane_crash's step
-    sint16 roll_C;        // 0C: index into D_8013192C; -1 none
+    sint16 roll_C;        // 0C: index into st05_plane_bank_roll_tbl; -1 none
     uint8 reserved0E[2];  // 0E
     uint16 value_10;      // 10: the kind's life_A[0]
     sint16 sink_12;       // 12

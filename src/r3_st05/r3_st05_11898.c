@@ -192,8 +192,8 @@ void st05_em1a_main(ST05_WAGON *wp)
         switch (wp->routine_1)
         {
             case 7:
-                D_80138078 = 0;
-                D_80138080 = 0xF0;
+                Mixer_touch_flag  = 0;
+                Mixer_touch_timer = 0xF0;
                 // fall through
             case 0:
             case 6:
@@ -394,9 +394,9 @@ void st05_em1a_action_3(ST05_WAGON *wp)
             ctl->flags_0 |= 4;
             Search_Player_Reset(ctl->track_24);
             ctl->value_6 = 0x5A;
-            D_801380A0[0]->u_E.b.byte_F |= 1;
-            D_801380A0[1]->u_E.b.byte_F |= 1;
-            D_801380A0[2]->u_E.b.byte_F |= 1;
+            Mixer_ptr[0]->u_E.b.byte_F |= 1;
+            Mixer_ptr[1]->u_E.b.byte_F |= 1;
+            Mixer_ptr[2]->u_E.b.byte_F |= 1;
             // fall through
         case 1:
             if (Muku(&wp->position, &ctl->pl_54->position, wp->rotation.y, 0x800) < 0)
@@ -425,7 +425,7 @@ void st05_em1a_action_3(ST05_WAGON *wp)
             if ((turn < 0 ? -turn : turn) < 0x20 && (pitch < 0 ? -pitch : pitch) < 0x10)
             {
                 wp->routine_2 = 3;
-                ctl->timer_4  = D_801313D4[wp->variant_3];
+                ctl->timer_4  = st05_em1a_action_3_timer_tbl[wp->variant_3];
             }
             break;
         case 3:
@@ -527,7 +527,7 @@ void st05_em1a_action_6(ST05_WAGON *wp)
             if ((turn < 0 ? -turn : turn) < 0x20 && (pitch < 0 ? -pitch : pitch) < 0x10)
             {
                 wp->routine_2 = 3;
-                ctl->timer_4  = D_801313D8[wp->variant_3];
+                ctl->timer_4  = st05_em1a_action_6_timer_tbl[wp->variant_3];
             }
             break;
         case 3:
@@ -645,7 +645,7 @@ void st05_em1a_action_7(ST05_WAGON *wp)
             ctl->value_8  = 0;
             // fall through
         case 1:
-            turn           = Muku(&wp->position, &D_801380A0[wp->u_C.b.byte_D]->position,
+            turn           = Muku(&wp->position, &Mixer_ptr[wp->u_C.b.byte_D]->position,
                                            wp->rotation.y, 0x20);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn < 0)
@@ -660,7 +660,7 @@ void st05_em1a_action_7(ST05_WAGON *wp)
             wp->u_E.b.byte_E |= 0x10;
             // fall through
         case 2:
-            if (D_801380A0[wp->u_C.b.byte_D]->u_E.b.byte_E & 0x10)
+            if (Mixer_ptr[wp->u_C.b.byte_D]->u_E.b.byte_E & 0x10)
             {
                 wp->routine_2 = 3;
             }
@@ -711,7 +711,7 @@ void st05_em1a_action_8(ST05_WAGON *wp)
             wp->u_E.b.byte_E |= 0x80;
             // fall through
         case 1:
-            turn           = Muku(&wp->position, &D_801380A0[wp->u_C.b.byte_D]->position,
+            turn           = Muku(&wp->position, &Mixer_ptr[wp->u_C.b.byte_D]->position,
                                            wp->rotation.y, 0x20);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (ctl->timer_4 == 0)
@@ -724,7 +724,7 @@ void st05_em1a_action_8(ST05_WAGON *wp)
                 {
                     break;
                 }
-                if (D_801380A0[wp->u_C.b.byte_D]->u_E.b.byte_E & 0x50)
+                if (Mixer_ptr[wp->u_C.b.byte_D]->u_E.b.byte_E & 0x50)
                 {
                     wp->routine_2                       = 2;
                     ctl->part_44->u_E.b.byte_E          = wp->u_C.b.byte_D;
@@ -963,9 +963,9 @@ void em1c_move_init(ST05_WALKER *wp)
     wp->rotation.y = (wp->u_C.b.byte_C << 9) & 0xE00;
     if (!(ctl->flags_0 & 0x200))
     {
-        wp->speed_44 = D_8013179C[wp->variant_3];
-        wp->accel_4C = D_801317A4[wp->variant_3];
-        wp->turn_66  = D_801317AC[wp->variant_3];
+        wp->speed_44 = spd_tbl[wp->variant_3];
+        wp->accel_4C = add_tbl[wp->variant_3];
+        wp->turn_66  = dir_tbl[wp->variant_3];
     }
     wp->u_C.b.byte_C &= 0xF0;
     // Pointer arithmetic, not life_A[...]: it keeps retail's addu operand order.
@@ -994,10 +994,10 @@ void em1c_move_init(ST05_WALKER *wp)
         ctl->target_40.y          = 0;
         ctl->target_40.z          = ctl->node_38->z_6;
         ctl->dir_4A               = D_801317B7[wp->variant_3];
-        D_801380A0[wp->variant_3] = ctl->part_34;
-        D_801380B8[wp->variant_3] = wp;
-        D_80138080                = 0;
-        D_80138020                = *(uint8 *)0x1F800000;
+        Mixer_ptr[wp->variant_3]  = ctl->part_34;
+        Mixer_ptr2[wp->variant_3] = wp;
+        Mixer_touch_timer         = 0;
+        Mixer_flag                = *(uint8 *)0x1F800000;
         if (wp->variant_3 == 2)
         {
             Mixer_key = Open_SHL_WORK();
@@ -1028,34 +1028,34 @@ void em1c_move_main(ST05_WALKER *wp)
     sint32 dz;
 
     ctl = &wp->ctl;
-    if (D_80138078 == 0 && D_80138020 != ST05_BUFFER_INDEX)
+    if (Mixer_touch_flag == 0 && Mixer_flag != ST05_BUFFER_INDEX)
     {
-        if (D_80138080 != 0)
+        if (Mixer_touch_timer != 0)
         {
-            D_80138080--;
+            Mixer_touch_timer--;
         }
         else
         {
             for (i = 0; i < 3; i++)
             {
-                D_80137F48    = D_801380A0[D_801317C0[i][0]];
-                D_80137F4C    = D_801380A0[D_801317C0[i][1]];
+                D_80137F48    = Mixer_ptr[touch_tbl[i][0]];
+                D_80137F4C    = Mixer_ptr[touch_tbl[i][1]];
                 dx            = D_80137F48->position.x - D_80137F4C->position.x;
                 dz            = D_80137F48->position.z - D_80137F4C->position.z;
-                D_80138028[i] = dx * dx + dz * dz;
+                Mixer_dist[i] = dx * dx + dz * dz;
             }
             for (i = 0; i < 3; i++)
             {
-                if (D_80138028[i] < 0x800000)
+                if (Mixer_dist[i] < 0x800000)
                 {
-                    D_80137F48 = D_801380A0[D_801317C0[i][0]];
-                    D_80137F4C = D_801380A0[D_801317C0[i][1]];
-                    D_80137F50 = D_801380B8[D_801317C0[i][0]];
-                    D_80137F54 = D_801380B8[D_801317C0[i][1]];
+                    D_80137F48 = Mixer_ptr[touch_tbl[i][0]];
+                    D_80137F4C = Mixer_ptr[touch_tbl[i][1]];
+                    D_80137F50 = Mixer_ptr2[touch_tbl[i][0]];
+                    D_80137F54 = Mixer_ptr2[touch_tbl[i][1]];
                     if (((D_80137F48->u_E.b.byte_F | D_80137F4C->u_E.b.byte_F) & 0x40) &&
                         !(D_80137F48->u_E.b.byte_E & 0x4C) && !(D_80137F4C->u_E.b.byte_E & 0x4C))
                     {
-                        D_80137F48->u_C.b.byte_D = D_801317C0[i][1];
+                        D_80137F48->u_C.b.byte_D = touch_tbl[i][1];
                         D_80137F48->u_E.b.byte_E |= 2;
                         if (D_80137F48->u_E.b.byte_F & 0x40)
                         {
@@ -1070,7 +1070,7 @@ void em1c_move_main(ST05_WALKER *wp)
                         }
                         *(uint16 *)&D_80137F48->routine_2 = 0;
                         *(uint16 *)&D_80137F50->routine_2 = 0;
-                        D_80137F4C->u_C.b.byte_D          = D_801317C0[i][0];
+                        D_80137F4C->u_C.b.byte_D          = touch_tbl[i][0];
                         D_80137F4C->u_E.b.byte_E |= 2;
                         if (D_80137F4C->u_E.b.byte_F & 0x40)
                         {
@@ -1085,13 +1085,13 @@ void em1c_move_main(ST05_WALKER *wp)
                         }
                         *(uint16 *)&D_80137F4C->routine_2 = 0;
                         *(uint16 *)&D_80137F54->routine_2 = 0;
-                        D_80138078                        = 1;
+                        Mixer_touch_flag                  = 1;
                         break;
                     }
                 }
             }
         }
-        D_80138020 = ST05_BUFFER_INDEX;
+        Mixer_flag = ST05_BUFFER_INDEX;
     }
     if (Search_Player(ctl->track_24, wp))
     {
@@ -1312,7 +1312,7 @@ void em1c_move_curve(ST05_WALKER *wp)
             }
             else
             {
-                if (((sint16)D_8013179C[0] >> 1) < wp->speed_44)
+                if (((sint16)spd_tbl[0] >> 1) < wp->speed_44)
                 {
                     wp->speed_44 -= wp->accel_4C;
                 }
@@ -1367,7 +1367,7 @@ void em1c_move_curve2(ST05_WALKER *wp)
             }
             else
             {
-                if (((sint16)D_8013179C[0] >> 1) < wp->speed_44)
+                if (((sint16)spd_tbl[0] >> 1) < wp->speed_44)
                 {
                     wp->speed_44 -= wp->accel_4C;
                 }
@@ -1399,7 +1399,7 @@ void em1c_move_start(ST05_WALKER *wp)
         case 0:
             wp->routine_2 = 1;
             wp->anim_AC   = 3;
-            wp->speed_44  = (sint16)D_8013179C[wp->variant_3] >> 1;
+            wp->speed_44  = (sint16)spd_tbl[wp->variant_3] >> 1;
             ctl->timer_4  = 5;
             ctl->value_8  = 0;
             ctl->flags_0 &= ~0x100;
@@ -1428,7 +1428,7 @@ void em1c_move_stop(ST05_WALKER *wp)
             ctl->flags_0 &= ~0x100;
             // fall through
         case 1:
-            if (((sint16)D_8013179C[wp->variant_3] >> 1) < wp->speed_44)
+            if (((sint16)spd_tbl[wp->variant_3] >> 1) < wp->speed_44)
             {
                 wp->speed_44 -= wp->accel_4C;
                 Obj_pos_set(wp, wp->speed_44, 0, 0);
@@ -1462,7 +1462,7 @@ void em1c_move_stop2(ST05_WALKER *wp)
             ctl->flags_0 |= 0x100;
             // fall through
         case 1:
-            if (((sint16)D_8013179C[wp->variant_3] >> 1) < wp->speed_44)
+            if (((sint16)spd_tbl[wp->variant_3] >> 1) < wp->speed_44)
             {
                 wp->speed_44 -= wp->accel_4C;
                 Obj_pos_set(wp, -wp->speed_44, 0, 0);
@@ -1495,7 +1495,7 @@ void em1c_es_walk(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = add_tbl[wp->variant_3] >> 1;
             ctl->value_8  = 0;
             Search_Player_Reset(ctl->track_24);
             ctl->flags_0 &= ~0x110;
@@ -1528,7 +1528,7 @@ void em1c_es_walk(ST05_WALKER *wp)
                                                                  wp->rotation.y, 0x800)) &
                                  0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < spd_tbl[wp->variant_3])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -1555,7 +1555,7 @@ void em1c_at_walk(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = add_tbl[wp->variant_3] >> 1;
             ctl->value_8  = 0;
             ctl->flags_0 &= ~0x100;
             // fall through
@@ -1586,7 +1586,7 @@ void em1c_at_walk(ST05_WALKER *wp)
                                                                  wp->rotation.y, 0x800)) &
                                  0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < spd_tbl[wp->variant_3])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -1608,7 +1608,7 @@ void em1c_st_walk(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 1;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = add_tbl[wp->variant_3] >> 1;
             ctl->value_8  = 0;
             Search_Player_Reset(ctl->track_24);
             ctl->flags_0 &= ~0x100;
@@ -1641,7 +1641,7 @@ void em1c_st_walk(ST05_WALKER *wp)
                                                                  wp->rotation.y, 0x800)) &
                                  0xFFF;
             }
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < spd_tbl[wp->variant_3])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -1670,7 +1670,7 @@ void em1c_es_attack(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 2;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = add_tbl[wp->variant_3] >> 1;
             wp->ctl.flags_0 |= 0x100;
             if ((wp->ctl.flags_0 & 0x40) &&
                 wp->ctl.node_3C->link_C[(wp->ctl.dir_4A + 2) & 3] != dist)
@@ -1736,7 +1736,7 @@ void em1c_es_attack(ST05_WALKER *wp)
                 goto wait;
             }
         move:
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < spd_tbl[wp->variant_3])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -1777,7 +1777,7 @@ void em1c_st_attack(ST05_WALKER *wp)
     {
         case 0:
             wp->routine_3 = 2;
-            wp->accel_4C  = D_801317A4[wp->variant_3] >> 1;
+            wp->accel_4C  = add_tbl[wp->variant_3] >> 1;
             wp->ctl.flags_0 |= 0x100;
             if ((wp->ctl.flags_0 & 0x40) &&
                 wp->ctl.node_3C->link_C[(wp->ctl.dir_4A + 2) & 3] != dist)
@@ -1843,7 +1843,7 @@ void em1c_st_attack(ST05_WALKER *wp)
                 goto wait;
             }
         move:
-            if (wp->speed_44 < D_8013179C[wp->variant_3])
+            if (wp->speed_44 < spd_tbl[wp->variant_3])
             {
                 wp->speed_44 += wp->accel_4C;
             }
@@ -2149,9 +2149,9 @@ sint32 em1c_ck_atari2(ST05_WALKER *wp)
                 {
                     MojiTaskExec2(4, 5);
                     Sce_flag_on(0x610);
-                    D_80138078 = 0;
-                    D_80138080 = 8;
-                    D_80138020 = *(uint8 *)0x1F800000;
+                    Mixer_touch_flag  = 0;
+                    Mixer_touch_timer = 8;
+                    Mixer_flag        = *(uint8 *)0x1F800000;
                 }
             }
             else

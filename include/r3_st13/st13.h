@@ -568,7 +568,7 @@ extern uint8 D_8011862C[];
 extern STAGE_ROOM2_FUNC st13_event_script[];
 extern ST13_REC10 *D_801177FC[];
 extern ST13_REC_FUNC D_80117828[];
-extern sint32 D_80115C64[];
+extern sint32 st13_room_automap_tbl[];
 extern void *st13_room_spawn_tbl[];
 extern void *st13_room_exit_tbl[];
 extern uint8 st13_room_fog_tbl[][0x28];

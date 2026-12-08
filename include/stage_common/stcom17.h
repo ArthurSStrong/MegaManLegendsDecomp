@@ -200,7 +200,7 @@ typedef struct
 
 typedef void (*STCOM17_FUNC)(STCOM17_WORK *wp);
 
-extern uint8 stcom17_D_0000[];                // data_78
+extern uint8 stcom17_box[];                   // data_78
 extern STCOM17_FUNC stcom17_tank_tbl[];       // routine_0 handlers (stcom17_tank)
 extern STCOM17_FUNC stcom17_tank_state_tbl[]; // routine_1 handlers (stcom17_tank_main)
 

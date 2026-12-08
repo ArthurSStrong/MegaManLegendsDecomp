@@ -746,8 +746,8 @@ void st1a_shooter_fire(ST1A_VIEW_H *wp, uint8 kind)
         }
         else
         {
-            c = rcos(wp->rotation.y + D_80131F54[shot->index_6]);
-            s = rsin(wp->rotation.y + D_80131F54[shot->index_6]);
+            c = rcos(wp->rotation.y + st1a_shooter_fire_angle_tbl[shot->index_6]);
+            s = rsin(wp->rotation.y + st1a_shooter_fire_angle_tbl[shot->index_6]);
         }
         if (slot->value_F == 0x10)
         {

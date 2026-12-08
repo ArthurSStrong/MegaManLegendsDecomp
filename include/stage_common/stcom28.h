@@ -71,7 +71,7 @@ typedef struct
 typedef void (*STCOM28_FUNC)(STCOM28_WORK *wp);
 
 extern STCOM28_FUNC stcom28_move_tbl[];  // by routine_0
-extern sint16 stcom28_D_000C[];          // data_78
+extern sint16 stcom28_box[];             // data_78
 extern STCOM28_FUNC stcom28_state_tbl[]; // by routine_1
 extern uint16 stcom28_bob_tbl[];         // bobbing offsets, 32 steps
 extern uint16 stcom28_time_tbl[];        // move durations, 8 choices

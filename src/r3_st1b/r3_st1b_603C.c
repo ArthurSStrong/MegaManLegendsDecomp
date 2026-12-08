@@ -521,10 +521,10 @@ sint32 st1b_stcom04_talk_check(ST1B_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        D_80113E74.x = wp->value_180.x;
-        D_80113E74.y = wp->value_180.y - 0x20;
-        D_80113E74.z = wp->value_180.z;
-        Camera_move_set_pause(&D_80113E74, 0x100,
+        st1b_stcom04_cam_target.x = wp->value_180.x;
+        st1b_stcom04_cam_target.y = wp->value_180.y - 0x20;
+        st1b_stcom04_cam_target.z = wp->value_180.z;
+        Camera_move_set_pause(&st1b_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }

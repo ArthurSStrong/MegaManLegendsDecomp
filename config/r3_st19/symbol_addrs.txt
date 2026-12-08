@@ -132,7 +132,7 @@ stcom05_D_0034 = 0x80118198;
 stcom05_waypoint_tbl = 0x801181A0;
 stcom05_D_0044 = 0x801181A8;
 stcom05_hint_tbl = 0x80118210;
-stcom05_D_00B0 = 0x80118214;
+stcom05_box2 = 0x80118214;
 stcom05_box = 0x80118220;
 // stcom07 (src/stage_common/stcom07.c): this stage's copy, under the shared names.
 stcom07_move = 0x8010C268; // type:func
@@ -502,3 +502,4 @@ st19_event_slot_tbl = 0x8011909C;
 st19_twin_gun_box = 0x801179CC;
 st19_boss_box = 0x80117ACC;
 st19_em63_box = 0x80117EB0;
+st19_em63_sound_tbl = 0x80117E8C;

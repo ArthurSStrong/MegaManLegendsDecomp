@@ -29,7 +29,7 @@ void st12_room_init(void)
         Sce_flag_on(0x31F);
     }
     STAGE_PL_BYTE(0x44E) = 0;
-    STAGE_MAP_EXITS      = D_801081D4[Game_work.value_51];
+    STAGE_MAP_EXITS      = st12_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], D_800C356D);
     Fog_room_set(D_801082B0[D_80108330[Game_work.value_51]], st12_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);

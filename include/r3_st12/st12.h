@@ -103,7 +103,7 @@ extern sint32 D_80108BA0[];          // y rotation by variant_3 (func_801019EC)
 extern ST12_OBJ50_FUNC D_80108B94[]; // routine_1 handlers (func_801019EC)
 STCOM_MATRIX *MulMatrix(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 extern void *st12_room_layer_tbl[];       // model table by room
-extern void *D_801081D4[];       // exit list by room
+extern void *st12_room_exit_tbl[];       // exit list by room
 extern void *st12_room_spawn_tbl[];       // spawn list by room
 extern uint8 st12_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_801082B0[][8];    // by D_80108330[room]

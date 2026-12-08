@@ -1852,7 +1852,7 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
                     wp->anim_AC = *home->data_10;
                 }
                 home->data_10 += 2;
-                home->sound_2C  = D_80117E8C[home->data_10[-1]];
+                home->sound_2C  = st19_em63_sound_tbl[home->data_10[-1]];
                 home->frames_30 = 1;
                 wp->routine_1   = 2;
                 home->timer_16  = 0;
@@ -1904,7 +1904,7 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
                 home->x_1C           = *home->data_10++ << 3;
                 home->z_1E           = rand() & 0x3F;
                 home->value_20       = rand() & 0x3F;
-                home->sound_2C       = D_80117E8C[*home->data_10++];
+                home->sound_2C       = st19_em63_sound_tbl[*home->data_10++];
                 home->frames_30      = 1;
                 wp->routine_1        = 8;
                 wp->routine_2        = 0;

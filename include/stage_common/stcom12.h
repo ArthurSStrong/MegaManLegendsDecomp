@@ -84,7 +84,7 @@ typedef void (*STCOM12_FUNC)(STCOM12_WORK *wp);
 
 extern STCOM12_FUNC stcom12_move_tbl[];       // routine_0 handlers (stcom12_move)
 extern uint8 stcom12_box[];                   // data_10
-extern uint8 stcom12_D_002C[];                // data_78
+extern uint8 stcom12_box2[];                  // data_78
 extern uint16 stcom12_scale_tbl[];            // scale by param_E
 extern STCOM_FIXED_VECTOR stcom12_camera_pos; // camera target when examined (other object's data)
 

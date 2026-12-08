@@ -56,7 +56,7 @@ void st00_room_init(void)
     STAGE_MAP_WORK_PTR->exits = st00_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(spawns, D_800C356D);
     Fog_room_set(D_8011AD1C[D_8011ADE4[Game_work.value_51]], st00_room_fog_tbl[Game_work.value_51]);
-    Automap_room_set(D_8011A0FC[Game_work.value_51]);
+    Automap_room_set(st00_room_automap_tbl[Game_work.value_51]);
 }
 
 void func_80100598(void)

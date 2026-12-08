@@ -31,7 +31,7 @@ void st05_em24_02_init(ST05_VILLAGER *wp)
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
-    wp->value_78              = (sint32)D_80131814;
+    wp->value_78              = (sint32)st05_em24_02_box;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;

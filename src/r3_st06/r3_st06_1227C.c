@@ -300,10 +300,10 @@ sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        D_8012BA60.x = wp->value_180.x;
-        D_8012BA60.y = wp->value_180.y - 0x20;
-        D_8012BA60.z = wp->value_180.z;
-        Camera_move_set_pause(&D_8012BA60, 0x100,
+        st06_stcom04_cam_target_12a60.x = wp->value_180.x;
+        st06_stcom04_cam_target_12a60.y = wp->value_180.y - 0x20;
+        st06_stcom04_cam_target_12a60.z = wp->value_180.z;
+        Camera_move_set_pause(&st06_stcom04_cam_target_12a60, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }
@@ -622,10 +622,10 @@ sint32 st06_em25_0b_talk_start(ST06_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x80;
-        D_8012BA78.x = wp->value_180.x;
-        D_8012BA78.y = wp->value_180.y - 0x20;
-        D_8012BA78.z = wp->value_180.z;
-        Camera_move_set_pause(&D_8012BA78, 0x100,
+        st06_em25_0b_cam_target.x = wp->value_180.x;
+        st06_em25_0b_cam_target.y = wp->value_180.y - 0x20;
+        st06_em25_0b_cam_target.z = wp->value_180.z;
+        Camera_move_set_pause(&st06_em25_0b_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }
@@ -860,7 +860,7 @@ void st06_em28_02_init(ST06_ACTOR *wp)
     wp->scale.v.pad           = 0x4210;
     wp->position.y            = Scr_height_check(wp);
     wp->position_fixed.y      = wp->position.y << 16;
-    wp->value_78              = D_80125458;
+    wp->value_78              = st06_em28_02_box;
     wp->value_6E              = 0;
     wp->value_B0              = 0;
     wp->value_B2              = 0;
@@ -984,7 +984,7 @@ void st06_em2a_01_init(ST06_ACTOR *wp)
     wp->scale.v.pad           = 0x4210;
     wp->position.y            = Scr_height_check(wp);
     wp->position_fixed.y      = wp->position.y << 16;
-    wp->value_78              = D_80125470;
+    wp->value_78              = st06_em2a_01_box;
     wp->value_6E              = 0;
     wp->value_B0              = 0;
     wp->value_B2              = 0;

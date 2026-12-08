@@ -998,8 +998,8 @@ void st1d_shooter_fire(ST1D_VIEW *wp, uint8 kind)
         }
         else
         {
-            c = rcos(wp->rotation.y + D_80114E00[shot->index_6]);
-            s = rsin(wp->rotation.y + D_80114E00[shot->index_6]);
+            c = rcos(wp->rotation.y + st1d_shooter_fire_angle_tbl[shot->index_6]);
+            s = rsin(wp->rotation.y + st1d_shooter_fire_angle_tbl[shot->index_6]);
         }
         if (obj->type_F == 0x10)
         {

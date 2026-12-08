@@ -64,7 +64,7 @@ typedef struct
 
 typedef void (*STCOM20_FUNC)(STCOM20_WORK *wp);
 
-extern uint8 stcom20_D_0000[];           // data_78
+extern uint8 stcom20_box[];              // data_78
 extern STCOM20_FUNC stcom20_state_tbl[]; // routine_1 handlers (stcom20_move_main)
 extern STCOM20_FUNC stcom20_move_tbl[];  // routine_0 handlers (stcom20_move)
 

@@ -217,9 +217,9 @@ void func_8011892C(STAGE_OBJ *wp);
 
 void st17_entry_set(uint8 value);
 
-extern uint8 D_8011C264[]; // sprite u, v pairs
+extern uint8 st17_boss_part_fx_0_uv_tbl[]; // sprite u, v pairs
 extern uint8 D_8011C265[];
-extern uint8 D_8011C270[];
+extern uint8 st17_burst_flash_uv_tbl[];
 extern uint8 D_8011C271[];
 void st17_burst_flash_anim(STAGE_FX *wp);
 
@@ -612,7 +612,7 @@ extern ST17_GRID_FUNC st17_w5a4_03_puff_tbl[];
 extern ST17_CELL_FUNC st17_w5a4_03_draw_tbl[];
 void st17_w5a4_03_puff_update(ST17_GRID *grid, uint8 row, uint8 col);
 extern uint8 st17_smoke_u_tbl[];
-extern uint8 D_8011B534[];
+extern uint8 st17_w5a4_03_u_tbl[];
 extern STAGE_OBJ_FUNC st17_em0a_07_pose_tbl[];
 extern sint16 D_8011AF0C[4]; // roll steps by frame (st17_em0a_07_pose_2)
 void st17_burst_balls_open(STAGE_OBJ *wp);
@@ -1033,7 +1033,7 @@ void st17_em32_03_init(STAGE_OBJ *wp, ST17_PART28 *part);
 void st17_em32_03_action_3_path_0(STAGE_OBJ *wp, ST17_PART28 *part);
 void st17_em32_03_action_3_path_1(STAGE_OBJ *wp, ST17_PART28 *part);
 extern ST17_PART28_FUNC st17_em32_03_tbl[];
-extern sint16 D_8011B054[]; // a hit box: -220..220, -220..220, -220..0
+extern sint16 st17_em32_03_box[]; // a hit box: -220..220, -220..220, -220..0
 extern sint16 D_8011B060[]; // 36 angles
 
 // A copy of the special-weapon shot from r3_shl02 (its SHL_WORK) at 0x80112874: an object slot
@@ -1098,7 +1098,7 @@ typedef struct
 // Player_work's signed bytes past STCOM_PL_WORK's fields.
 #define ST17_PL_SBYTE(offset) (*((sint8 *)&Player_work + (offset)))
 
-extern sint16 D_8011C23C[];
+extern sint16 st17_shl02_box[];
 void st17_shl02_init(ST17_SHL *wp);
 void st17_shl02_main(ST17_SHL *wp);
 void st17_shl02_atari_set(ST17_SHL *wp);
@@ -1142,13 +1142,13 @@ typedef struct
     sint16 z;
 } ST17_XZ;
 
-extern uint8 D_8011BD60[];   // joint by side
-extern sint16 D_8011BD64[];  // angle spread by level
-extern ST17_XZ D_8011BD6C[]; // by side
-extern ST17_XZ D_8011BD74[]; // by index (st17_w5a4_0f_00_spread_shot)
-extern sint16 D_8011BD94[4]; // height by index
-extern sint16 D_8011BD9C[8]; // random angle
-extern sint16 D_8011BDAC[8]; // random rise speed
+extern uint8 st17_w5a4_0f_00_side_joint_tbl[];   // joint by side
+extern sint16 st17_w5a4_0f_00_side_angle_tbl[];  // angle spread by level
+extern ST17_XZ st17_w5a4_0f_00_side_offset_tbl[]; // by side
+extern ST17_XZ st17_w5a4_0f_00_spread_offset_tbl[]; // by index (st17_w5a4_0f_00_spread_shot)
+extern sint16 st17_w5a4_0f_00_spread_height_tbl[4]; // height by index
+extern sint16 st17_w5a4_0f_00_spread_angle_tbl[8]; // random angle
+extern sint16 st17_w5a4_0f_00_spread_speed_tbl[8]; // random rise speed
 
 // The jumping boss's state in its work slot's +0x4E0 area (STAGE_OBJ_HW's layout, extended): a
 // saved landing point and heading, and its four spark emitters (st17_w5a4_0f_00_defeat_start).
@@ -1177,7 +1177,7 @@ typedef struct
 
 extern ST17_JOINT_DROP D_8011BCC8[4];
 extern sint8 D_8011BD48[8];  // frames between bursts
-extern uint8 D_8011BD50[16]; // joints a burst comes from
+extern uint8 st17_w5a4_0f_00_wreck_joint_tbl[16]; // joints a burst comes from
 
 // st17_smoke_column_open as st17_w5a4_0f_00_defeat_start calls it: without the flag argument.
 typedef ST17_SPARK *(*ST17_SPARK5_FUNC)(STCOM_SVECTOR *pos, sint32 width, sint32 growth,
@@ -1399,7 +1399,7 @@ typedef struct
     STCOM_MATRIX matrix_1E8[8];  // 1E8
 } ST17_JOINT_OWNER;
 
-extern ST17_XZ D_8011C2A4[]; // offsets from the joints, by index - 1
+extern ST17_XZ st17_burst_flash_offset_tbl[]; // offsets from the joints, by index - 1
 ST17_JOINT_OWNER *Obj_id_work(sint32 id);
 
 #endif // ST17_H

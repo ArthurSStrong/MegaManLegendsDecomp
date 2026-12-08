@@ -87,7 +87,7 @@ typedef void (*STCOM13_FUNC)(STCOM13_WORK *wp);
 
 extern STCOM13_FUNC stcom13_move_tbl[];  // routine_0 handlers (stcom13_move)
 extern STCOM13_FUNC stcom13_state_tbl[]; // routine_1 handlers (stcom13_move_main)
-extern uint8 stcom13_D_0020[];           // data_78
+extern uint8 stcom13_box[];              // data_78
 extern uint8 stcom13_D_002C[];           // drop times by routine_3 (stcom13_down)
 extern uint8 stcom13_D_0030[4][4];       // joints to drop from, by routine_3
 extern uint8 stcom13_D_0040[];           // joints to drop from when it dies

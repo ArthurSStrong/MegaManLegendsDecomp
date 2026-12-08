@@ -71,7 +71,7 @@ typedef void (*STCOM04_FUNC)(STCOM04_WORK *wp);
 
 extern STCOM04_FUNC stcom04_type_tbl[]; // handlers by index_3 (stcom04_move)
 extern STCOM04_FUNC stcom04_flee_tbl[]; // routine_0 handlers (stcom04_flee)
-extern uint8 stcom04_D_0010[];          // data_78 (stcom04_work_init)
+extern uint8 stcom04_box[];             // data_78 (stcom04_work_init)
 // Camera target for Camera_move_set_pause (stcom04_talk_check).
 extern STCOM_FIXED_VECTOR stcom04_cam_target;
 

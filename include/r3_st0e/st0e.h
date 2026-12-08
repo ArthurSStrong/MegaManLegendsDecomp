@@ -685,7 +685,7 @@ extern STCOM_EFFECT *st0e_spark_spinner_sparks[];
 extern uint16 D_801103C4[];
 extern ST0E_10C_FUNC st0e_shl1c_variant_4_tbl[];
 extern ST0E_10C_FUNC st0e_shl2a_tbl[];
-extern sint32 D_8010F294[];
+extern sint32 st0e_room_automap_tbl[];
 extern void *st0e_room_spawn_tbl[];
 extern void *st0e_room_exit_tbl[];
 extern uint8 st0e_room_fog_tbl[][0x28];
@@ -717,7 +717,7 @@ extern ST0E_GLOW_FUNC st0e_drop_tbl[];
 extern ST0E_TEST_FUNC st0e_eve13_box_test_tbl[]; // whether each box may talk (st0e_eve13_action_0)
 extern ST0E_BOX st0e_eve13_box_tbl[];
 extern sint32 st0e_eve13_box_flag_tbl[];
-extern uint8 D_80110CC0[];
+extern uint8 st0e_eve13_msg_tbl[];
 extern ST0E_UV8 D_80110CF4[][16]; // face coordinates by variant (func_8010BFB4)
 extern ST0E_UV8 D_80110D74[][16]; // D_80110CF4[1]: by variant - 1 (func_8010C1C0)
 extern ST0E_UV8 D_80110EF4[16];   // D_80110CF4[4]

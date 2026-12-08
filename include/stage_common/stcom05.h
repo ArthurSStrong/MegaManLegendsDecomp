@@ -79,7 +79,7 @@ extern STCOM05_FUNC stcom05_talker_tbl[];    // routine_0 handlers (stcom05_talk
 extern STCOM_SVECTOR stcom05_waypoint_tbl[]; // waypoints (index_20 - 1 is the one behind)
 extern STCOM_SVECTOR stcom05_D_0044[];       // the same waypoints, one ahead
 extern uint8 stcom05_hint_tbl[];             // message numbers by ctl.value_26
-extern uint8 stcom05_D_00B0[];               // data_78
+extern uint8 stcom05_box2[];                 // data_78
 extern uint8 stcom05_box[];                  // data_10
 
 void stcom05_walker_main(STCOM05_WORK *wp);

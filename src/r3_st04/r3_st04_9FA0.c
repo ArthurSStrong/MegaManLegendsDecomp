@@ -59,8 +59,8 @@ void st04_eve15_close(STAGE_OBJ50 *wp)
             if (Sound_fade_flags == 0)
             {
                 MojiTaskExec2(0, 0xB);
-                Sound_work.volume_6 = D_80111D0C[wp->u_C.b.lo];
-                Cd_xa_play_id(D_80111CF0[wp->u_C.b.lo]);
+                Sound_work.volume_6 = st04_eve15_volume_tbl[wp->u_C.b.lo];
+                Cd_xa_play_id(st04_eve15_xa_tbl[wp->u_C.b.lo]);
                 wp->routine_1++;
             }
             break;

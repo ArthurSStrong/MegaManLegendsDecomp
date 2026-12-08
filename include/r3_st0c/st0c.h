@@ -451,7 +451,7 @@ extern STAGE_SCRIPT_ENTRY st0c_event_slot_tbl[];
 extern uint8 D_8010CC3C[];
 extern uint8 D_8010CD3C[];
 extern STAGE_ROOM2_FUNC st0c_event_script[];
-extern uint8 D_8010D7C4[];
+extern uint8 st0c_shl02_box[];
 extern ST0C_WHEEL_FUNC D_8010D83C[];
 extern ST0C_VIEW *D_801129A0;
 extern uint8 D_80164004[];

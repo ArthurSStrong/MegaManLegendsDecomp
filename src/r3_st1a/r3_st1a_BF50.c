@@ -122,13 +122,13 @@ void st1a_em30_move(ST1A_NPC *wp)
 void st1a_em30_init(ST1A_NPC *wp, STAGE_FACE *face)
 {
     wp->flags_0 |= 2;
-    wp->kind_2 = D_80131DDC[wp->variant_3];
+    wp->kind_2 = st1a_em30_kind_tbl[wp->variant_3];
     Model_work_init(wp, NULL);
     wp->kind_2         = 0x30;
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x42100200;
     wp->value_78       = 0;
-    wp->anim_AC        = D_80131DF0[wp->variant_3];
+    wp->anim_AC        = st1a_em30_anim_tbl[wp->variant_3];
     wp->anim_prev_AD   = 0xFF;
     face->timer_0      = 0;
     wp->routine_0      = 1;

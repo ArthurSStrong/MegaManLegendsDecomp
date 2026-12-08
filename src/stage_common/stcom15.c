@@ -80,7 +80,7 @@ void stcom15_move_init(STCOM15_WORK *wp)
     ctl->hit_48    = 0;
     life        = (Em_param_tbl[wp->kind_2][ctl->level_6].life_8 << 4) * ((wp->param_F & 0x7F) + 1);
     wp->data_10 = NULL;
-    wp->data_78 = stcom15_D_0038;
+    wp->data_78 = stcom15_box;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = life;
     if (wp->variant_3 & 0x40)
     {

@@ -371,7 +371,7 @@ extern STAGE_OBJ_FUNC st1b_em0a_00_pose_tbl[];
 extern STAGE_OBJ_FUNC st1b_em11_00_pose_tbl[];
 extern STAGE_OBJ_FUNC st1b_em25_00_pose_tbl[];
 extern STAGE_ACTOR_FUNC st1b_em39_01_tbl[];
-extern STCOM_FIXED_VECTOR D_80113E74;
+extern STCOM_FIXED_VECTOR st1b_stcom04_cam_target;
 extern STAGE_MOUTH *D_80113E94[];
 extern sint16 D_80113E98[];
 extern STAGE_MOUTH *D_80113E9C[];

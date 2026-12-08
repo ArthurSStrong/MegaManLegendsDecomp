@@ -316,7 +316,7 @@ void st05_shl22_main(ST05_PROP *wp)
         {
             if (wp->value_E >= 9)
             {
-                wp->rotation.y += D_80132390[wp->value_E & 7];
+                wp->rotation.y += st05_shl22_turn_tbl[wp->value_E & 7];
                 func_801267B0((STAGE_OBJ *)wp, 0);
             }
             wp->value_E--;
@@ -390,9 +390,9 @@ void st05_shl22_action_1(ST05_PROP *wp)
     {
         wp->velocity.v.x = 0x300;
     }
-    row      = D_801322E4[wp->routine_2];
-    target.x = D_801322CC[row[0]][0] << 8;
-    target.z = D_801322CC[row[0]][1] << 8;
+    row      = st05_shl22_route_tbl[wp->routine_2];
+    target.x = st05_shl22_point_tbl[row[0]][0] << 8;
+    target.z = st05_shl22_point_tbl[row[0]][1] << 8;
     target.y = wp->position.y;
     wp->rotation.y =
         (wp->rotation.y + Muku(&wp->position, &target, wp->rotation.y, wp->turn_64)) &
@@ -409,9 +409,9 @@ void st05_shl22_action_2(ST05_PROP *wp)
     uint8 *row;
     sint32 turn;
 
-    row            = D_801322E4[wp->routine_2];
-    target.x       = D_801322CC[row[3]][0] << 8;
-    target.z       = D_801322CC[row[3]][1] << 8;
+    row            = st05_shl22_route_tbl[wp->routine_2];
+    target.x       = st05_shl22_point_tbl[row[3]][0] << 8;
+    target.z       = st05_shl22_point_tbl[row[3]][1] << 8;
     target.y       = wp->position.y;
     turn           = Muku(&wp->position, &target, wp->rotation.y, wp->turn_64);
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
@@ -435,9 +435,9 @@ sint32 st05_shl22_point_check(STAGE_OBJ *wp)
     sint32 px;
     sint32 pz;
 
-    point = D_801322E4[wp->routine_2][0];
-    z     = (sint16)(D_801322CC[point][1] << 8);
-    x     = (sint16)(D_801322CC[point][0] << 8);
+    point = st05_shl22_route_tbl[wp->routine_2][0];
+    z     = (sint16)(st05_shl22_point_tbl[point][1] << 8);
+    x     = (sint16)(st05_shl22_point_tbl[point][0] << 8);
     px    = wp->position.x;
     pz    = wp->position.z;
     if (abs(x - px) < 0x200 && abs(z - pz) < 0x200)
@@ -744,7 +744,7 @@ void st05_shl02_init(ST05_SHL *wp)
 
     wp->col_c4 = 0;
     wp->col_c8 = 0;
-    wp->box_78 = D_801323F4;
+    wp->box_78 = st05_shl02_box;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     if (wp->type_3 & 0x40)

@@ -122,7 +122,7 @@ void st06_eve08_init(ST06_EVENT *wp)
     }
     for (i = 0; i < 7; i++)
     {
-        D_8012BB3C[i] = Map_obj_life(Scr_cell_get(&D_80125A80[i]));
+        st06_eve08_life[i] = Map_obj_life(Scr_cell_get(&st06_eve08_pos_tbl[i]));
     }
     wp->routine_1 = 0;
     wp->routine_0++;
@@ -209,12 +209,12 @@ sint32 st06_eve08_life_min(void)
     best = 0xBB;
     for (; i < 7; i++)
     {
-        d = Map_obj_life(Scr_cell_get(&D_80125A80[i]));
-        if (d < D_8012BB3C[i] && d < best)
+        d = Map_obj_life(Scr_cell_get(&st06_eve08_pos_tbl[i]));
+        if (d < st06_eve08_life[i] && d < best)
         {
             best = d;
         }
-        D_8012BB3C[i] = d;
+        st06_eve08_life[i] = d;
     }
     return best;
 }

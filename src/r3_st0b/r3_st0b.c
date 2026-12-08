@@ -36,8 +36,8 @@ void st0b_room_init(void)
         STAGE_GAME.value_79 = 8;
         STAGE_GAME.value_7A = 0;
     }
-    spawns    = D_80119554[room];
-    mw->exits = D_801195EC[room];
+    spawns    = st0b_room_spawn_tbl[room];
+    mw->exits = st0b_room_exit_tbl[room];
     Obj_spawn_list(spawns, D_800C356D);
     Fog_room_set(D_8011974C[D_80119774[Game_work.value_51]], st0b_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
@@ -2169,7 +2169,7 @@ void st0b_w5a4_0c_01_init(ST0B_OBJ *wp)
                                                           << 5;
     }
     life         = Work_5A4_param_tbl[wp->kind_2]->life_8 << 5;
-    wp->value_78 = (sint32)D_8011AB48;
+    wp->value_78 = (sint32)st0b_w5a4_0c_01_box;
     wp->value_10 = 0;
     wp->value_B2 = wp->value_B0 = wp->value_6E = life;
     switch (wp->variant_3)

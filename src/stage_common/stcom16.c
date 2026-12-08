@@ -63,7 +63,7 @@ void stcom16_move_init(STCOM16_WORK *wp)
     Model_work_init(wp, NULL);
     wp->scale.words[0]      = 0x1000100;
     wp->scale.words[1]      = 0x100;
-    wp->data_78             = stcom16_D_0000;
+    wp->data_78             = stcom16_box;
     *(uint32 *)&wp->fade    = 0;
     *(uint32 *)wp->value_70 = 0;
     *(uint32 *)&wp->jump_74 = 0;

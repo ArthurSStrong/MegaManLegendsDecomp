@@ -90,7 +90,7 @@ void st0e_eve13_action_1(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            MojiTaskExec2(0, D_80110CC0[wp->u_C.b.byte_C]);
+            MojiTaskExec2(0, st0e_eve13_msg_tbl[wp->u_C.b.byte_C]);
             STAGE_PL.flags_bd |= 0x40;
             STAGE_GAME_U16(0x174) |= 1 << wp->u_C.b.byte_C;
             wp->routine_2++;
@@ -127,7 +127,7 @@ void st0e_eve13_action_2(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            MojiTaskExec2(4, D_80110CC0[wp->u_C.b.byte_C]);
+            MojiTaskExec2(4, st0e_eve13_msg_tbl[wp->u_C.b.byte_C]);
             STAGE_GAME_U16(0x174) |= 1 << wp->u_C.b.byte_C;
             wp->routine_2++;
             break;

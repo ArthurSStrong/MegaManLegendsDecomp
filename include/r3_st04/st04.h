@@ -377,7 +377,7 @@ extern ST04_ACTOR_FUNC st04_em16_02_variant_tbl[];
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
 // The talk camera's point (st04_stcom04_talk_check).
-extern STCOM_FIXED_VECTOR D_80111D50;
+extern STCOM_FIXED_VECTOR st04_stcom04_cam_target;
 
 sint32 st04_em13_02_pick_move(ST04_ACTOR *wp);
 
@@ -576,8 +576,8 @@ extern uint8 D_8010BFE8[];
 extern STAGE_ROOM2_FUNC D_8010BFD8[];
 
 // The music player (st04_eve15_close): volume and song by the slot's u_C.b.lo.
-extern uint8 D_80111D0C[];
-extern uint32 D_80111CF0[];
+extern uint8 st04_eve15_volume_tbl[];
+extern uint32 st04_eve15_xa_tbl[];
 extern uint16 D_800C0C26;
 
 extern STAGE_SCRIPT_ENTRY D_8010C9DC[]; // the villagers func_80100594 places

@@ -722,7 +722,7 @@ extern sint32 D_800BC744[];
 extern uint32 *Billboard_queue[];
 extern uint8 D_800C3588;
 extern uint8 D_801000CC[];
-extern sint32 D_8011A0FC[];      // by room (Automap_room_set)
+extern sint32 st00_room_automap_tbl[];      // by room (Automap_room_set)
 extern void *st00_room_layer_tbl[];       // model table by room (Map_layer_set)
 extern void *st00_room_spawn_tbl[];       // spawn list by room
 extern void *st00_room_exit_tbl[];       // exit list by room
@@ -741,7 +741,7 @@ extern uint8 D_8011BB3C[];
 extern STAGE_ROOM2_FUNC D_8011BE44[];
 extern uint8 st00_pouncer_box[];
 extern uint8 st00_pouncer_move_rate_tbl[];
-extern uint8 D_8011C014[];
+extern uint8 st00_em1f_box[];
 extern uint8 st00_puncher_box[];
 extern sint16 D_8011C0B6;
 extern sint16 D_8011C0B8;
@@ -771,8 +771,10 @@ extern sint16 D_8011C146;
 extern sint16 D_8011C148;
 extern sint16 D_8011C14A;
 extern uint16 D_8011C15C[];
-extern sint16 D_8011C168[]; // forward steps (st00_puncher_slam)
-extern sint16 D_8011C170[]; // forward steps (st00_puncher_route_slam)
+// The three dust puffs' offsets (st00_puncher_slam).
+extern sint16 st00_puncher_slam_dust_offset_tbl[];
+// The three dust puffs' offsets (st00_puncher_route_slam).
+extern sint16 st00_puncher_route_slam_dust_offset_tbl[];
 extern uint8 st00_bomb_thrower_box[];
 extern sint16 D_8011C1C0;
 extern sint16 D_8011C1C2;
@@ -785,7 +787,7 @@ extern STAGE_MOUTH_CUE D_8011C630[];
 extern STAGE_MOUTH_CUE D_8011C684[];
 extern STAGE_MOUTH_CUE D_8011C798[];
 extern STAGE_MOUTH_CUE D_8011C7B0[];
-extern uint8 D_8011C880[];
+extern uint8 st00_puncher_arm_box[];
 extern uint8 st00_stcom19_blink_color_tbl[];
 extern uint16 D_8011C940[];
 extern uint16 D_8011C942[];
@@ -1959,7 +1961,8 @@ void st00_puncher_walk(STAGE_STCOM15_WORK_4E0 *wp);
 
 sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
                          STCOM_FIXED_VECTOR *target, sint32 target_rot, sint32 target_range);
-extern sint16 D_8011C14C[];
+// The three dust puffs' offsets (st00_puncher_charge).
+extern sint16 st00_puncher_charge_dust_offset_tbl[];
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 void st00_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp);
 
@@ -1986,7 +1989,8 @@ typedef struct
 
 extern ST00_ROUTE D_8011C0C8[];
 extern ST00_ROUTE D_8011C0F8[];
-extern sint16 D_8011C154[];
+// The three dust puffs' offsets (st00_puncher_route_charge).
+extern sint16 st00_puncher_route_charge_dust_offset_tbl[];
 void st00_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp);
 
 void st00_puncher_turn(STAGE_STCOM15_WORK_4E0 *wp);

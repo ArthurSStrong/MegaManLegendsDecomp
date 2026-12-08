@@ -83,7 +83,7 @@ typedef struct
 typedef void (*STCOM27_FUNC)(STCOM27_WORK *wp);
 
 extern STCOM27_FUNC stcom27_move_tbl[];   // by routine_0
-extern sint16 stcom27_D_000C[];           // data_78
+extern sint16 stcom27_box[];              // data_78
 extern STCOM27_FUNC stcom27_state_tbl[];  // by routine_1
 extern STCOM27_FUNC stcom27_charge_tbl[]; // the charge, by routine_2
 

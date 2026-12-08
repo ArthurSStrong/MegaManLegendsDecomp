@@ -290,10 +290,10 @@ sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        D_8012BA20.x = wp->value_180.x;
-        D_8012BA20.y = wp->value_180.y - 0x20;
-        D_8012BA20.z = wp->value_180.z;
-        Camera_move_set_pause(&D_8012BA20, 0x100,
+        st06_stcom04_cam_target_d8a4.x = wp->value_180.x;
+        st06_stcom04_cam_target_d8a4.y = wp->value_180.y - 0x20;
+        st06_stcom04_cam_target_d8a4.z = wp->value_180.z;
+        Camera_move_set_pause(&st06_stcom04_cam_target_d8a4, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }
@@ -1115,10 +1115,10 @@ sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x80;
-        D_8012BA40.x = wp->value_180.x;
-        D_8012BA40.y = wp->value_180.y - 0x20;
-        D_8012BA40.z = wp->value_180.z;
-        Camera_move_set_pause(&D_8012BA40, 0x100,
+        st06_em14_0b_cam_target.x = wp->value_180.x;
+        st06_em14_0b_cam_target.y = wp->value_180.y - 0x20;
+        st06_em14_0b_cam_target.z = wp->value_180.z;
+        Camera_move_set_pause(&st06_em14_0b_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
         return 1;
     }
@@ -2676,7 +2676,7 @@ void st06_em24_03_init(ST06_ACTOR *wp)
     wp->value_6E          = 0x80;
     wp->value_B0          = 0x80;
     wp->value_B2          = 0x80;
-    wp->value_78          = D_80125384;
+    wp->value_78          = st06_em24_03_box2;
     ctl->timer_A          = 0;
     wp->rotation.x        = 0;
     wp->rotation.z        = 0;

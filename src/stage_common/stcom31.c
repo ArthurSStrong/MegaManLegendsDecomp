@@ -54,7 +54,7 @@ void stcom31_move_init(STCOM31_WORK *wp)
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
     wp->value_6E              = 0x400;
-    wp->data_78               = stcom31_D_0014;
+    wp->data_78               = stcom31_box;
     wp->value_10              = 0;
     wp->routine_0             = 1;
     wp->routine_1             = 0;

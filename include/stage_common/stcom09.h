@@ -109,7 +109,7 @@ typedef void (*STCOM09_FUNC)(STCOM09_WORK *wp);
 extern STCOM09_FUNC stcom09_type_tbl[]; // handlers by index_3 (stcom09_move)
 extern STCOM09_FUNC stcom09_trap_tbl[]; // routine_0 handlers (stcom09_trap)
 extern uint8 stcom09_box[];             // data_10
-extern uint8 stcom09_D_0028[];          // data_78
+extern uint8 stcom09_box2[];            // data_78
 
 // ROCK_NEO.EXE.
 extern STCOM09_KIND **Em_param_tbl;

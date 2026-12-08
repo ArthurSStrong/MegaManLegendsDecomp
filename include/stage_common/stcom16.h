@@ -123,7 +123,7 @@ typedef struct
 
 typedef void (*STCOM16_FUNC)(STCOM16_WORK *wp);
 
-extern uint8 stcom16_D_0000[];            // data_78
+extern uint8 stcom16_box[];               // data_78
 extern STCOM16_FUNC stcom16_move_tbl[];   // routine_0 handlers (stcom16_move)
 extern STCOM16_FUNC stcom16_state_tbl[];  // routine_1 handlers (stcom16_move_main)
 extern STCOM16_FUNC stcom16_patrol_tbl[]; // routine_2 handlers (stcom16_patrol)

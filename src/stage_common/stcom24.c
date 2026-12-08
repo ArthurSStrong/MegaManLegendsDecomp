@@ -91,7 +91,7 @@ void stcom24_move_init(STCOM24_WORK *wp)
     wp->scale.v.z = 0x200;
     Search_Player_Init(wp->ctl.track_40, 3, -200);
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78                                      = stcom24_D_0000;
+    wp->data_78                                      = stcom24_box;
     wp->position.y                                   = Scr_height_check(wp);
     wp->position_fixed.y                             = wp->position.y << 16;
     wp->routine_0                                    = 1;

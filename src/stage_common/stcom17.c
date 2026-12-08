@@ -65,7 +65,7 @@ void stcom17_tank_init(STCOM17_WORK *wp)
     wp->anim_prev_AD                                 = 0;
     wp->routine_1                                    = 0;
     wp->value_74                                     = 0;
-    wp->data_78                                      = stcom17_D_0000;
+    wp->data_78                                      = stcom17_box;
     EM_Char_Set2(wp, wp->anim_AC, 0);
     EM_World_Pos_Calc(wp);
 }

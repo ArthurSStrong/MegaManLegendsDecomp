@@ -113,7 +113,7 @@ typedef void (*STCOM15_FUNC)(STCOM15_WORK *wp);
 
 extern STCOM15_FUNC stcom15_move_tbl[];  // routine_0 handlers (stcom15_move)
 extern STCOM15_FUNC stcom15_state_tbl[]; // routine_1 handlers (stcom15_move_main)
-extern uint8 stcom15_D_0038[];           // data_78
+extern uint8 stcom15_box[];              // data_78
 extern uint8 stcom15_back_hop_tbl[];     // frames per hop (stcom15_knock_back)
 extern uint8 stcom15_hop_tbl[];          // frames per hop (stcom15_knock_fwd)
 extern uint8 stcom15_fall_hop_tbl[];     // frames per hop (stcom15_knock_fwd, variant_3 0x40)

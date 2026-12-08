@@ -1706,7 +1706,7 @@ void st0b_plane_init(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
     *(uint32 *)&wp->value_64 = 0; // a cast word store (0x64 is a pair of halfwords elsewhere)
     wp->anim_AC              = 0;
     life                     = Em_param_tbl[wp->kind_2]->life_B * 16;
-    wp->value_78             = (sint32)D_8011B454;
+    wp->value_78             = (sint32)st0b_plane_box;
     wp->routine_0            = 1;
     wp->routine_1            = 0;
     wp->routine_2            = 0;
