@@ -540,3 +540,5 @@ st0b_eve09_zone_check = 0x80117B14; // type:func
 st0b_eve09_zone0_tbl = 0x8011C190;
 st0b_eve09_zone1_tbl = 0x8011C1E4;
 st0b_eve09_zone2_tbl = 0x8011C1F0;
+st0b_eve09_gauge_check = 0x80117DFC; // type:func
+st0b_eve09_gauge_empty_check = 0x80117DD8; // type:func

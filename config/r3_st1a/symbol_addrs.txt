@@ -681,3 +681,5 @@ st1a_w5a4_13_02_select_action_tbl = 0x80132EDC;
 st1a_w5a4_16_00_atari_kind0_tbl = 0x80133020;
 st1a_w5a4_16_00_atari_kind1_tbl = 0x80133040;
 st1a_door_color_set = 0x8012751C; // type:func
+st1a_scene_door_init = 0x80126890; // type:func
+st1a_scene_door = 0x801272F8; // type:func

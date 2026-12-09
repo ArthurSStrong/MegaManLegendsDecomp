@@ -1,9 +1,9 @@
 #include "common.h"
 #include "st03.h"
 
-void func_8010A594(STAGE_OBJ *wp)
+void st03_em00_02_move(STAGE_OBJ *wp)
 {
-    D_80117060[wp->routine_0](wp);
+    st03_em00_02_tbl[wp->routine_0](wp);
 }
 
 void func_8010A5D0(ST03_ACTOR *wp)
@@ -63,10 +63,10 @@ void func_8010A5D0(ST03_ACTOR *wp)
             EM_Char_Set(wp, 0, 0);
             break;
     }
-    func_8010A788(wp);
+    st03_em00_02_main(wp);
 }
 
-void func_8010A788(ST03_ACTOR *wp)
+void st03_em00_02_main(ST03_ACTOR *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -74,7 +74,7 @@ void func_8010A788(ST03_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl.value_2         = rand();
-    D_8011706C[wp->routine_1](wp);
+    st03_em00_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
         wp->routine_1             = 0;

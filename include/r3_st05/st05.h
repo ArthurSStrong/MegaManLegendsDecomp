@@ -315,8 +315,8 @@ typedef struct
     STCOM_SVECTOR pos_24;  // 24
 } ST05_DRAW;
 
-// A 0x10C-byte slot that keeps its rotation at +0x54 and its matrix at +0x8C (func_80124E28): the
-// props of r3_st05_24E28.c.
+// A 0x10C-byte slot that keeps its rotation at +0x54 and its matrix at +0x8C
+// (st05_shl1f_matrix_set): the props of r3_st05_24E28.c.
 typedef struct
 {
     sint8 flags_0;                          // 00
@@ -373,7 +373,7 @@ void st05_em00_05_close(STAGE_OBJ *wp);
 
 void st05_em00_06_close(STAGE_OBJ *wp);
 
-void func_801100BC(STAGE_OBJ *wp);
+void st05_em05_03_close(STAGE_OBJ *wp);
 
 void func_801100DC(STAGE_OBJ *wp);
 
@@ -393,7 +393,7 @@ void st05_w5a4_09_06_close(STAGE_OBJ *wp);
 
 void st05_pickup_close(STAGE_OBJ *wp);
 
-void func_80125390(STAGE_OBJ *wp);
+void st05_shl1f_kind_0_close(STAGE_OBJ *wp);
 
 void func_80106074(uint8 index);
 
@@ -415,14 +415,14 @@ void st05_em00_05_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_em24_02_tbl[];
 void st05_em24_02_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80131320[];
-void func_8010FE10(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_em05_03_tbl[];
+void st05_em05_03_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_em28_01_tbl[];
 void st05_em28_01_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801322A0[];
-void func_80125354(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_shl1f_kind_0_action_tbl[];
+void st05_shl1f_kind_0_action(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_shl1f_kind_0_tbl[];
 void st05_shl1f_kind_0(STAGE_OBJ *wp);
@@ -769,7 +769,7 @@ extern sint32 D_80138048;
 extern sint32 D_8013804C;
 extern sint16 D_8013807C;
 extern uint8 D_80138084;
-extern STAGE_OBJ *D_80138088[2]; // [1] is D_8013808C, the animal st05_em2a_init sets up
+extern STAGE_OBJ *D_80138088[2]; // [1] is st05_em2a_obj, the animal st05_em2a_init sets up
 extern sint32 D_80138098;
 extern sint32 D_801380A8;
 extern sint32 D_801380AC;
@@ -904,7 +904,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST05_ACTOR;
 
-extern ST05_ACTOR *D_8013808C; // the animal st05_em2a_init sets up (D_80138088[1])
+extern ST05_ACTOR *st05_em2a_obj; // the animal st05_em2a_init sets up (D_80138088[1])
 
 typedef void (*ST05_ACTOR_FUNC)(ST05_ACTOR *wp);
 
@@ -1063,7 +1063,7 @@ sint16 Camera_pitch_get(void);
 sint32 Player_weapon_dist_calc(void *player, sint32 arg);
 void st05_shl02_init(ST05_SHL *wp);
 
-extern ST05_ACTOR_FUNC D_80131974[];
+extern ST05_ACTOR_FUNC st05_em05_01_tbl[];
 
 extern STAGE_ROOM_FUNC D_8012F458[];
 
@@ -1575,7 +1575,7 @@ void st05_face_set(STAGE_FACE16 *face, sint32 index);
 // symbol address would be kept in a register).
 #define ST05_SCENE_STEP (STAGE_SCENE_PTR->reserved00[7])
 
-// Per variant: an animation and a value (D_80131890; func_80118684, func_80118748).
+// Per variant: an animation and a value (D_80131890; func_80118684, st05_em2a_place).
 typedef struct
 {
     sint32 anim_0;  // 0
@@ -1593,14 +1593,14 @@ typedef void (*ST05_FALL_FUNC)(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL 
 
 extern ST05_FALL_FUNC st05_em07_07_tbl[];
 
-extern ST05_ACTOR_FUNC D_8013132C[];
+extern ST05_ACTOR_FUNC st05_em05_03_action_tbl[];
 
 extern ST05_ACTOR_FUNC st05_em28_01_action_tbl[];
 
 extern ST05_ACTOR_FUNC st05_em2a_tbl[];
 
 void st05_em28_01_main(ST05_ACTOR *wp);
-void func_8010FF58(ST05_ACTOR *wp);
+void st05_em05_03_main(ST05_ACTOR *wp);
 
 extern ST05_OBJ_FUNC st05_shl22_tbl[];
 

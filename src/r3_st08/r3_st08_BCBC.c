@@ -13,7 +13,7 @@ void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale)
     ScaleMatrix(&wp->matrix, &v);
 }
 
-void func_8010BD3C(ST08_10C *wp)
+void st08_shl21_atari_set(ST08_10C *wp)
 {
     STCOM_SVECTOR pos;
 
@@ -49,7 +49,7 @@ void st08_shl21_init(ST08_10C *wp)
     wp->routine_0++;
 }
 
-void func_8010BECC(ST08_10C *wp)
+void st08_shl21_roll_in(ST08_10C *wp)
 {
     STAGE_OBJ *obj;
     STAGE_10C *shot;
@@ -100,11 +100,11 @@ void func_8010BECC(ST08_10C *wp)
     wp->position_fixed.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position.y << 16;
     st08_shl21_matrix_set(wp, 0x200);
-    func_8010BD3C(wp);
+    st08_shl21_atari_set(wp);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_8010C0E4(ST08_10C *wp)
+void st08_shl21_fly(ST08_10C *wp)
 {
     sint16 id;
 
@@ -140,13 +140,13 @@ void func_8010C0E4(ST08_10C *wp)
     }
     else
     {
-        func_8010BD3C(wp);
+        st08_shl21_atari_set(wp);
     }
     st08_shl21_matrix_set(wp, 0x200);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-void func_8010C268(ST08_10C *wp)
+void st08_shl21_fall(ST08_10C *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

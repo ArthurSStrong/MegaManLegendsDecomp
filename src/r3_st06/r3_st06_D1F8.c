@@ -364,7 +364,7 @@ void st06_em14_01_variant_0_init(ST06_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8010DBF4(ST06_ACTOR *wp)
+void st06_em14_01_talk_check(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     STCOM_FIXED_VECTOR cam;
@@ -381,8 +381,8 @@ void func_8010DBF4(ST06_ACTOR *wp)
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
                               D_800A396C);
         EM_Char_Set(wp, 1, 0);
-        D_8012BA30    = Calc_degree2(&wp->position, &pl->position);
-        wp->routine_0 = 2;
+        st06_em14_01_talk_angle = Calc_degree2(&wp->position, &pl->position);
+        wp->routine_0           = 2;
         return;
     }
     if (wp->value_D == 0)
@@ -394,7 +394,7 @@ void func_8010DBF4(ST06_ACTOR *wp)
     wp->value_D = 0;
 }
 
-void func_8010DD0C(STAGE_OBJ *wp)
+void st06_em14_01_walk(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
     if (wp->u_C.b.byte_D == 0)
@@ -443,11 +443,11 @@ void st06_em14_01_variant_1_init(ST06_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8010DE88(ST06_ACTOR *wp)
+void st06_em14_01_face_player(ST06_ACTOR *wp)
 {
     sint16 turn;
 
-    turn           = Muku_angle(D_8012BA30, wp->rotation.y, wp->turn_64);
+    turn           = Muku_angle(st06_em14_01_talk_angle, wp->rotation.y, wp->turn_64);
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0 && Camera_moving() == 0)
     {
@@ -462,7 +462,7 @@ void func_8010DE88(ST06_ACTOR *wp)
     }
 }
 
-void func_8010DF30(STAGE_OBJ *wp)
+void st06_em14_01_talk(STAGE_OBJ *wp)
 {
     if ((sint8)*Message_event == 0)
     {
@@ -474,7 +474,7 @@ void func_8010DF30(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8010DF94(ST06_ACTOR *wp)
+void st06_em14_01_turn_back(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;
@@ -519,7 +519,7 @@ void st06_em14_02_variant_0(STAGE_OBJ *wp)
     st06_em14_02_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_8010E11C(ST06_ACTOR *wp)
+void st06_em14_02_talk_check(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     STCOM_FIXED_VECTOR cam;
@@ -536,8 +536,8 @@ void func_8010E11C(ST06_ACTOR *wp)
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
                               D_800A396C);
         EM_Char_Set(wp, 1, 0);
-        D_8012BA38    = Calc_degree2(&wp->position, &pl->position);
-        wp->routine_0 = 2;
+        st06_em14_02_talk_angle = Calc_degree2(&wp->position, &pl->position);
+        wp->routine_0           = 2;
         return;
     }
     if (wp->value_D == 0)
@@ -584,11 +584,11 @@ void st06_em14_02_variant_0_init(ST06_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8010E34C(ST06_ACTOR *wp)
+void st06_em14_02_face_player(ST06_ACTOR *wp)
 {
     sint16 turn;
 
-    turn           = Muku_angle(D_8012BA38, wp->rotation.y, wp->turn_64);
+    turn           = Muku_angle(st06_em14_02_talk_angle, wp->rotation.y, wp->turn_64);
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0 && Camera_moving() == 0)
     {
@@ -643,7 +643,7 @@ void func_8010E34C(ST06_ACTOR *wp)
 
 // One sum variable shared by the six money cases (a global pseudo, so each case's pointer is
 // allocated first and takes v0, as in retail).
-void func_8010E4C4(ST06_ACTOR *wp)
+void st06_em14_02_talk(ST06_ACTOR *wp)
 {
     sint32 *value1;
     sint32 *value2;
@@ -933,7 +933,7 @@ void func_8010E4C4(ST06_ACTOR *wp)
     }
 }
 
-void func_8010EA84(ST06_ACTOR *wp)
+void st06_em14_02_turn_back(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;

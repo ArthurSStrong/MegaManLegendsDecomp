@@ -407,7 +407,7 @@ void st05_em2a_init(ST05_ACTOR *wp)
     wp->position_fixed.z = wp->position.z << 16;
     wp->value_E          = D_80131890[0].value_4;
     EM_Char_Set(wp, (&D_80131890[wp->value_D])->anim_0, 0);
-    D_8013808C = wp;
+    st05_em2a_obj = wp;
     wp->routine_0++;
 }
 
@@ -767,7 +767,7 @@ void st05_em2a_scene(STAGE_OBJ *wp)
     st05_em2a_scene_tbl[wp->routine_1](wp);
 }
 
-void func_80118748(STAGE_OBJ *wp)
+void st05_em2a_place(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -786,7 +786,7 @@ void func_80118748(STAGE_OBJ *wp)
     }
 }
 
-void func_801187DC(ST05_ACTOR *wp)
+void st05_em2a_run_off(ST05_ACTOR *wp)
 {
     switch (wp->routine_1)
     {
@@ -900,7 +900,7 @@ void st05_em2a_fly(ST05_ACTOR *wp)
     }
 }
 
-void func_80118BD0(ST05_ACTOR *wp)
+void st05_em2a_fly_away(ST05_ACTOR *wp)
 {
     STCOM_EFFECT *fx;
 
@@ -1836,14 +1836,14 @@ void st05_plane_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_8011A7E8(ST05_ACTOR *wp)
+void st05_em05_01_move(ST05_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_80131974[wp->routine_0](wp);
+    st05_em05_01_tbl[wp->routine_0](wp);
     if (wp->routine_1 != 0)
     {
         Solid_set(wp, 3, -1, 0);
@@ -1854,7 +1854,7 @@ void func_8011A7E8(ST05_ACTOR *wp)
     }
 }
 
-void func_8011A87C(ST05_ACTOR *wp)
+void st05_em05_01_init(ST05_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -1889,7 +1889,7 @@ void func_8011A87C(ST05_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8011A988(STAGE_OBJ *wp)
+void st05_em05_01_walk(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
     if (wp->u_C.b.byte_D == 0)
@@ -3837,9 +3837,9 @@ void st05_w5a4_09_05_talk(ST05_OBJ *wp)
             {
                 wp->u_E.b.byte_F = 0;
                 wp->routine_2++;
-                cam.x = D_8013808C->value_180.x;
-                cam.y = D_8013808C->value_180.y;
-                cam.z = D_8013808C->value_180.z;
+                cam.x = st05_em2a_obj->value_180.x;
+                cam.y = st05_em2a_obj->value_180.y;
+                cam.z = st05_em2a_obj->value_180.z;
                 Camera_move_set_pause(&cam, 0x100, 0x400, 0x100);
             }
             break;

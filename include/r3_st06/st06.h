@@ -364,9 +364,9 @@ void st06_em28_02_close(STAGE_OBJ *wp);
 
 void st06_em2a_01_close(STAGE_OBJ *wp);
 
-void func_80115248(STAGE_OBJ *wp);
+void st06_em2f_idle(STAGE_OBJ *wp);
 
-void func_801155C8(STAGE_OBJ *wp);
+void st06_em32_01_idle(STAGE_OBJ *wp);
 
 void st06_w5a4_0d_01_close(STAGE_OBJ *wp);
 
@@ -417,11 +417,11 @@ void func_80103710(STAGE_ROOM *wp);
 extern STAGE_ROOM2_FUNC D_801245F0[];
 void func_801074F0(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_80125130[];
-void func_8010BDEC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em05_05_variant_0_tbl[];
+void st06_em05_05_variant_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8012513C[];
-void func_8010BE28(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_em05_05_variant_1_tbl[];
+void st06_em05_05_variant_1(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st06_em0b_variant_tbl[];
 void st06_em0b_move(STAGE_OBJ *wp);
@@ -513,19 +513,19 @@ void func_80100ADC(STAGE_ROOM *wp);
 
 void st06_entry_set(uint8 arg0);
 
-void func_8010C2B4(STAGE_OBJ *wp);
+void st06_em05_05_talk(STAGE_OBJ *wp);
 
-void func_8010DF30(STAGE_OBJ *wp);
+void st06_em14_01_talk(STAGE_OBJ *wp);
 
-void func_801130F4(STAGE_OBJ *wp);
+void st06_em25_04_talk(STAGE_OBJ *wp);
 
-void func_80113BDC(STAGE_OBJ *wp);
+void st06_em26_04_talk(STAGE_OBJ *wp);
 
 void func_80106A44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void func_80102CE8(sint8 *arg0);
 
-void func_801151D8(STAGE_OBJ *wp);
+void st06_em2f_walk_in(STAGE_OBJ *wp);
 
 void func_80103304(STAGE_ROOM *wp);
 
@@ -683,7 +683,7 @@ extern STAGE_ROOM2_FUNC D_801247F4[];
 extern uint8 D_80124824[];
 extern STAGE_SCRIPT_ENTRY D_801248E4[];
 extern STAGE_ROOM2_FUNC D_80124934[];
-extern uint8 D_80125158[];
+extern uint8 st06_em05_05_box[];
 extern uint8 st06_em14_00_box[];
 extern uint8 st06_em14_01_box[];
 extern uint8 st06_em14_02_box[];
@@ -763,20 +763,20 @@ extern ST06_LEG st06_shl29_path_tbl[];
 extern STCOM_SVECTOR st06_smoke_plume_src_tbl[];
 extern uint16 D_8012B984[];
 extern uint8 D_8012BA00;
-extern sint16 D_8012BA08;
+extern sint16 st06_em05_05_talk_angle;
 extern sint32 D_8012BA24;
 extern sint32 D_8012BA28;
-extern sint16 D_8012BA30;
-extern sint16 D_8012BA38;
+extern sint16 st06_em14_01_talk_angle;
+extern sint16 st06_em14_02_talk_angle;
 extern sint32 D_8012BA44;
 extern sint32 D_8012BA48;
 extern STCOM_FIXED_VECTOR D_8012BA50;
 extern sint32 D_8012BA64;
 extern sint32 D_8012BA68;
-extern sint16 D_8012BA70;
+extern sint16 st06_em25_04_talk_angle;
 extern sint32 D_8012BA7C;
 extern sint32 D_8012BA80;
-extern sint16 D_8012BA88;
+extern sint16 st06_em26_04_talk_angle;
 extern sint16 D_8012BA98;
 extern uint16 st06_crab_alive;
 extern uint8 D_8012BAA4;
@@ -797,7 +797,7 @@ void st06_em2e_segment_close(ST06_BEAM *wp, sint32 arg1);
 
 void st06_w5a4_0d_01_action_0(ST06_OBJ *wp);
 
-void func_80115670(ST06_10C *wp);
+void st06_em32_01_return_start(ST06_10C *wp);
 
 void st06_w5a4_0b_pose_10(ST06_OBJ *wp);
 
@@ -976,8 +976,8 @@ extern STAGE_ROOM_FUNC *st06_room_script_tbl[];
 void st06_room_script(void);
 extern ST06_ACTOR_FUNC st06_em25_02_variant_tbl[];
 void st06_em25_02_move(ST06_ACTOR *wp);
-void func_80112ED0(STAGE_OBJ *wp);
-void func_801139B8(STAGE_OBJ *wp);
+void st06_em25_04_walk(STAGE_OBJ *wp);
+void st06_em26_04_walk(STAGE_OBJ *wp);
 extern STAGE_ACTOR_FUNC st06_em28_02_tbl[];
 void st06_em28_02_move(STAGE_ACTOR *wp);
 extern STAGE_ACTOR_FUNC st06_em2a_01_tbl[];
@@ -987,11 +987,11 @@ extern STAGE_OBJ_FUNC st06_w5a4_0b_pose_tbl[];
 void st06_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st06_w5a4_0b_move(STAGE_OBJ *wp);
 void st06_shl29_matrix_set(ST06_10C_B *wp, sint16 scale);
-void func_8010C090(STAGE_OBJ *wp);
+void st06_em05_05_walk(STAGE_OBJ *wp);
 void st06_em0b_variant_0(STAGE_OBJ *wp);
 extern ST06_ACTOR_FUNC st06_em14_00_variant_tbl[];
 void st06_em14_00_move(ST06_ACTOR *wp);
-void func_8010DD0C(STAGE_OBJ *wp);
+void st06_em14_01_walk(STAGE_OBJ *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_12a60;
@@ -1000,27 +1000,27 @@ sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp);
 extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_d8a4;
 sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp);
 
-void func_801138A0(ST06_ACTOR *wp);
-void func_8010BF78(ST06_ACTOR *wp);
-void func_8010DBF4(ST06_ACTOR *wp);
-void func_8010E11C(ST06_ACTOR *wp);
+void st06_em26_04_talk_check(ST06_ACTOR *wp);
+void st06_em05_05_talk_check(ST06_ACTOR *wp);
+void st06_em14_01_talk_check(ST06_ACTOR *wp);
+void st06_em14_02_talk_check(ST06_ACTOR *wp);
 
 extern ST06_ACTOR_FUNC st06_em25_04_variant_tbl[];
 
 extern ST06_ACTOR_FUNC st06_em26_04_variant_tbl[];
 void st06_em26_04_move(ST06_ACTOR *wp);
-void func_80113C40(ST06_ACTOR *wp);
-extern ST06_ACTOR_FUNC D_80125150[];
-void func_8010BD58(ST06_ACTOR *wp);
-void func_8010C318(ST06_ACTOR *wp);
+void st06_em26_04_turn_back(ST06_ACTOR *wp);
+extern ST06_ACTOR_FUNC st06_em05_05_variant_tbl[];
+void st06_em05_05_move(ST06_ACTOR *wp);
+void st06_em05_05_turn_back(ST06_ACTOR *wp);
 extern ST06_ACTOR_FUNC st06_em14_01_variant_tbl[];
 void st06_em14_01_move(ST06_ACTOR *wp);
-void func_8010DF94(ST06_ACTOR *wp);
+void st06_em14_01_turn_back(ST06_ACTOR *wp);
 
-void func_8010C0F4(ST06_ACTOR *wp);
-void func_8010C20C(ST06_ACTOR *wp);
+void st06_em05_05_variant_1_init(ST06_ACTOR *wp);
+void st06_em05_05_face_player(ST06_ACTOR *wp);
 void st06_em14_01_variant_1_init(ST06_ACTOR *wp);
-void func_8010DE88(ST06_ACTOR *wp);
+void st06_em14_01_face_player(ST06_ACTOR *wp);
 void st06_em14_02_variant_0_init(ST06_ACTOR *wp);
 
 extern STAGE_PL_SCRIPT_FUNC D_801245AC[];
@@ -1036,7 +1036,7 @@ void st06_em23_explosion_open(STCOM_SVECTOR *pos);
 extern STCOM_FIXED_VECTOR st06_em25_0b_cam_target;
 sint32 st06_em25_0b_talk_start(ST06_ACTOR *wp);
 
-void func_80113B34(ST06_ACTOR *wp);
+void st06_em26_04_face_player(ST06_ACTOR *wp);
 
 extern STCOM_FIXED_VECTOR st06_em14_0b_cam_target;
 sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp);

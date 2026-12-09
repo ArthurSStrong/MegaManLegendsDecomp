@@ -190,7 +190,7 @@ void st1a_door_part_init(ST1A_FX *wp)
     wp->type_F  = 0;
 }
 
-void func_80126890(STAGE_OBJ *wp)
+void st1a_scene_door_init(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
     st1a_door_setup(wp);
@@ -481,7 +481,7 @@ void st1a_door_part(ST1A_FOLLOWER *wp)
     }
 }
 
-void func_801272F8(STAGE_FX *wp)
+void st1a_scene_door(STAGE_FX *wp)
 {
     switch (wp->routine_1)
     {

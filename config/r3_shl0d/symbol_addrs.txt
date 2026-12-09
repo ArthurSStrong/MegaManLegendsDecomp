@@ -11,3 +11,4 @@ shl0d_beam_hit_check = 0x800D91FC; // type:func
 shl0d_box = 0x800D92A8;
 shl0d_beam_size_tbl = 0x800D9268;
 shl0d_beam_scale_tbl = 0x800D9288;
+shl0d_fire_released = 0x800D8A6C; // type:func

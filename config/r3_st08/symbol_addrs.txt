@@ -400,3 +400,7 @@ st08_eve12_v_tbl = 0x80118500;
 st08_em08_atari_set = 0x80105B9C; // type:func
 st08_shl26_atari_set = 0x8010C4AC; // type:func
 st08_room_map_obj_swap = 0x80101424; // type:func
+st08_shl21_atari_set = 0x8010BD3C; // type:func
+st08_shl21_roll_in = 0x8010BECC; // type:func
+st08_shl21_fly = 0x8010C0E4; // type:func
+st08_shl21_fall = 0x8010C268; // type:func

@@ -198,12 +198,12 @@ void func_8010ACFC(ST03_ACTOR *wp)
     }
 }
 
-void func_8010AEEC(ST03_ACTOR *wp)
+void st03_em00_06_move(ST03_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    func_8010AFC0(wp);
+    st03_em00_06_script(wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -218,7 +218,7 @@ void func_8010AEEC(ST03_ACTOR *wp)
     }
 }
 
-void func_8010AFC0(ST03_ACTOR *wp)
+void st03_em00_06_script(ST03_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used: retail's frame reserves it
     STCOM_PL_WORK *pl;
@@ -370,7 +370,7 @@ void func_8010B2CC(ST03_ACTOR *wp)
     wp->routine_2 = 0;
 }
 
-void func_8010B370(ST03_ACTOR *wp)
+void st03_em00_07_move(ST03_ACTOR *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;

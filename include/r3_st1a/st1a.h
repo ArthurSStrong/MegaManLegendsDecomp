@@ -589,7 +589,7 @@ void st1a_shl33_trail(STAGE_OBJ *wp);
 void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 
 void st1a_door_setup(STAGE_FX *wp);
-void func_80126890(STAGE_OBJ *wp);
+void st1a_scene_door_init(STAGE_OBJ *wp);
 
 void func_80102290(STAGE_OBJ *wp);
 

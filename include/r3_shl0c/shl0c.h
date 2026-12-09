@@ -21,7 +21,7 @@ extern sint32 shl0c_atari_size_tbl[];       // hit size by value_f
 extern uint32 shl0c_range_tbl[];       // aim range by value_f
 extern SHL_FUNC shl0c_move_tbl[]; // routine_0 handlers
 
-uint8 func_800D8D28(void);
+uint8 shl0c_fire_released(void);
 void shl0c_atari_set(SHL_WORK *wp);
 uint8 shl0c_enemy_shot_check(SHL_WORK *wp);
 

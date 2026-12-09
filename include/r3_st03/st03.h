@@ -619,7 +619,7 @@ extern STAGE_ROOM2_FUNC D_801166B4[];
 extern STAGE_ACTOR_FUNC st03_em39_01_tbl[];
 extern STCOM_FIXED_VECTOR st03_stcom04_cam_target;
 extern STAGE_OBJ_FUNC D_8011748C[];
-extern STAGE_OBJ_FUNC D_80117060[];
+extern STAGE_OBJ_FUNC st03_em00_02_tbl[];
 extern STAGE_OBJ_FUNC st03_em09_02_tbl[];
 extern STAGE_OBJ_FUNC st03_em24_01_tbl[];
 extern STAGE_OBJ_FUNC st03_em25_01_tbl[];
@@ -680,7 +680,7 @@ extern STAGE_STCOM15_FUNC_348 st03_bomber_tbl[];
 extern STAGE_SLOT_FUNC st03_bomber_action_tbl[];
 extern uint8 st03_bomber_stay_odds_tbl[];
 extern uint8 st03_bomber_walk_odds_tbl[];
-extern STAGE_SLOT_FUNC D_8011706C[];
+extern STAGE_SLOT_FUNC st03_em00_02_action_tbl[];
 extern uint8 D_80117084[];
 extern uint8 D_80117090[];
 extern STCOM_SVECTOR D_8011709C;
@@ -784,7 +784,7 @@ void st03_smoke_column_move(STAGE_OBJ *wp);
 void st03_smoke_column_puff_move(STAGE_OBJ *wp);
 void st03_shl0c_close(STAGE_OBJ *wp);
 void func_801132BC(STAGE_OBJ *wp);
-void func_8010A594(STAGE_OBJ *wp);
+void st03_em00_02_move(STAGE_OBJ *wp);
 void st03_em09_02_move(STAGE_OBJ *wp);
 void st03_em24_01_move(STAGE_OBJ *wp);
 void st03_em25_01_move(STAGE_OBJ *wp);
@@ -821,7 +821,7 @@ extern STAGE_SPAWNED *stcom36_E2_0000[];
 void func_80103CC4(sint8 index);
 void stcom36_objs_end(); // no parameters, but func_80100BF8 passes a 0
 
-void func_8010AFC0(ST03_ACTOR *wp);
+void st03_em00_06_script(ST03_ACTOR *wp);
 void func_8010B444(ST03_ACTOR *wp);
 void st03_em24_05_run(ST03_ACTOR *wp);
 
@@ -830,7 +830,7 @@ void st03_shl0c_main(ST03_PROP *wp);
 
 // st03_em25_01_action_0's delay-slot nop, which falls through into st03_em25_01_action_2:
 // st03_bomber_move calls this address (registry alias).
-void func_8010A788(ST03_ACTOR *wp);
+void st03_em00_02_main(ST03_ACTOR *wp);
 void st03_em25_01_main(ST03_ACTOR *wp);
 void func_8010D400(ST03_ACTOR *wp);
 void st03_em25_01_action_0(ST03_ACTOR *wp);

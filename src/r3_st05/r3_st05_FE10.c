@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st05.h"
 
-void func_8010FE10(STAGE_OBJ *wp)
+void st05_em05_03_move(STAGE_OBJ *wp)
 {
-    D_80131320[wp->routine_0](wp);
+    st05_em05_03_tbl[wp->routine_0](wp);
 }
 
-void func_8010FE4C(ST05_ACTOR *wp)
+void st05_em05_03_init(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
     STCOM_FIXED_VECTOR fixed; // copied but never read
@@ -44,10 +44,10 @@ void func_8010FE4C(ST05_ACTOR *wp)
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 2, 0);
-    func_8010FF58(wp);
+    st05_em05_03_main(wp);
 }
 
-void func_8010FF58(ST05_ACTOR *wp)
+void st05_em05_03_main(ST05_ACTOR *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -55,7 +55,7 @@ void func_8010FF58(ST05_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl2.value_2        = rand();
-    D_8013132C[wp->routine_1](wp);
+    st05_em05_03_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
         Close_EM_WORK(wp);
@@ -79,7 +79,7 @@ void func_8010FF58(ST05_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801100BC(STAGE_OBJ *wp)
+void st05_em05_03_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

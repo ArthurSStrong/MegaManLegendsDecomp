@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st05.h"
 
-void func_80124E28(ST05_PROP *wp, sint32 scale)
+void st05_shl1f_matrix_set(ST05_PROP *wp, sint32 scale)
 {
     STCOM_FIXED_VECTOR v;
 
@@ -33,13 +33,13 @@ void st05_shl1f_kind_0_init(ST05_PROP *wp)
     wp->value_74                                     = 0;
     wp->rotation_prev                                = wp->rotation;
     wp->hit_BC                                       = 0;
-    func_80124E28(wp, 0x200);
+    st05_shl1f_matrix_set(wp, 0x200);
     Model_work_init(wp, &wp->variant_3);
     wp->color_B4 = 0x808080;
     wp->routine_0++;
 }
 
-void func_80124F9C(ST05_PROP *wp)
+void st05_shl1f_kind_0_main(ST05_PROP *wp)
 {
     ST05_LINK *link;
     STCOM_SVECTOR pos;
@@ -88,7 +88,7 @@ void func_80124F9C(ST05_PROP *wp)
     }
 }
 
-void func_80125124(ST05_PROP *wp)
+void st05_shl1f_kind_0_action_0(ST05_PROP *wp)
 {
     wp->velocity.v.z = -(rcos(STCOM_PLAYER_WORK_PTR->rotation.y) * 0x600) >> 12;
     wp->velocity.v.x = -(rsin(STCOM_PLAYER_WORK_PTR->rotation.y) * 0x600) >> 12;
@@ -102,14 +102,14 @@ void func_80125124(ST05_PROP *wp)
     wp->routine_1++;
 }
 
-void func_801251FC(ST05_PROP *wp)
+void st05_shl1f_kind_0_action_1(ST05_PROP *wp)
 {
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->rotation.x += 0x200;
     wp->rotation.y += 0x100;
-    func_80124E28(wp, 0x200);
+    st05_shl1f_matrix_set(wp, 0x200);
     wp->velocity.v.y += wp->accel_4C.y;
     wp->position_fixed.x += wp->velocity.v.x << 12;
     wp->position_fixed.z += wp->velocity.v.z << 12;
@@ -128,12 +128,12 @@ void func_801251FC(ST05_PROP *wp)
     }
 }
 
-void func_80125354(STAGE_OBJ *wp)
+void st05_shl1f_kind_0_action(STAGE_OBJ *wp)
 {
-    D_801322A0[wp->routine_1](wp);
+    st05_shl1f_kind_0_action_tbl[wp->routine_1](wp);
 }
 
-void func_80125390(STAGE_OBJ *wp)
+void st05_shl1f_kind_0_close(STAGE_OBJ *wp)
 {
     Close_SHL_WORK(wp);
 }
@@ -148,7 +148,7 @@ void func_801253EC(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_80125400(ST05_PROP *wp)
+void st05_shl1f_kind_1_init(ST05_PROP *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -168,7 +168,7 @@ void func_80125400(ST05_PROP *wp)
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
-    func_80124E28(wp, 0x100);
+    st05_shl1f_matrix_set(wp, 0x100);
     wp->kind_2 = 4;
     Model_work_init(wp, &wp->variant_3);
     wp->kind_2   = 0x1F;
@@ -176,11 +176,11 @@ void func_80125400(ST05_PROP *wp)
     wp->routine_0++;
 }
 
-void func_8012551C(ST05_PROP *wp)
+void st05_shl1f_kind_1_main(ST05_PROP *wp)
 {
     wp->rotation = Player_work.rotation;
     wp->position = Player_work.position;
-    func_80124E28(wp, 0x100);
+    st05_shl1f_matrix_set(wp, 0x100);
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;

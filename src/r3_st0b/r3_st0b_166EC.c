@@ -350,7 +350,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             }
             break;
     }
-    func_80117DD8(wp);
+    st0b_eve09_gauge_empty_check(wp);
 }
 
 void st0b_eve09_action_1(ST0B_EVENT *wp)
@@ -361,7 +361,7 @@ void st0b_eve09_action_1(ST0B_EVENT *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (func_80117DFC() != 0)
+            if (st0b_eve09_gauge_check() != 0)
             {
                 pl->flags_BD |= 0x40;
                 MojiTaskExec2(0, 2);
@@ -445,7 +445,7 @@ void st0b_eve09_action_2(ST0B_EVENT *wp)
     }
     if (wp->routine_2 < 2)
     {
-        func_80117DD8(wp);
+        st0b_eve09_gauge_empty_check(wp);
     }
 }
 
@@ -457,7 +457,7 @@ void st0b_eve09_action_3(ST0B_EVENT *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (func_80117DFC() != 0)
+            if (st0b_eve09_gauge_check() != 0)
             {
                 pl->flags_BD |= 0x40;
                 wp->routine_2++;
@@ -587,7 +587,7 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
             st0b_eve09_bgm_switch(wp);
             if (D_80120368->life_6E <= 0)
             {
-                if (func_80117DFC() != 0)
+                if (st0b_eve09_gauge_check() != 0)
                 {
                     if (Moji_flag & 0x800000)
                     {
@@ -646,7 +646,7 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
     }
     if (wp->routine_2 < 4)
     {
-        func_80117DD8(wp);
+        st0b_eve09_gauge_empty_check(wp);
     }
 }
 
@@ -863,7 +863,7 @@ void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE 
     }
 }
 
-void func_80117DD8(ST0B_EVENT *wp)
+void st0b_eve09_gauge_empty_check(ST0B_EVENT *wp)
 {
     if (STAGE_GAME.value_5C == 0)
     {
@@ -872,7 +872,7 @@ void func_80117DD8(ST0B_EVENT *wp)
     }
 }
 
-sint32 func_80117DFC(void)
+sint32 st0b_eve09_gauge_check(void)
 {
     if (STAGE_GAME.value_5C > 0)
     {

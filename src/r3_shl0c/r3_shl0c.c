@@ -61,7 +61,7 @@ void shl0c_main(SHL_WORK *wp)
     SHL_MODEL *mp;
 
     mp = &wp->draw.mdl;
-    if (func_800D8D28())
+    if (shl0c_fire_released())
     {
         goto end;
     }
@@ -111,7 +111,7 @@ void shl0c_main(SHL_WORK *wp)
     shl0c_atari_set(wp);
 }
 
-uint8 func_800D8D28(void)
+uint8 shl0c_fire_released(void)
 {
     if ((PLAYER_WORK_PTR->pad_11c & PLAYER_WORK_PTR->value_13c) && Pl_shot_busy(&Player_work))
     {

@@ -1777,7 +1777,7 @@ void st0b_plane_damage(STAGE_OBJ *wp, ST0B_HIT_B *hit);
 
 void st0b_em1d_03_init(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl);
 
-void func_80117DD8(ST0B_EVENT *wp);
+void st0b_eve09_gauge_empty_check(ST0B_EVENT *wp);
 // A trigger zone of st0b_eve09_zone_check: which side of an x line, then of a z line, the
 // player must be on.
 typedef struct

@@ -455,7 +455,7 @@ void st08_shl26_atari_set(ST08_10C *wp);
 
 void st08_shl26_split_open(ST08_10C *wp, sint32 angle);
 
-void func_8010BD3C(ST08_10C *wp);
+void st08_shl21_atari_set(ST08_10C *wp);
 
 // An animation script: animation, then frames to hold it (anim 0xFF loops).
 typedef struct

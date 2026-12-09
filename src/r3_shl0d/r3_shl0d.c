@@ -58,7 +58,7 @@ void shl0d_main(SHL0D_WORK *wp)
     {
         wp->beam.len_bd = 0x40;
     }
-    if (func_800D8A6C(wp))
+    if (shl0d_fire_released(wp))
     {
         goto end;
     }
@@ -86,7 +86,7 @@ void shl0d_main(SHL0D_WORK *wp)
     shl0d_beam_atari_set(wp);
 }
 
-uint8 func_800D8A6C(SHL0D_WORK *wp)
+uint8 shl0d_fire_released(SHL0D_WORK *wp)
 {
     if ((PLAYER_WORK_PTR->pad_11c & PLAYER_WORK_PTR->value_13c) && Pl_shot_busy(&Player_work))
     {

@@ -1,14 +1,14 @@
 #include "common.h"
 #include "st06.h"
 
-void func_8010BD58(ST06_ACTOR *wp)
+void st06_em05_05_move(ST06_ACTOR *wp)
 {
     wp->scale.v.pad = 0x4210;
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
-    D_80125150[wp->variant_3](wp);
+    st06_em05_05_variant_tbl[wp->variant_3](wp);
     if (wp->routine_1 != 0)
     {
         Solid_set(wp, 3, -1, 0);
@@ -19,18 +19,18 @@ void func_8010BD58(ST06_ACTOR *wp)
     }
 }
 
-void func_8010BDEC(STAGE_OBJ *wp)
+void st06_em05_05_variant_0(STAGE_OBJ *wp)
 {
-    D_80125130[wp->routine_0](wp);
+    st06_em05_05_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_8010BE28(STAGE_OBJ *wp)
+void st06_em05_05_variant_1(STAGE_OBJ *wp)
 {
-    D_8012513C[wp->routine_0](wp);
+    st06_em05_05_variant_1_tbl[wp->routine_0](wp);
 }
 
 // Statement order found by search; retail stores position_prev.z twice.
-void func_8010BE64(ST06_ACTOR *wp)
+void st06_em05_05_variant_0_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
@@ -66,7 +66,7 @@ void func_8010BE64(ST06_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8010BF78(ST06_ACTOR *wp)
+void st06_em05_05_talk_check(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     STCOM_FIXED_VECTOR cam;
@@ -83,8 +83,8 @@ void func_8010BF78(ST06_ACTOR *wp)
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
                               D_800A396C);
         EM_Char_Set(wp, 1, 0);
-        D_8012BA08    = Calc_degree2(&wp->position, &pl->position);
-        wp->routine_0 = 2;
+        st06_em05_05_talk_angle = Calc_degree2(&wp->position, &pl->position);
+        wp->routine_0           = 2;
         return;
     }
     if (wp->value_D == 0)
@@ -96,7 +96,7 @@ void func_8010BF78(ST06_ACTOR *wp)
     wp->value_D = 0;
 }
 
-void func_8010C090(STAGE_OBJ *wp)
+void st06_em05_05_walk(STAGE_OBJ *wp)
 {
     Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
     if (wp->u_C.b.byte_D == 0)
@@ -110,11 +110,11 @@ void func_8010C090(STAGE_OBJ *wp)
     }
 }
 
-void func_8010C0F4(ST06_ACTOR *wp)
+void st06_em05_05_variant_1_init(ST06_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_10               = D_80125158;
+    wp->data_10               = st06_em05_05_box;
     wp->scale.words[0]        = 0x2000200;
     wp->scale.words[1]        = 0x200;
     wp->rotation.x            = 0;
@@ -145,11 +145,11 @@ void func_8010C0F4(ST06_ACTOR *wp)
     wp->routine_0++;
 }
 
-void func_8010C20C(ST06_ACTOR *wp)
+void st06_em05_05_face_player(ST06_ACTOR *wp)
 {
     sint16 turn;
 
-    turn           = Muku_angle(D_8012BA08, wp->rotation.y, wp->turn_64);
+    turn           = Muku_angle(st06_em05_05_talk_angle, wp->rotation.y, wp->turn_64);
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0 && Camera_moving() == 0)
     {
@@ -164,7 +164,7 @@ void func_8010C20C(ST06_ACTOR *wp)
     }
 }
 
-void func_8010C2B4(STAGE_OBJ *wp)
+void st06_em05_05_talk(STAGE_OBJ *wp)
 {
     if ((sint8)*Message_event == 0)
     {
@@ -176,7 +176,7 @@ void func_8010C2B4(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_8010C318(ST06_ACTOR *wp)
+void st06_em05_05_turn_back(ST06_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint16 turn;

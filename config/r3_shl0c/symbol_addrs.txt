@@ -10,3 +10,4 @@ shl0c_box = 0x800D9080;
 shl0c_scale_tbl = 0x800D908C;
 shl0c_atari_size_tbl = 0x800D90AC;
 shl0c_range_tbl = 0x800D90CC;
+shl0c_fire_released = 0x800D8D28; // type:func

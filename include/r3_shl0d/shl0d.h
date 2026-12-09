@@ -61,7 +61,7 @@ extern SHL0D_FUNC shl0d_move_tbl[]; // routine_0 handlers
 
 sint32 Scr_line_calc(SVECTOR *a, SVECTOR *b, SHL_BOX *box, sint32 mask);
 
-uint8 func_800D8A6C(SHL0D_WORK *wp);
+uint8 shl0d_fire_released(SHL0D_WORK *wp);
 void shl0d_beam_aim(SHL0D_WORK *wp);
 void shl0d_beam_atari_set(SHL0D_WORK *wp);
 sint32 shl0d_beam_wall_check(SHL0D_WORK *wp);
