@@ -115,7 +115,7 @@ void st1a_em30_move(ST1A_NPC *wp)
     }
     if (wp->flags_0 & 2)
     {
-        Model_Shadow_Trans(wp, D_80131DFC[wp->variant_3], 0x200, 0);
+        Model_Shadow_Trans(wp, st1a_em30_shadow_tbl[wp->variant_3], 0x200, 0);
     }
 }
 

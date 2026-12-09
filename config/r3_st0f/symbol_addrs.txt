@@ -146,3 +146,4 @@ st0f_exit_lock_ids = 0x801058F8;
 st0f_exit_lock_tbl = 0x80105900;
 st0f_stcom04_cam_target_3cd8 = 0x801061A0;
 st0f_stcom04_cam_target_4490 = 0x801061B0;
+st0f_em26_02_common_init = 0x801043CC; // type:func

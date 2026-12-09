@@ -208,7 +208,7 @@ typedef struct
     uint32 time_64;              // 64 (+0x3E4): frames in this mode
     ST0B_HITBOX hit_68[2];       // 68
     ST0B_HITBOX hit_90;          // 90
-    ST0B_ACT act_A4[4];          // A4: [2] (+0x434) indexes D_8011AB38, [3] D_8011AB40
+    ST0B_ACT act_A4[4];          // A4: [0], [1] the guns; [2] (+0x434) the volley; [3] the shot
     uint8 reservedC4[8];         // C4
     sint32 wave_CC;              // CC (+0x44C): into D_800BBCF8, 0 to 63
     STAGE_OBJ *child_D0;         // D0 (+0x450)
@@ -223,7 +223,7 @@ typedef struct
 } ST0B_CTL;
 
 // ST0B_OBJ's step record at +0x434: a step, its countdown and the countdown's reload value
-// (func_801060F8).
+// (st0b_w5a4_0c_01_volley_run).
 typedef struct
 {
     uint8 value_0;   // 0 (+0x434)
@@ -234,7 +234,7 @@ typedef struct
     sint16 reload_6; // 6
 } ST0B_STEP;
 
-sint32 func_80106B08(ST0B_OBJ *wp, sint32 side);
+sint32 st0b_w5a4_0c_01_volley_shot_open(ST0B_OBJ *wp, sint32 side);
 
 typedef void (*ST0B_OBJ_FUNC)(ST0B_OBJ *wp);
 
@@ -557,7 +557,7 @@ extern STAGE_ROOM2_FUNC D_8011A394[];
 extern uint8 D_8011A3C4[];
 extern STAGE_ROOM2_FUNC D_8011A410[];
 extern uint8 D_8011AAF0[];
-extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4];
+extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4]; // four points per room, from room 2
 extern uint8 st0b_w5a4_0c_01_box[];
 extern STCOM_SVECTOR D_8011AB54;
 extern sint16 D_8011AB56;
@@ -582,7 +582,7 @@ extern sint32 st0b_homing_shot_damage_tbl[];
 extern sint16 D_8011B66A[];
 extern uint16 D_8011B66C[];
 extern sint16 D_8011B66E[];
-extern uint8 D_8011B778[];
+extern uint8 st0b_shl10_scale[];
 extern uint8 st0b_ferry_path1[];
 extern uint8 st0b_ferry_path0[];
 extern uint16 D_8011BB50;
@@ -617,7 +617,7 @@ extern sint32 D_80164008[];
 void Sce_slot_list_clear(void);
 void st0b_room_reset(void);
 
-void func_801060E0(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_volley_init(ST0B_OBJ *wp);
 
 void func_80118730(ST0B_OBJ *wp);
 
@@ -1371,7 +1371,7 @@ extern ST0B_PROP_FUNC st0b_w5a4_0c_02_pose_tbl[];
 
 extern STAGE_OBJ_FUNC st0b_w5a4_0b_06_pose_tbl[];
 
-// A 0x3C0-byte slot with its joint positions at +0x180 (func_80106958).
+// A 0x3C0-byte slot with its joint positions at +0x180 (st0b_w5a4_0c_01_break_3).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -1742,7 +1742,7 @@ typedef struct
     uint32 timer_1C;       // 1C
 } ST0B_EVENT;
 
-void func_80117E2C(ST0B_EVENT *wp);
+void st0b_eve09_bgm_switch(ST0B_EVENT *wp);
 
 // The control block at +0x308 of the floating object (st0b_plane_move passes it to its routines;
 // st0b_plane_damage reads its hit record, st0b_plane_chase and st0b_plane_turn patrol with it).
@@ -1778,7 +1778,8 @@ void st0b_plane_damage(STAGE_OBJ *wp, ST0B_HIT_B *hit);
 void st0b_em1d_03_init(ST0B_ACTOR *wp, ST0B_ACTOR_CTL *ctl);
 
 void func_80117DD8(ST0B_EVENT *wp);
-// A trigger zone of func_80117B14: which side of an x line, then of a z line, the player must be on.
+// A trigger zone of st0b_eve09_zone_check: which side of an x line, then of a z line, the
+// player must be on.
 typedef struct
 {
     uint8 kind_0; // 0: 0 (x above), 1 (z only), 0xFF (none), else x below
@@ -1787,11 +1788,11 @@ typedef struct
     sint16 z_4;   // 4
 } ST0B_ZONE;
 
-extern ST0B_ZONE D_8011C190[];
-extern ST0B_ZONE D_8011C1E4[];
-extern ST0B_ZONE D_8011C1F0[];
+extern ST0B_ZONE st0b_eve09_zone0_tbl[];
+extern ST0B_ZONE st0b_eve09_zone1_tbl[];
+extern ST0B_ZONE st0b_eve09_zone2_tbl[];
 
-sint32 func_80117B14(ST0B_EVENT *wp, sint32 arg);
+sint32 st0b_eve09_zone_check(ST0B_EVENT *wp, sint32 arg);
 
 // A u, v texture corner.
 typedef struct
@@ -2636,14 +2637,14 @@ void Gauge_close(void *wp);
 void st0b_wake_bow_draw(ST0B_FLAMES *wp, sint32 angle, sint32 frame);
 
 extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_action_tbl[];
-extern ST0B_OBJ_FUNC D_8011AB30[];
-extern ST0B_OBJ_FUNC D_8011AB38[];
-extern ST0B_OBJ_FUNC D_8011AB40[];
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_gun_tbl[];
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_volley_tbl[];
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_shoot_tbl[];
 
 void Gauge_life_keep(void);
-void func_80106E4C(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_wake_open(ST0B_OBJ *wp);
 
-// ST0B_OBJ's shooting state at +0x43C (func_80106278).
+// ST0B_OBJ's shooting state at +0x43C (st0b_w5a4_0c_01_shoot_run).
 typedef struct
 {
     uint8 value_0; // 0 (+0x43C)
@@ -2668,7 +2669,7 @@ typedef struct
 
 extern sint16 st0b_w5a4_0c_01_start_pos[];
 
-// The 0x10C-byte shell func_80105DF4 fires (kind 6).
+// The 0x10C-byte shell st0b_w5a4_0c_01_gun_fire fires (kind 6).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -2688,7 +2689,7 @@ typedef struct
 
 extern STCOM_SVECTOR D_8011ABCC;
 
-extern ST0B_OBJ_FUNC D_8011AB1C[];
+extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_break_tbl[];
 
 // ST0B_OBJ's control block.
 #define ST0B_OBJ_CTL(wp) ((ST0B_CTL *)&(wp)->value_380)

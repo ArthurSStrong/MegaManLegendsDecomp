@@ -198,7 +198,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
 }
 
 #ifdef __wasm32__
-void func_8010FBD0(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder);
+void st0a_w5a4_0b_smoke_open(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder);
 #endif
 
 void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
@@ -215,7 +215,7 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->value_78       = 0;
             wp->anim_prev_AD   = 0xFF;
             st0a_face_set(wp, face, 1);
-            func_8010FBD0(wp, (ST0A_GRID_HOLDER *)face);
+            st0a_w5a4_0b_smoke_open(wp, (ST0A_GRID_HOLDER *)face);
             wp->routine_1 = 0;
             wp->routine_2 = 0;
             wp->routine_3 = 0;
@@ -346,7 +346,7 @@ void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_8010FBD0(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder)
+void st0a_w5a4_0b_smoke_open(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder)
 {
     sint8 i;
 
@@ -356,8 +356,8 @@ void func_8010FBD0(STAGE_OBJ *wp, ST0A_GRID_HOLDER *holder)
     for (; i < 6; i++)
     {
         holder->origin_18[i] = wp->position;
-        holder->origin_18[i].x += D_801163A4[i].x;
-        holder->origin_18[i].y += D_801163A4[i].y;
-        holder->origin_18[i].z += D_801163A4[i].z;
+        holder->origin_18[i].x += st0a_w5a4_0b_smoke_offset_tbl[i].x;
+        holder->origin_18[i].y += st0a_w5a4_0b_smoke_offset_tbl[i].y;
+        holder->origin_18[i].z += st0a_w5a4_0b_smoke_offset_tbl[i].z;
     }
 }

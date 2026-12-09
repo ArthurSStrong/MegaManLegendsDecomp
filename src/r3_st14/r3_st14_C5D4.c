@@ -132,10 +132,10 @@ void st14_em4b_die(ST14_ACTOR *wp)
             Obj_pos_set(wp, 0, wp->velocity.v.y, 0);
             if (wp->position.y >= -1)
             {
-                func_8010D890(&wp->joint_180[0]);
-                func_8010D890(&wp->joint_180[1]);
-                func_8010D890(&wp->joint_180[7]);
-                func_8010D890(&wp->joint_180[8]);
+                st14_em4b_explosion_open(&wp->joint_180[0]);
+                st14_em4b_explosion_open(&wp->joint_180[1]);
+                st14_em4b_explosion_open(&wp->joint_180[7]);
+                st14_em4b_explosion_open(&wp->joint_180[8]);
                 func_80047148_2(wp, &wp->joint_180[0]);
                 Close_EM_WORK(wp);
             }
@@ -623,7 +623,7 @@ void st14_em4b_action_7(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010D890(STCOM_SVECTOR *pos)
+void st14_em4b_explosion_open(STCOM_SVECTOR *pos)
 {
     STAGE_FX *fx;
 
@@ -870,7 +870,7 @@ sint32 st14_em4b_damage(ST14_ACTOR *wp)
         {
             if ((uint16)(wp->position.x + 0x400) <= 0x400)
             {
-                func_8010D890(&wp->position);
+                st14_em4b_explosion_open(&wp->position);
                 wp->routine_0             = 2;
                 wp->routine_1             = 0;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -1280,7 +1280,7 @@ void st14_w5a4_17_main(ST14_VILLAGER *wp)
         {
             EM_Char_Move(wp);
         }
-        func_8010EFF8(wp);
+        st14_w5a4_17_wall_check(wp);
         st14_w5a4_17_atari_set(wp);
         if (wp->flags_0 & 2)
         {
@@ -1373,7 +1373,7 @@ void st14_w5a4_17_atari_set(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010EFF8(ST14_VILLAGER *wp)
+void st14_w5a4_17_wall_check(ST14_VILLAGER *wp)
 {
     sint32 *flags;
     sint32 ground;
@@ -1426,14 +1426,14 @@ void st14_w5a4_17_action_1(ST14_VILLAGER *wp)
         0xFFF;
     if (wp->ext.value_84 >= 0x600)
     {
-        func_8010F900(wp);
+        st14_w5a4_17_action_6_start(wp);
         return;
     }
     if (wp->ext.count_8A == 0)
     {
         if (wp->value_80 <= 90000)
         {
-            func_8010F8E4(wp);
+            st14_w5a4_17_action_3_start(wp);
             return;
         }
     }
@@ -1445,7 +1445,7 @@ void st14_w5a4_17_action_1(ST14_VILLAGER *wp)
     {
         if (wp->life_6E != 0)
         {
-            func_8010F8B8(wp);
+            st14_w5a4_17_action_2_start(wp);
             return;
         }
         ext->timer_88 = 0x72;
@@ -1579,7 +1579,7 @@ void st14_w5a4_17_action_6(STAGE_OBJ *wp)
 
 void st14_w5a4_17_action_6_0(ST14_VILLAGER *wp)
 {
-    func_8010F9AC(wp);
+    st14_w5a4_17_target_turn(wp);
     if (wp->value_A7 != 0)
     {
         wp->anim_AC    = 7;
@@ -1594,7 +1594,7 @@ void st14_w5a4_17_action_6_0(ST14_VILLAGER *wp)
 
 void st14_w5a4_17_action_6_1(ST14_VILLAGER *wp)
 {
-    func_8010F9AC(wp);
+    st14_w5a4_17_target_turn(wp);
     Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
     wp->velocity.y += wp->accel.y;
     if (wp->value_A7 != 0)
@@ -1608,7 +1608,7 @@ void st14_w5a4_17_action_6_2(ST14_VILLAGER *wp)
 {
     STCOM_EFFECT *effect;
 
-    func_8010F9AC(wp);
+    st14_w5a4_17_target_turn(wp);
     if (wp->value_74 == 0)
     {
         wp->anim_AC      = 9;
@@ -1674,7 +1674,7 @@ void func_8010F888(ST14_VILLAGER *wp)
     wp->routine_2    = 0;
 }
 
-void func_8010F8B8(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_2_start(ST14_VILLAGER *wp)
 {
     wp->anim_AC    = 2;
     wp->velocity.x = wp->velocity.y = wp->velocity.z = 0;
@@ -1683,7 +1683,7 @@ void func_8010F8B8(ST14_VILLAGER *wp)
     wp->routine_2                           = 0;
 }
 
-void func_8010F8E4(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_3_start(ST14_VILLAGER *wp)
 {
     wp->anim_AC      = 3;
     wp->ext.count_8A = 0x39;
@@ -1691,7 +1691,7 @@ void func_8010F8E4(ST14_VILLAGER *wp)
     wp->routine_2    = 0;
 }
 
-void func_8010F900(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_6_start(ST14_VILLAGER *wp)
 {
     wp->anim_AC      = 6;
     wp->ext.value_90 = 1;
@@ -1731,7 +1731,7 @@ sint32 st14_w5a4_17_damage_react(ST14_VILLAGER *wp)
     return 1;
 }
 
-void func_8010F9AC(STAGE_OBJ *wp)
+void st14_w5a4_17_target_turn(STAGE_OBJ *wp)
 {
     wp->rotation.y = ((uint16)wp->rotation.y +
                       Muku(&wp->position, (STCOM_SVECTOR *)&wp->u_4E0.face.mouth_4,

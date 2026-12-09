@@ -405,7 +405,7 @@ void func_80106934(STAGE_ROOM *wp)
 }
 
 #ifdef __wasm32__
-void func_80107DB4(void);
+void st05_room_map_obj_swap(void);
 #endif
 
 // Locks the exits for Game_work.value_52 and resets the room script's routines.
@@ -425,7 +425,7 @@ void st05_room_reset(void)
     }
     if ((uint8)(STAGE_GAME_VALUE_52 - 9) < 2 && Game_work.value_51 == 0)
     {
-        func_80107DB4();
+        st05_room_map_obj_swap();
     }
     *(uint32 *)&D_800989F8.routine_4 = 0;
 }
@@ -1031,7 +1031,7 @@ uint8 func_80107D68(void)
     return 1;
 }
 
-void func_80107DB4(void)
+void st05_room_map_obj_swap(void)
 {
     STCOM_SVECTOR pos = {-0x100, 0, 0x1B00, 0};
 

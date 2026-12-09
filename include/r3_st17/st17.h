@@ -202,7 +202,7 @@ void st17_em32_03_move(STAGE_OBJ *wp);
 void st17_w5a4_09_02_move(STAGE_OBJ *wp);
 void st17_w5a4_06_01_move(STAGE_OBJ *wp);
 void st17_w5a4_0f_02_move(STAGE_OBJ *wp);
-void func_801161C8(STAGE_OBJ *wp);
+void st17_eve0a_intro_demo(STAGE_OBJ *wp);
 void st17_w5a4_0b_02_move(STAGE_OBJ *wp);
 
 void func_80105CF8(STAGE_10C *wp, sint32 angle);
@@ -688,7 +688,8 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp);
 extern STAGE_OBJ *D_80122B4C;
 extern sint16 Pl_demo_pad[]; // an array: its stores stay ordered against struct accesses
 
-// Player_work's halfwords at +0x126, +0x13E and +0x140, read through a pointer (func_801161C8).
+// Player_work's halfwords at +0x126, +0x13E and +0x140, read through a pointer
+// (st17_eve0a_intro_demo).
 typedef struct
 {
     uint8 reserved000[0x126]; // 000

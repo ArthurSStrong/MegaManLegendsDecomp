@@ -162,9 +162,9 @@ uint8 func_801047D8(void);
 void st0f_room_reset(void);
 sint32 st0f_em13_03_msg_get(void);
 sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
-void func_801043CC(ST0F_OBJ *wp);
+void st0f_em26_02_common_init(ST0F_OBJ *wp);
 void st0f_em13_03_model_init(ST0F_OBJ *wp);
-void func_801043CC(ST0F_OBJ *wp);
+void st0f_em26_02_common_init(ST0F_OBJ *wp);
 void st0f_em13_03_move(ST0F_OBJ *wp);
 void st0f_em26_02_move(ST0F_OBJ *wp);
 
@@ -181,7 +181,7 @@ sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
 void st0f_em13_03_model_init(ST0F_OBJ *wp);
 sint32 st0f_em13_03_msg_get(void);
 sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
-void func_801043CC(ST0F_OBJ *wp);
+void st0f_em26_02_common_init(ST0F_OBJ *wp);
 void Moji_amount_set(sint32 arg);
 void Sce_flag_select(sint32 arg);
 

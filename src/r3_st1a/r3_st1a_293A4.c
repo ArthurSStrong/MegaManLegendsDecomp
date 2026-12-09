@@ -497,9 +497,9 @@ void st1a_blast_grow(ST1A_LAMP *wp)
                 wp->pos_38.pad = 0;
                 return;
             }
-            if (D_80138EC0[wp->value_D].level_0 < wp->pos_38.pad)
+            if (st1a_blast_fade_tbl[wp->value_D].level_0 < wp->pos_38.pad)
             {
-                wp->routine_2 += D_80138EC0[wp->value_D].step_2;
+                wp->routine_2 += st1a_blast_fade_tbl[wp->value_D].step_2;
                 if (wp->routine_2 <= 0x80)
                 {
                     c = 0x80 - wp->routine_2;
@@ -571,15 +571,15 @@ void st1a_impact_init(STAGE_FX *wp)
     wp->flags_0 |= 0x22;
     if (wp->variant_3 != 0)
     {
-        wp->frame_E = D_80138F18[0].frames_4;
-        wp->u_22    = D_80138F18[wp->timer_D].u_0;
-        wp->v_23    = D_80138F18[wp->timer_D].v_2;
+        wp->frame_E = st1a_impact_anim1_tbl[0].frames_4;
+        wp->u_22    = st1a_impact_anim1_tbl[wp->timer_D].u_0;
+        wp->v_23    = st1a_impact_anim1_tbl[wp->timer_D].v_2;
     }
     else
     {
-        wp->frame_E = D_80138F00[0].frames_4;
-        wp->u_22    = D_80138F00[wp->timer_D].u_0;
-        wp->v_23    = D_80138F00[wp->timer_D].v_2;
+        wp->frame_E = st1a_impact_anim0_tbl[0].frames_4;
+        wp->u_22    = st1a_impact_anim0_tbl[wp->timer_D].u_0;
+        wp->v_23    = st1a_impact_anim0_tbl[wp->timer_D].v_2;
     }
     wp->routine_0 = 1;
     wp->routine_3 = 0;
@@ -593,16 +593,16 @@ void st1a_impact_anim(STAGE_FX *wp)
         {
             wp->w_24 += 8;
             wp->timer_D++;
-            wp->frame_E = D_80138F18[wp->timer_D].frames_4;
-            wp->u_22    = D_80138F18[wp->timer_D].u_0;
-            wp->v_23    = D_80138F18[wp->timer_D].v_2;
+            wp->frame_E = st1a_impact_anim1_tbl[wp->timer_D].frames_4;
+            wp->u_22    = st1a_impact_anim1_tbl[wp->timer_D].u_0;
+            wp->v_23    = st1a_impact_anim1_tbl[wp->timer_D].v_2;
         }
         else
         {
             wp->timer_D++;
-            wp->frame_E = D_80138F00[wp->timer_D].frames_4;
-            wp->u_22    = D_80138F00[wp->timer_D].u_0;
-            wp->v_23    = D_80138F00[wp->timer_D].v_2;
+            wp->frame_E = st1a_impact_anim0_tbl[wp->timer_D].frames_4;
+            wp->u_22    = st1a_impact_anim0_tbl[wp->timer_D].u_0;
+            wp->v_23    = st1a_impact_anim0_tbl[wp->timer_D].v_2;
         }
     }
     if ((uint8)wp->frame_E == 0x80)

@@ -125,7 +125,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
     STAGE_OBJ *obj;
 
     pl      = ST0B_PL_PTR;
-    trigger = func_80117B14(wp, 0);
+    trigger = st0b_eve09_zone_check(wp, 0);
     switch (wp->routine_2)
     {
         case 0:
@@ -433,7 +433,7 @@ void st0b_eve09_action_2(ST0B_EVENT *wp)
             }
             break;
         case 1:
-            if (func_80117B14(wp, 1))
+            if (st0b_eve09_zone_check(wp, 1))
             {
                 Player_work.flags_bd |= 0x40;
                 wp->timer_1C  = 0;
@@ -559,7 +559,7 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
             }
             break;
         case 1:
-            if (func_80117B14(wp, 2) != 0)
+            if (st0b_eve09_zone_check(wp, 2) != 0)
             {
                 MojiTaskExec2(4, 7);
                 wp->value_C++;
@@ -567,7 +567,7 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
             }
             break;
         case 2:
-            if (func_80117B14(wp, 2) != 0)
+            if (st0b_eve09_zone_check(wp, 2) != 0)
             {
                 if (Moji_flag & 0x800000)
                 {
@@ -584,7 +584,7 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
             }
             break;
         case 3:
-            func_80117E2C(wp);
+            st0b_eve09_bgm_switch(wp);
             if (D_80120368->life_6E <= 0)
             {
                 if (func_80117DFC() != 0)
@@ -745,7 +745,7 @@ void st0b_w5a4_0c_open(ST0B_EVENT *wp)
     }
 }
 
-sint32 func_80117B14(ST0B_EVENT *wp, sint32 arg)
+sint32 st0b_eve09_zone_check(ST0B_EVENT *wp, sint32 arg)
 {
     ST0B_ZONE *zone;
     STCOM_SVECTOR *pos;
@@ -756,13 +756,13 @@ sint32 func_80117B14(ST0B_EVENT *wp, sint32 arg)
     switch (arg)
     {
         case 0:
-            zone = &D_8011C190[(sint8)wp->value_C];
+            zone = &st0b_eve09_zone0_tbl[(sint8)wp->value_C];
             break;
         case 1:
-            zone = &D_8011C1E4[(sint8)wp->value_C];
+            zone = &st0b_eve09_zone1_tbl[(sint8)wp->value_C];
             break;
         default:
-            zone = &D_8011C1F0[(sint8)wp->value_C];
+            zone = &st0b_eve09_zone2_tbl[(sint8)wp->value_C];
             break;
     }
     if (zone->kind_0 == 0xFF)
@@ -882,7 +882,7 @@ sint32 func_80117DFC(void)
     return 0;
 }
 
-void func_80117E2C(ST0B_EVENT *wp)
+void st0b_eve09_bgm_switch(ST0B_EVENT *wp)
 {
     switch (wp->routine_3)
     {

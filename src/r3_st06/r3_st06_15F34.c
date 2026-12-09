@@ -590,7 +590,7 @@ void st06_w5a4_0d_01_init(ST06_CRAB *wp)
     wp->body.timer_80         = 0;
     wp->body.timer_82         = 0;
     wp->body.value_88         = 0;
-    wp->body.area_8C          = Scr_cell_get(&D_801258B8);
+    wp->body.area_8C          = Scr_cell_get(&st06_w5a4_0d_01_target_pos);
     life                      = Work_5A4_param_tbl[wp->kind_2]->life_8 << 5;
     wp->data_78               = st06_w5a4_0d_01_box;
     wp->routine_0             = 1;
@@ -820,7 +820,7 @@ void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
         case 4:
             if (body->flags_0 & 0x400)
             {
-                body->target_50 = D_801258B8;
+                body->target_50 = st06_w5a4_0d_01_target_pos;
             }
             else
             {
@@ -1092,7 +1092,7 @@ void st06_w5a4_0d_01_action_6(ST06_CRAB *wp)
     body = &wp->body;
     if (wp->body.flags_0 & 0x400)
     {
-        wp->body.target_50 = D_801258B8;
+        wp->body.target_50 = st06_w5a4_0d_01_target_pos;
     }
     else
     {

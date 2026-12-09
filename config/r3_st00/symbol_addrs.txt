@@ -475,3 +475,6 @@ st00_eve03_script_tbl = 0x8011CF28;
 st00_eve03_pal_range_tbl = 0x8011CF38;
 st00_em0a_02_jet_flame_0 = 0x80122450;
 st00_em0a_02_jet_flame_1 = 0x80122454;
+st00_trigger_comb_tbl = 0x8011CCC0;
+st00_w5a4_05_01_pose_4_start = 0x8010CF0C; // type:func
+st00_w5a4_05_01_pose_4_anim = 0x8010CF60; // type:func

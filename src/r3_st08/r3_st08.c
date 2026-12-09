@@ -422,7 +422,7 @@ void func_801010B0(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            func_80101424();
+            st08_room_map_obj_swap();
             Sce_slot_open_list(D_80112FA0);
             if (Sce_flag_test(0x37))
             {
@@ -446,7 +446,7 @@ void func_8010116C(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            func_80101424();
+            st08_room_map_obj_swap();
             Sce_slot_open_list(D_80112FA8);
             if (Sce_flag_test(0x37))
             {
@@ -527,7 +527,7 @@ sint32 func_80101404(void)
     return 0;
 }
 
-void func_80101424(void)
+void st08_room_map_obj_swap(void)
 {
     STCOM_SVECTOR pos = {0x1900, 0, 0x300, 0};
 

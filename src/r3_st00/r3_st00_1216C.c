@@ -1671,7 +1671,7 @@ void st00_trigger_kind_17(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 {
                     box->state_8 = 4;
                     id           = Moji_flag + 1;
-                    Cd_read_comb(D_8011CCC0[id]);
+                    Cd_read_comb(st00_trigger_comb_tbl[id]);
                     Cd_read_sync();
                     pl->value_170 = id;
                     Obj_work_flag_change(0x2FF, 10);

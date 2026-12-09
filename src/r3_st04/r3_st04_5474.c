@@ -1126,7 +1126,7 @@ sint32 st04_em13_02_pick_move(ST04_ACTOR *wp)
     sum = 0;
     for (i = 0; i < 3; i++)
     {
-        sum += D_8010CA9C[wp->ctl2.value_1C][i];
+        sum += st04_em13_02_move_weight_tbl[wp->ctl2.value_1C][i];
         if ((ctl->value_2 & 0xF) < sum)
         {
             break;

@@ -582,7 +582,7 @@ extern sint16 D_8011DEF0[];
 extern sint8 D_8011DEF8[];
 extern sint16 D_8011DEFC[];
 extern sint8 D_8011DF04[];
-extern uint8 D_8011DF08[4];
+extern uint8 st09_em04_move_weight_tbl[4];
 extern ST09_VIEW_B_FUNC st09_gunner_base_tbl[];
 extern STAGE_SLOT_FUNC st09_gunner_base_action_tbl[];
 extern uint8 st09_gunner_base_box[];

@@ -713,7 +713,8 @@ typedef struct
 } ST06_ANIM;
 
 extern ST06_ANIM D_801254A4[];
-// When func_80114880's object starts and stops blinking: a scene (0xFF ends the list) and its frame.
+// When st06_em2d_cue_update's object starts and stops blinking: a scene (0xFF ends the list)
+// and its frame.
 typedef struct
 {
     uint8 scene_0;   // 0
@@ -721,9 +722,10 @@ typedef struct
     sint16 frame_2;  // 2
 } ST06_CUE;
 
-extern ST06_CUE D_801254C8[];
+extern ST06_CUE st06_em2d_cue_tbl[];
 extern uint8 st06_w5a4_0d_01_box[];
-extern STCOM_SVECTOR D_801258B8; // the point the crab family heads for (st06_w5a4_0d_01_action_6)
+// the point the crab family heads for (st06_w5a4_0d_01_action_6)
+extern STCOM_SVECTOR st06_w5a4_0d_01_target_pos;
 extern sint16 D_801258C0;
 extern sint16 D_801258C2;
 extern sint16 D_801258C4;
@@ -747,7 +749,7 @@ extern ST06_CRAB_START st06_crab_start_tbl[];
 extern STCOM_SVECTOR st06_eve08_pos_tbl[];
 extern uint8 st06_boat_box[];
 extern uint16 st06_boat_sway_tbl[];
-extern STCOM_FIXED_VECTOR D_8012B838; // the scale
+extern STCOM_FIXED_VECTOR st06_shl10_scale; // the scale
 // A leg of st06_shl29_move's route: where it ends along the heading, then the turn per frame
 // (0 ends).
 typedef struct
@@ -1586,7 +1588,7 @@ sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 
 sint32 Map_obj_life(sint32 cell);
 
-void func_80114880(ST06_ACTOR *wp);
+void st06_em2d_cue_update(ST06_ACTOR *wp);
 
 STAGE_OBJ *Open_WORK_5A4(void);
 

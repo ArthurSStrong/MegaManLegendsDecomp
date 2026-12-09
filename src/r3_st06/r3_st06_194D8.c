@@ -114,7 +114,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
     sint16 j;
     uint8 variant;
 
-    busy = func_80119C8C(wp);
+    busy = st06_crab_mgr_pick(wp);
     for (i = 0; i < 7; i++)
     {
         if ((st06_crab_alive >> i) & 1)
@@ -249,7 +249,7 @@ void st06_crab_part_open(ST06_CRAB *wp, sint16 slot, uint8 variant)
     }
 }
 
-sint32 func_80119C8C(STAGE_OBJ *wp)
+sint32 st06_crab_mgr_pick(STAGE_OBJ *wp)
 {
     uint32 dist[3];
     ST06_CRAB *crab;

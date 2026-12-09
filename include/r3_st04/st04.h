@@ -182,7 +182,8 @@ extern uint8 D_8010C98C[];
 extern uint8 st04_talker_box[];
 extern uint8 st04_em0d_02_box[];
 extern uint8 st04_em13_02_box[];
-extern uint8 D_8010CA9C[][3]; // by ctl2.value_1C: three weights (st04_em13_02_pick_move)
+// by ctl2.value_1C: three weights (st04_em13_02_pick_move)
+extern uint8 st04_em13_02_move_weight_tbl[][3];
 extern uint8 D_80111D2C[];    // scene command (Sce_slot_open)
 
 extern uint8 D_800987B5; // Message_event[5]
@@ -205,7 +206,7 @@ void func_801051EC(ST04_ACTOR *wp);
 
 void st04_em0d_02_init(ST04_ACTOR *wp);
 
-uint8 func_8010A484(ST04_SLOT *slot);
+uint8 st04_eve16_area_check(ST04_SLOT *slot);
 void Sce_exit_lock_list(void *a, void *b);
 extern uint8 st04_exit_lock_tbl[][8];
 extern STAGE_ROOM_FUNC st04_first_script_tbl[];
@@ -362,9 +363,9 @@ void st04_shl2c_main(ST04_ROCK *wp);
 sint32 st04_shl2c_bounce(ST04_ROCK *wp);
 void st04_shl2c_velocity_apply(ST04_ROCK *wp);
 
-// The box func_8010A484 tests a slot's position against.
-extern STCOM_SVECTOR D_80111D40; // highest x, y, z
-extern STCOM_SVECTOR D_80111D48; // lowest x, y, z
+// The box st04_eve16_area_check tests a slot's position against.
+extern STCOM_SVECTOR st04_eve16_area_max; // highest x, y, z
+extern STCOM_SVECTOR st04_eve16_area_min; // lowest x, y, z
 
 // routine handlers by variant_3 (st04_em09_02_move, st04_em0d_02_move, st04_em0f_02_move,
 // st04_em16_02_move)

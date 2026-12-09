@@ -479,3 +479,4 @@ st09_stcom19_spawn_offset_tbl = 0x8011E5AC;
 st09_puncher_arm_box = 0x8011E2F8;
 st09_em13_01_area = 0x8011DF64;
 st09_eve02_pos_tbl = 0x8011E3C8;
+st09_em04_move_weight_tbl = 0x8011DF08;

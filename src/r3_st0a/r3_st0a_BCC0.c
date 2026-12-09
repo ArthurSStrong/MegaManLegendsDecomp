@@ -250,11 +250,11 @@ void st0a_w5a4_01_01_main(ST0A_EM *wp)
     EM_World_Pos_Calc(wp);
     if (ext->obj_80[0] != NULL)
     {
-        func_8010ED90(wp, 3);
+        st0a_w5a4_01_01_shot_pos_set(wp, 3);
     }
     if (ext->obj_80[1] != NULL)
     {
-        func_8010ED90(wp, 8);
+        st0a_w5a4_01_01_shot_pos_set(wp, 8);
     }
     if (ext->flags_F2 & 1)
     {
@@ -433,13 +433,13 @@ void st0a_w5a4_01_01_action_0(ST0A_EM *wp)
             {
                 if (--ext->timer_4 < 0)
                 {
-                    wp->byte_D = func_8010E95C(wp);
+                    wp->byte_D = st0a_w5a4_01_01_action_pick(wp);
                     goto turn;
                 }
             }
             else if (--ext->timer_4 < 0)
             {
-                wp->byte_D = func_8010E95C(wp);
+                wp->byte_D = st0a_w5a4_01_01_action_pick(wp);
                 goto turn;
             }
             else if (ext->value_40 == 0)
@@ -497,7 +497,7 @@ void st0a_w5a4_01_01_action_1(ST0A_EM *wp)
             {
                 wp->anim_AC = 3;
                 wp->routine_2++;
-                func_8010EE60(wp, 3);
+                st0a_w5a4_01_01_shot_open(wp, 3);
             }
             break;
         case 2:
@@ -962,13 +962,13 @@ void st0a_w5a4_01_01_action_6(ST0A_EM *wp)
             {
                 if (--ext->timer_4 < 0)
                 {
-                    wp->byte_D = func_8010E95C(wp);
+                    wp->byte_D = st0a_w5a4_01_01_action_pick(wp);
                     goto turn;
                 }
             }
             else if (--ext->timer_4 < 0)
             {
-                wp->byte_D = func_8010E95C(wp);
+                wp->byte_D = st0a_w5a4_01_01_action_pick(wp);
                 goto turn;
             }
             else if (ext->value_40 == 0)
@@ -1158,8 +1158,8 @@ void st0a_w5a4_01_01_action_11(ST0A_EM *wp)
             if (wp->value_A7 < 0)
             {
                 wp->routine_2++;
-                func_8010EE60(wp, 3);
-                func_8010EE60(wp, 8);
+                st0a_w5a4_01_01_shot_open(wp, 3);
+                st0a_w5a4_01_01_shot_open(wp, 8);
                 if (ext->obj_80[0] != NULL)
                 {
                     if (ext->obj_80[1] != NULL)
@@ -1260,7 +1260,7 @@ sint32 func_8010E8A0(ST0A_EM *wp)
     return 1;
 }
 
-sint32 func_8010E95C(ST0A_EM *wp)
+sint32 st0a_w5a4_01_01_action_pick(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
 
@@ -1398,7 +1398,7 @@ sint32 st0a_w5a4_01_01_damage(ST0A_EM *wp)
     return 1;
 }
 
-void func_8010ED90(ST0A_EM *wp, sint32 index)
+void st0a_w5a4_01_01_shot_pos_set(ST0A_EM *wp, sint32 index)
 {
     STAGE_OBJ *obj;
     ST0A_EM_EXT *ext;
@@ -1417,7 +1417,7 @@ void func_8010ED90(ST0A_EM *wp, sint32 index)
     obj->position_fixed.v.z = obj->position.z << 16;
 }
 
-sint32 func_8010EE60(ST0A_EM *wp, sint32 index)
+sint32 st0a_w5a4_01_01_shot_open(ST0A_EM *wp, sint32 index)
 {
     STAGE_OBJ *obj;
     ST0A_EM_EXT *ext;

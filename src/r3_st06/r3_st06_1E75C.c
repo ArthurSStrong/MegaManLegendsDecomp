@@ -283,7 +283,7 @@ void st06_shl10_init(ST06_10C *wp)
     wp->value_78 = 0;
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);
     wp->routine_0++;
-    ScaleMatrix(&wp->matrix_8C.m, &D_8012B838);
+    ScaleMatrix(&wp->matrix_8C.m, &st06_shl10_scale);
     wp->position_AC = wp->position;
 }
 

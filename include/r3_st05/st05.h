@@ -625,7 +625,8 @@ extern sint32 D_801317D0[];
 extern uint8 st05_em24_02_box[];
 extern uint8 st05_em26_03_box[];
 extern uint8 st05_em28_01_box[];
-extern STCOM_SVECTOR D_80131858[]; // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
+// points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
+extern STCOM_SVECTOR st05_em28_01_target_tbl[];
 extern sint16 D_80131864;
 extern sint32 D_80131898;
 extern sint32 D_801318A0;
@@ -2487,7 +2488,7 @@ sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_V
 STCOM_MATRIX *MulMatrix0(STCOM_MATRIX *m0, STCOM_MATRIX *m1, STCOM_MATRIX *out);
 STCOM_MATRIX *TransposeMatrix(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 
-void func_8011E750(ST05_OBJ *wp);
+void st05_w5a4_09_05_talk(ST05_OBJ *wp);
 
 // Returns a value here (as an implicit int): the allocation of st05_boss_jump needs it.
 sint32 Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);

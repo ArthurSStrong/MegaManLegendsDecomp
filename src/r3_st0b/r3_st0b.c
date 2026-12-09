@@ -2258,16 +2258,16 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
         ctl->index_E = i;
         if (ctl->flags_0 & (0x10 << i))
         {
-            D_8011AB30[ctl->act_A4[i].index_0](wp);
+            st0b_w5a4_0c_01_gun_tbl[ctl->act_A4[i].index_0](wp);
         }
     }
     if (ctl->flags_0 & 2)
     {
-        D_8011AB40[ctl->act_A4[3].index_0](wp);
+        st0b_w5a4_0c_01_shoot_tbl[ctl->act_A4[3].index_0](wp);
     }
     if (ctl->flags_0 & 0x400)
     {
-        D_8011AB38[ctl->act_A4[2].index_0](wp);
+        st0b_w5a4_0c_01_volley_tbl[ctl->act_A4[2].index_0](wp);
     }
     if (ctl->flags_0 & 1)
     {
@@ -2387,7 +2387,7 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
             MojiTaskExec2(4, 0xD);
         }
     }
-    func_80106E4C(wp);
+    st0b_w5a4_0c_01_wake_open(wp);
 }
 
 void st0b_w5a4_0c_01_variant_0_main(ST0B_OBJ *wp)
@@ -2420,7 +2420,7 @@ void st0b_w5a4_0c_01_variant_0_main(ST0B_OBJ *wp)
     st0b_w5a4_0c_01_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 0x400)
     {
-        D_8011AB38[ctl->act_A4[2].index_0](wp);
+        st0b_w5a4_0c_01_volley_tbl[ctl->act_A4[2].index_0](wp);
     }
     if (ctl->flags_0 & 1)
     {
@@ -2466,7 +2466,7 @@ void st0b_w5a4_0c_01_variant_0_main(ST0B_OBJ *wp)
     }
     EM_World_Pos_Calc(wp);
     Solid_set(wp, 1, 0, 0);
-    func_80106E4C(wp);
+    st0b_w5a4_0c_01_wake_open(wp);
 }
 
 void st0b_w5a4_0c_01_close(ST0B_OBJ *wp)
@@ -2696,7 +2696,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
             wp->part_F8[8].value_3 = -1;
             // fall through
         case 1:
-            ctl->path_D4 = &st0b_w5a4_0c_01_path_tbl[Game_work.value_51][ctl->index_4];
+            ctl->path_D4 = &st0b_w5a4_0c_01_path_tbl[Game_work.value_51 - 2][ctl->index_4];
             wp->rotation.y =
                 (wp->rotation.y + Muku(&wp->position, ctl->path_D4, wp->rotation.y, 0x40)) & 0xFFF;
             if (Calc_distance_xz_sq(&wp->position, &pl->position) <= 0x7FFFFF)
@@ -2785,7 +2785,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
     ctl->time_64++;
 }
 
-void func_80105DC8(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_gun_init(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     ST0B_ACT *act;
@@ -2797,7 +2797,7 @@ void func_80105DC8(ST0B_OBJ *wp)
     act->step_6  = 0;
 }
 
-void func_80105DF4(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_gun_fire(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     ST0B_ACT *act;
@@ -2867,14 +2867,14 @@ void func_80105DF4(ST0B_OBJ *wp)
     }
 }
 
-void func_801060E0(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_volley_init(ST0B_OBJ *wp)
 {
     wp->value_438 = 0;
     wp->value_43A = 0;
     wp->value_434++;
 }
 
-void func_801060F8(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_volley_run(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     ST0B_STEP *st;
@@ -2908,7 +2908,7 @@ void func_801060F8(ST0B_OBJ *wp)
                 }
                 else
                 {
-                    func_80106B08(wp, count & 1);
+                    st0b_w5a4_0c_01_volley_shot_open(wp, count & 1);
                 }
                 st->timer_4 = st->reload_6;
             }
@@ -2916,7 +2916,7 @@ void func_801060F8(ST0B_OBJ *wp)
     }
 }
 
-void func_80106228(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_shoot_init(ST0B_OBJ *wp)
 {
     wp->scale.v.pad = 0x4210;
     wp->value_440   = 0;
@@ -2928,7 +2928,7 @@ void func_80106228(ST0B_OBJ *wp)
     wp->value_45E = 0;
 }
 
-void func_80106278(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_shoot_run(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     ST0B_SHOOT *st;
@@ -3023,7 +3023,7 @@ sint32 st0b_w5a4_0c_01_damage(ST0B_OBJ *wp)
                     hit->size_10 = 0;
                     damage       = Work_5A4_param_tbl[wp->kind_2]->value_9;
                     ctl->flags_0 &= ~(2 << i);
-                    D_8011AB1C[i](wp);
+                    st0b_w5a4_0c_01_break_tbl[i](wp);
                     ctl->count_DE = Work_5A4_param_tbl[wp->kind_2]->value_C;
                 }
                 if (ctl->flags_0 & 0x800)
@@ -3081,7 +3081,7 @@ sint32 st0b_w5a4_0c_01_damage(ST0B_OBJ *wp)
     return 1;
 }
 
-void func_80106838(ST0B_JOINTED *wp)
+void st0b_w5a4_0c_01_break_1(ST0B_JOINTED *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -3100,7 +3100,7 @@ void func_80106838(ST0B_JOINTED *wp)
     wp->u_C.b.byte_D++;
 }
 
-void func_801068C8(ST0B_JOINTED *wp)
+void st0b_w5a4_0c_01_break_2(ST0B_JOINTED *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -3119,7 +3119,7 @@ void func_801068C8(ST0B_JOINTED *wp)
     wp->u_C.b.byte_D++;
 }
 
-void func_80106958(ST0B_JOINTED *wp)
+void st0b_w5a4_0c_01_break_3(ST0B_JOINTED *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -3137,7 +3137,7 @@ void func_80106958(ST0B_JOINTED *wp)
     wp->u_C.b.byte_D++;
 }
 
-void func_801069E4(ST0B_JOINTED *wp)
+void st0b_w5a4_0c_01_break_4(ST0B_JOINTED *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -3155,7 +3155,7 @@ void func_801069E4(ST0B_JOINTED *wp)
     wp->u_C.b.byte_D++;
 }
 
-void func_80106A70(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_break_0(ST0B_OBJ *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -3172,7 +3172,7 @@ void func_80106A70(ST0B_OBJ *wp)
     wp->value_450->flags_0 &= ~2;
 }
 
-sint32 func_80106B08(ST0B_OBJ *wp, sint32 side)
+sint32 st0b_w5a4_0c_01_volley_shot_open(ST0B_OBJ *wp, sint32 side)
 {
     ST0B_10C *fx;
     ST0B_CTL *ctl;
@@ -3255,7 +3255,7 @@ void st0b_w5a4_0c_01_splash_near_player(ST0B_OBJ *wp)
     st0b_drops_open(1, 0, 8, &wp->pos_3C8);
 }
 
-void func_80106E4C(ST0B_OBJ *wp)
+void st0b_w5a4_0c_01_wake_open(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;
     STCOM_EFFECT *ep;

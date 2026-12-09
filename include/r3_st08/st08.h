@@ -287,7 +287,7 @@ typedef struct
 
 extern ST08_MUSIC D_8011297C[];
 extern uint8 D_801131A4[];
-void func_80101424(void);
+void st08_room_map_obj_swap(void);
 void func_80101478(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
@@ -377,7 +377,7 @@ typedef void (*ST08_ACTOR_FUNC)(ST08_ACTOR *wp);
 // The scratchpad's copy of the rotation EM_World_Pos_Calc draws a model with.
 #define ST08_SP_ROT_X (*(sint16 *)0x1F800128)
 #define ST08_SP_ROT_Z (*(sint16 *)0x1F80012C)
-void func_80105B9C(ST08_ACTOR *wp, ST08_HIT *hit);
+void st08_em08_atari_set(ST08_ACTOR *wp, ST08_HIT *hit);
 
 // A 0x10C-byte slot of ROCK_NEO's pool at Shl_work_tbl (32 of them), as func_80110434 reads it.
 typedef struct
@@ -451,7 +451,7 @@ extern ST08_10C_FUNC st08_shl2f_tbl[];
 void st08_shl21_matrix_set(ST08_10C *wp, sint16 scale);
 
 void st08_shl26_matrix_set(ST08_10C *wp);
-void func_8010C4AC(ST08_10C *wp);
+void st08_shl26_atari_set(ST08_10C *wp);
 
 void st08_shl26_split_open(ST08_10C *wp, sint32 angle);
 

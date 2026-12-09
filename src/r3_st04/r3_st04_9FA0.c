@@ -120,7 +120,7 @@ void st04_eve16_init(ST04_EV *wp)
 
 void st04_eve16_main(ST04_EV *wp)
 {
-    if (wp->slot_1C->routine_2 == 0 && func_8010A484(wp->slot_1C))
+    if (wp->slot_1C->routine_2 == 0 && st04_eve16_area_check(wp->slot_1C))
     {
         wp->routine_0 = 2;
         wp->routine_1 = 0;
@@ -186,11 +186,11 @@ void st04_eve16_close(ST04_EV *wp)
     }
 }
 
-uint8 func_8010A484(ST04_SLOT *slot)
+uint8 st04_eve16_area_check(ST04_SLOT *slot)
 {
-    if ((D_80111D40.x >= slot->position.x && slot->position.x >= D_80111D48.x) &&
-        (D_80111D40.y >= slot->position.y && slot->position.y >= D_80111D48.y) &&
-        (D_80111D40.z >= slot->position.z && slot->position.z >= D_80111D48.z))
+    if ((st04_eve16_area_max.x >= slot->position.x && slot->position.x >= st04_eve16_area_min.x) &&
+        (st04_eve16_area_max.y >= slot->position.y && slot->position.y >= st04_eve16_area_min.y) &&
+        (st04_eve16_area_max.z >= slot->position.z && slot->position.z >= st04_eve16_area_min.z))
     {
         return 1;
     }

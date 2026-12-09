@@ -317,3 +317,7 @@ st04_em13_02_box2 = 0x8010CA64;
 st04_stcom04_cam_target = 0x80111D50;
 st04_eve15_volume_tbl = 0x80111D0C;
 st04_eve15_xa_tbl = 0x80111CF0;
+st04_em13_02_move_weight_tbl = 0x8010CA9C;
+st04_eve16_area_check = 0x8010A484; // type:func
+st04_eve16_area_max = 0x80111D40;
+st04_eve16_area_min = 0x80111D48;

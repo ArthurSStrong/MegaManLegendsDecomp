@@ -462,3 +462,4 @@ st17_em32_03_angle_tbl = 0x8011B060;
 st17_w5a4_0f_00_bob_tbl = 0x8011BD38;
 st17_w5a4_0f_00_burst_time_tbl = 0x8011BD48;
 st17_w5a4_0f_00_smoke_joint_tbl = 0x8011BCC8;
+st17_eve0a_intro_demo = 0x801161C8; // type:func

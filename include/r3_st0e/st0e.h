@@ -36,7 +36,7 @@ typedef struct
     sint16 timer_A;       // 0A
     uint16 value_C;       // 0C
     uint16 timer_E;       // 0E
-    sint32 value_10;      // 10: nonzero when it was hit (func_80105228)
+    sint32 value_10;      // 10: nonzero when it was hit (st0e_em3e_action_3_start)
     uint32 hit_14;        // 14: damage in the low 24 bits, kind bits above
     STCOM_SVECTOR pos_18; // 18: a copy of the position for the hit test
     ST0E_ACTOR_HIT hit;   // 20
@@ -682,7 +682,7 @@ extern STAGE_OBJ_FUNC st0e_shl1c_variant_4_action_tbl[];
 extern ST0E_TALKER_FUNC st0e_w5a4_05_06_pose_tbl[];
 extern STCOM_FIXED_VECTOR st0e_spark_spinner_scale;
 extern STCOM_EFFECT *st0e_spark_spinner_sparks[];
-extern uint16 D_801103C4[];
+extern uint16 st0e_em3e_speed_tbl[];
 extern ST0E_10C_FUNC st0e_shl1c_variant_4_tbl[];
 extern ST0E_10C_FUNC st0e_shl2a_tbl[];
 extern sint32 st0e_room_automap_tbl[];
@@ -763,8 +763,8 @@ void st0e_eve13_main(STAGE_OBJ *wp);
 void st0e_eve13_close(STAGE_OBJ *wp);
 sint32 func_8010ED60(void);
 void func_80100AC0(STAGE_ROOM *wp);
-void func_8010576C(STAGE_OBJ *wp);
-void func_80105798(STAGE_OBJ *wp);
+void st0e_em3e_top_limit(STAGE_OBJ *wp);
+void st0e_em3e_bottom_limit(STAGE_OBJ *wp);
 void st0e_em3e_close(STAGE_OBJ *wp);
 void st0e_shl1c_variant_4_action_1(STAGE_OBJ *wp);
 void func_8010BF34(STAGE_FX *wp);
@@ -772,17 +772,17 @@ void func_80100AE8(STAGE_ROOM *wp);
 void st0e_em3e_action_0(STAGE_OBJ *wp);
 void st0e_shl1c_variant_4_main(STAGE_OBJ *wp);
 void func_80105414(ST0E_ACTOR *wp);
-void func_80105490(ST0E_ACTOR *wp);
+void st0e_em3e_action_2_next(ST0E_ACTOR *wp);
 void st0e_em3e_action_2(STAGE_OBJ *wp);
 void st0e_w5a4_05_06_pose_1(STAGE_OBJ *wp);
 void st0e_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 // Open_WORK_50_index is declared in stage_common/stage.h.
-void func_8010571C(ST0E_ACTOR *wp);
+void st0e_em3e_action_1_start(ST0E_ACTOR *wp);
 void Close_WORK_50(void *wp);
-void func_80105228(ST0E_ACTOR *wp);
-void func_801056B8(ST0E_ACTOR *wp);
+void st0e_em3e_action_3_start(ST0E_ACTOR *wp);
+void st0e_em3e_action_0_start(ST0E_ACTOR *wp);
 void st0e_em35_01_main(ST0E_ACTOR *wp);
-void func_80105738(ST0E_ACTOR *wp);
+void st0e_em3e_action_2_start(ST0E_ACTOR *wp);
 void st0e_shl1e_init(ST0E_VIEW *wp);
 void st0e_em35_01_move(ST0E_VIEW *wp);
 void st0e_shl1b_move(ST0E_VIEW *wp);

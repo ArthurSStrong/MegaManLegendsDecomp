@@ -765,14 +765,15 @@ extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
 extern uint8 D_80131F45[];
 extern uint16 st1a_shooter_fire_angle_tbl[];
 extern uint8 st1a_shooter_box[];
-extern STCOM_SVECTOR D_80132130[]; // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
+// st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
+extern STCOM_SVECTOR st1a_em58_fx_offset_tbl[];
 extern sint8 *D_80132164[];
 extern uint8 st1a_spark_thrower_box[];
-extern uint8 D_80132EBC[];
-extern uint8 D_80132EC4[];
-extern uint8 D_80132ECC[];
-extern uint8 D_80132ED4[];
-extern uint8 D_80132EDC[];
+extern uint8 st1a_w5a4_13_02_select_weight0_tbl[];
+extern uint8 st1a_w5a4_13_02_select_weight1_tbl[];
+extern uint8 st1a_w5a4_13_02_select_weight2_tbl[];
+extern uint8 st1a_w5a4_13_02_select_weight_work[];
+extern uint8 st1a_w5a4_13_02_select_action_tbl[];
 extern uint8 D_80132F10[];
 extern uint8 D_80132F20[];
 extern uint8 D_80132F3C[];
@@ -1591,7 +1592,7 @@ typedef struct
 typedef void (*ST1A_NPC_FUNC)(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 
 extern ST1A_NPC_FUNC st1a_em30_variant_tbl[];
-extern sint32 D_80131DFC[];
+extern sint32 st1a_em30_shadow_tbl[];
 
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_1_tbl[];
 void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face);
@@ -2388,7 +2389,7 @@ extern ST1A_EYES_FUNC st1a_em5d_pose_tbl[];
 
 void st1a_em5d_main(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face);
 
-extern ST1A_TALKER_FUNC D_801321D0[]; // by scene: the talker's script step, or NULL
+extern ST1A_TALKER_FUNC st1a_em5b_scene_tbl[]; // by scene: the talker's script step, or NULL
 
 // ST1A_NPC with ST1A_FACE at +0x348.
 typedef struct
@@ -2483,7 +2484,7 @@ typedef void (*ST1A_TALKER3_FUNC)(ST1A_TALKER3 *wp, STAGE_SCENE_WORK *scene, ST1
 extern ST1A_TALKER3_FUNC st1a_em58_tbl[];
 
 // by scene: the step of st1a_w5a4_13_00_variant_0_main's object, or NULL
-extern STAGE_PART_FUNC D_80132BD4[];
+extern STAGE_PART_FUNC st1a_w5a4_13_00_scene_tbl[];
 
 void st1a_w5a4_13_00_variant_0_main(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
@@ -3979,8 +3980,8 @@ typedef struct
     uint8 reserved5;
 } ST1A_UVF;
 
-extern ST1A_UVF D_80138F00[];
-extern ST1A_UVF D_80138F18[];
+extern ST1A_UVF st1a_impact_anim0_tbl[];
+extern ST1A_UVF st1a_impact_anim1_tbl[];
 
 void func_80129714(STAGE_OBJ *wp);
 
@@ -4358,7 +4359,7 @@ typedef struct
     sint16 value_98;        // 4D8
     uint8 reserved9A[0x42]; // 4DA
     uint32 cried_DC;        // 51C: the life thresholds whose cry has played
-    sint32 kind_E0;         // 520: the row of D_80133020 and D_80133040 (st1a_w5a4_16_00_atari_set)
+    sint32 kind_E0;         // 520: the row of the two atari_kind tables (st1a_w5a4_16_00_atari_set)
 } ST1A_HITS;
 
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
@@ -4449,7 +4450,7 @@ typedef struct
 
 extern ST1A_FLICKER st1a_blast_flicker_tbl[];
 extern ST1A_FLICKER D_80138EA0[];
-extern ST1A_FADE D_80138EC0[];
+extern ST1A_FADE st1a_blast_fade_tbl[];
 
 // A spark's texture rectangle by its value_C (st1a_smoke_column_spark).
 typedef struct
@@ -4471,9 +4472,10 @@ typedef struct
 } ST1A_SPHERE_REC;
 
 extern ST1A_SPHERE_REC st1a_w5a4_16_00_atari_tbl[18]; // the boss's hit spheres
-extern uint32 D_80133020[][4];         // hit kinds of spheres 0-7, by kind_E0 and attack
-extern uint32 D_80133040[][4];         // of spheres 8-17
+// hit kinds of spheres 0-7, by kind_E0 and attack; then of spheres 8-17
+extern uint32 st1a_w5a4_16_00_atari_kind0_tbl[][4];
+extern uint32 st1a_w5a4_16_00_atari_kind1_tbl[][4];
 
-void func_8012751C(ST1A_50 *wp);
+void st1a_door_color_set(ST1A_50 *wp);
 
 #endif

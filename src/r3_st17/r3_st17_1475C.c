@@ -390,7 +390,7 @@ void st17_eve0a_main_0(STAGE_OBJ *wp)
             }
             break;
         case 2:
-            func_801161C8(wp);
+            st17_eve0a_intro_demo(wp);
             break;
         case 3:
             st17_eve0a_life_check(wp);
@@ -797,7 +797,7 @@ void st17_eve0a_flyers_open(STAGE_OBJ *wp)
     } while (i < 5);
 }
 
-void func_801161C8(STAGE_OBJ *wp)
+void st17_eve0a_intro_demo(STAGE_OBJ *wp)
 {
     ST17_PL_KEYS *pl;
 

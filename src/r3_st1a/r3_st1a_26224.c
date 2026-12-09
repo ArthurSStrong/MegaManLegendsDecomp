@@ -88,7 +88,7 @@ void st1a_door_move(STAGE_OBJ *wp)
     st1a_door_matrix_set(wp);
     if (wp->u_E.b.byte_F != 0)
     {
-        func_8012751C(wp);
+        st1a_door_color_set(wp);
     }
 }
 
@@ -557,7 +557,7 @@ void st1a_door_part_open(ST1A_50 *wp)
     }
 }
 
-void func_8012751C(ST1A_50 *wp)
+void st1a_door_color_set(ST1A_50 *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;

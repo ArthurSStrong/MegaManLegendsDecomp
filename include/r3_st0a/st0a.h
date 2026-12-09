@@ -180,7 +180,7 @@ typedef struct
 } ST0A_GRID_OBJ;
 
 // A talking slot's face block (+0x4E0) followed by a grid object and the six origins its rows
-// hang from (func_8010FBD0).
+// hang from (st0a_w5a4_0b_smoke_open).
 typedef struct
 {
     STAGE_FACE face;            // 00
@@ -884,7 +884,8 @@ extern void *D_80116334[];
 extern void *D_80116360[];
 extern void *D_8011638C[];
 extern void *D_80116398[];
-extern STCOM_SVECTOR D_801163A4[];           // the six grid origins' offsets (func_8010FBD0)
+// the six grid origins' offsets (st0a_w5a4_0b_smoke_open)
+extern STCOM_SVECTOR st0a_w5a4_0b_smoke_offset_tbl[];
 extern uint32 st0a_homing_shot_atari_tbl[];  // hit kinds, by byte_D
 extern uint32 st0a_homing_shot_damage_tbl[]; // Map_obj_hit_damage's amounts, by byte_D
 extern sint16 D_80116422[];
@@ -975,10 +976,10 @@ void st0a_w5a4_01_01_action_7(ST0A_EM *wp);
 void st0a_w5a4_01_01_action_8(ST0A_EM *wp);
 void st0a_w5a4_01_01_action_11(ST0A_EM *wp);
 sint32 func_8010E8A0(ST0A_EM *wp);
-sint32 func_8010E95C(ST0A_EM *wp);
-void func_8010ED90(ST0A_EM *wp, sint32 index);
+sint32 st0a_w5a4_01_01_action_pick(ST0A_EM *wp);
+void st0a_w5a4_01_01_shot_pos_set(ST0A_EM *wp, sint32 index);
 void func_8010E9C8(ST0A_EM *wp, sint32 side);
-sint32 func_8010EE60(ST0A_EM *wp, sint32 index);
+sint32 st0a_w5a4_01_01_shot_open(ST0A_EM *wp, sint32 index);
 uint8 *Model_face_get(void *model, sint32 id);
 sint32 Player_atari_off(void);
 void Gauge_life_keep(void);

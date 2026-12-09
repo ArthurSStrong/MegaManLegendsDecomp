@@ -534,8 +534,8 @@ void st00_w5a4_05_01_pose_1_11(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_6_2(STAGE_OBJ *wp);
 
-void func_8010CF0C(ST00_OBJ *wp);
-void func_8010CF60(STAGE_OBJ *wp);
+void st00_w5a4_05_01_pose_4_start(ST00_OBJ *wp);
+void st00_w5a4_05_01_pose_4_anim(STAGE_OBJ *wp);
 void st00_w5a4_05_01_pose_4(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_9_2(STAGE_OBJ *wp);
@@ -799,7 +799,7 @@ extern sint32 D_8011CB0C;
 extern sint32 D_8011CB10;
 extern ST00_BOX_FUNC st00_trigger_kind_tbl[];
 extern ST00_BOX *st00_trigger_room_tbl[];
-extern sint32 D_8011CCC0[];
+extern sint32 st00_trigger_comb_tbl[];
 extern uint32 D_8011CCE0;
 extern sint32 D_8011CD0C[];
 extern uint8 D_8011CD14[];

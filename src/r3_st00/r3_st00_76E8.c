@@ -2745,7 +2745,7 @@ void st00_w5a4_05_01_pose_3(STAGE_OBJ *wp)
     }
 }
 
-void func_8010CF0C(ST00_OBJ *wp)
+void st00_w5a4_05_01_pose_4_start(ST00_OBJ *wp)
 {
     wp->anim_AC = 0x17;
     EM_Char_Set(wp, 0x17, 0);
@@ -2754,7 +2754,7 @@ void func_8010CF0C(ST00_OBJ *wp)
     wp->routine_2++;
 }
 
-void func_8010CF60(STAGE_OBJ *wp)
+void st00_w5a4_05_01_pose_4_anim(STAGE_OBJ *wp)
 {
     if (*wp->anim_98 == 0x78)
     {
@@ -2773,10 +2773,10 @@ void st00_w5a4_05_01_pose_4(STAGE_OBJ *wp)
 {
     if (wp->routine_2 == 0)
     {
-        func_8010CF0C(wp);
+        st00_w5a4_05_01_pose_4_start(wp);
         return;
     }
-    func_8010CF60(wp);
+    st00_w5a4_05_01_pose_4_anim(wp);
 }
 
 void st00_w5a4_05_01_pose_5(STAGE_OBJ *wp)

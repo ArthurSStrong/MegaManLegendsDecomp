@@ -191,7 +191,7 @@ void st08_shl26_matrix_set(ST08_10C *wp)
     ScaleMatrix(&wp->matrix, &scale);
 }
 
-void func_8010C4AC(ST08_10C *wp)
+void st08_shl26_atari_set(ST08_10C *wp)
 {
     STCOM_SVECTOR pos;
 
@@ -254,7 +254,7 @@ void st08_shl26_init(ST08_10C *wp)
     st08_shl26_matrix_set(wp);
     wp->variant_3 = wp->value_C * 4;
     Model_work_init(wp, &wp->variant_3);
-    func_8010C4AC(wp);
+    st08_shl26_atari_set(wp);
     wp->routine_0++;
 }
 
@@ -346,7 +346,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         Scr_vec_reflect(&wp->velocity.v, ground);
     }
     st08_shl26_matrix_set(wp);
-    func_8010C4AC(wp);
+    st08_shl26_atari_set(wp);
     Model_Shadow_Trans(wp, 100 - wp->value_D * 20, 0x200, 0);
 }
 

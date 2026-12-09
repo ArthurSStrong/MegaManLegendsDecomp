@@ -22,7 +22,7 @@ void st0b_shl10_init(ST0B_10C_E *wp)
     wp->value_78 = 0;
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);
     wp->routine_0++;
-    ScaleMatrix(&wp->matrix_8C.m, &D_8011B778);
+    ScaleMatrix(&wp->matrix_8C.m, &st0b_shl10_scale);
     wp->position_AC = wp->position;
 }
 

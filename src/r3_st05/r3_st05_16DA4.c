@@ -309,7 +309,7 @@ void st05_em28_01_action_2(ST05_ACTOR *wp)
             wp->turn_64 = 0x1E;
             // fall through
         case 1:
-            turn = Muku(&wp->position, D_80131858, wp->rotation.y, wp->turn_64);
+            turn = Muku(&wp->position, st05_em28_01_target_tbl, wp->rotation.y, wp->turn_64);
             if ((sint16)turn != 0)
             {
                 wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
@@ -351,7 +351,7 @@ void st05_em28_01_action_3(ST05_ACTOR *wp)
             {
                 Sound_call(0x111, 0, 0);
             }
-            target = &D_80131858[1];
+            target = &st05_em28_01_target_tbl[1];
             wp->rotation.y =
                 (wp->rotation.y + Muku(&wp->position, target, wp->rotation.y, wp->turn_64)) & 0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
@@ -3660,7 +3660,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
     }
     if (wp->routine_1 == 1)
     {
-        func_8011E750((ST05_OBJ *)wp);
+        st05_w5a4_09_05_talk((ST05_OBJ *)wp);
     }
 }
 
@@ -3806,7 +3806,7 @@ void func_8011E704(STAGE_OBJ *wp)
     }
 }
 
-void func_8011E750(ST05_OBJ *wp)
+void st05_w5a4_09_05_talk(ST05_OBJ *wp)
 {
     STCOM_FIXED_VECTOR cam;
     STCOM_PL_WORK *pl;

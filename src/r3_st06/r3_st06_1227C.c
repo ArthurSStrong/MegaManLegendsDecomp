@@ -1064,7 +1064,7 @@ void st06_em2d_move(STAGE_OBJ *wp)
 void st06_em2d_variant_0(STAGE_OBJ *wp)
 {
     st06_em2d_variant_0_tbl[wp->routine_0](wp);
-    func_80114880(wp);
+    st06_em2d_cue_update(wp);
 }
 
 void st06_em2d_variant_0_init(ST06_OBJ *wp)
@@ -1160,11 +1160,11 @@ void func_80114798(STAGE_OBJ *wp)
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
 
-void func_80114880(ST06_ACTOR *wp)
+void st06_em2d_cue_update(ST06_ACTOR *wp)
 {
     ST06_CUE *cue;
 
-    cue = &D_801254C8[wp->value_D];
+    cue = &st06_em2d_cue_tbl[wp->value_D];
     if (cue->scene_0 != 0xFF && Scene_work.u_8.byte[1] == cue->scene_0 &&
         Scene_work.value_10 == cue->frame_2)
     {

@@ -709,3 +709,6 @@ st05_w5a4_09_05_anim_tbl = 0x80131A74;
 st05_em2a_anim_tbl = 0x80131894;
 st05_shl22_start_pos_tbl = 0x8013231C;
 st05_em00_05_target_tbl = 0x80130B24;
+st05_em28_01_target_tbl = 0x80131858;
+st05_w5a4_09_05_talk = 0x8011E750; // type:func
+st05_room_map_obj_swap = 0x80107DB4; // type:func

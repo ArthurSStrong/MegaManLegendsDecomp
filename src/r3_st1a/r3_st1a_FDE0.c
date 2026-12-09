@@ -1084,9 +1084,9 @@ void st1a_em58_fx_open(ST1A_TALKER3 *wp)
         fx->kind_2            = 0x80;
         fx->variant_3         = 0x41;
         fx->value_D           = 3;
-        fx->sprite.position.x = wp->position.x + D_80132130[wp->u_C.b.byte_C].x;
-        fx->sprite.position.y = wp->position.y + D_80132130[wp->u_C.b.byte_C].y;
-        fx->sprite.position.z = wp->position.z + D_80132130[wp->u_C.b.byte_C].z;
+        fx->sprite.position.x = wp->position.x + st1a_em58_fx_offset_tbl[wp->u_C.b.byte_C].x;
+        fx->sprite.position.y = wp->position.y + st1a_em58_fx_offset_tbl[wp->u_C.b.byte_C].y;
+        fx->sprite.position.z = wp->position.z + st1a_em58_fx_offset_tbl[wp->u_C.b.byte_C].z;
     }
 }
 
@@ -1291,12 +1291,12 @@ void func_80112494(STAGE_OBJ *wp)
 
 void st1a_em5b_main(ST1A_TALKER *wp, STAGE_FACE2 *face)
 {
-    if (D_801321D0[Scene_work.u_8.byte[1]] != NULL)
+    if (st1a_em5b_scene_tbl[Scene_work.u_8.byte[1]] != NULL)
     {
         wp->position_prev       = wp->position;
         wp->position_fixed_prev = wp->position_fixed.v;
         wp->rotation_prev       = wp->rotation;
-        D_801321D0[Scene_work.u_8.byte[1]](wp, face);
+        st1a_em5b_scene_tbl[Scene_work.u_8.byte[1]](wp, face);
     }
 }
 
@@ -4309,7 +4309,7 @@ void func_8011803C(STAGE_OBJ *wp, STAGE_FACE2 *face)
 
 void st1a_w5a4_13_00_variant_0_main(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
-    if (D_80132BD4[Scene_work.u_8.byte[1]] != NULL)
+    if (st1a_w5a4_13_00_scene_tbl[Scene_work.u_8.byte[1]] != NULL)
     {
         wp->position_prev           = wp->position;
         wp->position_fixed_prev.x   = wp->position_fixed.v.x;
@@ -4317,7 +4317,7 @@ void st1a_w5a4_13_00_variant_0_main(STAGE_OBJ *wp, STAGE_FACE2 *face)
         wp->position_fixed_prev.z   = wp->position_fixed.v.z;
         wp->position_fixed_prev.pad = wp->position_fixed.v.pad;
         wp->rotation_prev           = wp->rotation;
-        D_80132BD4[Scene_work.u_8.byte[1]](wp, face);
+        st1a_w5a4_13_00_scene_tbl[Scene_work.u_8.byte[1]](wp, face);
         st1a_face_update_17950(wp, face);
         Model_Shadow_Trans(wp, 0x64, 0x200, 0);
     }
@@ -6149,7 +6149,7 @@ sint32 st1a_w5a4_13_02_action_select(ST1A_OBJ *wp)
     if (!(flags & 0x40))
     {
         wp->hit_440.flags_0.half = flags | 0x40;
-        tbl                      = D_80132EBC;
+        tbl                      = st1a_w5a4_13_02_select_weight0_tbl;
     }
     else
     {
@@ -6157,24 +6157,24 @@ sint32 st1a_w5a4_13_02_action_select(ST1A_OBJ *wp)
         {
             lt = wp->value_6E < wp->value_B0 >> 1;
         } while (0);
-        tbl = D_80132ECC;
+        tbl = st1a_w5a4_13_02_select_weight2_tbl;
         if (!lt)
         {
-            tbl = D_80132EC4;
+            tbl = st1a_w5a4_13_02_select_weight1_tbl;
         }
         wp->hit_440.flags_0.half = flags & ~0x40;
     }
     for (sum = 0, i = 0; i < 5; i++)
     {
-        if (ai->last_7C == D_80132EDC[i] && ai->count_7D >= 2)
+        if (ai->last_7C == st1a_w5a4_13_02_select_action_tbl[i] && ai->count_7D >= 2)
         {
-            D_80132ED4[i] = 0;
+            st1a_w5a4_13_02_select_weight_work[i] = 0;
         }
         else
         {
             c = tbl[i];
             sum += c;
-            D_80132ED4[i] = c;
+            st1a_w5a4_13_02_select_weight_work[i] = c;
         }
     }
     acc = 0;
@@ -6188,7 +6188,7 @@ sint32 st1a_w5a4_13_02_action_select(ST1A_OBJ *wp)
     }
     do
     {
-        wp->routine_1             = D_80132EDC[i];
+        wp->routine_1             = st1a_w5a4_13_02_select_action_tbl[i];
         *(uint16 *)&wp->routine_2 = 0;
     } while (0);
     if (wp->routine_1 == 5)
@@ -7555,7 +7555,7 @@ void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg)
         v.y += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].y;
         v.z += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].z;
         Set_Atari(&v, st1a_w5a4_16_00_atari_tbl[i].radius_6, 0, 0x8000, wp->value_1,
-                  &hits->hit_8[i], D_80133020[hits->kind_E0][arg], 0, 0);
+                  &hits->hit_8[i], st1a_w5a4_16_00_atari_kind0_tbl[hits->kind_E0][arg], 0, 0);
     }
     for (i = 8; i < 18; i++)
     {
@@ -7565,7 +7565,7 @@ void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg)
         v.y += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].y;
         v.z += wp->part_180[st1a_w5a4_16_00_atari_tbl[i].part_7].z;
         Set_Atari(&v, st1a_w5a4_16_00_atari_tbl[i].radius_6, 0, 0x8000, wp->value_1,
-                  &hits->hit_8[i], D_80133040[hits->kind_E0][arg], 0, 0x80);
+                  &hits->hit_8[i], st1a_w5a4_16_00_atari_kind1_tbl[hits->kind_E0][arg], 0, 0x80);
     }
 }
 

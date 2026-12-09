@@ -10,7 +10,7 @@ void st0f_em26_02_variant_0(ST0F_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801043CC(wp);
+            st0f_em26_02_common_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -61,7 +61,7 @@ void st0f_em26_02_variant_1(ST0F_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801043CC(wp);
+            st0f_em26_02_common_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -113,7 +113,7 @@ void st0f_em26_02_variant_2(ST0F_OBJ *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801043CC(wp);
+            st0f_em26_02_common_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -155,7 +155,7 @@ void st0f_em26_02_variant_2(ST0F_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801043CC(ST0F_OBJ *wp)
+void st0f_em26_02_common_init(ST0F_OBJ *wp)
 {
     wp->rotation.y = 0xC00;
     wp->rotation.x = 0;

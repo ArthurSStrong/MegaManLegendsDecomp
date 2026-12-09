@@ -156,7 +156,7 @@ void st08_em08_init(STAGE_OBJ *wp)
 }
 
 // Registers the actor's hit box (30 units under its position) with the hit record at hit + 8.
-void func_80105B9C(ST08_ACTOR *wp, ST08_HIT *hit)
+void st08_em08_atari_set(ST08_ACTOR *wp, ST08_HIT *hit)
 {
     STCOM_SVECTOR pos;
 
@@ -235,7 +235,7 @@ void st08_em08_action_1(ST08_ACTOR *wp)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position.y << 16;
-    func_80105B9C(wp, hit);
+    st08_em08_atari_set(wp, hit);
     EM_Char_Move(wp);
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
@@ -285,7 +285,7 @@ void st08_em08_action_2(ST08_ACTOR *wp)
     }
     else
     {
-        func_80105B9C(wp, hit);
+        st08_em08_atari_set(wp, hit);
     }
     wp->rotation.v.z += 0x400;
     EM_Char_Move2(wp);
