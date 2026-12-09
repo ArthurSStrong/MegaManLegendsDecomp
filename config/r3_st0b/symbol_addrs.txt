@@ -573,3 +573,4 @@ st0b_event_26_step_0 = 0x80102270; // type:func
 st0b_event_26_step_1 = 0x80102430; // type:func
 st0b_event_26_step_2 = 0x801024DC; // type:func
 st0b_event_26_step_3 = 0x8010255C; // type:func
+st0b_event_27_run = 0x80118D40; // type:func

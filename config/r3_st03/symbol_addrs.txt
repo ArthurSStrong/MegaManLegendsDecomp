@@ -496,3 +496,5 @@ st03_event_1f_step_1 = 0x801044A4; // type:func
 st03_event_1f_step_2 = 0x80104778; // type:func
 st03_event_60_run = 0x80104B80; // type:func
 st03_event_61_run = 0x80104FF4; // type:func
+st03_em00_02_init = 0x8010A5D0; // type:func
+st03_event_08_step_2 = 0x8010263C; // type:func

@@ -1125,7 +1125,7 @@ void st03_event_08_step_1(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_8010263C(STAGE_ROOM_WORK *wp)
+void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
 {
     STCOM_FIXED_VECTOR vec;
     STCOM_SVECTOR pos;

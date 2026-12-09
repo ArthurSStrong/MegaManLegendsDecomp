@@ -1399,7 +1399,7 @@ void st0b_event_step_call(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80118D40(STAGE_ROOM_WORK *wp)
+void st0b_event_27_run(STAGE_ROOM_WORK *wp)
 {
     switch (wp->routine_4)
     {

@@ -669,7 +669,7 @@ void func_801170B0(STAGE_OBJ *wp);
 void st09_eve02_move(STAGE_OBJ *wp);
 void st09_crate_move(STAGE_FX *wp);
 void st09_crate_close(STAGE_OBJ *wp);
-void func_80105D20(STAGE_OBJ *wp);
+void st09_em04_close(STAGE_OBJ *wp);
 void st09_em13_01_close(STAGE_OBJ *wp);
 void st09_pouncer_close(STAGE_OBJ *wp);
 void Close_WORK_5A4(void *wp);

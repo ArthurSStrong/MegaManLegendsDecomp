@@ -100,7 +100,7 @@ void st06_em25_02_move(ST06_ACTOR *wp)
 void func_801129A4(ST06_ACTOR *wp);
 #endif
 
-void func_801125AC(ST06_ACTOR *wp)
+void st06_em25_02_variant_0(ST06_ACTOR *wp)
 {
     ST06_SCENE *scene;
     STCOM_PL_WORK *pl;

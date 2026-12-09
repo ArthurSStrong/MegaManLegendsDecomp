@@ -1609,7 +1609,7 @@ void st06_em20_action_3(ST06_CRAB *wp)
     }
 }
 
-void func_8010FF90(ST06_CRAB *wp)
+void st06_em20_action_4(ST06_CRAB *wp)
 {
     ST06_CRAB_CTL *ctl;
     STCOM_SVECTOR pos;

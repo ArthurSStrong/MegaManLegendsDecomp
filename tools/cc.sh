@@ -82,14 +82,14 @@ case "$target" in
                r3_st05_16DA4 | r3_st06_15F34) JT_FILE_OFFSET=4; JT_ASM_COUNT=1 ;;
                # r3_st06.c: some of its C tables sit 8-aligned within the file (jtbl_8010008C,
                # jtbl_801000A4, jtbl_801001B4, jtbl_801001CC, jtbl_801001E4).
-               # func_80105D20's table packs at 4 bytes (jtbl_801000D4, right after jtbl_80100090's file).
+               # st06_event_13_run's table packs at 4 bytes (jtbl_801000D4, right after jtbl_80100090's file).
                r3_st06) JT_FILE_OFFSET=4; JT_ASM_COUNT=1
-                        JT_FILE_ALIGN="func_8010246C func_801026CC func_80107B94 func_80107F24 func_801081B0"
-                        JT_FILE_PACKED="func_80105D20" ;;
+                        JT_FILE_ALIGN="st06_event_0f_step_0 st06_event_0f_step_2 st06_event_59_run func_80107F24 st06_event_62_run"
+                        JT_FILE_PACKED="st06_event_13_run" ;;
                # A zero word follows some C tables: jtbl_8010038C (then 0x801003BC) and jtbl_80100330
                # (then 0x80100348).
-               r3_st06_1227C) JT_ALIGN=2; JT_PAD_AFTER=func_801125AC ;;
-               r3_st06_D1F8) JT_ALIGN=2; JT_PAD_AFTER=func_8010FF90 ;;
+               r3_st06_1227C) JT_ALIGN=2; JT_PAD_AFTER=st06_em25_02_variant_0 ;;
+               r3_st06_D1F8) JT_ALIGN=2; JT_PAD_AFTER=st06_em20_action_4 ;;
                # Its local struct initializers sit in .rodata between its jump tables (D_8010014C): -G0.
                r3_st09_5658) GFLAGS="-G0" ;;
                # r3_st0b.c: its .rodata starts at 0x80100004, after the id word (jtbl_80100030 is 8-aligned
@@ -110,17 +110,17 @@ case "$target" in
                r3_st1a_FDE0) JT_UNALIGNED="st1a_w5a4_05_07_variant_0_main st1a_w5a4_16_00_defeat st1a_w5a4_16_00_action_2 st1a_w5a4_16_00_action_4 st1a_w5a4_16_00_action_5"
                              JT_PACKED="st1a_w5a4_05_07_variant_1_main st1a_w5a4_06_06_move st1a_w5a4_09_0b_main st1a_w5a4_0b_0b_main st1a_w5a4_16_00_action_3 st1a_w5a4_16_00_action_6" ;;
                r3_st05_11898) JT_PACKED="em1c_move_main" ;;
-               # r3_st0b_166EC.c: func_80118D40's table packs at 4 bytes (jtbl_80100364).
-               r3_st0b_166EC) JT_PACKED="func_80118D40" ;;
+               # r3_st0b_166EC.c: st0b_event_27_run's table packs at 4 bytes (jtbl_80100364).
+               r3_st0b_166EC) JT_PACKED="st0b_event_27_run" ;;
                # r3_st03_3CC4.c: a zero word follows st03_bomber_knock_back's table (jtbl_801001E8).
                r3_st03_3CC4) GFLAGS="-G0"; JT_ALIGN=2; JT_PAD_AFTER="st03_bomber_leap st03_bomber_knock_back"; JT_PAD_END=func_80104D04 ;;
                r3_st03_A9A8) GFLAGS="-G0"; JT_ALIGN=2 ;;
-               # r3_st03_A594.c: a zero word follows func_8010A5D0's table, the file's last
+               # r3_st03_A594.c: a zero word follows st03_em00_02_init's table, the file's last
                # (0x80100260).
-               r3_st03_A594) JT_ALIGN=2; JT_PAD_END=func_8010A5D0 ;;
+               r3_st03_A594) JT_ALIGN=2; JT_PAD_END=st03_em00_02_init ;;
                # r3_st03.c packs its tables at 4 bytes from 0x80100004; a zero word follows
-               # func_8010263C's (jtbl_80100054, then 0x8010008C).
-               r3_st03) JT_ALIGN=2; JT_PAD_AFTER=func_8010263C ;;
+               # st03_event_08_step_2's (jtbl_80100054, then 0x8010008C).
+               r3_st03) JT_ALIGN=2; JT_PAD_AFTER=st03_event_08_step_2 ;;
                # r3_st1a, r3_st1a_26224, r3_st1a_2B8E4: their local initializers sit in .rodata in function order
                # (D_80100004, D_8010069C after jtbl_8010066C, D_801006E4).
                r3_st05_5E2C | r3_st1a | r3_st1a_26224 | r3_st1a_2B8E4) GFLAGS="-G0" ;; esac ;;

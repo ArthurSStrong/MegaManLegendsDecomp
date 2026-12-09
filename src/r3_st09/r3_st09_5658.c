@@ -205,7 +205,7 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
     }
 }
 
-void func_80105D20(STAGE_OBJ *wp)
+void st09_em04_close(STAGE_OBJ *wp)
 {
     Close_EM_WORK(wp);
 }

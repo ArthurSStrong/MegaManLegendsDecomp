@@ -6,7 +6,7 @@ void st03_em00_02_move(STAGE_OBJ *wp)
     st03_em00_02_tbl[wp->routine_0](wp);
 }
 
-void func_8010A5D0(ST03_ACTOR *wp)
+void st03_em00_02_init(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
 
