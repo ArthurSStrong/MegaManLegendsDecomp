@@ -494,7 +494,7 @@ void func_8010102C(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801010C4(STAGE_ROOM_WORK *wp)
+void st00_event_01_run(STAGE_ROOM_WORK *wp)
 {
     switch (wp->routine_4)
     {
@@ -889,7 +889,7 @@ void st00_event_step_call_190c(STAGE_ROOM *wp)
     }
 }
 
-void func_8010194C(STAGE_ROOM *wp)
+void st00_event_02_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -1128,7 +1128,7 @@ void st00_event_step_call_2018(STAGE_ROOM *wp)
     }
 }
 
-void func_80102058(STAGE_ROOM *wp)
+void st00_event_03_run(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 

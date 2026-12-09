@@ -426,3 +426,6 @@ st10_exit_lock_tbl = 0x8011009C;
 st10_event_script = 0x801101C8;
 st10_event_slot_tbl = 0x801101A0;
 st10_shl02_box = 0x801148D4;
+st10_event_1d_run = 0x80100BD4; // type:func
+st10_event_1d_tbl = 0x80110138;
+st10_event_1d_step_0 = 0x80100C10; // type:func

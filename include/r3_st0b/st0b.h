@@ -412,16 +412,16 @@ void func_80100FA8(STAGE_ROOM *wp);
 void st0b_smoke_column_puff_main(STAGE_SPARK *wp);
 void st0b_smoke_column_puff_init(STAGE_SPARK *wp);
 
-extern STAGE_ROOM2_FUNC D_801198A0[];
-void func_80100808(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st0b_event_21_tbl[];
+void st0b_event_21_run(STAGE_ROOM *wp);
 
 void st0b_drop_init(STAGE_OBJ *wp);
 
-extern STAGE_ROOM2_FUNC D_80119D08[];
-void func_80101234(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st0b_event_23_tbl[];
+void st0b_event_23_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_8011A2E8[];
-void func_80102234(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st0b_event_26_tbl[];
+void st0b_event_26_run(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st0b_em31_tbl[];
 void st0b_em31_move(STAGE_OBJ *wp);
@@ -812,7 +812,7 @@ void st0b_screen_tile_draw_1110(uint8 r, uint8 g, uint8 b, uint16 abr);
 void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr);
 void Sce_camera_script_exec(void);
 void Sce_script_update(void);
-void func_801024DC(STAGE_ROOM_WORK *wp);
+void st0b_event_26_step_2(STAGE_ROOM_WORK *wp);
 extern STAGE_OBJ_FUNC st0b_w5a4_09_08_pose_tbl[];
 void st0b_face_update_2dd8(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_w5a4_09_08_move(STAGE_OBJ *wp);
@@ -948,7 +948,7 @@ typedef struct
 
 void st0b_shl10_follow(ST0B_10C_C *wp);
 
-void func_80100A64(STAGE_ROOM_WORK *wp);
+void st0b_event_21_step_1(STAGE_ROOM_WORK *wp);
 
 // A view of STAGE_10C with the fields r3_st06's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).

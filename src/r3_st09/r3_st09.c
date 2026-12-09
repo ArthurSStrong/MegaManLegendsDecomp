@@ -126,12 +126,12 @@ void func_8010071C(void)
     }
 }
 
-void func_8010074C(STAGE_ROOM *wp)
+void st09_event_17_run(STAGE_ROOM *wp)
 {
-    D_8011DD64[wp->routine_4](wp);
+    st09_event_17_tbl[wp->routine_4](wp);
 }
 
-void func_80100788(STAGE_ROOM_WORK *wp)
+void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
 {
     STAGE_PL_VIEW *pl;
     ST09_STCOM36_OBJ *obj;

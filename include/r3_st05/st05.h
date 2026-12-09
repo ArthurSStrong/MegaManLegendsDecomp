@@ -406,8 +406,8 @@ void func_801279A8(STAGE_OBJ *wp);
 void Sce_script_next(void);
 void func_801067A0(STAGE_OBJ *wp);
 
-extern STAGE_ROOM2_FUNC D_8012EF08[];
-void func_80102A6C(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st05_event_07_tbl[];
+void st05_event_07_run(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st05_em00_05_tbl[];
 void st05_em00_05_move(STAGE_OBJ *wp);
@@ -1066,9 +1066,9 @@ void st05_shl02_init(ST05_SHL *wp);
 
 extern ST05_ACTOR_FUNC st05_em05_01_tbl[];
 
-extern STAGE_ROOM_FUNC D_8012F458[];
+extern STAGE_ROOM_FUNC st05_event_0e_tbl[];
 
-void func_80105220(STAGE_ROOM_WORK *wp);
+void st05_event_0c_run(STAGE_ROOM_WORK *wp);
 
 // A node of the course the r3_st05 walker follows (em1c_change): its id, a position and the
 // neighbouring node in each of four directions (-1: none).

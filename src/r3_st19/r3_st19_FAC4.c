@@ -247,12 +247,12 @@ void func_80110380(STCOM_EFFECT *arg0)
     Close_EFFECT_WORK(arg0);
 }
 
-void func_801103A0(STAGE_ROOM *wp)
+void st19_event_41_run(STAGE_ROOM *wp)
 {
-    D_80118510[wp->routine_4](wp);
+    st19_event_41_tbl[wp->routine_4](wp);
 }
 
-void func_801103DC(STAGE_ROOM *wp)
+void st19_event_41_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -324,7 +324,7 @@ void func_801103DC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80110630(STAGE_ROOM *wp)
+void st19_event_41_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -346,7 +346,7 @@ void func_80110630(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_801106C4(STAGE_ROOM *wp)
+void st19_event_41_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 

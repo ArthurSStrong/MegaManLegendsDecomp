@@ -582,8 +582,8 @@ extern STAGE_SLOT_FUNC st0d_w50_kind_tbl[];
 extern uint8 st0d_exit_lock_ids[];
 extern uint8 st0d_exit_lock_tbl[][8];
 extern STAGE_ROOM2_FUNC *st0d_room_script_tbl[];
-extern STAGE_ROOM2_FUNC D_8010C840[];
-extern STAGE_ROOM2_FUNC D_8010CF54[];
+extern STAGE_ROOM2_FUNC st0d_event_20_tbl[];
+extern STAGE_ROOM2_FUNC st0d_event_22_tbl[];
 extern sint8 *D_8010D570[]; // mouth scripts (st0d_face_mouth_set_283c)
 extern sint8 *D_8010D5A8[]; // eye scripts (st0d_face_eyes_set_2864)
 extern sint8 *D_8010D714[]; // mouth scripts (st0d_face_mouth_set_3690)
@@ -687,8 +687,8 @@ extern sint32 D_800BC778;
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
 void st0d_room_reset(void);
-void func_80100DB4(STAGE_ROOM *wp);
-void func_80101608(STAGE_ROOM *wp);
+void st0d_event_20_run(STAGE_ROOM *wp);
+void st0d_event_22_run(STAGE_ROOM *wp);
 void st0d_face_mouth_set_283c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_eyes_set_2864(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_mouth_set_3690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);

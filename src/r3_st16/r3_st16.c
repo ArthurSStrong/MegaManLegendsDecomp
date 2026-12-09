@@ -191,7 +191,7 @@ void st16_event_step_call_668(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801006A8(STAGE_ROOM_WORK *wp)
+void st16_event_31_run(STAGE_ROOM_WORK *wp)
 {
     STAGE_SCENE_WORK *scene;
 
@@ -389,7 +389,7 @@ void st16_event_step_call_c44(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100C84(STAGE_ROOM_WORK *wp)
+void st16_event_32_run(STAGE_ROOM_WORK *wp)
 {
     STCOM_PL_WORK *pl;
 

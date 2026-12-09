@@ -381,8 +381,8 @@ void st19_w48_1b_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st19_w48_1b_variant_1_tbl[];
 void st19_w48_1b_variant_1(STAGE_OBJ *wp);
 
-extern STAGE_ROOM2_FUNC D_80118510[];
-void func_801103A0(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st19_event_41_tbl[];
+void st19_event_41_run(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st19_w5a4_0a_42_action_tbl[];
 void st19_w5a4_0a_42_main(STAGE_OBJ *wp);
@@ -1559,7 +1559,7 @@ void Sound_se_stop_all(void);
 void Sce_script_timer_clear(void);
 
 // D_800BC7F0 read as an array (the same symbol): an array store keeps its place among struct
-// stores (func_801103DC).
+// stores (st19_event_41_step_0).
 extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
 
 // The twin gun's block at +0x2C8 while it turns with its owner (st19_twin_gun_follow).

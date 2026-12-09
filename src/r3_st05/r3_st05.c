@@ -295,7 +295,7 @@ void st05_event_step_call_13e0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80101420(STAGE_ROOM *wp)
+void st05_event_05_run(STAGE_ROOM *wp)
 {
     STCOM_FIXED_VECTOR cam;
 
@@ -422,7 +422,7 @@ void func_801016F0(void)
     }
 }
 
-void func_801017C4(STAGE_ROOM *wp)
+void st05_event_06_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -1128,12 +1128,12 @@ void func_80102944(void)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_80102A6C(STAGE_ROOM *wp)
+void st05_event_07_run(STAGE_ROOM *wp)
 {
-    D_8012EF08[wp->routine_4](wp);
+    st05_event_07_tbl[wp->routine_4](wp);
 }
 
-void func_80102AA8(STAGE_ROOM *wp)
+void st05_event_07_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -1179,7 +1179,7 @@ void func_8010301C(STAGE_ROOM *wp);
 void func_801032A0(STAGE_ROOM *wp);
 #endif
 
-void func_80102BDC(STAGE_ROOM *wp)
+void st05_event_07_step_1(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
     STAGE_OBJ *child;
@@ -1275,7 +1275,7 @@ void func_80102BDC(STAGE_ROOM *wp)
 void st05_pl_face_set(sint32 index);
 #endif
 
-void func_80102E3C(STAGE_ROOM *wp)
+void st05_event_07_step_2(STAGE_ROOM *wp)
 {
     switch (wp->routine_6)
     {
@@ -1628,7 +1628,7 @@ void st05_pl_face_update(STAGE_PL_VIEW *pl)
     pl->value_169 = face->shape_6;
 }
 
-void func_801038C4(STAGE_ROOM *wp)
+void st05_event_0e_step_2(STAGE_ROOM *wp)
 {
     ST05_PL_SAVE *pl;
 
@@ -1672,11 +1672,11 @@ void func_801038C4(STAGE_ROOM *wp)
     }
 }
 
-void func_80103A58(STAGE_ROOM_WORK *wp)
+void st05_event_0e_run(STAGE_ROOM_WORK *wp)
 {
     STAGE_REC *rec;
 
-    D_8012F458[wp->routine_4](wp);
+    st05_event_0e_tbl[wp->routine_4](wp);
     for (rec = D_80137E18; rec < &D_80137E18[8]; rec++)
     {
         if (rec->active_0 & 1)
@@ -1690,7 +1690,7 @@ void func_80103A58(STAGE_ROOM_WORK *wp)
     Sce_flag_off(0x61C);
 }
 
-void func_80103B10(STAGE_ROOM_WORK *wp)
+void st05_event_0e_step_1(STAGE_ROOM_WORK *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -2533,11 +2533,11 @@ void func_80104FFC(STAGE_REC_S *rec)
     }
 }
 
-void func_80105220(STAGE_ROOM_WORK *wp)
+void st05_event_0c_run(STAGE_ROOM_WORK *wp)
 {
     STAGE_REC *rec;
 
-    D_8012F458[wp->routine_4](wp);
+    st05_event_0e_tbl[wp->routine_4](wp);
     for (rec = D_80137E18; rec < &D_80137E18[8]; rec++)
     {
         if (rec->active_0 & 1)
@@ -2551,7 +2551,7 @@ void func_80105220(STAGE_ROOM_WORK *wp)
     Sce_flag_off(0x61C);
 }
 
-void func_801052D8(STAGE_ROOM_WORK *wp)
+void st05_event_0e_step_0(STAGE_ROOM_WORK *wp)
 {
     STAGE_PL_VIEW *pl;
 

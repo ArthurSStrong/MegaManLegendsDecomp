@@ -23,7 +23,7 @@ void func_80103CC4(sint8 index)
     }
 }
 
-void func_80103DC4(STAGE_ROOM_WORK *wp)
+void st03_event_1c_step_0(STAGE_ROOM_WORK *wp)
 {
     STAGE_OBJ *obj;
 
@@ -57,7 +57,7 @@ void func_80103DC4(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80103EBC(ST03_ROOM_WORK *wp)
+void st03_event_1c_step_1(ST03_ROOM_WORK *wp)
 {
     ST03_CAM *cam;
     ST03_PL *pl;
@@ -155,7 +155,7 @@ void func_80103EBC(ST03_ROOM_WORK *wp)
     }
 }
 
-void func_801041C8(ST03_ROOM_WORK *wp)
+void st03_event_1c_step_2(ST03_ROOM_WORK *wp)
 {
     switch (wp->routine_5)
     {
@@ -192,12 +192,12 @@ void func_801041C8(ST03_ROOM_WORK *wp)
     }
 }
 
-void func_80104328(STAGE_ROOM *wp)
+void st03_event_1c_run(STAGE_ROOM *wp)
 {
-    D_801166A8[wp->routine_4](wp);
+    st03_event_1c_tbl[wp->routine_4](wp);
 }
 
-void func_80104364(ST03_ROOM_WORK *wp)
+void st03_event_1f_step_0(ST03_ROOM_WORK *wp)
 {
     ST03_ACTOR *obj;
     sint32 i;
@@ -231,7 +231,7 @@ void func_80104364(ST03_ROOM_WORK *wp)
     }
 }
 
-void func_801044A4(ST03_ROOM_WORK *wp)
+void st03_event_1f_step_1(ST03_ROOM_WORK *wp)
 {
     ST03_PL *pl;
 
@@ -308,7 +308,7 @@ void func_801044A4(ST03_ROOM_WORK *wp)
     }
 }
 
-void func_80104778(STAGE_ROOM_WORK *wp)
+void st03_event_1f_step_2(STAGE_ROOM_WORK *wp)
 {
     ST03_PL *pl;
 
@@ -343,9 +343,9 @@ void func_80104778(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_8010489C(STAGE_ROOM *wp)
+void st03_event_1f_run(STAGE_ROOM *wp)
 {
-    D_801166B4[wp->routine_4](wp);
+    st03_event_1f_tbl[wp->routine_4](wp);
 }
 
 void func_801048D8(void)
@@ -435,7 +435,7 @@ void st03_event_step_call_4b40(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80104B80(STAGE_ROOM_WORK *wp)
+void st03_event_60_run(STAGE_ROOM_WORK *wp)
 {
     switch (wp->routine_4)
     {
@@ -581,7 +581,7 @@ void st03_event_step_call_4fb4(STAGE_ROOM_WORK *wp)
 }
 
 // `child` also carries child_28 to Close_EM_WORK: reusing the local gives retail's registers.
-void func_80104FF4(STAGE_ROOM_WORK *wp)
+void st03_event_61_run(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 

@@ -61,12 +61,12 @@ sint32 func_80100BB4(void)
     return 0;
 }
 
-void func_80100BD4(STAGE_ROOM *wp)
+void st10_event_1d_run(STAGE_ROOM *wp)
 {
-    D_80110138[wp->routine_4](wp);
+    st10_event_1d_tbl[wp->routine_4](wp);
 }
 
-void func_80100C10(STAGE_ROOM *wp)
+void st10_event_1d_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
     pl = &STAGE_PL;

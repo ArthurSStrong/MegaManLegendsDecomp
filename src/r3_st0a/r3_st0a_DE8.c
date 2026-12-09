@@ -126,12 +126,12 @@ void func_80100EF0(STAGE_ROOM *wp)
     }
 }
 
-void func_80101178(STAGE_ROOM *wp)
+void st0a_event_15_run(STAGE_ROOM *wp)
 {
-    D_801154C0[wp->routine_4](wp);
+    st0a_event_15_tbl[wp->routine_4](wp);
 }
 
-void func_801011B4(STAGE_ROOM *wp)
+void st0a_event_15_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -192,7 +192,7 @@ void func_801011B4(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80101394(STAGE_ROOM *wp)
+void st0a_event_15_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -229,7 +229,7 @@ void func_80101394(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_801014B0(STAGE_ROOM *wp)
+void st0a_event_15_step_2(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {

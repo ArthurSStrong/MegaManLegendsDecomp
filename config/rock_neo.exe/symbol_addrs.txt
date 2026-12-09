@@ -1750,6 +1750,7 @@ cd_subcmd_tbl = 0x80087670;
 cd_cmd_tbl = 0x80087680;
 Cd_xa_track_tbl = 0x80088EF8;
 Cd_xa_file_tbl = 0x80088F9C;
+Event_scene_tbl = 0x80089024;
 Sce_light_tbl = 0x800891B4;
 Sce_stage_file_def_tbl = 0x80089248;
 Sce_stage_file_tbl = 0x800893BC;

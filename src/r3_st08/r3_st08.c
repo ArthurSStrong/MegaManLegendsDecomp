@@ -913,17 +913,17 @@ void func_801018CC(STAGE_ROOM *wp)
     Moji_num2_set(Scene_work.value_A);
 }
 
-void func_80101F84(STAGE_FX *wp)
+void st08_event_51_run(STAGE_FX *wp)
 {
     func_801018CC(wp);
 }
 
-void func_80101FA4(STAGE_ROOM *wp)
+void st08_event_55_run(STAGE_ROOM *wp)
 {
-    D_80113228[wp->routine_4](wp);
+    st08_event_55_tbl[wp->routine_4](wp);
 }
 
-void func_80101FE0(STAGE_ROOM *wp)
+void st08_event_55_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_EV *slot;
@@ -955,7 +955,7 @@ void func_80101FE0(STAGE_ROOM *wp)
     }
 }
 
-void func_801020C4(STAGE_ROOM *wp)
+void st08_event_55_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 != 0xFF)
     {
@@ -976,7 +976,7 @@ void func_801020C4(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80102158(STAGE_ROOM_WORK *wp)
+void st08_event_55_step_2(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 != 0xFF)
     {
@@ -990,7 +990,7 @@ void func_80102158(STAGE_ROOM_WORK *wp)
     Sce_script_update();
 }
 
-void func_801021D8(STAGE_ROOM *wp)
+void st08_event_55_step_3(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1052,7 +1052,7 @@ void func_80102328(STAGE_FX *wp)
     }
 }
 
-void func_801023A4(STAGE_ROOM *wp)
+void st08_event_57_step_0(STAGE_ROOM *wp)
 {
     if (Player_control_off(&Player_work))
     {
@@ -1076,7 +1076,7 @@ void func_801023A4(STAGE_ROOM *wp)
     }
 }
 
-void func_80102498(STAGE_ROOM *wp)
+void st08_event_57_step_1(STAGE_ROOM *wp)
 {
     STCOM_FIXED_VECTOR vec;
     STCOM_SVECTOR pos;
@@ -1271,7 +1271,7 @@ void func_80102498(STAGE_ROOM *wp)
     }
 }
 
-void func_80102A24(STAGE_ROOM *wp)
+void st08_event_57_step_2(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -1304,7 +1304,7 @@ void func_80102A24(STAGE_ROOM *wp)
     }
 }
 
-void func_80102B58(STAGE_ROOM *wp)
+void st08_event_57_run(STAGE_ROOM *wp)
 {
-    D_8011330C[wp->routine_4](wp);
+    st08_event_57_tbl[wp->routine_4](wp);
 }

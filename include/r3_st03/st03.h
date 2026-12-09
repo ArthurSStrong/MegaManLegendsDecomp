@@ -613,9 +613,9 @@ extern STAGE_SLOT_FUNC st03_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st03_w50_kind_tbl[];
 extern STAGE_ROOM_FUNC st03_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st03_room_script_tbl[];
-extern STAGE_ROOM2_FUNC D_80115370[];
-extern STAGE_ROOM2_FUNC D_801166A8[];
-extern STAGE_ROOM2_FUNC D_801166B4[];
+extern STAGE_ROOM2_FUNC st03_event_08_tbl[];
+extern STAGE_ROOM2_FUNC st03_event_1c_tbl[];
+extern STAGE_ROOM2_FUNC st03_event_1f_tbl[];
 extern STAGE_ACTOR_FUNC st03_em39_01_tbl[];
 extern STCOM_FIXED_VECTOR st03_stcom04_cam_target;
 extern STAGE_OBJ_FUNC st03_w50_38_tbl[];
@@ -709,7 +709,7 @@ extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
 extern ST03_CAM D_800BC730;
 extern uint8 D_8011CA88;
 extern ST03_KIND **Em_param_tbl;
-extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (func_80103EBC)
+extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (st03_event_1c_step_1)
 extern sint16 D_800C0F9A;
 extern uint8 D_8011CA90;
 extern STCOM_FIXED_VECTOR D_8011CA98;
@@ -760,10 +760,10 @@ void st03_room_objs_open_24_15f4(STAGE_ROOM *wp);
 void st03_room_objs_open_23_167c(STAGE_ROOM *wp);
 void st03_room_objs_open_24_16c0(STAGE_ROOM *wp);
 sint32 func_801018F8(void);
-void func_80101D18(STAGE_ROOM *wp);
+void st03_event_08_run(STAGE_ROOM *wp);
 void st03_shl15_close(STAGE_OBJ *wp);
-void func_80104328(STAGE_ROOM *wp);
-void func_8010489C(STAGE_ROOM *wp);
+void st03_event_1c_run(STAGE_ROOM *wp);
+void st03_event_1f_run(STAGE_ROOM *wp);
 void st03_bomber_hidden(uint8 *arg0);
 void func_8010B63C(ST03_ACTOR *wp);
 void st03_em24_01_close(STAGE_OBJ *wp);
@@ -844,7 +844,7 @@ void st03_bomber_spin(ST03_ACTOR *wp);
 // no prototype for it).
 typedef void (*ST03_DRAW3_FUNC)(void *wp, sint32 a1, sint32 a2);
 
-// Game_work's signed byte at +1 (2 once the cutscene's camera is ready: func_80101D54).
+// Game_work's signed byte at +1 (2 once the cutscene's camera is ready: st03_event_08_step_0).
 #define ST03_GAME_1 (((sint8 *)&Game_work)[1])
 
 // stcom36's first spawned object as an actor.
@@ -853,7 +853,7 @@ typedef void (*ST03_DRAW3_FUNC)(void *wp, sint32 a1, sint32 a2);
 void Camera_return_set(void);
 void Camera_move_set(STCOM_FIXED_VECTOR *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 
-// A timed sound of a cutscene: at frame time_0 (counting down), play se_2 (func_80102DBC).
+// A timed sound of a cutscene: at frame time_0 (counting down), play se_2 (st03_event_08_step_4).
 typedef struct
 {
     sint16 time_0;

@@ -578,7 +578,7 @@ void st1b_event_step_call_1c70(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80101CB0(STAGE_ROOM *wp)
+void st1b_event_48_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -806,7 +806,7 @@ void st1b_event_step_call_2294(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801022D4(STAGE_ROOM *wp)
+void st1b_event_49_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st0c.h"
 
-void func_8010012C(STAGE_ROOM *wp)
+void st0c_event_1e_run(STAGE_ROOM *wp)
 {
-    D_8010BE80[wp->routine_4](wp);
+    st0c_event_1e_tbl[wp->routine_4](wp);
 }
 
-void func_80100168(STAGE_ROOM *wp)
+void st0c_event_1e_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
     ST0C_VIEW *owner;
@@ -224,7 +224,7 @@ void func_80100168(STAGE_ROOM *wp)
     }
 }
 
-void func_801008FC(STAGE_ROOM *wp)
+void st0c_event_1e_step_1(STAGE_ROOM *wp)
 {
     if (!(Moji_flag & 0x8000000))
     {
@@ -260,7 +260,7 @@ void func_801008FC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80100A40(STAGE_ROOM *wp)
+void st0c_event_1e_step_2(STAGE_ROOM *wp)
 {
     ST0C_VIEW *obj;
     obj                       = D_801129A0;

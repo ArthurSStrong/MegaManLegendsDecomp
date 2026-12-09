@@ -720,7 +720,7 @@ list at `Solid_mover_ptr` when `routine_0 & 3`, and clears `+0x7C`).
 `tgt_BC` (tested as two words, Capcom's `*(uint32 *)&v.vx` idiom).
 
 `code_800680BC.c` (event steps): `D_8009039C` is an event table of 8-byte entries (`u8`, `u8`, `s16` frame,
-step function), installed as `Scene_work+0xA4` by `event_scene_init` (from `Event_scene_main`, a `D_80089024`
+step function), installed as `Scene_work+0xA4` by `event_scene_init` (from `Event_scene_main`, a `Event_scene_tbl`
 scene routine called with `&Scene_work`). `Sce_event_update` advances it when `Scene_work.timer_10` reaches the
 entry's frame and resets the timer. Entry bytes 0 and 1 are copied to `Scene_work.ev_08`/`ev_09`;
 `timer_18` restarts when `ev_08` changes and `timer_1C` when either changes. `Sce_event_set(table, arg)`

@@ -97,7 +97,7 @@ void Sce_update(void)
     {
         if (wp->routine_1 != 0xFF)
         {
-            D_80089024[wp->routine_1](wp);
+            Event_scene_tbl[wp->routine_1](wp);
         }
         if (wp->routine_0 == 0)
         {

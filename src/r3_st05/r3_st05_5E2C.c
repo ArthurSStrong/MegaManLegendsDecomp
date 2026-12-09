@@ -81,7 +81,7 @@ void func_80106098(void)
     rec->active_0 = 0;
 }
 
-void func_801060D4(STAGE_ROOM *wp)
+void st05_event_50_run(STAGE_ROOM *wp)
 {
     STAGE_CAM *cam;
     sint32 angle;
@@ -210,7 +210,7 @@ void st05_event_step_call_6524(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80106564(STAGE_ROOM *wp)
+void st05_event_52_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -334,7 +334,7 @@ void st05_event_step_call_68f4(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80106934(STAGE_ROOM *wp)
+void st05_event_58_run(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 

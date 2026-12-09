@@ -1117,12 +1117,12 @@ next:
     Close_EVE_WORK(wp);
 }
 
-void func_80116AC8(STAGE_ROOM *wp)
+void st17_event_34_run(STAGE_ROOM *wp)
 {
-    D_80121230[wp->routine_4](wp);
+    st17_event_34_tbl[wp->routine_4](wp);
 }
 
-void func_80116B04(STAGE_ROOM *wp)
+void st17_event_34_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1200,7 +1200,7 @@ void func_80116B04(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80116D94(STAGE_ROOM *wp)
+void st17_event_34_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -1222,7 +1222,7 @@ void func_80116D94(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80116E28(STAGE_ROOM *wp)
+void st17_event_34_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1652,12 +1652,12 @@ void func_80117BEC(sint8 index, sint8 model)
     Map_layer_tbl[model].value_22     = D_801219C8[index].z;
 }
 
-void func_80117CB0(STAGE_ROOM *wp)
+void st17_event_35_run(STAGE_ROOM *wp)
 {
-    D_80121A38[wp->routine_4](wp);
+    st17_event_35_tbl[wp->routine_4](wp);
 }
 
-void func_80117CEC(STAGE_ROOM *wp)
+void st17_event_35_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -1717,7 +1717,7 @@ void func_80117CEC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80117EFC(STAGE_ROOM *wp)
+void st17_event_35_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -1780,7 +1780,7 @@ void func_80117EFC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_801180B4(STAGE_ROOM *wp)
+void st17_event_35_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -2172,12 +2172,12 @@ void func_80118BB4(ST17_PL_FACE *pl)
     pl->eyes_169                 = face->shape_B;
 }
 
-void func_80118C94(STAGE_ROOM *wp)
+void st17_event_36_run(STAGE_ROOM *wp)
 {
-    D_80121FDC[wp->routine_4](wp);
+    st17_event_36_tbl[wp->routine_4](wp);
 }
 
-void func_80118CD0(STAGE_ROOM *wp)
+void st17_event_36_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -2241,7 +2241,7 @@ void func_80118CD0(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80118EC0(STAGE_ROOM *wp)
+void st17_event_36_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -2297,7 +2297,7 @@ void func_80118EC0(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80119068(STAGE_ROOM *wp)
+void st17_event_36_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 

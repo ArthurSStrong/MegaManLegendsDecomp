@@ -141,12 +141,12 @@ void st0b_room_list_open(STAGE_ROOM *wp)
     }
 }
 
-void func_80100808(STAGE_ROOM *wp)
+void st0b_event_21_run(STAGE_ROOM *wp)
 {
-    D_801198A0[wp->routine_4](wp);
+    st0b_event_21_tbl[wp->routine_4](wp);
 }
 
-void func_80100844(STAGE_ROOM *wp)
+void st0b_event_21_step_0(STAGE_ROOM *wp)
 {
     ST0B_PL *pl;
     STAGE_OBJ *child;
@@ -216,7 +216,7 @@ void func_80100844(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80100A64(STAGE_ROOM_WORK *wp)
+void st0b_event_21_step_1(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -238,7 +238,7 @@ void func_80100A64(STAGE_ROOM_WORK *wp)
     Sce_script_update();
 }
 
-void func_80100AF8(STAGE_ROOM *wp)
+void st0b_event_21_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -512,12 +512,12 @@ void st0b_screen_tile_draw_1110(uint8 r, uint8 g, uint8 b, uint16 abr)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_80101234(STAGE_ROOM *wp)
+void st0b_event_23_run(STAGE_ROOM *wp)
 {
-    D_80119D08[wp->routine_4](wp);
+    st0b_event_23_tbl[wp->routine_4](wp);
 }
 
-void func_80101270(STAGE_ROOM *wp)
+void st0b_event_23_step_0(STAGE_ROOM *wp)
 {
     ST0B_PL *pl;
 
@@ -589,7 +589,7 @@ void func_80101270(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80101480(STAGE_ROOM_WORK *wp)
+void st0b_event_23_step_1(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -612,7 +612,7 @@ void func_80101480(STAGE_ROOM_WORK *wp)
 }
 
 // registers: retail keeps the constant 2 of the camera stores in a0 (the call's first argument) and loads &Player_work into a1 before them
-void func_80101524(STAGE_ROOM_WORK *wp)
+void st0b_event_23_step_2(STAGE_ROOM_WORK *wp)
 {
     if (Fade_busy == 0)
     {
@@ -1034,12 +1034,12 @@ void func_80101FB4(STAGE_ROOM *wp)
     }
 }
 
-void func_80102234(STAGE_ROOM *wp)
+void st0b_event_26_run(STAGE_ROOM *wp)
 {
-    D_8011A2E8[wp->routine_4](wp);
+    st0b_event_26_tbl[wp->routine_4](wp);
 }
 
-void func_80102270(STAGE_ROOM *wp)
+void st0b_event_26_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_OBJ *obj;
@@ -1091,7 +1091,7 @@ void func_80102270(STAGE_ROOM *wp)
     }
 }
 
-void func_80102430(STAGE_ROOM_WORK *wp)
+void st0b_event_26_step_1(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 != 0xFF)
     {
@@ -1113,7 +1113,7 @@ void func_80102430(STAGE_ROOM_WORK *wp)
     Sce_script_update();
 }
 
-void func_801024DC(STAGE_ROOM_WORK *wp)
+void st0b_event_26_step_2(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_8 != 0xFF)
     {
@@ -1127,7 +1127,7 @@ void func_801024DC(STAGE_ROOM_WORK *wp)
     Sce_script_update();
 }
 
-void func_8010255C(STAGE_ROOM_WORK *wp)
+void st0b_event_26_step_3(STAGE_ROOM_WORK *wp)
 {
     switch (wp->routine_5)
     {

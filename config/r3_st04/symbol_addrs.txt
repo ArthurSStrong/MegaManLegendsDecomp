@@ -321,3 +321,7 @@ st04_em13_02_move_weight_tbl = 0x8010CA9C;
 st04_eve16_area_check = 0x8010A484; // type:func
 st04_eve16_area_max = 0x80111D40;
 st04_eve16_area_min = 0x80111D48;
+st04_event_09_run = 0x80101B44; // type:func
+st04_event_09_tbl = 0x8010AFC0;
+st04_event_09_step_0 = 0x80101B80; // type:func
+st04_event_09_step_1 = 0x80101C1C; // type:func

@@ -157,7 +157,7 @@ extern STAGE_SLOT_FUNC st04_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st04_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st04_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st04_w50_kind_tbl[];
-extern STAGE_ROOM2_FUNC D_8010AFC0[];
+extern STAGE_ROOM2_FUNC st04_event_09_tbl[];
 void func_80104B6C(STAGE_WORK *wp);
 void func_80104E08(STAGE_FX *wp);
 void st04_talker_move(STAGE_WORK *wp);
@@ -166,7 +166,7 @@ void st04_em13_02_close(STAGE_FX *wp);
 void st04_eve15_move(STAGE_WORK *wp);
 void st04_eve16_move(STAGE_WORK *wp);
 void st04_slot_tbl_set(void);
-void func_80101B44(STAGE_ROOM *wp);
+void st04_event_09_run(STAGE_ROOM *wp);
 
 void st04_eve15_init(STAGE_OBJ *wp);
 
@@ -224,7 +224,7 @@ STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_room_script(void);
 
 STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
-void func_80101B80(STAGE_ROOM *wp);
+void st04_event_09_step_0(STAGE_ROOM *wp);
 
 void st04_room_objs_open_b(STAGE_ROOM *wp);
 

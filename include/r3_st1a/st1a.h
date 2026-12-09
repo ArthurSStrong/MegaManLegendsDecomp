@@ -492,17 +492,17 @@ void st1a_spark_shot_end(STAGE_OBJ *wp);
 
 void func_8012788C(STAGE_OBJ *wp);
 
-extern STAGE_ROOM2_FUNC D_8012E94C[];
-void func_80100DC0(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st1a_event_43_tbl[];
+void st1a_event_43_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_8012FED8[];
-void func_801039A0(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st1a_event_44_tbl[];
+void st1a_event_44_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_80130508[];
-void func_80105200(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st1a_event_45_tbl[];
+void st1a_event_45_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_80130514[];
-void func_8010523C(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st1a_event_46_tbl[];
+void st1a_event_46_run(STAGE_ROOM *wp);
 
 void func_80112494(STAGE_OBJ *wp);
 
@@ -3954,7 +3954,7 @@ typedef struct
     STCOM_SVECTOR joints_180[14]; // 180
 } ST1A_JOINTS_OBJ;
 
-// STAGE_ROOM with the object func_80104EC8 keeps at +0xA0 (from func_8011F27C).
+// STAGE_ROOM with the object st1a_event_45_step_2 keeps at +0xA0 (from func_8011F27C).
 typedef struct
 {
     uint8 flags_0;          // 00

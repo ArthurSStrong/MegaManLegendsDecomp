@@ -56,12 +56,12 @@ void func_80100DB8(void)
 {
 }
 
-void func_80100DC0(STAGE_ROOM *wp)
+void st1a_event_43_run(STAGE_ROOM *wp)
 {
-    D_8012E94C[wp->routine_4](wp);
+    st1a_event_43_tbl[wp->routine_4](wp);
 }
 
-void func_80100DFC(STAGE_ROOM *wp)
+void st1a_event_43_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -113,7 +113,7 @@ void func_80100DFC(STAGE_ROOM *wp)
     }
 }
 
-void func_80100FC4(STAGE_ROOM *wp)
+void st1a_event_43_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -151,7 +151,7 @@ void func_80100FC4(STAGE_ROOM *wp)
 }
 
 // Stores match; retail loads the shared constant 0x800 (and case 1's 1) earlier than GCC, which puts each right before its first use.
-void func_801010E8(STAGE_ROOM *wp)
+void st1a_event_43_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1428,7 +1428,7 @@ void func_801033FC(STAGE_ROOM *wp)
     }
 }
 
-void func_80103448(STAGE_ROOM *wp)
+void st1a_event_44_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1467,7 +1467,7 @@ void func_80103448(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_8010358C(STAGE_ROOM *wp)
+void st1a_event_44_step_1(STAGE_ROOM *wp)
 {
     sint32 flags;
 
@@ -1516,7 +1516,7 @@ void func_8010358C(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_801036F4(STAGE_ROOM *wp)
+void st1a_event_44_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -1600,9 +1600,9 @@ void func_801036F4(STAGE_ROOM *wp)
     }
 }
 
-void func_801039A0(STAGE_ROOM *wp)
+void st1a_event_44_run(STAGE_ROOM *wp)
 {
-    D_8012FED8[wp->routine_4](wp);
+    st1a_event_44_tbl[wp->routine_4](wp);
 }
 
 void func_801039DC(sint32 index)
@@ -2140,7 +2140,7 @@ void func_80104A80(STAGE_ROOM *wp)
     STAGE_CELL_TBL[Scr_cell_get(&pos)].pos.x -= 3;
 }
 
-void func_80104BAC(STAGE_ROOM *wp)
+void st1a_event_45_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -2178,7 +2178,7 @@ void func_80104BAC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80104CE8(STAGE_ROOM *wp)
+void st1a_event_45_step_1(STAGE_ROOM *wp)
 {
     sint32 flags;
 
@@ -2240,7 +2240,7 @@ void func_80104CE8(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80104EC8(ST1A_ROOM_A0 *wp)
+void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
 {
     STCOM_PL_WORK *pl;
     STCOM_SVECTOR pos;
@@ -2331,17 +2331,17 @@ void func_80104EC8(ST1A_ROOM_A0 *wp)
     }
 }
 
-void func_80105200(STAGE_ROOM *wp)
+void st1a_event_45_run(STAGE_ROOM *wp)
 {
-    D_80130508[wp->routine_4](wp);
+    st1a_event_45_tbl[wp->routine_4](wp);
 }
 
-void func_8010523C(STAGE_ROOM *wp)
+void st1a_event_46_run(STAGE_ROOM *wp)
 {
-    D_80130514[wp->routine_4](wp);
+    st1a_event_46_tbl[wp->routine_4](wp);
 }
 
-void func_80105278(STAGE_ROOM *wp)
+void st1a_event_46_step_0(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -2417,7 +2417,7 @@ void func_80105278(STAGE_ROOM *wp)
     }
 }
 
-void func_80105488(STAGE_ROOM *wp)
+void st1a_event_46_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -2451,7 +2451,7 @@ void func_80105488(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80105598(STAGE_ROOM *wp)
+void st1a_event_46_step_2(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {

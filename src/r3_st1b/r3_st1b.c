@@ -17,7 +17,7 @@ void st1b_event_step_call_22c(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_8010026C(STAGE_ROOM *wp)
+void st1b_event_54_run(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -48,7 +48,7 @@ void func_8010026C(STAGE_ROOM *wp)
     }
 }
 
-void func_80100378(STAGE_ROOM *wp)
+void st1b_event_56_step_0(STAGE_ROOM *wp)
 {
     if (Player_control_off(&Player_work) != 0)
     {
@@ -78,7 +78,7 @@ void func_80100378(STAGE_ROOM *wp)
     }
 }
 
-void func_801004B4(STAGE_ROOM *wp)
+void st1b_event_56_step_1(STAGE_ROOM *wp)
 {
     ST1B_CAM *cam;
     ST1B_ENTRY *req;
@@ -171,16 +171,16 @@ void func_801004B4(STAGE_ROOM *wp)
     }
 }
 
-void func_80100724(sint8 *arg0)
+void st1b_event_56_step_2(sint8 *arg0)
 {
     Player_control_on((STCOM_PL_WORK *)&Player_work);
     Cd_subcmd(0, 1, 0);
     *arg0 = 0;
 }
 
-void func_8010076C(STAGE_ROOM *wp)
+void st1b_event_56_run(STAGE_ROOM *wp)
 {
-    D_8010C574[wp->routine_4](wp);
+    st1b_event_56_tbl[wp->routine_4](wp);
 }
 
 void st1b_slot_tbl_set(void)

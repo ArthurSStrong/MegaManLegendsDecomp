@@ -867,12 +867,12 @@ sint32 func_80101B24(void)
     return 0;
 }
 
-void func_80101B44(STAGE_ROOM *wp)
+void st04_event_09_run(STAGE_ROOM *wp)
 {
-    D_8010AFC0[wp->routine_4](wp);
+    st04_event_09_tbl[wp->routine_4](wp);
 }
 
-void func_80101B80(STAGE_ROOM *wp)
+void st04_event_09_step_0(STAGE_ROOM *wp)
 {
     if (wp->routine_6 == 0)
     {
@@ -888,7 +888,7 @@ void func_80101B80(STAGE_ROOM *wp)
     }
 }
 
-void func_80101C1C(STAGE_ROOM *wp)
+void st04_event_09_step_1(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 

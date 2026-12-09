@@ -470,7 +470,7 @@ void func_8011A2F4(void)
 {
 }
 
-void func_8011A2FC(STAGE_ROOM *wp)
+void st17_event_37_step_0(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -512,7 +512,7 @@ void func_8011A2FC(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_8011A44C(STAGE_ROOM *wp)
+void st17_event_37_step_1(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -548,7 +548,7 @@ void func_8011A44C(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_8011A574(STAGE_ROOM *wp)
+void st17_event_37_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -592,7 +592,7 @@ void func_8011A574(STAGE_ROOM *wp)
     }
 }
 
-void func_8011A710(STAGE_ROOM *wp)
+void st17_event_37_run(STAGE_ROOM *wp)
 {
-    D_80122A7C[wp->routine_4](wp);
+    st17_event_37_tbl[wp->routine_4](wp);
 }

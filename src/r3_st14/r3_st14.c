@@ -168,12 +168,12 @@ sint32 func_801006DC(ST14_BOX *box)
     return 0;
 }
 
-void func_80100748(STAGE_ROOM *wp)
+void st14_event_25_run(STAGE_ROOM *wp)
 {
-    D_80115088[wp->routine_4](wp);
+    st14_event_25_tbl[wp->routine_4](wp);
 }
 
-void func_80100784(STAGE_ROOM *wp)
+void st14_event_25_step_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -238,7 +238,7 @@ void func_80100784(STAGE_ROOM *wp)
     }
 }
 
-void func_8010098C(STAGE_ROOM *wp)
+void st14_event_25_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -271,7 +271,7 @@ void func_8010098C(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-void func_80100A54(STAGE_ROOM *wp)
+void st14_event_25_step_2(STAGE_ROOM *wp)
 {
     if (Fade_busy == 0)
     {
@@ -360,12 +360,12 @@ void func_80100C9C(STAGE_ROOM *wp)
     }
 }
 
-void func_80100CC4(STAGE_ROOM *wp)
+void st14_event_28_run(STAGE_ROOM *wp)
 {
-    D_80115244[wp->routine_4](wp);
+    st14_event_28_tbl[wp->routine_4](wp);
 }
 
-void func_80100D00(STAGE_ROOM *wp)
+void st14_event_28_step_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_5)
     {
@@ -435,7 +435,7 @@ void func_80100D00(STAGE_ROOM *wp)
 #ifdef NON_MATCHING
 // Only the table call differs: retail sets a0 from s0 in the jalr delay slot (as in r3_st17's
 // func_80116D94).
-void func_80100EF0(STAGE_ROOM *wp)
+void st14_event_28_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF || (wp->tbl_A4[1](wp), Sce_skip_check() != 0) ||
         wp->reserved09[1] == 1)
@@ -447,7 +447,7 @@ void func_80100EF0(STAGE_ROOM *wp)
     Sce_script_update();
 }
 #else
-void func_80100EF0(STAGE_ROOM *wp)
+void st14_event_28_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF)
     {
@@ -468,7 +468,7 @@ void func_80100EF0(STAGE_ROOM *wp)
 }
 #endif
 
-void func_80100F7C(STAGE_ROOM *wp)
+void st14_event_28_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
 

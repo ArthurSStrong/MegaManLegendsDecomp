@@ -821,12 +821,12 @@ void func_80101B70(void)
     }
 }
 
-void func_80101D18(STAGE_ROOM *wp)
+void st03_event_08_run(STAGE_ROOM *wp)
 {
-    D_80115370[wp->routine_4](wp);
+    st03_event_08_tbl[wp->routine_4](wp);
 }
 
-void func_80101D54(STAGE_ROOM_WORK *wp)
+void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
 {
     ST03_PL *pl;
     ST03_ACTOR *obj;
@@ -989,7 +989,7 @@ void func_80101D54(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80102224(STAGE_ROOM_WORK *wp)
+void st03_event_08_step_1(STAGE_ROOM_WORK *wp)
 {
     ST03_PL *pl;
     sint32 turn;
@@ -1358,7 +1358,7 @@ void func_8010263C(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80102DBC(STAGE_ROOM_WORK *wp)
+void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
 {
     STCOM_FIXED_VECTOR vec;
     STCOM_SVECTOR pos;
@@ -1615,7 +1615,7 @@ void func_80102DBC(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80103578(STAGE_ROOM_WORK *wp)
+void st03_event_08_step_3(STAGE_ROOM_WORK *wp)
 {
     ST03_PL *pl;
     ST03_ACTOR *spawned;

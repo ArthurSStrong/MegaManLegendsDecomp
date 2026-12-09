@@ -175,7 +175,7 @@ void Work_stage_close(void);
 void Cd_read_comb(sint32 arg);
 extern SCENE_SLOT *D_800ACD40[];
 extern SCENE_FUNC D_80088FA8[];
-extern SCENE_WORK_FUNC D_80089024[];
+extern SCENE_WORK_FUNC Event_scene_tbl[]; // by scene number: the overlays' stNN_event_SS_run
 extern sint8 D_800C356C;
 extern uint8 D_800C356E;
 extern uint8 D_800C356F;

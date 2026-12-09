@@ -66,8 +66,8 @@ extern STAGE_SLOT_FUNC st08_shl_kind_tbl[];
 extern STAGE_SLOT_FUNC st08_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st08_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st08_w50_kind_tbl[];
-extern STAGE_ROOM2_FUNC D_80113228[];
-extern STAGE_ROOM2_FUNC D_8011330C[];
+extern STAGE_ROOM2_FUNC st08_event_55_tbl[];
+extern STAGE_ROOM2_FUNC st08_event_57_tbl[];
 extern STAGE_FX_FUNC st08_w50_1f_variant_tbl[];
 extern STAGE_FUNC st08_w50_33_tbl[];
 void st08_eve0f_move(STAGE_WORK *wp);
@@ -80,9 +80,9 @@ void st08_em4a_01_close(STAGE_FX *wp);
 void st08_em4a_01_move(STAGE_OBJ *wp);
 void st08_shl2f_close(STAGE_FX *wp);
 void st08_slot_tbl_set(void);
-void func_80101F84(STAGE_FX *wp);
-void func_80101FA4(STAGE_ROOM *wp);
-void func_80102B58(STAGE_ROOM *wp);
+void st08_event_51_run(STAGE_FX *wp);
+void st08_event_55_run(STAGE_ROOM *wp);
+void st08_event_57_run(STAGE_ROOM *wp);
 void st08_w50_1f_move(STAGE_FX *wp);
 void st08_w50_33_move(STAGE_WORK *wp);
 
@@ -159,7 +159,7 @@ void st08_room_reset(void);
 void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 sint16 Scr_height_check(void *wp);
-void func_80102158(STAGE_ROOM_WORK *wp);
+void st08_event_55_step_2(STAGE_ROOM_WORK *wp);
 
 void func_80100690(STAGE_ROOM_WORK *wp);
 

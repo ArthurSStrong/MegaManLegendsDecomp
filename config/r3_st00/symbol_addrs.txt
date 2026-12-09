@@ -558,3 +558,6 @@ st00_w50_03_variant_5_1_tbl = 0x8011CA68;
 st00_w50_03_variant_5_1_1 = 0x80113544; // type:func
 st00_w50_03_variant_7 = 0x80113BF0; // type:func
 st00_w50_03_variant_8 = 0x801137A4; // type:func
+st00_event_01_run = 0x801010C4; // type:func
+st00_event_02_run = 0x8010194C; // type:func
+st00_event_03_run = 0x80102058; // type:func

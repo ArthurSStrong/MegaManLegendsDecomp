@@ -395,7 +395,7 @@ void func_8010772C(STAGE_OBJ *wp);
 extern STAGE_OBJ *D_8012BEC8[];
 extern sint32 D_8012BECC;
 // D_800BC7F0 written as an array (the same symbol): an array store keeps its place among struct
-// stores (func_8010130C). The native port's compiler assumes two declarations never overlap.
+// stores (st06_event_0b_init). The native port's compiler assumes two declarations never overlap.
 #ifdef PORT
 #define D_800BC7F0_A (&D_800BC7F0)
 #else
@@ -405,17 +405,17 @@ void func_80101294(void);
 
 void func_80114AFC(STAGE_OBJ *wp);
 
-extern STAGE_ROOM2_FUNC D_801231D4[];
-void func_80102430(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st06_event_0f_tbl[];
+void st06_event_0f_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_80123490[];
-void func_80102A34(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st06_event_10_tbl[];
+void st06_event_10_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_801239E8[];
-void func_80103710(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st06_event_12_tbl[];
+void st06_event_12_run(STAGE_ROOM *wp);
 
-extern STAGE_ROOM2_FUNC D_801245F0[];
-void func_801074F0(STAGE_ROOM *wp);
+extern STAGE_ROOM2_FUNC st06_event_1b_tbl[];
+void st06_event_1b_run(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st06_em05_05_variant_0_tbl[];
 void st06_em05_05_variant_0(STAGE_OBJ *wp);
@@ -477,9 +477,9 @@ void st06_shl10_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st06_shl16_tbl[];
 void st06_shl16_move(STAGE_OBJ *wp);
 
-void func_8010130C(STAGE_ROOM *wp);
-void func_80101470(STAGE_ROOM *wp);
-void func_801012CC(STAGE_ROOM *wp);
+void st06_event_0b_init(STAGE_ROOM *wp);
+void st06_event_0b_main(STAGE_ROOM *wp);
+void st06_event_0b_run(STAGE_ROOM *wp);
 
 void func_80103240(STAGE_ROOM *wp);
 
@@ -523,7 +523,7 @@ void st06_em26_04_talk(STAGE_OBJ *wp);
 
 void func_80106A44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
-void func_80102CE8(sint8 *arg0);
+void st06_event_10_step_3(sint8 *arg0);
 
 void st06_em2f_walk_in(STAGE_OBJ *wp);
 
@@ -631,7 +631,7 @@ extern STAGE_ROOM2_FUNC D_80123240[];
 extern uint8 D_80123250[];
 extern STAGE_ROOM2_FUNC D_80123468[];
 extern uint8 D_801234AC[];
-// Per room variant (func_80102B3C): the room data, its script table and the file to load.
+// Per room variant (st06_event_10_step_1): the room data, its script table and the file to load.
 extern uint8 *D_801238CC[];
 extern STAGE_ROOM2_FUNC *D_801238E0[];
 extern uint32 D_801238F4[];
@@ -809,12 +809,12 @@ void func_8010752C(ST06_OBJ *wp);
 void func_801010E4(ST06_SPAWN *rec);
 void func_80100928(ST06_OBJ *wp);
 
-void func_80102C5C(ST06_OBJ *wp);
+void st06_event_10_step_2(ST06_OBJ *wp);
 
 extern ST06_OBJ_FUNC st06_em2f_tbl[];
 void st06_em2f_move(ST06_OBJ *wp);
 
-void func_80103998(ST06_OBJ *wp);
+void st06_event_12_step_2(ST06_OBJ *wp);
 
 extern sint16 *D_801257A4[];
 extern sint16 *D_80125810[];
@@ -1553,7 +1553,7 @@ extern ST06_BOAT_FUNC st06_boat_tbl[];
 
 extern STAGE_OBJ_FUNC st06_em14_02_variant_tbl[];
 
-extern STAGE_ROOM_FUNC D_801228A8[];
+extern STAGE_ROOM_FUNC st06_event_0d_tbl[];
 
 void st06_em26_04_variant_1_init(ST06_ACTOR *wp);
 

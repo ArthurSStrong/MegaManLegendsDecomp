@@ -90,7 +90,7 @@ typedef struct
     sint8 index_D;  // D
 } ST07_FACE;
 
-extern STAGE_ROOM2_FUNC D_80105B80[]; // routine_4 handlers (func_80100330)
+extern STAGE_ROOM2_FUNC st07_event_0a_tbl[]; // routine_4 handlers (st07_event_0a_run)
 extern STAGE_SCRIPT_ENTRY D_80105BA0[];
 extern STAGE_SCRIPT_ENTRY D_80105C18[];
 extern STAGE_SCRIPT_ENTRY D_80105C7C[];
@@ -147,7 +147,7 @@ void func_80101BB8(STAGE_ROOM *wp);
 void func_80101BE0(STAGE_ROOM *wp);
 void func_80101C08(STAGE_ROOM *wp);
 void func_80100834(STAGE_ROOM *wp);
-void func_80100330(STAGE_ROOM *wp);
+void st07_event_0a_run(STAGE_ROOM *wp);
 void st07_em0b_0a_move(STAGE_OBJ *wp);
 void func_80101A54(STAGE_ROOM *wp);
 void func_8010117C(STAGE_ROOM *wp);
@@ -194,7 +194,7 @@ void st07_em00_04_action_4(STAGE_OBJ *wp);
 void st07_em00_04_action_10(STAGE_OBJ *wp);
 void st07_em0b_0a_run(STAGE_OBJ *wp);
 void st07_puff_emitter_1(STAGE_OBJ *wp);
-void func_801006D8(STAGE_ROOM *wp);
+void st07_event_0a_step_2(STAGE_ROOM *wp);
 void st07_em28_0a_move(STAGE_OBJ *wp);
 void st07_em2b_0a_move(STAGE_OBJ *wp);
 void st07_puff_rise_0(STAGE_FX *wp);
@@ -203,7 +203,7 @@ void st07_w5a4_0b_16_lips_update(STAGE_OBJ *wp);
 void func_80101C30(STAGE_ROOM *wp);
 void func_80100D9C(STAGE_ROOM *wp);
 void func_801016DC(STAGE_ROOM *wp);
-void func_80100598(STAGE_ROOM *wp);
+void st07_event_0a_step_1(STAGE_ROOM *wp);
 void st07_w5a4_09_16_lips_cue(STAGE_OBJ *wp);
 void st07_w5a4_0b_16_lips_cue(STAGE_OBJ *wp);
 void func_801009B8(STAGE_ROOM *wp);
@@ -212,9 +212,9 @@ void func_801018CC(STAGE_ROOM *wp);
 void st07_smoke_puff_main(STAGE_FX *wp);
 void st07_w5a4_0b_0a_move(STAGE_OBJ *wp);
 void func_80100F8C(STAGE_ROOM *wp);
-void func_8010036C(STAGE_ROOM *wp);
-void func_80101E20(STAGE_ROOM *wp);
-void func_80101430(STAGE_ROOM *wp);
+void st07_event_0a_step_0(STAGE_ROOM *wp);
+void st07_event_24_run(STAGE_ROOM *wp);
+void st07_event_16_run(STAGE_ROOM *wp);
 
 extern sint32 D_80108C0C;
 extern uint8 D_800BBB38;
@@ -228,7 +228,8 @@ extern sint16 D_800BBBC8;
 extern sint8 D_800BBBE0;
 extern sint16 D_800BBC00;
 
-// A room model's starting flags and position (func_8010036C copies eight into Map_layer_tbl).
+// A room model's starting flags and position (st07_event_0a_step_0 copies eight into
+// Map_layer_tbl).
 typedef struct
 {
     uint8 flags_0;       // 0

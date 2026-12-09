@@ -357,7 +357,7 @@ typedef struct
 
 typedef void (*ST1B_TALKER_FUNC)(ST1B_TALKER *wp);
 
-extern STAGE_ROOM2_FUNC D_8010C574[];
+extern STAGE_ROOM2_FUNC st1b_event_56_tbl[];
 extern STAGE_SLOT_FUNC *st1b_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st1b_w5a4_kind_tbl[];
 extern STAGE_SLOT_FUNC st1b_shl_kind_tbl[];
@@ -452,7 +452,7 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
 
-void func_8010076C(STAGE_ROOM *wp);
+void st1b_event_56_run(STAGE_ROOM *wp);
 void st1b_slot_tbl_set(void);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
@@ -511,7 +511,7 @@ void func_801017B0(STAGE_ROOM *wp);
 void func_801018E8(STAGE_ROOM *wp);
 void func_80101AF8(STAGE_ROOM *wp);
 void func_801018AC(STAGE_ROOM *wp);
-void func_80100724(sint8 *arg0);
+void st1b_event_56_step_2(sint8 *arg0);
 void func_80102148(STAGE_ROOM *wp);
 void st1b_actor_anim_1d(STAGE_OBJ *wp);
 void st1b_actor_anim_1b(STAGE_OBJ *wp);

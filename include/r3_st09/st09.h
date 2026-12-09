@@ -548,7 +548,7 @@ extern STAGE_SLOT_FUNC st09_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st09_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st09_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st09_room_script_tbl[];
-extern STAGE_ROOM2_FUNC D_8011DD64[];
+extern STAGE_ROOM2_FUNC st09_event_17_tbl[];
 extern STAGE_OBJ_FUNC D_8011E3AC[];
 extern STAGE_OBJ_FUNC st09_eve02_tbl[];
 extern STAGE_FX_FUNC st09_crate_tbl[];
@@ -661,7 +661,7 @@ extern uint8 D_80164007[];
 extern void *D_80164008[];
 
 void func_8010071C(void);
-void func_8010074C(STAGE_ROOM *wp);
+void st09_event_17_run(STAGE_ROOM *wp);
 void st09_stcom36_script_run(void);
 void st09_puncher_arm_close(STAGE_OBJ *wp);
 void st09_shl0b_close(STAGE_OBJ *wp);
@@ -842,7 +842,7 @@ extern ST09_SPAWN D_8011DD68[];
 
 void func_80100670(STAGE_ROOM *wp);
 void func_80100B20(sint8 skip);
-void func_80100788(STAGE_ROOM_WORK *wp);
+void st09_event_17_step_0(STAGE_ROOM_WORK *wp);
 void st09_room_reset(void);
 void func_80100BF0(void);
 void Sce_script_timer_clear(void);

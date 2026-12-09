@@ -480,3 +480,6 @@ st09_puncher_arm_box = 0x8011E2F8;
 st09_em13_01_area = 0x8011DF64;
 st09_eve02_pos_tbl = 0x8011E3C8;
 st09_em04_move_weight_tbl = 0x8011DF08;
+st09_event_17_run = 0x8010074C; // type:func
+st09_event_17_tbl = 0x8011DD64;
+st09_event_17_step_0 = 0x80100788; // type:func

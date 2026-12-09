@@ -188,7 +188,8 @@ struct ST0C_WHEEL
     uint8 reserved44[0xC];     // 44
 };
 
-// An object to place (func_80100168's tables): ROCK_NEO's spawn entry, copied field by field.
+// An object to place (st0c_event_1e_step_0's tables): ROCK_NEO's spawn entry, copied field by
+// field.
 typedef struct
 {
     uint8 flags_0;    // 00
@@ -411,7 +412,7 @@ typedef struct
 // Player_work's signed bytes past STCOM_PL_WORK's fields.
 #define ST0C_PL_SBYTE(offset) (*((sint8 *)&Player_work + (offset)))
 
-extern STAGE_ROOM2_FUNC D_8010BE80[];
+extern STAGE_ROOM2_FUNC st0c_event_1e_tbl[];
 extern STAGE_SLOT_FUNC *st0c_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st0c_w5a4_kind_tbl[];
 extern STAGE_SLOT_FUNC st0c_shl_kind_tbl[];
@@ -461,7 +462,7 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
 
-void func_8010012C(STAGE_ROOM *wp);
+void st0c_event_1e_run(STAGE_ROOM *wp);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
 void st0c_room_reset(void);
