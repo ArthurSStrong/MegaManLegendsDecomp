@@ -29,7 +29,7 @@ void st15_em00_init(STAGE_WORK *wp);
 void st15_em00_main(STAGE_WORK *wp);
 void st15_em5f_init(STAGE_WORK *wp);
 void st15_em5f_main(STAGE_WORK *wp);
-extern uint8 D_801027B8[];
+extern uint8 st15_event_camera[];
 extern STAGE_SCRIPT_ENTRY st15_event_slot_tbl[];
 extern STAGE_ROOM_FUNC st15_event_script[];
 extern STAGE_FUNC st15_em00_pose_tbl[];

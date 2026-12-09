@@ -564,7 +564,7 @@ extern uint8 st13_exit_lock_tbl[][8];
 extern STAGE_SCRIPT_ENTRY D_8011738C[];
 extern uint8 D_80118D48;
 extern uint8 D_80118D4C;
-extern uint8 D_8011862C[];
+extern uint8 st13_event_camera[];
 extern STAGE_ROOM2_FUNC st13_event_script[];
 extern ST13_REC10 *D_801177FC[];
 extern ST13_REC_FUNC st13_w50_2b_main_tbl[];

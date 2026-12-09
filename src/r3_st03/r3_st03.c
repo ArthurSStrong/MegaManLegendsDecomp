@@ -844,8 +844,8 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
             }
             Sce_script_timer_clear();
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0 = D_80115FC4;
-            wp->tbl_A4 = (STAGE_ROOM_FUNC *)D_80115FB4;
+            D_800BC7F0 = st03_event_08_camera_0;
+            wp->tbl_A4 = (STAGE_ROOM_FUNC *)st03_event_08_script_0;
             wp->routine_6++;
             // fall through
         case 2:
@@ -879,8 +879,8 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
             wp->routine_6++;
             Sce_script_timer_clear();
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0 = D_80116034;
-            wp->tbl_A4 = (STAGE_ROOM_FUNC *)D_8011600C;
+            D_800BC7F0 = st03_event_08_camera_1;
+            wp->tbl_A4 = (STAGE_ROOM_FUNC *)st03_event_08_script_1;
             // fall through
         case 4:
             if (((uint8 *)wp->tbl_A4)[1] == 1)
@@ -1044,8 +1044,8 @@ void st03_event_08_step_1(STAGE_ROOM_WORK *wp)
                 Sound_call(0x10E, 0, 0);
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0      = D_80116164;
-                wp->tbl_A4      = D_8011614C;
+                D_800BC7F0      = st03_event_08_camera_2;
+                wp->tbl_A4      = st03_event_08_script_2;
                 pl->fixed_428.x = 0xF6400000;
                 pl->fixed_428.y = 0xFFFF0000;
                 pl->fixed_428.z = 0x13C90000;
@@ -1162,8 +1162,8 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
                 wp->routine_6++;
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0 = D_801161F8;
-                wp->tbl_A4 = (STAGE_ROOM_FUNC *)D_801161D0;
+                D_800BC7F0 = st03_event_08_camera_3;
+                wp->tbl_A4 = (STAGE_ROOM_FUNC *)st03_event_08_script_3;
                 MojiTaskExec2(0, 0x2E);
                 pl->routine_8   = 3;
                 pl->routine_9   = 1;
@@ -1393,8 +1393,8 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
                 Camera_return_set();
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0      = D_8011644C;
-                wp->tbl_A4      = (STAGE_ROOM_FUNC *)D_8011642C;
+                D_800BC7F0      = st03_event_08_camera_6;
+                wp->tbl_A4      = (STAGE_ROOM_FUNC *)st03_event_08_script_5;
                 pl->routine_8   = 3;
                 pl->routine_9   = 1;
                 pl->fixed_428.x = 0x18BD0000;
@@ -1638,13 +1638,13 @@ void st03_event_08_step_3(STAGE_ROOM_WORK *wp)
             Sce_camera_start(0, 0, 0);
             if (Sce_flag_test(0x16))
             {
-                D_800BC7F0 = D_8011639C;
+                D_800BC7F0 = st03_event_08_camera_5;
             }
             else
             {
-                D_800BC7F0 = D_8011630C;
+                D_800BC7F0 = st03_event_08_camera_4;
             }
-            wp->tbl_A4 = (STAGE_ROOM_FUNC *)D_801162EC;
+            wp->tbl_A4 = (STAGE_ROOM_FUNC *)st03_event_08_script_4;
             wp->routine_6++;
             MojiTaskExec2(0, 0x5E);
             // fall through

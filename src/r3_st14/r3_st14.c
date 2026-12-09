@@ -194,8 +194,8 @@ void st14_event_25_step_0(STAGE_ROOM *wp)
                 wp->reserved09[1] = 2;
                 // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
                 *(uint32 *)&wp->timer_C = 0;
-                D_800BC7F0              = D_801150BC;
-                wp->tbl_A4              = D_80115214;
+                D_800BC7F0              = st14_event_25_camera_0;
+                wp->tbl_A4              = st14_event_25_script_0;
                 Sce_slot_open(&D_80115094[0]);
                 Sce_slot_open(&D_80115094[1]);
                 Sce_camera_script_exec();
@@ -222,8 +222,8 @@ void st14_event_25_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() && Fade_busy == 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_8011510C;
-                wp->tbl_A4    = D_80115224;
+                D_800BC7F0    = st14_event_25_camera_1;
+                wp->tbl_A4    = st14_event_25_script_1;
                 wp->routine_5 = 0;
                 wp->reserved09[1] &= 3;
                 wp->routine_4++;
@@ -387,8 +387,8 @@ void st14_event_28_step_0(STAGE_ROOM *wp)
                 Sce_camera_start(0, 0, 0);
                 // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
                 *(uint32 *)&wp->timer_C = 0;
-                D_800BC7F0              = D_80115264;
-                wp->tbl_A4              = D_801153E4;
+                D_800BC7F0              = st14_event_28_camera_0;
+                wp->tbl_A4              = st14_event_28_script_0;
                 Sce_slot_open(D_80115250);
                 Sce_camera_script_exec();
                 Sce_script_update();
@@ -416,8 +416,8 @@ void st14_event_28_step_0(STAGE_ROOM *wp)
             if (Fade_busy == 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_801152B4;
-                wp->tbl_A4    = D_801153F4;
+                D_800BC7F0    = st14_event_28_camera_1;
+                wp->tbl_A4    = st14_event_28_script_1;
                 wp->routine_5 = 0;
                 wp->reserved09[1] &= 1;
                 wp->routine_4++;

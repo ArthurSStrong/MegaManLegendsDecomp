@@ -412,3 +412,6 @@ st1b_event_56_step_1 = 0x801004B4; // type:func
 st1b_event_56_step_2 = 0x80100724; // type:func
 st1b_event_48_run = 0x80101CB0; // type:func
 st1b_event_49_run = 0x801022D4; // type:func
+st1b_event_49_step_4 = 0x801021BC; // type:func
+st1b_event_camera = 0x8010DB10;
+st1b_event_49_camera = 0x8010DDC8;

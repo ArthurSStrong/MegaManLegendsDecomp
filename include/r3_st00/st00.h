@@ -415,11 +415,11 @@ void st00_em0a_02_pose_1_3(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_1_5(STAGE_OBJ *wp);
 
-void func_80112AC0(STAGE_OBJ *wp);
+void st00_w50_02_main_action_1(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_10_1(STAGE_OBJ *wp);
 
-void func_80112AF4(STAGE_OBJ *wp);
+void st00_w50_02_main_action_2(STAGE_OBJ *wp);
 
 void func_80116658(STAGE_OBJ *wp);
 
@@ -730,15 +730,15 @@ extern uint8 st00_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8011AD1C[][8];    // by D_8011ADE4[room]
 extern sint32 D_8011ADE4[];
 extern STAGE_SCRIPT_ENTRY D_8011AE0C[];
-extern uint8 D_8011AF4C[];
-extern STAGE_ROOM2_FUNC D_8011B2E8[];
+extern uint8 st00_event_01_camera[];
+extern STAGE_ROOM2_FUNC st00_event_01_script[];
 extern uint8 D_8011B377[];
 extern STAGE_SCRIPT_ENTRY D_8011B388[];
-extern uint8 D_8011B4B4[];
-extern STAGE_ROOM2_FUNC D_8011BA4C[];
+extern uint8 st00_event_02_camera[];
+extern STAGE_ROOM2_FUNC st00_event_02_script[];
 extern STAGE_SCRIPT_ENTRY D_8011BB14[];
-extern uint8 D_8011BB3C[];
-extern STAGE_ROOM2_FUNC D_8011BE44[];
+extern uint8 st00_event_03_camera[];
+extern STAGE_ROOM2_FUNC st00_event_03_script[];
 extern uint8 st00_pouncer_box[];
 extern uint8 st00_pouncer_move_rate_tbl[];
 extern uint8 st00_em1f_box[];
@@ -1161,7 +1161,7 @@ typedef struct
 
 typedef void (*ST00_SCALER_FUNC)(ST00_SCALER *wp);
 
-extern ST00_SCALER_FUNC D_8011C94C[];
+extern ST00_SCALER_FUNC st00_w50_02_main_action_tbl[];
 
 void st00_w50_02_main(ST00_SCALER *wp);
 
@@ -1916,7 +1916,7 @@ extern ST00_SPARK *D_8012244C;
 ST00_SPARK *st00_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
                                    sint32 rise, uint8 hide);
 
-// STAGE_ROOM with the effect func_80100EFC keeps at +0x64.
+// STAGE_ROOM with the effect st00_event_01_step_5 keeps at +0x64.
 typedef struct
 {
     uint8 reserved00[0x28];   // 00

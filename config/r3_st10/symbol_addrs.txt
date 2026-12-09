@@ -429,3 +429,6 @@ st10_shl02_box = 0x801148D4;
 st10_event_1d_run = 0x80100BD4; // type:func
 st10_event_1d_tbl = 0x80110138;
 st10_event_1d_step_0 = 0x80100C10; // type:func
+st10_event_1d_script = 0x8011013C;
+st10_event_1d_camera = 0x8011014C;
+st10_event_camera = 0x80110174;

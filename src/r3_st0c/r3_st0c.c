@@ -19,8 +19,8 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = D_8010BF2C;
-            wp->tbl_A4  = (STAGE_ROOM2_FUNC *)D_8010C078;
+            D_800BC7F0  = st0c_event_1e_camera_0;
+            wp->tbl_A4  = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_0;
             wp->timer_C = 0;
             if (Player_control_off(pl) != 0)
             {
@@ -157,8 +157,8 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
                 Pl_demo_pad = 0;
                 D_801129A0->flags_0 |= 6;
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0    = D_8010BF78;
-                wp->tbl_A4    = (STAGE_ROOM2_FUNC *)D_8010C088;
+                D_800BC7F0    = st0c_event_1e_camera_1;
+                wp->tbl_A4    = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_1;
                 wp->timer_C   = 0;
                 wp->routine_6 = 0xF0;
                 wp->routine_5++;
@@ -756,11 +756,11 @@ void st0c_event_init(STAGE_ROOM *wp)
     Obj_work_flag_change(0x56, 0x80);
     if (STAGE_GAME.value_50 == 0xB)
     {
-        D_800BC7F0 = D_8010CD3C;
+        D_800BC7F0 = st0c_event_camera_1;
     }
     else
     {
-        D_800BC7F0 = D_8010CC3C;
+        D_800BC7F0 = st0c_event_camera_0;
     }
     wp->tbl_A4 = st0c_event_script;
     for (i = 0; i < 10; i++)

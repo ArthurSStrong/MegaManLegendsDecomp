@@ -145,8 +145,8 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0           = D_8011DD8C;
-                wp->tbl_A4           = D_8011DD7C;
+                D_800BC7F0           = st09_event_17_camera;
+                wp->tbl_A4           = st09_event_17_script;
                 STAGE_PL.routine_0   = 3;
                 STAGE_PL.routine_1   = 1;
                 STAGE_PL.fixed_428.x = 0x58620000;

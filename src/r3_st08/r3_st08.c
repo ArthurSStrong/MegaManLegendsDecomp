@@ -935,8 +935,8 @@ void st08_event_55_step_0(STAGE_ROOM *wp)
             slot = Sce_slot_open(D_80113238);
             slot->flags_6 &= ~0x20;
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0 = D_8011324C;
-            wp->tbl_A4 = (STAGE_ROOM2_FUNC *)D_801132EC;
+            D_800BC7F0 = st08_event_55_camera;
+            wp->tbl_A4 = (STAGE_ROOM2_FUNC *)st08_event_55_script;
             wp->routine_5++;
             // fall through
         case 1:

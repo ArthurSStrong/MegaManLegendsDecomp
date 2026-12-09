@@ -170,13 +170,13 @@ void func_80100560(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801005E4(STAGE_ROOM_WORK *wp)
+void st16_event_31_step_5(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_80103738;
-    wp->tbl_A4 = D_801038C8;
+    D_800BC7F0 = st16_event_31_camera;
+    wp->tbl_A4 = st16_event_31_script;
     for (i = 0; i < 3; i++)
     {
         Sce_slot_open(&D_801036FC[i]);
@@ -243,7 +243,7 @@ void st16_event_31_run(STAGE_ROOM_WORK *wp)
             wp->routine_4++;
             // fall through
         case 5:
-            func_801005E4(wp);
+            st16_event_31_step_5(wp);
             wp->routine_4++;
             // fall through
         case 6:
@@ -369,12 +369,12 @@ void func_80100B24(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100BDC(STAGE_ROOM_WORK *wp)
+void st16_event_32_step_5(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
-    D_800BC7F0 = D_80103934;
-    wp->tbl_A4 = D_80103AD4;
+    D_800BC7F0 = st16_event_32_camera;
+    wp->tbl_A4 = st16_event_32_script;
     for (i = 0; i < 3; i++)
     {
         Sce_slot_open(&D_801038F8[i]);
@@ -434,7 +434,7 @@ void st16_event_32_run(STAGE_ROOM_WORK *wp)
             wp->routine_4++;
             // fall through
         case 5:
-            func_80100BDC(wp);
+            st16_event_32_step_5(wp);
             wp->routine_4++;
             // fall through
         case 6:

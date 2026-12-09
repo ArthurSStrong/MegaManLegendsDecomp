@@ -537,25 +537,25 @@ extern sint32 D_80119774[];
 extern uint8 D_80119898[];
 extern STAGE_SCRIPT_ENTRY D_801198AC[];
 extern STAGE_SCRIPT_ENTRY D_801198FC[];
-extern uint8 D_80119960[];
-extern uint8 D_801199B0[];
-extern STAGE_ROOM2_FUNC D_80119C9C[];
-extern STAGE_ROOM2_FUNC D_80119CAC[];
+extern uint8 st0b_event_21_camera_0[];
+extern uint8 st0b_event_21_camera_1[];
+extern STAGE_ROOM2_FUNC st0b_event_21_script_0[];
+extern STAGE_ROOM2_FUNC st0b_event_21_script_1[];
 extern STAGE_SCRIPT_ENTRY D_80119D14[]; // the room scripts D_80119D28.. continue
 extern uint8 D_80119D28[];
 extern STAGE_SCRIPT_ENTRY D_80119D3C[];
 extern STAGE_SCRIPT_ENTRY D_80119D64[];
-extern uint8 D_80119DDC[];
-extern uint8 D_80119E2C[];
-extern STAGE_ROOM2_FUNC D_8011A238[];
-extern STAGE_ROOM2_FUNC D_8011A248[];
+extern uint8 st0b_event_23_camera_0[];
+extern uint8 st0b_event_23_camera_1[];
+extern STAGE_ROOM2_FUNC st0b_event_23_script_0[];
+extern STAGE_ROOM2_FUNC st0b_event_23_script_1[];
 extern sint16 D_8011A2C0[];
 extern sint16 D_8011A2C8[];
 extern STAGE_SCRIPT_ENTRY D_8011A2F8[];
-extern uint8 D_8011A30C[];
-extern STAGE_ROOM2_FUNC D_8011A394[];
-extern uint8 D_8011A3C4[];
-extern STAGE_ROOM2_FUNC D_8011A410[];
+extern uint8 st0b_event_26_camera_0[];
+extern STAGE_ROOM2_FUNC st0b_event_26_script_0[];
+extern uint8 st0b_event_26_camera_1[];
+extern STAGE_ROOM2_FUNC st0b_event_26_script_1[];
 extern uint8 D_8011AAF0[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4]; // four points per room, from room 2
 extern uint8 st0b_w5a4_0c_01_box[];
@@ -1222,8 +1222,8 @@ void func_80118A74(STAGE_ROOM *wp);
 
 void func_80118B38(STAGE_ROOM *wp);
 
-extern uint8 D_80120214[];
-extern uint8 D_80120114[];
+extern uint8 st0b_event_camera_1[];
+extern uint8 st0b_event_camera_0[];
 extern STAGE_ROOM2_FUNC st0b_event_script[];
 extern STAGE_SCRIPT_ENTRY st0b_event_slot_tbl[];
 void st0b_event_init(STAGE_ROOM *wp);

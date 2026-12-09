@@ -1135,8 +1135,8 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             wp->reserved09[1] = 0x80;
             // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = D_80121318;
-            wp->tbl_A4              = D_801218D0;
+            D_800BC7F0              = st17_event_34_camera_0;
+            wp->tbl_A4              = st17_event_34_script_0;
             Sce_slot_open(&D_8012123C[0]);
             Sce_slot_open(&D_8012123C[1]);
             func_80117BEC(0, 0);
@@ -1180,8 +1180,8 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0                = D_80121368;
-                wp->tbl_A4                = D_801218E0;
+                D_800BC7F0                = st17_event_34_camera_1;
+                wp->tbl_A4                = st17_event_34_script_1;
                 Map_layer_tbl[0].value_20 = 0x8C;
                 Map_layer_tbl[1].value_20 = -0x3C;
                 wp->routine_5             = 0;
@@ -1667,8 +1667,8 @@ void st17_event_35_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = D_80121ABC;
-            wp->tbl_A4  = D_80121B08;
+            D_800BC7F0  = st17_event_35_camera_0;
+            wp->tbl_A4  = st17_event_35_script_0;
             wp->timer_C = 0;
             Sce_slot_open(&D_80121A44[0]);
             Sce_slot_open(&D_80121A44[1]);
@@ -1726,8 +1726,8 @@ void st17_event_35_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_80121B18;
-                wp->tbl_A4 = D_80121F08;
+                D_800BC7F0 = st17_event_35_camera_1;
+                wp->tbl_A4 = st17_event_35_script_1;
                 Fade_start(1);
                 wp->routine_5 = 1;
             }
@@ -2187,8 +2187,8 @@ void st17_event_36_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = D_80122088;
-            wp->tbl_A4  = D_801220D4;
+            D_800BC7F0  = st17_event_36_camera_0;
+            wp->tbl_A4  = st17_event_36_script_0;
             wp->timer_C = 0;
             Sce_slot_open(D_80121FE8);
             wp->reserved09[1] = 0x80;
@@ -2250,8 +2250,8 @@ void st17_event_36_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_801220E4;
-                wp->tbl_A4    = D_80122628;
+                D_800BC7F0    = st17_event_36_camera_1;
+                wp->tbl_A4    = st17_event_36_script_1;
                 wp->routine_5 = 1;
                 wp->reserved09[1] &= 0x7F;
             }

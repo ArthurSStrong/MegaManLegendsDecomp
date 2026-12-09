@@ -163,8 +163,8 @@ void st0e_event_19_step_0(STAGE_ROOM *wp)
                 wp->reserved09[1] = 2;
                 // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
                 *(uint32 *)&wp->timer_C = 0;
-                D_800BC7F0              = D_8010FF78;
-                wp->tbl_A4              = D_80110118;
+                D_800BC7F0              = st0e_event_19_camera_0;
+                wp->tbl_A4              = st0e_event_19_script_0;
                 Sce_slot_open(&D_8010FF50[0]);
                 Sce_slot_open(&D_8010FF50[1]);
                 Sce_camera_script_exec();
@@ -191,8 +191,8 @@ void st0e_event_19_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0 && Fade_busy == 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_8010FFC8;
-                wp->tbl_A4    = D_80110128;
+                D_800BC7F0    = st0e_event_19_camera_1;
+                wp->tbl_A4    = st0e_event_19_script_1;
                 wp->routine_5 = 0;
                 wp->reserved09[1] &= 3;
                 wp->routine_4++;

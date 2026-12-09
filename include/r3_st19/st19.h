@@ -593,7 +593,7 @@ void Sce_slot_close(sint32 flag);
 
 extern STAGE_OBJ_FUNC st19_em40_01_pose_tbl[];
 
-extern uint8 D_801190D8[];
+extern uint8 st19_event_camera[];
 extern STAGE_ROOM2_FUNC st19_event_script[];
 extern STAGE_SCRIPT_ENTRY st19_event_slot_tbl[];
 
@@ -1552,9 +1552,9 @@ void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 
 extern STAGE_SCRIPT_ENTRY D_80118544[];
 extern uint8 D_8011856C[];
-extern STAGE_ROOM2_FUNC D_80118D98[];
-extern uint8 D_801185BC[];
-extern STAGE_ROOM2_FUNC D_80118DA8[];
+extern STAGE_ROOM2_FUNC st19_event_41_script_0[];
+extern uint8 st19_event_41_camera[];
+extern STAGE_ROOM2_FUNC st19_event_41_script_1[];
 void Sound_se_stop_all(void);
 void Sce_script_timer_clear(void);
 

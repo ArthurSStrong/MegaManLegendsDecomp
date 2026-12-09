@@ -483,8 +483,8 @@ void st17_event_37_step_0(STAGE_ROOM *wp)
             STAGE_PL_BYTE(0x170) = 0;
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = D_80122768;
-            wp->tbl_A4  = D_801227C4;
+            D_800BC7F0  = st17_event_37_camera_0;
+            wp->tbl_A4  = st17_event_37_script_0;
             wp->timer_C = 0;
             Sce_slot_open(D_801226DC);
             wp->routine_5++;
@@ -521,8 +521,8 @@ void st17_event_37_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_801227D4;
-                wp->tbl_A4 = D_80122A34;
+                D_800BC7F0 = st17_event_37_camera_1;
+                wp->tbl_A4 = st17_event_37_script_1;
                 wp->routine_5++;
             }
             break;

@@ -1348,38 +1348,38 @@ void st17_face_mouth_set_971c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_face_eyes_set_9744(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0f_00_side_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_shell_fire(STAGE_OBJ *wp);
-extern uint8 D_801227D4[];
-extern STAGE_ROOM2_FUNC D_80122A34[];
+extern uint8 st17_event_37_camera_1[];
+extern STAGE_ROOM2_FUNC st17_event_37_script_1[];
 extern sint32 D_80122B98;
 void Sce_script_timer_clear(void);
 extern STAGE_SCRIPT_ENTRY D_801212F0[];
 extern sint16 D_80121978[]; // shake offsets
 extern sint32 D_800BC7D4;   // the screen shake
 extern STAGE_SCRIPT_ENTRY D_801226DC[];
-extern uint8 D_80122768[];
-extern STAGE_ROOM2_FUNC D_801227C4[];
+extern uint8 st17_event_37_camera_0[];
+extern STAGE_ROOM2_FUNC st17_event_37_script_0[];
 extern uint8 D_80122B9C;
 extern STAGE_SCRIPT_ENTRY D_801226F0[];
 extern STCOM_SVECTOR D_80122A04[];
 extern STAGE_SCRIPT_ENTRY D_80122740[];
 void Sce_script_next(void);
-extern uint8 D_801220E4[];
-extern STAGE_ROOM2_FUNC D_80122628[];
+extern uint8 st17_event_36_camera_1[];
+extern STAGE_ROOM2_FUNC st17_event_36_script_1[];
 void Draw_dist_far(void);
 void Sce_no_advance(void);
 extern STAGE_SCRIPT_ENTRY D_80121FE8[];
 extern STAGE_SCRIPT_ENTRY D_80121FFC[];
-extern uint8 D_80122088[];
-extern STAGE_ROOM2_FUNC D_801220D4[];
+extern uint8 st17_event_36_camera_0[];
+extern STAGE_ROOM2_FUNC st17_event_36_script_0[];
 extern STAGE_SCRIPT_ENTRY D_80121A44[];
-extern uint8 D_80121ABC[];
-extern STAGE_ROOM2_FUNC D_80121B08[];
-extern uint8 D_80121B18[];
-extern STAGE_ROOM2_FUNC D_80121F08[];
-extern uint8 D_80121318[];
-extern STAGE_ROOM2_FUNC D_801218D0[];
-extern uint8 D_80121368[];
-extern STAGE_ROOM2_FUNC D_801218E0[];
+extern uint8 st17_event_35_camera_0[];
+extern STAGE_ROOM2_FUNC st17_event_35_script_0[];
+extern uint8 st17_event_35_camera_1[];
+extern STAGE_ROOM2_FUNC st17_event_35_script_1[];
+extern uint8 st17_event_34_camera_0[];
+extern STAGE_ROOM2_FUNC st17_event_34_script_0[];
+extern uint8 st17_event_34_camera_1[];
+extern STAGE_ROOM2_FUNC st17_event_34_script_1[];
 
 // PsyQ's TILE (a flat rectangle), as func_80119A78 fills it (ST02_TILE's layout).
 typedef struct

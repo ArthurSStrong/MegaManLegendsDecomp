@@ -98,10 +98,10 @@ extern STAGE_SCRIPT_ENTRY D_80105BDC[];
 extern STAGE_SCRIPT_ENTRY D_80105CB8[];
 extern STAGE_SCRIPT_ENTRY D_80106164[];
 extern STAGE_SCRIPT_ENTRY D_80106394[];
-extern uint8 D_8010622C[];
-extern uint8 D_80106448[];
-extern STAGE_ROOM2_FUNC D_80106354[];
-extern STAGE_ROOM2_FUNC D_801065E4[];
+extern uint8 st07_event_16_camera[];
+extern uint8 st07_event_24_camera[];
+extern STAGE_ROOM2_FUNC st07_event_16_script[];
+extern STAGE_ROOM2_FUNC st07_event_24_script[];
 extern STAGE_FX Effect_work_tbl[]; // ROCK_NEO's effect slots
 extern STAGE_OBJ_FUNC st07_em00_04_action_tbl[];
 extern STAGE_OBJ_FUNC st07_em00_16_pose_tbl[];
@@ -172,8 +172,8 @@ void st07_em00_04_action_0(STAGE_OBJ *wp);
 void st07_em00_04_action_2(STAGE_OBJ *wp);
 void st07_em00_04_action_24(STAGE_OBJ *wp);
 void func_80100B14(STAGE_ROOM *wp);
-void func_8010136C(STAGE_ROOM *wp);
-void func_80101D5C(STAGE_ROOM *wp);
+void st07_event_16_step_3(STAGE_ROOM *wp);
+void st07_event_24_step_3(STAGE_ROOM *wp);
 void st07_em00_04_action_5(STAGE_OBJ *wp);
 void func_801011C4(STAGE_ROOM *wp);
 void st07_em00_04_init(STAGE_OBJ *wp);
@@ -240,10 +240,10 @@ typedef struct
 
 extern ST07_MODEL_INIT D_80106124[];
 extern STAGE_SCRIPT_ENTRY D_80105B8C;
-extern uint8 D_80105DD0[];
-extern uint8 D_80105E2C[];
-extern STAGE_ROOM2_FUNC D_80105E1C[];
-extern STAGE_ROOM2_FUNC D_801060D4[];
+extern uint8 st07_event_0a_camera_0[];
+extern uint8 st07_event_0a_camera_1[];
+extern STAGE_ROOM2_FUNC st07_event_0a_script_0[];
+extern STAGE_ROOM2_FUNC st07_event_0a_script_1[];
 void Sce_script_timer_clear(void);
 sint32 Map_obj_state_get(sint32 row, sint32 bit);
 #endif // ST07_H

@@ -32,3 +32,4 @@ st01_room_exit_tbl = 0x80100DA4;
 st01_room_fog_tbl = 0x80100DA8;
 st01_event_script = 0x80100F7C;
 st01_event_slot_tbl = 0x80100F1C;
+st01_event_camera = 0x80100F30;

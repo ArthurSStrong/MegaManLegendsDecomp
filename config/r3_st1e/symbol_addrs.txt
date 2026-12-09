@@ -133,3 +133,4 @@ st1e_room_exit_tbl = 0x8010426C;
 st1e_room_fog_tbl = 0x80104288;
 st1e_event_slot_tbl = 0x8010487C;
 st1e_event_script = 0x8010496C;
+st1e_event_camera = 0x8010444C;

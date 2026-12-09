@@ -370,7 +370,7 @@ typedef struct
 } ST02_TILE;
 
 void st02_screen_tile_draw(uint8 r, uint8 g, uint8 b, uint16 abr);
-extern uint8 D_80106C30[];
+extern uint8 st02_event_camera[];
 extern STAGE_SCRIPT_ENTRY st02_event_slot_tbl[];
 extern STAGE_ROOM2_FUNC st02_event_script[];
 extern sint32 D_8010A5D8;

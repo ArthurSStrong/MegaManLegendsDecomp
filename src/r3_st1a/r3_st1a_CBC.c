@@ -86,8 +86,8 @@ void st1a_event_43_step_0(STAGE_ROOM *wp)
             // fall through
         case 2:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0      = D_8012EB4C;
-            wp->tbl_A4      = D_8012F580;
+            D_800BC7F0      = st1a_event_43_camera;
+            wp->tbl_A4      = st1a_event_43_script;
             wp->timer_C     = 0;
             pl->routine_0   = 3;
             pl->routine_1   = 1;
@@ -1442,8 +1442,8 @@ void st1a_event_44_step_0(STAGE_ROOM *wp)
             Sce_camera_start(0, 0, 0);
             st1a_entry_set(2);
             Sce_script_timer_clear();
-            D_800BC7F0  = D_8012F894;
-            wp->tbl_A4  = D_8012FE48;
+            D_800BC7F0  = st1a_event_44_camera;
+            wp->tbl_A4  = st1a_event_44_script;
             wp->timer_C = 0;
             Sce_slot_open(&D_8012F7A4);
             wp->routine_5++;
@@ -2153,8 +2153,8 @@ void st1a_event_45_step_0(STAGE_ROOM *wp)
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
             func_80103B34(0xF, 0, 0, 0, 0);
-            D_800BC7F0  = D_8012FFB4;
-            wp->tbl_A4  = D_80130000;
+            D_800BC7F0  = st1a_event_45_camera_0;
+            wp->tbl_A4  = st1a_event_45_script_0;
             wp->timer_C = 0;
             Sce_slot_open(&D_8012FF64);
             wp->routine_5++;
@@ -2189,9 +2189,9 @@ void st1a_event_45_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_80130010;
+                D_800BC7F0 = st1a_event_45_camera_1;
                 D_80139710 &= ~0x80;
-                wp->tbl_A4 = D_80130498;
+                wp->tbl_A4 = st1a_event_45_script_1;
                 wp->routine_5++;
             }
             break;
@@ -2376,8 +2376,8 @@ void st1a_event_46_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0      = D_80130674;
-                wp->tbl_A4      = D_80131270;
+                D_800BC7F0      = st1a_event_46_camera;
+                wp->tbl_A4      = st1a_event_46_script;
                 wp->timer_C     = 0;
                 pl->routine_0   = 3;
                 pl->routine_1   = 1;

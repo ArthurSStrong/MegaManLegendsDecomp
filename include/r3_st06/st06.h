@@ -561,7 +561,7 @@ void func_80103B0C(STAGE_ROOM *wp);
 extern sint16 D_8012462C;
 extern sint16 D_8012462E;
 extern sint16 D_80124630;
-void func_80107E8C(STAGE_ROOM *wp);
+void st06_event_59_step_4(STAGE_ROOM *wp);
 
 void func_801046DC(STAGE_ROOM *wp);
 
@@ -612,10 +612,10 @@ typedef struct
 } ST06_SPAWN;
 
 extern ST06_SPAWN D_8012271C[];
-extern STAGE_ROOM2_FUNC D_80122744[];
-extern STAGE_ROOM2_FUNC D_80122754[];
-extern STAGE_ROOM2_FUNC D_80123130[];
-extern uint8 D_80123140[];
+extern STAGE_ROOM2_FUNC st06_event_0b_script_0[];
+extern STAGE_ROOM2_FUNC st06_event_0b_script_1[];
+extern STAGE_ROOM2_FUNC st06_event_0d_script[];
+extern uint8 st06_event_0d_camera[];
 // A group of objects func_8010214C spawns: how many, then their 0x14-byte spawn records (the first
 // byte is the scene slot).
 typedef struct
@@ -626,26 +626,26 @@ typedef struct
 
 extern ST06_SPAWN_GROUP D_80123194[];
 extern ST06_SPAWN D_801231E0[];
-extern uint8 D_801231F4[];
-extern STAGE_ROOM2_FUNC D_80123240[];
-extern uint8 D_80123250[];
-extern STAGE_ROOM2_FUNC D_80123468[];
+extern uint8 st06_event_0f_camera_0[];
+extern STAGE_ROOM2_FUNC st06_event_0f_script_0[];
+extern uint8 st06_event_0f_camera_1[];
+extern STAGE_ROOM2_FUNC st06_event_0f_script_1[];
 extern uint8 D_801234AC[];
 // Per room variant (st06_event_10_step_1): the room data, its script table and the file to load.
-extern uint8 *D_801238CC[];
-extern STAGE_ROOM2_FUNC *D_801238E0[];
+extern uint8 *st06_event_10_camera[];
+extern STAGE_ROOM2_FUNC *st06_event_10_script[];
 extern uint32 D_801238F4[];
 extern ST06_SPAWN D_80123908[];
 extern ST06_SPAWN D_8012391C[];
-extern uint8 D_80123944[];
-extern STAGE_ROOM2_FUNC D_801239C0[];
+extern uint8 st06_event_11_camera[];
+extern STAGE_ROOM2_FUNC st06_event_11_script[];
 extern ST06_SPAWN D_801239F4[];
 extern STAGE_SCRIPT_ENTRY D_80123A08[];
 extern uint8 D_80123A1C[];
-extern uint8 D_80123A30[];
-extern uint8 D_80123A80[];
-extern STAGE_ROOM2_FUNC D_80123E70[];
-extern STAGE_ROOM2_FUNC D_80123E80[];
+extern uint8 st06_event_12_camera_0[];
+extern uint8 st06_event_12_camera_1[];
+extern STAGE_ROOM2_FUNC st06_event_12_script_0[];
+extern STAGE_ROOM2_FUNC st06_event_12_script_1[];
 extern uint8 D_80123EF0;
 extern uint16 D_80123EF2;
 extern uint16 D_80123EF4;
@@ -661,13 +661,13 @@ typedef struct
 extern ST06_MODEL_INIT D_80123EF6[];
 extern ST06_SPAWN D_80123EFC[];
 extern ST06_SPAWN D_80123F4C[];
-extern uint8 D_80123F74[];
-extern uint8 D_8012411C[];
-extern STAGE_ROOM2_FUNC D_801242C4[];
-extern STAGE_ROOM2_FUNC D_80124374[];
+extern uint8 st06_event_13_camera_0[];
+extern uint8 st06_event_13_camera_1[];
+extern STAGE_ROOM2_FUNC st06_event_13_script_0[];
+extern STAGE_ROOM2_FUNC st06_event_13_script_1[];
 extern uint8 D_80124434[][0x14];
-extern uint8 D_80124484[];
-extern STAGE_ROOM2_FUNC D_801245B0[];
+extern uint8 st06_event_1a_camera[];
+extern STAGE_ROOM2_FUNC st06_event_1a_script[];
 // Where func_801075A0 puts the player, by the room object's value_6.
 typedef struct
 {
@@ -678,11 +678,11 @@ typedef struct
 extern ST06_PL_START D_801245FC[];
 extern ST06_SPAWN D_80124634[];
 extern uint8 *D_801247D8[];
-extern STAGE_ROOM2_FUNC D_801247E4[];
+extern STAGE_ROOM2_FUNC st06_event_59_script[];
 extern STAGE_ROOM2_FUNC D_801247F4[];
-extern uint8 D_80124824[];
+extern uint8 st06_event_62_camera[];
 extern STAGE_SCRIPT_ENTRY D_801248E4[];
-extern STAGE_ROOM2_FUNC D_80124934[];
+extern STAGE_ROOM2_FUNC st06_event_62_script[];
 extern uint8 st06_em05_05_box[];
 extern uint8 st06_em14_00_box[];
 extern uint8 st06_em14_01_box[];
@@ -1560,7 +1560,7 @@ void st06_em26_04_variant_1_init(ST06_ACTOR *wp);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
 
-void func_801067CC(STAGE_ROOM *wp);
+void st06_event_1a_step_0(STAGE_ROOM *wp);
 
 // The block at +0x440 of a floating prop driven by the scene (st06_w5a4_0d_00_tbl's routines).
 typedef struct
@@ -1708,10 +1708,10 @@ void Gauge_life_auto_hide(void);
 
 void st06_crab_part_open(ST06_CRAB *wp, sint16 slot, uint8 variant);
 
-extern uint8 *D_80122894;
-extern uint8 *D_80122898;
-extern uint8 *D_8012289C;
-extern uint8 *D_801228A0;
+extern uint8 *st06_event_0b_camera_0;
+extern uint8 *st06_event_0b_camera_1;
+extern uint8 *st06_event_0b_camera_2;
+extern uint8 *st06_event_0b_camera_3;
 
 // STAGE_PL_SCRIPT with the talk target at +0x184 named (func_80107F24).
 typedef struct

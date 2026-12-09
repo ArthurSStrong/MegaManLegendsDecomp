@@ -484,3 +484,5 @@ st09_event_17_run = 0x8010074C; // type:func
 st09_event_17_tbl = 0x8011DD64;
 st09_event_17_step_0 = 0x80100788; // type:func
 st09_em04_close = 0x80105D20; // type:func
+st09_event_17_script = 0x8011DD7C;
+st09_event_17_camera = 0x8011DD8C;

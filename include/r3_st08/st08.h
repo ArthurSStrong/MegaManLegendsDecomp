@@ -118,7 +118,7 @@ extern uint8 D_80112FA8[];
 extern uint8 st08_exit_lock_ids[];
 extern uint8 D_80113190[];
 extern uint8 D_801131B8[];
-extern uint8 D_801132EC[];
+extern uint8 st08_event_55_script[];
 extern uint8 st08_em4a_01_box[];
 extern uint8 st08_shl2f_box[];
 extern uint8 st08_shl26_box_tbl[][0xC];
@@ -307,7 +307,7 @@ extern ST08_PAD_MASK D_800C0C26_S __asm__("D_800C0C26");
 extern uint16 D_800C0C2A_A[] __asm__("D_800C0C2A");
 
 extern uint8 D_80113238[];
-extern uint8 D_8011324C[];
+extern uint8 st08_event_55_camera[];
 void Draw_dist_far(void);
 
 extern uint8 D_80118514;

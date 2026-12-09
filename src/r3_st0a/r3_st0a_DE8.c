@@ -141,8 +141,8 @@ void st0a_event_15_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0          = D_80115558;
-            wp->tbl_A4          = D_801155A4;
+            D_800BC7F0          = st0a_event_15_camera_0;
+            wp->tbl_A4          = st0a_event_15_script_0;
             wp->timer_C         = 0;
             Sound_work.volume_6 = 0x7F;
             D_8011B5FC          = -0x259;
@@ -202,8 +202,8 @@ void st0a_event_15_step_1(STAGE_ROOM *wp)
             {
                 Gauge_clear();
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_801155B4;
-                wp->tbl_A4 = D_801158BC;
+                D_800BC7F0 = st0a_event_15_camera_1;
+                wp->tbl_A4 = st0a_event_15_script_1;
                 wp->routine_5++;
             }
             break;

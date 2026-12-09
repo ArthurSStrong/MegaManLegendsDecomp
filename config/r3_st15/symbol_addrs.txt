@@ -89,3 +89,4 @@ st15_room_exit_tbl = 0x801026E0;
 st15_room_fog_tbl = 0x801026E8;
 st15_event_slot_tbl = 0x80102A00;
 st15_event_script = 0x80102A78;
+st15_event_camera = 0x801027B8;

@@ -907,7 +907,7 @@ void st02_event_init(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_80106C30;
+    D_800BC7F0 = st02_event_camera;
     Sce_slot_open(&st02_event_slot_tbl[0]);
     Sce_slot_open(&st02_event_slot_tbl[1]);
     Sce_slot_open(&st02_event_slot_tbl[2]);

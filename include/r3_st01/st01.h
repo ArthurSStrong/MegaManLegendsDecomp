@@ -18,7 +18,7 @@ extern uint8 D_80100E20[][8];    // by D_80100EF8[room]
 extern sint32 D_80100EF8[];
 extern STAGE_ROOM_FUNC st01_room_script_tbl[]; // room scripts by room
 extern uint8 st01_event_slot_tbl[];
-extern uint8 D_80100F30[];
+extern uint8 st01_event_camera[];
 extern STAGE_ROOM_FUNC st01_event_script[];
 extern STAGE_FUNC st01_em0a_47_pose_tbl[];      // routine_1 handlers (st01_em0a_47_move)
 extern STAGE_FUNC st01_scroll_tbl[]; // routine_0 handlers (st01_scroll_move)

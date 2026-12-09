@@ -314,9 +314,9 @@ void func_8010689C(void)
 {
 }
 
-void func_801068A4(STAGE_ROOM *wp)
+void st05_event_58_step_0(STAGE_ROOM *wp)
 {
-    wp->tbl_A4        = D_801307FC;
+    wp->tbl_A4        = st05_event_58_script;
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
     wp->timer_C       = 0;
@@ -342,7 +342,7 @@ void st05_event_58_run(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            func_801068A4(wp);
+            st05_event_58_step_0(wp);
             wp->routine_4++;
             break;
         case 1:

@@ -97,7 +97,7 @@ extern STAGE_MOUTH_CUE D_80105164[];
 extern STAGE_MOUTH_CUE D_801051E8[];
 extern STAGE_OBJ_FUNC st1e_em27_pose_tbl[]; // routine_1 handlers (st1e_em27_main)
 extern STAGE_OBJ_FUNC st1e_em27_tbl[]; // routine_0 handlers (st1e_em27_move)
-extern uint8 D_8010444C[];
+extern uint8 st1e_event_camera[];
 extern STAGE_SCRIPT_ENTRY st1e_event_slot_tbl[];
 extern uint8 st1e_event_script[];
 extern STAGE_XYZ st1e_panel_pos_tbl[];

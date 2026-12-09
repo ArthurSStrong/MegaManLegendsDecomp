@@ -86,8 +86,8 @@ void st07_event_0a_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0        = D_80105DD0;
-            wp->tbl_A4        = D_80105E1C;
+            D_800BC7F0        = st07_event_0a_camera_0;
+            wp->tbl_A4        = st07_event_0a_script_0;
             wp->reserved09[1] = 0x80;
             wp->reserved09[2] = 0;
             wp->timer_C       = 0;
@@ -120,8 +120,8 @@ void st07_event_0a_step_0(STAGE_ROOM *wp)
             if (wp->reserved09[2] == 0x1E)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_80105E2C;
-                wp->tbl_A4    = D_801060D4;
+                D_800BC7F0    = st07_event_0a_camera_1;
+                wp->tbl_A4    = st07_event_0a_script_1;
                 wp->routine_4 = 1;
                 wp->routine_5 = 0;
             }
@@ -673,7 +673,7 @@ void func_801012A0(STAGE_ROOM *wp)
     }
 }
 
-void func_8010136C(STAGE_ROOM *wp)
+void st07_event_16_step_3(STAGE_ROOM *wp)
 {
     STAGE_SCRIPT_ENTRY *entry;
     sint32 i;
@@ -681,8 +681,8 @@ void func_8010136C(STAGE_ROOM *wp)
     Sce_camera_start(0, 0, 0);
     i          = 0;
     entry      = D_80106164;
-    D_800BC7F0 = D_8010622C;
-    wp->tbl_A4 = D_80106354;
+    D_800BC7F0 = st07_event_16_camera;
+    wp->tbl_A4 = st07_event_16_script;
     do
     {
         Sce_slot_open(entry);
@@ -732,7 +732,7 @@ void st07_event_16_run(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            func_8010136C(wp);
+            st07_event_16_step_3(wp);
             wp->routine_4++;
             // fall through
         case 4:
@@ -1051,7 +1051,7 @@ void func_80101C30(STAGE_ROOM *wp)
     }
 }
 
-void func_80101D5C(STAGE_ROOM *wp)
+void st07_event_24_step_3(STAGE_ROOM *wp)
 {
     STAGE_SCRIPT_ENTRY *entry;
     sint32 i;
@@ -1059,8 +1059,8 @@ void func_80101D5C(STAGE_ROOM *wp)
     Sce_camera_start(0, 0, 0);
     i          = 0;
     entry      = D_80106394;
-    D_800BC7F0 = D_80106448;
-    wp->tbl_A4 = D_801065E4;
+    D_800BC7F0 = st07_event_24_camera;
+    wp->tbl_A4 = st07_event_24_script;
     do
     {
         Sce_slot_open(entry);
@@ -1110,7 +1110,7 @@ void st07_event_24_run(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            func_80101D5C(wp);
+            st07_event_24_step_3(wp);
             wp->routine_4++;
             // fall through
         case 4:

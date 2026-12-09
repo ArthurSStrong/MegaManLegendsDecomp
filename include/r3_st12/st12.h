@@ -78,7 +78,7 @@ extern STCOM_SVECTOR D_80108AC0[];
 extern uint32 D_80108AE0[];
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
-extern uint8 D_801088F4[];
+extern uint8 st12_event_camera[];
 extern STAGE_ROOM2_FUNC st12_event_script[];
 extern STAGE_SCRIPT_ENTRY st12_event_slot_tbl[];
 void st12_room_reset(void);

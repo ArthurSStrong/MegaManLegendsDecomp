@@ -124,7 +124,7 @@ void st01_event_init(STAGE_ROOM_WORK *wp)
 
     Sce_camera_start(0, 0, 0);
     entry      = st01_event_slot_tbl;
-    D_800BC7F0 = D_80100F30;
+    D_800BC7F0 = st01_event_camera;
     wp->tbl_A4 = st01_event_script;
     Sce_slot_open(entry);
 }

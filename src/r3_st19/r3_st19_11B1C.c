@@ -747,7 +747,7 @@ void st19_event_init(STAGE_ROOM *wp)
     STAGE_FX *fx;
     sint32 i;
 
-    D_800BC7F0 = D_801190D8;
+    D_800BC7F0 = st19_event_camera;
     wp->tbl_A4 = st19_event_script;
     for (i = 0; i < 9; i++)
     {

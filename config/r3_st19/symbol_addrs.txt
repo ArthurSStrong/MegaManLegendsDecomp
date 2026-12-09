@@ -524,3 +524,7 @@ st19_event_41_tbl = 0x80118510;
 st19_event_41_step_0 = 0x801103DC; // type:func
 st19_event_41_step_1 = 0x80110630; // type:func
 st19_event_41_step_2 = 0x801106C4; // type:func
+st19_event_41_script_0 = 0x80118D98;
+st19_event_41_script_1 = 0x80118DA8;
+st19_event_camera = 0x801190D8;
+st19_event_41_camera = 0x801185BC;

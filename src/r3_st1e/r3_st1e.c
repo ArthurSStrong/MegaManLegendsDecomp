@@ -670,7 +670,7 @@ void st1e_event_init(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    Sce_script_set(st1e_event_script, D_8010444C);
+    Sce_script_set(st1e_event_script, st1e_event_camera);
     for (i = 0, entry = st1e_event_slot_tbl; i < 0xC; i++, entry++)
     {
         Sce_slot_open(entry);

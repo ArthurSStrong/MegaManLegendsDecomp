@@ -566,29 +566,29 @@ extern sint8 D_8012E45F;
 extern sint8 D_8012E466;
 extern sint8 D_8012E467;
 extern sint16 D_8012E468[];
-extern uint8 D_8012E4DC[];
-extern uint8 D_8012E60C[];
-extern STAGE_ROOM2_FUNC D_8012E740[];
-extern STAGE_ROOM2_FUNC D_8012E790[];
+extern uint8 st05_event_05_camera_0[];
+extern uint8 st05_event_05_camera_1[];
+extern STAGE_ROOM2_FUNC st05_event_05_script_0[];
+extern STAGE_ROOM2_FUNC st05_event_05_script_1[];
 extern uint8 D_8012E7E8[];
 extern STAGE_SCRIPT_ENTRY D_8012E7FC[];
-extern uint8 D_8012E874[];
-extern uint8 D_8012E8E8[];
-extern uint8 D_8012EDE0[];
-extern STAGE_ROOM2_FUNC D_8012EE28[];
-extern STAGE_ROOM2_FUNC D_8012EE38[];
+extern uint8 st05_event_06_camera_0[];
+extern uint8 st05_event_06_camera_1[];
+extern uint8 st05_event_06_camera_2[];
+extern STAGE_ROOM2_FUNC st05_event_06_script_0[];
+extern STAGE_ROOM2_FUNC st05_event_06_script_1[];
 extern sint16 D_8012EF00[];
 extern uint8 D_8012EF14[];
 extern uint8 D_8012EF28[];
 extern uint8 D_8012EF3C[];
-extern uint8 D_8012EF50[];
-extern STAGE_ROOM2_FUNC D_8012F144[];
-extern uint8 D_8012F154[];
-extern STAGE_ROOM2_FUNC D_8012F3B8[];
-extern STAGE_ROOM_FUNC D_80130184[]; // [0] is also read as a byte (0xFF: no script)
-extern uint8 D_80130194[];
-extern STAGE_ROOM_FUNC D_80130224[]; // [0] is also read as a byte (0xFF: no script)
-extern uint8 D_801302AC[];
+extern uint8 st05_event_07_camera_0[];
+extern STAGE_ROOM2_FUNC st05_event_07_script_0[];
+extern uint8 st05_event_07_camera_1[];
+extern STAGE_ROOM2_FUNC st05_event_07_script_1[];
+extern STAGE_ROOM_FUNC st05_event_0e_script_0[]; // [0] is also read as a byte (0xFF: no script)
+extern uint8 st05_event_0e_camera_0[];
+extern STAGE_ROOM_FUNC st05_event_0e_script_1[]; // [0] is also read as a byte (0xFF: no script)
+extern uint8 st05_event_0e_camera_1[];
 extern uint8 D_80130774[];
 extern uint8 D_80130788[];
 extern uint8 D_80130984[];
@@ -802,7 +802,7 @@ extern sint16 *D_80131C80[];
 
 extern void *D_80130638[];
 
-extern STAGE_ROOM2_FUNC D_801307FC[];
+extern STAGE_ROOM2_FUNC st05_event_58_script[];
 
 void Sce_flag_off(sint32 flag);
 
@@ -2390,8 +2390,9 @@ typedef struct
 
 void SetTile(ST05_TILE *p);
 
-// A full-screen tile and its draw mode per display buffer (func_80101A70 sets them up, func_80102944
-// draws them; the tiles' fields are also reached as their own symbols, D_80137DC4..D_80137DDE).
+// A full-screen tile and its draw mode per display buffer (st05_event_06_step_4 sets them up,
+// func_80102944 draws them; the tiles' fields are also reached as their own symbols,
+// D_80137DC4..D_80137DDE).
 extern ST05_TILE D_80137DC0[2];
 extern DR_MODE D_80137DE0[2];
 
@@ -2511,12 +2512,12 @@ void Camera_blend_from_set(STCOM_FIXED_VECTOR *vec, sint32 dist, sint32 angle,
 
 void *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry); // ROCK_NEO.EXE: runs a room script command
 
-void func_80101330(STAGE_ROOM *wp);
+void st05_event_05_step_0(STAGE_ROOM *wp);
 void st05_event_step_call_13e0(STAGE_ROOM_WORK *wp);
-void func_801019DC(STAGE_ROOM *wp);
-void func_80101A70(STAGE_ROOM *wp);
+void st05_event_06_step_0(STAGE_ROOM *wp);
+void st05_event_06_step_4(STAGE_ROOM *wp);
 void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp);
-void func_80101C24(STAGE_ROOM *wp);
+void st05_event_06_step_6(STAGE_ROOM *wp);
 void func_80102944(void);
 void func_8010602C(uint8 index, uint8 kind);
 void func_80106098(void);

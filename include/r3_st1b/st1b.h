@@ -220,7 +220,7 @@ typedef struct
     uint8 fade_out;      // 19
 } ST1B_ENTRY;
 
-// Game_work fields func_801021BC updates when the stage ends (play time at +0xC, its copy at
+// Game_work fields st1b_event_49_step_4 updates when the stage ends (play time at +0xC, its copy at
 // +0x14, a saturating count at +0x18).
 #define ST1B_GAME_TIME_C   (*(uint32 *)((uint8 *)&Game_work + 0xC))
 #define ST1B_GAME_TIME_14  (*(uint32 *)((uint8 *)&Game_work + 0x14))
@@ -404,7 +404,7 @@ extern uint8 D_8010D910[];
 extern uint8 D_8010D8D8[];
 extern uint8 D_8010D8F8[];
 extern uint8 D_8010D918[];
-extern uint8 D_8010DB10[];
+extern uint8 st1b_event_camera[];
 extern STAGE_SCRIPT_ENTRY st1b_event_slot_tbl[];
 extern STAGE_ROOM_FUNC st1b_event_script[];
 extern uint8 D_8010E91C[];
@@ -426,7 +426,7 @@ extern uint8 D_8010D988[];
 extern uint8 D_8010DA8C[];
 extern uint8 D_8010DB08[];
 extern uint8 D_8010DB0C[];
-extern uint8 D_8010DDC8[];
+extern uint8 st1b_event_49_camera[];
 extern STAGE_SCRIPT_ENTRY D_8010DEB0[];
 extern uint8 D_8010DF28[];
 extern ST1B_BASE_FUNC st1b_em0a_08_tbl[];

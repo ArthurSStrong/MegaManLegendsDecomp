@@ -238,7 +238,7 @@ void func_80112AB4(STAGE_OBJ *wp)
     wp->routine_1 = (uint8)wp->u_C.b.byte_C;
 }
 
-void func_80112AC0(STAGE_OBJ *wp)
+void st00_w50_02_main_action_1(STAGE_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -252,7 +252,7 @@ void func_80112AC0(STAGE_OBJ *wp)
     wp->u_C.b.byte_C = 0;
 }
 
-void func_80112AF4(STAGE_OBJ *wp)
+void st00_w50_02_main_action_2(STAGE_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -270,7 +270,7 @@ void st00_w50_02_main(ST00_SCALER *wp)
 {
     sint16 scale;
 
-    D_8011C94C[wp->routine_1](wp);
+    st00_w50_02_main_action_tbl[wp->routine_1](wp);
     scale                   = (wp->scale_D << 12) / 100;
     wp->matrix_18.m.m[0][0] = scale;
     wp->matrix_18.m.m[2][2] = scale;

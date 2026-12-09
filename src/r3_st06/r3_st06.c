@@ -494,8 +494,8 @@ void st06_event_0b_init(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0_A[0] = D_80122894;
-            wp->tbl_A4      = D_80122744;
+            D_800BC7F0_A[0] = st06_event_0b_camera_0;
+            wp->tbl_A4      = st06_event_0b_script_0;
             Sce_slot_open(&D_8012271C[0]);
             Sce_slot_open(&D_8012271C[1]);
             D_8012BEC8[0]     = wp->child_24;
@@ -540,8 +540,8 @@ void st06_event_0b_main(STAGE_ROOM *wp)
                 wp->child_28->routine_0 != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_80122894;
-                wp->tbl_A4 = D_80122754;
+                D_800BC7F0 = st06_event_0b_camera_0;
+                wp->tbl_A4 = st06_event_0b_script_1;
                 wp->routine_5++;
             }
             break;
@@ -561,8 +561,8 @@ void st06_event_0b_main(STAGE_ROOM *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_80122898;
-                wp->tbl_A4 = D_80122754;
+                D_800BC7F0 = st06_event_0b_camera_1;
+                wp->tbl_A4 = st06_event_0b_script_1;
                 wp->routine_5++;
             }
             break;
@@ -583,8 +583,8 @@ void st06_event_0b_main(STAGE_ROOM *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_8012289C;
-                wp->tbl_A4 = D_80122754;
+                D_800BC7F0 = st06_event_0b_camera_2;
+                wp->tbl_A4 = st06_event_0b_script_1;
                 wp->routine_5++;
             }
             break;
@@ -627,8 +627,8 @@ void st06_event_0b_main(STAGE_ROOM *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_801228A0;
-                wp->tbl_A4 = D_80122754;
+                D_800BC7F0 = st06_event_0b_camera_3;
+                wp->tbl_A4 = st06_event_0b_script_1;
                 wp->routine_5++;
             }
             break;
@@ -649,8 +649,8 @@ void st06_event_0b_main(STAGE_ROOM *wp)
             {
                 STAGE_PL.value_448 = 0;
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_80122894;
-                wp->tbl_A4 = D_80122754;
+                D_800BC7F0 = st06_event_0b_camera_0;
+                wp->tbl_A4 = st06_event_0b_script_1;
                 wp->routine_5++;
             }
             break;
@@ -757,8 +757,8 @@ void st06_event_0d_step_0(STAGE_ROOM *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0 = D_80123140;
-                wp->tbl_A4 = D_80123130;
+                D_800BC7F0 = st06_event_0d_camera;
+                wp->tbl_A4 = st06_event_0d_script;
                 MojiTaskExec2(0, 0xA);
                 Sce_flag_off(0x607);
                 Sce_flag_off(0x608);
@@ -1074,8 +1074,8 @@ void st06_event_0f_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0        = D_801231F4;
-            wp->tbl_A4        = D_80123240;
+            D_800BC7F0        = st06_event_0f_camera_0;
+            wp->tbl_A4        = st06_event_0f_script_0;
             wp->timer_C       = 0;
             wp->reserved09[1] = 0;
             wp->routine_5++;
@@ -1115,8 +1115,8 @@ void st06_event_0f_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading())
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_80123250;
-                wp->tbl_A4    = D_80123468;
+                D_800BC7F0    = st06_event_0f_camera_1;
+                wp->tbl_A4    = st06_event_0f_script_1;
                 wp->routine_5 = 0;
                 wp->routine_4++;
             }
@@ -1311,8 +1311,8 @@ void st06_event_10_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading())
             {
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0            = D_801238CC[wp->reserved09[2]];
-                wp->tbl_A4            = D_801238E0[wp->reserved09[2]];
+                D_800BC7F0            = st06_event_10_camera[wp->reserved09[2]];
+                wp->tbl_A4            = st06_event_10_script[wp->reserved09[2]];
                 wp->timer_C           = 0;
                 Player_work.routine_0 = 3;
                 Player_work.routine_1 = 0;
@@ -1362,9 +1362,9 @@ void st06_event_10_step_4(STAGE_ROOM *wp)
 
     Obj_work_flag_change(0x1A, 0x80);
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0            = D_801238CC[wp->reserved09[2]];
+    D_800BC7F0            = st06_event_10_camera[wp->reserved09[2]];
     pl                    = &Player_work;
-    wp->tbl_A4            = D_801238E0[wp->reserved09[2]];
+    wp->tbl_A4            = st06_event_10_script[wp->reserved09[2]];
     wp->timer_C           = 0;
     Player_work.routine_0 = 3;
     Player_work.routine_1 = 1;
@@ -1590,11 +1590,11 @@ void func_80103384(void)
 {
 }
 
-void func_8010338C(STAGE_ROOM *wp)
+void st06_event_11_step_0(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0        = D_80123944;
-    wp->tbl_A4        = D_801239C0;
+    D_800BC7F0        = st06_event_11_camera;
+    wp->tbl_A4        = st06_event_11_script;
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
     wp->timer_C       = 0;
@@ -1618,7 +1618,7 @@ void st06_event_11_run(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            func_8010338C(wp);
+            st06_event_11_step_0(wp);
             wp->routine_4++;
             break;
         case 1:
@@ -1715,8 +1715,8 @@ void st06_event_12_step_0(STAGE_ROOM *wp)
             wp->reserved09[1] = 0x80;
             // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = D_80123A30;
-            wp->tbl_A4              = D_80123E70;
+            D_800BC7F0              = st06_event_12_camera_0;
+            wp->tbl_A4              = st06_event_12_script_0;
             Sce_slot_open(D_801239F4);
             Map_layer_tbl[0].flags_0  = D_80123EF0;
             Map_layer_tbl[0].value_20 = D_80123EF2;
@@ -1739,8 +1739,8 @@ void st06_event_12_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading())
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = D_80123A80;
-                wp->tbl_A4    = D_80123E80;
+                D_800BC7F0    = st06_event_12_camera_1;
+                wp->tbl_A4    = st06_event_12_script_1;
                 wp->routine_5 = 0;
                 wp->reserved09[1] &= 1;
                 wp->routine_4++;
@@ -2899,19 +2899,19 @@ void func_80105C34(void)
 {
 }
 
-void func_80105C3C(STAGE_ROOM *wp)
+void st06_event_13_step_0(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
     if (Sce_flag_test(0x629))
     {
-        D_800BC7F0 = D_8012411C;
-        wp->tbl_A4 = D_80124374;
+        D_800BC7F0 = st06_event_13_camera_1;
+        wp->tbl_A4 = st06_event_13_script_1;
         Sce_flag_select(0x2E1);
     }
     else
     {
-        D_800BC7F0 = D_80123F74;
-        wp->tbl_A4 = D_801242C4;
+        D_800BC7F0 = st06_event_13_camera_0;
+        wp->tbl_A4 = st06_event_13_script_0;
     }
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
@@ -2940,7 +2940,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
     {
         case 0:
             Fade_start(2);
-            func_80105C3C(wp);
+            st06_event_13_step_0(wp);
             wp->routine_4++;
             pl->flags_0 |= 3;
             Sce_camera_script_exec();
@@ -3293,14 +3293,14 @@ void func_801067C4(void)
 {
 }
 
-void func_801067CC(STAGE_ROOM *wp)
+void st06_event_1a_step_0(STAGE_ROOM *wp)
 {
     STAGE_SPAWNED *obj;
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_80124484;
-    wp->tbl_A4 = D_801245B0;
+    D_800BC7F0 = st06_event_1a_camera;
+    wp->tbl_A4 = st06_event_1a_script;
     for (i = 0; i < 2; i++)
     {
         // One-pass block preserves retail's register allocation and scheduling.
@@ -3330,7 +3330,7 @@ void st06_event_1a_run(STAGE_ROOM *wp)
         case 0:
             if (Player_control_off(&Player_work) != 0)
             {
-                func_801067CC(wp);
+                st06_event_1a_step_0(wp);
                 Sce_camera_script_exec();
                 wp->routine_4++;
             }
@@ -3855,9 +3855,9 @@ void func_80107AE8(void)
 {
 }
 
-void func_80107AF0(STAGE_ROOM *wp)
+void st06_event_59_step_0(STAGE_ROOM *wp)
 {
-    wp->tbl_A4        = D_801247E4;
+    wp->tbl_A4        = st06_event_59_script;
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
     wp->timer_C       = 0;
@@ -3884,7 +3884,7 @@ void st06_event_59_run(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            func_80107AF0(wp);
+            st06_event_59_step_0(wp);
             wp->routine_4++;
             break;
         case 1:
@@ -3936,7 +3936,7 @@ void st06_event_59_run(STAGE_ROOM *wp)
                 wp->routine_4++;
                 Close_EM_WORK((&wp->child_24)[wp->routine_6]);
                 Obj_work_flag_change(0x56, 0xA);
-                func_80107E8C(wp);
+                st06_event_59_step_4(wp);
                 Camera_reset();
             }
             break;
@@ -3983,7 +3983,7 @@ void func_80107E08(STAGE_ROOM *wp)
     }
 }
 
-void func_80107E8C(STAGE_ROOM *wp)
+void st06_event_59_step_4(STAGE_ROOM *wp)
 {
     if (wp->routine_5 & 1)
     {
@@ -4060,11 +4060,11 @@ void func_80108074(STAGE_PL_SCRIPT *wp)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-void func_801080D4(STAGE_ROOM *wp)
+void st06_event_62_step_0(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_80124824;
-    wp->tbl_A4 = D_80124934;
+    D_800BC7F0 = st06_event_62_camera;
+    wp->tbl_A4 = st06_event_62_script;
     Sce_slot_open(&D_801248E4[0]);
     Sce_slot_open(&D_801248E4[1]);
     Sce_slot_open(&D_801248E4[2]);
@@ -4089,7 +4089,7 @@ void st06_event_62_run(STAGE_ROOM *wp)
         case 0:
             if (Player_control_off(&Player_work))
             {
-                func_801080D4(wp);
+                st06_event_62_step_0(wp);
                 Sce_camera_script_exec();
                 wp->routine_4++;
             }

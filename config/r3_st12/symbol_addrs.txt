@@ -238,3 +238,4 @@ st12_room_exit_tbl = 0x801081D4;
 st12_w50_20_move = 0x801019EC; // type:func
 st12_w50_20_action_tbl = 0x80108B94;
 st12_w50_20_action_1 = 0x801018E8; // type:func
+st12_event_camera = 0x801088F4;

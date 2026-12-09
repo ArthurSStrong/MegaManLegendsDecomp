@@ -373,8 +373,8 @@ void st0d_event_20_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = D_8010C8B0;
-            wp->tbl_A4  = D_8010C8FC;
+            D_800BC7F0  = st0d_event_20_camera_0;
+            wp->tbl_A4  = st0d_event_20_script_0;
             wp->timer_C = 0;
             Sce_slot_open(D_8010C84C);
             Sce_slot_open(D_8010C84C + 0x14);
@@ -407,8 +407,8 @@ void st0d_event_20_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading())
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = D_8010C90C;
-                wp->tbl_A4 = D_8010CEEC;
+                D_800BC7F0 = st0d_event_20_camera_1;
+                wp->tbl_A4 = st0d_event_20_script_1;
                 wp->routine_5++;
             }
             break;
@@ -732,16 +732,16 @@ void st0d_event_22_step_0(STAGE_ROOM *wp)
             wp->timer_C = 0;
             if (wp->reserved09[2] == 0)
             {
-                D_800BC7F0 = D_8010D000;
-                wp->tbl_A4 = D_8010D04C;
+                D_800BC7F0 = st0d_event_22_camera_0;
+                wp->tbl_A4 = st0d_event_22_script_0;
                 Sce_slot_open(D_8010CF88);
                 Sce_slot_open(D_8010CF88 + 0x14);
                 Cd_read_comb(0x8A);
             }
             else
             {
-                D_800BC7F0 = D_8010D278;
-                wp->tbl_A4 = D_8010D04C;
+                D_800BC7F0 = st0d_event_22_camera_2;
+                wp->tbl_A4 = st0d_event_22_script_0;
             }
             Fade_start(2);
             Sce_camera_script_exec();
@@ -782,13 +782,13 @@ void st0d_event_22_step_0(STAGE_ROOM *wp)
                 Sce_script_timer_clear();
                 if (wp->reserved09[2] == 0)
                 {
-                    D_800BC7F0 = D_8010D05C;
-                    wp->tbl_A4 = D_8010D258;
+                    D_800BC7F0 = st0d_event_22_camera_1;
+                    wp->tbl_A4 = st0d_event_22_script_1;
                 }
                 else
                 {
-                    D_800BC7F0 = D_8010D2C4;
-                    wp->tbl_A4 = D_8010D430;
+                    D_800BC7F0 = st0d_event_22_camera_3;
+                    wp->tbl_A4 = st0d_event_22_script_2;
                 }
                 wp->routine_5 = 0;
                 wp->routine_6 = 0;

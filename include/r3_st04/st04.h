@@ -212,8 +212,8 @@ extern uint8 st04_exit_lock_tbl[][8];
 extern STAGE_ROOM_FUNC st04_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st04_room_script_tbl[];
 void Sce_script_timer_clear(void);
-extern uint8 D_8010BFD4[];
-extern STAGE_ROOM2_FUNC D_8010BFCC[];
+extern uint8 st04_event_09_camera_0[];
+extern STAGE_ROOM2_FUNC st04_event_09_script_0[];
 STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_eve16_main(ST04_EV *wp);
 
@@ -573,8 +573,8 @@ extern uint8 D_80111D64;              // the saved D_800A395A[1]
 
 void st04_em13_02_action_1(ST04_ACTOR *wp);
 
-extern uint8 D_8010BFE8[];
-extern STAGE_ROOM2_FUNC D_8010BFD8[];
+extern uint8 st04_event_09_camera_1[];
+extern STAGE_ROOM2_FUNC st04_event_09_script_1[];
 
 // The music player (st04_eve15_close): volume and song by the slot's u_C.b.lo.
 extern uint8 st04_eve15_volume_tbl[];

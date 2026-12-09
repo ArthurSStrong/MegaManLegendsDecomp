@@ -440,14 +440,14 @@ void func_80100ECC(STAGE_ROOM *wp)
     }
 }
 
-void func_80100EFC(ST00_ROOM_FX *wp)
+void st00_event_01_step_5(ST00_ROOM_FX *wp)
 {
     STAGE_OBJ *obj;
     sint32 i;
     STAGE_FX *ep;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_8011AF4C;
+    D_800BC7F0 = st00_event_01_camera;
     for (i = 0; i < 16; i++)
     {
         obj = Sce_slot_open(&D_8011AE0C[i]);
@@ -472,7 +472,7 @@ void func_80100EFC(ST00_ROOM_FX *wp)
     ep->z_20                              = 0xE00;
     wp->fx_64                             = ep;
     D_80122428                            = 0;
-    wp->tbl_A4                            = D_8011B2E8;
+    wp->tbl_A4                            = st00_event_01_script;
 }
 
 void func_8010102C(STAGE_ROOM_WORK *wp)
@@ -531,7 +531,7 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             }
             break;
         case 5:
-            func_80100EFC((ST00_ROOM_FX *)wp);
+            st00_event_01_step_5((ST00_ROOM_FX *)wp);
             wp->routine_4++;
             break;
         case 6:
@@ -868,17 +868,17 @@ void func_80101880(void)
 {
 }
 
-void func_80101888(STAGE_ROOM *wp)
+void st00_event_02_step_5(STAGE_ROOM *wp)
 {
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_8011B4B4;
+    D_800BC7F0 = st00_event_02_camera;
     for (i = 0; i < 14; i++)
     {
         Sce_slot_open(&D_8011B388[i]);
     }
-    wp->tbl_A4 = D_8011BA4C;
+    wp->tbl_A4 = st00_event_02_script;
 }
 
 void st00_event_step_call_190c(STAGE_ROOM *wp)
@@ -926,7 +926,7 @@ void st00_event_02_run(STAGE_ROOM *wp)
             }
             break;
         case 5:
-            func_80101888(wp);
+            st00_event_02_step_5(wp);
             wp->routine_4++;
             break;
         case 6:
@@ -1104,17 +1104,17 @@ void func_80101F74(void)
 {
 }
 
-void func_80101F7C(STAGE_ROOM *wp)
+void st00_event_03_step_4(STAGE_ROOM *wp)
 {
     STCOM_SVECTOR unused;
 
     Player_work.flags_0 &= ~3;
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = D_8011BB3C;
+    D_800BC7F0 = st00_event_03_camera;
     D_800C3588 = 2;
     Sce_slot_open(&D_8011BB14[0]);
     Sce_slot_open(&D_8011BB14[1]);
-    wp->tbl_A4        = D_8011BE44;
+    wp->tbl_A4        = st00_event_03_script;
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
     wp->timer_C       = 0;
@@ -1160,7 +1160,7 @@ void st00_event_03_run(STAGE_ROOM *wp)
             }
             break;
         case 4:
-            func_80101F7C(wp);
+            st00_event_03_step_4(wp);
             wp->routine_4++;
             // fall through
         case 5:
