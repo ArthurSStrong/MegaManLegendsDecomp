@@ -331,9 +331,9 @@ void func_80112C84(STAGE_OBJ *wp);
 
 void func_801130A8(STAGE_OBJ *wp);
 
-void func_80113804(STAGE_OBJ *wp);
+void st00_w50_03_variant_4_1_0(STAGE_OBJ *wp);
 
-void func_801135E4(STAGE_OBJ *wp);
+void st00_w50_03_variant_3_1_0(STAGE_OBJ *wp);
 
 void st00_pouncer_close(STAGE_OBJ *wp);
 
@@ -428,7 +428,7 @@ void st00_smoke_column_puff_init(STAGE_SPARK *wp);
 
 void func_80100D34(STAGE_ROOM *wp);
 
-void func_80113054(STAGE_FX *wp);
+void st00_w50_03_variant_1_1(STAGE_FX *wp);
 
 void func_801014EC(STAGE_ROOM *wp);
 
@@ -469,40 +469,40 @@ void st00_w5a4_08_02_pose_1(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_2_tbl[];
 void st00_w5a4_08_02_pose_2(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA10[];
-void func_80113010(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_0_tbl[];
+void st00_w50_03_variant_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA28[];
-void func_80113130(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_1_tbl[];
+void st00_w50_03_variant_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA34[];
-void func_80113280(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_2_1_tbl[];
+void st00_w50_03_variant_2_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA48[];
-void func_801134A8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_2_3_tbl[];
+void st00_w50_03_variant_2_3(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA58[];
-void func_801134E4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_2_tbl[];
+void st00_w50_03_variant_2(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA68[];
-void func_80113564(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_5_1_tbl[];
+void st00_w50_03_variant_5_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA70[];
-void func_801135A0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_5_tbl[];
+void st00_w50_03_variant_5(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA78[];
-void func_8011372C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_3_1_tbl[];
+void st00_w50_03_variant_3_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA8C[];
-void func_80113768(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_3_tbl[];
+void st00_w50_03_variant_3(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CAA0[];
-void func_80113B78(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_4_1_tbl[];
+void st00_w50_03_variant_4_1(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CAB8[];
-void func_80113BB4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_03_variant_4_tbl[];
+void st00_w50_03_variant_4(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CAC0[];
+extern STAGE_OBJ_FUNC st00_w50_03_variant_tbl[];
 void st00_w50_03_main(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st00_trigger_tbl[];
@@ -578,7 +578,7 @@ void st00_w5a4_05_01_pose_7_1(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_12_1(STAGE_OBJ *wp);
 
-void func_80113B2C(STAGE_FX *wp);
+void st00_w50_03_variant_4_1_4(STAGE_FX *wp);
 
 void func_80100BE8(STAGE_ROOM *wp);
 
@@ -793,7 +793,7 @@ extern uint16 D_8011C940[];
 extern uint16 D_8011C942[];
 extern uint16 D_8011C944[];
 extern uint8 *D_8011C9FC[];
-extern uint8 D_8011CA94[][2]; // by frame: u, v (func_8011381C)
+extern uint8 D_8011CA94[][2]; // by frame: u, v (st00_w50_03_variant_4_1_1)
 extern STCOM_FIXED_VECTOR D_8011CB08[];
 extern sint32 D_8011CB0C;
 extern sint32 D_8011CB10;
@@ -840,9 +840,9 @@ void func_80113528(ST00_FX *wp);
 
 void func_8011308C(ST00_FX *wp);
 
-void func_80113544(ST00_FX *wp);
+void st00_w50_03_variant_5_1_1(ST00_FX *wp);
 
-void func_80113390(ST00_FX *wp);
+void st00_w50_03_variant_2_3_0(ST00_FX *wp);
 
 void st00_w50_03_move(STAGE_OBJ *wp);
 
@@ -859,7 +859,7 @@ void st00_w5a4_05_01_init(STAGE_OBJ *wp);
 
 void Close_WORK_50(void *wp);
 
-extern STAGE_OBJ_FUNC D_8011CA3C[];
+extern STAGE_OBJ_FUNC st00_w50_03_variant_2_2_tbl[];
 void Close_WORK_5A4(void *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_3_tbl[];
@@ -1142,7 +1142,7 @@ void st00_eve03_clut_blend(STCOM02_WORK *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_03_pose_tbl[];
 extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_tbl[];
-extern ST00_LOWER_FUNC D_8011CA20[];
+extern ST00_LOWER_FUNC st00_w50_03_variant_1_2_action_tbl[];
 
 // A matrix-drawn slot whose byte at +0xD scales the matrix (st00_w50_02_main).
 typedef struct
@@ -1261,7 +1261,7 @@ typedef struct
 
 void func_8011877C(STCOM_SVECTOR *pos, sint32 a1, sint32 a2);
 
-extern ST00_LOWER_FUNC D_8011CA08[];
+extern ST00_LOWER_FUNC st00_w50_03_variant_0_0_action_tbl[];
 STCOM_MATRIX *RotMatrixY(sint32 r, STCOM_MATRIX *m);
 
 void st00_stcom19_close(STAGE_PANEL_WORK *wp);
@@ -1588,7 +1588,7 @@ void st00_em1d_02_main(ST00_SWAY *wp);
 
 void st00_w50_02_init(ST00_STCOM19_WORK *wp);
 
-// The player's work slot as func_80112E80 reads it: two hand points and the body matrix.
+// The player's work slot as st00_w50_03_variant_0_2 reads it: two hand points and the body matrix.
 typedef struct
 {
     uint8 reserved00[0x198];  // 000
