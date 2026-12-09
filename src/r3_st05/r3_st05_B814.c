@@ -248,7 +248,7 @@ void st05_em00_05_action_2(ST05_ACTOR *wp)
             wp->routine_2++;
             wp->anim_AC      = 2;
             wp->velocity.v.x = 0x80;
-            wp->turn_64      = D_80130B24[wp->variant_3].pad;
+            wp->turn_64      = st05_em00_05_target_tbl[wp->variant_3].pad;
             wp->frame_110    = 9;
             wp->ctl2.timer_4 = 0xA;
             break;
@@ -270,12 +270,13 @@ void st05_em00_05_action_2(ST05_ACTOR *wp)
             {
                 Sound_call2(0xD7, &wp->position);
             }
-            wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &D_80130B24[wp->variant_3],
-                                                    wp->rotation.y, wp->turn_64)) &
-                             0xFFF;
+            wp->rotation.y =
+                (wp->rotation.y + Muku(&wp->position, &st05_em00_05_target_tbl[wp->variant_3],
+                                       wp->rotation.y, wp->turn_64)) &
+                0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
-            dx = wp->position.x - D_80130B24[wp->variant_3].x;
-            dz = wp->position.z - D_80130B24[wp->variant_3].z;
+            dx = wp->position.x - st05_em00_05_target_tbl[wp->variant_3].x;
+            dz = wp->position.z - st05_em00_05_target_tbl[wp->variant_3].z;
             if (dx * dx + dz * dz < 0x800)
             {
                 wp->anim_AC      = 0;

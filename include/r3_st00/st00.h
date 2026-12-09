@@ -815,11 +815,11 @@ extern uint8 D_8011CE21[];
 extern uint16 D_8011CE22[];
 extern sint32 st00_jet_flame_puff_color_tbl[];
 extern uint32 st00_eve01_set_key_tbl[];
-extern STCOM02_STEP *D_8011CF28[]; // palette fade scripts, by index_3 (st00_eve03_init)
+extern STCOM02_STEP *st00_eve03_script_tbl[]; // palette fade scripts, by index_3 (st00_eve03_init)
 
 extern uint8 D_80122424;
-extern STAGE_FX *D_80122450;
-extern STAGE_FX *D_80122454;
+extern STAGE_FX *st00_em0a_02_jet_flame_0;
+extern STAGE_FX *st00_em0a_02_jet_flame_1;
 extern sint16 D_8012245A;
 extern sint16 D_8012245C;
 extern STAGE_LIP_CUES D_80122470;
@@ -1555,7 +1555,7 @@ typedef struct
 {
     sint8 flags_0;                     // 00
     uint8 reserved01[2];               // 01
-    uint8 variant_3;                   // 03: row of D_8011BF60
+    uint8 variant_3;                   // 03: row of st00_em1d_02_param_tbl
     uint8 reserved04[4];               // 04
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
@@ -2058,7 +2058,8 @@ extern ST00_UV_SCROLL st00_eve01_uv_scroll_tbl[4];
 
 extern ST00_ACTOR_FUNC_B st00_em1f_tbl[];
 
-// A row of D_8011BF60 (by ST00_SWAY's variant_3): where it starts and how it turns and bobs.
+// A row of st00_em1d_02_param_tbl (by ST00_SWAY's variant_3): where it starts and how it turns
+// and bobs.
 typedef struct
 {
     sint16 x;        // 0
@@ -2071,7 +2072,7 @@ typedef struct
     uint16 period_E; // E
 } ST00_SWAY_DATA;
 
-extern ST00_SWAY_DATA D_8011BF60[];
+extern ST00_SWAY_DATA st00_em1d_02_param_tbl[];
 
 void st00_em1d_02_init(ST00_SWAY *wp);
 
@@ -2090,7 +2091,7 @@ typedef struct
     uint16 blend;
 } ST00_PAL_RANGE;
 
-extern ST00_PAL_RANGE D_8011CF38[];
+extern ST00_PAL_RANGE st00_eve03_pal_range_tbl[];
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 

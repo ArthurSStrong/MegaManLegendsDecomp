@@ -15,9 +15,9 @@ void st13_eve18_init(STAGE_OBJ *wp)
         wp->routine_0 = 2;
         return;
     }
-    D_80118D50[0] = NULL;
-    D_80118D50[1] = NULL;
-    D_80118D50[2] = NULL;
+    st13_eve18_obj[0] = NULL;
+    st13_eve18_obj[1] = NULL;
+    st13_eve18_obj[2] = NULL;
     for (i = 0; i < 3; i++)
     {
         obj = Open_WORK_5A4();
@@ -28,16 +28,16 @@ void st13_eve18_init(STAGE_OBJ *wp)
             obj->variant_3          = i;
             obj->u_C.b.byte_C       = 0;
             obj->u_C.b.byte_D       = 0;
-            obj->position.x         = D_80118C54[i].x;
+            obj->position.x         = st13_eve18_pos_tbl[i].x;
             obj->position.y         = -1;
-            obj->position.z         = D_80118C54[i].z;
+            obj->position.z         = st13_eve18_pos_tbl[i].z;
             obj->rotation.x         = 0;
             obj->position_fixed.v.z = obj->position.z << 16;
             obj->position_fixed.v.y = obj->position.y << 16;
             obj->rotation.y         = 0;
             obj->rotation.z         = 0;
             obj->position_fixed.v.x = obj->position.x << 16;
-            D_80118D50[i]           = obj;
+            st13_eve18_obj[i]       = obj;
         }
     }
     Sce_exit_lock(0xC, 1, 3);
@@ -81,12 +81,12 @@ void st13_eve18_action_1(STAGE_OBJ *wp)
     {
         Player_control_on(&Player_work);
         STAGE_PL.flags_bd &= ~0x40;
-        D_80118D50[0]->u_C.b.byte_D = 1;
-        D_80118D50[1]->u_C.b.byte_D = 1;
-        D_80118D50[2]->u_C.b.byte_D = 1;
-        Gauge_open(D_80118D50[0], 0, 0, 0x51, D_80118C74);
-        Gauge_open(D_80118D50[1], 0, 0x14, 0x51, D_80118C78);
-        Gauge_open(D_80118D50[2], 0, 0x28, 0x51, D_80118C7C);
+        st13_eve18_obj[0]->u_C.b.byte_D = 1;
+        st13_eve18_obj[1]->u_C.b.byte_D = 1;
+        st13_eve18_obj[2]->u_C.b.byte_D = 1;
+        Gauge_open(st13_eve18_obj[0], 0, 0, 0x51, D_80118C74);
+        Gauge_open(st13_eve18_obj[1], 0, 0x14, 0x51, D_80118C78);
+        Gauge_open(st13_eve18_obj[2], 0, 0x28, 0x51, D_80118C7C);
         wp->routine_1++;
     }
 }
@@ -98,7 +98,7 @@ void st13_eve18_action_2(STAGE_OBJ *wp)
     life = 0;
     for (i = 0; i < 3; i++)
     {
-        life |= D_80118D50[i]->life_6E;
+        life |= st13_eve18_obj[i]->life_6E;
     }
     if (life == 0 && Sound_fade_flags == 0)
     {
@@ -140,7 +140,7 @@ void st13_eve1c_move(STAGE_EV *wp)
     switch (wp->routine_0)
     {
         case 0:
-            if (Sce_flag_test(D_80118C80[wp->variant_3]))
+            if (Sce_flag_test(st13_eve1c_flag_tbl[wp->variant_3]))
             {
                 STAGE_PL_BYTE(0xBD) |= 0x40;
                 wp->routine_0++;

@@ -1258,6 +1258,6 @@ void st1a_shl35_move(STAGE_PROP *wp)
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
     RotMatrixYXZ(&wp->rotation, &wp->matrix_8C.m);
-    ScaleMatrix(&wp->matrix_8C.m, &D_80133198);
+    ScaleMatrix(&wp->matrix_8C.m, &st1a_shl35_scale);
     wp->position_AC = wp->position;
 }

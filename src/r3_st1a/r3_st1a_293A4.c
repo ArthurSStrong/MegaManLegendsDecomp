@@ -643,10 +643,10 @@ void st1a_wall_shards_move(ST1A_SHARDS *wp)
                 pos.y      = (rec->pos_0.y + rec->vel_8.y * wp->time_28) >> 4;
                 pos.z      = (rec->pos_0.z + rec->vel_8.z * wp->time_28) >> 4;
                 pos.pad    = (rec->pos_0.pad + rec->vel_8.pad * wp->time_28) >> 4;
-                u0         = D_80138F48[rec->tex_10].u;
-                u1         = u0 + D_80138F48[rec->tex_10].w;
-                v0         = D_80138F48[rec->tex_10].v;
-                v1         = v0 + D_80138F48[rec->tex_10].h;
+                u0         = st1a_wall_shards_tex_tbl[rec->tex_10].u;
+                u1         = u0 + st1a_wall_shards_tex_tbl[rec->tex_10].w;
+                v0         = st1a_wall_shards_tex_tbl[rec->tex_10].v;
+                v1         = v0 + st1a_wall_shards_tex_tbl[rec->tex_10].h;
                 p          = Billboard_alloc();
                 p->code_4  = 0x2C808080 - rec->shade_11 * 0x80808;
                 p->xy_8    = (uint16)pos.x | (pos.y << 16);

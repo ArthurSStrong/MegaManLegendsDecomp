@@ -466,3 +466,5 @@ st03_em24_01_box = 0x801170F8;
 st03_em25_01_box2 = 0x80117128;
 st03_em26_01_box = 0x8011715C;
 st03_stcom04_cam_target = 0x8011CAE8;
+st03_shl0c_path_tbl = 0x80117204;
+st03_shl0c_accel_tbl = 0x80117200;

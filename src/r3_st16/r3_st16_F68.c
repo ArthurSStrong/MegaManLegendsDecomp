@@ -312,31 +312,31 @@ void st16_em0a_32_pose_2(STAGE_OBJ *wp)
         case 3:
             if (--wp->u_C.timer == 0)
             {
-                wp->u_C.timer = 0x40;
-                D_8010E054    = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 0);
-                D_8010E058    = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 0);
+                wp->u_C.timer        = 0x40;
+                st16_em0a_32_flame_0 = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 0);
+                st16_em0a_32_flame_1 = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 0);
                 wp->routine_2++;
             }
             break;
         case 4:
             if (--wp->u_C.timer == 0)
             {
-                D_8010E054->routine_0 = 2;
-                D_8010E058->routine_0 = 2;
-                D_8010E054            = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 1);
-                D_8010E058            = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 1);
-                wp->u_C.timer         = 0x20;
+                st16_em0a_32_flame_0->routine_0 = 2;
+                st16_em0a_32_flame_1->routine_0 = 2;
+                st16_em0a_32_flame_0            = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 1);
+                st16_em0a_32_flame_1            = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 1);
+                wp->u_C.timer                   = 0x20;
                 wp->routine_2++;
             }
             break;
         case 5:
             if (--wp->u_C.timer == 0)
             {
-                wp->u_C.timer         = 0x28;
-                D_8010E054->routine_0 = 2;
-                D_8010E058->routine_0 = 2;
-                D_8010E054            = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 2);
-                D_8010E058            = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 2);
+                wp->u_C.timer                   = 0x28;
+                st16_em0a_32_flame_0->routine_0 = 2;
+                st16_em0a_32_flame_1->routine_0 = 2;
+                st16_em0a_32_flame_0            = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 2);
+                st16_em0a_32_flame_1            = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 2);
                 wp->routine_2++;
                 if (STAGE_GAME_VALUE_52 != 7 || Sce_flag_test(0x21) == 0)
                 {
@@ -351,11 +351,11 @@ void st16_em0a_32_pose_2(STAGE_OBJ *wp)
             Obj_pos_set(wp, 0x900, -0xFA, 0);
             if (--wp->u_C.timer == 0)
             {
-                D_8010E054->routine_0 = 2;
-                D_8010E058->routine_0 = 2;
-                wp->position.x        = -0x12AC;
-                wp->position.y        = -0x76C;
-                wp->position.z        = 0x118;
+                st16_em0a_32_flame_0->routine_0 = 2;
+                st16_em0a_32_flame_1->routine_0 = 2;
+                wp->position.x                  = -0x12AC;
+                wp->position.y                  = -0x76C;
+                wp->position.z                  = 0x118;
                 wp->routine_2++;
             }
             break;

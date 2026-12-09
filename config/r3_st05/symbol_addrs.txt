@@ -705,3 +705,7 @@ st05_plane_bank_roll_tbl = 0x8013192C;
 st05_shl22_point_tbl = 0x801322CC;
 st05_shl22_route_tbl = 0x801322E4;
 st05_shl22_turn_tbl = 0x80132390;
+st05_w5a4_09_05_anim_tbl = 0x80131A74;
+st05_em2a_anim_tbl = 0x80131894;
+st05_shl22_start_pos_tbl = 0x8013231C;
+st05_em00_05_target_tbl = 0x80130B24;

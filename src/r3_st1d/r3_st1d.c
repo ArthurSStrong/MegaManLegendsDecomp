@@ -1466,8 +1466,8 @@ void st1d_w5a4_14_action_2(ST1D_VIEW *wp)
             {
                 if (!(spark->timer_4C & 3))
                 {
-                    joint            = D_80114B50[spark->rand_52.b & 7].joint_0;
-                    spark->offset_38 = D_80114B50[(sint8)(spark->rand_52.b & 7)]
+                    joint            = st1d_w5a4_14_spark_joint_tbl[spark->rand_52.b & 7].joint_0;
+                    spark->offset_38 = st1d_w5a4_14_spark_joint_tbl[(sint8)(spark->rand_52.b & 7)]
                                            .offset_2; // indexed again, not reused
                     fx               = Open_EFFECT_WORK();
                     if (fx != NULL)

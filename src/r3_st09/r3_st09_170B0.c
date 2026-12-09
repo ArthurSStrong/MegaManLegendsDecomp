@@ -73,7 +73,7 @@ void st09_eve02_init(ST09_EVENT *wp)
 
     for (i = 0; i < 3; i++)
     {
-        wp->cell_C[i]                  = Scr_cell_get(&D_8011E3C8[i]);
+        wp->cell_C[i]                  = Scr_cell_get(&st09_eve02_pos_tbl[i]);
         wp->value_14[i]                = 0x80;
         wp->delay_5[i]                 = i << 6;
         ST09_MAP_OBJS[wp->cell_C[i]].y = -0x180;

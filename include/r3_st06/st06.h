@@ -694,9 +694,9 @@ extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_
 extern uint8 st06_em24_03_box2[];
 extern uint8 st06_em24_03_box[];
 // Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
-extern STCOM_SVECTOR D_8012539C[];
+extern STCOM_SVECTOR st06_em24_03_target_tbl[];
 extern STCOM_SVECTOR D_801253AC;
-extern uint32 D_801253B4[]; // squared arrival distances by value_D
+extern uint32 st06_em24_03_range_tbl[]; // squared arrival distances by value_D
 extern uint8 D_801253C4[];
 extern uint8 st06_em25_04_box[];
 extern uint8 st06_em25_0b_box[];
@@ -729,7 +729,7 @@ extern sint16 D_801258C2;
 extern sint16 D_801258C4;
 extern sint16 D_801258C6;
 extern uint16 D_801258C8[];
-extern uint8 D_801258D4[];
+extern uint8 st06_w5a4_0d_01_homing_fire_joint_tbl[];
 // Where each of the seven crabs starts (st06_crab_mgr_reset): a word for +0xC and the position,
 // with the angle in pad.
 typedef struct
@@ -756,7 +756,7 @@ typedef struct
     sint16 turn_2;  // 2
 } ST06_LEG;
 
-extern ST06_LEG D_8012B91C[];
+extern ST06_LEG st06_shl29_path_tbl[];
 // Where each of st06_smoke_plume_init's particle columns starts.
 extern STCOM_SVECTOR st06_smoke_plume_src_tbl[];
 extern uint16 D_8012B984[];

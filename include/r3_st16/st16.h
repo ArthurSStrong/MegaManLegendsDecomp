@@ -41,8 +41,8 @@ extern STAGE_OBJ_FUNC st16_em0a_32_pose_tbl[]; // routine_1 handlers (st16_em0a_
 extern STAGE_UVW st16_jet_flame_charge_uv_tbl[];
 extern STAGE_UVW st16_jet_flame_burn_uv_tbl[];
 extern uint32 st16_jet_flame_puff_color_tbl[]; // colors by frame (st16_jet_flame_puff_main)
-extern STAGE_FX *D_8010E054;
-extern STAGE_FX *D_8010E058;
+extern STAGE_FX *st16_em0a_32_flame_0;
+extern STAGE_FX *st16_em0a_32_flame_1;
 
 void st16_entry_set_0374(uint8 mode);
 void func_801005E4(STAGE_ROOM_WORK *wp);

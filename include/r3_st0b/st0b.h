@@ -212,7 +212,7 @@ typedef struct
     uint8 reservedC4[8];         // C4
     sint32 wave_CC;              // CC (+0x44C): into D_800BBCF8, 0 to 63
     STAGE_OBJ *child_D0;         // D0 (+0x450)
-    STCOM_SVECTOR *path_D4;      // D4: into D_8011AB24
+    STCOM_SVECTOR *path_D4;      // D4: into st0b_w5a4_0c_01_path_tbl
     uint16 msg_D8;               // D8: messages already shown
     sint16 base_DA;              // DA (+0x45A): the height it bobs around
     sint16 count_DC;             // DC (+0x45C)
@@ -557,7 +557,7 @@ extern STAGE_ROOM2_FUNC D_8011A394[];
 extern uint8 D_8011A3C4[];
 extern STAGE_ROOM2_FUNC D_8011A410[];
 extern uint8 D_8011AAF0[];
-extern STCOM_SVECTOR D_8011AB24[][4];
+extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4];
 extern uint8 st0b_w5a4_0c_01_box[];
 extern STCOM_SVECTOR D_8011AB54;
 extern sint16 D_8011AB56;
@@ -568,7 +568,7 @@ extern uint8 D_8011ABC4[];
 extern sint16 D_8011ABD4;
 extern sint16 D_8011ABD6;
 extern sint16 D_8011ABD8;
-extern uint8 D_8011ABDC[];
+extern uint8 st0b_w5a4_0c_01_damage_pal_tbl[];
 extern sint16 D_8011ABE4;
 extern sint16 D_8011ABE6;
 extern sint16 D_8011ABE8;
@@ -586,7 +586,7 @@ extern uint8 D_8011B778[];
 extern uint8 st0b_ferry_path1[];
 extern uint8 st0b_ferry_path0[];
 extern uint16 D_8011BB50;
-extern STCOM_SVECTOR D_8011BBB8;
+extern STCOM_SVECTOR st0b_ferry_switch_pos;
 extern uint8 st0b_sign_box[];
 extern sint32 st0b_sign_msg_tbl[];
 extern sint32 st0b_sign_flag_on_tbl[];
@@ -596,7 +596,7 @@ extern sint16 D_8011BCD0[][4]; // ST0B_SPLASH sizes by variant and value_C
 extern sint16 D_8011BCE8[][4]; // and their growth
 extern sint16 D_8011BD00[];    // variant 0's second size by value_C
 extern sint16 D_8011BD18[][4]; // and its growth
-extern uint8 D_8011BD30[];
+extern uint8 st0b_splash_scale_tbl[];
 extern sint32 st0b_wake_dist_tbl[];
 extern sint32 st0b_wake_size_tbl[];
 extern sint32 st0b_wake_height_tbl[];
@@ -1832,7 +1832,8 @@ typedef struct
     uint8 reservedF4[0x18];                 // F4
 } ST0B_TRAIL5;
 
-extern ST0B_UV D_8011BC4C[]; // texture corners of st0b_torpedo_trail_draw's trail sprites
+// texture corners of st0b_torpedo_trail_draw's trail sprites
+extern ST0B_UV st0b_torpedo_trail_uv_tbl[];
 
 void st0b_torpedo_explode(STAGE_OBJ *wp);
 void st0b_torpedo_trail_draw(ST0B_TRAIL5 *wp);
@@ -2559,7 +2560,7 @@ typedef struct
     sint16 angle;
 } ST0B_PLACE;
 
-// Kind 0x2C's setup per index (D_8011C334): the variant and the bytes at +0xC..+0xF.
+// Kind 0x2C's setup per index (st0b_eve09_em_setup_tbl): the variant and the bytes at +0xC..+0xF.
 typedef struct
 {
     sint32 variant_0;
@@ -2574,8 +2575,8 @@ typedef struct
 } ST0B_SETUP_32;
 
 extern ST0B_SETUP_32 D_8011C314[];
-extern ST0B_SETUP_2C D_8011C334[];
-extern STAGE_OBJ *D_8012036C[]; // the kind 0x2C objects by index
+extern ST0B_SETUP_2C st0b_eve09_em_setup_tbl[];
+extern STAGE_OBJ *st0b_eve09_em_tbl[]; // the kind 0x2C objects by index
 extern STAGE_OBJ *D_801203D4[]; // the kind 0x32 objects by index
 
 void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place);
@@ -2665,7 +2666,7 @@ typedef struct
 
 #define ST0B_SP_160 ((ST0B_SP_ANIM *)0x1F800160)
 
-extern sint16 D_8011AB5C[];
+extern sint16 st0b_w5a4_0c_01_start_pos[];
 
 // The 0x10C-byte shell func_80105DF4 fires (kind 6).
 typedef struct

@@ -36,7 +36,7 @@ extern STAGE_MOUTH_CUE D_80102688[];
 extern STAGE_MOUTH_CUE D_801026DC[];
 extern STAGE_FUNC st18_w5a4_06_pose_tbl[]; // routine_1 handlers (st18_w5a4_06_main)
 extern STAGE_FUNC st18_em0a_pose_tbl[]; // routine_1 handlers (st18_em0a_main)
-extern sint32 D_801027F4[][2];
+extern sint32 st18_eve0b_uv_tbl[][2];
 // Lip-sync state: arrays, as GCC keeps their addresses in registers for a read-modify-write.
 extern STAGE_MOUTH *D_801078B4[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail

@@ -91,19 +91,19 @@ void st06_shl29_move(ST06_10C_B *wp)
             {
                 if (wp->rotation.v.y == 0x800)
                 {
-                    if (wp->position.z >= D_8012B91C[wp->value_C].limit_0)
+                    if (wp->position.z >= st06_shl29_path_tbl[wp->value_C].limit_0)
                     {
                         wp->value_D = 8;
                     }
                 }
                 else if (wp->rotation.v.y == 0x400 &&
-                         wp->position.x <= D_8012B91C[wp->value_C].limit_0)
+                         wp->position.x <= st06_shl29_path_tbl[wp->value_C].limit_0)
                 {
                     wp->value_D = 8;
                 }
                 if (wp->value_D == 8)
                 {
-                    if (D_8012B91C[wp->value_C].turn_2 == 0)
+                    if (st06_shl29_path_tbl[wp->value_C].turn_2 == 0)
                     {
                         Close_SHL_WORK(wp);
                         break;
@@ -113,7 +113,7 @@ void st06_shl29_move(ST06_10C_B *wp)
             }
             else
             {
-                wp->rotation.v.y += D_8012B91C[wp->value_C - 1].turn_2;
+                wp->rotation.v.y += st06_shl29_path_tbl[wp->value_C - 1].turn_2;
                 wp->value_D--;
             }
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);

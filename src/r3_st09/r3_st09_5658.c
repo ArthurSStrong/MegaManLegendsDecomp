@@ -1297,8 +1297,8 @@ void st09_em13_01_action_0(ST09_ACTOR *wp)
             for (i = 0, obj = Em_work_tbl; i < 16; i++, obj++)
             {
                 if ((Em_work_used & (0x80000000 >> i)) && obj->kind_2 != 0x13 &&
-                    (uint8)((obj->position.x >> 9) - D_8011DF64.x) < D_8011DF64.w &&
-                    (uint8)((obj->position.z >> 9) - D_8011DF64.z) < D_8011DF64.d)
+                    (uint8)((obj->position.x >> 9) - st09_em13_01_area.x) < st09_em13_01_area.w &&
+                    (uint8)((obj->position.z >> 9) - st09_em13_01_area.z) < st09_em13_01_area.d)
                 {
                     break;
                 }
@@ -1315,8 +1315,8 @@ void st09_em13_01_action_0(ST09_ACTOR *wp)
             {
                 ctl->timer_4--;
             }
-            dx = (pl->position.x >> 9) - D_8011DF64.x;
-            dz = (pl->position.z >> 9) - D_8011DF64.z;
+            dx = (pl->position.x >> 9) - st09_em13_01_area.x;
+            dz = (pl->position.z >> 9) - st09_em13_01_area.z;
             if (pl->target_184 == wp)
             {
                 pl->target_184 = NULL;
@@ -1342,7 +1342,7 @@ void st09_em13_01_action_0(ST09_ACTOR *wp)
                     MojiTaskExec2(4, wp->timer_C + 5);
                 }
             }
-            else if ((uint32)dx >= D_8011DF64.w || (uint32)dz >= D_8011DF64.d)
+            else if ((uint32)dx >= st09_em13_01_area.w || (uint32)dz >= st09_em13_01_area.d)
             {
                 if ((sint16)ctl->timer_4 == 0)
                 {

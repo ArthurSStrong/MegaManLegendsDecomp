@@ -493,7 +493,7 @@ void st17_em0a_07_pose_2(STAGE_OBJ *wp)
     wp->position.y += D_800BBCF8[frame & 0x3F] >> 10;
     if (wp->u_C.b.byte_C != 0)
     {
-        wp->rotation.z += D_8011AF0C[frame & 3];
+        wp->rotation.z += st17_em0a_07_roll_tbl[frame & 3];
     }
 }
 
@@ -1343,7 +1343,7 @@ void st17_em32_03_move(STAGE_OBJ *wp)
             else
             {
                 index          = part->value_C % 36;
-                wp->rotation.z = D_8011B060[index];
+                wp->rotation.z = st17_em32_03_angle_tbl[index];
                 part->value_C  = (part->value_C + 1) & 0x7FFF;
             }
         }
@@ -5047,8 +5047,8 @@ void st17_w5a4_0f_00_init(STAGE_OBJ *wp)
     wp->position_fixed.v.y = wp->position.y << 16;
     for (i = 0; i < 8; i++)
     {
-        D_80122AC8[i].value_0 = 0;
-        D_80122AC8[i].value_4 = 0;
+        st17_w5a4_0f_00_atari_hit_tbl[i].value_0 = 0;
+        st17_w5a4_0f_00_atari_hit_tbl[i].value_4 = 0;
     }
     hw->timer_2 = 0x80;
     hw->value_4 = 0x3C;
@@ -5094,7 +5094,7 @@ void st17_w5a4_0f_00_damage(STAGE_OBJ *wp)
     }
     for (i = 0; i < 8; i++)
     {
-        damage = D_80122AC8[i].value_0 & 0xFFFFFF;
+        damage = st17_w5a4_0f_00_atari_hit_tbl[i].value_0 & 0xFFFFFF;
         if (damage != 0)
         {
             goto hit;
@@ -5117,17 +5117,18 @@ void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp)
 
     for (i = 0; i < 8; i++)
     {
-        D_80122AC8[i].value_0 = 0;
-        D_80122A88[i]         = ST17_JOINT(wp)[st17_w5a4_0f_00_atari_joint_tbl[i]];
+        st17_w5a4_0f_00_atari_hit_tbl[i].value_0 = 0;
+        st17_w5a4_0f_00_atari_pos_tbl[i] =
+            ST17_JOINT(wp)[st17_w5a4_0f_00_atari_joint_tbl[i]];
         if (i == 0)
         {
-            Set_Atari(&D_80122A88[0], st17_w5a4_0f_00_atari_size_tbl[0], 0, 0x8000, wp->value_1,
-                      &D_80122AC8[0], 0x4080000, 0, 0);
+            Set_Atari(&st17_w5a4_0f_00_atari_pos_tbl[0], st17_w5a4_0f_00_atari_size_tbl[0], 0,
+                      0x8000, wp->value_1, &st17_w5a4_0f_00_atari_hit_tbl[0], 0x4080000, 0, 0);
         }
         else
         {
-            Set_Atari(&D_80122A88[i], st17_w5a4_0f_00_atari_size_tbl[i], 0, 0x8000, wp->value_1,
-                      &D_80122AC8[i], 0x4080000, 0, 0x80);
+            Set_Atari(&st17_w5a4_0f_00_atari_pos_tbl[i], st17_w5a4_0f_00_atari_size_tbl[i], 0,
+                      0x8000, wp->value_1, &st17_w5a4_0f_00_atari_hit_tbl[i], 0x4080000, 0, 0x80);
         }
     }
 }
@@ -5414,7 +5415,7 @@ void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp)
         wp->routine_2++;
         return;
     }
-    y                      = wp->position.y + D_8011BD38[count & 0xF];
+    y                      = wp->position.y + st17_w5a4_0f_00_bob_tbl[count & 0xF];
     wp->position.y         = y;
     wp->position_fixed.v.y = y << 16;
     st17_w5a4_0f_00_spread_fire(wp);
@@ -5532,8 +5533,8 @@ void st17_w5a4_0f_00_defeat_start(STAGE_OBJ *wp)
     Sound_key_off_voice(0x13);
     for (i = 0; i < 4; i++)
     {
-        pos = ST17_JOINT(wp)[D_8011BCC8[i].joint];
-        pos.y -= D_8011BCC8[i].drop;
+        pos = ST17_JOINT(wp)[st17_w5a4_0f_00_smoke_joint_tbl[i].joint];
+        pos.y -= st17_w5a4_0f_00_smoke_joint_tbl[i].drop;
         ext->sparks_24[i] = ((ST17_SPARK5_FUNC)st17_smoke_column_open)(&pos, 0x80, 1, 0x10, -8);
     }
     wp->routine_1 = 3;
@@ -5553,7 +5554,7 @@ void st17_w5a4_0f_00_wreck_update(STAGE_OBJ *wp)
                 (sint16)wp->value_48.words.fraction);
     if (wp->u_4E0.hw.value_4 == 0)
     {
-        wp->u_4E0.hw.value_4 = D_8011BD48[rand() & 7];
+        wp->u_4E0.hw.value_4 = st17_w5a4_0f_00_burst_time_tbl[rand() & 7];
         for (i = 0; i < 3; i++)
         {
             joint = st17_w5a4_0f_00_wreck_joint_tbl[rand() & 0xF];
@@ -5574,8 +5575,8 @@ void st17_w5a4_0f_00_wreck_update(STAGE_OBJ *wp)
     }
     for (i = 0; i < 4; i++)
     {
-        pos = ST17_JOINT(wp)[D_8011BCC8[i].joint];
-        pos.y -= D_8011BCC8[i].drop;
+        pos = ST17_JOINT(wp)[st17_w5a4_0f_00_smoke_joint_tbl[i].joint];
+        pos.y -= st17_w5a4_0f_00_smoke_joint_tbl[i].drop;
         ext->sparks_24[i]->x_1C = pos.x;
         ext->sparks_24[i]->y_1E = pos.y;
         ext->sparks_24[i]->z_20 = pos.z;
@@ -5896,7 +5897,7 @@ void st17_w5a4_0f_02_move(STAGE_OBJ *wp)
             wp->u_C.b.byte_D     = 0;
             EM_Char_Set(wp, 9, 0);
             wp->routine_0++;
-            model                       = st17_w5a4_03_open(wp, 3, D_80122B08);
+            model                       = st17_w5a4_03_open(wp, 3, st17_w5a4_0f_02_pos_tbl);
             ST17_SCENE_OBJ(scene, 0x1F) = model;
             model->flags_6 |= 0x20;
             break;
@@ -5947,9 +5948,9 @@ void st17_w5a4_0f_02_move(STAGE_OBJ *wp)
     for (i = 0; i < 7; i++)
     {
         RotMatrixYXZ(&wp->rotation, &m);
-        ApplyMatrixSV(&m, &D_8011BDC8[i], &v);
-        D_80122B08[i].x = wp->position.x + v.x;
-        D_80122B08[i].y = wp->position.y + v.y;
-        D_80122B08[i].z = wp->position.z + v.z;
+        ApplyMatrixSV(&m, &st17_w5a4_0f_02_offset_tbl[i], &v);
+        st17_w5a4_0f_02_pos_tbl[i].x = wp->position.x + v.x;
+        st17_w5a4_0f_02_pos_tbl[i].y = wp->position.y + v.y;
+        st17_w5a4_0f_02_pos_tbl[i].z = wp->position.z + v.z;
     }
 }

@@ -588,17 +588,18 @@ extern sint16 D_8011861A;
 extern sint16 D_8011861C;
 extern sint16 D_8011861E;
 extern uint8 st13_bomb_thrower_move_rate_tbl[];
-extern ST13_XZ D_80118C54[]; // where st13_eve18_init puts its three slots
+extern ST13_XZ st13_eve18_pos_tbl[]; // where st13_eve18_init puts its three slots
 extern sint32 D_80118C74;
 extern sint32 D_80118C78;
 extern sint32 D_80118C7C;
-extern sint32 D_80118C80[];
+extern sint32 st13_eve1c_flag_tbl[];
 extern STCOM_SVECTOR D_80118D2C; // where the walker heads (y and z by their own symbols)
 extern sint16 D_80118D2E;
 extern ST13_XZ D_80118620; // a map area's corner
 extern ST13_XZ D_80118624; // and its size
 extern sint16 D_80118D30;
-extern STAGE_OBJ *D_80118D50[]; // three work slots ([1] and [2] are also D_80118D54, D_80118D58)
+// Three work slots ([1] and [2] are also D_80118D54, D_80118D58).
+extern STAGE_OBJ *st13_eve18_obj[];
 extern sint32 D_80118D54;
 extern sint32 D_80118D58;
 extern uint8 D_80164004[];

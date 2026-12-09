@@ -223,7 +223,7 @@ extern uint8 st17_burst_flash_uv_tbl[];
 extern uint8 D_8011C271[];
 void st17_burst_flash_anim(STAGE_FX *wp);
 
-extern sint8 D_8011BD38[];
+extern sint8 st17_w5a4_0f_00_bob_tbl[];
 void st17_w5a4_0f_00_spread_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp);
 
@@ -614,7 +614,7 @@ void st17_w5a4_03_puff_update(ST17_GRID *grid, uint8 row, uint8 col);
 extern uint8 st17_smoke_u_tbl[];
 extern uint8 st17_w5a4_03_u_tbl[];
 extern STAGE_OBJ_FUNC st17_em0a_07_pose_tbl[];
-extern sint16 D_8011AF0C[4]; // roll steps by frame (st17_em0a_07_pose_2)
+extern sint16 st17_em0a_07_roll_tbl[4]; // roll steps by frame (st17_em0a_07_pose_2)
 void st17_burst_balls_open(STAGE_OBJ *wp);
 void Ride_carry(STAGE_OBJ *target, STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st17_w5a4_12_03_pose_tbl[];
@@ -645,8 +645,8 @@ extern ST17_GRID6_FUNC st17_smoke_puff_tbl[];
 extern ST17_CELL_FUNC st17_smoke_draw_tbl[];
 void st17_smoke_puff_update(ST17_GRID6 *grid, uint8 row, uint8 col);
 
-extern ST17_HIT D_80122AC8[];       // hits taken this frame (8 records)
-extern STCOM_SVECTOR D_80122A88[8]; // their hit boxes' positions
+extern ST17_HIT st17_w5a4_0f_00_atari_hit_tbl[];       // hits taken this frame (8 records)
+extern STCOM_SVECTOR st17_w5a4_0f_00_atari_pos_tbl[8]; // their hit boxes' positions
 extern sint8 st17_w5a4_0f_00_atari_joint_tbl[8];         // the joints they sit on
 extern sint16 st17_w5a4_0f_00_atari_size_tbl[8];        // their sizes
 extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0f_00_main)
@@ -782,7 +782,7 @@ typedef struct
 void st17_burst_ball_wait(ST17_BURST *wp);
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, uint32 a4);
 void Gauge_boss_set(sint32 a0, sint32 a1, uint8 a2);
-extern STAGE_OBJ *D_80122B54[];
+extern STAGE_OBJ *st17_eve0a_flyer_tbl[];
 // A jointed model's record at a work slot's +0x440: the model's 0x5A4-byte slot
 // (st17_w5a4_03_open) and the nine joint rotations it draws with.
 typedef struct
@@ -802,7 +802,8 @@ void st17_w5a4_0f_01_run(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST17_RIG *rig);
 void *st17_w5a4_03_open(STAGE_OBJ *wp, sint8 kind, STCOM_SVECTOR *rot);
 
 // Two jointed models side by side, at a work slot's +0x400: their 0x5A4-byte slots and
-// eighteen joint positions (nine for each), placed from D_8011BEE8 (st17_w5a4_12_02_smoke_pos_set).
+// eighteen joint positions (nine for each), placed from st17_w5a4_12_02_smoke_offset_tbl
+// (st17_w5a4_12_02_smoke_pos_set).
 typedef struct
 {
     void *slot_0;            // 00
@@ -812,7 +813,7 @@ typedef struct
 
 typedef void (*ST17_RIG2_FUNC)(STAGE_OBJ *wp, ST17_RIG2 *rig);
 extern ST17_RIG2_FUNC st17_w5a4_12_02_tbl[];
-extern STCOM_SVECTOR D_8011BEE8[];
+extern STCOM_SVECTOR st17_w5a4_12_02_smoke_offset_tbl[];
 void st17_w5a4_12_02_init(STAGE_OBJ *wp, ST17_RIG2 *rig);
 void st17_w5a4_12_02_smoke_pos_set(STAGE_OBJ *wp, ST17_RIG2 *rig);
 // A 0x10C-byte work slot the boss spawns: its homing shots (kind 2, st17_boss_homing_open) and its shots
@@ -910,8 +911,8 @@ typedef struct
 
 extern ST17_BOSS_DATA **Work_5A4_param_tbl;
 extern STCOM_SVECTOR st17_boss_part_pos_tbl[16];
-extern STCOM_SVECTOR D_8011BEC0;
-extern STCOM_SVECTOR D_8011BEC8;
+extern STCOM_SVECTOR st17_boss_center_offset;
+extern STCOM_SVECTOR st17_boss_homing_offset;
 extern sint8 st17_boss_msg_tbl[]; // hint message ids, by event bit
 
 typedef void (*ST17_BOSS_FUNC)(STAGE_OBJ *wp, ST17_BOSS *ext);
@@ -1034,7 +1035,7 @@ void st17_em32_03_action_3_path_0(STAGE_OBJ *wp, ST17_PART28 *part);
 void st17_em32_03_action_3_path_1(STAGE_OBJ *wp, ST17_PART28 *part);
 extern ST17_PART28_FUNC st17_em32_03_tbl[];
 extern sint16 st17_em32_03_box[]; // a hit box: -220..220, -220..220, -220..0
-extern sint16 D_8011B060[]; // 36 angles
+extern sint16 st17_em32_03_angle_tbl[]; // 36 angles
 
 // A copy of the special-weapon shot from r3_shl02 (its SHL_WORK) at 0x80112874: an object slot
 // with ROCK_NEO's generic layout up to 0x88, then a model's draw data.
@@ -1175,8 +1176,8 @@ typedef struct
     uint8 drop;
 } ST17_JOINT_DROP;
 
-extern ST17_JOINT_DROP D_8011BCC8[4];
-extern sint8 D_8011BD48[8];  // frames between bursts
+extern ST17_JOINT_DROP st17_w5a4_0f_00_smoke_joint_tbl[4];
+extern sint8 st17_w5a4_0f_00_burst_time_tbl[8];  // frames between bursts
 extern uint8 st17_w5a4_0f_00_wreck_joint_tbl[16]; // joints a burst comes from
 
 // st17_smoke_column_open as st17_w5a4_0f_00_defeat_start calls it: without the flag argument.
@@ -1191,8 +1192,8 @@ void func_8005D4D4(void);
 // Scene_work's bytes past STAGE_SCENE_WORK's fields, through a pointer to it.
 #define ST17_SCENE_BYTE(scene, offset) (*((uint8 *)(scene) + (offset)))
 
-extern STCOM_SVECTOR D_8011BDC8[7]; // joint offsets (st17_w5a4_0f_02_move)
-extern STCOM_SVECTOR D_80122B08[7]; // their positions
+extern STCOM_SVECTOR st17_w5a4_0f_02_offset_tbl[7]; // joint offsets (st17_w5a4_0f_02_move)
+extern STCOM_SVECTOR st17_w5a4_0f_02_pos_tbl[7]; // their positions
 
 // A puff of a burst (st17_blast_smoke_move): its start and its per-frame step, in 1/16 units.
 typedef struct

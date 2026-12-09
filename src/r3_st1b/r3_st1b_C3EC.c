@@ -7,7 +7,7 @@ void st1b_eve1c_move(STAGE_EV *wp)
     switch (wp->routine_0)
     {
         case 0:
-            if (Sce_flag_test(D_80113E5C[wp->variant_3]))
+            if (Sce_flag_test(st1b_eve1c_flag_tbl[wp->variant_3]))
             {
                 STAGE_PL_BYTE(0xBD) |= 0x40;
                 wp->routine_0++;

@@ -445,7 +445,7 @@ extern STAGE_MOUTH_CUE D_8010E9B0[];
 extern STAGE_MOUTH_CUE D_8010E9D0[];
 extern STAGE_MOUTH_CUE D_8010EA14[];
 extern STAGE_MOUTH_CUE D_8010EA28[];
-extern sint32 D_80113E5C[];
+extern sint32 st1b_eve1c_flag_tbl[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];

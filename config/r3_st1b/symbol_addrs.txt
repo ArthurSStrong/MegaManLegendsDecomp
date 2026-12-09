@@ -403,3 +403,4 @@ st1b_exit_lock_tbl = 0x8010DAA8;
 st1b_event_slot_tbl = 0x8010DCF0;
 st1b_event_script = 0x8010DD68;
 st1b_stcom04_cam_target = 0x80113E74;
+st1b_eve1c_flag_tbl = 0x80113E5C;

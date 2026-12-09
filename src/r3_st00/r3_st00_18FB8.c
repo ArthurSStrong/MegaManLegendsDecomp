@@ -102,7 +102,7 @@ void st00_eve03_move(STAGE_OBJ *wp)
 
 void st00_eve03_init(STCOM02_WORK *wp)
 {
-    wp->script_1C = wp->step_20 = D_8011CF28[wp->index_3];
+    wp->script_1C = wp->step_20 = st00_eve03_script_tbl[wp->index_3];
     wp->count_C                 = wp->step_20->count;
     wp->frame_D                 = 0;
     wp->dst_18                  = &D_800AD168[wp->script_1C->lo + (wp->script_1C->hi << 8)];
@@ -124,7 +124,7 @@ void st00_eve03_main(STCOM02_WORK *wp)
     }
     if (wp->index_3 == 1 && step->lo == 0x70)
     {
-        wp->script_1C = wp->step_20 = D_8011CF28[1];
+        wp->script_1C = wp->step_20 = st00_eve03_script_tbl[1];
         wp->routine_0               = 2;
     }
     st00_eve03_clut_blend(wp);
@@ -149,8 +149,8 @@ void st00_eve03_clut_blend(STCOM02_WORK *wp)
     sint32 r, g, b;
     sint32 dr, dg, db;
 
-    offset = D_8011CF38[wp->index_3].offset;
-    if (D_8011CF38[wp->index_3].blend != 0)
+    offset = st00_eve03_pal_range_tbl[wp->index_3].offset;
+    if (st00_eve03_pal_range_tbl[wp->index_3].blend != 0)
     {
         for (i = 0; i < 16; i++)
         {

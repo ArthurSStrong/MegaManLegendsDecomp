@@ -1648,9 +1648,9 @@ void st14_w5a4_17_action_6_3(ST14_VILLAGER *wp)
         if (wp->ext.count_8A != 0)
         {
             wp->ext.count_8A--;
-            Swing_Camera2(0x1E, 0x64, D_80115E20[wp->ext.count_8A], &wp->position);
+            Swing_Camera2(0x1E, 0x64, st14_w5a4_17_swing_tbl[wp->ext.count_8A], &wp->position);
         }
-        wp->ext.timer_88 = D_80115E28[wp->ext.count_8A];
+        wp->ext.timer_88 = st14_w5a4_17_swing_timer_tbl[wp->ext.count_8A];
     }
     else
     {

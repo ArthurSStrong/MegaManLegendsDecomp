@@ -775,11 +775,11 @@ void st17_boss_homing(STAGE_OBJ *wp, ST17_BOSS *ext)
         wp->position_fixed.v.y = y << 16;
         if (ext->homing_4 != NULL)
         {
-            ext->homing_4->position.y = wp->position.y + D_8011BEC8.y;
+            ext->homing_4->position.y = wp->position.y + st17_boss_homing_offset.y;
         }
         if (ext->homing_8 != NULL)
         {
-            ext->homing_8->position.y = wp->position.y + D_8011BEC8.y;
+            ext->homing_8->position.y = wp->position.y + st17_boss_homing_offset.y;
         }
         ext->timer_1A++;
         if ((ext->flags_14 & 0x100) && !(ext->timer_1A & 0x3F))
@@ -1476,9 +1476,9 @@ void st17_boss_center_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
         shot->value_E    = 1;
         shot->value_F    = ext->value_1E;
         shot->target_CC  = &STAGE_PL_BYTE(0x3A8);
-        shot->position.x = wp->position.x + D_8011BEC0.x + (sint16)(index % 4) * 200;
-        shot->position.y = wp->position.y + D_8011BEC0.y;
-        shot->position.z = wp->position.z + D_8011BEC0.z;
+        shot->position.x = wp->position.x + st17_boss_center_offset.x + (sint16)(index % 4) * 200;
+        shot->position.y = wp->position.y + st17_boss_center_offset.y;
+        shot->position.z = wp->position.z + st17_boss_center_offset.z;
         Sound_call2(0x1A1, &shot->position);
     }
 }
@@ -1500,9 +1500,9 @@ void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext)
         shot->value_4            = 0;
         shot->variant_3          = 0;
         shot->value_D            = 0;
-        shot->position.x         = wp->position.x - D_8011BEC8.x;
-        shot->position.y         = wp->position.y + D_8011BEC8.y;
-        shot->position.z         = wp->position.z + D_8011BEC8.z;
+        shot->position.x         = wp->position.x - st17_boss_homing_offset.x;
+        shot->position.y         = wp->position.y + st17_boss_homing_offset.y;
+        shot->position.z         = wp->position.z + st17_boss_homing_offset.z;
         shot->position_fixed.v.x = shot->position.x << 16;
         shot->position_fixed.v.y = shot->position.y << 16;
         shot->position_fixed.v.z = shot->position.z << 16;
@@ -1516,9 +1516,9 @@ void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext)
         shot->value_4            = 0;
         shot->variant_3          = 0;
         shot->value_D            = 0;
-        shot->position.x         = wp->position.x + D_8011BEC8.x;
-        shot->position.y         = wp->position.y + D_8011BEC8.y;
-        shot->position.z         = wp->position.z + D_8011BEC8.z;
+        shot->position.x         = wp->position.x + st17_boss_homing_offset.x;
+        shot->position.y         = wp->position.y + st17_boss_homing_offset.y;
+        shot->position.z         = wp->position.z + st17_boss_homing_offset.z;
         shot->position_fixed.v.x = shot->position.x << 16;
         shot->position_fixed.v.y = shot->position.y << 16;
         shot->position_fixed.v.z = shot->position.z << 16;

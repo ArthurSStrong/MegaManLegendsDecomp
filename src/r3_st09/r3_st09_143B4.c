@@ -31,7 +31,7 @@ void st09_puncher_arm_init(ST09_PART *wp)
     wp->ctl.scale_38.y        = 0x1000;
     wp->ctl.scale_38.z        = 0x1000;
     wp->life_6E               = 0x400;
-    wp->data_78               = (uint8 *)D_8011E2F8;
+    wp->data_78               = (uint8 *)st09_puncher_arm_box;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;

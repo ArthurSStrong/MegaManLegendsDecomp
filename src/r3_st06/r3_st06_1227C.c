@@ -39,7 +39,7 @@ void st06_em24_03_action_3(ST06_ACTOR *wp)
             wp->routine_2++;
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x2C;
-            wp->turn_64      = D_8012539C[wp->value_D].pad;
+            wp->turn_64      = st06_em24_03_target_tbl[wp->value_D].pad;
             break;
         case 1:
             if (wp->value_A6 != 0)
@@ -47,13 +47,13 @@ void st06_em24_03_action_3(ST06_ACTOR *wp)
                 Sound_call(0xD7, 0, 0);
             }
             wp->rotation.y =
-                (wp->rotation.y + Muku(&wp->position, &D_8012539C[wp->value_D],
+                (wp->rotation.y + Muku(&wp->position, &st06_em24_03_target_tbl[wp->value_D],
                                                 wp->rotation.y, wp->turn_64)) &
                 0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
-            dx = wp->position.x - D_8012539C[wp->value_D].x;
-            dz = wp->position.z - D_8012539C[wp->value_D].z;
-            if (dx * dx + dz * dz < D_801253B4[wp->value_D])
+            dx = wp->position.x - st06_em24_03_target_tbl[wp->value_D].x;
+            dz = wp->position.z - st06_em24_03_target_tbl[wp->value_D].z;
+            if (dx * dx + dz * dz < st06_em24_03_range_tbl[wp->value_D])
             {
                 wp->anim_AC      = 0;
                 wp->velocity.v.x = 0;

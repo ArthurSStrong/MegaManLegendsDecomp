@@ -549,8 +549,10 @@ void st19_twin_gun_damage(ST19_WHEELS *wp)
             if (ctl->spark_0[i - 1] == NULL)
             {
                 ctl->spark_0[i - 1] =
-                    st19_smoke_column_open(&ctl->wheel_10[i - 1], D_80117A5C.width, D_80117A5C.type,
-                                  D_80117A5C.count, D_80117A5C.rise, 0);
+                    st19_smoke_column_open(&ctl->wheel_10[i - 1], st19_twin_gun_smoke_args.width,
+                                           st19_twin_gun_smoke_args.type,
+                                           st19_twin_gun_smoke_args.count,
+                                           st19_twin_gun_smoke_args.rise, 0);
                 fx = Open_EFFECT_WORK();
                 if (fx != NULL)
                 {
@@ -1509,8 +1511,9 @@ void st19_boss_damage(ST19_TURRET *wp)
         }
         if (ctl->spark_8 == NULL)
         {
-            ctl->spark_8 = ST19_SPARK_NEW(&wp->joint_180[0], D_80117B30.width, D_80117B30.type,
-                                          D_80117B30.count, D_80117B30.rise);
+            ctl->spark_8 = ST19_SPARK_NEW(&wp->joint_180[0], st19_boss_spark_args.width,
+                                          st19_boss_spark_args.type, st19_boss_spark_args.count,
+                                          st19_boss_spark_args.rise);
         }
         else
         {
@@ -1536,8 +1539,9 @@ void st19_boss_damage(ST19_TURRET *wp)
             if (ctl->spark_0[i] == NULL)
             {
                 ctl->spark_0[i] =
-                    ST19_SPARK_NEW(&wp->joint_180[i * 3 + 4], D_80117B30.width, D_80117B30.type,
-                                   D_80117B30.count, D_80117B30.rise);
+                    ST19_SPARK_NEW(&wp->joint_180[i * 3 + 4], st19_boss_spark_args.width,
+                                   st19_boss_spark_args.type, st19_boss_spark_args.count,
+                                   st19_boss_spark_args.rise);
                 wp->part_F8[i * 3 + 4].value_3 = -1;
                 fx                             = Open_EFFECT_WORK();
                 if (fx != NULL)
@@ -2227,8 +2231,8 @@ void st19_em63_action_8(ST19_OBJ *wp)
         wp->routine_0 = 1;
         return;
     }
-    if (!func_80108CAC(wp->position, home->pos_0, D_80117CC4[wp->variant_3][0],
-                       D_80117CC4[wp->variant_3][1]))
+    if (!func_80108CAC(wp->position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
+                       st19_em63_range_tbl[wp->variant_3][1]))
     {
         wp->data_358  = D_80117C64;
         wp->routine_0 = 1;
@@ -2261,10 +2265,10 @@ void st19_em63_alert_check(ST19_OBJ *wp)
     }
     if (!(home->flags_14 & 1))
     {
-        if (func_80108CAC(STAGE_PL.position, home->pos_0, D_80117CC4[wp->variant_3][0],
-                          D_80117CC4[wp->variant_3][1]) &&
-            func_80108CAC(STAGE_PL.position, wp->position, D_80117CC4[wp->variant_3][2],
-                          D_80117CC4[wp->variant_3][3]) &&
+        if (func_80108CAC(STAGE_PL.position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
+                          st19_em63_range_tbl[wp->variant_3][1]) &&
+            func_80108CAC(STAGE_PL.position, wp->position, st19_em63_range_tbl[wp->variant_3][2],
+                          st19_em63_range_tbl[wp->variant_3][3]) &&
             (wp->anim_AC != 0 || STAGE_PL.routine_1 >= 7 ||
              (STAGE_PL.routine_1 >= 2 && STAGE_PL.routine_1 < 4)))
         {
@@ -2277,8 +2281,8 @@ void st19_em63_alert_check(ST19_OBJ *wp)
             }
         }
     }
-    else if (!func_80108CAC(STAGE_PL.position, home->pos_0, D_80117CC4[wp->variant_3][0],
-                            D_80117CC4[wp->variant_3][1]))
+    else if (!func_80108CAC(STAGE_PL.position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
+                            st19_em63_range_tbl[wp->variant_3][1]))
     {
         home->flags_14 &= ~1;
         home->data_C = D_80117C94[wp->variant_3];

@@ -563,3 +563,6 @@ st13_event_script = 0x801186F4;
 st13_spark_thrower_box = 0x8011750C;
 st13_bomb_thrower_box = 0x8011860C;
 st13_room_automap_tbl = 0x80115C64;
+st13_eve18_obj = 0x80118D50;
+st13_eve18_pos_tbl = 0x80118C54;
+st13_eve1c_flag_tbl = 0x80118C80;

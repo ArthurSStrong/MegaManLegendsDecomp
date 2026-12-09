@@ -2679,13 +2679,13 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
             ctl->flags_0 |= 0x200;
             ctl->data_E0 += 2;
             ctl->flags_0 &= ~0x400;
-            wp->position.x         = D_8011AB5C[0];
-            wp->position.y         = D_8011AB5C[1];
-            wp->position.z         = D_8011AB5C[2];
-            wp->position_fixed.v.x = D_8011AB5C[0] << 16;
-            wp->position_fixed.v.y = D_8011AB5C[1] << 16;
-            wp->position_fixed.v.z = D_8011AB5C[2] << 16;
-            wp->rotation.y         = D_8011AB5C[3];
+            wp->position.x         = st0b_w5a4_0c_01_start_pos[0];
+            wp->position.y         = st0b_w5a4_0c_01_start_pos[1];
+            wp->position.z         = st0b_w5a4_0c_01_start_pos[2];
+            wp->position_fixed.v.x = st0b_w5a4_0c_01_start_pos[0] << 16;
+            wp->position_fixed.v.y = st0b_w5a4_0c_01_start_pos[1] << 16;
+            wp->position_fixed.v.z = st0b_w5a4_0c_01_start_pos[2] << 16;
+            wp->rotation.y         = st0b_w5a4_0c_01_start_pos[3];
             wp->part_F8[0].value_3 = -1;
             wp->part_F8[1].value_3 = -1;
             wp->part_F8[3].value_3 = -1;
@@ -2696,7 +2696,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
             wp->part_F8[8].value_3 = -1;
             // fall through
         case 1:
-            ctl->path_D4 = &D_8011AB24[Game_work.value_51][ctl->index_4];
+            ctl->path_D4 = &st0b_w5a4_0c_01_path_tbl[Game_work.value_51][ctl->index_4];
             wp->rotation.y =
                 (wp->rotation.y + Muku(&wp->position, ctl->path_D4, wp->rotation.y, 0x40)) & 0xFFF;
             if (Calc_distance_xz_sq(&wp->position, &pl->position) <= 0x7FFFFF)
@@ -3059,10 +3059,10 @@ sint32 st0b_w5a4_0c_01_damage(ST0B_OBJ *wp)
                     {
                         ctl->flags_0 |= 0x1000;
                     }
-                    wp->pal[D_8011ABDC[i]].color = 0x7FFF;
+                    wp->pal[st0b_w5a4_0c_01_damage_pal_tbl[i]].color = 0x7FFF;
                     if (i < 3)
                     {
-                        wp->pal[D_8011ABDC[i] - 1].color = 0x7FFF;
+                        wp->pal[st0b_w5a4_0c_01_damage_pal_tbl[i] - 1].color = 0x7FFF;
                     }
                 }
                 else

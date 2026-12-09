@@ -191,7 +191,7 @@ void st0b_splash_column(ST0B_SPLASH *wp)
                 return;
             }
             wp->matrix.m.m[0][0] = wp->matrix.m.m[2][2] = 0x300;
-            wp->matrix.m.m[1][1]                        = D_8011BD30[wp->routine_1] << 4;
+            wp->matrix.m.m[1][1]                        = st0b_splash_scale_tbl[wp->routine_1] << 4;
             break;
     }
     RotMatrixY(wp->routine_1 << 7, &wp->matrix.m);

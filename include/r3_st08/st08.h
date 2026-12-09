@@ -121,7 +121,7 @@ extern uint8 D_801131B8[];
 extern uint8 D_801132EC[];
 extern uint8 st08_em4a_01_box[];
 extern uint8 st08_shl2f_box[];
-extern uint8 D_801140D0[][0xC];
+extern uint8 st08_shl26_box_tbl[][0xC];
 extern uint8 D_801143A8[];
 
 void Sce_slot_open_list(uint8 *);
@@ -482,8 +482,8 @@ typedef struct
     uint32 key_20;         // 20
 } ST08_ANIM_EV;
 
-extern uint8 D_80118344[5][29][2]; // per layer: frame, then frames to hold it (0xFF loops)
-extern uint8 D_80118468[5][4];     // per layer: the four corners' base u/v
+extern uint8 st08_eve0f_anim_tbl[5][29][2]; // per layer: frame, then frames to hold it (0xFF loops)
+extern uint8 st08_eve0f_uv_tbl[5][4];     // per layer: the four corners' base u/v
 
 // ST08_EV1C as a two-layer texture animation.
 typedef struct
@@ -499,9 +499,9 @@ typedef struct
     uint8 reserved20[4];   // 20
 } ST08_ANIM2_EV;
 
-extern uint8 D_80118484[2][29][2]; // per layer: frame, then frames to hold it (0xFF loops)
-extern uint8 D_801184F8[2][4];     // per layer: the four corners' base u
-extern uint8 D_80118500[2][4];     // per layer: the four corners' base v
+extern uint8 st08_eve12_anim_tbl[2][29][2]; // per layer: frame, then frames to hold it (0xFF loops)
+extern uint8 st08_eve12_u_tbl[2][4];     // per layer: the four corners' base u
+extern uint8 st08_eve12_v_tbl[2][4];     // per layer: the four corners' base v
 
 // A falling rock's start: x and z, then its kind and a parameter (func_80110150).
 typedef struct

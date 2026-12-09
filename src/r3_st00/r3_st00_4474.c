@@ -40,9 +40,9 @@ void st00_em0a_02_pose_1_1(STAGE_OBJ *wp)
 {
     if (--wp->u_C.timer == 0)
     {
-        wp->u_C.timer = 0x80;
-        D_80122450    = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 0);
-        D_80122454    = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 0);
+        wp->u_C.timer            = 0x80;
+        st00_em0a_02_jet_flame_0 = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 0);
+        st00_em0a_02_jet_flame_1 = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 0);
         wp->routine_2++;
     }
     wp->position_fixed.v.y -= 0x30750;
@@ -52,10 +52,10 @@ void st00_em0a_02_pose_1_2(STAGE_OBJ *wp)
 {
     if (--wp->u_C.timer == 0x1C)
     {
-        D_80122450->routine_0 = 2;
-        D_80122454->routine_0 = 2;
-        D_80122450            = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 1);
-        D_80122454            = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 1);
+        st00_em0a_02_jet_flame_0->routine_0 = 2;
+        st00_em0a_02_jet_flame_1->routine_0 = 2;
+        st00_em0a_02_jet_flame_0            = st00_jet_flame_open(wp, 0x14A, 0xA, 0x244, 1);
+        st00_em0a_02_jet_flame_1            = st00_jet_flame_open(wp, -0x14A, 0xA, 0x244, 1);
     }
     if (wp->u_C.timer == 4)
     {
@@ -64,8 +64,8 @@ void st00_em0a_02_pose_1_2(STAGE_OBJ *wp)
     }
     if (wp->u_C.timer == 0)
     {
-        D_80122450->routine_0 = 2;
-        D_80122454->routine_0 = 2;
+        st00_em0a_02_jet_flame_0->routine_0 = 2;
+        st00_em0a_02_jet_flame_1->routine_0 = 2;
         wp->routine_2++;
     }
     wp->position_fixed.v.y += -0x10750;
@@ -833,24 +833,24 @@ void st00_em1d_02_init(ST00_SWAY *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->position_fixed.x = D_8011BF60[wp->variant_3].x << 16;
-    wp->position_fixed.y = D_8011BF60[wp->variant_3].y << 16;
-    wp->position_fixed.z = D_8011BF60[wp->variant_3].z << 16;
+    wp->position_fixed.x = st00_em1d_02_param_tbl[wp->variant_3].x << 16;
+    wp->position_fixed.y = st00_em1d_02_param_tbl[wp->variant_3].y << 16;
+    wp->position_fixed.z = st00_em1d_02_param_tbl[wp->variant_3].z << 16;
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
-    wp->value_44.half[0] = D_8011BF60[wp->variant_3].speed_8;
+    wp->value_44.half[0] = st00_em1d_02_param_tbl[wp->variant_3].speed_8;
     wp->value_44.half[1] = 0;
     wp->value_48         = 0;
-    wp->rotation.y       = D_8011BF60[wp->variant_3].rot_6;
+    wp->rotation.y       = st00_em1d_02_param_tbl[wp->variant_3].rot_6;
     wp->anim_AC          = 0;
     EM_Char_Set(wp, 0, 0);
     wp->scale.v.x = wp->scale.v.y = wp->scale.v.z = 0x200;
     wp->scale.v.pad                               = 0x4210;
     wp->count_1E0                                 = 0;
-    wp->period_1E2                                = D_8011BF60[wp->variant_3].period_E;
+    wp->period_1E2                                = st00_em1d_02_param_tbl[wp->variant_3].period_E;
     wp->step_1E4                                  = 0x1000 / wp->period_1E2;
-    wp->height_1E6                                = D_8011BF60[wp->variant_3].height_C;
-    wp->spin_1D8                                  = D_8011BF60[wp->variant_3].spin_A;
-    wp->base_1DA                                  = D_8011BF60[wp->variant_3].y;
+    wp->height_1E6                                = st00_em1d_02_param_tbl[wp->variant_3].height_C;
+    wp->spin_1D8                                  = st00_em1d_02_param_tbl[wp->variant_3].spin_A;
+    wp->base_1DA                                  = st00_em1d_02_param_tbl[wp->variant_3].y;
     wp->routine_0++;
 }
 

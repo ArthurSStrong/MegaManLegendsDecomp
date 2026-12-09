@@ -8,7 +8,7 @@ void st1a_em49_move(ST1A_VIEW *wp)
         case 0:
             wp->flags_0 |= 2;
             wp->variant_3 = D_80131EFD[wp->value_C * 3];
-            wp->kind_2    = D_80131EFC[wp->value_C * 3];
+            wp->kind_2    = st1a_em49_kind_tbl[wp->value_C * 3];
             Model_work_init(wp, &wp->variant_3);
             wp->kind_2           = 0x49;
             wp->rotation.x       = 0;
@@ -4994,12 +4994,12 @@ void st1a_w5a4_13_02_init(ST1A_OBJ *wp)
     wp->value_B2 = wp->value_B0 = wp->value_6E = Work_5A4_param_tbl[wp->kind_2]->life_8 << 7;
     wp->value_78                               = 0;
     wp->value_10                               = 0;
-    D_80139738.life_0[0]                       = (sint16)(wp->value_6E / 10) * 9;
-    D_80139738.life_0[1]                       = (sint16)(wp->value_6E / 10) * 6;
-    D_80139738.life_0[2]                       = (sint16)(wp->value_6E / 10) * 4;
-    D_80139738.life_0[3]                       = (sint16)(wp->value_6E / 10);
-    D_80139738.end_10                          = -1;
-    bp->life_74                                = D_80139738.life_0;
+    st1a_w5a4_13_02_cry_life.life_0[0]         = (sint16)(wp->value_6E / 10) * 9;
+    st1a_w5a4_13_02_cry_life.life_0[1]         = (sint16)(wp->value_6E / 10) * 6;
+    st1a_w5a4_13_02_cry_life.life_0[2]         = (sint16)(wp->value_6E / 10) * 4;
+    st1a_w5a4_13_02_cry_life.life_0[3]         = (sint16)(wp->value_6E / 10);
+    st1a_w5a4_13_02_cry_life.end_10            = -1;
+    bp->life_74                                = st1a_w5a4_13_02_cry_life.life_0;
     wp->routine_0                              = 1;
     wp->routine_1                              = 0;
     *(uint16 *)&wp->routine_2                  = 0;
@@ -5031,7 +5031,7 @@ void st1a_w5a4_13_02_main(ST1A_OBJ *wp)
         st1a_w5a4_13_02_damage(wp);
     }
     st1a_w5a4_13_02_action_tbl[wp->routine_1](wp);
-    wp->value_78 = D_80132DE4[bp->value_53];
+    wp->value_78 = st1a_w5a4_13_02_box_tbl[bp->value_53];
     if (wp->value_78 != 0)
     {
         bp->hit_0.value_C = Scr_collision_check(wp);

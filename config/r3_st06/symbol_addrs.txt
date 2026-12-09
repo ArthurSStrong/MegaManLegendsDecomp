@@ -629,3 +629,7 @@ st06_stcom04_cam_target_d8a4 = 0x8012BA20;
 st06_em14_0b_cam_target = 0x8012BA40;
 st06_eve08_pos_tbl = 0x80125A80;
 st06_eve08_life = 0x8012BB3C;
+st06_em24_03_target_tbl = 0x8012539C;
+st06_em24_03_range_tbl = 0x801253B4;
+st06_w5a4_0d_01_homing_fire_joint_tbl = 0x801258D4;
+st06_shl29_path_tbl = 0x8012B91C;

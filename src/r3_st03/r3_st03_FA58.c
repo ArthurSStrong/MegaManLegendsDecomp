@@ -233,7 +233,7 @@ void st03_shl0c_action_0(ST03_PROP *wp)
             if ((sint16)--bob[2] < 0)
             {
                 bob[3]            = (bob[3] + 1) & 3;
-                wp->accel_4C.h[1] = D_80117200[bob[3]];
+                wp->accel_4C.h[1] = st03_shl0c_accel_tbl[bob[3]];
                 bob[2]            = 0x1F;
             }
             wp->speed_44.h[1] += wp->accel_4C.h[1];
@@ -256,19 +256,20 @@ void st03_shl0c_action_2(ST03_PROP *wp)
     {
         case 0:
             wp->routine_2++;
-            wp->speed_44.h[0] = D_80117204[wp->path_D].target.pad;
-            wp->target_CA.x   = D_80117204[wp->path_C].target.x;
-            wp->target_CA.y   = D_80117204[wp->path_C].target.y;
-            wp->target_CA.z   = D_80117204[wp->path_C].target.z;
+            wp->speed_44.h[0] = st03_shl0c_path_tbl[wp->path_D].target.pad;
+            wp->target_CA.x   = st03_shl0c_path_tbl[wp->path_C].target.x;
+            wp->target_CA.y   = st03_shl0c_path_tbl[wp->path_C].target.y;
+            wp->target_CA.z   = st03_shl0c_path_tbl[wp->path_C].target.z;
             // fall through
         case 1:
-            wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &wp->target_CA, wp->rotation.y,
-                                                             D_80117204[wp->path_C].turn_C)) &
-                             0xFFF;
+            wp->rotation.y =
+                (wp->rotation.y + Muku(&wp->position, &wp->target_CA, wp->rotation.y,
+                                       st03_shl0c_path_tbl[wp->path_C].turn_C)) &
+                0xFFF;
             Obj_pos_set(wp, wp->speed_44.h[0], 0, 0);
             dx = wp->position.x - wp->target_CA.x;
             dz = wp->position.z - wp->target_CA.z;
-            if (dx * dx + dz * dz < D_80117204[wp->path_C].reach_8)
+            if (dx * dx + dz * dz < st03_shl0c_path_tbl[wp->path_C].reach_8)
             {
                 wp->routine_2++;
             }

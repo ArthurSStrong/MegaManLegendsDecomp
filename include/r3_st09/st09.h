@@ -625,8 +625,8 @@ extern uint16 D_8011E25C[];
 extern sint16 st09_puncher_slam_dust_offset_tbl[];
 // The three dust puffs' offsets (st09_puncher_route_slam).
 extern sint16 st09_puncher_route_slam_dust_offset_tbl[];
-extern STCOM_SVECTOR D_8011E2F8[];
-extern STCOM_SVECTOR D_8011E3C8[3];
+extern STCOM_SVECTOR st09_puncher_arm_box[];
+extern STCOM_SVECTOR st09_eve02_pos_tbl[3];
 extern uint8 st09_stcom19_blink_color_tbl[];
 extern STAGE_SLOT_FUNC st09_stcom19_move_tbl_1e4c0[];
 extern STAGE_SLOT_FUNC st09_crate_action_tbl[];
@@ -635,8 +635,8 @@ extern sint32 D_8011E4F4[];
 extern STCOM_FIXED_VECTOR D_8011E4FC[];
 extern sint32 D_8011E500;
 extern sint32 D_8011E504;
-extern STAGE_PANEL_ROOM D_8011E55C[];
-extern STAGE_PANEL_OFFSET D_8011E5AC[][2]; // by direction and variant
+extern STAGE_PANEL_ROOM st09_stcom19_spawn_tbl[];
+extern STAGE_PANEL_OFFSET st09_stcom19_spawn_offset_tbl[][2]; // by direction and variant
 extern STAGE_SLOT_FUNC st09_stcom19_move_tbl[];
 extern STCOM_SVECTOR D_8011E930[1];
 extern STCOM_FIXED_VECTOR D_8011E938;
@@ -1065,7 +1065,7 @@ extern uint32 *Billboard_queue[];
 // A slot's part records from +0x100 (value_3 -1 hides a part).
 #define ST09_OBJ_PART(wp) ((STAGE_PART_S *)((uint8 *)(wp) + 0x100))
 
-extern ST09_TALK_AREA D_8011DF64;
+extern ST09_TALK_AREA st09_em13_01_area;
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 extern uint32 Em_work_used;       // ROCK_NEO: allocation mask of the 0x3C0 slots
 

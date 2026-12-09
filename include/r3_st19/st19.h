@@ -1473,8 +1473,8 @@ typedef struct
     sint32 rise;  // 4
 } ST19_SPARK_ARGS;
 
-extern ST19_SPARK_ARGS D_80117A5C;
-extern ST19_SPARK_ARGS D_80117B30; // a turret's (st19_boss_damage)
+extern ST19_SPARK_ARGS st19_twin_gun_smoke_args;
+extern ST19_SPARK_ARGS st19_boss_spark_args; // a turret's (st19_boss_damage)
 
 // Four bytes per joint of a turret, from +0xF8 (st19_boss_damage).
 typedef struct
@@ -1588,7 +1588,8 @@ uint32 View_check_ang(void *wp, void *other, STCOM_SVECTOR *range, STCOM_FIXED_V
 extern uint8 st19_boss_cell_tbl[][4];
 
 extern uint8 D_80117C64[];
-extern sint16 D_80117CC4[][0x1C]; // in D_80117C94's records: the range func_80108CAC checks
+// In D_80117C94's records: the range func_80108CAC checks.
+extern sint16 st19_em63_range_tbl[][0x1C];
 
 extern ST19_OBJ_FUNC st19_em63_action_tbl[];
 

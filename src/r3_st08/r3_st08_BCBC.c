@@ -250,7 +250,7 @@ void st08_shl26_init(ST08_10C *wp)
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
-    wp->data_78                                      = D_801140D0[wp->value_D];
+    wp->data_78                                      = st08_shl26_box_tbl[wp->value_D];
     st08_shl26_matrix_set(wp);
     wp->variant_3 = wp->value_C * 4;
     Model_work_init(wp, &wp->variant_3);
@@ -319,7 +319,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         }
         wp->value_D++;
         wp->value_E      = 1;
-        wp->data_78      = D_801140D0[wp->value_D];
+        wp->data_78      = st08_shl26_box_tbl[wp->value_D];
         angle            = Calc_degree2(&wp->position, &Player_work.position);
         dir              = angle + 0x400;
         wp->velocity.v.x = (uint32)(rsin(dir) * wp->speed_CC) >> 12;

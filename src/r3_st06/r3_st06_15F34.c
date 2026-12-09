@@ -1298,9 +1298,9 @@ sint32 st06_w5a4_0d_01_homing_fire(ST06_CRAB *wp)
             shot->variant_3         = 3;
             shot->kind_2            = 0;
             shot->target_B8         = &STAGE_PL_BYTE(0x3A8);
-            shot->position.x        = wp->joint_180[D_801258D4[i]].x;
-            shot->position.y        = wp->joint_180[D_801258D4[i]].y;
-            shot->position.z        = wp->joint_180[D_801258D4[i]].z;
+            shot->position.x        = wp->joint_180[st06_w5a4_0d_01_homing_fire_joint_tbl[i]].x;
+            shot->position.y        = wp->joint_180[st06_w5a4_0d_01_homing_fire_joint_tbl[i]].y;
+            shot->position.z        = wp->joint_180[st06_w5a4_0d_01_homing_fire_joint_tbl[i]].z;
             body->probe_38.words[0] = 0;
             body->probe_38.words[1] = 0;
             body->probe_38.v.x      = (wp->rotation.x + D_801258C8[i]) & 0xFFF;

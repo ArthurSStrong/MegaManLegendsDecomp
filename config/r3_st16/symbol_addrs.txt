@@ -96,3 +96,5 @@ st16_room_layer_tbl = 0x801034C4;
 st16_room_spawn_tbl = 0x80103570;
 st16_room_exit_tbl = 0x80103594;
 st16_room_fog_tbl = 0x801035A0;
+st16_em0a_32_flame_0 = 0x8010E054;
+st16_em0a_32_flame_1 = 0x8010E058;

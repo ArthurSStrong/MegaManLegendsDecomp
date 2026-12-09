@@ -25,7 +25,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             {
                 wp->routine_1 = 1;
             }
-            else if (Sce_flag_test(D_801155A0[Game_work.value_51]) != 0)
+            else if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
             {
                 wp->routine_0 = 1;
             }
@@ -35,7 +35,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            if (STAGE_PL.position.z < D_80115598[Game_work.value_51])
+            if (STAGE_PL.position.z < st1d_eve1a_z_tbl[Game_work.value_51])
             {
                 MojiTaskExec2(4, 1);
                 Sce_flag_on(0x64);
@@ -49,7 +49,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             }
             break;
         case 3:
-            if (Sce_flag_test(D_801155A0[Game_work.value_51]) != 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
             {
                 wp->routine_1++;
             }
@@ -77,7 +77,7 @@ void st1d_eve1a_init_1(STAGE_OBJ *wp)
     switch (wp->routine_1)
     {
         case 0:
-            if (Sce_flag_test(D_801155A0[Game_work.value_51]) == 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) == 0)
             {
                 wp->routine_1++;
             }
@@ -87,7 +87,7 @@ void st1d_eve1a_init_1(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            if (Sce_flag_test(D_801155A0[Game_work.value_51]) != 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
             {
                 wp->routine_1++;
             }

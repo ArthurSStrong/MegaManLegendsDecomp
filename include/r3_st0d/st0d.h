@@ -654,7 +654,7 @@ extern ST0D_TALK_FUNC st0d_w5a4_06_variant_tbl[];
 extern ST0D_PATH_STEP st0d_ferry_steps[];
 extern ST0D_PATH_STEP st0d_ferry_path1[];
 extern ST0D_PATH_STEP st0d_ferry_path0[];
-extern STCOM_SVECTOR D_8010DC00;
+extern STCOM_SVECTOR st0d_ferry_switch_pos;
 extern uint16 D_8010DB98;
 extern ST0D_BOB_FUNC st0d_scene_boat_tbl[];
 extern ST0D_FERRY_FUNC st0d_ferry_tbl[];

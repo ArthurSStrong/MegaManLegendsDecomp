@@ -45,14 +45,15 @@ void st1d_stcom19_spawn(void)
     sint32 k;
     sint32 x;
     sint32 cell;
-    list  = D_80114FD0[0].list;
+    list  = st1d_stcom19_spawn_tbl[0].list;
     found = 0;
-    for (i = 0; D_80114FD0[i].stage != 0xFF; i++)
+    for (i = 0; st1d_stcom19_spawn_tbl[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == D_80114FD0[i].stage && Game_work.value_51 == D_80114FD0[i].room)
+        if (Game_work.value_50 == st1d_stcom19_spawn_tbl[i].stage &&
+            Game_work.value_51 == st1d_stcom19_spawn_tbl[i].room)
         {
             found = 1;
-            list  = D_80114FD0[i].list;
+            list  = st1d_stcom19_spawn_tbl[i].list;
             break;
         }
     }
@@ -91,9 +92,9 @@ void st1d_stcom19_spawn(void)
                                 wp->value_D  = count;
                                 pos          = STAGE_CELL_TBL[cell].pos;
                                 wp->pos_38.x = STAGE_CELL_TBL[cell].pos.x + list[k].x_8 +
-                                               D_80114FF0[wp->dir_C].x;
+                                               st1d_stcom19_spawn_offset_tbl[wp->dir_C].x;
                                 wp->pos_38.z = STAGE_CELL_TBL[cell].pos.z + list[k].z_C +
-                                               D_80114FF0[wp->dir_C].z;
+                                               st1d_stcom19_spawn_offset_tbl[wp->dir_C].z;
                                 wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y + list[k].y_A;
                                 wp->matrix.words[0] = 0x1000;
                                 wp->matrix.words[1] = 0;

@@ -839,15 +839,15 @@ void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE 
         obj->rotation.y         = place->angle;
         if (kind == 0x2C)
         {
-            D_8012036C[index] = obj;
-            obj->kind_2       = 0x2C;
-            setup             = &D_8011C334[index];
-            obj->value_4      = 0;
-            obj->variant_3    = setup->variant_0;
-            obj->u_C.b.byte_C = setup->value_4[0];
-            obj->u_C.b.byte_D = setup->value_4[1];
-            obj->u_E.b.byte_E = setup->value_4[2];
-            obj->u_E.b.byte_F = setup->value_4[3];
+            st0b_eve09_em_tbl[index] = obj;
+            obj->kind_2              = 0x2C;
+            setup                    = &st0b_eve09_em_setup_tbl[index];
+            obj->value_4             = 0;
+            obj->variant_3           = setup->variant_0;
+            obj->u_C.b.byte_C        = setup->value_4[0];
+            obj->u_C.b.byte_D        = setup->value_4[1];
+            obj->u_E.b.byte_E        = setup->value_4[2];
+            obj->u_E.b.byte_F        = setup->value_4[3];
         }
         else
         {

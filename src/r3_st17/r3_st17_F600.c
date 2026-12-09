@@ -12,7 +12,7 @@ void st17_w5a4_12_02_smoke_pos_set(STAGE_OBJ *wp, ST17_RIG2 *rig)
     ScaleMatrix(&m.m, &scale);
     for (i = 0; i < 18; i++)
     {
-        ApplyMatrixSV(&m.m, &D_8011BEE8[i], &rig->pos_8[i]);
+        ApplyMatrixSV(&m.m, &st17_w5a4_12_02_smoke_offset_tbl[i], &rig->pos_8[i]);
         rig->pos_8[i].x += wp->position.x;
         rig->pos_8[i].y += wp->position.y;
         rig->pos_8[i].z += wp->position.z;

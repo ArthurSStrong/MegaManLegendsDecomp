@@ -449,7 +449,7 @@ extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 extern STAGE_SLOT_FUNC st1d_w5a4_14_path_tbl[];
 extern uint16 D_80114AB4[];
 extern uint16 D_80114AB6[];
-extern ST1D_SPARK_POINT D_80114B50[];
+extern ST1D_SPARK_POINT st1d_w5a4_14_spark_joint_tbl[];
 extern STAGE_SLOT_FUNC st1d_gunner_action_tbl[];
 extern uint8 st1d_gunner_box[];
 extern uint8 st1d_gunner_attack_rate_tbl[];
@@ -460,7 +460,7 @@ extern uint8 st1d_gunner_base_box[];
 extern sint16 st1d_gunner_base_fx_ofs_tbl[];
 extern ST1D_ARM_FUNC st1d_em48_tbl[];
 extern ST1D_ARM_FUNC st1d_em48_action_tbl[];
-extern ST1D_SPARK_POINT D_80114D70[];
+extern ST1D_SPARK_POINT st1d_em48_spark_joint_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_action_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_pick_attack_tbl[];
@@ -471,14 +471,14 @@ extern uint8 st1d_shooter_box[];
 extern STAGE_SLOT_FUNC st1d_em59_tbl[];
 extern uint8 st1d_stcom16_box[];
 extern STAGE_SLOT_FUNC st1d_stcom16_state_tbl[];
-extern STAGE_PANEL_ROOM D_80114FD0[];
-extern STAGE_PANEL_OFFSET D_80114FF0[];
+extern STAGE_PANEL_ROOM st1d_stcom19_spawn_tbl[];
+extern STAGE_PANEL_OFFSET st1d_stcom19_spawn_offset_tbl[];
 extern STAGE_SLOT_FUNC D_80115000[];
 extern ST1D_PANEL_ROOM D_80115220[];
 extern ST1D_ENTRY_DEST D_80115258[];
 extern uint8 D_80115294[];
-extern sint16 D_80115598[];
-extern sint32 D_801155A0[]; // a scene flag per room
+extern sint16 st1d_eve1a_z_tbl[];
+extern sint32 st1d_eve1a_flag_tbl[]; // a scene flag per room
 extern sint32 D_801155AC[]; // three scene flags
 extern sint32 D_801155B8[];
 extern STCOM_SVECTOR D_8011A6B0[1];

@@ -35,16 +35,20 @@ void st08_eve0f_main(ST08_ANIM_EV *wp)
         if (--wp->timer_19[i] == 0)
         {
             wp->step_14[i]++;
-            if (D_80118344[i][wp->step_14[i]][0] == 0xFF)
+            if (st08_eve0f_anim_tbl[i][wp->step_14[i]][0] == 0xFF)
             {
                 wp->step_14[i] = 0;
             }
-            wp->timer_19[i] = D_80118344[i][wp->step_14[i]][1];
+            wp->timer_19[i] = st08_eve0f_anim_tbl[i][wp->step_14[i]][1];
             uv              = Quad_uv_get(unpack.c, i);
-            uv.b[0]         = D_80118468[i][0] + D_80118344[i][wp->step_14[i]][0] * 0x30;
-            uv.b[2]         = D_80118468[i][1] + D_80118344[i][wp->step_14[i]][0] * 0x30;
-            uv.b[4]         = D_80118468[i][2] + D_80118344[i][wp->step_14[i]][0] * 0x30;
-            uv.b[6]         = D_80118468[i][3] + D_80118344[i][wp->step_14[i]][0] * 0x30;
+            uv.b[0] =
+                st08_eve0f_uv_tbl[i][0] + st08_eve0f_anim_tbl[i][wp->step_14[i]][0] * 0x30;
+            uv.b[2] =
+                st08_eve0f_uv_tbl[i][1] + st08_eve0f_anim_tbl[i][wp->step_14[i]][0] * 0x30;
+            uv.b[4] =
+                st08_eve0f_uv_tbl[i][2] + st08_eve0f_anim_tbl[i][wp->step_14[i]][0] * 0x30;
+            uv.b[6] =
+                st08_eve0f_uv_tbl[i][3] + st08_eve0f_anim_tbl[i][wp->step_14[i]][0] * 0x30;
             Quad_uv_set(unpack.c, i, uv.w);
         }
     }
@@ -84,22 +88,22 @@ void st08_eve12_main(ST08_ANIM2_EV *wp)
         if (--wp->timer_16[i] == 0)
         {
             wp->step_14[i]++;
-            if (D_80118484[i][wp->step_14[i]][0] == 0xFF)
+            if (st08_eve12_anim_tbl[i][wp->step_14[i]][0] == 0xFF)
             {
                 wp->step_14[i] = 0;
             }
-            wp->timer_16[i] = D_80118484[i][wp->step_14[i]][1];
+            wp->timer_16[i] = st08_eve12_anim_tbl[i][wp->step_14[i]][1];
             unpack          = Model_poly_group_get((void *)wp->key_1C, 0, 5);
             uv              = Quad_uv_get(unpack.c, i);
-            frame           = D_80118484[i][wp->step_14[i]][0] << 16;
-            uv.b[0]         = D_801184F8[i][0] + (frame >> 10);
-            uv.b[2]         = D_801184F8[i][1] + (frame >> 10);
-            uv.b[4]         = D_801184F8[i][2] + (frame >> 10);
-            uv.b[6]         = D_801184F8[i][3] + (frame >> 10);
-            uv.b[1]         = D_80118500[i][0] + (frame >> 18) * 0x30;
-            uv.b[3]         = D_80118500[i][1] + (frame >> 18) * 0x30;
-            uv.b[5]         = D_80118500[i][2] + (frame >> 18) * 0x30;
-            uv.b[7]         = D_80118500[i][3] + (frame >> 18) * 0x30;
+            frame           = st08_eve12_anim_tbl[i][wp->step_14[i]][0] << 16;
+            uv.b[0]         = st08_eve12_u_tbl[i][0] + (frame >> 10);
+            uv.b[2]         = st08_eve12_u_tbl[i][1] + (frame >> 10);
+            uv.b[4]         = st08_eve12_u_tbl[i][2] + (frame >> 10);
+            uv.b[6]         = st08_eve12_u_tbl[i][3] + (frame >> 10);
+            uv.b[1]         = st08_eve12_v_tbl[i][0] + (frame >> 18) * 0x30;
+            uv.b[3]         = st08_eve12_v_tbl[i][1] + (frame >> 18) * 0x30;
+            uv.b[5]         = st08_eve12_v_tbl[i][2] + (frame >> 18) * 0x30;
+            uv.b[7]         = st08_eve12_v_tbl[i][3] + (frame >> 18) * 0x30;
             Quad_uv_set(unpack.c, i, uv.w);
         }
     }

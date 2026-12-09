@@ -2202,7 +2202,7 @@ void st0d_ferry_main(ST0D_FERRY *wp, ST0D_PATH *path)
     path->rot_20 += path->drot_24;
     wp->rotation.y = path->rot_20 >> 16;
     Obj_pos_set(wp, wp->velocity.v.x, 0, wp->velocity.v.z);
-    if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &D_8010DC00.x) < 0x40U)
+    if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &st0d_ferry_switch_pos.x) < 0x40U)
     {
         path->step_2C = st0d_ferry_steps;
         if (st0d_ferry_steps[0].flag_0 != 0)

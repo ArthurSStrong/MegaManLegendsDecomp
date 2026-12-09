@@ -437,3 +437,5 @@ st14_w5a4_17_box = 0x80115DBC;
 st14_shl28_box = 0x80115ECC;
 st14_eve17_msg_tbl = 0x80116248;
 st14_room_automap_tbl = 0x80113F94;
+st14_w5a4_17_swing_tbl = 0x80115E20;
+st14_w5a4_17_swing_timer_tbl = 0x80115E28;

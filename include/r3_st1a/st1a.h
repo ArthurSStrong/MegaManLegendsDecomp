@@ -751,7 +751,7 @@ extern STAGE_ROOM2_FUNC D_80131270[];
 extern uint16 D_801315A0[];
 extern sint32 st1a_em30_kind_tbl[];
 extern uint16 st1a_em30_anim_tbl[];
-extern uint8 D_80131EFC[];
+extern uint8 st1a_em49_kind_tbl[];
 extern uint8 D_80131EFD[];
 extern uint8 D_80131EFE[];
 // A spark of a stunned object (st1a_shooter_die_tbl): the joint and the look.
@@ -792,7 +792,7 @@ extern sint16 D_8013312C_A[] __asm__("D_8013312C");
 extern sint16 D_80133130;
 extern sint16 st1a_shl33_burst_angle_tbl[];
 extern uint8 st1a_shl34_box[];
-extern STCOM_FIXED_VECTOR D_80133198;
+extern STCOM_FIXED_VECTOR st1a_shl35_scale;
 extern uint16 D_80133264[];
 extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]
 extern STCOM_SVECTOR D_801336A8[];         // the gate's two cells
@@ -4269,7 +4269,7 @@ typedef struct
 {
     STCOM_SVECTOR pos_0; // 00: the corners (x0, y0, x1, y1)
     STCOM_SVECTOR vel_8; // 08: their steps, 16ths per frame
-    uint8 tex_10;        // 10: D_80138F48's texture
+    uint8 tex_10;        // 10: st1a_wall_shards_tex_tbl's texture
     uint8 shade_11;      // 11: how much darker than 0x80
     uint8 pad_12[2];     // 12
 } ST1A_SHARD;
@@ -4300,7 +4300,7 @@ typedef struct
     uint8 reserved2C[0x1C]; // 2C
 } ST1A_SHARDS;
 
-extern ST1A_TEX D_80138F48[];
+extern ST1A_TEX st1a_wall_shards_tex_tbl[];
 extern ST1A_SHARD_SET st1a_wall_shard_set_tbl[];
 
 // The boss's attack picker at +0x440 of its slot (st1a_w5a4_16_00_action_1): a phase and the last
@@ -4397,17 +4397,17 @@ typedef struct
 
 void st1a_w5a4_13_02_main(ST1A_OBJ *wp);
 
-// The boss's life thresholds for its cries (st1a_w5a4_13_02_init), at D_80139738.
+// The boss's life thresholds for its cries (st1a_w5a4_13_02_init), at st1a_w5a4_13_02_cry_life.
 typedef struct
 {
     sint32 life_0[4]; // the next one is ST1A_DAMAGE's life_74
     sint32 end_10;    // -1
 } ST1A_LIFE;
 
-extern ST1A_LIFE D_80139738;
+extern ST1A_LIFE st1a_w5a4_13_02_cry_life;
 
 extern ST1A_OBJ_FUNC st1a_w5a4_13_02_action_tbl[];
-extern sint32 D_80132DE4[];
+extern sint32 st1a_w5a4_13_02_box_tbl[];
 extern uint32 D_80132DF0[];
 
 void Gauge_life_keep(void);

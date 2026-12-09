@@ -271,3 +271,4 @@ st0d_room_exit_tbl = 0x8010C1DC;
 st0d_room_fog_tbl = 0x8010C1F4;
 st0d_exit_lock_ids = 0x8010C7D8;
 st0d_exit_lock_tbl = 0x8010C7E0;
+st0d_ferry_switch_pos = 0x8010DC00;

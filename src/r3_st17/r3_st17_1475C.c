@@ -783,15 +783,15 @@ void st17_eve0a_flyers_open(STAGE_OBJ *wp)
                     op->position.z = 0x2600;
                     break;
             }
-            op->position.y         = -0x880;
-            op->rotation.z         = 0;
-            op->rotation.y         = 0;
-            op->rotation.x         = 0;
-            op->owner_308          = wp;
-            op->position_fixed.v.x = op->position.x << 16;
-            op->position_fixed.v.y = op->position.y << 16;
-            op->position_fixed.v.z = op->position.z << 16;
-            D_80122B54[i]          = op;
+            op->position.y          = -0x880;
+            op->rotation.z          = 0;
+            op->rotation.y          = 0;
+            op->rotation.x          = 0;
+            op->owner_308           = wp;
+            op->position_fixed.v.x  = op->position.x << 16;
+            op->position_fixed.v.y  = op->position.y << 16;
+            op->position_fixed.v.z  = op->position.z << 16;
+            st17_eve0a_flyer_tbl[i] = op;
         }
         i++;
     } while (i < 5);
@@ -997,11 +997,11 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
         case 1:
             for (i = 0; i < 5; i++)
             {
-                if (!((wp->u_C.b.byte_C >> i) & 1) && D_80122B54[i]->u_E.b.byte_F == 0)
+                if (!((wp->u_C.b.byte_C >> i) & 1) && st17_eve0a_flyer_tbl[i]->u_E.b.byte_F == 0)
                 {
-                    D_80122B54[i]->u_C.b.byte_D = 0;
-                    D_80122B54[i]->u_E.b.byte_E = 1;
-                    D_80122B54[i]->u_E.b.byte_F = 1;
+                    st17_eve0a_flyer_tbl[i]->u_C.b.byte_D = 0;
+                    st17_eve0a_flyer_tbl[i]->u_E.b.byte_E = 1;
+                    st17_eve0a_flyer_tbl[i]->u_E.b.byte_F = 1;
                 }
             }
             wp->u_E.b.byte_F = 0;
@@ -1009,12 +1009,12 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
         case 2:
             for (i = 0, n = 0; i < 5; i++)
             {
-                if (!((wp->u_C.b.byte_C >> i) & 1) && D_80122B54[i]->u_E.b.byte_F == 0)
+                if (!((wp->u_C.b.byte_C >> i) & 1) && st17_eve0a_flyer_tbl[i]->u_E.b.byte_F == 0)
                 {
-                    D_80122B54[i]->u_C.b.byte_D = n;
+                    st17_eve0a_flyer_tbl[i]->u_C.b.byte_D = n;
                     n++;
-                    D_80122B54[i]->u_E.b.byte_E = 2;
-                    D_80122B54[i]->u_E.b.byte_F = 1;
+                    st17_eve0a_flyer_tbl[i]->u_E.b.byte_E = 2;
+                    st17_eve0a_flyer_tbl[i]->u_E.b.byte_F = 1;
                 }
             }
             wp->u_E.b.byte_F = 2;
@@ -1024,9 +1024,9 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
             {
                 if (!((wp->u_C.b.byte_C >> i) & 1))
                 {
-                    D_80122B54[i]->u_C.b.byte_D = n;
+                    st17_eve0a_flyer_tbl[i]->u_C.b.byte_D = n;
                     n++;
-                    D_80122B54[i]->u_E.b.byte_E = count;
+                    st17_eve0a_flyer_tbl[i]->u_E.b.byte_E = count;
                 }
             }
             break;

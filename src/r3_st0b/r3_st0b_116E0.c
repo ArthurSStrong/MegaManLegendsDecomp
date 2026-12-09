@@ -244,7 +244,7 @@ void st0b_ferry_init(ST0B_FERRY *wp, ST0B_PATH_B *path)
     wp->routine_1 = 0;
 }
 
-// Routine 1: moves along its steps like st0d_ferry_main; near D_8011BBB8 it switches to
+// Routine 1: moves along its steps like st0d_ferry_main; near st0b_ferry_switch_pos it switches to
 // st0b_ferry_steps, and hits on it take Game_work value_5C down (the grid is flagged at half).
 void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
 {
@@ -301,7 +301,7 @@ void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
     path->rot_20 += path->drot_24;
     wp->rotation.y = path->rot_20 >> 16;
     Obj_pos_set(wp, wp->velocity.v.x, 0, wp->velocity.v.z);
-    if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &D_8011BBB8.x) < 0x40U)
+    if (wp->routine_1 == 0 && Calc_distance_xz(&wp->position.x, &st0b_ferry_switch_pos.x) < 0x40U)
     {
         path->step_2C = st0b_ferry_steps;
         if (st0b_ferry_steps[0].flag_0 != 0)
@@ -620,8 +620,8 @@ void st0b_torpedo_init(ST0B_TRAIL5 *wp)
     wp->trail_CC[2].v       = wp->trail_CC[1].v;
     wp->trail_CC[3].v       = wp->trail_CC[2].v;
     wp->trail_CC[4].v       = wp->trail_CC[3].v;
-    wp->sprite.value_E      = D_8011BC4C[0].u;
-    wp->sprite.value_F      = D_8011BC4C[0].v;
+    wp->sprite.value_E      = st0b_torpedo_trail_uv_tbl[0].u;
+    wp->sprite.value_F      = st0b_torpedo_trail_uv_tbl[0].v;
     wp->sprite.value_10     = 100;
     wp->speed_44[0]         = (uint32)(-rsin(wp->rotation.y) * 5) >> 1;
     wp->speed_44[1]         = 0;
@@ -734,8 +734,8 @@ void st0b_torpedo_trail_draw(ST0B_TRAIL5 *wp)
 
     for (i = 0; i < 5; i++)
     {
-        u          = D_8011BC4C[i + 1].u;
-        v          = D_8011BC4C[i + 1].v;
+        u          = st0b_torpedo_trail_uv_tbl[i + 1].u;
+        v          = st0b_torpedo_trail_uv_tbl[i + 1].v;
         p          = Billboard_alloc();
         p->code_4  = 0x2E808080;
         p->xy_8    = (wp->trail_CC + i)->words[0];

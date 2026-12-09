@@ -804,7 +804,7 @@ void st18_eve0b_move(STAGE_EVENT *wp)
         }
     }
     u = Model_poly_group_get((void *)wp->key_1C, 0, 5);
-    Quad_uv_set(u.c, 0, D_801027F4[wp->step_D]);
+    Quad_uv_set(u.c, 0, st18_eve0b_uv_tbl[wp->step_D]);
 }
 
 // Opens the EVE kind 0x0B (st18_eve0b_move) on stage model 0xC0000.

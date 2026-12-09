@@ -212,9 +212,9 @@ void st05_shl22_init(ST05_PROP *wp)
     STCOM_FIXED_VECTOR scale;
 
     wp->flags_0 |= 6;
-    wp->position.x       = D_8013231C[wp->variant_3].x;
-    wp->position.y       = D_8013231C[wp->variant_3].y;
-    wp->position.z       = D_8013231C[wp->variant_3].z;
+    wp->position.x       = st05_shl22_start_pos_tbl[wp->variant_3].x;
+    wp->position.y       = st05_shl22_start_pos_tbl[wp->variant_3].y;
+    wp->position.z       = st05_shl22_start_pos_tbl[wp->variant_3].z;
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;

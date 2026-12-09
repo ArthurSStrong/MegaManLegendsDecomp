@@ -416,7 +416,7 @@ void st05_em2a_main(ST05_ACTOR *wp)
     STCOM_PL_WORK *pl;
 
     pl = &Player_work;
-    if (wp->value_E++ == D_80131894[wp->value_D * 2])
+    if (wp->value_E++ == st05_em2a_anim_tbl[wp->value_D * 2])
     {
         switch (wp->value_D)
         {
@@ -424,13 +424,13 @@ void st05_em2a_main(ST05_ACTOR *wp)
                 if (!(rand() & 3))
                 {
                     wp->value_D = 1;
-                    EM_Char_Set(wp, D_80131894[1 * 2 - 1], 0);
+                    EM_Char_Set(wp, st05_em2a_anim_tbl[1 * 2 - 1], 0);
                 }
                 else if (!(rand() & 3))
                 {
                     wp->value_D   = 4;
                     wp->routine_0 = 2;
-                    EM_Char_Set(wp, D_80131894[wp->value_D * 2 - 1], 0);
+                    EM_Char_Set(wp, st05_em2a_anim_tbl[wp->value_D * 2 - 1], 0);
                 }
                 else
                 {
@@ -439,18 +439,18 @@ void st05_em2a_main(ST05_ACTOR *wp)
                 break;
             case 1:
                 wp->value_D = 2;
-                EM_Char_Set(wp, D_80131894[2 * 2 - 1], 0);
+                EM_Char_Set(wp, st05_em2a_anim_tbl[2 * 2 - 1], 0);
                 break;
             case 2:
                 if (!(rand() & 1))
                 {
                     wp->value_D = 3;
                 }
-                EM_Char_Set(wp, D_80131894[wp->value_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_em2a_anim_tbl[wp->value_D * 2 - 1], 0);
                 break;
             case 3:
                 wp->value_D = 0;
-                EM_Char_Set(wp, D_80131894[0 * 2 - 1], 0);
+                EM_Char_Set(wp, st05_em2a_anim_tbl[0 * 2 - 1], 0);
                 Sound_call2(0x16F, &wp->position);
                 break;
         }
@@ -468,7 +468,7 @@ void st05_em2a_main(ST05_ACTOR *wp)
     {
         pl->target_184 = NULL;
         wp->value_D    = 0;
-        EM_Char_Set(wp, D_80131894[0 * 2 - 1], 0);
+        EM_Char_Set(wp, st05_em2a_anim_tbl[0 * 2 - 1], 0);
         if (Sce_flag_test(0x640))
         {
             wp->routine_0 = 4;
@@ -494,11 +494,11 @@ void st05_em2a_hop(ST05_ACTOR *wp)
     {
         Sound_call2(0x171, &wp->position);
     }
-    if (wp->value_E == D_80131894[wp->value_D * 2])
+    if (wp->value_E == st05_em2a_anim_tbl[wp->value_D * 2])
     {
         wp->value_D = 0;
         wp->value_E = 0;
-        EM_Char_Set(wp, D_80131894[wp->value_D * 2 - 1], 0);
+        EM_Char_Set(wp, st05_em2a_anim_tbl[wp->value_D * 2 - 1], 0);
         wp->routine_0--;
     }
     if (wp->value_E == 3)
@@ -3569,8 +3569,8 @@ void st05_w5a4_09_05_init(ST05_HOLDER *wp)
     wp->position.y         = Scr_height_check(wp);
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->u_C.b.byte_D       = 0;
-    wp->u_E.b.byte_E       = D_80131A74[0];
-    EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+    wp->u_E.b.byte_E       = st05_w5a4_09_05_anim_tbl[0];
+    EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
     for (i = 0; i < 16; i++)
     {
         if ((Em_work_tbl[i].flags_0 & 1) && Em_work_tbl[i].kind_2 == 0x2A)
@@ -3593,17 +3593,17 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     pl                      = &Player_work;
-    if (wp->u_E.b.byte_E++ == D_80131A74[wp->u_C.b.byte_D * 2])
+    if (wp->u_E.b.byte_E++ == st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2])
     {
         switch (wp->u_C.b.byte_D)
         {
             case 0:
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 1:
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 2:
                 wp->u_C.b.byte_D = 9;
@@ -3611,7 +3611,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
             case 4:
                 D_8013807C = 0;
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 3:
             case 5:
@@ -3619,7 +3619,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
                 break;
             case 7:
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 8:
                 D_8013807C       = 1;
@@ -3629,7 +3629,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
             case 6:
             case 9:
                 wp->u_C.b.byte_D = 0;
-                EM_Char_Set(wp, D_80131A74[-1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[-1], 0);
                 break;
         }
         wp->u_E.b.byte_E = 0;
@@ -3639,9 +3639,9 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
         D_8013807C       = 1;
         wp->u_C.b.byte_D = 3;
         wp->u_E.b.byte_E = 0;
-        EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+        EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
     }
-    else if (D_80131A74[wp->u_C.b.byte_D * 2 - 1] != -1)
+    else if (st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1] != -1)
     {
         EM_Char_Move(wp);
     }
@@ -3666,7 +3666,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
 
 void func_8011E334(ST05_HOLDER *wp)
 {
-    if (wp->u_E.b.byte_E++ == D_80131A74[wp->u_C.b.byte_D * 2])
+    if (wp->u_E.b.byte_E++ == st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2])
     {
         switch (wp->u_C.b.byte_D)
         {
@@ -3678,11 +3678,11 @@ void func_8011E334(ST05_HOLDER *wp)
             case 11:
             case 13:
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 15:
                 wp->u_C.b.byte_D++;
-                EM_Char_Set(wp, D_80131A74[wp->u_C.b.byte_D * 2 - 1], 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 wp->value_524 = 1;
                 break;
             case 12:
@@ -3695,7 +3695,7 @@ void func_8011E334(ST05_HOLDER *wp)
         }
         wp->u_E.b.byte_E = 0;
     }
-    else if (D_80131A74[wp->u_C.b.byte_D * 2 - 1] != -1)
+    else if (st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1] != -1)
     {
         EM_Char_Move(wp);
     }

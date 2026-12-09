@@ -281,9 +281,10 @@ void st1d_em48_action_2(ST1D_VIEW *wp)
     {
         if (!(spark->timer_48 & 3))
         {
-            joint = D_80114D70[spark->value_46 & 7].joint_0;
+            joint = st1d_em48_spark_joint_tbl[spark->value_46 & 7].joint_0;
+            // indexed again, not reused
             spark->offset_38 =
-                D_80114D70[(sint8)(spark->value_46 & 7)].offset_2; // indexed again, not reused
+                st1d_em48_spark_joint_tbl[(sint8)(spark->value_46 & 7)].offset_2;
             fx = Open_EFFECT_WORK();
             if (fx != NULL)
             {

@@ -603,7 +603,7 @@ extern uint8 st05_bomber_stay_odds_tbl[];
 extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 st05_em00_05_box[];
 // Where each variant of st05_em00_05_action_2's actor walks to (x, z) and its turn speed (pad).
-extern STCOM_SVECTOR D_80130B24[];
+extern STCOM_SVECTOR st05_em00_05_target_tbl[];
 extern uint8 D_80130B6C[];
 // Joints that spark, by the step in D_80130B6C (st05_em00_06_action_3).
 extern uint8 D_80130B70[][4];
@@ -651,7 +651,7 @@ extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
 // The holder's animation steps (st05_w5a4_09_05_init): anim, frames, anim, frames, ... from
 // D_80131A70, read from the first frame count: step i's frames at [i * 2], its animation at
 // [i * 2 - 1].
-extern sint32 D_80131A74[];
+extern sint32 st05_w5a4_09_05_anim_tbl[];
 extern sint32 D_80131A88;
 extern sint32 D_80131AC0;
 extern sint8 D_80131B00[];
@@ -680,7 +680,7 @@ extern uint8 st05_shl22_point_tbl[][2]; // points (x, z) in 256-unit steps
 extern uint8 D_801322CD[];
 extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
 // Where each variant of st05_shl22_init's prop starts.
-extern STCOM_SVECTOR D_8013231C[];
+extern STCOM_SVECTOR st05_shl22_start_pos_tbl[];
 extern STAGE_SCRIPT_ENTRY D_8013232C[];
 extern STAGE_SCRIPT_ENTRY D_80132354[];
 extern uint16 st05_shl22_turn_tbl[];
@@ -1583,8 +1583,8 @@ typedef struct
 
 extern ST05_VARIANT_ANIM D_80131890[];
 // The same table read from the first value, as st05_em2a_main reads it: variant i's value at
-// [i * 2], its animation at [i * 2 - 1] (as D_80131A74).
-extern sint32 D_80131894[];
+// [i * 2], its animation at [i * 2 - 1] (as st05_w5a4_09_05_anim_tbl).
+extern sint32 st05_em2a_anim_tbl[];
 
 extern ST05_ACTOR_FUNC st05_em0c_06_tbl[];
 
