@@ -386,3 +386,6 @@ st0e_event_19_script_0 = 0x80110118;
 st0e_event_19_script_1 = 0x80110128;
 st0e_event_19_camera_0 = 0x8010FF78;
 st0e_event_19_camera_1 = 0x8010FFC8;
+st0e_event_19_script_1_step_0 = 0x801009AC; // type:func
+st0e_event_19_script_1_step_2 = 0x80100AC0; // type:func
+st0e_event_19_script_1_step_3 = 0x80100AE8; // type:func

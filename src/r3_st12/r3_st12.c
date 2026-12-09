@@ -171,7 +171,7 @@ void func_80100878(void)
 {
 }
 
-void func_80100880(STAGE_ROOM *wp)
+void st12_event_script_step_1(STAGE_ROOM *wp)
 {
     STAGE_FX *fx;
 
@@ -196,7 +196,7 @@ void func_80100880(STAGE_ROOM *wp)
     }
 }
 
-void func_80100910(STAGE_ROOM *wp)
+void st12_event_script_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -252,7 +252,7 @@ void func_80100A7C(void)
 {
 }
 
-void func_80100A84(STAGE_ROOM *wp)
+void st12_event_script_step_5(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -303,7 +303,7 @@ void func_80100B60(STAGE_ROOM *wp)
     }
 }
 
-void func_80100BF8(STAGE_ROOM *wp)
+void st12_event_script_step_6(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -319,7 +319,7 @@ void func_80100BF8(STAGE_ROOM *wp)
     }
 }
 
-void func_80100C7C(STAGE_ROOM *wp)
+void st12_event_script_step_7(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 

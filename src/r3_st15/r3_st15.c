@@ -77,7 +77,7 @@ void st15_entry_set(uint8 mode)
     D_800C3570 = 0xFF;
 }
 
-void func_8010031C(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_0(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -93,7 +93,7 @@ void func_8010031C(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801003A0(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_1(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
     STAGE_WORK *object;
@@ -127,7 +127,7 @@ void func_801003A0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801004A0(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_2(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
     STAGE_WORK *other;
@@ -147,7 +147,7 @@ void func_801004A0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801004EC(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_3(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -165,7 +165,7 @@ void func_801004EC(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100534(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_4(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -177,7 +177,7 @@ void func_80100534(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_8010055C(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_5(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -197,7 +197,7 @@ void func_8010055C(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100610(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_6(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -241,7 +241,7 @@ void func_80100610(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100758(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_7(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -261,7 +261,7 @@ void func_80100758(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801007B8(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_8(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -273,7 +273,7 @@ void func_801007B8(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801007E0(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_9(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
@@ -299,7 +299,7 @@ void func_801007E0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801008BC(STAGE_ROOM_WORK *wp)
+void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
 {
     switch (wp->routine_5)
     {

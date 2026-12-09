@@ -277,7 +277,7 @@ void st0e_event_19_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_801009AC(STAGE_ROOM *wp)
+void st0e_event_19_script_1_step_0(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -318,7 +318,7 @@ void func_80100AB8(void)
 {
 }
 
-void func_80100AC0(STAGE_ROOM *wp)
+void st0e_event_19_script_1_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -330,7 +330,7 @@ void func_80100AC0(STAGE_ROOM *wp)
     }
 }
 
-void func_80100AE8(STAGE_ROOM *wp)
+void st0e_event_19_script_1_step_3(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 

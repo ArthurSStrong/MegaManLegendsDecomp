@@ -307,7 +307,7 @@ void st14_event_25_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_80100B88(STAGE_ROOM *wp)
+void st14_event_25_script_1_step_0(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -348,7 +348,7 @@ void func_80100C94(void)
 {
 }
 
-void func_80100C9C(STAGE_ROOM *wp)
+void st14_event_25_script_1_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -486,7 +486,7 @@ void st14_event_28_step_2(STAGE_ROOM *wp)
     wp->flags_0 = 0;
 }
 
-void func_80101024(STAGE_ROOM *wp)
+void st14_event_28_script_1_step_0(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     sint32 temp_v1;
@@ -515,7 +515,7 @@ void func_801010A0(void)
 {
 }
 
-void func_801010A8(STAGE_ROOM *wp)
+void st14_event_28_script_1_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     sint32 temp_v1;

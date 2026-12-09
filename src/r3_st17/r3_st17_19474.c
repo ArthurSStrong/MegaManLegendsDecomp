@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st17.h"
 
-void func_80119474(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_5(STAGE_ROOM *wp)
 {
     STAGE_OBJ *obj;
     sint32 mask;
@@ -67,7 +67,7 @@ void func_80119474(STAGE_ROOM *wp)
     }
 }
 
-void func_8011961C(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_6(STAGE_ROOM *wp)
 {
     switch (wp->routine_6)
     {
@@ -87,7 +87,7 @@ void func_8011961C(STAGE_ROOM *wp)
     }
 }
 
-void func_801196A8(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_7(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -120,7 +120,7 @@ void func_80119770(void)
 {
 }
 
-void func_80119778(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_11(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -271,7 +271,7 @@ void func_80119BD4(void)
 {
 }
 
-void func_80119BDC(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_1(STAGE_ROOM *wp)
 {
     switch (wp->frame_10)
     {
@@ -295,7 +295,7 @@ void func_80119BDC(STAGE_ROOM *wp)
     func_80119A78();
 }
 
-void func_80119D28(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_2(STAGE_ROOM *wp)
 {
     switch (wp->frame_10)
     {
@@ -314,7 +314,7 @@ void func_80119D28(STAGE_ROOM *wp)
     func_80119A78();
 }
 
-void func_80119DE8(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_3(STAGE_ROOM *wp)
 {
     switch (wp->frame_10)
     {
@@ -333,7 +333,7 @@ void func_80119DE8(STAGE_ROOM *wp)
     func_80119A78();
 }
 
-void func_80119EB8(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_4(STAGE_ROOM *wp)
 {
     switch (wp->routine_6)
     {
@@ -378,7 +378,7 @@ void func_80119EB8(STAGE_ROOM *wp)
     }
 }
 
-void func_8011A030(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_FX *fx;
@@ -439,7 +439,7 @@ void func_8011A030(STAGE_ROOM *wp)
     func_8011992C();
 }
 
-void func_8011A210(STAGE_ROOM *wp)
+void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
 {
     switch (wp->frame_10)
     {

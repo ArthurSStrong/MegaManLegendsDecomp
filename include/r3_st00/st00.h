@@ -351,15 +351,15 @@ void func_80117538(STCOM_EFFECT *arg0);
 
 void func_80117720(STCOM_EFFECT *arg0);
 
-void func_80100A70(STAGE_ROOM *wp);
+void st00_event_01_script_step_9(STAGE_ROOM *wp);
 
-void func_801017E8(STAGE_ROOM *wp);
+void st00_event_02_script_step_19(STAGE_ROOM *wp);
 
 void func_80104764(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_0(STAGE_OBJ *wp);
 
-void func_80101764(STAGE_ROOM *wp);
+void st00_event_02_script_step_16(STAGE_ROOM *wp);
 
 void func_8010E1E4(STAGE_OBJ *wp);
 
@@ -367,31 +367,31 @@ void func_8010DD04(STAGE_OBJ *wp);
 
 void func_8010EE7C(STAGE_OBJ *wp);
 
-void func_8010086C(STAGE_ROOM *wp);
+void st00_event_01_script_step_2(STAGE_ROOM *wp);
 
-void func_801008A4(STAGE_ROOM *wp);
+void st00_event_01_script_step_4(STAGE_ROOM *wp);
 
 void func_80100D04(STAGE_ROOM *wp);
 
-void func_80100E9C(STAGE_ROOM *wp);
+void st00_event_01_script_step_15(STAGE_ROOM *wp);
 
-void func_80100ECC(STAGE_ROOM *wp);
+void st00_event_01_script_step_16(STAGE_ROOM *wp);
 
-void func_8010148C(STAGE_ROOM *wp);
+void st00_event_02_script_step_2(STAGE_ROOM *wp);
 
-void func_801014BC(STAGE_ROOM *wp);
+void st00_event_02_script_step_3(STAGE_ROOM *wp);
 
-void func_80101598(STAGE_ROOM *wp);
+void st00_event_02_script_step_6(STAGE_ROOM *wp);
 
-void func_8010180C(STAGE_ROOM *wp);
+void st00_event_02_script_step_20(STAGE_ROOM *wp);
 
-void func_80101680(STAGE_ROOM *wp);
+void st00_event_02_script_step_13(STAGE_ROOM *wp);
 
-void func_80101B6C(STAGE_ROOM *wp);
+void st00_event_03_script_step_0(STAGE_ROOM *wp);
 
-void func_80101DAC(STAGE_ROOM *wp);
+void st00_event_03_script_step_4(STAGE_ROOM *wp);
 
-void func_80101F44(STAGE_ROOM *wp);
+void st00_event_03_script_step_9(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_1_2(STAGE_OBJ *wp);
 
@@ -409,7 +409,7 @@ void st00_w5a4_05_03_pose_1_1(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_10_2(STAGE_OBJ *wp);
 
-void func_80100A3C(STAGE_ROOM *wp);
+void st00_event_01_script_step_8(STAGE_ROOM *wp);
 
 void st00_em0a_02_pose_1_3(STAGE_OBJ *wp);
 
@@ -426,15 +426,15 @@ void func_80116658(STAGE_OBJ *wp);
 void st00_smoke_column_puff_main(STAGE_SPARK *wp);
 void st00_smoke_column_puff_init(STAGE_SPARK *wp);
 
-void func_80100D34(STAGE_ROOM *wp);
+void st00_event_01_script_step_13(STAGE_ROOM *wp);
 
 void st00_w50_03_variant_1_1(STAGE_FX *wp);
 
-void func_801014EC(STAGE_ROOM *wp);
+void st00_event_02_script_step_4(STAGE_ROOM *wp);
 
-void func_801016B0(STAGE_ROOM *wp);
+void st00_event_02_script_step_14(STAGE_ROOM *wp);
 
-void func_80101844(STAGE_ROOM *wp);
+void st00_event_02_script_step_22(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_1_tbl[];
 void st00_w5a4_05_01_pose_1(STAGE_OBJ *wp);
@@ -523,7 +523,7 @@ void st00_eve01_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st00_eve03_tbl[];
 void st00_eve03_move(STAGE_OBJ *wp);
 
-void func_80101620(STAGE_ROOM *wp);
+void st00_event_02_script_step_9(STAGE_ROOM *wp);
 
 void st00_em0a_02_init(STAGE_OBJ *wp);
 void st00_em0a_02_move(STAGE_OBJ *wp);
@@ -580,7 +580,7 @@ void st00_w5a4_05_01_pose_12_1(STAGE_OBJ *wp);
 
 void st00_w50_03_variant_4_1_4(STAGE_FX *wp);
 
-void func_80100BE8(STAGE_ROOM *wp);
+void st00_event_01_script_step_11(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_2_0(STAGE_OBJ *wp);
 
@@ -602,7 +602,7 @@ void st00_w5a4_05_02_pose_10_3(STAGE_OBJ *wp);
 
 void st00_jet_flame_spark(STAGE_FX *wp);
 
-void func_801008D4(STAGE_ROOM *wp);
+void st00_event_01_script_step_5(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_1_0(STAGE_OBJ *wp);
 
@@ -619,13 +619,13 @@ void st00_actor_anim_0_f260(STAGE_OBJ *wp);
 extern STAGE_FX_FUNC st00_crate_tbl[];
 void st00_crate_move(STAGE_FX *wp);
 
-void func_801015C8(STAGE_ROOM *wp);
+void st00_event_02_script_step_7(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_0(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_1_3(STAGE_OBJ *wp);
 
-void func_80101794(STAGE_ROOM *wp);
+void st00_event_02_script_step_18(STAGE_ROOM *wp);
 
 void st00_w5a4_05_01_pose_3(STAGE_OBJ *wp);
 
@@ -689,9 +689,10 @@ void st00_w5a4_05_02_pose_1(STAGE_OBJ *wp);
 
 void st00_w48_04_variant_0(STAGE_OBJ *wp);
 
-// ROCK_NEO's EVE_WORK pool, seen as bytes: func_801009B0 sets byte 3 (type) of slot 0.
+// ROCK_NEO's EVE_WORK pool, seen as bytes: st00_event_01_script_step_7 sets byte 3 (type) of slot
+// 0.
 extern uint8 Eve_work_tbl[];
-void func_801009B0(STAGE_ROOM *wp);
+void st00_event_01_script_step_7(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_tbl[];
 void st00_w5a4_05_02_main(STAGE_OBJ *wp);
@@ -703,9 +704,9 @@ extern uint8 D_8012242C;
 extern uint8 D_80122430;
 extern uint8 D_80122434;
 extern uint8 D_80122438;
-void func_80100738(STAGE_ROOM *wp);
+void st00_event_01_script_step_0(STAGE_ROOM *wp);
 
-void func_80100C30(STAGE_ROOM *wp);
+void st00_event_01_script_step_12(STAGE_ROOM *wp);
 
 extern STAGE_SLOT_FUNC *st00_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st00_w5a4_kind_tbl[];
@@ -1906,7 +1907,7 @@ void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp);
 
 void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp);
 
-// The sparks func_80101B9C starts and func_80101DE4 ends.
+// The sparks st00_event_03_script_step_1 starts and st00_event_03_script_step_7 ends.
 extern ST00_SPARK *D_8012243C;
 extern ST00_SPARK *D_80122440;
 extern ST00_SPARK *D_80122444;
@@ -1930,7 +1931,7 @@ typedef struct
     STAGE_ROOM2_FUNC *tbl_A4; // A4
 } ST00_ROOM_FX;
 
-// A 0x24-byte event slot (STAGE_EVENT) as func_80100A94 starts it.
+// A 0x24-byte event slot (STAGE_EVENT) as st00_event_01_script_step_10 starts it.
 typedef struct
 {
     uint8 flags_0;          // 00

@@ -609,7 +609,7 @@ void func_801014BC(ST0C_PL *wp)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-void func_8010151C(STAGE_ROOM *wp)
+void st0c_event_script_step_0(STAGE_ROOM *wp)
 {
     ST0C_PL *pl;
 
@@ -639,7 +639,7 @@ void func_8010151C(STAGE_ROOM *wp)
     }
 }
 
-void func_801015E0(STAGE_ROOM *wp)
+void st0c_event_script_step_1(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     STAGE_FX *fx;
@@ -684,7 +684,7 @@ void func_801015E0(STAGE_ROOM *wp)
     }
 }
 
-void func_801016DC(STAGE_ROOM *wp)
+void st0c_event_script_step_2(STAGE_ROOM *wp)
 {
     ST0C_PL *pl;
 
@@ -713,7 +713,7 @@ void func_801016DC(STAGE_ROOM *wp)
     }
 }
 
-void func_801017A0(STAGE_ROOM *wp)
+void st0c_event_script_step_3(STAGE_ROOM *wp)
 {
     ST0C_PL *pl;
 

@@ -467,3 +467,7 @@ st14_event_25_camera_0 = 0x801150BC;
 st14_event_25_camera_1 = 0x8011510C;
 st14_event_28_camera_0 = 0x80115264;
 st14_event_28_camera_1 = 0x801152B4;
+st14_event_25_script_1_step_0 = 0x80100B88; // type:func
+st14_event_25_script_1_step_2 = 0x80100C9C; // type:func
+st14_event_28_script_1_step_0 = 0x80101024; // type:func
+st14_event_28_script_1_step_2 = 0x801010A8; // type:func

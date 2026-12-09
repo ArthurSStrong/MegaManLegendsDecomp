@@ -431,3 +431,4 @@ st08_event_57_step_1 = 0x80102498; // type:func
 st08_event_57_step_2 = 0x80102A24; // type:func
 st08_event_55_script = 0x801132EC;
 st08_event_55_camera = 0x8011324C;
+st08_event_55_script_step_2 = 0x80102328; // type:func

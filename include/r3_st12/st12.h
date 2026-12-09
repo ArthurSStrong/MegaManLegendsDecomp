@@ -51,13 +51,13 @@ void st12_event_step_call(STAGE_ROOM_WORK *wp);
 
 void st12_entry_set(uint8 arg0);
 
-void func_80100C7C(STAGE_ROOM *wp);
+void st12_event_script_step_7(STAGE_ROOM *wp);
 
-void func_80100BF8(STAGE_ROOM *wp);
+void st12_event_script_step_6(STAGE_ROOM *wp);
 
-void func_80100A84(STAGE_ROOM *wp);
+void st12_event_script_step_5(STAGE_ROOM *wp);
 
-void func_80100910(STAGE_ROOM *wp);
+void st12_event_script_step_2(STAGE_ROOM *wp);
 
 extern uint8 D_80108798[];
 extern uint8 D_801087A0[];
@@ -84,7 +84,7 @@ extern STAGE_SCRIPT_ENTRY st12_event_slot_tbl[];
 void st12_room_reset(void);
 void st12_room_script(void);
 sint32 st12_first_script(void);
-void func_80100880(STAGE_ROOM *wp);
+void st12_event_script_step_1(STAGE_ROOM *wp);
 void func_80100B60(STAGE_ROOM *wp);
 void st12_event_init(STAGE_ROOM *wp);
 

@@ -381,11 +381,11 @@ void st06_stcom36_script_run_2124(void);
 
 void func_8010313C(STAGE_OBJ *wp);
 
-void func_80103DC8(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_9(STAGE_ROOM *wp);
 
-void func_80103DF4(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_10(STAGE_ROOM *wp);
 
-void func_80103EA4(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_12(STAGE_ROOM *wp);
 
 void st06_em2e_close(STAGE_OBJ *wp);
 
@@ -481,12 +481,12 @@ void st06_event_0b_init(STAGE_ROOM *wp);
 void st06_event_0b_main(STAGE_ROOM *wp);
 void st06_event_0b_run(STAGE_ROOM *wp);
 
-void func_80103240(STAGE_ROOM *wp);
+void st06_event_11_script_step_1(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st06_em32_01_tbl[];
 void st06_em32_01_move(STAGE_OBJ *wp);
 
-void func_80103B98(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_3(STAGE_ROOM *wp);
 
 extern sint32 D_8012BB18;
 void st06_eve07_init(STAGE_OBJ *wp);
@@ -504,7 +504,7 @@ void st06_actor_anim_f(STAGE_OBJ *wp);
 extern uint32 D_801228A4;
 void func_80102238(void);
 
-void func_80103BE4(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_5(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st06_em2d_variant_0_tbl[];
 void st06_em2d_variant_0(STAGE_OBJ *wp);
@@ -527,9 +527,9 @@ void st06_event_10_step_3(sint8 *arg0);
 
 void st06_em2f_walk_in(STAGE_OBJ *wp);
 
-void func_80103304(STAGE_ROOM *wp);
+void st06_event_11_script_step_3(STAGE_ROOM *wp);
 
-void func_80103280(STAGE_ROOM *wp);
+void st06_event_11_script_step_2(STAGE_ROOM *wp);
 
 void func_80107E08(STAGE_ROOM *wp);
 sint32 func_80107DB0(void);
@@ -544,7 +544,7 @@ void func_80104B74(STAGE_ROOM *wp);
 
 void func_80104C98(STAGE_ROOM *wp);
 
-void func_80104FE8(STAGE_ROOM *wp);
+void st06_event_13_script_1_step_5(STAGE_ROOM *wp);
 
 void func_80105548(STAGE_ROOM *wp);
 
@@ -556,7 +556,7 @@ void func_80105A68(STAGE_ROOM *wp);
 
 void func_80105B8C(STAGE_ROOM *wp);
 
-void func_80103B0C(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_2(STAGE_ROOM *wp);
 
 extern sint16 D_8012462C;
 extern sint16 D_8012462E;
@@ -571,7 +571,7 @@ void func_80104AAC(STAGE_ROOM *wp);
 
 void func_801059A0(STAGE_ROOM *wp);
 
-void func_80103CD8(STAGE_ROOM *wp);
+void st06_event_12_script_1_step_7(STAGE_ROOM *wp);
 
 extern STAGE_FX_FUNC st06_smoke_plume_init_tbl[];
 extern STAGE_FX_FUNC st06_smoke_plume_main_tbl[];
@@ -649,7 +649,8 @@ extern STAGE_ROOM2_FUNC st06_event_12_script_1[];
 extern uint8 D_80123EF0;
 extern uint16 D_80123EF2;
 extern uint16 D_80123EF4;
-// A room model's flags and two values, as func_80103C34 copies them into models 1 to 4.
+// A room model's flags and two values, as st06_event_12_script_1_step_6 copies them into models 1
+// to 4.
 typedef struct
 {
     uint8 flags_0;   // 0
@@ -668,7 +669,7 @@ extern STAGE_ROOM2_FUNC st06_event_13_script_1[];
 extern uint8 D_80124434[][0x14];
 extern uint8 st06_event_1a_camera[];
 extern STAGE_ROOM2_FUNC st06_event_1a_script[];
-// Where func_801075A0 puts the player, by the room object's value_6.
+// Where st06_event_59_script_step_1 puts the player, by the room object's value_6.
 typedef struct
 {
     sint32 x, y, z;
@@ -804,7 +805,7 @@ void st06_w5a4_0b_pose_10(ST06_OBJ *wp);
 extern ST06_OBJ_FUNC st06_w5a4_0d_01_tbl[];
 void st06_w5a4_0d_01_move(ST06_OBJ *wp);
 
-void func_8010752C(ST06_OBJ *wp);
+void st06_event_59_script_step_0(ST06_OBJ *wp);
 
 void func_801010E4(ST06_SPAWN *rec);
 void func_80100928(ST06_OBJ *wp);
@@ -1378,7 +1379,7 @@ typedef struct
 
 sint32 Scr_cell_attr(void *arg);
 
-void func_80104DF8(STAGE_ROOM *wp);
+void st06_event_13_script_1_step_3(STAGE_ROOM *wp);
 
 // A 0x3C0-byte slot with a halfword face at +0x4E0 and a byte at +0x10C (st06_w5a4_0b_pose_1).
 typedef struct

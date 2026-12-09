@@ -1056,7 +1056,7 @@ void func_801138B8(void)
 {
 }
 
-void func_801138C0(STAGE_ROOM *wp)
+void st13_event_script_step_0(STAGE_ROOM *wp)
 {
     uint8 a;
     uint8 b;
@@ -1073,7 +1073,7 @@ void func_801138C0(STAGE_ROOM *wp)
     }
 }
 
-void func_80113910(STAGE_ROOM *wp)
+void st13_event_script_step_1(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 1)
     {

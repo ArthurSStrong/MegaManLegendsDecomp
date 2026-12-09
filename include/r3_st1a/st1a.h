@@ -478,9 +478,9 @@ void st1a_impact_close(STCOM_EFFECT *arg0);
 
 void eve19_end(STAGE_OBJ *wp);
 
-void func_80101BF0(STAGE_ROOM *wp);
+void st1a_event_43_script_step_33(STAGE_ROOM *wp);
 
-void func_80102CA4(STAGE_ROOM *wp);
+void st1a_event_44_script_step_5(STAGE_ROOM *wp);
 
 void func_80100C24(void);
 
@@ -582,7 +582,7 @@ void func_80127A68(STAGE_OBJ *wp);
 void st1a_spark_thrower_lunge_spin(ST1A_OBJ *wp);
 void st1a_spark_thrower_lunge(STAGE_OBJ *wp);
 
-void func_801048F8(STAGE_ROOM *wp);
+void st1a_event_45_script_1_step_10(STAGE_ROOM *wp);
 
 void st1a_shl33_trail(STAGE_OBJ *wp);
 
@@ -591,11 +591,11 @@ void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 void st1a_door_setup(STAGE_FX *wp);
 void st1a_scene_door_init(STAGE_OBJ *wp);
 
-void func_80102290(STAGE_OBJ *wp);
+void st1a_event_43_script_step_47(STAGE_OBJ *wp);
 
-void func_80102A50(STAGE_ROOM *wp);
+void st1a_event_44_script_step_2(STAGE_ROOM *wp);
 
-void func_801033FC(STAGE_ROOM *wp);
+void st1a_event_44_script_step_16(STAGE_ROOM *wp);
 
 void st1a_w48_1c_variant_1_0(STAGE_OBJ *wp);
 
@@ -605,11 +605,11 @@ extern STAGE_OBJ_FUNC st1a_w50_37_tbl[];
 void func_80127F3C(STAGE_OBJ50 *wp);
 void st1a_w50_37_move(STAGE_OBJ *wp);
 
-void func_801021A8(STAGE_ROOM *wp);
+void st1a_event_43_script_step_44(STAGE_ROOM *wp);
 
 void st1a_w50_3b_main_0(STAGE_OBJ *wp);
 
-void func_8010182C(STAGE_ROOM *wp);
+void st1a_event_43_script_step_21(STAGE_ROOM *wp);
 
 void st1a_w5a4_13_00_model_init(STAGE_OBJ *wp, void *face); // face is unused but passed
 
@@ -628,7 +628,7 @@ void st1a_w50_31_init(STAGE_FX *wp);
 
 void func_80103B34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
 
-void func_801029E8(STAGE_ROOM *wp);
+void st1a_event_44_script_step_1(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st1a_door_tbl[];
 void st1a_door_move(STAGE_OBJ *wp);
@@ -636,7 +636,7 @@ void st1a_door_move(STAGE_OBJ *wp);
 void st1a_w48_1c_variant_4_0(STAGE_OBJ *wp);
 
 extern uint8 D_80139734;
-void func_80105F18(STAGE_ROOM *wp);
+void st1a_event_46_script_step_17(STAGE_ROOM *wp);
 
 void func_801279E8(STAGE_OBJ *wp);
 
@@ -644,9 +644,9 @@ void st1a_w48_1c_variant_3_0(STAGE_FX *wp);
 
 void st1a_w48_1c_variant_1_2(STAGE_OBJ *wp);
 
-void func_801021FC(STAGE_ROOM *wp);
+void st1a_event_43_script_step_45(STAGE_ROOM *wp);
 
-void func_80101DC0(STAGE_ROOM *wp);
+void st1a_event_43_script_step_37(STAGE_ROOM *wp);
 
 void st1a_smoke_column_puff(ST1A_PUFF *wp);
 void st1a_smoke_column_emit(ST1A_PUFF *wp);
@@ -3903,7 +3903,7 @@ void func_80103B9C(uint8 shade);
 
 void func_8010702C(void);
 
-// A 0x50-byte slot (STAGE_50) as func_8010160C raises it.
+// A 0x50-byte slot (STAGE_50) as st1a_event_43_script_step_13 raises it.
 typedef struct
 {
     sint8 flags_0;          // 00
@@ -3912,7 +3912,8 @@ typedef struct
     uint8 reserved40[0x10]; // 40
 } ST1A_LIFT_50;
 
-// STAGE_ROOM as func_8010160C sees it: three 0x50-byte slots it raises and the object at +0x50.
+// STAGE_ROOM as st1a_event_43_script_step_13 sees it: three 0x50-byte slots it raises and the
+// object at +0x50.
 typedef struct
 {
     uint8 reserved00[6];    // 00
@@ -3947,7 +3948,7 @@ typedef struct
 
 void SetSemiTrans(void *p, sint32 abe);
 
-// A work slot seen as its joint positions (func_80103CB8 sparks from a random one).
+// A work slot seen as its joint positions (st1a_event_45_script_1_step_0 sparks from a random one).
 typedef struct
 {
     uint8 reserved00[0x180];      // 00

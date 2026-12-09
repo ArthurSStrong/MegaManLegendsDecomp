@@ -387,27 +387,27 @@ void st0b_wake_end(STCOM_EFFECT *arg0);
 
 void st0b_eve09_close(STAGE_OBJ *wp);
 
-void func_80100F84(STAGE_ROOM *wp);
+void st0b_event_21_script_1_step_6(STAGE_ROOM *wp);
 
 void st0b_eve0c_init(STAGE_OBJ *wp);
 
-void func_80101048(STAGE_ROOM *wp);
+void st0b_event_21_script_1_step_9(STAGE_ROOM *wp);
 
-void func_80101864(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_2(STAGE_ROOM *wp);
 
-void func_80101890(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_3(STAGE_ROOM *wp);
 
-void func_801018BC(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_4(STAGE_ROOM *wp);
 
-void func_801018E8(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_5(STAGE_ROOM *wp);
 
-void func_80101C24(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_9(STAGE_ROOM *wp);
 
 void st0b_w5a4_0c_02_pose_1(STAGE_OBJ *wp);
 
 void st0b_w50_15_variant_1_3(STAGE_FX *wp);
 
-void func_80100FA8(STAGE_ROOM *wp);
+void st0b_event_21_script_1_step_7(STAGE_ROOM *wp);
 
 void st0b_smoke_column_puff_main(STAGE_SPARK *wp);
 void st0b_smoke_column_puff_init(STAGE_SPARK *wp);
@@ -484,7 +484,7 @@ void st0b_actor_anim_0(STAGE_OBJ *wp);
 
 void func_8010069C(STAGE_ROOM *wp);
 
-void func_80101D40(STAGE_ROOM *wp);
+void st0b_event_23_script_1_step_12(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st0b_em2b_00_pose_tbl[];
 void st0b_em2b_00_move(STAGE_OBJ *wp);
@@ -496,12 +496,12 @@ void st0b_drop_rise(STAGE_OBJ *wp);
 
 void st0b_entry_set(uint8 arg0);
 
-void func_80100D10(STAGE_ROOM *wp);
+void st0b_event_21_script_1_step_2(STAGE_ROOM *wp);
 
 void st0b_w5a4_0c_02_pose_0(STAGE_OBJ *wp);
 
 extern uint8 D_80119D04;
-void func_80100C34(STAGE_ROOM *wp);
+void st0b_event_21_script_1_step_0(STAGE_ROOM *wp);
 
 void st0b_w5a4_0b_06_pose_3(STAGE_OBJ *wp);
 
@@ -1214,13 +1214,13 @@ typedef struct
 
 #define ST0B_PL_PTR ((ST0B_PL *)&Player_work)
 
-void func_801188B4(STAGE_ROOM *wp);
+void st0b_event_script_step_0(STAGE_ROOM *wp);
 
-void func_80118978(STAGE_ROOM *wp);
+void st0b_event_script_step_1(STAGE_ROOM *wp);
 
-void func_80118A74(STAGE_ROOM *wp);
+void st0b_event_script_step_2(STAGE_ROOM *wp);
 
-void func_80118B38(STAGE_ROOM *wp);
+void st0b_event_script_step_3(STAGE_ROOM *wp);
 
 extern uint8 st0b_event_camera_1[];
 extern uint8 st0b_event_camera_0[];

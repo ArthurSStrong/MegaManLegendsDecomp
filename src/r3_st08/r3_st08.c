@@ -1032,7 +1032,7 @@ void func_80102320(void)
 {
 }
 
-void func_80102328(STAGE_FX *wp)
+void st08_event_55_script_step_2(STAGE_FX *wp)
 {
     uint8 temp_v1;
 

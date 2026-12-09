@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_80100DE8(STAGE_ROOM *wp)
+void st0a_event_14_script_1_step_3(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -16,7 +16,7 @@ void func_80100DE8(STAGE_ROOM *wp)
     }
 }
 
-void func_80100E34(STAGE_ROOM *wp)
+void st0a_event_14_script_1_step_4(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -31,7 +31,7 @@ void func_80100E34(STAGE_ROOM *wp)
     }
 }
 
-void func_80100E80(STAGE_ROOM *wp)
+void st0a_event_14_script_1_step_5(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -56,7 +56,7 @@ void func_80100EE8(void)
 {
 }
 
-void func_80100EF0(STAGE_ROOM *wp)
+void st0a_event_14_script_1_step_8(STAGE_ROOM *wp)
 {
     Pl_demo_pad[0] = 0;
     switch (wp->routine_6)
@@ -266,7 +266,7 @@ void st0a_event_15_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_801015D4(STAGE_OBJ *wp)
+void st0a_event_15_script_1_step_0(STAGE_OBJ *wp)
 {
     if (wp->value_10 == 0)
     {
@@ -279,7 +279,7 @@ void func_801015D4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010162C(STAGE_ROOM *wp)
+void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
 {
     STAGE_SCRIPT_ENTRY *tbl;
     STAGE_OBJ *child;
@@ -362,7 +362,7 @@ void func_8010162C(STAGE_ROOM *wp)
     ((STAGE_OBJ50 *)wp->child_34)->pos_38.y = D_8011B5FC;
 }
 
-void func_801017F0(STAGE_ROOM *wp)
+void st0a_event_15_script_1_step_2(STAGE_ROOM *wp)
 {
     STAGE_SCRIPT_ENTRY *tbl;
 
@@ -382,7 +382,7 @@ void func_801017F0(STAGE_ROOM *wp)
     ((STAGE_OBJ50 *)wp->child_3C)->pos_38.y -= 5;
 }
 
-void func_801018B0(STAGE_ROOM *wp)
+void st0a_event_15_script_1_step_3(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -411,7 +411,7 @@ void func_801018B0(STAGE_ROOM *wp)
     }
 }
 
-void func_8010198C(STAGE_ROOM *wp)
+void st0a_event_15_script_1_step_4(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -420,7 +420,7 @@ void func_8010198C(STAGE_ROOM *wp)
     }
 }
 
-void func_801019B0(STAGE_ROOM *wp)
+void st0a_event_15_script_1_step_5(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
 

@@ -100,7 +100,7 @@ void func_80100724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4
 void func_8010159C(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void Sce_script_next(void);
-void func_80102328(STAGE_FX *wp);
+void st08_event_55_script_step_2(STAGE_FX *wp);
 
 void st08_em13_02_model_init(STAGE_ACTOR *wp);
 void st08_em13_02_init(STAGE_ACTOR *wp);
