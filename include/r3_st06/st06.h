@@ -456,8 +456,8 @@ void st06_em2e_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st06_em2d_variant_tbl[];
 void st06_em2d_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801258DC[];
-void func_80118CE4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st06_w50_0a_tbl[];
+void st06_w50_0a_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st06_em3f_variant_tbl[];
 void st06_em3f_move(STAGE_OBJ *wp);
@@ -1468,7 +1468,7 @@ typedef struct
     STAGE_FACE16 face16_4E0;                // 4E0
 } ST06_TALKER;
 
-// STAGE_MATRIX_OBJ with its index bytes named (func_80118D20).
+// STAGE_MATRIX_OBJ with its index bytes named (st06_w50_0a_init).
 typedef struct
 {
     uint8 flags_0;          // 00

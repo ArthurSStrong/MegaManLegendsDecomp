@@ -5,7 +5,7 @@
 void Close_WORK_50(void *wp);
 #endif
 
-void func_801078D4(STAGE_OBJ *wp)
+void st13_w50_2b_init(STAGE_OBJ *wp)
 {
     ST13_REC10 *rec;
     STAGE_PL_VIEW *pl;
@@ -41,7 +41,7 @@ void func_801078D4(STAGE_OBJ *wp)
     }
 }
 
-void func_801079DC(STAGE_OBJ *wp)
+void st13_w50_2b_main_0(STAGE_OBJ *wp)
 {
     if ((Sce_flag_test(0x4C) == 0) && (Sce_flag_test(0x644) == 0))
     {
@@ -51,7 +51,7 @@ void func_801079DC(STAGE_OBJ *wp)
     wp->routine_0 = 0;
 }
 
-void func_80107A38(STAGE_OBJ *wp)
+void st13_w50_2b_main_1(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -80,7 +80,7 @@ void func_80107A38(STAGE_OBJ *wp)
     }
 }
 
-void func_80107B1C(STAGE_OBJ *wp)
+void st13_w50_2b_main_2(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -119,7 +119,7 @@ void func_80107B1C(STAGE_OBJ *wp)
     }
 }
 
-void func_80107C48(STAGE_OBJ *wp)
+void st13_w50_2b_main_3(STAGE_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -151,12 +151,12 @@ void func_80107C48(STAGE_OBJ *wp)
     }
 }
 
-void func_80107D40(STAGE_OBJ *wp)
+void st13_w50_2b_main(STAGE_OBJ *wp)
 {
-    D_80117828[wp->routine_1](wp, &D_801177FC[Game_work.value_51][wp->u_C.b.byte_C]);
+    st13_w50_2b_main_tbl[wp->routine_1](wp, &D_801177FC[Game_work.value_51][wp->u_C.b.byte_C]);
 }
 
-void func_80107DA0(STAGE_OBJ *wp)
+void st13_w50_2b_move(STAGE_OBJ *wp)
 {
-    D_80117838[wp->routine_0](wp);
+    st13_w50_2b_tbl[wp->routine_0](wp);
 }

@@ -475,3 +475,6 @@ st03_em00_06_move = 0x8010AEEC; // type:func
 st03_em00_06_script = 0x8010AFC0; // type:func
 st03_em00_07_move = 0x8010B370; // type:func
 st03_em00_02_action_tbl = 0x8011706C;
+st03_w50_38_move = 0x801132BC; // type:func
+st03_w50_38_tbl = 0x8011748C;
+st03_w50_38_init = 0x801132F8; // type:func

@@ -6,7 +6,7 @@ void Close_WORK_50(void *wp);
 #endif
 
 // A shadow under its owner (value_44), scaled by the owner's variant.
-void func_8010FE78(STAGE_OBJ50 *wp)
+void st08_w50_1f_variant_0(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR rot;
@@ -49,7 +49,7 @@ void func_8010FE78(STAGE_OBJ50 *wp)
 }
 
 // A fixed shadow (removed once the scene byte at +4 reaches 0xB).
-void func_8010FFB0(STAGE_OBJ50 *wp)
+void st08_w50_1f_variant_1(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR rot;
@@ -81,9 +81,9 @@ void func_8010FFB0(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80110084(STAGE_FX *wp)
+void st08_w50_1f_move(STAGE_FX *wp)
 {
-    D_80114224[wp->variant_3](wp);
+    st08_w50_1f_variant_tbl[wp->variant_3](wp);
 }
 
 // Puts the player at (x, y, z) facing `angle`.
@@ -211,7 +211,7 @@ uint8 func_80110434(STAGE_OBJ50 *wp)
     return 1;
 }
 
-void func_801104C8(STAGE_OBJ *wp)
+void st08_w50_33_init(STAGE_OBJ *wp)
 {
     uint8 temp_v1;
 
@@ -240,7 +240,7 @@ void func_801104C8(STAGE_OBJ *wp)
     }
 }
 
-void func_801105AC(STAGE_OBJ50 *wp)
+void st08_w50_33_main(STAGE_OBJ50 *wp)
 {
     switch (wp->routine_1)
     {
@@ -401,7 +401,7 @@ void func_801105AC(STAGE_OBJ50 *wp)
     Moji_time_set(wp->value_48);
 }
 
-void func_80110A54(STAGE_OBJ50 *wp)
+void st08_w50_33_close(STAGE_OBJ50 *wp)
 {
     switch (wp->routine_1)
     {
@@ -437,18 +437,18 @@ void func_80110A54(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80110BA0(STAGE_WORK *wp)
+void st08_w50_33_move(STAGE_WORK *wp)
 {
-    D_80114394[wp->routine_0](wp);
+    st08_w50_33_tbl[wp->routine_0](wp);
 }
 
-void func_80110BDC(STAGE_OBJ *wp)
+void st08_w50_39_move(STAGE_OBJ *wp)
 {
-    D_801143A0[wp->routine_0](wp);
+    st08_w50_39_tbl[wp->routine_0](wp);
     wp->value_48.value = 0;
 }
 
-void func_80110C28(STAGE_OBJ50 *wp)
+void st08_w50_39_init(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used; it reserves retail's frame
 
@@ -470,7 +470,7 @@ void func_80110C28(STAGE_OBJ50 *wp)
     wp->routine_0++;
 }
 
-void func_80110CC0(STAGE_OBJ50 *wp)
+void st08_w50_39_main(STAGE_OBJ50 *wp)
 {
     Solid_set(wp, 7, 0, 0);
     if (STCOM_PLAYER_WORK_PTR->target_184 == wp)

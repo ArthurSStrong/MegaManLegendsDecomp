@@ -117,7 +117,7 @@ void st1d_stcom19_spawn(void)
     }
 }
 
-void func_8011174C(STAGE_OBJ50 *wp)
+void st1d_w50_35_move(STAGE_OBJ50 *wp)
 {
     sint32 diff;
     if (wp->variant_3 == 1)
@@ -126,7 +126,7 @@ void func_8011174C(STAGE_OBJ50 *wp)
         Close_WORK_50(wp);
         return;
     }
-    D_80115000[wp->routine_0](wp);
+    st1d_w50_35_tbl[wp->routine_0](wp);
     if (wp->u_C.b.lo == 0)
     {
         if ((uint32)((uint16)STAGE_PL.rotation.y - 0x3AC) >= 0x8A9)
@@ -187,7 +187,7 @@ void func_80111830(STAGE_OBJ50 *wp)
     }
 }
 
-void func_801118E0(STAGE_OBJ50 *wp)
+void st1d_w50_35_main(STAGE_OBJ50 *wp)
 {
     STAGE_PL_VIEW *pl;
     sint32 flag;

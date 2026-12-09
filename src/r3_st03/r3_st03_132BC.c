@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st03.h"
 
-void func_801132BC(STAGE_OBJ *wp)
+void st03_w50_38_move(STAGE_OBJ *wp)
 {
-    D_8011748C[wp->routine_0](wp);
+    st03_w50_38_tbl[wp->routine_0](wp);
 }
 
-void func_801132F8(ST03_MODEL *wp)
+void st03_w50_38_init(ST03_MODEL *wp)
 {
     STCOM_FIXED_VECTOR scale;
 

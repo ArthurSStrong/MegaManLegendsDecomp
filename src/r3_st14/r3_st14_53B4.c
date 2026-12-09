@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st14.h"
 
-void func_801053B4(ST14_SPLASH *wp)
+void st14_w48_17_move(ST14_SPLASH *wp)
 {
-    D_80115A58[wp->routine_0](wp);
+    st14_w48_17_tbl[wp->routine_0](wp);
 }
 
-void func_801053F0(ST14_SPLASH *wp)
+void st14_w48_17_init(ST14_SPLASH *wp)
 {
     ST14_GROW *grow;
     STCOM_SVECTOR rot;
@@ -41,7 +41,7 @@ void func_801053F0(ST14_SPLASH *wp)
     wp->timer_B = D_80115A54[wp->variant_3];
 }
 
-void func_80105578(ST14_SPLASH *wp)
+void st14_w48_17_main(ST14_SPLASH *wp)
 {
     ST14_GROW *grow;
     STCOM_EFFECT *effect;

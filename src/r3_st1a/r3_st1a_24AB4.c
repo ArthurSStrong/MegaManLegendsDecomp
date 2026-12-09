@@ -1,13 +1,13 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_80124AB4(ST1A_50 *wp)
+void st1a_w50_26_move(ST1A_50 *wp)
 {
-    D_80133234[wp->routine_0](wp, &Scene_work, &wp->rot_48);
+    st1a_w50_26_tbl[wp->routine_0](wp, &Scene_work, &wp->rot_48);
     func_80125438(wp, &wp->rot_48);
 }
 
-void func_80124B18(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_init(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->variant_3);
@@ -20,9 +20,9 @@ void func_80124B18(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     wp->routine_0++;
 }
 
-void func_80124BA8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
-    D_8013323C[wp->variant_3](wp, scene, rot);
+    st1a_w50_26_main_variant_tbl[wp->variant_3](wp, scene, rot);
 }
 
 void func_80124BE4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
@@ -60,7 +60,7 @@ void func_80124BE4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80124CBC(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_1(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -95,7 +95,7 @@ void func_80124CBC(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80124D94(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_2(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -124,7 +124,7 @@ void func_80124D94(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80124E50(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_3(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -160,7 +160,7 @@ void func_80124E50(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80124F4C(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -196,7 +196,7 @@ void func_80124F4C(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80125048(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_5(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -232,7 +232,7 @@ void func_80125048(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80125144(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_6(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -268,7 +268,7 @@ void func_80125144(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_80125240(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_7(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -304,7 +304,7 @@ void func_80125240(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     }
 }
 
-void func_8012533C(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -407,7 +407,7 @@ void func_801255CC(ST1A_50 *wp)
     }
 }
 
-void func_80125628(ST1A_HAND50 *wp)
+void st1a_w50_29_move(ST1A_HAND50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR rot;

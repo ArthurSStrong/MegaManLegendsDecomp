@@ -5,17 +5,17 @@
 void func_80111D50(void);
 #endif
 
-void func_8010FAC4(STAGE_OBJ *wp)
+void st19_w48_1b_move(STAGE_OBJ *wp)
 {
-    D_80118480[wp->variant_3](wp);
+    st19_w48_1b_variant_tbl[wp->variant_3](wp);
 }
 
-void func_8010FB00(STAGE_OBJ *wp)
+void st19_w48_1b_variant_0(STAGE_OBJ *wp)
 {
-    D_80118488[wp->routine_0](wp);
+    st19_w48_1b_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_8010FB3C(ST19_TRAIL *wp)
+void st19_w48_1b_variant_0_0(ST19_TRAIL *wp)
 {
     uint32 i;
     uint8 *trail;
@@ -41,7 +41,7 @@ void func_8010FB3C(ST19_TRAIL *wp)
     } while (i < 16);
 }
 
-void func_8010FBF4(ST19_TRAIL *wp)
+void st19_w48_1b_variant_0_1(ST19_TRAIL *wp)
 {
     if (STAGE_FRAME & 1)
     {
@@ -53,7 +53,7 @@ void func_8010FBF4(ST19_TRAIL *wp)
     }
 }
 
-void func_8010FC58(ST19_TRAIL *wp)
+void st19_w48_1b_variant_0_2(ST19_TRAIL *wp)
 {
     if (STAGE_FRAME & 1)
     {
@@ -114,12 +114,12 @@ void func_8010FCD4(ST19_TRAIL *wp)
     } while (i < 16);
 }
 
-void func_8010FE88(STAGE_OBJ *wp)
+void st19_w48_1b_variant_1(STAGE_OBJ *wp)
 {
-    D_80118494[wp->routine_0](wp);
+    st19_w48_1b_variant_1_tbl[wp->routine_0](wp);
 }
 
-void func_8010FEC4(ST19_PROP *wp)
+void st19_w48_1b_variant_1_0(ST19_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR rot;
@@ -153,7 +153,7 @@ void func_8010FEC4(ST19_PROP *wp)
 }
 
 // Starts the effect once the scene reaches its first line.
-void func_8010FFB0(STAGE_FX *wp)
+void st19_w48_1b_variant_1_1(STAGE_FX *wp)
 {
     if (D_80118370[wp->value_C][0] <= STAGE_SCENE_BYTE(8))
     {
@@ -163,7 +163,7 @@ void func_8010FFB0(STAGE_FX *wp)
 }
 
 // Frees the effect at its last line.
-void func_8010FFF8(STAGE_FX *wp)
+void st19_w48_1b_variant_1_2(STAGE_FX *wp)
 {
     if (STAGE_SCENE_BYTE(8) == D_80118370[wp->value_C][1])
     {
@@ -171,7 +171,7 @@ void func_8010FFF8(STAGE_FX *wp)
     }
 }
 
-void func_80110040(STAGE_FX *wp)
+void st19_w48_1f_move(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {

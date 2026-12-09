@@ -1,17 +1,17 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_8010BC64(STAGE_OBJ *wp)
+void st0e_w50_08_move(STAGE_OBJ *wp)
 {
-    D_801106A0[wp->variant_3](wp);
+    st0e_w50_08_variant_tbl[wp->variant_3](wp);
 }
 
-void func_8010BCA0(STAGE_OBJ *wp)
+void st0e_w50_08_variant_0(STAGE_OBJ *wp)
 {
-    D_801106B0[wp->routine_0](wp);
+    st0e_w50_08_variant_0_tbl[wp->routine_0](wp);
 }
 
-void func_8010BCDC(ST0E_LEVER *wp)
+void st0e_w50_08_variant_0_0(ST0E_LEVER *wp)
 {
     STAGE_MATRIX_IDENTITY(wp->matrix.words);
     wp->matrix.f.rot.x = 0;
@@ -36,13 +36,13 @@ void func_8010BCDC(ST0E_LEVER *wp)
     {
         wp->matrix.f.flag_1C = 0x604;
     }
-    func_8010BD90(wp);
+    st0e_w50_08_variant_0_1(wp);
 }
 
-void func_8010BD90(ST0E_LEVER *wp)
+void st0e_w50_08_variant_0_1(ST0E_LEVER *wp)
 {
     STCOM_FIXED_VECTOR scale;
-    D_801106BC[wp->routine_1](wp);
+    st0e_w50_08_variant_0_1_action_tbl[wp->routine_1](wp);
     RotMatrixYXZ(&wp->matrix.f.rot, &wp->matrix.m);
     scale.x = 0x200;
     scale.y = 0x200;
@@ -55,7 +55,7 @@ void func_8010BE04(STAGE_OBJ *wp)
     Close_WORK_50(wp);
 }
 
-void func_8010BE24(ST0E_LEVER *wp)
+void st0e_w50_08_variant_0_1_action_0(ST0E_LEVER *wp)
 {
     if (!Sce_flag_test(wp->matrix.f.flag_1C))
     {
@@ -112,7 +112,7 @@ void func_8010BE24(ST0E_LEVER *wp)
     }
 }
 
-void func_8010BF34(STAGE_FX *wp)
+void st0e_w50_08_variant_0_1_action_1(STAGE_FX *wp)
 {
     if (Sce_flag_test((sint32)wp->z_34.words.fraction) == 0)
     {

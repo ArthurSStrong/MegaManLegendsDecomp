@@ -701,7 +701,7 @@ typedef struct
     uint8 reserved20[4];    // 20
 } ST0A_EV;
 
-// A model slot carrying its own matrix (STAGE_LIGHT's layout): func_80114580's prop.
+// A model slot carrying its own matrix (STAGE_LIGHT's layout): st0a_w50_12_move's prop.
 typedef struct
 {
     uint8 flags_0;          // 00

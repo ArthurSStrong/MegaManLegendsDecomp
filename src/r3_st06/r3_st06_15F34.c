@@ -1385,12 +1385,12 @@ sint32 st06_w5a4_0d_01_damage(ST06_CRAB *wp)
     return 1;
 }
 
-void func_80118CE4(STAGE_OBJ *wp)
+void st06_w50_0a_move(STAGE_OBJ *wp)
 {
-    D_801258DC[wp->routine_0](wp);
+    st06_w50_0a_tbl[wp->routine_0](wp);
 }
 
-void func_80118D20(ST06_MATRIX_OBJ *wp)
+void st06_w50_0a_init(ST06_MATRIX_OBJ *wp)
 {
     STAGE_MATRIX_IDENTITY(wp->matrix_18.w);
     wp->flags_0 |= 2;
@@ -1401,7 +1401,7 @@ void func_80118D20(ST06_MATRIX_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_80118D9C(ST06_MATRIX_OBJ *wp)
+void st06_w50_0a_main(ST06_MATRIX_OBJ *wp)
 {
     uint8 *uv;
     sint32 i;

@@ -163,7 +163,8 @@ typedef struct
     STAGE_FACE face;                        // 4E0
 } ST0C_OBJ;
 
-// A 0x50-byte slot (Open_WORK_50) that turns a model about z (func_8010B6D8; D_8010D83C by
+// A 0x50-byte slot (Open_WORK_50) that turns a model about z (st0c_w50_15_move;
+// st0c_w50_15_variant_tbl by
 // variant_3).
 typedef struct ST0C_WHEEL ST0C_WHEEL;
 typedef void (*ST0C_WHEEL_FUNC)(ST0C_WHEEL *wp);
@@ -423,8 +424,8 @@ extern STAGE_ROOM_FUNC st0c_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st0c_room_script_tbl[];
 extern uint8 D_8010CB40[];
 extern STAGE_OBJ_FUNC st0c_shl2e_tbl[];
-extern STAGE_OBJ_FUNC D_8010D81C[];
-extern STAGE_OBJ_FUNC D_8010D82C[];
+extern STAGE_OBJ_FUNC st0c_w50_15_variant_0_tbl[];
+extern STAGE_OBJ_FUNC st0c_w50_15_variant_1_tbl[];
 extern uint8 D_8010CB48;
 extern uint8 D_8010CB50;
 extern uint8 D_8010CB58;
@@ -452,7 +453,7 @@ extern uint8 D_8010CC3C[];
 extern uint8 D_8010CD3C[];
 extern STAGE_ROOM2_FUNC st0c_event_script[];
 extern uint8 st0c_shl02_box[];
-extern ST0C_WHEEL_FUNC D_8010D83C[];
+extern ST0C_WHEEL_FUNC st0c_w50_15_variant_tbl[];
 extern ST0C_VIEW *D_801129A0;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -475,12 +476,12 @@ void func_801013C0(ST0C_OBJ *wp);
 void func_8010143C(ST0C_OBJ *wp);
 void func_8010148C(ST0C_OBJ *wp);
 void st0c_shl2e_move(STAGE_OBJ *wp);
-void func_8010B580(STAGE_OBJ *wp);
-void func_8010B610(STAGE_FX *wp);
-void func_8010B640(STAGE_OBJ *wp);
+void st0c_w50_15_variant_0(STAGE_OBJ *wp);
+void st0c_w50_15_variant_1_3(STAGE_FX *wp);
+void st0c_w50_15_variant_1(STAGE_OBJ *wp);
 void func_8010B684(STAGE_OBJ *wp);
 void func_8010B67C(void);
-void func_8010B698(STAGE_OBJ *wp);
+void st0c_w50_15_variant_2(STAGE_OBJ *wp);
 void func_801010AC(void);
 void func_801010DC(STAGE_OBJ *wp);
 void func_80101130(STAGE_OBJ *wp);

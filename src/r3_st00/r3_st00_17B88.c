@@ -477,7 +477,7 @@ void func_80118960(ST00_POINT_FX *wp)
     }
 }
 
-void func_80118AA0(STAGE_OBJ *wp)
+void st00_w48_09_move(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {

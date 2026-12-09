@@ -686,3 +686,7 @@ st06_em26_04_talk_angle = 0x8012BA88;
 st06_em05_05_talk_angle = 0x8012BA08;
 st06_em14_01_talk_angle = 0x8012BA30;
 st06_em14_02_talk_angle = 0x8012BA38;
+st06_w50_0a_move = 0x80118CE4; // type:func
+st06_w50_0a_tbl = 0x801258DC;
+st06_w50_0a_init = 0x80118D20; // type:func
+st06_w50_0a_main = 0x80118D9C; // type:func

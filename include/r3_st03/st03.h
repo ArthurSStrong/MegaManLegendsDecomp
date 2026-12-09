@@ -489,7 +489,7 @@ typedef struct
     ST03_ACTOR *child_24;  // 24
 } ST03_ROOM_WORK;
 
-// A work slot with its own scaled, turned matrix (func_801132F8).
+// A work slot with its own scaled, turned matrix (st03_w50_38_init).
 typedef struct
 {
     uint8 flags_0;        // 00
@@ -618,7 +618,7 @@ extern STAGE_ROOM2_FUNC D_801166A8[];
 extern STAGE_ROOM2_FUNC D_801166B4[];
 extern STAGE_ACTOR_FUNC st03_em39_01_tbl[];
 extern STCOM_FIXED_VECTOR st03_stcom04_cam_target;
-extern STAGE_OBJ_FUNC D_8011748C[];
+extern STAGE_OBJ_FUNC st03_w50_38_tbl[];
 extern STAGE_OBJ_FUNC st03_em00_02_tbl[];
 extern STAGE_OBJ_FUNC st03_em09_02_tbl[];
 extern STAGE_OBJ_FUNC st03_em24_01_tbl[];
@@ -783,7 +783,7 @@ void st03_smoke_column_puff_close(STAGE_OBJ *wp);
 void st03_smoke_column_move(STAGE_OBJ *wp);
 void st03_smoke_column_puff_move(STAGE_OBJ *wp);
 void st03_shl0c_close(STAGE_OBJ *wp);
-void func_801132BC(STAGE_OBJ *wp);
+void st03_w50_38_move(STAGE_OBJ *wp);
 void st03_em00_02_move(STAGE_OBJ *wp);
 void st03_em09_02_move(STAGE_OBJ *wp);
 void st03_em24_01_move(STAGE_OBJ *wp);

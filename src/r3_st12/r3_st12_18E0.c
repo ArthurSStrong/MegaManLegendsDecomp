@@ -5,7 +5,7 @@ void func_801018E0(void)
 {
 }
 
-void func_801018E8(ST12_OBJ50 *wp)
+void st12_w50_20_action_1(ST12_OBJ50 *wp)
 {
     switch (wp->routine_2)
     {
@@ -55,7 +55,7 @@ void func_801019E4(void)
 {
 }
 
-void func_801019EC(ST12_OBJ50 *wp)
+void st12_w50_20_move(ST12_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used; it reserves retail's frame
     STCOM_SVECTOR rot;
@@ -85,7 +85,7 @@ void func_801019EC(ST12_OBJ50 *wp)
             m.words[7] = 0;
             RotMatrixYXZ(&rot, &m.m);
             MulMatrix(&wp->matrix.m, &m.m);
-            D_80108B94[wp->routine_1](wp);
+            st12_w50_20_action_tbl[wp->routine_1](wp);
             break;
         case 2: // the empty case shapes retail's compare tree
             break;

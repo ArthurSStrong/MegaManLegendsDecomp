@@ -405,7 +405,7 @@ void func_80101C24(STAGE_ROOM *wp);
 
 void st0b_w5a4_0c_02_pose_1(STAGE_OBJ *wp);
 
-void func_8011850C(STAGE_FX *wp);
+void st0b_w50_15_variant_1_3(STAGE_FX *wp);
 
 void func_80100FA8(STAGE_ROOM *wp);
 
@@ -447,8 +447,8 @@ void st0b_wake_bow_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_wake_spray_tbl[];
 void st0b_wake_spray_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011BE94[];
-void func_80116134(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_w48_19_tbl[];
+void st0b_w48_19_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st0b_eve09_tbl[];
 void st0b_eve09_move(STAGE_OBJ *wp);
@@ -459,15 +459,15 @@ void st0b_eve09_main(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_eve0c_tbl[];
 void st0b_eve0c_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C40C[];
-void func_8011847C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_w50_15_variant_0_tbl[];
+void st0b_w50_15_variant_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011C41C[];
-void func_8011853C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st0b_w50_15_variant_1_tbl[];
+void st0b_w50_15_variant_1(STAGE_OBJ *wp);
 
 void func_80118578(void);
 void func_80118580(STAGE_OBJ *wp);
-void func_80118594(STAGE_OBJ *wp);
+void st0b_w50_15_variant_2(STAGE_OBJ *wp);
 
 void st0b_entry_set_186e8(uint8 arg0);
 
@@ -1503,7 +1503,8 @@ extern const STCOM_FIXED_VECTOR D_80100284;
 extern ST0B_BOB_FUNC st0b_moored_boat_tbl[];
 void st0b_moored_boat_move(STAGE_PROP *wp, uint16 *bob);
 
-// A 0x50-byte slot (Open_WORK_50) that turns a model about z (func_801185D4; D_8011C42C by
+// A 0x50-byte slot (Open_WORK_50) that turns a model about z (st0b_w50_15_move;
+// st0b_w50_15_variant_tbl by
 // variant_3).
 typedef struct ST0B_WHEEL ST0B_WHEEL;
 
@@ -1528,8 +1529,8 @@ struct ST0B_WHEEL
 
 typedef void (*ST0B_WHEEL_FUNC)(ST0B_WHEEL *wp);
 
-extern ST0B_WHEEL_FUNC D_8011C42C[];
-void func_801185D4(ST0B_WHEEL *wp);
+extern ST0B_WHEEL_FUNC st0b_w50_15_variant_tbl[];
+void st0b_w50_15_move(ST0B_WHEEL *wp);
 
 typedef struct
 {

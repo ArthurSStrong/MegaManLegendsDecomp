@@ -210,17 +210,17 @@ void st00_stcom19_cell_block(ST00_10C *wp)
     wp->routine_0                    = 0;
 }
 
-void func_80112994(STAGE_OBJ *wp)
+void st00_w50_02_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 != 0)
     {
-        func_80112B28(wp);
+        st00_w50_02_main(wp);
         return;
     }
-    func_801129D4(wp);
+    st00_w50_02_init(wp);
 }
 
-void func_801129D4(ST00_STCOM19_WORK *wp)
+void st00_w50_02_init(ST00_STCOM19_WORK *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->value_3);
@@ -266,7 +266,7 @@ void func_80112AF4(STAGE_OBJ *wp)
     wp->u_C.b.byte_D = temp_v1 + 1;
 }
 
-void func_80112B28(ST00_SCALER *wp)
+void st00_w50_02_main(ST00_SCALER *wp)
 {
     sint16 scale;
 
@@ -276,17 +276,17 @@ void func_80112B28(ST00_SCALER *wp)
     wp->matrix_18.m.m[2][2] = scale;
 }
 
-void func_80112B9C(STAGE_OBJ *wp)
+void st00_w50_03_move(STAGE_OBJ *wp)
 {
     if (wp->routine_0 != 0)
     {
-        func_80113EA4(wp);
+        st00_w50_03_main(wp);
         return;
     }
-    func_80112BDC(wp);
+    st00_w50_03_init(wp);
 }
 
-void func_80112BDC(ST00_MATRIX_OBJ *wp)
+void st00_w50_03_init(ST00_MATRIX_OBJ *wp)
 {
     wp->flags_0 |= 6;
     if (wp->variant_3 == 0 || wp->variant_3 == 0xA)
@@ -872,7 +872,7 @@ void func_80113E9C(void)
 {
 }
 
-void func_80113EA4(STAGE_OBJ *wp)
+void st00_w50_03_main(STAGE_OBJ *wp)
 {
     D_8011CAC0[wp->variant_3](wp);
 }
@@ -1699,9 +1699,9 @@ sint32 st00_trigger_inside_check(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
     return 0;
 }
 
-void func_80115A4C(STAGE_OBJ *wp)
+void st00_w50_07_move(STAGE_OBJ *wp)
 {
-    D_8011CCE4[wp->routine_0](wp);
+    st00_w50_07_tbl[wp->routine_0](wp);
 }
 
 void func_80115A88(STAGE_PANEL_WORK *wp)
@@ -1734,7 +1734,7 @@ void func_80115A88(STAGE_PANEL_WORK *wp)
     Sce_flag_off(0x607);
 }
 
-void func_80115B64(ST00_10C *wp)
+void st00_w50_07_main(ST00_10C *wp)
 {
     if (Sce_flag_test(0x607) != 0)
     {
@@ -1835,12 +1835,12 @@ void func_80115E50(STAGE_50 *wp)
     Close_WORK_50(wp);
 }
 
-void func_80115E70(STAGE_OBJ *wp)
+void st00_w50_08_move(STAGE_OBJ *wp)
 {
-    D_8011CD2C[wp->routine_0](wp);
+    st00_w50_08_tbl[wp->routine_0](wp);
 }
 
-void func_80115EAC(ST00_POOL *wp)
+void st00_w50_08_init(ST00_POOL *wp)
 {
     ST00_PART_REC *rec;
     uint32 i;
@@ -1918,7 +1918,7 @@ void func_80115EAC(ST00_POOL *wp)
     wp->count_48 = (rand() & 7) * 3;
 }
 
-void func_801161D4(ST00_ORBIT *wp)
+void st00_w50_08_main(ST00_ORBIT *wp)
 {
     STCOM_SVECTOR pos;
     uint32 damage;
@@ -2271,19 +2271,19 @@ ST00_SPARK *st00_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type
     return ep;
 }
 
-void func_80116E68(ST00_OBJ *wp)
+void st00_w48_02_move(ST00_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
-        D_8011CD68[wp->variant_3](wp);
+        st00_w48_02_variant_tbl[wp->variant_3](wp);
     }
     else
     {
-        D_8011CD60[wp->routine_0](wp);
+        st00_w48_02_tbl[wp->routine_0](wp);
     }
 }
 
-void func_80116ED4(STCOM_EFFECT *wp)
+void st00_w48_02_variant_0(STCOM_EFFECT *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -2319,7 +2319,7 @@ void func_80116ED4(STCOM_EFFECT *wp)
     wp->timer_B++;
 }
 
-void func_80117094(STAGE_FX *wp)
+void st00_w48_02_variant_1(STAGE_FX *wp)
 {
     STAGE_FX *ep;
 
@@ -2361,7 +2361,7 @@ void func_801171C4(void)
 {
 }
 
-void func_801171CC(STAGE_FX *wp)
+void st00_w48_02_init(STAGE_FX *wp)
 {
     switch (wp->variant_3)
     {
@@ -2396,19 +2396,19 @@ void func_801172DC(STCOM_EFFECT *arg0)
     Close_EFFECT_WORK(arg0);
 }
 
-void func_801172FC(ST00_OBJ *wp)
+void st00_w48_03_move(ST00_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
-        D_8011CD9C[wp->variant_3](wp);
+        st00_w48_03_variant_tbl[wp->variant_3](wp);
     }
     else
     {
-        D_8011CD94[wp->routine_0](wp);
+        st00_w48_03_tbl[wp->routine_0](wp);
     }
 }
 
-void func_80117368(STAGE_FX *wp)
+void st00_w48_03_variant_0(STAGE_FX *wp)
 {
     STAGE_FX *fx;
 
@@ -2466,7 +2466,7 @@ void func_801174C4(void)
 {
 }
 
-void func_801174CC(STAGE_FX *wp)
+void st00_w48_03_init(STAGE_FX *wp)
 {
     wp->y_1E += 6;
     wp->u_22 = D_8011CDA8[wp->routine_2];
@@ -2482,19 +2482,19 @@ void func_80117538(STCOM_EFFECT *arg0)
     Close_EFFECT_WORK(arg0);
 }
 
-void func_80117558(ST00_OBJ *wp)
+void st00_w48_04_move(ST00_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
-        D_8011CDC0[wp->variant_3](wp);
+        st00_w48_04_variant_tbl[wp->variant_3](wp);
     }
     else
     {
-        D_8011CDC4[wp->routine_0](wp);
+        st00_w48_04_tbl[wp->routine_0](wp);
     }
 }
 
-void func_801175C4(STAGE_OBJ *wp)
+void st00_w48_04_variant_0(STAGE_OBJ *wp)
 {
     if (!(wp->routine_1 & 3))
     {
@@ -2508,7 +2508,7 @@ void func_801175C4(STAGE_OBJ *wp)
     wp->routine_1++;
 }
 
-void func_80117640(STAGE_FX *wp)
+void st00_w48_04_init(STAGE_FX *wp)
 {
     wp->y_1E += (sint8)D_8011CDCD[wp->routine_2 * 4];
     wp->z_20 += wp->frame_E;

@@ -99,8 +99,8 @@ void func_80100664(STAGE_ROOM_WORK *wp);
 void func_8010070C(STAGE_ROOM_WORK *wp);
 
 void func_80100510(STAGE_ROOM_WORK *wp);
-extern sint32 D_80108BA0[];          // y rotation by variant_3 (func_801019EC)
-extern ST12_OBJ50_FUNC D_80108B94[]; // routine_1 handlers (func_801019EC)
+extern sint32 D_80108BA0[];          // y rotation by variant_3 (st12_w50_20_move)
+extern ST12_OBJ50_FUNC st12_w50_20_action_tbl[]; // routine_1 handlers (st12_w50_20_move)
 STCOM_MATRIX *MulMatrix(STCOM_MATRIX *m0, STCOM_MATRIX *m1);
 extern void *st12_room_layer_tbl[];       // model table by room
 extern void *st12_room_exit_tbl[];       // exit list by room

@@ -503,16 +503,16 @@ extern STAGE_OBJ_FUNC D_8011CAB8[];
 void func_80113BB4(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_8011CAC0[];
-void func_80113EA4(STAGE_OBJ *wp);
+void st00_w50_03_main(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st00_trigger_tbl[];
 void st00_trigger_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CCE4[];
-void func_80115A4C(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_07_tbl[];
+void st00_w50_07_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8011CD2C[];
-void func_80115E70(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st00_w50_08_tbl[];
+void st00_w50_08_move(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st00_smoke_column_puff_tbl[];
 void st00_smoke_column_puff_move(STAGE_OBJ *wp);
@@ -556,7 +556,7 @@ void st00_w5a4_08_02_init(ST00_OBJ *wp);
 void st00_w5a4_08_02_main(STAGE_OBJ *wp);
 void st00_w5a4_08_02_move(STAGE_OBJ *wp);
 
-void func_80112994(STAGE_OBJ *wp);
+void st00_w50_02_move(STAGE_OBJ *wp);
 
 void st00_w5a4_08_03_main(STAGE_OBJ *wp);
 void st00_w5a4_08_03_move(STAGE_OBJ *wp);
@@ -570,7 +570,7 @@ void func_80118520(STAGE_OBJ *wp);
 typedef struct ST00_POINT_FX ST00_POINT_FX;
 void func_80118814(ST00_POINT_FX *wp);
 void func_80118960(ST00_POINT_FX *wp);
-void func_80118AA0(STAGE_OBJ *wp);
+void st00_w48_09_move(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_1_6(STAGE_OBJ *wp);
 
@@ -687,7 +687,7 @@ void st00_w5a4_05_01_pose_11(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st00_w5a4_05_02_pose_1_tbl[];
 void st00_w5a4_05_02_pose_1(STAGE_OBJ *wp);
 
-void func_801175C4(STAGE_OBJ *wp);
+void st00_w48_04_variant_0(STAGE_OBJ *wp);
 
 // ROCK_NEO's EVE_WORK pool, seen as bytes: func_801009B0 sets byte 3 (type) of slot 0.
 extern uint8 Eve_work_tbl[];
@@ -844,7 +844,7 @@ void func_80113544(ST00_FX *wp);
 
 void func_80113390(ST00_FX *wp);
 
-void func_80112B9C(STAGE_OBJ *wp);
+void st00_w50_03_move(STAGE_OBJ *wp);
 
 extern ST00_OBJ_FUNC st00_puncher_arm_tbl[];
 void st00_puncher_arm_move(ST00_OBJ *wp);
@@ -1046,15 +1046,15 @@ void st00_w5a4_05_02_lips_cue(STAGE_OBJ *wp);
 void st00_w5a4_05_03_lips_update(STAGE_OBJ *wp);
 void st00_w5a4_05_03_lips_cue(STAGE_OBJ *wp);
 
-extern ST00_OBJ_FUNC D_8011CD60[];
-extern ST00_OBJ_FUNC D_8011CD68[];
+extern ST00_OBJ_FUNC st00_w48_02_tbl[];
+extern ST00_OBJ_FUNC st00_w48_02_variant_tbl[];
 
-extern ST00_OBJ_FUNC D_8011CD9C[];
-extern ST00_OBJ_FUNC D_8011CD94[];
-void func_801172FC(ST00_OBJ *wp);
-extern ST00_OBJ_FUNC D_8011CDC0[];
-extern ST00_OBJ_FUNC D_8011CDC4[];
-void func_80117558(ST00_OBJ *wp);
+extern ST00_OBJ_FUNC st00_w48_03_variant_tbl[];
+extern ST00_OBJ_FUNC st00_w48_03_tbl[];
+void st00_w48_03_move(ST00_OBJ *wp);
+extern ST00_OBJ_FUNC st00_w48_04_variant_tbl[];
+extern ST00_OBJ_FUNC st00_w48_04_tbl[];
+void st00_w48_04_move(ST00_OBJ *wp);
 
 // A slot that lowers a matrix-drawn model (STAGE_MATRIX_OBJ with a 16.16 height at +0xC).
 typedef struct
@@ -1144,7 +1144,7 @@ extern STAGE_OBJ_FUNC st00_w5a4_05_03_pose_tbl[];
 extern STAGE_OBJ_FUNC st00_w5a4_08_02_pose_tbl[];
 extern ST00_LOWER_FUNC D_8011CA20[];
 
-// A matrix-drawn slot whose byte at +0xD scales the matrix (func_80112B28).
+// A matrix-drawn slot whose byte at +0xD scales the matrix (st00_w50_02_main).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -1163,7 +1163,7 @@ typedef void (*ST00_SCALER_FUNC)(ST00_SCALER *wp);
 
 extern ST00_SCALER_FUNC D_8011C94C[];
 
-void func_80112B28(ST00_SCALER *wp);
+void st00_w50_02_main(ST00_SCALER *wp);
 
 // The block at +0x4E0 of the object st00_puncher_wait runs.
 typedef struct
@@ -1366,7 +1366,7 @@ extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_tbl[];
 
 void st00_w5a4_08_03_init(ST00_OBJ *wp);
 
-// STAGE_MATRIX_OBJ with its kind bytes named (func_80112BDC).
+// STAGE_MATRIX_OBJ with its kind bytes named (st00_w50_03_init).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -1388,7 +1388,7 @@ typedef struct
     uint32 color_40;        // 40
 } ST00_MATRIX_OBJ;
 
-void func_80112BDC(ST00_MATRIX_OBJ *wp);
+void st00_w50_03_init(ST00_MATRIX_OBJ *wp);
 
 // A scratchpad halfword st00_bomb_thrower_move sets before EM_World_Pos_Calc.
 #define ST00_SP_13C (*(uint16 *)0x1F80013C)
@@ -1586,7 +1586,7 @@ typedef struct
 
 void st00_em1d_02_main(ST00_SWAY *wp);
 
-void func_801129D4(ST00_STCOM19_WORK *wp);
+void st00_w50_02_init(ST00_STCOM19_WORK *wp);
 
 // The player's work slot as func_80112E80 reads it: two hand points and the body matrix.
 typedef struct
@@ -2198,7 +2198,7 @@ typedef struct
 // routine_1 handlers (st00_bomb_thrower_main)
 extern STAGE_STCOM15_FUNC_4E0 st00_bomb_thrower_action_tbl[];
 
-// The hit records of r3_st00's two targets (func_801161D4, by variant_3 & 1): Set_Atari's
+// The hit records of r3_st00's two targets (st00_w50_08_main, by variant_3 & 1): Set_Atari's
 // hit bits and where the hit came from.
 typedef union
 {

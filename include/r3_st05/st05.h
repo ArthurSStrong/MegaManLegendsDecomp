@@ -442,17 +442,17 @@ void func_80125FF8(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC D_80132408[];
 void func_80127154(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80137644[];
-void func_801278D8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_w50_0e_tbl[];
+void st05_w50_0e_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_8013764C[];
-void func_801279D0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_w50_0f_tbl[];
+void st05_w50_0f_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801378A0[];
-void func_8012B078(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_w50_23_tbl[];
+void st05_w50_23_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80137A80[];
-void func_8012C9B0(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_w50_32_main_2_tbl[];
+void st05_w50_32_main_2(STAGE_OBJ *wp);
 
 void st05_room_objs_open_7(STAGE_ROOM *wp);
 
@@ -489,8 +489,8 @@ void st05_em2a_scene(STAGE_OBJ *wp);
 
 void func_8011E704(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80137754[];
-void func_8012A920(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_w50_1e_tbl[];
+void st05_w50_1e_move(STAGE_OBJ *wp);
 
 void func_8012B8FC(STAGE_OBJ *wp);
 
@@ -508,9 +508,9 @@ void st05_em00_05_action_3(ST05_OBJ *wp);
 
 void st05_pickup_collect(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80137A98[];
+extern STAGE_OBJ_FUNC st05_w50_32_main_tbl[];
 void Moji_time_set(sint32);
-void func_8012C9EC(STAGE_OBJ *wp);
+void st05_w50_32_main(STAGE_OBJ *wp);
 
 void func_80118D1C(STAGE_OBJ *wp);
 
@@ -530,9 +530,9 @@ void func_80100B5C(STAGE_ROOM *wp);
 
 void func_8012603C(STAGE_OBJ *wp);
 
-void func_8012C1F4(STAGE_OBJ *wp);
+void st05_w50_32_main_2_0(STAGE_OBJ *wp);
 
-void func_8012C29C(STAGE_OBJ *wp);
+void st05_w50_32_main_2_1(STAGE_OBJ *wp);
 
 extern sint8 D_8012E45C[]; // mouth shapes, every second byte (eyes in D_8012E45D)
 extern sint8 D_8012E45D[];
@@ -692,8 +692,8 @@ extern uint8 D_80137760[];
 extern STAGE_SCRIPT_ENTRY D_8013776C[];
 extern STAGE_SCRIPT_ENTRY D_80137780[]; // by STAGE_FRAME & 3
 extern STAGE_SCRIPT_ENTRY D_801377D0[]; // by (STAGE_FRAME & 0x30) >> 4
-extern STCOM_SVECTOR D_80137820[];      // by value_E (func_8012AB24)
-extern STCOM_SVECTOR D_80137840[][4];   // camera angles by variant and value_E (func_8012AB24)
+extern STCOM_SVECTOR D_80137820[];      // by value_E (st05_w50_1e_close)
+extern STCOM_SVECTOR D_80137840[][4];   // camera angles by variant and value_E (st05_w50_1e_close)
 extern uint8 D_801378B0[];
 extern uint8 D_801378BC[];
 extern uint8 D_801378BD[];
@@ -754,7 +754,8 @@ extern sint16 *D_80137F84;
 extern sint16 *D_80137F8C;
 extern sint32 D_80137F98;
 extern sint32 D_80137F9C;
-// A scale vector whose y and z func_80127A0C writes as their own symbols (D_80137FA4, D_80137FA8).
+// A scale vector whose y and z st05_w50_0f_init writes as their own symbols (D_80137FA4,
+// D_80137FA8).
 extern STCOM_FIXED_VECTOR D_80137FA0;
 extern sint32 D_80137FA4;
 extern sint32 D_80137FA8;
@@ -1465,7 +1466,7 @@ extern uint32 Mixer_dist[3];
 
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 
-extern STAGE_OBJ_FUNC D_80137AA4[];
+extern STAGE_OBJ_FUNC st05_w50_32_tbl[];
 
 extern STAGE_SLOT_FUNC st05_pickup_action_tbl[];
 void st05_pickup_main(STAGE_PROP *wp);
@@ -2413,7 +2414,8 @@ sint16 Scr_point_height(STCOM_SVECTOR *pos);
 void Obj_arc_vel_set_std(void *a0, void *a1, sint16 a2,
                          sint32 a3); // a3 passed without narrowing (st05_boss_shot)
 
-// A 0x50-byte slot that times a run past the shop counter's items (func_8012BF74, func_8012B788):
+// A 0x50-byte slot that times a run past the shop counter's items (st05_w50_32_main_1,
+// func_8012B788):
 // the gate passed so far, the player's position last frame and the frame count.
 typedef struct
 {
@@ -2519,7 +2521,7 @@ void func_80102944(void);
 void func_8010602C(uint8 index, uint8 kind);
 void func_80106098(void);
 
-// A 0x50-byte slot (STAGE_OBJ50) as func_8012AB24 runs it: a prize the player opens, with the
+// A 0x50-byte slot (STAGE_OBJ50) as st05_w50_1e_close runs it: a prize the player opens, with the
 // effect it spawned at +0x44.
 typedef struct
 {

@@ -5,7 +5,7 @@ void func_8010B500(void)
 {
 }
 
-void func_8010B508(STAGE_FX *wp)
+void st0c_w50_15_variant_0_1(STAGE_FX *wp)
 {
     wp->value_38.half[0] += 2;
     if (--wp->value_38.half[1] == -100)
@@ -18,7 +18,7 @@ void func_8010B54C(void)
 {
 }
 
-void func_8010B554(STAGE_FX *wp)
+void st0c_w50_15_variant_0_3(STAGE_FX *wp)
 {
     wp->value_38.half[0] -= 2;
     if (++wp->value_38.half[1] == 0)
@@ -27,16 +27,16 @@ void func_8010B554(STAGE_FX *wp)
     }
 }
 
-void func_8010B580(STAGE_OBJ *wp)
+void st0c_w50_15_variant_0(STAGE_OBJ *wp)
 {
-    D_8010D81C[wp->routine_1](wp);
+    st0c_w50_15_variant_0_tbl[wp->routine_1](wp);
 }
 
 void func_8010B5BC(void)
 {
 }
 
-void func_8010B5C4(STAGE_FX *wp)
+void st0c_w50_15_variant_1_1(STAGE_FX *wp)
 {
     wp->value_38.half[0] -= 2;
     if (++wp->value_38.half[1] == 100)
@@ -49,7 +49,7 @@ void func_8010B608(void)
 {
 }
 
-void func_8010B610(STAGE_FX *wp)
+void st0c_w50_15_variant_1_3(STAGE_FX *wp)
 {
     wp->value_38.words.fraction += 2;
     wp->value_38.words.integer--;
@@ -59,9 +59,9 @@ void func_8010B610(STAGE_FX *wp)
     }
 }
 
-void func_8010B640(STAGE_OBJ *wp)
+void st0c_w50_15_variant_1(STAGE_OBJ *wp)
 {
-    D_8010D82C[wp->routine_1](wp);
+    st0c_w50_15_variant_1_tbl[wp->routine_1](wp);
 }
 
 void func_8010B67C(void)
@@ -73,7 +73,7 @@ void func_8010B684(STAGE_OBJ *wp)
     wp->u_C.timer += 0x11;
 }
 
-void func_8010B698(STAGE_OBJ *wp)
+void st0c_w50_15_variant_2(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -83,7 +83,7 @@ void func_8010B698(STAGE_OBJ *wp)
     func_8010B684(wp);
 }
 
-void func_8010B6D8(ST0C_WHEEL *wp)
+void st0c_w50_15_move(ST0C_WHEEL *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_SVECTOR unused_sv; // unused: retail's frame has room for it and the two matrices below
@@ -97,7 +97,7 @@ void func_8010B6D8(ST0C_WHEEL *wp)
         wp->color_40 = 0x808080;
         wp->routine_0++;
     }
-    D_8010D83C[wp->variant_3](wp);
+    st0c_w50_15_variant_tbl[wp->variant_3](wp);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;

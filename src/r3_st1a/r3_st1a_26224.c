@@ -1,13 +1,13 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_80126224(ST1A_50 *wp)
+void st1a_w50_31_move(ST1A_50 *wp)
 {
-    D_801335C0[wp->routine_0](wp, &Scene_work, &wp->rot_48);
+    st1a_w50_31_tbl[wp->routine_0](wp, &Scene_work, &wp->rot_48);
     func_8012642C(wp, &wp->rot_48);
 }
 
-void func_80126288(STAGE_FX *wp)
+void st1a_w50_31_init(STAGE_FX *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
@@ -20,12 +20,12 @@ void func_80126288(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_801262EC(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_31_main(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
-    D_801335C8[wp->variant_3](wp, scene, rot);
+    st1a_w50_31_main_variant_tbl[wp->variant_3](wp, scene, rot);
 }
 
-void func_80126328(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
+void st1a_w50_31_main_variant_0(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
 {
     switch (wp->routine_1)
     {
@@ -47,7 +47,7 @@ void func_80126328(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
     }
 }
 
-void func_801263A8(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
+void st1a_w50_31_main_variant_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
 {
     switch (wp->routine_1)
     {
@@ -614,9 +614,9 @@ void st1a_door_color_set(ST1A_50 *wp)
     wp->color_40 = 0x808080;
 }
 
-void func_801277C4(STAGE_OBJ *wp)
+void st1a_w50_37_move(STAGE_OBJ *wp)
 {
-    D_8013366C[wp->routine_0](wp);
+    st1a_w50_37_tbl[wp->routine_0](wp);
     func_80127F3C(wp);
 }
 
@@ -705,12 +705,12 @@ void func_80127A68(STAGE_OBJ *wp)
     wp->u_C.b.byte_D = wp->variant_3 != 4;
 }
 
-void func_80127AA8(STAGE_OBJ *wp)
+void st1a_w50_37_main(STAGE_OBJ *wp)
 {
-    D_80133690[wp->variant_3](wp);
+    st1a_w50_37_main_variant_tbl[wp->variant_3](wp);
 }
 
-void func_80127AE4(STAGE_EV *wp)
+void st1a_w50_37_main_variant_0(STAGE_EV *wp)
 {
     STAGE_PL_VIEW *pl;
 
@@ -842,7 +842,7 @@ void func_80127AE4(STAGE_EV *wp)
     }
 }
 
-void func_80127EA4(ST1A_FOLLOWER *wp)
+void st1a_w50_37_main_variant_1(ST1A_FOLLOWER *wp)
 {
     wp->routine_0 = wp->owner_44->routine_0;
     wp->value_E   = wp->owner_44->value_E;
@@ -861,7 +861,7 @@ void func_80127EE8(STAGE_OBJ *wp)
     wp->value_48.value = (wp->value_48.value + 8) & 0xFFF;
 }
 
-void func_80127F00(STAGE_ROOM *wp)
+void st1a_w50_37_main_variant_3(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     child        = wp->child_44;
@@ -955,7 +955,7 @@ void func_801280DC(ST1A_50 *wp)
     }
 }
 
-void func_8012814C(ST1A_50 *wp)
+void st1a_w50_3a_move(ST1A_50 *wp)
 {
     STCOM_SVECTOR rot;
     STCOM_FIXED_VECTOR scale;
@@ -981,11 +981,11 @@ void func_8012814C(ST1A_50 *wp)
     }
 }
 
-void func_801281F8(STAGE_OBJ50 *wp)
+void st1a_w50_3b_move(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR scale = {0x2000, 0x2000, 0x2000, 0};
 
-    D_801336B8[wp->routine_0](wp);
+    st1a_w50_3b_tbl[wp->routine_0](wp);
     if (wp->u_C.b.lo == -1)
     {
         if ((wp->value_E & 3) == 0)
@@ -1007,7 +1007,7 @@ void func_801281F8(STAGE_OBJ50 *wp)
     RotMatrixY(0x800, &wp->matrix.m);
 }
 
-void func_80128310(STAGE_FX *wp)
+void st1a_w50_3b_init(STAGE_FX *wp)
 {
     wp->kind_2 = 0x29;
     wp->flags_0 |= 6;
@@ -1023,12 +1023,12 @@ void func_80128310(STAGE_FX *wp)
     wp->routine_0++;
 }
 
-void func_8012838C(STAGE_OBJ *wp)
+void st1a_w50_3b_main(STAGE_OBJ *wp)
 {
-    D_801336C0[wp->routine_1](wp, &Scene_work);
+    st1a_w50_3b_main_tbl[wp->routine_1](wp, &Scene_work);
 }
 
-void func_801283CC(STAGE_OBJ *wp)
+void st1a_w50_3b_main_0(STAGE_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -1048,7 +1048,7 @@ void func_801283CC(STAGE_OBJ *wp)
     wp->u_E.b.byte_F++;
 }
 
-void func_80128420(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
+void st1a_w50_3b_main_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
 {
     switch (wp->routine_2)
     {

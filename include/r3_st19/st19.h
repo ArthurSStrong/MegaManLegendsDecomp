@@ -303,7 +303,7 @@ typedef struct
 
 typedef void (*ST19_FX_FUNC)(ST19_FX *wp);
 
-// An effect slot with sixteen two-byte trail entries at +0x28 (func_8010FB3C).
+// An effect slot with sixteen two-byte trail entries at +0x28 (st19_w48_1b_variant_0_0).
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -372,14 +372,14 @@ void st19_smoke_column_puff_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st19_homing_shot_tbl[];
 void st19_homing_shot_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80118488[];
-void func_8010FB00(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w48_1b_variant_0_tbl[];
+void st19_w48_1b_variant_0(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80118480[];
-void func_8010FAC4(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w48_1b_variant_tbl[];
+void st19_w48_1b_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80118494[];
-void func_8010FE88(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st19_w48_1b_variant_1_tbl[];
+void st19_w48_1b_variant_1(STAGE_OBJ *wp);
 
 extern STAGE_ROOM2_FUNC D_80118510[];
 void func_801103A0(STAGE_ROOM *wp);
@@ -836,7 +836,7 @@ typedef struct
     uint8 count_87;             // 34F: volleys fired
 } ST19_SPIN;
 
-// A STAGE_MATRIX_OBJ with its state bytes named (func_8010FEC4).
+// A STAGE_MATRIX_OBJ with its state bytes named (st19_w48_1b_variant_1_0).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -857,7 +857,7 @@ typedef struct
     uint32 color_40;        // 40
 } ST19_PROP;
 
-// A 16-byte prop placement record (D_801183C0, func_8010FEC4).
+// A 16-byte prop placement record (D_801183C0, st19_w48_1b_variant_1_0).
 typedef struct
 {
     sint16 x, y, z;             // 0

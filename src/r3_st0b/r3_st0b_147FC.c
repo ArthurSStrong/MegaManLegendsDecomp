@@ -721,12 +721,12 @@ void st0b_wake_spray_draw(ST0B_FLAMES *wp, sint16 angle, sint32 frame)
     p->z_10    = *(uint32 *)&pos.z;
 }
 
-void func_80116134(STAGE_OBJ *wp)
+void st0b_w48_19_move(STAGE_OBJ *wp)
 {
-    D_8011BE94[wp->routine_0](wp);
+    st0b_w48_19_tbl[wp->routine_0](wp);
 }
 
-void func_80116170(STAGE_FX *wp)
+void st0b_w48_19_init(STAGE_FX *wp)
 {
     wp->mode_14  = 0x3DC8000A;
     wp->color_18 = 0x2E808080;
@@ -745,7 +745,7 @@ void func_80116170(STAGE_FX *wp)
     wp->timer_D = wp->y_1E;
 }
 
-void func_80116228(STAGE_FX *wp)
+void st0b_w48_19_close(STAGE_FX *wp)
 {
     STCOM_SVECTOR unused;
     uint8 i;

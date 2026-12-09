@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0a.h"
 
-void func_80114580(ST0A_PROP *wp)
+void st0a_w50_12_move(ST0A_PROP *wp)
 {
     STCOM_FIXED_VECTOR scale = {0x200, 0x200, 0x200, 0};
 

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st05.h"
 
-void func_801278D8(STAGE_OBJ *wp)
+void st05_w50_0e_move(STAGE_OBJ *wp)
 {
-    D_80137644[wp->routine_0](wp);
+    st05_w50_0e_tbl[wp->routine_0](wp);
 }
 
-void func_80127914(STAGE_MATRIX_OBJ *wp)
+void st05_w50_0e_init(STAGE_MATRIX_OBJ *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -26,12 +26,12 @@ void func_801279A8(STAGE_OBJ *wp)
     Solid_set(wp, 7, 0, 0);
 }
 
-void func_801279D0(STAGE_OBJ *wp)
+void st05_w50_0f_move(STAGE_OBJ *wp)
 {
-    D_8013764C[wp->routine_0](wp);
+    st05_w50_0f_tbl[wp->routine_0](wp);
 }
 
-void func_80127A0C(STAGE_OBJ50 *wp)
+void st05_w50_0f_init(STAGE_OBJ50 *wp)
 {
     if (wp->value_F != 0)
     {
@@ -58,7 +58,7 @@ void func_80127A0C(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80127AD0(STAGE_OBJ50 *wp)
+void st05_w50_0f_main(STAGE_OBJ50 *wp)
 {
     switch (wp->routine_1)
     {

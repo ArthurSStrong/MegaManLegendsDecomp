@@ -473,7 +473,7 @@ extern uint8 st1d_stcom16_box[];
 extern STAGE_SLOT_FUNC st1d_stcom16_state_tbl[];
 extern STAGE_PANEL_ROOM st1d_stcom19_spawn_tbl[];
 extern STAGE_PANEL_OFFSET st1d_stcom19_spawn_offset_tbl[];
-extern STAGE_SLOT_FUNC D_80115000[];
+extern STAGE_SLOT_FUNC st1d_w50_35_tbl[];
 extern ST1D_PANEL_ROOM D_80115220[];
 extern ST1D_ENTRY_DEST D_80115258[];
 extern uint8 D_80115294[];

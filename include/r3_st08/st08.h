@@ -68,8 +68,8 @@ extern STAGE_SLOT_FUNC st08_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st08_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC D_80113228[];
 extern STAGE_ROOM2_FUNC D_8011330C[];
-extern STAGE_FX_FUNC D_80114224[];
-extern STAGE_FUNC D_80114394[];
+extern STAGE_FX_FUNC st08_w50_1f_variant_tbl[];
+extern STAGE_FUNC st08_w50_33_tbl[];
 void st08_eve0f_move(STAGE_WORK *wp);
 void st08_eve12_move(STAGE_WORK *wp);
 void st08_em08_init(STAGE_OBJ *wp);
@@ -83,15 +83,15 @@ void st08_slot_tbl_set(void);
 void func_80101F84(STAGE_FX *wp);
 void func_80101FA4(STAGE_ROOM *wp);
 void func_80102B58(STAGE_ROOM *wp);
-void func_80110084(STAGE_FX *wp);
-void func_80110BA0(STAGE_WORK *wp);
+void st08_w50_1f_move(STAGE_FX *wp);
+void st08_w50_33_move(STAGE_WORK *wp);
 
 sint32 func_80101404(void);
 
 void func_80100708(STAGE_ROOM *wp);
 
-extern STAGE_OBJ_FUNC D_801143A0[];
-void func_80110BDC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st08_w50_39_tbl[];
+void st08_w50_39_move(STAGE_OBJ *wp);
 
 sint32 func_80101228(STAGE_ROOM *wp);
 
@@ -105,7 +105,7 @@ void func_80102328(STAGE_FX *wp);
 void st08_em13_02_model_init(STAGE_ACTOR *wp);
 void st08_em13_02_init(STAGE_ACTOR *wp);
 
-void func_801104C8(STAGE_OBJ *wp);
+void st08_w50_33_init(STAGE_OBJ *wp);
 
 extern uint8 st08_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_80112F70[];
@@ -199,7 +199,7 @@ extern uint8 D_801131CC[];
 extern STAGE_SCRIPT_ENTRY D_801131E0[];
 sint32 func_80101360(STAGE_ROOM_WORK *wp);
 
-void func_80110C28(STAGE_OBJ50 *wp);
+void st08_w50_39_init(STAGE_OBJ50 *wp);
 
 uint32 Stage_hed_model_get(uint32 key);
 void Close_EVE_WORK(void *wp);
@@ -540,7 +540,8 @@ extern STAGE_CAM D_800BC730;
 
 void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner);
 
-// The rock game's script (func_801105AC): its place in the ranking (0xFF: none) and the score calls.
+// The rock game's script (st08_w50_33_main): its place in the ranking (0xFF: none) and the score
+// calls.
 extern uint8 D_80118598;
 void Moji_item_set(sint32 arg);
 void Moji_time_set(sint32 score);

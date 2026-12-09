@@ -361,3 +361,6 @@ st1d_eve1a_flag_tbl = 0x801155A0;
 st1d_eve1a_z_tbl = 0x80115598;
 st1d_w5a4_14_spark_joint_tbl = 0x80114B50;
 st1d_em48_spark_joint_tbl = 0x80114D70;
+st1d_w50_35_move = 0x8011174C; // type:func
+st1d_w50_35_tbl = 0x80115000;
+st1d_w50_35_main = 0x801118E0; // type:func

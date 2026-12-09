@@ -327,7 +327,7 @@ typedef struct
     sint16 size_A;  // 36
 } ST14_GROW;
 
-// A 0x48-byte effect slot drawn as a model (func_801053B4); its growth sits in the matrix's
+// A 0x48-byte effect slot drawn as a model (st14_w48_17_move); its growth sits in the matrix's
 // translation, which RotMatrixYXZ and ScaleMatrix leave alone.
 typedef struct ST14_SPLASH ST14_SPLASH;
 
@@ -428,7 +428,7 @@ extern ST14_PROP_FUNC st14_shl28_tbl[];
 extern STAGE_OBJ_FUNC st14_eve17_tbl[];
 extern STAGE_OBJ_FUNC st14_eve17_action_tbl[];
 extern STAGE_OBJ_FUNC st14_spark_spinner_tbl[];
-extern ST14_SPLASH_FUNC D_80115A58[];
+extern ST14_SPLASH_FUNC st14_w48_17_tbl[];
 extern sint16 *D_80115D54[];
 extern sint16 *D_80115D78[];
 extern STAGE_OBJ_FUNC st14_w5a4_15_pose_tbl[];
@@ -503,7 +503,7 @@ void st14_eve17_move(STAGE_OBJ *wp);
 void st14_eve17_main(STAGE_OBJ *wp);
 void st14_eve17_close(STAGE_OBJ *wp);
 void st14_spark_spinner_move(STAGE_OBJ *wp);
-void func_801053B4(ST14_SPLASH *wp);
+void st14_w48_17_move(ST14_SPLASH *wp);
 void func_8010583C(ST14_SPLASH *wp);
 void st14_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void st14_w5a4_17_move(STAGE_OBJ *wp);

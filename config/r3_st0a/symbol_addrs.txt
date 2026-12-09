@@ -383,3 +383,4 @@ st0a_w5a4_01_01_shot_pos_set = 0x8010ED90; // type:func
 st0a_w5a4_01_01_action_pick = 0x8010E95C; // type:func
 st0a_w5a4_0b_smoke_open = 0x8010FBD0; // type:func
 st0a_w5a4_0b_smoke_offset_tbl = 0x801163A4;
+st0a_w50_12_move = 0x80114580; // type:func
