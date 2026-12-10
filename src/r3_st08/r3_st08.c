@@ -1029,7 +1029,7 @@ void st08_event_55_step_3(STAGE_ROOM *wp)
     }
 }
 
-void func_80102320(void)
+void st08_script_nop(void)
 {
 }
 

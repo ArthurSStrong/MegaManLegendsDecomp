@@ -127,15 +127,15 @@ void st1d_room2_script_0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100674(void)
+void st1d_script_nop(void)
 {
 }
 
-void func_8010067C(void)
+void st1d_script_nop_67c(void)
 {
 }
 
-void func_80100684(void)
+void st1d_script_nop_684(void)
 {
 }
 

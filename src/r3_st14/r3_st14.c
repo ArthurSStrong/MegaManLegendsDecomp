@@ -344,7 +344,7 @@ void st14_event_25_script_1_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_80100C94(void)
+void st14_script_nop(void)
 {
 }
 
@@ -511,7 +511,7 @@ void st14_event_28_script_1_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_801010A0(void)
+void st14_script_nop_10a0(void)
 {
 }
 

@@ -258,3 +258,6 @@ st12_room0_script_0 = 0x80100510; // type:func
 st12_room_script_1_tbl = 0x801083BC;
 st12_room_script_2_tbl = 0x80108344;
 st12_room0_script_2 = 0x80100468; // type:func
+st12_script_nop = 0x80100878; // type:func
+st12_script_nop_a74 = 0x80100A74; // type:func
+st12_script_nop_a7c = 0x80100A7C; // type:func

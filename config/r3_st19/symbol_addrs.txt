@@ -590,3 +590,4 @@ st19_event_41_slots_1 = 0x80118530;
 st19_event_41_slots_2 = 0x80118544;
 st19_room_script_2_tbl = 0x80116BC0;
 st19_room_script_6_tbl = 0x80116BD0;
+st19_script_nop = 0x80110AB8; // type:func

@@ -1519,7 +1519,7 @@ void func_801031C4(STAGE_ROOM *wp)
     }
 }
 
-void func_80103238(void)
+void st06_script_nop(void)
 {
 }
 
@@ -1809,7 +1809,7 @@ void st06_event_12_step_2(ST06_OBJ *wp)
     }
 }
 
-void func_80103A84(void)
+void st06_script_nop_3a84(void)
 {
 }
 
@@ -1881,7 +1881,7 @@ void st06_event_12_script_1_step_3(STAGE_ROOM *wp)
     }
 }
 
-void func_80103BDC(void)
+void st06_script_nop_3bdc(void)
 {
 }
 
@@ -1968,7 +1968,7 @@ void st06_event_12_script_1_step_7(STAGE_ROOM *wp)
     }
 }
 
-void func_80103DC0(void)
+void st06_script_nop_3dc0(void)
 {
 }
 
@@ -2058,7 +2058,7 @@ void st06_entry_set(uint8 arg0)
     D_800C3570 = 0xFF;
 }
 
-void func_80103F34(void)
+void st06_script_nop_3f34(void)
 {
 }
 
@@ -2194,7 +2194,7 @@ void st06_event_13_script_0_step_6(STAGE_ROOM *wp)
     }
 }
 
-void func_801043F4(void)
+void st06_script_nop_43f4(void)
 {
 }
 
@@ -2234,7 +2234,7 @@ void st06_event_13_script_0_step_8(STAGE_ROOM *wp)
     }
 }
 
-void func_801045AC(void)
+void st06_script_nop_45ac(void)
 {
 }
 
@@ -2459,7 +2459,7 @@ void st06_event_13_script_0_step_20(STAGE_ROOM *wp)
     }
 }
 
-void func_80104D20(void)
+void st06_script_nop_4d20(void)
 {
 }
 
@@ -2625,7 +2625,7 @@ void st06_event_13_script_1_step_8(STAGE_ROOM *wp)
     }
 }
 
-void func_801052E8(void)
+void st06_script_nop_52e8(void)
 {
 }
 
@@ -3285,11 +3285,11 @@ void st06_event_1a_script_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_801067BC(void)
+void st06_script_nop_67bc(void)
 {
 }
 
-void func_801067C4(void)
+void st06_script_nop_67c4(void)
 {
 }
 
@@ -3999,7 +3999,7 @@ void st06_event_59_step_4(STAGE_ROOM *wp)
     }
 }
 
-void func_80107F1C(void)
+void st06_script_nop_7f1c(void)
 {
 }
 

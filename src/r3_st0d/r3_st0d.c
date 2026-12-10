@@ -460,7 +460,7 @@ void st0d_event_20_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_80101110(void)
+void st0d_script_nop(void)
 {
 }
 
@@ -490,11 +490,11 @@ void st0d_event_20_script_1_step_1(STAGE_ROOM *wp)
     }
 }
 
-void func_801011BC(void)
+void st0d_script_nop_11bc(void)
 {
 }
 
-void func_801011C4(void)
+void st0d_script_nop_11c4(void)
 {
 }
 
@@ -865,7 +865,7 @@ void st0d_event_22_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_80101BE0(void)
+void st0d_script_nop_1be0(void)
 {
 }
 

@@ -402,7 +402,7 @@ void st0c_room_list_open_f58(STAGE_ROOM *wp)
     }
 }
 
-void func_80100FA4(void)
+void st0c_script_nop(void)
 {
 }
 
@@ -415,7 +415,7 @@ void st0c_room_list_open_fac(STAGE_ROOM *wp)
     }
 }
 
-void func_80100FF8(void)
+void st0c_script_nop_ff8(void)
 {
 }
 

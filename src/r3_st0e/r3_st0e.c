@@ -314,7 +314,7 @@ void st0e_event_19_script_1_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_80100AB8(void)
+void st0e_script_nop(void)
 {
 }
 

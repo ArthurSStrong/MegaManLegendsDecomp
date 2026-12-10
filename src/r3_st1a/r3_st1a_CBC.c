@@ -1,15 +1,15 @@
 #include "common.h"
 #include "st1a.h"
 
-void func_80100CBC(void)
+void st1a_script_nop_cbc(void)
 {
 }
 
-void func_80100CC4(void)
+void st1a_script_nop_cc4(void)
 {
 }
 
-void func_80100CCC(void)
+void st1a_script_nop_ccc(void)
 {
 }
 
@@ -52,7 +52,7 @@ void st1a_room15_script_0(STAGE_ROOM *wp)
     }
 }
 
-void func_80100DB8(void)
+void st1a_script_nop_db8(void)
 {
 }
 
@@ -237,7 +237,7 @@ void st1a_event_43_script_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_801013D4(void)
+void st1a_script_nop_13d4(void)
 {
 }
 
@@ -266,11 +266,11 @@ void st1a_event_43_script_step_3(STAGE_ROOM *wp)
     }
 }
 
-void func_80101494(void)
+void st1a_script_nop_1494(void)
 {
 }
 
-void func_8010149C(void)
+void st1a_script_nop_149c(void)
 {
 }
 
@@ -314,23 +314,23 @@ void st1a_event_43_script_step_7(ST1A_ROOM *wp)
     }
 }
 
-void func_801015E4(void)
+void st1a_script_nop_15e4(void)
 {
 }
 
-void func_801015EC(void)
+void st1a_script_nop_15ec(void)
 {
 }
 
-void func_801015F4(void)
+void st1a_script_nop_15f4(void)
 {
 }
 
-void func_801015FC(void)
+void st1a_script_nop_15fc(void)
 {
 }
 
-void func_80101604(void)
+void st1a_script_nop_1604(void)
 {
 }
 
@@ -381,31 +381,31 @@ void st1a_event_43_script_step_13(ST1A_ROOM_LIFT *wp)
     }
 }
 
-void func_801017F4(void)
+void st1a_script_nop_17f4(void)
 {
 }
 
-void func_801017FC(void)
+void st1a_script_nop_17fc(void)
 {
 }
 
-void func_80101804(void)
+void st1a_script_nop_1804(void)
 {
 }
 
-void func_8010180C(void)
+void st1a_script_nop_180c(void)
 {
 }
 
-void func_80101814(void)
+void st1a_script_nop_1814(void)
 {
 }
 
-void func_8010181C(void)
+void st1a_script_nop_181c(void)
 {
 }
 
-void func_80101824(void)
+void st1a_script_nop_1824(void)
 {
 }
 
@@ -429,15 +429,15 @@ void st1a_event_43_script_step_21(STAGE_ROOM *wp)
     }
 }
 
-void func_80101884(void)
+void st1a_script_nop_1884(void)
 {
 }
 
-void func_8010188C(void)
+void st1a_script_nop_188c(void)
 {
 }
 
-void func_80101894(void)
+void st1a_script_nop_1894(void)
 {
 }
 
@@ -465,7 +465,7 @@ void st1a_event_43_script_step_25(STAGE_ROOM *wp)
     }
 }
 
-void func_8010194C(void)
+void st1a_script_nop_194c(void)
 {
 }
 
@@ -645,7 +645,7 @@ void st1a_event_43_script_step_35(STAGE_ROOM *wp)
     }
 }
 
-void func_80101DB8(void)
+void st1a_script_nop_1db8(void)
 {
 }
 
@@ -815,11 +815,11 @@ void st1a_event_43_script_step_41(ST1A_ROOM *wp)
     }
 }
 
-void func_80102198(void)
+void st1a_script_nop_2198(void)
 {
 }
 
-void func_801021A0(void)
+void st1a_script_nop_21a0(void)
 {
 }
 
@@ -871,7 +871,7 @@ void st1a_event_43_script_step_45(STAGE_ROOM *wp)
     }
 }
 
-void func_80102288(void)
+void st1a_script_nop_2288(void)
 {
 }
 
@@ -1884,7 +1884,7 @@ void st1a_event_45_script_1_step_3(ST1A_ROOM_FX *wp)
     }
 }
 
-void func_80104370(void)
+void st1a_script_nop_4370(void)
 {
 }
 
@@ -2514,11 +2514,11 @@ void st1a_event_46_script_step_0(STAGE_ROOM *wp)
     }
 }
 
-void func_8010578C(void)
+void st1a_script_nop_578c(void)
 {
 }
 
-void func_80105794(void)
+void st1a_script_nop_5794(void)
 {
 }
 
@@ -2653,7 +2653,7 @@ void st1a_event_46_script_step_8(STAGE_ROOM *wp)
     }
 }
 
-void func_80105BA8(void)
+void st1a_script_nop_5ba8(void)
 {
 }
 
@@ -2806,7 +2806,7 @@ void st1a_event_46_script_step_18(ST1A_ROOM *wp)
     }
 }
 
-void func_80106010(void)
+void st1a_script_nop_6010(void)
 {
 }
 
@@ -3002,7 +3002,7 @@ void st1a_event_46_script_step_25(STAGE_ROOM *wp)
     }
 }
 
-void func_80106620(void)
+void st1a_script_nop_6620(void)
 {
 }
 

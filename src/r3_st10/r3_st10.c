@@ -109,7 +109,7 @@ void st10_room0_script_1(STAGE_ROOM *wp)
     }
 }
 
-void func_80100838(void)
+void st10_script_nop(void)
 {
 }
 

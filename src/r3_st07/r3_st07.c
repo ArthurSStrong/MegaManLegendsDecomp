@@ -407,7 +407,7 @@ void st07_event_0a_script_1_step_7(STAGE_ROOM *wp)
     }
 }
 
-void func_80100CCC(void)
+void st07_script_nop(void)
 {
 }
 

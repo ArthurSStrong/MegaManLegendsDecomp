@@ -58,7 +58,7 @@ void st15_room0_script_11(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801002B0(void)
+void st15_script_nop(void)
 {
 }
 

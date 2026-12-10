@@ -327,15 +327,15 @@ void st1b_room2_script_4(STAGE_OBJ *wp)
     }
 }
 
-void func_80100CE4(void)
+void st1b_script_nop(void)
 {
 }
 
-void func_80100CEC(void)
+void st1b_script_nop_cec(void)
 {
 }
 
-void func_80100CF4(void)
+void st1b_script_nop_cf4(void)
 {
 }
 
@@ -352,6 +352,6 @@ void st1b_room6_script_4(STAGE_OBJ *wp)
     }
 }
 
-void func_80100D68(void)
+void st1b_script_nop_d68(void)
 {
 }

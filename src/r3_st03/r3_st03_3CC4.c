@@ -348,7 +348,7 @@ void st03_event_1f_run(STAGE_ROOM *wp)
     st03_event_1f_tbl[wp->routine_4](wp);
 }
 
-void func_801048D8(void)
+void st03_script_nop_48d8(void)
 {
 }
 
@@ -484,7 +484,7 @@ void st03_event_60_run(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80104CFC(void)
+void st03_script_nop_4cfc(void)
 {
 }
 

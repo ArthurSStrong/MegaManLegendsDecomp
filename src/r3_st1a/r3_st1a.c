@@ -173,7 +173,7 @@ void st1a_room3_script_0(void)
     }
 }
 
-void func_80100C54(void)
+void st1a_script_nop(void)
 {
 }
 
@@ -185,14 +185,14 @@ void st1a_room5_script_0(void)
     }
 }
 
-void func_80100C8C(void)
+void st1a_script_nop_c8c(void)
 {
 }
 
-void func_80100C94(void)
+void st1a_script_nop_c94(void)
 {
 }
 
-void func_80100C9C(void)
+void st1a_script_nop_c9c(void)
 {
 }

@@ -1967,11 +1967,11 @@ void st17_event_35_script_1_step_3(STAGE_ROOM *wp)
     }
 }
 
-void func_8011864C(void)
+void st17_script_nop_1864c(void)
 {
 }
 
-void func_80118654(void)
+void st17_script_nop_18654(void)
 {
 }
 
@@ -2049,11 +2049,11 @@ void st17_event_35_script_1_step_7(STAGE_ROOM *wp)
     }
 }
 
-void func_801188B0(void)
+void st17_script_nop_188b0(void)
 {
 }
 
-void func_801188B8(void)
+void st17_script_nop_188b8(void)
 {
 }
 
@@ -2368,11 +2368,11 @@ void st17_event_36_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_801192B4(void)
+void st17_script_nop_192b4(void)
 {
 }
 
-void func_801192BC(void)
+void st17_script_nop_192bc(void)
 {
 }
 

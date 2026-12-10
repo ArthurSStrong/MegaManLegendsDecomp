@@ -196,3 +196,4 @@ st07_room_script_0_tbl = 0x80105B20;
 st07_room0_script_0 = 0x80100270; // type:func
 st07_room5_script_0 = 0x801002CC; // type:func
 st07_event_0a_script_0_step_0 = 0x801007E0; // type:func
+st07_script_nop = 0x80100CCC; // type:func

@@ -104,3 +104,4 @@ st15_event_script_step_10 = 0x801008BC; // type:func
 st15_room_script_11_tbl = 0x80102768;
 st15_room0_script_11 = 0x80100264; // type:func
 st15_room_script_0_tbl = 0x80102770;
+st15_script_nop = 0x801002B0; // type:func

@@ -451,3 +451,5 @@ st10_room_script_0_tbl = 0x8010F9EC;
 st10_room_script_6_tbl = 0x8010F98C;
 st10_room5_script = 0x80100894; // type:func
 st10_room0_script = 0x801008E8; // type:func
+st10_script_nop = 0x80100838; // type:func
+st10_script_nop_e60 = 0x80100E60; // type:func

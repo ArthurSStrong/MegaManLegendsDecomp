@@ -228,3 +228,6 @@ st02_event_script_step_34 = 0x801018DC; // type:func
 st02_event_script_step_35 = 0x801019DC; // type:func
 st02_event_script_step_11 = 0x801009D4; // type:func
 st02_event_script_step_24 = 0x801012A0; // type:func
+st02_script_nop = 0x80100828; // type:func
+st02_script_nop_86c = 0x8010086C; // type:func
+st02_script_nop_f80 = 0x80100F80; // type:func

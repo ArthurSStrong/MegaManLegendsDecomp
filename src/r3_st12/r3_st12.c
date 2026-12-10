@@ -167,7 +167,7 @@ void st12_entry_set(uint8 arg0)
     D_800C356D = 0;
 }
 
-void func_80100878(void)
+void st12_script_nop(void)
 {
 }
 
@@ -244,11 +244,11 @@ void st12_event_script_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_80100A74(void)
+void st12_script_nop_a74(void)
 {
 }
 
-void func_80100A7C(void)
+void st12_script_nop_a7c(void)
 {
 }
 

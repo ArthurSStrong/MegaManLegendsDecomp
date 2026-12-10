@@ -33,3 +33,7 @@ st01_room_fog_tbl = 0x80100DA8;
 st01_event_script = 0x80100F7C;
 st01_event_slot_tbl = 0x80100F1C;
 st01_event_camera = 0x80100F30;
+st01_script_nop = 0x801002BC; // type:func
+st01_script_nop_2c4 = 0x801002C4; // type:func
+st01_script_nop_2cc = 0x801002CC; // type:func
+st01_script_nop_2d4 = 0x801002D4; // type:func

@@ -54,7 +54,7 @@ void st0a_room_script(void)
     st0a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_80100584(void)
+void st0a_script_nop(void)
 {
 }
 
@@ -113,14 +113,14 @@ void st0a_room0_script_1(STAGE_ROOM *wp)
     }
 }
 
-void func_801006D4(void)
+void st0a_script_nop_6d4(void)
 {
 }
 
-void func_801006DC(void)
+void st0a_script_nop_6dc(void)
 {
 }
 
-void func_801006E4(void)
+void st0a_script_nop_6e4(void)
 {
 }

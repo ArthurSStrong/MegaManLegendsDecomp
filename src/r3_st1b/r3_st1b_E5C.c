@@ -5,7 +5,7 @@
 void Sce_flag_off(sint32 flag);
 #endif
 
-void func_80100E5C(void)
+void st1b_script_nop_e5c(void)
 {
 }
 
@@ -35,7 +35,7 @@ void st1b_room_list_open_ee8(STAGE_ROOM *wp)
     }
 }
 
-void func_80100F34(void)
+void st1b_script_nop_f34(void)
 {
 }
 

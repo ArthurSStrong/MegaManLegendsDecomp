@@ -653,7 +653,7 @@ void st05_room_objs_open_b_7258(STAGE_ROOM *wp)
     }
 }
 
-void func_8010729C(void)
+void st05_script_nop_729c(void)
 {
 }
 

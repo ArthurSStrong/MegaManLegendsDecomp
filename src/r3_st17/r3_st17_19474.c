@@ -116,7 +116,7 @@ void st17_event_36_script_1_step_9(STAGE_ROOM *wp)
     }
 }
 
-void func_80119770(void)
+void st17_script_nop_19770(void)
 {
 }
 
@@ -267,7 +267,7 @@ void func_80119A78(void)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_80119BD4(void)
+void st17_script_nop_19bd4(void)
 {
 }
 
@@ -466,7 +466,7 @@ void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
     func_8011992C();
 }
 
-void func_8011A2F4(void)
+void st17_script_nop_1a2f4(void)
 {
 }
 

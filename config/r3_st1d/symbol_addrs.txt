@@ -376,3 +376,6 @@ st1d_w50_35_state_4 = 0x80111BA8; // type:func
 st1d_w50_35_state_5 = 0x80111BEC; // type:func
 st1d_w50_35_state_6 = 0x80111C1C; // type:func
 st1d_w50_35_state_7 = 0x80111D6C; // type:func
+st1d_script_nop = 0x80100674; // type:func
+st1d_script_nop_67c = 0x8010067C; // type:func
+st1d_script_nop_684 = 0x80100684; // type:func

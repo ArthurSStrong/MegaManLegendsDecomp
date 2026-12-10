@@ -146,7 +146,7 @@ void func_801007D0(void)
     }
 }
 
-void func_80100800(void)
+void st13_script_nop(void)
 {
 }
 

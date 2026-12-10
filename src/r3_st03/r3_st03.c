@@ -430,7 +430,7 @@ void st03_room_objs_open_15_1114(STAGE_ROOM *wp)
     }
 }
 
-void func_80101158(void)
+void st03_script_nop(void)
 {
 }
 
@@ -480,7 +480,7 @@ void st03_room_objs_open_19(STAGE_ROOM *wp)
     }
 }
 
-void func_801012BC(void)
+void st03_script_nop_12bc(void)
 {
 }
 

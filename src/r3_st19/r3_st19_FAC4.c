@@ -477,7 +477,7 @@ void st19_event_41_script_1_step_1(STAGE_ROOM *wp)
     st19_pl_face_update(pl);
 }
 
-void func_80110AB8(void)
+void st19_script_nop(void)
 {
 }
 

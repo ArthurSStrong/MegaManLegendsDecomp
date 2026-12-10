@@ -59,11 +59,11 @@ void st18_room0_script_0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100288(void)
+void st18_script_nop(void)
 {
 }
 
-void func_80100290(void)
+void st18_script_nop_290(void)
 {
 }
 

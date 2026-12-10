@@ -224,7 +224,7 @@ void st02_event_script_step_3(STAGE_ROOM *wp)
     }
 }
 
-void func_80100828(void)
+void st02_script_nop(void)
 {
 }
 
@@ -243,7 +243,7 @@ void st02_event_script_step_5(STAGE_ROOM *wp)
     }
 }
 
-void func_8010086C(void)
+void st02_script_nop_86c(void)
 {
 }
 
@@ -524,7 +524,7 @@ void st02_event_script_step_19(STAGE_ROOM *wp)
     }
 }
 
-void func_80100F80(void)
+void st02_script_nop_f80(void)
 {
 }
 

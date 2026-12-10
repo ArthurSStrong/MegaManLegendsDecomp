@@ -49,15 +49,15 @@ void st17_room_script(void)
     st17_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_80100760(void)
+void st17_script_nop(void)
 {
 }
 
-void func_80100768(void)
+void st17_script_nop_768(void)
 {
 }
 
-void func_80100770(void)
+void st17_script_nop_770(void)
 {
 }
 

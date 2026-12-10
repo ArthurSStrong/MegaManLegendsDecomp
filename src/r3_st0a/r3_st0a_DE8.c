@@ -48,11 +48,11 @@ void st0a_event_14_script_1_step_5(STAGE_ROOM *wp)
     }
 }
 
-void func_80100EE0(void)
+void st0a_script_nop_ee0(void)
 {
 }
 
-void func_80100EE8(void)
+void st0a_script_nop_ee8(void)
 {
 }
 

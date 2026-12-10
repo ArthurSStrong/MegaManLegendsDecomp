@@ -63,7 +63,7 @@ void st16_room0_script_0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100320(void)
+void st16_script_nop(void)
 {
 }
 
@@ -321,7 +321,7 @@ void st16_event_32_script_step_1(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100A74(void)
+void st16_script_nop_a74(void)
 {
 }
 

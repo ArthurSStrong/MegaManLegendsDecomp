@@ -134,7 +134,7 @@ void st10_stcom36_script_run(void)
     Sce_script_update();
 }
 
-void func_80100E60(void)
+void st10_script_nop_e60(void)
 {
 }
 

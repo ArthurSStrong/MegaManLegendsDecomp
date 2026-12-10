@@ -542,3 +542,7 @@ st03_event_61_slots = 0x801167E8;
 st03_room2_slots = 0x80116754;
 st03_room7_slots = 0x801151DC;
 st03_room_script_11_tbl = 0x801150C0;
+st03_script_nop = 0x80101158; // type:func
+st03_script_nop_12bc = 0x801012BC; // type:func
+st03_script_nop_48d8 = 0x801048D8; // type:func
+st03_script_nop_4cfc = 0x80104CFC; // type:func
