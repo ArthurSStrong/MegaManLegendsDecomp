@@ -72,7 +72,7 @@ void st1a_room_script(void)
     st1a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_801009E0(STAGE_ROOM *wp)
+void st1a_room0_script_0(STAGE_ROOM *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -101,7 +101,7 @@ void func_801009E0(STAGE_ROOM *wp)
     }
 }
 
-void func_80100A80(STAGE_ROOM *wp)
+void st1a_room1_script_0(STAGE_ROOM *wp)
 {
     STCOM_SVECTOR pos = {0, 0, 0x200, 0};
 
@@ -134,7 +134,7 @@ void func_80100A80(STAGE_ROOM *wp)
     }
 }
 
-void func_80100B70(STAGE_ROOM *wp)
+void st1a_room2_script_0(STAGE_ROOM *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -165,7 +165,7 @@ void func_80100B70(STAGE_ROOM *wp)
     }
 }
 
-void func_80100C24(void)
+void st1a_room3_script_0(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {
@@ -177,7 +177,7 @@ void func_80100C54(void)
 {
 }
 
-void func_80100C5C(void)
+void st1a_room5_script_0(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {

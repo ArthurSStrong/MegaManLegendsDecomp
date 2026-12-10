@@ -172,7 +172,7 @@ void st04_eve15_init(STAGE_OBJ *wp);
 
 sint32 func_80101B24(void);
 
-void func_80100AE0(STAGE_ROOM *wp);
+void st04_room2_script_1(STAGE_ROOM *wp);
 
 sint32 st04_room0_first_script(void);
 

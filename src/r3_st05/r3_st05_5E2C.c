@@ -49,28 +49,28 @@ void func_80105F2C(sint8 index)
     }
 }
 
-void func_8010602C(uint8 index, uint8 kind)
+void st05_event_task_set(uint8 index, uint8 kind)
 {
     STAGE_REC *rec;
 
-    rec           = &D_80137E18[index];
+    rec           = &st05_event_task_tbl[index];
     rec->active_0 = 1;
     rec->value_2  = 0;
     rec->value_3  = 0;
-    rec->data_4   = D_80130638[kind];
+    rec->data_4   = st05_event_task_func_tbl[kind];
 }
 
-void func_80106074(uint8 index)
+void st05_event_task_stop(uint8 index)
 {
-    D_80137E18[index].active_0 = 0;
+    st05_event_task_tbl[index].active_0 = 0;
 }
 
-void func_80106098(void)
+void st05_event_task_clear(void)
 {
     STAGE_REC *rec;
     sint32 i;
 
-    for (i = 0, rec = D_80137E18; i < 8; i++)
+    for (i = 0, rec = st05_event_task_tbl; i < 8; i++)
     {
         rec->active_0 = 0;
         rec->index_1  = i;

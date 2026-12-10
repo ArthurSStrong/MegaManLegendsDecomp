@@ -54,7 +54,7 @@ void st16_room_script(void)
     st16_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_801002D4(STAGE_ROOM_WORK *wp)
+void st16_room0_script_0(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -67,7 +67,7 @@ void func_80100320(void)
 {
 }
 
-void func_80100328(STAGE_ROOM_WORK *wp)
+void st16_room2_script_0(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {

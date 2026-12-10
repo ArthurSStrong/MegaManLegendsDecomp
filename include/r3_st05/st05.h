@@ -113,9 +113,9 @@ typedef struct
     sint32 value_B4;                        // B4
     union
     {
-        sint8 *flag;               // a flag byte to wait on (func_80126440)
-        STAGE_OBJ *part;           // a linked part (func_801260D0)
-        STCOM_EFFECT *fx;          // the effect it spawned (func_80126160)
+        sint8 *flag;               // a flag byte to wait on (st05_shl22_end_4)
+        STAGE_OBJ *part;           // a linked part (st05_shl22_end_2)
+        STCOM_EFFECT *fx;          // the effect it spawned (st05_shl22_end_3)
     } u_B8;                        // B8
     sint32 value_BC;               // BC
     sint32 value_C0;               // C0
@@ -395,13 +395,13 @@ void st05_pickup_close(STAGE_OBJ *wp);
 
 void st05_shl1f_kind_0_close(STAGE_OBJ *wp);
 
-void func_80106074(uint8 index);
+void st05_event_task_stop(uint8 index);
 
 void func_80103744(STAGE_ROOM *wp);
 
 sint32 func_80107CC8(STAGE_ROOM *wp);
 
-void func_801279A8(STAGE_OBJ *wp);
+void st05_w50_0e_main(STAGE_OBJ *wp);
 
 void Sce_script_next(void);
 void st05_event_58_script_step_2(STAGE_OBJ *wp);
@@ -433,11 +433,11 @@ void st05_shl1f_kind_1(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_shl1f_kind_tbl[];
 void st05_shl1f_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801323CC[];
-void func_80125FBC(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_shl22_end_tbl[];
+void st05_shl22_end_run(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_801323E4[];
-void func_80125FF8(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st05_shl22_demo_tbl[];
+void st05_shl22_demo_run(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80132408[];
 void func_80127154(STAGE_OBJ *wp);
@@ -476,7 +476,7 @@ void st05_room_objs_open_1b(STAGE_ROOM *wp);
 
 void st05_room_objs_open_14(STAGE_ROOM *wp);
 
-void func_80118640(STAGE_OBJ *wp);
+void st05_em2a_scene_5(STAGE_OBJ *wp);
 
 void st05_room_objs_open_7_and_18(STAGE_ROOM *wp);
 
@@ -487,7 +487,7 @@ void st05_room_objs_open_e_and_19(STAGE_ROOM *wp);
 extern STAGE_OBJ_FUNC st05_em2a_scene_tbl[];
 void st05_em2a_scene(STAGE_OBJ *wp);
 
-void func_8011E704(STAGE_OBJ *wp);
+void st05_w5a4_09_05_state_4(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_w50_1e_tbl[];
 void st05_w50_1e_move(STAGE_OBJ *wp);
@@ -512,7 +512,7 @@ extern STAGE_OBJ_FUNC st05_w50_32_main_tbl[];
 void Moji_time_set(sint32);
 void st05_w50_32_main(STAGE_OBJ *wp);
 
-void func_80118D1C(STAGE_OBJ *wp);
+void st05_em2a_state_9(STAGE_OBJ *wp);
 
 void st05_event_58_script_step_4(STAGE_OBJ *wp);
 
@@ -520,7 +520,7 @@ void st05_event_06_script_1_step_22(STAGE_ROOM *wp);
 
 void st05_event_58_script_step_0(STAGE_OBJ *wp);
 
-void func_801183FC(STAGE_OBJ *wp);
+void st05_em2a_scene_3(STAGE_OBJ *wp);
 
 void st05_event_58_script_step_3(STAGE_ROOM *wp);
 
@@ -528,7 +528,7 @@ void st05_entry_set(uint8 arg0);
 
 void st05_event_05_script_0_step_0(STAGE_ROOM *wp);
 
-void func_8012603C(STAGE_OBJ *wp);
+void st05_shl22_end_1(STAGE_OBJ *wp);
 
 void st05_w50_32_main_2_0(STAGE_OBJ *wp);
 
@@ -536,7 +536,7 @@ void st05_w50_32_main_2_1(STAGE_OBJ *wp);
 
 extern sint8 D_8012E45C[]; // mouth shapes, every second byte (eyes in D_8012E45D)
 extern sint8 D_8012E45D[];
-void func_8010127C(STAGE_ROOM *wp);
+void st05_event_05_script_0_step_2(STAGE_ROOM *wp);
 
 extern STAGE_SLOT_FUNC *st05_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st05_w5a4_kind_tbl[];
@@ -670,7 +670,7 @@ extern sint16 *D_80131B88;
 extern sint16 *D_80131B8C;
 extern sint16 *D_80131B90;
 extern sint16 *D_80131B94;
-extern uint8 D_80131BBC[];
+extern uint8 st05_w5a4_09_07_anim_tbl[];
 extern uint8 D_80131C9C[];
 extern uint8 D_80131CA4[];
 extern uint8 D_80131CAC[];
@@ -793,14 +793,14 @@ void Close_WORK_50(void *wp);
 
 void Ride_clear(void *wp);
 
-extern STAGE_REC D_80137E18[];
+extern STAGE_REC st05_event_task_tbl[];
 
 void Work_stage_close(void *wp);
 
 extern sint16 *D_80131C64[];
 extern sint16 *D_80131C80[];
 
-extern void *D_80130638[];
+extern void *st05_event_task_func_tbl[];
 
 extern STAGE_ROOM2_FUNC st05_event_58_script[];
 
@@ -1244,7 +1244,7 @@ typedef struct
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
     uint8 reserved0A[2];               // 0A
-    sint8 step_C;                      // 0C: a lesson's step (func_8012656C)
+    sint8 step_C;                      // 0C: a lesson's step (st05_shl22_demo_1)
     sint8 count_D;                     // 0D
     uint8 reserved0E[6];               // 0E
     STCOM_SVECTOR position;            // 14
@@ -1572,11 +1572,11 @@ typedef struct
 
 void st05_face_set(STAGE_FACE16 *face, sint32 index);
 
-// Scene_work's byte at +7 through its literal address (func_8011FBA4 reads and bumps it; a
+// Scene_work's byte at +7 through its literal address (st05_w5a4_09_07_pose_3 reads and bumps it; a
 // symbol address would be kept in a register).
 #define ST05_SCENE_STEP (STAGE_SCENE_PTR->reserved00[7])
 
-// Per variant: an animation and a value (D_80131890; func_80118684, st05_em2a_place).
+// Per variant: an animation and a value (D_80131890; st05_em2a_scene_6, st05_em2a_place).
 typedef struct
 {
     sint32 anim_0;  // 0
@@ -2262,8 +2262,8 @@ typedef struct
     sint32 value_B4;                        // B4
     union
     {
-        sint8 *flag;               // a flag byte to wait on (func_80126440)
-        STAGE_OBJ *part;           // a linked part (func_801260D0)
+        sint8 *flag;               // a flag byte to wait on (st05_shl22_end_4)
+        STAGE_OBJ *part;           // a linked part (st05_shl22_end_2)
     } u_B8;                        // B8
     sint32 value_BC;               // BC
     sint32 value_C0;               // C0
@@ -2467,7 +2467,7 @@ typedef struct
     uint8 routine_8;                   // 08
     uint8 routine_9;                   // 09
     uint8 reserved0A[2];               // 0A
-    sint8 step_C;                      // 0C: a lesson's step (func_8012656C)
+    sint8 step_C;                      // 0C: a lesson's step (st05_shl22_demo_1)
     sint8 count_D;                     // 0D
     uint8 reserved0E[6];               // 0E
     STCOM_SVECTOR position;            // 14
@@ -2519,8 +2519,8 @@ void st05_event_06_step_4(STAGE_ROOM *wp);
 void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp);
 void st05_event_06_step_6(STAGE_ROOM *wp);
 void func_80102944(void);
-void func_8010602C(uint8 index, uint8 kind);
-void func_80106098(void);
+void st05_event_task_set(uint8 index, uint8 kind);
+void st05_event_task_clear(void);
 
 // A 0x50-byte slot (STAGE_OBJ50) as st05_w50_1e_close runs it: a prize the player opens, with the
 // effect it spawned at +0x44.

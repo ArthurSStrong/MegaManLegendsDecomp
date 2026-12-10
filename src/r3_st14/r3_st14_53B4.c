@@ -134,7 +134,7 @@ void st14_w48_17_main(ST14_SPLASH *wp)
     ScaleMatrix(&wp->u_18.matrix, &scale);
 }
 
-void func_8010583C(ST14_SPLASH *wp)
+void st14_w48_17_close(ST14_SPLASH *wp)
 {
     Close_EFFECT_WORK(wp);
 }

@@ -185,3 +185,4 @@ st0f_room1_first_script = 0x80100E3C; // type:func
 st0f_room0_slots = 0x80106104;
 st0f_room1_slots_0 = 0x80106118;
 st0f_room1_slots_1 = 0x80106144;
+st0f_room_script_11_tbl = 0x80104DD4;

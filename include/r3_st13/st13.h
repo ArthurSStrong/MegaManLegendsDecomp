@@ -671,10 +671,10 @@ void st13_eve18_action_4(STAGE_OBJ *wp);
 void func_801009C8(void);
 sint32 st13_room13_first_script(STAGE_OBJ *wp);
 void st13_eve18_action_3(STAGE_OBJ *wp);
-void func_80100854(STAGE_OBJ *wp);
+void st13_room12_script_0(STAGE_OBJ *wp);
 void st13_spark_thrower_knock_land(STAGE_OBJ *wp);
 void st13_w50_2b_main_0(STAGE_OBJ *wp);
-void func_80100664(STAGE_OBJ *wp);
+void st13_room1_script_0(STAGE_OBJ *wp);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void Sce_exit_lock_list(void *a, void *b);
 void Sce_slot_open_keep(void *entry);

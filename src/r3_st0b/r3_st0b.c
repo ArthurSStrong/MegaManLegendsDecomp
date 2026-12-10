@@ -1170,7 +1170,7 @@ void st0b_event_26_step_3(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801026E4(void)
+void st0b_event_26_script_0_step_0(void)
 {
     Sce_script_next();
 }

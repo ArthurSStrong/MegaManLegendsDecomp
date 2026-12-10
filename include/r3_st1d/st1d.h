@@ -88,7 +88,8 @@ typedef struct
 // The view's control block at +0x348.
 #define ST1D_CTL_OF(wp) ((ST1D_CTL *)((uint8 *)&(wp)->ext + 0x20))
 
-// A room-entry destination per room (D_80115258, func_80111C1C): copied to Room_entry from +8.
+// A room-entry destination per room (D_80115258, st1d_w50_35_state_6): copied to Room_entry
+// from +8.
 typedef struct
 {
     sint16 x_0;   // 0
@@ -497,8 +498,8 @@ extern ST1D_POS_REC st1d_w5a4_14_node_tbl[];
 void st1d_slot_tbl_set(void);
 void st1d_w5a4_14_close(STAGE_OBJ *wp);
 void st1d_w5a4_14_action_1(STAGE_OBJ *wp);
-void func_80111D4C(STAGE_OBJ *wp);
-void func_80111D6C(STAGE_OBJ *wp);
+void st1d_w50_35_state_2(STAGE_OBJ *wp);
+void st1d_w50_35_state_7(STAGE_OBJ *wp);
 void st1d_eve1a_move(STAGE_OBJ *wp);
 void st1d_eve1a_init(STAGE_OBJ *wp);
 void st1d_eve1a_main(STAGE_OBJ *wp);
@@ -523,7 +524,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 // Obj_item_drop as st1d_shooter_die calls it: with two arguments (retail leaves a2 unset).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
 void st1d_em48_action_1_1(STAGE_OBJ *wp);
-void func_80111BA8(STAGE_OBJ *wp);
+void st1d_w50_35_state_4(STAGE_OBJ *wp);
 void st1d_w5a4_14_action_1_4(STAGE_OBJ *wp);
 void st1d_em48_action_1_0(STAGE_OBJ *wp);
 void st1d_gunner_stand(ST1D_VIEW *wp);
@@ -592,8 +593,8 @@ sint32 st1d_gunner_damage(ST1D_VIEW *wp);
 
 void st1d_gunner_base_fire(ST1D_VIEW *wp);
 
-void func_80100554(STAGE_ROOM_WORK *wp);
-void func_801005E4(STAGE_ROOM_WORK *wp);
+void st1d_room1_script_0(STAGE_ROOM_WORK *wp);
+void st1d_room2_script_0(STAGE_ROOM_WORK *wp);
 
 sint32 Search_Player_Ang(void *track, void *wp, sint32 angle);
 

@@ -1704,7 +1704,7 @@ void st00_w50_07_move(STAGE_OBJ *wp)
     st00_w50_07_tbl[wp->routine_0](wp);
 }
 
-void func_80115A88(STAGE_PANEL_WORK *wp)
+void st00_w50_07_init(STAGE_PANEL_WORK *wp)
 {
     if (Sce_flag_test(0x607))
     {
@@ -1745,7 +1745,7 @@ void st00_w50_07_main(ST00_10C *wp)
     }
 }
 
-void func_80115BD8(STAGE_OBJ *wp)
+void st00_w50_07_state_2(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -1760,7 +1760,7 @@ void func_80115BD8(STAGE_OBJ *wp)
     wp->position_fixed.f.y.words.fraction = (8 - wp->routine_3) << 9;
 }
 
-void func_80115C4C(STAGE_OBJ *wp)
+void st00_w50_07_state_3(STAGE_OBJ *wp)
 {
     if (Sce_flag_test(0x61F) != 0)
     {
@@ -1771,7 +1771,7 @@ void func_80115C4C(STAGE_OBJ *wp)
     }
 }
 
-void func_80115CA4(STAGE_PANEL_WORK *wp)
+void st00_w50_07_state_4(STAGE_PANEL_WORK *wp)
 {
     if (--wp->timer_B == 0)
     {
@@ -1786,7 +1786,7 @@ void func_80115CA4(STAGE_PANEL_WORK *wp)
     wp->matrix.m.m[1][1] = wp->timer_B << 6;
 }
 
-void func_80115D38(STAGE_MATRIX_OBJ *wp)
+void st00_w50_07_state_5(STAGE_MATRIX_OBJ *wp)
 {
     uint32 limit;
     uint32 dy;
@@ -1808,7 +1808,7 @@ void func_80115D38(STAGE_MATRIX_OBJ *wp)
     }
 }
 
-void func_80115DF4(STAGE_OBJ *wp)
+void st00_w50_07_state_6(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -1821,7 +1821,7 @@ void func_80115DF4(STAGE_OBJ *wp)
     wp->position_fixed.f.y.words.fraction = wp->routine_3 << 8;
 }
 
-void func_80115E34(STAGE_OBJ *wp)
+void st00_w50_07_state_7(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
@@ -1830,7 +1830,7 @@ void func_80115E48(void)
 {
 }
 
-void func_80115E50(STAGE_50 *wp)
+void st00_w50_07_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }
@@ -1986,7 +1986,7 @@ void st00_w50_08_main(ST00_ORBIT *wp)
     Solid_set(wp, 5, -1, 0);
 }
 
-void func_801164A8(ST00_ORBIT *wp)
+void st00_w50_08_state_2(ST00_ORBIT *wp)
 {
     STCOM_FIXED_VECTOR scale;
     STCOM_MATRIX unused;
@@ -2033,7 +2033,7 @@ void func_801164A8(ST00_ORBIT *wp)
     }
 }
 
-void func_80116658(STAGE_OBJ *wp)
+void st00_w50_08_state_3(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -2045,7 +2045,7 @@ void func_80116658(STAGE_OBJ *wp)
     }
 }
 
-void func_8011668C(ST00_ORBIT *wp)
+void st00_w50_08_state_4(ST00_ORBIT *wp)
 {
     STCOM_EFFECT *ep;
 
@@ -2062,7 +2062,7 @@ void func_8011668C(ST00_ORBIT *wp)
     wp->routine_0 = 9;
 }
 
-void func_80116750(ST00_POOL *wp)
+void st00_w50_08_state_5(ST00_POOL *wp)
 {
     ST00_UV8 uv;
     STCOM_FIXED_VECTOR unused;
@@ -2128,7 +2128,7 @@ void func_80116750(ST00_POOL *wp)
 }
 
 // Fades a gray level out.
-void func_80116A08(STAGE_FX *wp)
+void st00_w50_08_state_6(STAGE_FX *wp)
 {
     wp->value_40 =
         0x2000000 | (wp->routine_3 * 8 << 16) | (wp->routine_3 * 8 << 8) | (wp->routine_3 * 8);
@@ -2138,17 +2138,17 @@ void func_80116A08(STAGE_FX *wp)
     }
 }
 
-void func_80116A54(STAGE_OBJ *wp)
+void st00_w50_08_state_7(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_80116A68(STAGE_OBJ *wp)
+void st00_w50_08_state_8(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_80116A7C(STAGE_50 *wp)
+void st00_w50_08_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }
@@ -2391,7 +2391,7 @@ void st00_w48_02_init(STAGE_FX *wp)
     }
 }
 
-void func_801172DC(STCOM_EFFECT *arg0)
+void st00_w48_02_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
@@ -2477,7 +2477,7 @@ void st00_w48_03_init(STAGE_FX *wp)
     }
 }
 
-void func_80117538(STCOM_EFFECT *arg0)
+void st00_w48_03_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
@@ -2524,7 +2524,7 @@ void st00_w48_04_init(STAGE_FX *wp)
     }
 }
 
-void func_80117720(STCOM_EFFECT *arg0)
+void st00_w48_04_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }

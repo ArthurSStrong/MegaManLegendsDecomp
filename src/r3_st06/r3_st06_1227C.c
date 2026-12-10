@@ -1140,7 +1140,7 @@ void func_80114648(ST06_OBJ *wp)
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
 
-void func_80114798(STAGE_OBJ *wp)
+void st06_em2d_variant_0_state_8(STAGE_OBJ *wp)
 {
     ST06_ANIM *anim;
 
@@ -1227,12 +1227,12 @@ void st06_em2e_init(ST06_BEAM *wp)
     VectorNormalS(&dir, &wp->dir_44);
 }
 
-void func_80114AE8(STAGE_OBJ *wp)
+void st06_em2e_state_1(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_80114AFC(STAGE_OBJ *wp)
+void st06_em2e_state_2(STAGE_OBJ *wp)
 {
     wp->routine_0++;
     Sound_call2(0xFF, &wp->position);

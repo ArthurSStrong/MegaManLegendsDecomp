@@ -84,7 +84,7 @@ void st17_w5a4_0f_00_end(STAGE_OBJ *wp);
 void st17_event_35_script_1_step_0(STAGE_ROOM *wp);
 void st17_event_36_script_1_step_4(STAGE_ROOM *wp);
 void st17_event_34_script_1_step_3(STAGE_ROOM *wp);
-void func_801188F8(STAGE_ROOM *wp);
+void st17_event_35_script_1_step_11(STAGE_ROOM *wp);
 void st17_w5a4_0f_00_action_2_6(STAGE_OBJ *wp);
 void st17_burst_flash_end(STAGE_FX *wp);
 void st17_event_34_script_1_step_13(STAGE_ROOM *wp);

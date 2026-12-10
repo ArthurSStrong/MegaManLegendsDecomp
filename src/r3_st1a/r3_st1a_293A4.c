@@ -44,7 +44,7 @@ void st1a_w48_1c_variant_0_1(STAGE_FX *wp)
     }
 }
 
-void func_801295A0(STCOM_EFFECT *arg0)
+void st1a_w48_1c_variant_0_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
@@ -96,7 +96,7 @@ void st1a_w48_1c_variant_1_2(STAGE_OBJ *wp)
     }
 }
 
-void func_801296F4(STCOM_EFFECT *arg0)
+void st1a_w48_1c_variant_1_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
@@ -172,7 +172,7 @@ void st1a_w48_1c_variant_2_1(STAGE_FX *wp)
     }
 }
 
-void func_80129A04(STCOM_EFFECT *arg0)
+void st1a_w48_1c_variant_2_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }

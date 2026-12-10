@@ -340,7 +340,7 @@ void st02_event_script_step_10(STAGE_ROOM *wp)
     }
 }
 
-void func_801009D4(STAGE_ROOM *wp)
+void st02_event_script_step_11(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -624,7 +624,7 @@ void st02_event_script_step_23(STAGE_ROOM *wp)
     }
 }
 
-void func_801012A0(STAGE_ROOM *wp)
+void st02_event_script_step_24(STAGE_ROOM *wp)
 {
     if ((ST02_FRAME & 7) == 7)
     {

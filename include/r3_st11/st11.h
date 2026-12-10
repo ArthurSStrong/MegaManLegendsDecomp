@@ -26,7 +26,7 @@ extern uint8 st11_first_script_slots_0[];
 void Sce_slot_open_list(uint8 *);
 void st11_room0_script_1(STAGE_ROOM *wp);
 
-void func_80100428(STAGE_ROOM *wp);
+void st11_room0_script_6(STAGE_ROOM *wp);
 
 void st11_room0_script_8(STAGE_ROOM *wp);
 
@@ -34,7 +34,7 @@ void st11_room0_script_9(STAGE_ROOM *wp);
 
 void st11_room0_script_10(STAGE_ROOM *wp);
 
-void func_801003C4(STAGE_ROOM *wp);
+void st11_room0_script_2(STAGE_ROOM *wp);
 
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);

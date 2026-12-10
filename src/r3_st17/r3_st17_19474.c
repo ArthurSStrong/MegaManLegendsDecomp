@@ -100,7 +100,7 @@ void st17_event_36_script_1_step_7(STAGE_ROOM *wp)
     }
 }
 
-void func_80119700(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_8(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -108,7 +108,7 @@ void func_80119700(STAGE_ROOM *wp)
     }
 }
 
-void func_80119738(STAGE_ROOM *wp)
+void st17_event_36_script_1_step_9(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {

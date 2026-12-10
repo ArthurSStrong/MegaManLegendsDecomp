@@ -259,8 +259,8 @@ void st05_shl22_main(ST05_PROP *wp)
     draw = &wp->draw_88;
     if (wp->routine_3 != 0 && wp->variant_3 == 0)
     {
-        func_80125FBC(wp);
-        func_80125FF8(wp);
+        st05_shl22_end_run(wp);
+        st05_shl22_demo_run(wp);
     }
     else
     {
@@ -447,21 +447,21 @@ sint32 st05_shl22_point_check(STAGE_OBJ *wp)
     return 0;
 }
 
-void func_80125FBC(STAGE_OBJ *wp)
+void st05_shl22_end_run(STAGE_OBJ *wp)
 {
-    D_801323CC[wp->routine_3](wp);
+    st05_shl22_end_tbl[wp->routine_3](wp);
 }
 
-void func_80125FF8(STAGE_OBJ *wp)
+void st05_shl22_demo_run(STAGE_OBJ *wp)
 {
-    D_801323E4[wp->u_C.b.byte_C](wp);
+    st05_shl22_demo_tbl[wp->u_C.b.byte_C](wp);
 }
 
 void func_80126034(void)
 {
 }
 
-void func_8012603C(STAGE_OBJ *wp)
+void st05_shl22_end_1(STAGE_OBJ *wp)
 {
     sint16 temp_v0;
 
@@ -486,7 +486,7 @@ void func_8012603C(STAGE_OBJ *wp)
     func_801267B0(wp, 1);
 }
 
-void func_801260D0(ST05_OBJ *wp)
+void st05_shl22_end_2(ST05_OBJ *wp)
 {
     STAGE_OBJ *part;
 
@@ -506,7 +506,7 @@ void func_801260D0(ST05_OBJ *wp)
     func_801267B0((STAGE_OBJ *)wp, 1);
 }
 
-void func_80126160(ST05_OBJ *wp)
+void st05_shl22_end_3(ST05_OBJ *wp)
 {
     ST05_OBJ *obj;
     STCOM_EFFECT *mark;
@@ -556,7 +556,7 @@ void func_80126160(ST05_OBJ *wp)
     func_801267B0((STAGE_OBJ *)wp, 1);
 }
 
-void func_80126440(ST05_OBJ *wp)
+void st05_shl22_end_4(ST05_OBJ *wp)
 {
     if (*wp->u_B8.flag == 0)
     {
@@ -566,7 +566,7 @@ void func_80126440(ST05_OBJ *wp)
     }
 }
 
-void func_8012649C(STAGE_OBJ *wp)
+void st05_shl22_end_5(STAGE_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -582,7 +582,7 @@ void func_8012649C(STAGE_OBJ *wp)
     }
 }
 
-void func_80126508(STAGE_OBJ *wp)
+void st05_shl22_demo_0(STAGE_OBJ *wp)
 {
     if (Player_control_off(&Player_work))
     {
@@ -593,7 +593,7 @@ void func_80126508(STAGE_OBJ *wp)
     }
 }
 
-void func_8012656C(STAGE_OBJ *wp)
+void st05_shl22_demo_1(STAGE_OBJ *wp)
 {
     ST05_PL_VIEW *pl;
     STCOM_SVECTOR size;
@@ -648,7 +648,7 @@ void func_8012656C(STAGE_OBJ *wp)
     }
 }
 
-void func_801266F0(ST05_OBJ *wp)
+void st05_shl22_demo_2(ST05_OBJ *wp)
 {
     if (wp->routine_3 >= 4)
     {

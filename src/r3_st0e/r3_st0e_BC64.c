@@ -50,7 +50,7 @@ void st0e_w50_08_variant_0_1(ST0E_LEVER *wp)
     ScaleMatrix(&wp->matrix.m, &scale);
 }
 
-void func_8010BE04(STAGE_OBJ *wp)
+void st0e_w50_08_variant_0_close(STAGE_OBJ *wp)
 {
     Close_WORK_50(wp);
 }

@@ -88,7 +88,7 @@ void st0a_em00_02_variant_2(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
     }
 }
 
-void func_80103098(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
+void st0a_em00_02_variant_2_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
 {
     switch (wp->routine_1)
     {
@@ -114,7 +114,7 @@ void func_80103098(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
     }
 }
 
-void func_80103168(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
+void st0a_em00_02_variant_2_state_1(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
 {
     switch (wp->routine_1)
     {
@@ -203,7 +203,7 @@ void func_80103168(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
     }
 }
 
-void func_80103384(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
+void st0a_em00_02_variant_2_state_2(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
 {
     switch (wp->routine_1)
     {
@@ -242,7 +242,7 @@ void func_80103384(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
     }
 }
 
-void func_801034B4(ST0A_VIEW *wp, sint32 arg, sint16 *timer)
+void st0a_em00_02_variant_2_state_3(ST0A_VIEW *wp, sint32 arg, sint16 *timer)
 {
     switch (wp->routine_1)
     {
@@ -263,7 +263,7 @@ void func_801034B4(ST0A_VIEW *wp, sint32 arg, sint16 *timer)
     }
 }
 
-void func_80103530(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
+void st0a_em00_02_variant_2_state_4(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
 {
     uint8 temp_v1;
 
@@ -297,7 +297,7 @@ void func_80103530(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
     }
 }
 
-void func_80103630(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
+void st0a_em00_02_variant_2_state_5(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2)
 {
     switch (wp->routine_1)
     {
@@ -404,7 +404,7 @@ void st0a_em00_02_variant_3(STAGE_OBJ *wp, sint32 arg, STCOM_SVECTOR *hit)
     }
 }
 
-void func_801038EC(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
+void st0a_em00_02_variant_3_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
 {
     switch (wp->routine_1)
     {
@@ -446,7 +446,7 @@ void func_801038EC(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *hit)
     }
 }
 
-void func_80103A3C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
+void st0a_em00_02_variant_3_state_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
 {
     switch (wp->routine_1)
     {
@@ -537,7 +537,7 @@ void func_80103A3C(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
     }
 }
 
-void func_80103C58(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
+void st0a_em00_02_variant_3_state_2(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
 {
     switch (wp->routine_1)
     {
@@ -621,7 +621,7 @@ void func_80103C58(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
     }
 }
 
-void func_80103E24(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
+void st0a_em00_02_variant_3_state_3(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint16 *arg2)
 {
     switch (wp->routine_1)
     {

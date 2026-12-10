@@ -122,7 +122,7 @@ void st10_room4_script_1(STAGE_ROOM *wp)
     }
 }
 
-void func_80100894(STAGE_ROOM *wp)
+void st10_room5_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -131,7 +131,7 @@ void func_80100894(STAGE_ROOM *wp)
     }
 }
 
-void func_801008E8(STAGE_ROOM *wp)
+void st10_room0_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

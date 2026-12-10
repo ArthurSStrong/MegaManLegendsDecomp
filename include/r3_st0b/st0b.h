@@ -360,7 +360,7 @@ typedef struct
 typedef void (*ST0B_FX_FUNC)(ST0B_FX *wp);
 
 void Sce_script_next(void);
-void func_801026E4(void);
+void st0b_event_26_script_0_step_0(void);
 
 void st0b_w5a4_0c_01_close(ST0B_OBJ *wp);
 void func_801070B0(ST0B_OBJ *wp);
@@ -619,11 +619,11 @@ void st0b_room_reset(void);
 
 void st0b_w5a4_0c_01_volley_init(ST0B_OBJ *wp);
 
-void func_80118730(ST0B_OBJ *wp);
+void st0b_event_27_pl_pose_0(ST0B_OBJ *wp);
 
-void func_80118824(ST0B_OBJ *wp);
+void st0b_event_27_pl_pose_3(ST0B_OBJ *wp);
 
-void func_801187D4(ST0B_OBJ *wp);
+void st0b_event_27_pl_pose_2(ST0B_OBJ *wp);
 
 extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_tbl[];
 extern ST0B_OBJ_FUNC st0b_em31_action_tbl[];
@@ -632,7 +632,7 @@ void st0b_w5a4_0c_01_move(ST0B_OBJ *wp);
 
 void st0b_smoke_column_move(STAGE_OBJ *wp);
 
-void func_80118758(ST0B_OBJ *wp);
+void st0b_event_27_pl_pose_1(ST0B_OBJ *wp);
 
 extern sint16 *D_8011A520[];
 extern sint16 *D_8011A548[];
@@ -841,8 +841,8 @@ void st0b_smoke_puff_anim_draw_once(ST0B_CELL *cell, sint32 color);
 STCOM_SVECTOR st0b_homing_shot_aim(ST0B_10C_B *wp);
 void st0b_homing_shot_charge(ST0B_10C_B *wp);
 
-extern STAGE_PL_SCRIPT_FUNC D_80120314[];
-void func_80118854(STAGE_PL_SCRIPT *wp);
+extern STAGE_PL_SCRIPT_FUNC st0b_event_27_pl_pose_tbl[];
+void st0b_event_27_pl_update(STAGE_PL_SCRIPT *wp);
 
 ST0B_SPARK *st0b_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
                                    sint32 rise, uint8 hide);

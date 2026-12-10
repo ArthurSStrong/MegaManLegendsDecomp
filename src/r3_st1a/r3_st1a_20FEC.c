@@ -608,17 +608,17 @@ void st1a_shl33_charge(ST1A_DART *wp)
     st1a_shl33_matrix_set(wp);
 }
 
-void func_801226A8(STAGE_OBJ *wp)
+void st1a_shl33_state_2(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_801226BC(STAGE_OBJ *wp)
+void st1a_shl33_state_3(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
 
-void func_801226D0(STAGE_OBJ *wp)
+void st1a_shl33_state_4(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }

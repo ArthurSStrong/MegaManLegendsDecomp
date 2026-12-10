@@ -488,3 +488,4 @@ st09_event_17_script = 0x8011DD7C;
 st09_event_17_camera = 0x8011DD8C;
 st09_room_script_0_tbl = 0x8011DCD8;
 st09_room0_script_0 = 0x80100670; // type:func
+st09_room_script_1_tbl = 0x8011DCFC;

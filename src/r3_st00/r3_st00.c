@@ -1023,7 +1023,7 @@ void func_80101D80(void)
 {
 }
 
-void func_80101D88(STAGE_ROOM *wp)
+void st00_event_03_script_step_3(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x23)
     {

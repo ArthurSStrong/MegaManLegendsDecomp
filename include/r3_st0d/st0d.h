@@ -86,7 +86,8 @@ typedef struct
 // Scene_work's halfword at +4, read on its own by the talk routines (st0d_w5a4_05_05_main).
 #define ST0D_SCENE_HALF_4(scene) (*(uint16 *)((uint8 *)(scene) + 4))
 
-// A signed byte of a STAGE_OBJ that STAGE_OBJ leaves reserved (+0x143 and +0x147: func_80102C00).
+// A signed byte of a STAGE_OBJ that STAGE_OBJ leaves reserved (+0x143 and +0x147:
+// st0d_w5a4_06_variant_0_main).
 #define ST0D_OBJ_SBYTE(wp, offset) (*((sint8 *)(wp) + (offset)))
 
 // The routines of st0d_scene_boat_tbl and st0d_moored_boat_tbl: a 0x10C-byte prop and the bobbing state its caller
@@ -702,7 +703,7 @@ void st0d_wake_bow_move(STAGE_OBJ *wp);
 void st0d_wake_spray_move(STAGE_OBJ *wp);
 void st0d_w5a4_05_05_move(STAGE_OBJ *wp);
 void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col);
-void func_80101268(STAGE_OBJ *wp);
+void st0d_event_20_script_1_step_5(STAGE_OBJ *wp);
 void st0d_event_20_script_1_step_9(STAGE_ROOM *wp);
 void st0d_room4_script_4(void);
 void st0d_event_20_script_1_step_6(STAGE_OBJ *wp);

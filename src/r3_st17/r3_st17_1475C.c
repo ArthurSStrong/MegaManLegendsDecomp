@@ -2057,7 +2057,7 @@ void func_801188B8(void)
 {
 }
 
-void func_801188C0(STAGE_ROOM *wp)
+void st17_event_35_script_1_step_10(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -2065,7 +2065,7 @@ void func_801188C0(STAGE_ROOM *wp)
     }
 }
 
-void func_801188F8(STAGE_ROOM *wp)
+void st17_event_35_script_1_step_11(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {

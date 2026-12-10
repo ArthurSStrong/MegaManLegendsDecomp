@@ -18,7 +18,7 @@ typedef struct
 } ST08_PAIR;
 
 // The pad's held-key mask (D_800C0C26) as a one-field record: in-struct memory to GCC, so a
-// store to it stays ahead of a later key load through a player pointer (func_80101604).
+// store to it stays ahead of a later key load through a player pointer (st08_event_51_play).
 typedef struct
 {
     uint16 value;
@@ -88,7 +88,7 @@ void st08_w50_33_move(STAGE_WORK *wp);
 
 sint32 func_80101404(void);
 
-void func_80100708(STAGE_ROOM *wp);
+void st08_room1_script_1(STAGE_ROOM *wp);
 
 extern STAGE_OBJ_FUNC st08_w50_39_tbl[];
 void st08_w50_39_move(STAGE_OBJ *wp);
@@ -183,7 +183,7 @@ void Sce_flag_off(sint32 flag);
 STAGE_ACTOR *func_80107FF8(void);
 
 void Sce_flag_off(sint32 flag);
-void func_80101858(STAGE_ROOM *wp);
+void st08_event_51_prize_set(STAGE_ROOM *wp);
 
 void Sce_flag_off(sint32 flag);
 void st08_shl26_move(STAGE_FX *wp);
@@ -288,7 +288,7 @@ typedef struct
 extern ST08_MUSIC D_8011297C[];
 extern uint8 st08_room1_slots_1[];
 void st08_room_map_obj_swap(void);
-void func_80101478(sint16 x, sint16 y, sint16 z, sint16 angle);
+void st08_pl_pos_set(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 
@@ -300,10 +300,10 @@ typedef struct
     uint8 reserved0C[4];
 } ST08_RANK;
 
-uint8 func_80101508(ST08_RANK *tbl, uint32 score);
+uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score);
 
 extern ST08_PAD_MASK D_800C0C26_S __asm__("D_800C0C26");
-// The shared input mask as an array, so its address stays in a base register (func_80101604).
+// The shared input mask as an array, so its address stays in a base register (st08_event_51_play).
 extern uint16 D_800C0C2A_A[] __asm__("D_800C0C2A");
 
 extern uint8 st08_event_55_slots[];
@@ -392,7 +392,7 @@ typedef struct
 
 extern ST08_SLOT10C Shl_work_tbl[];
 extern ST08_PAIR D_8011422C[]; // by Game_work +0x150
-void func_801100C0(sint16 x, sint16 y, sint16 z, sint16 angle);
+void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint8 func_80110314(ST08_RANK *tbl, uint32 score);
 void func_801103A8(STAGE_OBJ50 *wp);
 uint8 func_80110434(STAGE_OBJ50 *wp);
@@ -551,7 +551,7 @@ sint32 Sound_seq_end_check(sint32 arg);
 void Camera_return_set(void);
 void Camera_move_set(STCOM_FIXED_VECTOR *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 
-// The shooting game's script (func_801018CC): its place in the ranking (0xFF: none).
+// The shooting game's script (st08_event_51_main): its place in the ranking (0xFF: none).
 extern uint8 D_80118510;
 void Moji_num2_set(sint32 hits);
 void Pl_key_type_set(void *pl, sint32 arg);

@@ -347,15 +347,15 @@ typedef struct
 
 typedef void (*ST06_FX_FUNC)(ST06_FX *wp);
 
-void func_80114AE8(STAGE_OBJ *wp);
+void st06_em2e_state_1(STAGE_OBJ *wp);
 
 void func_80100D78(STAGE_ROOM *wp);
 
 sint32 func_801010C4(void);
 
-void func_80102878(void);
+void st06_event_0f_script_1_step_0(void);
 
-void func_80102898(void);
+void st06_event_0f_script_1_step_1(void);
 
 void Sce_script_next(void);
 void func_80105C14(void);
@@ -370,8 +370,8 @@ void st06_em32_01_idle(STAGE_OBJ *wp);
 
 void st06_w5a4_0d_01_close(STAGE_OBJ *wp);
 
-extern STAGE_REC D_8012B990[];
-void func_801023D0(uint8 index);
+extern STAGE_REC st06_event_task_tbl[];
+void st06_event_task_stop(uint8 index);
 
 void st06_stcom36_script_run_1a38(void);
 
@@ -403,7 +403,7 @@ extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
 #endif
 void func_80101294(void);
 
-void func_80114AFC(STAGE_OBJ *wp);
+void st06_em2e_state_2(STAGE_OBJ *wp);
 
 extern STAGE_ROOM2_FUNC st06_event_0f_tbl[];
 void st06_event_0f_run(STAGE_ROOM *wp);
@@ -534,15 +534,15 @@ void st06_event_11_script_step_2(STAGE_ROOM *wp);
 void func_80107E08(STAGE_ROOM *wp);
 sint32 func_80107DB0(void);
 
-void func_80104654(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_11(STAGE_ROOM *wp);
 
-void func_8010483C(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_14(STAGE_ROOM *wp);
 
-void func_801048C4(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_15(STAGE_ROOM *wp);
 
-void func_80104B74(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_18(STAGE_ROOM *wp);
 
-void func_80104C98(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_20(STAGE_ROOM *wp);
 
 void st06_event_13_script_1_step_5(STAGE_ROOM *wp);
 
@@ -563,11 +563,11 @@ extern sint16 D_8012462E;
 extern sint16 D_80124630;
 void st06_event_59_step_4(STAGE_ROOM *wp);
 
-void func_801046DC(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_12(STAGE_ROOM *wp);
 
 void func_801055D0(STAGE_ROOM *wp);
 
-void func_80104AAC(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_17(STAGE_ROOM *wp);
 
 void func_801059A0(STAGE_ROOM *wp);
 
@@ -704,7 +704,7 @@ extern uint8 st06_em25_0b_box[];
 extern uint8 st06_em26_04_box[];
 extern uint8 st06_em28_02_box[];
 extern uint8 st06_em2a_01_box[];
-// An animation and its argument for EM_Char_Set, by routine (func_80114798).
+// An animation and its argument for EM_Char_Set, by routine (st06_em2d_variant_0_state_8).
 typedef struct
 {
     uint8 anim_0;    // 0
@@ -826,7 +826,7 @@ void Close_WORK_50(void *wp);
 
 void func_801011D8(ST06_SPAWN *rec);
 extern ST06_SPAWN D_80122688[];
-extern void *D_80123188[];
+extern void *st06_event_task_func_tbl[];
 
 extern void *st06_room_layer_tbl[];
 extern void *st06_room_spawn_tbl[];
@@ -1739,9 +1739,9 @@ typedef struct
 
 void Sce_script_timer_clear(void);
 
-void func_80102388(uint8 index, uint8 kind);
+void st06_event_task_set(uint8 index, uint8 kind);
 
-void func_801023F4(void);
+void st06_event_task_clear(void);
 
 void Message_event_clear(void);
 

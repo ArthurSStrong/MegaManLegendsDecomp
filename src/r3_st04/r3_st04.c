@@ -302,7 +302,7 @@ void st04_room_objs_open_d(STAGE_ROOM *wp)
     }
 }
 
-void func_80100AE0(STAGE_ROOM *wp)
+void st04_room2_script_1(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

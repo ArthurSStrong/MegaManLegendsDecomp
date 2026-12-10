@@ -1431,7 +1431,7 @@ void st06_w50_0a_main(ST06_MATRIX_OBJ *wp)
     }
 }
 
-void func_80118E90(STAGE_50 *wp)
+void st06_w50_0a_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }

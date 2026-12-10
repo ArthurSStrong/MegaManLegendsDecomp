@@ -192,3 +192,7 @@ st07_event_24_script_step_7 = 0x80101BE0; // type:func
 st07_event_24_script_step_8 = 0x80101C08; // type:func
 st07_event_24_script_step_9 = 0x80101C30; // type:func
 st07_event_0a_slots = 0x80105B8C;
+st07_room_script_0_tbl = 0x80105B20;
+st07_room0_script_0 = 0x80100270; // type:func
+st07_room5_script_0 = 0x801002CC; // type:func
+st07_event_0a_script_0_step_0 = 0x801007E0; // type:func

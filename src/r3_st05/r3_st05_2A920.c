@@ -311,7 +311,7 @@ void st05_w50_23_main(STAGE_OBJ50 *wp)
     func_8012B44C(wp);
 }
 
-void func_8012B298(STAGE_OBJ50 *wp)
+void st05_w50_23_state_2(STAGE_OBJ50 *wp)
 {
     if (STAGE_PL.target_184 == wp)
     {

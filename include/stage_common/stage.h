@@ -1138,7 +1138,8 @@ typedef struct
     sint8 *eyes_C;       // C
 } STAGE_FACE8;
 
-// A 0xC-byte record in a table of eight (r3_st05 D_80137E18, r3_st06 D_8012B990).
+// A scene task: one of eight records an event scene runs each frame, calling data_4 while
+// active_0 is set (st05_event_task_tbl, st06_event_task_tbl; stNN_event_task_set).
 typedef struct
 {
     uint8 active_0;     // 0

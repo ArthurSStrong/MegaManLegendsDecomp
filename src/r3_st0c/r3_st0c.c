@@ -447,7 +447,7 @@ void st0c_room0_script_3(STAGE_ROOM *wp)
     }
 }
 
-void func_801010AC(void)
+void st0c_room1_script_3(void)
 {
     if (Sce_flag_test(0x28) != 0)
     {
@@ -475,7 +475,7 @@ void st0c_room0_script_5(STAGE_OBJ *wp)
     }
 }
 
-void func_80101184(STAGE_OBJ *wp)
+void st0c_room0_script_6(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -541,7 +541,7 @@ void st0c_entry_set(uint8 arg0)
     D_800C356E = (uint8)Game_work.value_50;
 }
 
-void func_80101398(ST0C_OBJ *wp)
+void st0c_event_pl_pose_0(ST0C_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
@@ -550,7 +550,7 @@ void func_80101398(ST0C_OBJ *wp)
     }
 }
 
-void func_801013C0(ST0C_OBJ *wp)
+void st0c_event_pl_pose_1(ST0C_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -574,7 +574,7 @@ void func_801013C0(ST0C_OBJ *wp)
     }
 }
 
-void func_8010143C(ST0C_OBJ *wp)
+void st0c_event_pl_pose_2(ST0C_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -591,7 +591,7 @@ void func_8010143C(ST0C_OBJ *wp)
     }
 }
 
-void func_8010148C(ST0C_OBJ *wp)
+void st0c_event_pl_pose_3(ST0C_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
@@ -602,9 +602,9 @@ void func_8010148C(ST0C_OBJ *wp)
     }
 }
 
-void func_801014BC(ST0C_PL *wp)
+void st0c_event_pl_update(ST0C_PL *wp)
 {
-    D_8010CE3C[wp->routine_C](wp);
+    st0c_event_pl_pose_tbl[wp->routine_C](wp);
     Obj_pos_adj_round(&wp->fixed_428, &wp->pos_438);
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
@@ -826,7 +826,7 @@ void st0c_event_run(STAGE_ROOM *wp)
             // fall through
         case 5:
             st0c_event_step_call(wp);
-            func_801014BC(&Player_work);
+            st0c_event_pl_update(&Player_work);
             if (D_800C356C_A[0] == -1)
             {
                 D_800C3560 = STAGE_PL.fixed_428.x >> 16;

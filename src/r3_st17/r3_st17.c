@@ -61,7 +61,7 @@ void func_80100770(void)
 {
 }
 
-void func_80100778(STAGE_ROOM *wp)
+void st17_room3_script_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {

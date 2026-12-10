@@ -102,7 +102,7 @@ void st08_room0_script_1(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100708(STAGE_ROOM *wp)
+void st08_room1_script_1(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -124,7 +124,7 @@ void func_80100724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4
     D_800C3564 = (sint16)arg4;
 }
 
-void func_80100788(STAGE_ROOM *wp)
+void st08_room2_script(STAGE_ROOM *wp)
 {
     ST08_PL_WORK *pl;
 
@@ -167,7 +167,7 @@ void func_80100788(STAGE_ROOM *wp)
     }
 }
 
-void func_801008D8(STAGE_ROOM *wp)
+void st08_room3_script(STAGE_ROOM *wp)
 {
     ST08_MUSIC *p;
 
@@ -186,7 +186,7 @@ void func_801008D8(STAGE_ROOM *wp)
     }
 }
 
-void func_80100984(STAGE_ROOM *wp)
+void st08_room4_script(STAGE_ROOM *wp)
 {
     ST08_MUSIC *p;
     STAGE_50 *obj;
@@ -535,7 +535,7 @@ void st08_room_map_obj_swap(void)
 }
 
 // Puts the player at (x, y, z) facing `angle`.
-void func_80101478(sint16 x, sint16 y, sint16 z, sint16 angle)
+void st08_pl_pos_set(sint16 x, sint16 y, sint16 z, sint16 angle)
 {
     ST08_PL->routine_0   = 3;
     ST08_PL->routine_1   = 1;
@@ -553,7 +553,7 @@ void func_80101478(sint16 x, sint16 y, sint16 z, sint16 angle)
 }
 
 // Inserts `score` into a three-entry ranking (highest first); returns its place, or 3.
-uint8 func_80101508(ST08_RANK *tbl, uint32 score)
+uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score)
 {
     sint32 i;
     sint32 j;
@@ -595,7 +595,7 @@ void func_8010159C(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
     D_800C3570 = 2;
 }
 
-void func_80101604(STAGE_ROOM *wp)
+void st08_event_51_play(STAGE_ROOM *wp)
 {
     ST08_PL_WORK *pl;
     STAGE_OBJ *obj;
@@ -633,7 +633,7 @@ void func_80101604(STAGE_ROOM *wp)
     }
 }
 
-void func_80101798(void)
+void st08_event_51_objs_open(void)
 {
     STAGE_OBJ *obj;
     STAGE_10C *shot;
@@ -663,10 +663,10 @@ void func_80101798(void)
         item->kind_2    = 0x1F;
         item->variant_3 = 1;
     }
-    func_80101478(0, -1, -0xE0, 0x800);
+    st08_pl_pos_set(0, -1, -0xE0, 0x800);
 }
 
-void func_80101858(STAGE_ROOM *wp)
+void st08_event_51_prize_set(STAGE_ROOM *wp)
 {
     if (ST08_GAME_WORD(0x120) == 3)
     {
@@ -679,7 +679,7 @@ void func_80101858(STAGE_ROOM *wp)
     }
 }
 
-void func_801018CC(STAGE_ROOM *wp)
+void st08_event_51_main(STAGE_ROOM *wp)
 {
     STAGE_CAM *cam;
 
@@ -690,7 +690,7 @@ void func_801018CC(STAGE_ROOM *wp)
             if (Player_control_off(&Player_work))
             {
                 Sound_fade_start(0x10);
-                func_80101798();
+                st08_event_51_objs_open();
                 STAGE_GAME.value_83 = 2;
                 Pl_key_type_set(&Player_work, 0);
                 ST08_PL->value_44B = 1;
@@ -758,7 +758,7 @@ void func_801018CC(STAGE_ROOM *wp)
             }
             break;
         case 5:
-            func_80101604(wp);
+            st08_event_51_play(wp);
             break;
         case 6:
             if (Player_control_off(&Player_work))
@@ -783,7 +783,8 @@ void func_801018CC(STAGE_ROOM *wp)
                     wp->routine_4 = 8;
                     break;
                 }
-                D_80118510 = func_80101508((ST08_RANK *)&ST08_GAME_WORD(0x114), Scene_work.value_A);
+                D_80118510 =
+                    st08_rank_insert((ST08_RANK *)&ST08_GAME_WORD(0x114), Scene_work.value_A);
                 Sce_light_add(7);
                 if (!Sce_flag_test(0x314))
                 {
@@ -799,7 +800,7 @@ void func_801018CC(STAGE_ROOM *wp)
                         }
                         else
                         {
-                            func_80101858(wp);
+                            st08_event_51_prize_set(wp);
                             MojiTaskExec2(0, 6);
                             Sound_call(0x1C, 1, 0);
                             Sound_call2(0x164, &Player_work.position);
@@ -814,21 +815,21 @@ void func_801018CC(STAGE_ROOM *wp)
                     }
                     else
                     {
-                        func_80101858(wp);
+                        st08_event_51_prize_set(wp);
                         MojiTaskExec2(0, 4);
                         Sound_call(0x1B, 1, 0);
                     }
                 }
                 else if (D_80118510 == 0)
                 {
-                    func_80101858(wp);
+                    st08_event_51_prize_set(wp);
                     MojiTaskExec2(0, 6);
                     Sound_call(0x1C, 1, 0);
                     Sound_call2(0x164, &Player_work.position);
                 }
                 else
                 {
-                    func_80101858(wp);
+                    st08_event_51_prize_set(wp);
                     MojiTaskExec2(0, 4);
                     Sound_call(0x1B, 1, 0);
                 }
@@ -876,7 +877,7 @@ void func_801018CC(STAGE_ROOM *wp)
             }
             break;
         case 11:
-            func_80101798();
+            st08_event_51_objs_open();
             Fade_start(1);
             wp->routine_4 = 0xC;
             break;
@@ -915,7 +916,7 @@ void func_801018CC(STAGE_ROOM *wp)
 
 void st08_event_51_run(STAGE_FX *wp)
 {
-    func_801018CC(wp);
+    st08_event_51_main(wp);
 }
 
 void st08_event_55_run(STAGE_ROOM *wp)

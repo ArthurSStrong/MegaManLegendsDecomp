@@ -235,7 +235,7 @@ void st05_em1a_main(ST05_WAGON *wp)
     }
 }
 
-void func_8011214C(ST05_WAGON *wp)
+void st05_em1a_state_5(ST05_WAGON *wp)
 {
     ST05_WAGON_CTL *ctl;
 

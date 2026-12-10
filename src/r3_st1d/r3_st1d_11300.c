@@ -152,7 +152,7 @@ void st1d_w50_35_move(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80111830(STAGE_OBJ50 *wp)
+void st1d_w50_35_init(STAGE_OBJ50 *wp)
 {
     sint32 flag;
     flag          = 0;
@@ -263,7 +263,7 @@ void st1d_w50_35_main(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80111AF0(STAGE_PANEL_WORK *wp)
+void st1d_w50_35_state_3(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -281,7 +281,7 @@ void func_80111AF0(STAGE_PANEL_WORK *wp)
     }
 }
 
-void func_80111BA8(STAGE_OBJ *wp)
+void st1d_w50_35_state_4(STAGE_OBJ *wp)
 {
     if (Sce_flag_test(0x5F) != 0)
     {
@@ -289,13 +289,13 @@ void func_80111BA8(STAGE_OBJ *wp)
     }
 }
 
-void func_80111BEC(STAGE_PANEL_WORK *wp)
+void st1d_w50_35_state_5(STAGE_PANEL_WORK *wp)
 {
     STAGE_CELLS[wp->cell_44].value = wp->matrix.words[5];
     wp->routine_0                  = 2;
 }
 
-void func_80111C1C(STAGE_OBJ50 *wp)
+void st1d_w50_35_state_6(STAGE_OBJ50 *wp)
 {
     if (wp->routine_1 == 0)
     {
@@ -319,12 +319,12 @@ void func_80111C1C(STAGE_OBJ50 *wp)
     }
 }
 
-void func_80111D4C(STAGE_OBJ *wp)
+void st1d_w50_35_state_2(STAGE_OBJ *wp)
 {
     Close_WORK_50(wp);
 }
 
-void func_80111D6C(STAGE_OBJ *wp)
+void st1d_w50_35_state_7(STAGE_OBJ *wp)
 {
     wp->routine_0 = 1;
 }

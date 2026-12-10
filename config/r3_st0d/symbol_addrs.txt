@@ -342,3 +342,7 @@ st0d_event_22_slots_1 = 0x8010CF74;
 st0d_event_22_slots_2 = 0x8010CF88;
 st0d_event_22_slots_3 = 0x8010CFB0;
 st0d_event_22_slots_4 = 0x8010CFD8;
+st0d_room_script_0_tbl = 0x8010C3E4;
+st0d_event_20_script_1_step_5 = 0x80101268; // type:func
+st0d_w5a4_06_variant_0_main = 0x80102C00; // type:func
+st0d_w5a4_06_variant_0_state_2 = 0x80102F88; // type:func

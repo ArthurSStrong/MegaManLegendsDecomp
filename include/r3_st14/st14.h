@@ -492,8 +492,8 @@ extern void *D_80164008[];
 typedef sint32 (*ST14_SOUND_CALL2_FUNC)();
 #define ST14_SOUND_CALL2 ((ST14_SOUND_CALL2_FUNC)Sound_call2)
 
-void func_801004B4(void);
-void func_801004E4(void);
+void st14_room1_script_6(void);
+void st14_room2_script_6(void);
 void st14_event_25_run(STAGE_ROOM *wp);
 void st14_event_28_run(STAGE_ROOM *wp);
 sint32 func_801006DC(ST14_BOX *box);
@@ -504,13 +504,13 @@ void st14_eve17_main(STAGE_OBJ *wp);
 void st14_eve17_close(STAGE_OBJ *wp);
 void st14_spark_spinner_move(STAGE_OBJ *wp);
 void st14_w48_17_move(ST14_SPLASH *wp);
-void func_8010583C(ST14_SPLASH *wp);
+void st14_w48_17_close(ST14_SPLASH *wp);
 void st14_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void st14_w5a4_17_move(STAGE_OBJ *wp);
 void func_8010F0F0(STAGE_OBJ *wp);
 void st14_w5a4_17_action_6(STAGE_OBJ *wp);
 sint32 func_80113330(void);
-void func_8010CAA4(STAGE_OBJ *wp);
+void st14_em4b_state_3(STAGE_OBJ *wp);
 void st14_event_25_script_1_step_2(STAGE_ROOM *wp);
 void st14_w5a4_15_pose_1(STAGE_OBJ *wp);
 void st14_w5a4_15_pose_3(STAGE_OBJ *wp);

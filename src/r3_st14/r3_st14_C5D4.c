@@ -143,7 +143,7 @@ void st14_em4b_die(ST14_ACTOR *wp)
     }
 }
 
-void func_8010CAA4(STAGE_OBJ *wp)
+void st14_em4b_state_3(STAGE_OBJ *wp)
 {
     wp->anim_AC = 0;
 }

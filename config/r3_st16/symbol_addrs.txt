@@ -117,3 +117,7 @@ st16_event_32_script_step_3 = 0x80100A7C; // type:func
 st16_event_32_script_step_4 = 0x80100B24; // type:func
 st16_event_31_slots = 0x801036FC;
 st16_event_32_slots = 0x801038F8;
+st16_room_script_0_tbl = 0x801036A4;
+st16_room0_script_0 = 0x801002D4; // type:func
+st16_room2_script_0 = 0x80100328; // type:func
+st16_room_script_1_tbl = 0x801036B0;

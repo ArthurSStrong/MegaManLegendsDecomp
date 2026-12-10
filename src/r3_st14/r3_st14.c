@@ -51,7 +51,7 @@ void st14_room_script(void)
     st14_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_80100448(STAGE_ROOM *wp)
+void st14_room0_script_6(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -68,7 +68,7 @@ void func_80100448(STAGE_ROOM *wp)
     }
 }
 
-void func_801004B4(void)
+void st14_room1_script_6(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {
@@ -76,7 +76,7 @@ void func_801004B4(void)
     }
 }
 
-void func_801004E4(void)
+void st14_room2_script_6(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {
@@ -84,7 +84,7 @@ void func_801004E4(void)
     }
 }
 
-void func_80100514(STAGE_ROOM *wp)
+void st14_room3_script_6(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -101,7 +101,7 @@ void func_80100514(STAGE_ROOM *wp)
     }
 }
 
-void func_80100580(STAGE_ROOM *wp)
+void st14_room4_script_6(STAGE_ROOM *wp)
 {
     if (Sce_flag_test(0x7B0))
     {

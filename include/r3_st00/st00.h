@@ -319,11 +319,11 @@ void func_8010E394(STAGE_OBJ *wp);
 
 void func_80112C70(STAGE_OBJ *wp);
 
-void func_80115E34(STAGE_OBJ *wp);
+void st00_w50_07_state_7(STAGE_OBJ *wp);
 
-void func_80116A54(STAGE_OBJ *wp);
+void st00_w50_08_state_7(STAGE_OBJ *wp);
 
-void func_80116A68(STAGE_OBJ *wp);
+void st00_w50_08_state_8(STAGE_OBJ *wp);
 
 void st00_jet_flame_blast_init(STAGE_OBJ *wp);
 
@@ -345,11 +345,11 @@ void st00_puncher_arm_close(STAGE_OBJ *wp);
 
 void st00_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
-void func_801172DC(STCOM_EFFECT *arg0);
+void st00_w48_02_close(STCOM_EFFECT *arg0);
 
-void func_80117538(STCOM_EFFECT *arg0);
+void st00_w48_03_close(STCOM_EFFECT *arg0);
 
-void func_80117720(STCOM_EFFECT *arg0);
+void st00_w48_04_close(STCOM_EFFECT *arg0);
 
 void st00_event_01_script_step_9(STAGE_ROOM *wp);
 
@@ -421,7 +421,7 @@ void st00_w5a4_05_02_pose_10_1(STAGE_OBJ *wp);
 
 void st00_w50_02_main_action_2(STAGE_OBJ *wp);
 
-void func_80116658(STAGE_OBJ *wp);
+void st00_w50_08_state_3(STAGE_OBJ *wp);
 
 void st00_smoke_column_puff_main(STAGE_SPARK *wp);
 void st00_smoke_column_puff_init(STAGE_SPARK *wp);
@@ -561,7 +561,7 @@ void st00_w50_02_move(STAGE_OBJ *wp);
 void st00_w5a4_08_03_main(STAGE_OBJ *wp);
 void st00_w5a4_08_03_move(STAGE_OBJ *wp);
 
-void func_80115DF4(STAGE_OBJ *wp);
+void st00_w50_07_state_6(STAGE_OBJ *wp);
 
 void st00_jet_flame_puff(STAGE_OBJ *wp);
 void func_80118518(void);
@@ -646,7 +646,7 @@ void st00_w5a4_08_02_pose_2_1(STAGE_OBJ *wp);
 void st00_jet_flame_burn_init(STAGE_FX *wp);
 void st00_jet_flame_burn(STAGE_FX *wp);
 
-void func_80115C4C(STAGE_OBJ *wp);
+void st00_w50_07_state_3(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_1_10(STAGE_OBJ *wp);
 
@@ -676,7 +676,7 @@ void st00_w5a4_08_02_pose_1_1(STAGE_OBJ *wp);
 
 void st00_w5a4_05_03_pose_1_2(STAGE_OBJ *wp);
 
-void func_80115BD8(STAGE_OBJ *wp);
+void st00_w50_07_state_2(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_05_01_pose_2_tbl[];
 void st00_w5a4_05_01_pose_2(STAGE_OBJ *wp);
@@ -1520,7 +1520,7 @@ typedef struct
 } ST00_SPINNER;
 
 // A 0x50-byte slot (Open_WORK_50) that leaves an effect beside itself, at its angle
-// (func_8011668C).
+// (st00_w50_08_state_4).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -2132,14 +2132,14 @@ typedef struct
     ST00_PART_REC *recs_24; // 24
 } ST00_MODEL_PARTS;
 
-// A model as func_80116750 reaches it (r3_st0e's ST0E_MODEL).
+// A model as st00_w50_08_state_5 reaches it (r3_st0e's ST0E_MODEL).
 typedef struct
 {
     uint8 reserved00[0x70];
     ST00_MODEL_PARTS *parts_70; // 70
 } ST00_MODEL;
 
-// A 0x50-byte slot of a pool whose surface ripples (func_80116750; r3_st0e's ST0E_PANEL).
+// A 0x50-byte slot of a pool whose surface ripples (st00_w50_08_state_5; r3_st0e's ST0E_PANEL).
 typedef struct
 {
     uint8 flags_0;        // 00

@@ -21,7 +21,7 @@ void st05_w50_0e_init(STAGE_MATRIX_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_801279A8(STAGE_OBJ *wp)
+void st05_w50_0e_main(STAGE_OBJ *wp)
 {
     Solid_set(wp, 7, 0, 0);
 }
@@ -98,7 +98,7 @@ void st05_w50_0f_main(STAGE_OBJ50 *wp)
     ScaleMatrix(&wp->matrix.m, &D_80137FA0);
 }
 
-void func_80127C28(STAGE_50 *wp)
+void st05_w50_0f_close(STAGE_50 *wp)
 {
     Close_WORK_50(wp);
 }

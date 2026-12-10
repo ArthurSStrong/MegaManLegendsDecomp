@@ -1160,7 +1160,7 @@ void st0b_entry_set_186e8(uint8 arg0)
     D_800C356E = (uint8)Game_work.value_50;
 }
 
-void func_80118730(ST0B_OBJ *wp)
+void st0b_event_27_pl_pose_0(ST0B_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
@@ -1169,7 +1169,7 @@ void func_80118730(ST0B_OBJ *wp)
     }
 }
 
-void func_80118758(ST0B_OBJ *wp)
+void st0b_event_27_pl_pose_1(ST0B_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -1193,7 +1193,7 @@ void func_80118758(ST0B_OBJ *wp)
     }
 }
 
-void func_801187D4(ST0B_OBJ *wp)
+void st0b_event_27_pl_pose_2(ST0B_OBJ *wp)
 {
     sint8 temp_v1;
 
@@ -1210,7 +1210,7 @@ void func_801187D4(ST0B_OBJ *wp)
     }
 }
 
-void func_80118824(ST0B_OBJ *wp)
+void st0b_event_27_pl_pose_3(ST0B_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
@@ -1221,9 +1221,9 @@ void func_80118824(ST0B_OBJ *wp)
     }
 }
 
-void func_80118854(STAGE_PL_SCRIPT *wp)
+void st0b_event_27_pl_update(STAGE_PL_SCRIPT *wp)
 {
-    D_80120314[wp->routine_C](wp);
+    st0b_event_27_pl_pose_tbl[wp->routine_C](wp);
     Obj_pos_adj_round(&wp->fixed_428, &wp->pos_438);
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
@@ -1445,7 +1445,7 @@ void st0b_event_27_run(STAGE_ROOM_WORK *wp)
             // fall through
         case 5:
             st0b_event_step_call(wp);
-            func_80118854((STAGE_PL_SCRIPT *)&Player_work);
+            st0b_event_27_pl_update((STAGE_PL_SCRIPT *)&Player_work);
             if (D_800C356C_A[0] == -1)
             {
                 D_800C3560 = STAGE_PL.fixed_428.x >> 16;

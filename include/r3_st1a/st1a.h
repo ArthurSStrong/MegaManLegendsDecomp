@@ -442,17 +442,17 @@ typedef void (*ST1A_FX_FUNC)(ST1A_FX *wp);
 
 void eve19_main_dummy(STAGE_OBJ *wp);
 
-void func_801226A8(STAGE_OBJ *wp);
+void st1a_shl33_state_2(STAGE_OBJ *wp);
 
-void func_801226BC(STAGE_OBJ *wp);
+void st1a_shl33_state_3(STAGE_OBJ *wp);
 
-void func_801226D0(STAGE_OBJ *wp);
+void st1a_shl33_state_4(STAGE_OBJ *wp);
 
 void st1a_w50_37_main_variant_3(STAGE_ROOM *wp);
 
 void st1a_w5a4_16_00_action_7(STAGE_OBJ *wp);
 
-void func_801058F8(void);
+void st1a_event_46_script_step_5(void);
 
 void func_80127EE8(STAGE_OBJ *wp);
 
@@ -460,17 +460,17 @@ void st1a_shooter_close(STAGE_OBJ *wp);
 
 void st1a_spark_thrower_close(STAGE_OBJ *wp);
 
-void func_8011801C(STAGE_OBJ *wp);
+void st1a_w5a4_13_00_scene_15(STAGE_OBJ *wp);
 
 void st1a_w5a4_13_02_close(STAGE_OBJ *wp);
 
 void st1a_shl34_close(STAGE_OBJ *wp);
 
-void func_801295A0(STCOM_EFFECT *arg0);
+void st1a_w48_1c_variant_0_close(STCOM_EFFECT *arg0);
 
-void func_801296F4(STCOM_EFFECT *arg0);
+void st1a_w48_1c_variant_1_close(STCOM_EFFECT *arg0);
 
-void func_80129A04(STCOM_EFFECT *arg0);
+void st1a_w48_1c_variant_2_close(STCOM_EFFECT *arg0);
 
 void st1a_blast_close(STCOM_EFFECT *arg0);
 
@@ -482,15 +482,15 @@ void st1a_event_43_script_step_33(STAGE_ROOM *wp);
 
 void st1a_event_44_script_step_5(STAGE_ROOM *wp);
 
-void func_80100C24(void);
+void st1a_room3_script_0(void);
 
-void func_80100C5C(void);
+void st1a_room5_script_0(void);
 
 void st1a_w48_1c_variant_1_1(STAGE_OBJ *wp);
 
 void st1a_spark_shot_end(STAGE_OBJ *wp);
 
-void func_8012788C(STAGE_OBJ *wp);
+void st1a_w50_37_init_variant_1(STAGE_OBJ *wp);
 
 extern STAGE_ROOM2_FUNC st1a_event_43_tbl[];
 void st1a_event_43_run(STAGE_ROOM *wp);
@@ -504,7 +504,7 @@ void st1a_event_45_run(STAGE_ROOM *wp);
 extern STAGE_ROOM2_FUNC st1a_event_46_tbl[];
 void st1a_event_46_run(STAGE_ROOM *wp);
 
-void func_80112494(STAGE_OBJ *wp);
+void st1a_em5b_scene_8(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st1a_spark_thrower_tbl[];
 void st1a_spark_thrower_move(STAGE_OBJ *wp);
@@ -530,8 +530,8 @@ void st1a_door_init(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st1a_door_main_tbl[];
 void st1a_door_main(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80133678[];
-void func_80127814(STAGE_OBJ *wp);
+extern STAGE_OBJ_FUNC st1a_w50_37_init_variant_tbl[];
+void st1a_w50_37_init(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st1a_w50_37_main_variant_tbl[];
 void st1a_w50_37_main(STAGE_OBJ *wp);
@@ -638,7 +638,7 @@ void st1a_w48_1c_variant_4_0(STAGE_OBJ *wp);
 extern uint8 D_80139734;
 void st1a_event_46_script_step_17(STAGE_ROOM *wp);
 
-void func_801279E8(STAGE_OBJ *wp);
+void st1a_w50_37_init_variant_3(STAGE_OBJ *wp);
 
 void st1a_w48_1c_variant_3_0(STAGE_FX *wp);
 

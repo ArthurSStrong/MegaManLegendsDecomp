@@ -929,7 +929,7 @@ void st0a_event_14_script_1_step_3(STAGE_ROOM *wp);
 void st0a_event_14_script_1_step_4(STAGE_ROOM *wp);
 void st0a_event_15_script_1_step_0(STAGE_OBJ *wp);
 void st0a_em00_02_variant_1(STAGE_OBJ *wp, STAGE_OBJ *arg1);
-void func_80103530(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2);
+void st0a_em00_02_variant_2_state_4(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
 void *Open_WORK_5A4(void);
