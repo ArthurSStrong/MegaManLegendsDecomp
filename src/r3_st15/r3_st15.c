@@ -823,7 +823,7 @@ void st15_em0a_pose_0(STAGE_WORK *wp)
     Obj_pos_set(wp, 0x100, 0, 0);
 }
 
-void func_80101B8C(void)
+void st15_obj_nop(void)
 {
 }
 

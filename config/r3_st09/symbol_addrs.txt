@@ -490,3 +490,7 @@ st09_room_script_0_tbl = 0x8011DCD8;
 st09_room0_script_0 = 0x80100670; // type:func
 st09_room_script_1_tbl = 0x8011DCFC;
 st09_room0_script_1 = 0x8010071C; // type:func
+st09_obj_nop = 0x80114A10; // type:func
+st09_obj_nop_171fc = 0x801171FC; // type:func
+st09_obj_nop_17204 = 0x80117204; // type:func
+st09_obj_nop_18db8 = 0x80118DB8; // type:func

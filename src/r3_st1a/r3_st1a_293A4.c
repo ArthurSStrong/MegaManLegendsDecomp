@@ -543,11 +543,11 @@ void st1a_blast_grow(ST1A_LAMP *wp)
     RotMatrixY(++wp->routine_3 << 7, &wp->matrix.m);
 }
 
-void func_8012A6C4(void)
+void st1a_obj_nop_2a6c4(void)
 {
 }
 
-void func_8012A6CC(void)
+void st1a_obj_nop_2a6cc(void)
 {
 }
 

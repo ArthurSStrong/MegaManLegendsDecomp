@@ -105,3 +105,4 @@ st15_room_script_11_tbl = 0x80102768;
 st15_room0_script_11 = 0x80100264; // type:func
 st15_room_script_0_tbl = 0x80102770;
 st15_script_nop = 0x801002B0; // type:func
+st15_obj_nop = 0x80101B8C; // type:func

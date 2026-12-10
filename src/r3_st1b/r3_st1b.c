@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st1b.h"
 
-void func_8010021C(void)
+void st1b_obj_nop(void)
 {
 }
 

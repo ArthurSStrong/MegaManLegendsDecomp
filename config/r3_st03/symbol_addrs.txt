@@ -547,3 +547,5 @@ st03_script_nop_12bc = 0x801012BC; // type:func
 st03_script_nop_48d8 = 0x801048D8; // type:func
 st03_script_nop_4cfc = 0x80104CFC; // type:func
 st03_room3_first_script = 0x801018F8; // type:func
+st03_obj_nop = 0x8011027C; // type:func
+st03_obj_nop_133ac = 0x801133AC; // type:func

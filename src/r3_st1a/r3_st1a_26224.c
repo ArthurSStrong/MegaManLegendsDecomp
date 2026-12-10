@@ -868,7 +868,7 @@ void st1a_w50_37_main_variant_3(STAGE_ROOM *wp)
     wp->child_48 = child->value_48.value;
 }
 
-void func_80127F14(void)
+void st1a_obj_nop_27f14(void)
 {
 }
 

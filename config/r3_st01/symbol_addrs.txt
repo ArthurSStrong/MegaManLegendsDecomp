@@ -37,3 +37,4 @@ st01_script_nop = 0x801002BC; // type:func
 st01_script_nop_2c4 = 0x801002C4; // type:func
 st01_script_nop_2cc = 0x801002CC; // type:func
 st01_script_nop_2d4 = 0x801002D4; // type:func
+st01_obj_nop = 0x801006A0; // type:func

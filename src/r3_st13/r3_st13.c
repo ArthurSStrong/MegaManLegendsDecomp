@@ -617,7 +617,7 @@ void st13_spark_thrower_walk(STAGE_OBJ *wp)
     }
 }
 
-void func_8010160C(void)
+void st13_obj_nop(void)
 {
 }
 

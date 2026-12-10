@@ -361,3 +361,7 @@ st0c_event_pl_pose_3 = 0x8010148C; // type:func
 st0c_script_nop = 0x80100FA4; // type:func
 st0c_script_nop_ff8 = 0x80100FF8; // type:func
 st0c_room1_first_script = 0x80101330; // type:func
+st0c_obj_nop = 0x8010B500; // type:func
+st0c_obj_nop_b54c = 0x8010B54C; // type:func
+st0c_obj_nop_b5bc = 0x8010B5BC; // type:func
+st0c_obj_nop_b608 = 0x8010B608; // type:func

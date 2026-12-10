@@ -1079,7 +1079,7 @@ void st02_em0a_04_pose_1_1(STAGE_OBJ *wp)
     }
 }
 
-void func_801021D0(void)
+void st02_obj_nop(void)
 {
 }
 
@@ -1102,7 +1102,7 @@ void st02_em0a_04_pose_2_1(STAGE_OBJ *wp)
     wp->position_fixed.v.z += -0xC977A;
 }
 
-void func_80102270(void)
+void st02_obj_nop_2270(void)
 {
 }
 
@@ -1134,7 +1134,7 @@ void st02_em0a_04_pose_3_1(STAGE_OBJ *wp)
     wp->rotation.y = (uint16)wp->rotation.y + 5;
 }
 
-void func_80102330(void)
+void st02_obj_nop_2330(void)
 {
 }
 
@@ -1173,7 +1173,7 @@ void st02_em0a_04_pose_4_2(STAGE_OBJ *wp)
     wp->value_4C.value += 0x111111;
 }
 
-void func_80102450(void)
+void st02_obj_nop_2450(void)
 {
 }
 
@@ -1239,7 +1239,7 @@ void st02_em0a_04_pose_5_2(STAGE_OBJ *wp)
     }
 }
 
-void func_801026E0(void)
+void st02_obj_nop_26e0(void)
 {
 }
 
@@ -1448,7 +1448,7 @@ void st02_w5a4_05_04_pose_0_3(STAGE_OBJ *wp)
     }
 }
 
-void func_80102F14(void)
+void st02_obj_nop_2f14(void)
 {
 }
 
@@ -1554,7 +1554,7 @@ void st02_w5a4_05_04_pose_9_2(STAGE_OBJ *wp)
     }
 }
 
-void func_80103274(void)
+void st02_obj_nop_3274(void)
 {
 }
 
@@ -1713,7 +1713,7 @@ void func_80103850(ST02_CHILD *wp)
     }
 }
 
-void func_8010388C(void)
+void st02_obj_nop_388c(void)
 {
 }
 
@@ -1744,7 +1744,7 @@ void st02_w5a4_06_04_pose_3_1(STAGE_OBJ *wp)
     }
 }
 
-void func_80103988(void)
+void st02_obj_nop_3988(void)
 {
 }
 
@@ -1771,7 +1771,7 @@ void st02_w5a4_06_04_pose_4_1(STAGE_OBJ *wp)
     }
 }
 
-void func_80103A74(void)
+void st02_obj_nop_3a74(void)
 {
 }
 
@@ -1839,7 +1839,7 @@ void st02_w5a4_06_04_pose_9_2(STAGE_OBJ *wp)
     }
 }
 
-void func_80103C98(void)
+void st02_obj_nop_3c98(void)
 {
 }
 

@@ -409,7 +409,7 @@ void st0a_w5a4_01_01_close(ST0A_EM *wp)
     Close_WORK_5A4(wp);
 }
 
-void func_8010CBB4(void)
+void st0a_obj_nop(void)
 {
 }
 

@@ -194,7 +194,7 @@ void st05_event_50_run(STAGE_ROOM *wp)
     }
 }
 
-void func_80106514(void)
+void st05_obj_nop(void)
 {
 }
 

@@ -356,7 +356,7 @@ void st05_shl22_close(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_80125C84(void)
+void st05_obj_nop_25c84(void)
 {
 }
 
@@ -457,7 +457,7 @@ void st05_shl22_demo_run(STAGE_OBJ *wp)
     st05_shl22_demo_tbl[wp->u_C.b.byte_C](wp);
 }
 
-void func_80126034(void)
+void st05_obj_nop_26034(void)
 {
 }
 
@@ -991,10 +991,10 @@ void func_80127224(ST05_GLOW_EV *wp)
     }
 }
 
-void func_801272A0(void)
+void st05_obj_nop_272a0(void)
 {
 }
 
-void func_801272A8(void)
+void st05_obj_nop_272a8(void)
 {
 }

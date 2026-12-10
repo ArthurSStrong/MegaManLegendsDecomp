@@ -708,7 +708,7 @@ void st18_em0a_init(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void func_80101A38(void)
+void st18_obj_nop(void)
 {
 }
 

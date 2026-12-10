@@ -677,7 +677,7 @@ void st19_twin_gun_wreck_spark(ST19_SPARKER *wp)
     }
 }
 
-void func_8010514C(void)
+void st19_obj_nop(void)
 {
 }
 
@@ -1674,7 +1674,7 @@ void st19_boss_wreck_spark(ST19_TURRET *wp)
     }
 }
 
-void func_801073C4(void)
+void st19_obj_nop_73c4(void)
 {
 }
 

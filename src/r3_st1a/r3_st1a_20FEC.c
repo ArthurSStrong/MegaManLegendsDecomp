@@ -1025,7 +1025,7 @@ void st1a_shl34_close(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_8012369C(void)
+void st1a_obj_nop_2369c(void)
 {
 }
 

@@ -52,7 +52,7 @@ void st08_shl2f_init(ST08_10C *wp)
     wp->routine_0++;
 }
 
-void func_8010A8E8(void)
+void st08_obj_nop(void)
 {
 }
 

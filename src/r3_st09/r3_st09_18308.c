@@ -294,7 +294,7 @@ void st09_crate_close(STAGE_OBJ *wp)
     Close_WORK_50(wp);
 }
 
-void func_80118DB8(void)
+void st09_obj_nop_18db8(void)
 {
 }
 

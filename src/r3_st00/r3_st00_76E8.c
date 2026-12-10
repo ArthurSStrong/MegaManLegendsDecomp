@@ -2702,7 +2702,7 @@ void st00_w5a4_05_01_pose_1_11(STAGE_OBJ *wp)
     }
 }
 
-void func_8010CDA0(void)
+void st00_obj_nop(void)
 {
 }
 
@@ -2821,7 +2821,7 @@ void st00_w5a4_05_01_pose_6_2(STAGE_OBJ *wp)
     wp->position_fixed.v.x += 0xFFFE4C42;
 }
 
-void func_8010D184(void)
+void st00_obj_nop_d184(void)
 {
 }
 
@@ -2846,7 +2846,7 @@ void st00_w5a4_05_01_pose_7_1(STAGE_OBJ *wp)
     }
 }
 
-void func_8010D254(void)
+void st00_obj_nop_d254(void)
 {
 }
 
@@ -2893,7 +2893,7 @@ void st00_w5a4_05_01_pose_9_2(STAGE_OBJ *wp)
     }
 }
 
-void func_8010D3A4(void)
+void st00_obj_nop_d3a4(void)
 {
 }
 
@@ -2936,7 +2936,7 @@ void st00_w5a4_05_01_pose_10_3(STAGE_OBJ *wp)
     }
 }
 
-void func_8010D4F4(void)
+void st00_obj_nop_d4f4(void)
 {
 }
 
@@ -3010,7 +3010,7 @@ void st00_w5a4_05_01_pose_12_4(STAGE_OBJ *wp)
     wp->routine_2++;
 }
 
-void func_8010D760(void)
+void st00_obj_nop_d760(void)
 {
 }
 
@@ -3184,7 +3184,7 @@ void st00_w5a4_05_02_pose_2_1(STAGE_OBJ *wp)
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
 }
 
-void func_8010DE60(void)
+void st00_obj_nop_de60(void)
 {
 }
 
@@ -3212,7 +3212,7 @@ void st00_w5a4_05_02_pose_3_1(STAGE_OBJ *wp)
     }
 }
 
-void func_8010DF54(void)
+void st00_obj_nop_df54(void)
 {
 }
 
@@ -3663,7 +3663,7 @@ void st00_w5a4_08_02_pose_2_1(STAGE_OBJ *wp)
     }
 }
 
-void func_8010EF74(void)
+void st00_obj_nop_ef74(void)
 {
 }
 

@@ -2251,7 +2251,7 @@ void st05_boss_watch(ST05_BOSS *wp)
     }
 }
 
-void func_8011B52C(void)
+void st05_obj_nop_1b52c(void)
 {
 }
 
@@ -2365,7 +2365,7 @@ void st05_boss_dash(ST05_BOSS *wp)
     }
 }
 
-void func_8011B8F0(void)
+void st05_obj_nop_1b8f0(void)
 {
 }
 

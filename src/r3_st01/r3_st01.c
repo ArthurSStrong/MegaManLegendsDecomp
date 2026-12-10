@@ -201,7 +201,7 @@ void st01_event_run(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801006A0(void)
+void st01_obj_nop(void)
 {
 }
 

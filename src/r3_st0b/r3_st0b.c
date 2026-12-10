@@ -1510,7 +1510,7 @@ void st0b_w5a4_09_09_pose_3(STAGE_OBJ *wp)
     }
 }
 
-void func_80103238(void)
+void st0b_obj_nop(void)
 {
 }
 
@@ -1797,7 +1797,7 @@ void st0b_w5a4_0b_05_pose_6(STAGE_OBJ *wp)
     }
 }
 
-void func_80103BC0(void)
+void st0b_obj_nop_3bc0(void)
 {
 }
 
@@ -3374,6 +3374,6 @@ void st0b_w5a4_0c_02_pose_2(STAGE_OBJ *wp, ST0B_GRID_OBJ **out)
     *(uint8 *)&(*out)->value_C = 7;
 }
 
-void func_80107298(void)
+void st0b_obj_nop_7298(void)
 {
 }

@@ -91,15 +91,15 @@ void st0e_shl1c_move(ST0E_10C *wp)
     wp->value_D4 = 0;
 }
 
-void func_80107C40(void)
+void st0e_obj_nop(void)
 {
 }
 
-void func_80107C48(void)
+void st0e_obj_nop_7c48(void)
 {
 }
 
-void func_80107C50(void)
+void st0e_obj_nop_7c50(void)
 {
 }
 
@@ -248,7 +248,7 @@ void st0e_shl1c_variant_3_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801080A4(void)
+void st0e_obj_nop_80a4(void)
 {
 }
 
@@ -406,7 +406,7 @@ void st0e_shl1c_variant_4_action_1(STAGE_OBJ *wp)
     }
 }
 
-void func_80108574(void)
+void st0e_obj_nop_8574(void)
 {
 }
 

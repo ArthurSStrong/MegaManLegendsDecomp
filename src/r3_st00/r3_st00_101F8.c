@@ -122,7 +122,7 @@ void st00_puncher_arm_close(STAGE_OBJ *wp)
     Close_SHL_WORK(wp);
 }
 
-void func_80110854(void)
+void st00_obj_nop_10854(void)
 {
 }
 

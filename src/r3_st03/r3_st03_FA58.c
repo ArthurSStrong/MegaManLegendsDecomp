@@ -243,7 +243,7 @@ void st03_shl0c_action_0(ST03_PROP *wp)
     }
 }
 
-void func_8011027C(void)
+void st03_obj_nop(void)
 {
 }
 

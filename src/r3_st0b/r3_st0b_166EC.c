@@ -1028,7 +1028,7 @@ void st0b_eve0c_main(STAGE_OBJ *wp)
     }
 }
 
-void func_801183FC(void)
+void st0b_obj_nop_183fc(void)
 {
 }
 
@@ -1042,7 +1042,7 @@ void st0b_w50_15_variant_0_1(STAGE_FX *wp)
     }
 }
 
-void func_80118448(void)
+void st0b_obj_nop_18448(void)
 {
 }
 
@@ -1061,7 +1061,7 @@ void st0b_w50_15_variant_0(STAGE_OBJ *wp)
     st0b_w50_15_variant_0_tbl[wp->routine_1](wp);
 }
 
-void func_801184B8(void)
+void st0b_obj_nop_184b8(void)
 {
 }
 
@@ -1075,7 +1075,7 @@ void st0b_w50_15_variant_1_1(STAGE_FX *wp)
     }
 }
 
-void func_80118504(void)
+void st0b_obj_nop_18504(void)
 {
 }
 

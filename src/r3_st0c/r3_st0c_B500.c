@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0c.h"
 
-void func_8010B500(void)
+void st0c_obj_nop(void)
 {
 }
 
@@ -14,7 +14,7 @@ void st0c_w50_15_variant_0_1(STAGE_FX *wp)
     }
 }
 
-void func_8010B54C(void)
+void st0c_obj_nop_b54c(void)
 {
 }
 
@@ -32,7 +32,7 @@ void st0c_w50_15_variant_0(STAGE_OBJ *wp)
     st0c_w50_15_variant_0_tbl[wp->routine_1](wp);
 }
 
-void func_8010B5BC(void)
+void st0c_obj_nop_b5bc(void)
 {
 }
 
@@ -45,7 +45,7 @@ void st0c_w50_15_variant_1_1(STAGE_FX *wp)
     }
 }
 
-void func_8010B608(void)
+void st0c_obj_nop_b608(void)
 {
 }
 

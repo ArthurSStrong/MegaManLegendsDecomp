@@ -86,3 +86,4 @@ st18_room0_script_0 = 0x8010023C; // type:func
 st18_room_script_1_tbl = 0x801020DC;
 st18_script_nop = 0x80100288; // type:func
 st18_script_nop_290 = 0x80100290; // type:func
+st18_obj_nop = 0x80101A38; // type:func

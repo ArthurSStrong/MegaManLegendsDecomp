@@ -442,3 +442,4 @@ st0a_script_nop_6dc = 0x801006DC; // type:func
 st0a_script_nop_6e4 = 0x801006E4; // type:func
 st0a_script_nop_ee0 = 0x80100EE0; // type:func
 st0a_script_nop_ee8 = 0x80100EE8; // type:func
+st0a_obj_nop = 0x8010CBB4; // type:func

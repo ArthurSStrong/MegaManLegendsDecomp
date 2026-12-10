@@ -406,7 +406,7 @@ void st00_w50_03_variant_0(STAGE_OBJ *wp)
     st00_w50_03_variant_0_tbl[wp->routine_1](wp);
 }
 
-void func_8011304C(void)
+void st00_obj_nop_1304c(void)
 {
 }
 
@@ -512,7 +512,7 @@ void st00_w50_03_variant_2_2_1(ST00_LOWER *wp)
     wp->pos_38.y = y >> 16;
 }
 
-void func_8011334C(void)
+void st00_obj_nop_1334c(void)
 {
 }
 
@@ -561,7 +561,7 @@ void st00_w50_03_variant_2_3_2(STAGE_MATRIX_OBJ *wp)
     }
 }
 
-void func_801134A0(void)
+void st00_obj_nop_134a0(void)
 {
 }
 
@@ -575,7 +575,7 @@ void st00_w50_03_variant_2(STAGE_OBJ *wp)
     st00_w50_03_variant_2_tbl[wp->routine_1](wp);
 }
 
-void func_80113520(void)
+void st00_obj_nop_13520(void)
 {
 }
 
@@ -604,7 +604,7 @@ void st00_w50_03_variant_5(STAGE_OBJ *wp)
     st00_w50_03_variant_5_tbl[wp->routine_1](wp);
 }
 
-void func_801135DC(void)
+void st00_obj_nop_135dc(void)
 {
 }
 
@@ -655,7 +655,7 @@ void st00_w50_03_variant_3_1_3(STAGE_MATRIX_OBJ *wp)
     }
 }
 
-void func_80113724(void)
+void st00_obj_nop_13724(void)
 {
 }
 
@@ -680,7 +680,7 @@ void st00_w50_03_variant_8(STAGE_MATRIX_OBJ *wp)
     }
 }
 
-void func_801137FC(void)
+void st00_obj_nop_137fc(void)
 {
 }
 
@@ -754,7 +754,7 @@ void st00_w50_03_variant_4_1_4(STAGE_FX *wp)
     wp->value_3C.words.fraction += 0x20;
 }
 
-void func_80113B70(void)
+void st00_obj_nop_13b70(void)
 {
 }
 
@@ -868,7 +868,7 @@ void func_80113E10(STAGE_MATRIX_OBJ *wp)
     }
 }
 
-void func_80113E9C(void)
+void st00_obj_nop_13e9c(void)
 {
 }
 
@@ -946,7 +946,7 @@ void st00_crate_close(STAGE_50 *wp)
     Close_WORK_50(wp);
 }
 
-void func_80114168(void)
+void st00_obj_nop_14168(void)
 {
 }
 
@@ -1826,7 +1826,7 @@ void st00_w50_07_state_7(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-void func_80115E48(void)
+void st00_obj_nop_15e48(void)
 {
 }
 
@@ -2357,7 +2357,7 @@ void st00_w48_02_variant_1(STAGE_FX *wp)
     }
 }
 
-void func_801171C4(void)
+void st00_obj_nop_171c4(void)
 {
 }
 
@@ -2458,11 +2458,11 @@ void st00_w48_03_variant_0(STAGE_FX *wp)
     wp->routine_1++;
 }
 
-void func_801174BC(void)
+void st00_obj_nop_174bc(void)
 {
 }
 
-void func_801174C4(void)
+void st00_obj_nop_174c4(void)
 {
 }
 

@@ -54,11 +54,11 @@ void func_80117180(ST09_EVENT *wp)
     }
 }
 
-void func_801171FC(void)
+void st09_obj_nop_171fc(void)
 {
 }
 
-void func_80117204(void)
+void st09_obj_nop_17204(void)
 {
 }
 

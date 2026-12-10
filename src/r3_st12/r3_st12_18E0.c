@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st12.h"
 
-void func_801018E0(void)
+void st12_obj_nop(void)
 {
 }
 
@@ -51,7 +51,7 @@ void st12_w50_20_action_1(ST12_OBJ50 *wp)
     }
 }
 
-void func_801019E4(void)
+void st12_obj_nop_19e4(void)
 {
 }
 

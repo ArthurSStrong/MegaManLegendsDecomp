@@ -514,15 +514,15 @@ void st19_w5a4_0b_42_action_4(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_80115310(void)
+void st19_obj_nop_15310(void)
 {
 }
 
-void func_80115318(void)
+void st19_obj_nop_15318(void)
 {
 }
 
-void func_80115320(void)
+void st19_obj_nop_15320(void)
 {
 }
 
@@ -558,7 +558,7 @@ void st19_w5a4_0b_42_action_8(STAGE_OBJ *wp)
     EM_Char_Move(wp);
 }
 
-void func_801153D4(void)
+void st19_obj_nop_153d4(void)
 {
 }
 

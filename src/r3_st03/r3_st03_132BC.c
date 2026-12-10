@@ -22,6 +22,6 @@ void st03_w50_38_init(ST03_MODEL *wp)
     wp->routine_0++;
 }
 
-void func_801133AC(void)
+void st03_obj_nop_133ac(void)
 {
 }

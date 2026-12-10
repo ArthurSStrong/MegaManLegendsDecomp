@@ -1608,7 +1608,7 @@ void st1a_em5d_pose_6(ST1A_WATCHER *wp, STAGE_SCENE_WORK *scene, ST1A_EYES *face
     }
 }
 
-void func_801130A0(void)
+void st1a_obj_nop(void)
 {
 }
 
@@ -3786,7 +3786,7 @@ void st1a_spark_thrower_walk(STAGE_OBJ *wp)
     }
 }
 
-void func_801171E0(void)
+void st1a_obj_nop_171e0(void)
 {
 }
 
@@ -4828,7 +4828,7 @@ void st1a_w5a4_13_01_main(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face
     }
 }
 
-void func_801190BC(void)
+void st1a_obj_nop_190bc(void)
 {
 }
 
