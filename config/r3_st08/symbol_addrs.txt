@@ -475,3 +475,4 @@ st08_event_51_play = 0x80101604; // type:func
 st08_event_51_prize_set = 0x80101858; // type:func
 st08_pl_pos_set_100c0 = 0x801100C0; // type:func
 st08_script_nop = 0x80102320; // type:func
+st08_room2_first_script = 0x80101404; // type:func

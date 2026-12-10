@@ -702,7 +702,7 @@ sint32 st03_room8_first_script(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_801018F8(void)
+sint32 st03_room3_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;

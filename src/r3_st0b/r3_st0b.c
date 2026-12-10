@@ -1175,7 +1175,7 @@ void st0b_event_26_script_0_step_0(void)
     Sce_script_next();
 }
 
-void func_80102704(STAGE_ROOM *wp)
+void st0b_event_26_script_0_step_1(STAGE_ROOM *wp)
 {
     STCOM_FIXED_VECTOR fixed;
     STCOM_SVECTOR move;

@@ -962,7 +962,7 @@ void st05_event_06_script_1_step_13(STAGE_ROOM *wp)
     }
 }
 
-void func_80102588(STAGE_ROOM *wp)
+void st05_event_06_script_1_step_14(STAGE_ROOM *wp)
 {
     STAGE_PL_VIEW *pl;
     STAGE_OBJ *child;

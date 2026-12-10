@@ -170,7 +170,7 @@ void st04_event_09_run(STAGE_ROOM *wp);
 
 void st04_eve15_init(STAGE_OBJ *wp);
 
-sint32 func_80101B24(void);
+sint32 st04_room1_first_script(void);
 
 void st04_room2_script_1(STAGE_ROOM *wp);
 

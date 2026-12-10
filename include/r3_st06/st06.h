@@ -349,9 +349,9 @@ typedef void (*ST06_FX_FUNC)(ST06_FX *wp);
 
 void st06_em2e_state_1(STAGE_OBJ *wp);
 
-void func_80100D78(STAGE_ROOM *wp);
+void st06_room1_script_2(STAGE_ROOM *wp);
 
-sint32 func_801010C4(void);
+sint32 st06_room2_first_script(void);
 
 void st06_event_0f_script_1_step_0(void);
 
@@ -808,7 +808,7 @@ void st06_w5a4_0d_01_move(ST06_OBJ *wp);
 void st06_event_59_script_step_0(ST06_OBJ *wp);
 
 void func_801010E4(ST06_SPAWN *rec);
-void func_80100928(ST06_OBJ *wp);
+void st06_room1_script_0(ST06_OBJ *wp);
 
 void st06_event_10_step_2(ST06_OBJ *wp);
 

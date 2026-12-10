@@ -938,3 +938,5 @@ st05_script_nop_3558 = 0x80103558; // type:func
 st05_script_nop_3734 = 0x80103734; // type:func
 st05_script_nop_373c = 0x8010373C; // type:func
 st05_script_nop_729c = 0x8010729C; // type:func
+st05_event_06_script_1_step_14 = 0x80102588; // type:func
+st05_room1_first_script = 0x80107CC8; // type:func

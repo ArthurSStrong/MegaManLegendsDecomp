@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st10.h"
 
-void func_80100A28(STAGE_ROOM *wp)
+void st10_room4_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -49,13 +49,13 @@ sint32 st10_room1_first_script(void)
     return 0;
 }
 
-sint32 func_80100B94(void)
+sint32 st10_room2_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;
 }
 
-sint32 func_80100BB4(void)
+sint32 st10_room4_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;

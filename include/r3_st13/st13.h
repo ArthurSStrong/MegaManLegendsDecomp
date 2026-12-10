@@ -610,10 +610,10 @@ extern void *D_80164008[];
 // ROCK_NEO's records per kind (a byte at +0xA is ORed into the hit flags).
 
 void st13_room_script(void);
-void func_801007D0(void);
+void st13_room3_script_0(void);
 void Sce_slot_open_list(uint8 *);
 void st13_room_list_open(STAGE_ROOM *wp);
-sint32 func_80100968(void);
+sint32 st13_room0_first_script(void);
 void st13_spark_thrower_move(STAGE_OBJ *wp);
 void st13_spark_thrower_sleep_wait(ST13_VIEW *wp);
 void st13_spark_thrower_sleep(STAGE_OBJ *wp);

@@ -158,3 +158,4 @@ st1e_event_script_step_20 = 0x80100E60; // type:func
 st1e_event_script_step_21 = 0x80100ED4; // type:func
 st1e_room_script_11_tbl = 0x801043D4;
 st1e_room_script_0_tbl = 0x801043F0;
+st1e_room0_script_11 = 0x801002F0; // type:func

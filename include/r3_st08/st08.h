@@ -86,7 +86,7 @@ void st08_event_57_run(STAGE_ROOM *wp);
 void st08_w50_1f_move(STAGE_FX *wp);
 void st08_w50_33_move(STAGE_WORK *wp);
 
-sint32 func_80101404(void);
+sint32 st08_room2_first_script(void);
 
 void st08_room1_script_1(STAGE_ROOM *wp);
 

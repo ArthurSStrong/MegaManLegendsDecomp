@@ -118,7 +118,7 @@ void st09_room0_script_0(STAGE_ROOM *wp)
     }
 }
 
-void func_8010071C(void)
+void st09_room0_script_1(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {

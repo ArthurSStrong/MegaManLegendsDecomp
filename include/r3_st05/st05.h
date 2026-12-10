@@ -399,7 +399,7 @@ void st05_event_task_stop(uint8 index);
 
 void func_80103744(STAGE_ROOM *wp);
 
-sint32 func_80107CC8(STAGE_ROOM *wp);
+sint32 st05_room1_first_script(STAGE_ROOM *wp);
 
 void st05_w50_0e_main(STAGE_OBJ *wp);
 

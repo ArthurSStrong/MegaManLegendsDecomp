@@ -503,7 +503,7 @@ void st1b_room_list_open_1120(STAGE_ROOM *wp);
 void st1b_room_list_open_116c(STAGE_ROOM *wp);
 void st1b_room_list_open_11b8(STAGE_ROOM *wp);
 void st1b_room_list_open_1204(STAGE_ROOM *wp);
-sint32 func_8010155C(void);
+sint32 st1b_room3_first_script(void);
 void st1b_event_init(STAGE_ROOM_WORK *wp);
 void st1b_w5a4_06_01_idle_1(STAGE_OBJ *wp);
 void st1b_event_49_script_step_4(STAGE_ROOM *wp);

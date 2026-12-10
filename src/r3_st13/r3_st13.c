@@ -138,7 +138,7 @@ void st13_room2_script_0(STAGE_ROOM *wp)
     }
 }
 
-void func_801007D0(void)
+void st13_room3_script_0(void)
 {
     if (Sce_flag_test(0x7B0) != 0)
     {
@@ -197,7 +197,7 @@ sint32 st13_room13_first_script(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_80100968(void)
+sint32 st13_room0_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;

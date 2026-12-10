@@ -759,7 +759,7 @@ void st03_room_objs_open_23_15b0(STAGE_ROOM *wp);
 void st03_room_objs_open_24_15f4(STAGE_ROOM *wp);
 void st03_room_objs_open_23_167c(STAGE_ROOM *wp);
 void st03_room_objs_open_24_16c0(STAGE_ROOM *wp);
-sint32 func_801018F8(void);
+sint32 st03_room3_first_script(void);
 void st03_event_08_run(STAGE_ROOM *wp);
 void st03_shl15_close(STAGE_OBJ *wp);
 void st03_event_1c_run(STAGE_ROOM *wp);

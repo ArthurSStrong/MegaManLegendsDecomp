@@ -351,3 +351,4 @@ st04_room0_first_script = 0x80101AC4; // type:func
 st04_room0_slots = 0x8010C9DC;
 st04_room_script_12_tbl = 0x8010AED4;
 st04_room2_script_1 = 0x80100AE0; // type:func
+st04_room1_first_script = 0x80101B24; // type:func

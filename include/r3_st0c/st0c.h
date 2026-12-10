@@ -470,7 +470,7 @@ void st0c_room_script(void);
 void Sce_slot_open_list(uint8 *);
 void st0c_room_list_open_f58(STAGE_ROOM *wp);
 void st0c_room_list_open_fac(STAGE_ROOM *wp);
-sint32 func_80101330(void);
+sint32 st0c_room1_first_script(void);
 void st0c_entry_set(uint8 arg0);
 void st0c_event_pl_pose_0(ST0C_OBJ *wp);
 void st0c_event_pl_pose_1(ST0C_OBJ *wp);

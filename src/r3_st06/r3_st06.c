@@ -127,7 +127,7 @@ void st06_room0_script_0(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100928(ST06_OBJ *wp)
+void st06_room1_script_0(ST06_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -293,7 +293,7 @@ void st06_room0_script(STAGE_ROOM *wp)
     }
 }
 
-void func_80100D78(STAGE_ROOM *wp)
+void st06_room1_script_2(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -406,7 +406,7 @@ sint32 st06_room0_first_script(STAGE_ROOM_WORK *wp)
     return 0;
 }
 
-sint32 func_80101084(void)
+sint32 st06_room1_first_script(void)
 {
     if (STAGE_GAME_VALUE_52 >= 2)
     {
@@ -416,7 +416,7 @@ sint32 func_80101084(void)
     return 0;
 }
 
-sint32 func_801010C4(void)
+sint32 st06_room2_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;

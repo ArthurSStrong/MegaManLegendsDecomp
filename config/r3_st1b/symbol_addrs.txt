@@ -458,3 +458,4 @@ st1b_script_nop_cf4 = 0x80100CF4; // type:func
 st1b_script_nop_d68 = 0x80100D68; // type:func
 st1b_script_nop_e5c = 0x80100E5C; // type:func
 st1b_script_nop_f34 = 0x80100F34; // type:func
+st1b_room3_first_script = 0x8010155C; // type:func

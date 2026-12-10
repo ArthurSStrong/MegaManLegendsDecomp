@@ -67,7 +67,7 @@ extern STAGE_SLOT_FUNC st0f_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st0f_w50_kind_tbl[];
 void st0f_slot_tbl_set(void);
 
-sint32 func_80100F54(void);
+sint32 st0f_room2_first_script(void);
 
 extern uint8 D_80105848[];
 extern uint8 D_80105850[];

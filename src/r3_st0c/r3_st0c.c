@@ -525,7 +525,7 @@ sint32 st0c_room0_first_script(void)
     return 0;
 }
 
-sint32 func_80101330(void)
+sint32 st0c_room1_first_script(void)
 {
     Sce_flag_on(0x1FF);
     return 0;

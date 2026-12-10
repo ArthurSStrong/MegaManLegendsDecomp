@@ -192,3 +192,4 @@ st0f_script_nop_52c = 0x8010052C; // type:func
 st0f_script_nop_630 = 0x80100630; // type:func
 st0f_script_nop_734 = 0x80100734; // type:func
 st0f_script_nop_838 = 0x80100838; // type:func
+st0f_room2_first_script = 0x80100F54; // type:func

@@ -988,7 +988,7 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
     return 0;
 }
 
-sint32 func_80107CC8(STAGE_ROOM *wp)
+sint32 st05_room1_first_script(STAGE_ROOM *wp)
 {
     wp->routine_4 = 0;
     Sce_flag_on(0x1FF);

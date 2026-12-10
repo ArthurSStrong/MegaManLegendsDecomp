@@ -866,3 +866,7 @@ st06_script_nop_52e8 = 0x801052E8; // type:func
 st06_script_nop_67bc = 0x801067BC; // type:func
 st06_script_nop_67c4 = 0x801067C4; // type:func
 st06_script_nop_7f1c = 0x80107F1C; // type:func
+st06_room1_script_0 = 0x80100928; // type:func
+st06_room1_script_2 = 0x80100D78; // type:func
+st06_room1_first_script = 0x80101084; // type:func
+st06_room2_first_script = 0x801010C4; // type:func

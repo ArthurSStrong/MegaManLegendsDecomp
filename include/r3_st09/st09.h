@@ -660,7 +660,7 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
 
-void func_8010071C(void);
+void st09_room0_script_1(void);
 void st09_event_17_run(STAGE_ROOM *wp);
 void st09_stcom36_script_run(void);
 void st09_puncher_arm_close(STAGE_OBJ *wp);

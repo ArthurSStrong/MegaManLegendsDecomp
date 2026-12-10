@@ -52,7 +52,7 @@ void st1e_room_script(void)
     st1e_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_801002F0(STAGE_ROOM *wp)
+void st1e_room0_script_11(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
