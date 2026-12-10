@@ -306,7 +306,7 @@ extern ST08_PAD_MASK D_800C0C26_S __asm__("D_800C0C26");
 // The shared input mask as an array, so its address stays in a base register (func_80101604).
 extern uint16 D_800C0C2A_A[] __asm__("D_800C0C2A");
 
-extern uint8 D_80113238[];
+extern uint8 st08_event_55_slots[];
 extern uint8 st08_event_55_camera[];
 void Draw_dist_far(void);
 

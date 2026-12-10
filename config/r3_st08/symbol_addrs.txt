@@ -456,3 +456,4 @@ st08_room0_script_10 = 0x8010116C; // type:func
 st08_room0_first_script = 0x80101228; // type:func
 st08_room1_first_script = 0x80101280; // type:func
 st08_room5_first_script = 0x80101360; // type:func
+st08_event_55_slots = 0x80113238;

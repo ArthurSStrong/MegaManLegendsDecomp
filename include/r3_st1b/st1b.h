@@ -427,7 +427,7 @@ extern uint8 D_8010DA8C[];
 extern uint8 D_8010DB08[];
 extern uint8 D_8010DB0C[];
 extern uint8 st1b_event_49_camera[];
-extern STAGE_SCRIPT_ENTRY D_8010DEB0[];
+extern STAGE_SCRIPT_ENTRY st1b_event_49_slots[];
 extern uint8 D_8010DF28[];
 extern ST1B_BASE_FUNC st1b_em0a_08_tbl[];
 extern uint8 D_8010E724[][0x20];

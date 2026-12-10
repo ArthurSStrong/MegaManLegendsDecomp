@@ -72,7 +72,7 @@ void st17_event_36_script_1_step_6(STAGE_ROOM *wp)
     switch (wp->routine_6)
     {
         case 0:
-            Sce_slot_open(D_80122038);
+            Sce_slot_open(st17_event_36_slots_3);
             wp->routine_6++;
             break;
         case 1:
@@ -95,7 +95,7 @@ void st17_event_36_script_1_step_7(STAGE_ROOM *wp)
     {
         child = wp->child_28;
         child->flags_0 &= 0xFD;
-        Sce_slot_open(D_8012204C);
+        Sce_slot_open(st17_event_36_slots_4);
         func_80119838(Room_entry, 0);
     }
 }
@@ -279,7 +279,7 @@ void st17_event_37_script_1_step_1(STAGE_ROOM *wp)
             st17_entry_set(0);
             wp->child_24->flags_0 &= ~2;
             wp->child_24->routine_0++;
-            Sce_slot_open(D_801226F0);
+            Sce_slot_open(st17_event_37_slots_1);
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
@@ -301,7 +301,7 @@ void st17_event_37_script_1_step_2(STAGE_ROOM *wp)
     {
         case 0:
             Close_WORK_5A4(wp->child_28);
-            Sce_slot_open(D_80122704);
+            Sce_slot_open(st17_event_37_slots_2);
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
@@ -320,7 +320,7 @@ void st17_event_37_script_1_step_3(STAGE_ROOM *wp)
     {
         case 0:
             Close_WORK_5A4(wp->child_2C);
-            Sce_slot_open(D_80122718);
+            Sce_slot_open(st17_event_37_slots_3);
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
@@ -368,8 +368,8 @@ void st17_event_37_script_1_step_4(STAGE_ROOM *wp)
             }
             else
             {
-                Sce_slot_open(&D_80122740[0]);
-                Sce_slot_open(&D_80122740[1]);
+                Sce_slot_open(&st17_event_37_slots_4[0]);
+                Sce_slot_open(&st17_event_37_slots_4[1]);
                 Fade_start(7);
                 wp->routine_6 = 0;
                 Sce_script_next();
@@ -486,7 +486,7 @@ void st17_event_37_step_0(STAGE_ROOM *wp)
             D_800BC7F0  = st17_event_37_camera_0;
             wp->tbl_A4  = st17_event_37_script_0;
             wp->timer_C = 0;
-            Sce_slot_open(D_801226DC);
+            Sce_slot_open(st17_event_37_slots_0);
             wp->routine_5++;
             break;
         case 1:

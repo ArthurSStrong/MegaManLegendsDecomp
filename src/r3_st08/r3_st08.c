@@ -932,7 +932,7 @@ void st08_event_55_step_0(STAGE_ROOM *wp)
     switch (wp->routine_5)
     {
         case 0:
-            slot = Sce_slot_open(D_80113238);
+            slot = Sce_slot_open(st08_event_55_slots);
             slot->flags_6 &= ~0x20;
             Sce_camera_start(0, 0, 0);
             D_800BC7F0 = st08_event_55_camera;

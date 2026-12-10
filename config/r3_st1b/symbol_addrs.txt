@@ -435,3 +435,4 @@ st1b_room1_first_script = 0x80101340; // type:func
 st1b_room2_first_script = 0x801013A0; // type:func
 st1b_room7_first_script = 0x80101400; // type:func
 st1b_room8_first_script = 0x801014E4; // type:func
+st1b_event_49_slots = 0x8010DEB0;

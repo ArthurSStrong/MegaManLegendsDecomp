@@ -196,8 +196,8 @@ void st14_event_25_step_0(STAGE_ROOM *wp)
                 *(uint32 *)&wp->timer_C = 0;
                 D_800BC7F0              = st14_event_25_camera_0;
                 wp->tbl_A4              = st14_event_25_script_0;
-                Sce_slot_open(&D_80115094[0]);
-                Sce_slot_open(&D_80115094[1]);
+                Sce_slot_open(&st14_event_25_slots[0]);
+                Sce_slot_open(&st14_event_25_slots[1]);
                 Sce_camera_script_exec();
                 Sce_script_update();
                 wp->routine_5++;
@@ -389,7 +389,7 @@ void st14_event_28_step_0(STAGE_ROOM *wp)
                 *(uint32 *)&wp->timer_C = 0;
                 D_800BC7F0              = st14_event_28_camera_0;
                 wp->tbl_A4              = st14_event_28_script_0;
-                Sce_slot_open(D_80115250);
+                Sce_slot_open(st14_event_28_slots);
                 Sce_camera_script_exec();
                 Sce_script_update();
                 wp->routine_5++;

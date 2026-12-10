@@ -239,7 +239,7 @@ typedef struct
 } ST07_MODEL_INIT;
 
 extern ST07_MODEL_INIT D_80106124[];
-extern STAGE_SCRIPT_ENTRY D_80105B8C;
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots;
 extern uint8 st07_event_0a_camera_0[];
 extern uint8 st07_event_0a_camera_1[];
 extern STAGE_ROOM2_FUNC st07_event_0a_script_0[];

@@ -785,7 +785,7 @@ void st1b_event_49_step_4(STAGE_ROOM *wp)
     Sce_script_set(D_8010DF28, st1b_event_49_camera);
     for (i = 0; i < 6; i++)
     {
-        Sce_slot_open(&D_8010DEB0[i]);
+        Sce_slot_open(&st1b_event_49_slots[i]);
     }
     if (ST1B_GAME_COUNT_18 != 0xFFFF)
     {

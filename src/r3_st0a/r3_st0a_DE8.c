@@ -180,7 +180,7 @@ void st0a_event_15_step_0(STAGE_ROOM *wp)
             else
             {
                 wp->reserved09[2] = 0;
-                Sce_slot_open(D_801154CC);
+                Sce_slot_open(st0a_event_15_slots);
                 Fade_start(7);
                 Cd_xa_play_id(0x20000009);
                 wp->routine_5 = 0;

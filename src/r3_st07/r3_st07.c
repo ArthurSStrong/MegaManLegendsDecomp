@@ -91,7 +91,7 @@ void st07_event_0a_step_0(STAGE_ROOM *wp)
             wp->reserved09[1] = 0x80;
             wp->reserved09[2] = 0;
             wp->timer_C       = 0;
-            Sce_slot_open(&D_80105B8C);
+            Sce_slot_open(&st07_event_0a_slots);
             for (i = 0; i < 8; i++)
             {
                 Map_layer_tbl[i].flags_0  = D_80106124[i].flags_0;

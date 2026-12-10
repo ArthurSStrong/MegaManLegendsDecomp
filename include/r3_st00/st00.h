@@ -730,14 +730,14 @@ extern void *st00_room_exit_tbl[];       // exit list by room
 extern uint8 st00_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 D_8011AD1C[][8];    // by D_8011ADE4[room]
 extern sint32 D_8011ADE4[];
-extern STAGE_SCRIPT_ENTRY D_8011AE0C[];
+extern STAGE_SCRIPT_ENTRY st00_event_01_slots[];
 extern uint8 st00_event_01_camera[];
 extern STAGE_ROOM2_FUNC st00_event_01_script[];
 extern uint8 D_8011B377[];
-extern STAGE_SCRIPT_ENTRY D_8011B388[];
+extern STAGE_SCRIPT_ENTRY st00_event_02_slots[];
 extern uint8 st00_event_02_camera[];
 extern STAGE_ROOM2_FUNC st00_event_02_script[];
-extern STAGE_SCRIPT_ENTRY D_8011BB14[];
+extern STAGE_SCRIPT_ENTRY st00_event_03_slots[];
 extern uint8 st00_event_03_camera[];
 extern STAGE_ROOM2_FUNC st00_event_03_script[];
 extern uint8 st00_pouncer_box[];

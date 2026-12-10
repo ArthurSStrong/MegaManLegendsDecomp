@@ -64,12 +64,12 @@ typedef struct
 #define ST17_MODEL_TBL ((ST17_MODEL *)0x800BBA90)
 
 extern uint8 Room_entry[]; // ROCK_NEO's room-entry request (ROOM_ENTRY)
-extern STAGE_SCRIPT_ENTRY D_8012123C[];
-extern STAGE_SCRIPT_ENTRY D_80121250[];
-extern STAGE_SCRIPT_ENTRY D_80121278[];
-extern STAGE_SCRIPT_ENTRY D_801212DC[];
-extern STAGE_SCRIPT_ENTRY D_80121A94[];
-extern STAGE_SCRIPT_ENTRY D_8012204C[];
+extern STAGE_SCRIPT_ENTRY st17_event_34_slots_0[];
+extern STAGE_SCRIPT_ENTRY st17_event_34_slots_1[];
+extern STAGE_SCRIPT_ENTRY st17_event_34_slots_2[];
+extern STAGE_SCRIPT_ENTRY st17_event_34_slots_3[];
+extern STAGE_SCRIPT_ENTRY st17_event_35_slots_2[];
+extern STAGE_SCRIPT_ENTRY st17_event_36_slots_4[];
 extern STAGE_SCRIPT_ENTRY D_80121AA8[];
 extern STAGE_SCRIPT_ENTRY D_80122060[];
 extern STAGE_SCRIPT_ENTRY D_80122074[];
@@ -620,9 +620,9 @@ void Ride_carry(STAGE_OBJ *target, STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st17_w5a4_12_03_pose_tbl[];
 extern STAGE_OBJ *D_80122B48;
 void st17_eve0a_cast_open(STAGE_OBJ *wp);
-extern STAGE_SCRIPT_ENTRY D_80121A6C[];
-extern STAGE_SCRIPT_ENTRY D_80122010[];
-extern STAGE_SCRIPT_ENTRY D_80122038[];
+extern STAGE_SCRIPT_ENTRY st17_event_35_slots_1[];
+extern STAGE_SCRIPT_ENTRY st17_event_36_slots_2[];
+extern STAGE_SCRIPT_ENTRY st17_event_36_slots_3[];
 void st17_em32_03_muzzle_draw(STAGE_XYZ *pos);
 // Smoke kept at a work slot's +0x88 (st17_smoke_move): up to 6 rows of 8 puffs, each row rising
 // from one origin point.
@@ -671,10 +671,10 @@ typedef struct
 extern ST17_SPIRAL st17_homing_shot_spark_tbl[24];
 STCOM_SVECTOR st17_homing_shot_aim(ST17_10C *wp);
 void st17_homing_shot_burst_draw(ST17_10C *wp);
-extern STAGE_SCRIPT_ENTRY D_80122704[];
+extern STAGE_SCRIPT_ENTRY st17_event_37_slots_2[];
 extern STCOM_SVECTOR D_80122A1C[];
 void func_80119A78(void);
-extern STAGE_SCRIPT_ENTRY D_80122718[];
+extern STAGE_SCRIPT_ENTRY st17_event_37_slots_3[];
 extern STCOM_SVECTOR D_80122A2C[];
 extern STCOM_SVECTOR D_801219C8[];
 extern uint16 D_8011AF58[];
@@ -1352,26 +1352,26 @@ extern uint8 st17_event_37_camera_1[];
 extern STAGE_ROOM2_FUNC st17_event_37_script_1[];
 extern sint32 D_80122B98;
 void Sce_script_timer_clear(void);
-extern STAGE_SCRIPT_ENTRY D_801212F0[];
+extern STAGE_SCRIPT_ENTRY st17_event_34_slots_4[];
 extern sint16 D_80121978[]; // shake offsets
 extern sint32 D_800BC7D4;   // the screen shake
-extern STAGE_SCRIPT_ENTRY D_801226DC[];
+extern STAGE_SCRIPT_ENTRY st17_event_37_slots_0[];
 extern uint8 st17_event_37_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_37_script_0[];
 extern uint8 D_80122B9C;
-extern STAGE_SCRIPT_ENTRY D_801226F0[];
+extern STAGE_SCRIPT_ENTRY st17_event_37_slots_1[];
 extern STCOM_SVECTOR D_80122A04[];
-extern STAGE_SCRIPT_ENTRY D_80122740[];
+extern STAGE_SCRIPT_ENTRY st17_event_37_slots_4[];
 void Sce_script_next(void);
 extern uint8 st17_event_36_camera_1[];
 extern STAGE_ROOM2_FUNC st17_event_36_script_1[];
 void Draw_dist_far(void);
 void Sce_no_advance(void);
-extern STAGE_SCRIPT_ENTRY D_80121FE8[];
-extern STAGE_SCRIPT_ENTRY D_80121FFC[];
+extern STAGE_SCRIPT_ENTRY st17_event_36_slots_0[];
+extern STAGE_SCRIPT_ENTRY st17_event_36_slots_1[];
 extern uint8 st17_event_36_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_36_script_0[];
-extern STAGE_SCRIPT_ENTRY D_80121A44[];
+extern STAGE_SCRIPT_ENTRY st17_event_35_slots_0[];
 extern uint8 st17_event_35_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_35_script_0[];
 extern uint8 st17_event_35_camera_1[];

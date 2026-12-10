@@ -576,7 +576,7 @@ extern uint8 D_801171C0[];
 extern STAGE_FX_FUNC D_801184A0[];
 extern STAGE_FX_FUNC D_801184A8[];
 
-extern uint8 D_80118530[];
+extern uint8 st19_event_41_slots_1[];
 void Close_WORK_5A4(void *wp);
 
 // ROCK_NEO scalar declared as an array: GCC then keeps later struct loads after the stores.
@@ -587,7 +587,7 @@ STAGE_OBJ *Open_EM_WORK(void);
 void func_80111DE4(sint32 variant);
 extern STAGE_FX *D_8011F4A8[];
 
-extern uint8 D_8011851C[];
+extern uint8 st19_event_41_slots_0[];
 
 void Sce_slot_close(sint32 flag);
 
@@ -1550,7 +1550,7 @@ typedef struct
 
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 
-extern STAGE_SCRIPT_ENTRY D_80118544[];
+extern STAGE_SCRIPT_ENTRY st19_event_41_slots_2[];
 extern uint8 D_8011856C[];
 extern STAGE_ROOM2_FUNC st19_event_41_script_0[];
 extern uint8 st19_event_41_camera[];

@@ -673,7 +673,7 @@ extern uint8 D_80116754[];
 extern STAGE_ROOM2_FUNC st03_event_60_script[];
 extern STAGE_SLOT_FUNC D_80116790[];
 extern uint8 st03_event_61_camera[];
-extern STAGE_SCRIPT_ENTRY D_801167E8[];
+extern STAGE_SCRIPT_ENTRY st03_event_61_slots[];
 extern STAGE_ROOM2_FUNC st03_event_61_script[];
 extern STAGE_SLOT_FUNC D_80116860[];
 extern STAGE_STCOM15_FUNC_348 st03_bomber_tbl[];

@@ -691,7 +691,7 @@ extern void *st0e_room_exit_tbl[];
 extern uint8 st0e_room_fog_tbl[][0x28];
 extern uint8 D_8010FE9C[][8];
 extern sint32 D_8010FED4[];
-extern STAGE_SCRIPT_ENTRY D_8010FF50[];
+extern STAGE_SCRIPT_ENTRY st0e_event_19_slots[];
 extern uint8 st0e_event_19_camera_0[];
 extern uint8 st0e_event_19_camera_1[];
 extern STAGE_ROOM2_FUNC st0e_event_19_script_0[];

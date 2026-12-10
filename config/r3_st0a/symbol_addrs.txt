@@ -422,3 +422,5 @@ st0a_room_script_5_tbl = 0x80114AF0;
 st0a_room_script_8_tbl = 0x80114AF8;
 st0a_room_script_9_tbl = 0x80114AFC;
 st0a_room_script_10_tbl = 0x80114B00;
+st0a_event_14_slots = 0x80114F5C;
+st0a_event_15_slots = 0x801154CC;

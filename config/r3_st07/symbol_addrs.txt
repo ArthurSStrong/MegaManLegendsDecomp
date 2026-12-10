@@ -191,3 +191,4 @@ st07_event_24_script_step_6 = 0x80101BB8; // type:func
 st07_event_24_script_step_7 = 0x80101BE0; // type:func
 st07_event_24_script_step_8 = 0x80101C08; // type:func
 st07_event_24_script_step_9 = 0x80101C30; // type:func
+st07_event_0a_slots = 0x80105B8C;

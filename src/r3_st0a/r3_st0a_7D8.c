@@ -30,7 +30,7 @@ void st0a_event_14_step_0(STAGE_ROOM *wp)
             wp->tbl_A4  = st0a_event_14_script_0;
             wp->timer_C = 0;
             Obj_work_flag_change(0xA, 0x80);
-            tbl = D_80114F5C;
+            tbl = st0a_event_14_slots;
             Sce_slot_open(&tbl[0]);
             Sce_slot_open(&tbl[1]);
             wp->routine_5++;
@@ -57,7 +57,7 @@ void st0a_event_14_step_0(STAGE_ROOM *wp)
         case 2:
             for (i = 2; i < 7; i++)
             {
-                Sce_slot_open(&D_80114F5C[i]);
+                Sce_slot_open(&st0a_event_14_slots[i]);
             }
             pl->routine_1++;
             wp->routine_5++;

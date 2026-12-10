@@ -165,8 +165,8 @@ void st0e_event_19_step_0(STAGE_ROOM *wp)
                 *(uint32 *)&wp->timer_C = 0;
                 D_800BC7F0              = st0e_event_19_camera_0;
                 wp->tbl_A4              = st0e_event_19_script_0;
-                Sce_slot_open(&D_8010FF50[0]);
-                Sce_slot_open(&D_8010FF50[1]);
+                Sce_slot_open(&st0e_event_19_slots[0]);
+                Sce_slot_open(&st0e_event_19_slots[1]);
                 Sce_camera_script_exec();
                 Sce_script_update();
                 wp->routine_5++;

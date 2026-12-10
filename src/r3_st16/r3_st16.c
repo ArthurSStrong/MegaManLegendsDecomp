@@ -179,7 +179,7 @@ void st16_event_31_step_5(STAGE_ROOM_WORK *wp)
     wp->tbl_A4 = st16_event_31_script;
     for (i = 0; i < 3; i++)
     {
-        Sce_slot_open(&D_801036FC[i]);
+        Sce_slot_open(&st16_event_31_slots[i]);
     }
 }
 
@@ -377,7 +377,7 @@ void st16_event_32_step_5(STAGE_ROOM_WORK *wp)
     wp->tbl_A4 = st16_event_32_script;
     for (i = 0; i < 3; i++)
     {
-        Sce_slot_open(&D_801038F8[i]);
+        Sce_slot_open(&st16_event_32_slots[i]);
     }
 }
 

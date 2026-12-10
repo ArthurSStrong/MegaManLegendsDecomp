@@ -538,3 +538,4 @@ st03_room1_first_script = 0x80101778; // type:func
 st03_room2_first_script = 0x801017D8; // type:func
 st03_room7_first_script = 0x80101838; // type:func
 st03_room8_first_script = 0x801018B0; // type:func
+st03_event_61_slots = 0x801167E8;

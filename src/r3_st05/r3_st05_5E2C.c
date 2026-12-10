@@ -258,7 +258,7 @@ void st05_event_58_script_step_1(STAGE_ROOM *wp)
 {
     if (Fade_busy == 0)
     {
-        Sce_slot_open(D_80130774);
+        Sce_slot_open(st05_event_58_slots);
         STAGE_PL.pos_438.x   = -0x100;
         STAGE_PL.pos_438.y   = -1;
         STAGE_PL.pos_438.z   = 0xB00;

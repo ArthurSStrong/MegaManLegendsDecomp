@@ -162,7 +162,7 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             *(uint32 *)&wp->timer_C = 0;
             D_800BC7F0              = st0b_event_21_camera_0;
             wp->tbl_A4              = st0b_event_21_script_0;
-            Sce_slot_open(&D_801198AC[0]);
+            Sce_slot_open(&st0b_event_21_slots_0[0]);
             child            = wp->child_24;
             child->routine_1 = 9;
             child->routine_2 = 0;
@@ -189,9 +189,9 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             {
                 Cd_xa_play_id(0x2000000D);
                 Close_WORK_5A4(wp->child_24);
-                Sce_slot_open(&D_801198AC[0]);
-                Sce_slot_open(&D_801198AC[1]);
-                Sce_slot_open(&D_801198AC[2]);
+                Sce_slot_open(&st0b_event_21_slots_0[0]);
+                Sce_slot_open(&st0b_event_21_slots_0[1]);
+                Sce_slot_open(&st0b_event_21_slots_0[2]);
                 wp->routine_5++;
             }
             break;
@@ -365,11 +365,11 @@ void st0b_event_21_script_1_step_4(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        Sce_slot_open(&D_801198FC[0]);
-        Sce_slot_open(&D_801198FC[1]);
-        Sce_slot_open(&D_801198FC[2]);
-        Sce_slot_open(&D_801198FC[3]);
-        Sce_slot_open(&D_801198FC[4]);
+        Sce_slot_open(&st0b_event_21_slots_1[0]);
+        Sce_slot_open(&st0b_event_21_slots_1[1]);
+        Sce_slot_open(&st0b_event_21_slots_1[2]);
+        Sce_slot_open(&st0b_event_21_slots_1[3]);
+        Sce_slot_open(&st0b_event_21_slots_1[4]);
     }
 }
 
@@ -390,15 +390,15 @@ void st0b_event_21_script_1_step_5(STAGE_ROOM *wp)
     }
     if (wp->routine_6 == 0)
     {
-        Sce_slot_open(&D_801198AC[0]);
+        Sce_slot_open(&st0b_event_21_slots_0[0]);
         child            = wp->child_24;
         child->routine_1 = 3;
         child->routine_2 = 0;
-        Sce_slot_open(&D_801198AC[1]);
+        Sce_slot_open(&st0b_event_21_slots_0[1]);
         child            = wp->child_28;
         child->routine_1 = 2;
         child->routine_2 = 0;
-        Sce_slot_open(&D_801198AC[2]);
+        Sce_slot_open(&st0b_event_21_slots_0[2]);
         obj            = wp->child_2C;
         obj->routine_1 = 0;
         obj->routine_2 = 0;
@@ -553,9 +553,9 @@ void st0b_event_23_step_0(STAGE_ROOM *wp)
         case 3:
             if (Cd_read_sync2() == 0)
             {
-                Sce_slot_open(&D_80119D14[0]);
-                Sce_slot_open(&D_80119D14[1]);
-                Sce_slot_open(&D_80119D14[2]);
+                Sce_slot_open(&st0b_event_23_slots_0[0]);
+                Sce_slot_open(&st0b_event_23_slots_0[1]);
+                Sce_slot_open(&st0b_event_23_slots_0[2]);
                 Cd_xa_play_id(0x2000000C);
                 wp->routine_5++;
             }
@@ -774,7 +774,7 @@ void st0b_event_23_script_1_step_6(STAGE_ROOM *wp)
         Close_WORK_5A4(wp->child_24);
         Close_WORK_5A4(wp->child_28);
         Close_EM_WORK(wp->child_3C);
-        Sce_slot_open(&D_80119D14[3]);
+        Sce_slot_open(&st0b_event_23_slots_0[3]);
         wp->child_24->routine_1 = 2;
         st0b_entry_set(5);
     }
@@ -818,10 +818,10 @@ void st0b_event_23_script_1_step_7(STAGE_ROOM *wp)
                 {
                     for (i = 0; i < 4; i++)
                     {
-                        Sce_slot_open(&D_80119D64[i]);
+                        Sce_slot_open(&st0b_event_23_slots_3[i]);
                     }
-                    Sce_slot_open(&D_80119D3C[0]);
-                    Sce_slot_open(&D_80119D3C[7]);
+                    Sce_slot_open(&st0b_event_23_slots_2[0]);
+                    Sce_slot_open(&st0b_event_23_slots_2[7]);
                     wp->reserved09[1] &= 1;
                     wp->routine_5++;
                 }
@@ -842,7 +842,7 @@ void st0b_event_23_script_1_step_7(STAGE_ROOM *wp)
                 }
                 Close_EM_WORK(wp->child_3C);
                 Close_SHL_WORK(wp->child_38);
-                Sce_slot_open(D_80119D14);
+                Sce_slot_open(st0b_event_23_slots_0);
                 st0b_entry_set(1);
             }
             break;
@@ -861,7 +861,7 @@ void st0b_event_23_script_1_step_8(STAGE_ROOM *wp)
             wp->child_24->u_C.b.byte_D = 0;
             break;
         case 0xB4:
-            Sce_slot_open(D_80119D28);
+            Sce_slot_open(st0b_event_23_slots_1);
             break;
     }
 }
@@ -883,9 +883,9 @@ void st0b_event_23_script_1_step_10(STAGE_ROOM *wp)
     {
         Close_WORK_5A4(wp->child_24);
         Close_WORK_5A4(wp->child_28);
-        Sce_slot_open(&D_80119D14[4]);
-        Sce_slot_open(&D_80119D14[2]);
-        Sce_slot_open(&D_80119D14[9]);
+        Sce_slot_open(&st0b_event_23_slots_0[4]);
+        Sce_slot_open(&st0b_event_23_slots_0[2]);
+        Sce_slot_open(&st0b_event_23_slots_0[9]);
         st0b_entry_set(5);
     }
 }
@@ -897,8 +897,8 @@ void st0b_event_23_script_1_step_11(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_3C);
         Close_SHL_WORK(wp->child_38);
         Close_EM_WORK(wp->child_24);
-        Sce_slot_open(&D_80119D14[0]);
-        Sce_slot_open(&D_80119D14[1]);
+        Sce_slot_open(&st0b_event_23_slots_0[0]);
+        Sce_slot_open(&st0b_event_23_slots_0[1]);
         st0b_entry_set(1);
     }
 }
@@ -930,11 +930,11 @@ void st0b_event_23_script_1_step_13(STAGE_ROOM *wp)
     {
         Close_WORK_5A4(wp->child_24);
         Close_WORK_5A4(wp->child_28);
-        Sce_slot_open(&D_80119D14[2]);
-        Sce_slot_open(&D_80119D14[9]);
+        Sce_slot_open(&st0b_event_23_slots_0[2]);
+        Sce_slot_open(&st0b_event_23_slots_0[9]);
         for (i = 0; i < 5; i++)
         {
-            Sce_slot_open(&D_80119D14[4 + i]);
+            Sce_slot_open(&st0b_event_23_slots_0[4 + i]);
         }
         st0b_entry_set(5);
     }
@@ -1059,7 +1059,7 @@ void st0b_event_26_step_0(STAGE_ROOM *wp)
             break;
         case 1:
             Obj_work_flag_change(0x56, 0x80);
-            obj = Sce_slot_open(D_8011A2F8);
+            obj = Sce_slot_open(st0b_event_26_slots);
             obj->flags_6 &= ~0x20;
             Cd_xa_play_id(0x20010008);
             wp->routine_5++;

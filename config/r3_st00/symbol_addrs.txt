@@ -612,3 +612,6 @@ st00_event_03_script_step_4 = 0x80101DAC; // type:func
 st00_event_03_script_step_7 = 0x80101DE4; // type:func
 st00_event_03_script_step_8 = 0x80101EF0; // type:func
 st00_event_03_script_step_9 = 0x80101F44; // type:func
+st00_event_01_slots = 0x8011AE0C;
+st00_event_02_slots = 0x8011B388;
+st00_event_03_slots = 0x8011BB14;

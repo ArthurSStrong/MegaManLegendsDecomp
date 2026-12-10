@@ -585,3 +585,6 @@ st19_room2_script_9 = 0x80100CD0; // type:func
 st19_room3_script_9 = 0x80100D34; // type:func
 st19_room_script_10_tbl = 0x80116C00;
 st19_room_script_11_tbl = 0x80116C10;
+st19_event_41_slots_0 = 0x8011851C;
+st19_event_41_slots_1 = 0x80118530;
+st19_event_41_slots_2 = 0x80118544;

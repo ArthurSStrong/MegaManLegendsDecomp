@@ -625,23 +625,23 @@ typedef struct
 } ST06_SPAWN_GROUP;
 
 extern ST06_SPAWN_GROUP D_80123194[];
-extern ST06_SPAWN D_801231E0[];
+extern ST06_SPAWN st06_event_0f_slots[];
 extern uint8 st06_event_0f_camera_0[];
 extern STAGE_ROOM2_FUNC st06_event_0f_script_0[];
 extern uint8 st06_event_0f_camera_1[];
 extern STAGE_ROOM2_FUNC st06_event_0f_script_1[];
-extern uint8 D_801234AC[];
+extern uint8 st06_event_10_slots[];
 // Per room variant (st06_event_10_step_1): the room data, its script table and the file to load.
 extern uint8 *st06_event_10_camera[];
 extern STAGE_ROOM2_FUNC *st06_event_10_script[];
 extern uint32 D_801238F4[];
-extern ST06_SPAWN D_80123908[];
-extern ST06_SPAWN D_8012391C[];
+extern ST06_SPAWN st06_event_11_slots_0[];
+extern ST06_SPAWN st06_event_11_slots_1[];
 extern uint8 st06_event_11_camera[];
 extern STAGE_ROOM2_FUNC st06_event_11_script[];
-extern ST06_SPAWN D_801239F4[];
-extern STAGE_SCRIPT_ENTRY D_80123A08[];
-extern uint8 D_80123A1C[];
+extern ST06_SPAWN st06_event_12_slots_0[];
+extern STAGE_SCRIPT_ENTRY st06_event_12_slots_1[];
+extern uint8 st06_event_12_slots_2[];
 extern uint8 st06_event_12_camera_0[];
 extern uint8 st06_event_12_camera_1[];
 extern STAGE_ROOM2_FUNC st06_event_12_script_0[];
@@ -660,13 +660,13 @@ typedef struct
 } ST06_MODEL_INIT;
 
 extern ST06_MODEL_INIT D_80123EF6[];
-extern ST06_SPAWN D_80123EFC[];
+extern ST06_SPAWN st06_event_13_slots[];
 extern ST06_SPAWN D_80123F4C[];
 extern uint8 st06_event_13_camera_0[];
 extern uint8 st06_event_13_camera_1[];
 extern STAGE_ROOM2_FUNC st06_event_13_script_0[];
 extern STAGE_ROOM2_FUNC st06_event_13_script_1[];
-extern uint8 D_80124434[][0x14];
+extern uint8 st06_event_1a_slots[][0x14];
 extern uint8 st06_event_1a_camera[];
 extern STAGE_ROOM2_FUNC st06_event_1a_script[];
 // Where st06_event_59_script_step_1 puts the player, by the room object's value_6.
@@ -682,7 +682,7 @@ extern uint8 *D_801247D8[];
 extern STAGE_ROOM2_FUNC st06_event_59_script[];
 extern STAGE_ROOM2_FUNC D_801247F4[];
 extern uint8 st06_event_62_camera[];
-extern STAGE_SCRIPT_ENTRY D_801248E4[];
+extern STAGE_SCRIPT_ENTRY st06_event_62_slots[];
 extern STAGE_ROOM2_FUNC st06_event_62_script[];
 extern uint8 st06_em05_05_box[];
 extern uint8 st06_em14_00_box[];

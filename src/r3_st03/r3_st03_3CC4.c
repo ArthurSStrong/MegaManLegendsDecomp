@@ -564,9 +564,9 @@ void st03_event_61_step_0(STAGE_ROOM *wp)
     Sce_camera_start(0, 0, 0);
     D_800BC7F0 = st03_event_61_camera;
     wp->tbl_A4 = st03_event_61_script;
-    slot       = Sce_slot_open(&D_801167E8[0]);
+    slot       = Sce_slot_open(&st03_event_61_slots[0]);
     slot->flags_6 &= ~0x20;
-    Sce_slot_open(&D_801167E8[1]);
+    Sce_slot_open(&st03_event_61_slots[1]);
     STAGE_PL.routine_0 = 3;
     STAGE_PL.routine_1 = 0;
     STAGE_PL.value_C   = 0;

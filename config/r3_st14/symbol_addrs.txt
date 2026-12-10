@@ -471,3 +471,5 @@ st14_event_25_script_1_step_0 = 0x80100B88; // type:func
 st14_event_25_script_1_step_2 = 0x80100C9C; // type:func
 st14_event_28_script_1_step_0 = 0x80101024; // type:func
 st14_event_28_script_1_step_2 = 0x801010A8; // type:func
+st14_event_25_slots = 0x80115094;
+st14_event_28_slots = 0x80115250;

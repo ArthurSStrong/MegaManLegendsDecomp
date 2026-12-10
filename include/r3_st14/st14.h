@@ -450,12 +450,12 @@ extern ST14_BOX D_80114FF8; // only x, z, w, h (func_801006DC)
 extern uint8 D_80115064[];
 extern uint8 D_8011506C[];
 extern uint8 D_80115074[];
-extern STAGE_SCRIPT_ENTRY D_80115094[];
+extern STAGE_SCRIPT_ENTRY st14_event_25_slots[];
 extern uint8 st14_event_25_camera_0[];
 extern uint8 st14_event_25_camera_1[];
 extern STAGE_ROOM2_FUNC st14_event_25_script_0[];
 extern STAGE_ROOM2_FUNC st14_event_25_script_1[];
-extern uint8 D_80115250[];
+extern uint8 st14_event_28_slots[];
 extern uint8 st14_event_28_camera_0[];
 extern uint8 st14_event_28_camera_1[];
 extern STAGE_ROOM2_FUNC st14_event_28_script_0[];
