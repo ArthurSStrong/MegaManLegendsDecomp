@@ -598,7 +598,7 @@ extern uint8 st05_exit_lock_tbl[][8];
 extern uint8 D_80130A24[];
 extern uint8 D_80130A2C[];
 extern uint8 D_80130A34[];
-extern STCOM_SVECTOR D_80130A3C; // func_80106E38's map cell
+extern STCOM_SVECTOR D_80130A3C; // st05_room1_script_0's map cell
 extern uint8 st05_bomber_stay_odds_tbl[];
 extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 st05_em00_05_box[];
@@ -1012,10 +1012,10 @@ extern STAGE_SPAWNED *stcom36_E2_0000[];
 
 void func_80105F2C(sint8 index);
 
-void func_801071DC(STAGE_ROOM *wp);
-void func_801074F4(STAGE_ROOM *wp);
+void st05_room0_script_3(STAGE_ROOM *wp);
+void st05_room0_script_7(STAGE_ROOM *wp);
 
-void func_80107364(STAGE_ROOM *wp);
+void st05_room0_script_5(STAGE_ROOM *wp);
 
 // A copy of the special-weapon shot from r3_shl02 (its SHL_WORK) at 0x80112874: an object slot
 // with ROCK_NEO's generic layout up to 0x88, then a model's draw data.

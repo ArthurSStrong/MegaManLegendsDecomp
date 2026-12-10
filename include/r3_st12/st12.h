@@ -67,7 +67,7 @@ extern uint8 D_801087B8[];
 extern uint8 D_801087F0[];
 
 void Sce_slot_open_list(uint8 *);
-void func_801004BC(STAGE_ROOM *wp);
+void st12_room0_script_6(STAGE_ROOM *wp);
 
 void func_80100468(STAGE_ROOM *wp);
 
@@ -92,11 +92,11 @@ extern STCOM_SVECTOR D_801087C0[];
 extern uint32 D_801087E0[];
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 void Sce_slot_close(sint32 arg);
-void func_801005BC(STAGE_ROOM_WORK *wp);
+void st12_room0_script_8(STAGE_ROOM_WORK *wp);
 
-void func_80100664(STAGE_ROOM_WORK *wp);
+void st12_room0_script_9(STAGE_ROOM_WORK *wp);
 
-void func_8010070C(STAGE_ROOM_WORK *wp);
+void st12_room0_script_10(STAGE_ROOM_WORK *wp);
 
 void func_80100510(STAGE_ROOM_WORK *wp);
 extern sint32 D_80108BA0[];          // y rotation by variant_3 (st12_w50_20_move)

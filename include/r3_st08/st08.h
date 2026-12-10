@@ -93,7 +93,7 @@ void func_80100708(STAGE_ROOM *wp);
 extern STAGE_OBJ_FUNC st08_w50_39_tbl[];
 void st08_w50_39_move(STAGE_OBJ *wp);
 
-sint32 func_80101228(STAGE_ROOM *wp);
+sint32 st08_room0_first_script(STAGE_ROOM *wp);
 
 void func_80100724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
 
@@ -161,17 +161,17 @@ void Sce_script_update(void);
 sint16 Scr_height_check(void *wp);
 void st08_event_55_step_2(STAGE_ROOM_WORK *wp);
 
-void func_80100690(STAGE_ROOM_WORK *wp);
+void st08_room0_script_1(STAGE_ROOM_WORK *wp);
 
 void st08_em4a_01_action_2(STAGE_ACTOR *wp);
 
-void func_80100A94(STAGE_ROOM_WORK *wp);
-void func_80100B94(STAGE_ROOM_WORK *wp);
-void func_80100C94(STAGE_ROOM_WORK *wp);
-void func_80100D94(STAGE_ROOM_WORK *wp);
-void func_80100E94(STAGE_ROOM_WORK *wp);
-void func_80100F48(STAGE_ROOM_WORK *wp);
-void func_80100FFC(STAGE_ROOM_WORK *wp);
+void st08_room0_script_2(STAGE_ROOM_WORK *wp);
+void st08_room0_script_3(STAGE_ROOM_WORK *wp);
+void st08_room0_script_4(STAGE_ROOM_WORK *wp);
+void st08_room0_script_5(STAGE_ROOM_WORK *wp);
+void st08_room0_script_6(STAGE_ROOM_WORK *wp);
+void st08_room0_script_7(STAGE_ROOM_WORK *wp);
+void st08_room0_script_8(STAGE_ROOM_WORK *wp);
 
 extern STAGE_ACTOR_FUNC st08_em13_02_tbl[];
 extern STAGE_ACTOR_FUNC st08_em1b_01_tbl[];
@@ -197,7 +197,7 @@ void Sce_slot_open_keep(void *entry);
 void Sce_light_add(sint32 arg);
 extern uint8 D_801131CC[];
 extern STAGE_SCRIPT_ENTRY D_801131E0[];
-sint32 func_80101360(STAGE_ROOM_WORK *wp);
+sint32 st08_room5_first_script(STAGE_ROOM_WORK *wp);
 
 void st08_w50_39_init(STAGE_OBJ50 *wp);
 

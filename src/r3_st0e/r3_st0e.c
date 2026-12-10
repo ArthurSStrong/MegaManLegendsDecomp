@@ -54,7 +54,7 @@ void st0e_room_script(void)
     st0e_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_80100370(STAGE_ROOM *wp)
+void st0e_room0_script_3(STAGE_ROOM *wp)
 {
     if (Sce_flag_test(0x7B0))
     {

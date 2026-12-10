@@ -58,7 +58,7 @@ void func_80100584(void)
 {
 }
 
-void func_8010058C(STAGE_ROOM *wp)
+void st0a_room0_script_1(STAGE_ROOM *wp)
 {
     STAGE_OBJ *obj;
 

@@ -669,7 +669,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 void func_80100988(void);
 void st13_eve18_action_4(STAGE_OBJ *wp);
 void func_801009C8(void);
-sint32 func_80100920(STAGE_OBJ *wp);
+sint32 st13_room13_first_script(STAGE_OBJ *wp);
 void st13_eve18_action_3(STAGE_OBJ *wp);
 void func_80100854(STAGE_OBJ *wp);
 void st13_spark_thrower_knock_land(STAGE_OBJ *wp);

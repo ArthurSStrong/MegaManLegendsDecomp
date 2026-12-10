@@ -67,7 +67,7 @@ void st19_room_script(void)
     st19_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
 }
 
-void func_80100820(STAGE_ROOM *wp)
+void st19_room0_script_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -93,7 +93,7 @@ void func_80100820(STAGE_ROOM *wp)
     }
 }
 
-void func_801008F0(STAGE_ROOM *wp)
+void st19_room1_script_0(STAGE_ROOM *wp)
 {
     if ((wp->routine_4 == 0) && (Sce_flag_test(0x34) != 0))
     {

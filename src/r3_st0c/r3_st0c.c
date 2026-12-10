@@ -376,7 +376,7 @@ void st0c_room_script(void)
     }
 }
 
-void func_80100ED4(STAGE_ROOM *wp)
+void st0c_room0_script_0(STAGE_ROOM *wp)
 {
     STCOM_SVECTOR pos;
     STAGE_OBJ *slot;
@@ -419,7 +419,7 @@ void func_80100FF8(void)
 {
 }
 
-void func_80101000(STAGE_ROOM *wp)
+void st0c_room0_script_3(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -455,7 +455,7 @@ void func_801010AC(void)
     }
 }
 
-void func_801010DC(STAGE_OBJ *wp)
+void st0c_room0_script_4(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -465,7 +465,7 @@ void func_801010DC(STAGE_OBJ *wp)
     }
 }
 
-void func_80101130(STAGE_OBJ *wp)
+void st0c_room0_script_5(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -485,7 +485,7 @@ void func_80101184(STAGE_OBJ *wp)
     }
 }
 
-void func_801011D8(STAGE_OBJ *wp)
+void st0c_room0_script_8(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -495,7 +495,7 @@ void func_801011D8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010122C(STAGE_OBJ *wp)
+void st0c_room0_script_9(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -505,7 +505,7 @@ void func_8010122C(STAGE_OBJ *wp)
     }
 }
 
-void func_80101280(STAGE_OBJ *wp)
+void st0c_room0_script_10(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
@@ -515,7 +515,7 @@ void func_80101280(STAGE_OBJ *wp)
     }
 }
 
-sint32 func_801012D4(void)
+sint32 st0c_room0_first_script(void)
 {
     if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x22A))
     {

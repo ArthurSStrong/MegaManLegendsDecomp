@@ -578,3 +578,5 @@ st13_w50_2b_main_3 = 0x80107C48; // type:func
 st13_event_camera = 0x8011862C;
 st13_event_script_step_0 = 0x801138C0; // type:func
 st13_event_script_step_1 = 0x80113910; // type:func
+st13_room12_first_script = 0x801008A8; // type:func
+st13_room13_first_script = 0x80100920; // type:func

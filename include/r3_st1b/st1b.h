@@ -516,13 +516,13 @@ void func_80102148(STAGE_ROOM *wp);
 void st1b_actor_anim_1d(STAGE_OBJ *wp);
 void st1b_actor_anim_1b(STAGE_OBJ *wp);
 void st1b_w5a4_06_01_idle_0(STAGE_OBJ *wp);
-sint32 func_80101340(STAGE_OBJ *wp);
-sint32 func_801013A0(STAGE_OBJ *wp);
+sint32 st1b_room1_first_script(STAGE_OBJ *wp);
+sint32 st1b_room2_first_script(STAGE_OBJ *wp);
 void st1b_event_script_step_5(STAGE_ROOM *wp);
 void st1b_w5a4_06_00_pose_1(STAGE_OBJ *wp);
 void func_80100CFC(STAGE_OBJ *wp);
 void func_8010157C(void);
-sint32 func_801014E4(STAGE_OBJ *wp);
+sint32 st1b_room8_first_script(STAGE_OBJ *wp);
 void func_80100C68(STAGE_OBJ *wp);
 void st1b_event_script_step_7(STAGE_ROOM *wp);
 void func_80100E64(STAGE_OBJ *wp);
@@ -540,7 +540,7 @@ void func_80101FBC(STAGE_ROOM *wp);
 void st1b_em39_01_init(ST1B_VIEW *wp);
 void st1b_w5a4_06_01_init(ST1B_VIEW *wp);
 void Sce_slot_open_keep(uint8 *);
-sint32 func_80101250(ST1B_VIEW *wp);
+sint32 st1b_room0_first_script(ST1B_VIEW *wp);
 void st1b_em25_05_move(ST1B_VIEW *wp);
 
 // ROCK_NEO.EXE's camera work (scene.h): its position (16.16) and the value at +0x30.

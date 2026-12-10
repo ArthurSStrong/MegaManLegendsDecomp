@@ -174,7 +174,7 @@ sint32 func_80101B24(void);
 
 void func_80100AE0(STAGE_ROOM *wp);
 
-sint32 func_80101AC4(void);
+sint32 st04_room0_first_script(void);
 
 extern uint8 st04_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 st04_exit_lock_ids[];
@@ -342,17 +342,17 @@ void st04_room_objs_open_38(STAGE_ROOM *wp);
 
 void st04_room_objs_open_39(STAGE_ROOM *wp);
 
-void func_80100D1C(STAGE_ROOM *wp);
+void st04_room0_script_3(STAGE_ROOM *wp);
 
 void st04_room_objs_open_f_and_37_f00(STAGE_ROOM *wp);
 
 void st04_room_objs_open_f_and_37_10a0(STAGE_ROOM *wp);
 
-void func_8010152C(STAGE_ROOM *wp);
+void st04_room0_script_8(STAGE_ROOM *wp);
 
-void func_801016DC(STAGE_ROOM *wp);
+void st04_room0_script_9(STAGE_ROOM *wp);
 
-void func_8010188C(STAGE_ROOM *wp);
+void st04_room0_script_10(STAGE_ROOM *wp);
 
 extern ST04_ACTOR_FUNC st04_em13_02_action_tbl[];
 
@@ -581,7 +581,7 @@ extern uint8 st04_eve15_volume_tbl[];
 extern uint32 st04_eve15_xa_tbl[];
 extern uint16 D_800C0C26;
 
-extern STAGE_SCRIPT_ENTRY D_8010C9DC[]; // the villagers func_80100594 places
+extern STAGE_SCRIPT_ENTRY D_8010C9DC[]; // the villagers st04_room0_script_0 places
 ST04_ACTOR *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry);
 
 #endif // ST04_H

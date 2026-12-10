@@ -413,7 +413,7 @@ extern void *D_80164008[];
 
 void st10_room_script(void);
 void Sce_slot_open_list(uint8 *);
-void func_80100840(STAGE_ROOM *wp);
+void st10_room4_script_1(STAGE_ROOM *wp);
 void func_80100894(STAGE_ROOM *wp);
 void func_801008E8(STAGE_ROOM *wp);
 void st10_talker_move(STAGE_OBJ *wp);

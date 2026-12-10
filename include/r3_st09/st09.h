@@ -840,7 +840,7 @@ typedef struct
 
 extern ST09_SPAWN D_8011DD68[];
 
-void func_80100670(STAGE_ROOM *wp);
+void st09_room0_script_0(STAGE_ROOM *wp);
 void func_80100B20(sint8 skip);
 void st09_event_17_step_0(STAGE_ROOM_WORK *wp);
 void st09_room_reset(void);

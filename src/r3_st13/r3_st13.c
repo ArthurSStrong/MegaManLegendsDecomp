@@ -169,7 +169,7 @@ void func_80100854(STAGE_OBJ *wp)
     }
 }
 
-sint32 func_801008A8(STAGE_ROOM *wp)
+sint32 st13_room12_first_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0 && Sce_flag_test(0x238))
     {
@@ -187,7 +187,7 @@ sint32 func_801008A8(STAGE_ROOM *wp)
     return 0;
 }
 
-sint32 func_80100920(STAGE_OBJ *wp)
+sint32 st13_room13_first_script(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x239) != 0))
     {

@@ -64,7 +64,7 @@ void func_80100468(STAGE_ROOM *wp)
     }
 }
 
-void func_801004BC(STAGE_ROOM *wp)
+void st12_room0_script_6(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -95,7 +95,7 @@ void func_80100510(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_801005BC(STAGE_ROOM_WORK *wp)
+void st12_room0_script_8(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
@@ -110,7 +110,7 @@ void func_801005BC(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_80100664(STAGE_ROOM_WORK *wp)
+void st12_room0_script_9(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
@@ -125,7 +125,7 @@ void func_80100664(STAGE_ROOM_WORK *wp)
     }
 }
 
-void func_8010070C(STAGE_ROOM_WORK *wp)
+void st12_room0_script_10(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 

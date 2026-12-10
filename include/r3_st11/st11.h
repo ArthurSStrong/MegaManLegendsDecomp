@@ -24,15 +24,15 @@ extern uint8 st11_shl02_box[];
 extern uint8 D_8010E1B8[];
 
 void Sce_slot_open_list(uint8 *);
-void func_80100370(STAGE_ROOM *wp);
+void st11_room0_script_1(STAGE_ROOM *wp);
 
 void func_80100428(STAGE_ROOM *wp);
 
-void func_8010047C(STAGE_ROOM *wp);
+void st11_room0_script_8(STAGE_ROOM *wp);
 
-void func_801004D0(STAGE_ROOM *wp);
+void st11_room0_script_9(STAGE_ROOM *wp);
 
-void func_80100524(STAGE_ROOM *wp);
+void st11_room0_script_10(STAGE_ROOM *wp);
 
 void func_801003C4(STAGE_ROOM *wp);
 

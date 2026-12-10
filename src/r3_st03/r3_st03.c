@@ -136,7 +136,7 @@ void st03_room_script(void)
     }
 }
 
-void func_8010093C(STAGE_OBJ *wp)
+void st03_room0_script_0(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(2) == 0))
     {
@@ -149,7 +149,7 @@ void func_8010093C(STAGE_OBJ *wp)
 void func_80101918(sint32 set);
 #endif
 
-void func_80100990(STAGE_ROOM *wp)
+void st03_room1_script_0(STAGE_ROOM *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -237,7 +237,7 @@ void func_80100990(STAGE_ROOM *wp)
     }
 }
 
-void func_80100BF8(STAGE_ROOM *wp)
+void st03_room2_script_0(STAGE_ROOM *wp)
 {
     STAGE_OBJ *obj;
 
@@ -362,7 +362,7 @@ void st03_room_objs_open_12(STAGE_ROOM *wp)
     }
 }
 
-void func_80100F54(STAGE_ROOM *wp)
+void st03_room2_script_1(STAGE_ROOM *wp)
 {
     sint32 dx;
     sint32 dz;
@@ -395,7 +395,7 @@ void func_80100F54(STAGE_ROOM *wp)
     }
 }
 
-void func_80101064(STAGE_ROOM *wp)
+void st03_room0_script_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *obj;
     if (wp->routine_4 == 0)
@@ -628,7 +628,7 @@ void st03_room_objs_open_24_16c0(STAGE_ROOM *wp)
     }
 }
 
-sint32 func_80101704(STAGE_ROOM *wp)
+sint32 st03_room0_first_script(STAGE_ROOM *wp)
 {
     switch (wp->routine_4)
     {
@@ -648,7 +648,7 @@ sint32 func_80101704(STAGE_ROOM *wp)
     return 0;
 }
 
-sint32 func_80101778(STAGE_OBJ *wp)
+sint32 st03_room1_first_script(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x235) != 0))
     {
@@ -661,7 +661,7 @@ sint32 func_80101778(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_801017D8(STAGE_OBJ *wp)
+sint32 st03_room2_first_script(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x235) != 0))
     {
@@ -674,7 +674,7 @@ sint32 func_801017D8(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 func_80101838(ST03_VIEW *wp)
+sint32 st03_room7_first_script(ST03_VIEW *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x238) != 0))
     {
@@ -692,7 +692,7 @@ sint32 func_80101838(ST03_VIEW *wp)
     return 0;
 }
 
-sint32 func_801018B0(STAGE_OBJ *wp)
+sint32 st03_room8_first_script(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x239) != 0))
     {

@@ -801,15 +801,15 @@ void st03_room_objs_open_21(STAGE_OBJ *wp);
 void st03_room_objs_open_22_156c(STAGE_OBJ *wp);
 void st03_room_objs_open_22_1638(STAGE_OBJ *wp);
 void func_80101B70(void);
-sint32 func_801018B0(STAGE_OBJ *wp);
+sint32 st03_room8_first_script(STAGE_OBJ *wp);
 void st03_room_objs_open_13_and_25_10c8(STAGE_OBJ *wp);
 void st03_room_objs_open_13_and_25_1160(STAGE_OBJ *wp);
-void func_8010093C(STAGE_OBJ *wp);
-sint32 func_80101778(STAGE_OBJ *wp);
-sint32 func_801017D8(STAGE_OBJ *wp);
+void st03_room0_script_0(STAGE_OBJ *wp);
+sint32 st03_room1_first_script(STAGE_OBJ *wp);
+sint32 st03_room2_first_script(STAGE_OBJ *wp);
 void func_8010A9A8(STAGE_OBJ *wp);
 void Sce_slot_open_keep(uint8 *);
-sint32 func_80101838(ST03_VIEW *wp);
+sint32 st03_room7_first_script(ST03_VIEW *wp);
 void st03_em24_05_init(ST03_ACTOR *wp);
 void func_8010B2CC(ST03_ACTOR *wp);
 void st03_em39_01_model_init(ST03_VIEW *wp);
@@ -819,7 +819,7 @@ void func_80104EBC(ST03_PL *wp);
 extern uint32 stcom36_obj_bits;
 extern STAGE_SPAWNED *stcom36_E2_0000[];
 void func_80103CC4(sint8 index);
-void stcom36_objs_end(); // no parameters, but func_80100BF8 passes a 0
+void stcom36_objs_end(); // no parameters, but st03_room2_script_0 passes a 0
 
 void st03_em00_06_script(ST03_ACTOR *wp);
 void func_8010B444(ST03_ACTOR *wp);

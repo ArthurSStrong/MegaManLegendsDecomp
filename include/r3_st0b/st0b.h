@@ -482,7 +482,7 @@ void st0b_actor_anim_1(STAGE_OBJ *wp);
 
 void st0b_actor_anim_0(STAGE_OBJ *wp);
 
-void func_8010069C(STAGE_ROOM *wp);
+void st0b_room3_script_5(STAGE_ROOM *wp);
 
 void st0b_event_23_script_1_step_12(STAGE_ROOM *wp);
 

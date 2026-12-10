@@ -431,18 +431,18 @@ void st19_w5a4_0b_42_action_2(STAGE_OBJ *wp);
 
 void st19_w5a4_0b_42_action_4(STAGE_OBJ *wp);
 
-void func_801008F0(STAGE_ROOM *wp);
+void st19_room1_script_0(STAGE_ROOM *wp);
 
 void st19_event_41_script_1_step_16(STAGE_ROOM *wp);
 
 extern uint8 D_80117198[];
-void func_80100AD0(STAGE_ROOM *wp);
+void st19_room3_script_8(STAGE_ROOM *wp);
 
 void st19_w5a4_0b_42_action_3(STAGE_OBJ *wp);
 
 void st19_smoke_column_move(STAGE_OBJ *wp);
 
-void func_80100C6C(STAGE_ROOM *wp);
+void st19_room1_script_9(STAGE_ROOM *wp);
 
 void func_80111FE4(uint8 arg0);
 

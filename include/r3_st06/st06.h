@@ -509,7 +509,7 @@ void st06_event_12_script_1_step_5(STAGE_ROOM *wp);
 extern STAGE_OBJ_FUNC st06_em2d_variant_0_tbl[];
 void st06_em2d_variant_0(STAGE_OBJ *wp);
 
-void func_80100ADC(STAGE_ROOM *wp);
+void st06_room5_script_0(STAGE_ROOM *wp);
 
 void st06_entry_set(uint8 arg0);
 
@@ -1064,7 +1064,7 @@ extern ST06_KIND **Em_param_tbl;
 
 void func_80105AF0(STAGE_ROOM *wp);
 
-void func_80100C44(STAGE_ROOM *wp);
+void st06_room4_script_1(STAGE_ROOM *wp);
 void func_801054A8(STAGE_ROOM *wp);
 
 void st06_em2a_01_init(ST06_ACTOR *wp);

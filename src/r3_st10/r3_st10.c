@@ -88,7 +88,7 @@ void st10_room_script(void)
     }
 }
 
-void func_8010079C(STAGE_ROOM *wp)
+void st10_room0_script_1(STAGE_ROOM *wp)
 {
     STAGE_OBJ *slot;
 
@@ -113,7 +113,7 @@ void func_80100838(void)
 {
 }
 
-void func_80100840(STAGE_ROOM *wp)
+void st10_room4_script_1(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
