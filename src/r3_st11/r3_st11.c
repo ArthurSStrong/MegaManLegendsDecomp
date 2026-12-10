@@ -122,11 +122,11 @@ sint32 st11_first_script(void)
     {
         if (Sce_flag_test(0x21B) && !Sce_flag_test(0x22B))
         {
-            Sce_slot_open_keep(D_8010E1B8);
+            Sce_slot_open_keep(st11_first_script_slots_0);
         }
         if (!Sce_flag_test(0x23C))
         {
-            Sce_slot_open_keep(D_8010E1CC);
+            Sce_slot_open_keep(st11_first_script_slots_1);
         }
     }
     Sce_flag_on(0x1FF);

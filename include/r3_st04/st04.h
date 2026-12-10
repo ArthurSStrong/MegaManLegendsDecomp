@@ -581,7 +581,7 @@ extern uint8 st04_eve15_volume_tbl[];
 extern uint32 st04_eve15_xa_tbl[];
 extern uint16 D_800C0C26;
 
-extern STAGE_SCRIPT_ENTRY D_8010C9DC[]; // the villagers st04_room0_script_0 places
+extern STAGE_SCRIPT_ENTRY st04_room0_slots[]; // the villagers st04_room0_script_0 places
 ST04_ACTOR *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry);
 
 #endif // ST04_H

@@ -31,7 +31,7 @@ sint32 st10_room0_first_script(void)
 {
     if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x229))
     {
-        Sce_slot_open_keep(D_801149C0);
+        Sce_slot_open_keep(st10_room0_slots_1);
     }
     Sce_flag_on(0x1FF);
     return 0;
@@ -41,9 +41,9 @@ sint32 st10_room1_first_script(void)
 {
     if (Sce_flag_test(0x1E))
     {
-        Sce_slot_open_keep(&D_801100FC[0]);
-        Sce_slot_open_keep(&D_801100FC[1]);
-        Sce_slot_open_keep(&D_801100FC[2]);
+        Sce_slot_open_keep(&st10_room1_slots[0]);
+        Sce_slot_open_keep(&st10_room1_slots[1]);
+        Sce_slot_open_keep(&st10_room1_slots[2]);
     }
     Sce_flag_on(0x1FF);
     return 0;

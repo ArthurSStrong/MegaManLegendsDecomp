@@ -252,3 +252,4 @@ st12_room_script_9_tbl = 0x80108394;
 st12_room0_script_9 = 0x80100664; // type:func
 st12_room_script_10_tbl = 0x801083A8;
 st12_room0_script_10 = 0x8010070C; // type:func
+st12_first_script_slots = 0x801087F0;

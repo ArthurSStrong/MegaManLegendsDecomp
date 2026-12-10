@@ -383,7 +383,7 @@ void st0c_room0_script_0(STAGE_ROOM *wp)
 
     if (wp->routine_4 == 0)
     {
-        slot = Sce_slot_open(D_8010CB70);
+        slot = Sce_slot_open(st0c_room0_slots_0);
         slot->flags_6 &= ~0x20;
         pos.x = 0xB00;
         pos.y = 0;
@@ -519,7 +519,7 @@ sint32 st0c_room0_first_script(void)
 {
     if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x22A))
     {
-        Sce_slot_open_keep(D_8010D874);
+        Sce_slot_open_keep(st0c_room0_slots_1);
     }
     Sce_flag_on(0x1FF);
     return 0;

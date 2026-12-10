@@ -148,7 +148,7 @@ sint32 st12_first_script(void)
     {
         if (!Sce_flag_test(0x238))
         {
-            Sce_slot_open_keep(D_801087F0);
+            Sce_slot_open_keep(st12_first_script_slots);
         }
     }
     Sce_flag_on(0x1FF);

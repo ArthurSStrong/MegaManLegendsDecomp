@@ -64,7 +64,7 @@ extern uint8 D_801087A0[];
 extern uint8 D_801087A8[];
 extern uint8 D_801087B0[];
 extern uint8 D_801087B8[];
-extern uint8 D_801087F0[];
+extern uint8 st12_first_script_slots[];
 
 void Sce_slot_open_list(uint8 *);
 void st12_room0_script_6(STAGE_ROOM *wp);

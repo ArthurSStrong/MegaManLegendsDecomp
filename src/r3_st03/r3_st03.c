@@ -271,7 +271,7 @@ void st03_room2_script_0(STAGE_ROOM *wp)
                 if (Sce_flag_test(0x22) && !Sce_flag_test(0x45))
                 {
                     func_80103CC4(0);
-                    obj = Sce_slot_open(D_80116754);
+                    obj = Sce_slot_open(st03_room2_slots);
                     obj->flags_6 &= ~0x20;
                 }
                 wp->routine_4 = 0xFF;
@@ -685,7 +685,7 @@ sint32 st03_room7_first_script(ST03_VIEW *wp)
         else
         {
             Sce_flag_on(0x239);
-            Sce_slot_open_keep(D_801151DC);
+            Sce_slot_open_keep(st03_room7_slots);
         }
     }
     Sce_flag_on(0x1FF);

@@ -144,12 +144,12 @@ void st04_room0_script_0(STAGE_ROOM *wp)
                 stcom36_objs_open(2);
                 if (!Sce_flag_test(0x20))
                 {
-                    lead         = Sce_slot_open_keep(&D_8010C9DC[0]);
-                    ep           = Sce_slot_open_keep(&D_8010C9DC[1]);
+                    lead         = Sce_slot_open_keep(&st04_room0_slots[0]);
+                    ep           = Sce_slot_open_keep(&st04_room0_slots[1]);
                     ep->value_C4 = lead->position;
-                    ep           = Sce_slot_open_keep(&D_8010C9DC[2]);
+                    ep           = Sce_slot_open_keep(&st04_room0_slots[2]);
                     ep->value_C4 = lead->position;
-                    Sce_slot_open_keep(&D_8010C9DC[3]);
+                    Sce_slot_open_keep(&st04_room0_slots[3]);
                     wp->routine_4 = 10;
                 }
                 else

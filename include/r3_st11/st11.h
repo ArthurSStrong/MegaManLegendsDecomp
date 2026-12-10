@@ -21,7 +21,7 @@ extern uint8 D_80109BA4[];
 extern uint8 D_80109BAC[];
 extern uint8 st11_exit_lock_ids[];
 extern uint8 st11_shl02_box[];
-extern uint8 D_8010E1B8[];
+extern uint8 st11_first_script_slots_0[];
 
 void Sce_slot_open_list(uint8 *);
 void st11_room0_script_1(STAGE_ROOM *wp);
@@ -42,7 +42,7 @@ extern uint8 st11_exit_lock_tbl[][8];
 extern STAGE_ROOM_FUNC st11_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st11_room_script_tbl[];
 void Sce_slot_open_keep(void *entry);
-extern uint8 D_8010E1CC[];
+extern uint8 st11_first_script_slots_1[];
 void st11_room_reset(void);
 void st11_room_script(void);
 sint32 st11_first_script(void);

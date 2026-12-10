@@ -102,7 +102,7 @@ void st10_room0_script_1(STAGE_ROOM *wp)
         }
         else
         {
-            slot = Sce_slot_open(D_801101B4);
+            slot = Sce_slot_open(st10_room0_slots_0);
             slot->flags_6 &= ~0x20;
         }
         wp->routine_4++;

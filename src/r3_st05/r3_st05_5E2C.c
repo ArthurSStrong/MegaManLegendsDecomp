@@ -909,9 +909,9 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
             }
             if (Sce_flag_test(0x204) != 0 && Sce_flag_test(0x206) == 0)
             {
-                Sce_slot_open_keep(D_8013776C);
-                Sce_slot_open_keep(&D_80137780[STAGE_FRAME & 3]);
-                Sce_slot_open_keep(&D_801377D0[(STAGE_FRAME & 0x30) >> 4]);
+                Sce_slot_open_keep(st05_room0_slots_2);
+                Sce_slot_open_keep(&st05_room0_slots_3[STAGE_FRAME & 3]);
+                Sce_slot_open_keep(&st05_room0_slots_4[(STAGE_FRAME & 0x30) >> 4]);
                 stcom36_objs_open(0x16);
                 Sce_flag_on(0x7E0);
                 wp->routine_4 = 0xFE;
@@ -919,8 +919,8 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
             }
             if (Sce_flag_test(0x212) != 0 && Sce_flag_test(0x213) == 0)
             {
-                obj            = Sce_slot_open_keep(&D_8013232C[0]);
-                obj->u_B8.part = Sce_slot_open_keep(&D_8013232C[1]);
+                obj            = Sce_slot_open_keep(&st05_room0_slots_1[0]);
+                obj->u_B8.part = Sce_slot_open_keep(&st05_room0_slots_1[1]);
                 stcom36_objs_open(0x17);
                 Sce_flag_on(0x235);
                 Sce_flag_on(0x7E0);
@@ -929,10 +929,10 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
             }
             if (Sce_flag_test(0x209) != 0 && Sce_flag_test(0x211) == 0)
             {
-                Sce_slot_open_keep(&D_8013098C[0]);
+                Sce_slot_open_keep(&st05_room0_slots_0[0]);
                 if (Sce_flag_test(0x20D) != 0)
                 {
-                    Sce_slot_open_keep(&D_8013098C[1]);
+                    Sce_slot_open_keep(&st05_room0_slots_0[1]);
                 }
                 wp->routine_4 = 0xFF;
                 break;

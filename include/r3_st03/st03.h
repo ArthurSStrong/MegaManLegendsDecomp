@@ -648,7 +648,7 @@ extern ST03_EMIT D_80115188[4];
 // GCC doesn't relate them to the walking pointer.
 #define ST03_EMIT_TBL ((ST03_EMIT(*)[4])0x80115148)
 extern STAGE_SCRIPT_ENTRY D_801151C8[];
-extern uint8 D_801151DC[];
+extern uint8 st03_room7_slots[];
 extern sint32 D_801152E0;
 extern uint8 st03_exit_lock_ids[];
 extern uint8 st03_exit_lock_tbl[][8];
@@ -669,7 +669,7 @@ extern uint8 st03_event_08_script_5[];
 extern uint8 st03_event_08_camera_6[];
 extern STCOM_SVECTOR D_801164DC;
 extern uint8 st03_event_60_camera[];
-extern uint8 D_80116754[];
+extern uint8 st03_room2_slots[];
 extern STAGE_ROOM2_FUNC st03_event_60_script[];
 extern STAGE_SLOT_FUNC D_80116790[];
 extern uint8 st03_event_61_camera[];

@@ -450,7 +450,7 @@ sint32 st0f_room0_first_script(void)
     if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x27) && Sce_flag_test(0x207) &&
         !Sce_flag_test(0x545))
     {
-        Sce_slot_open_keep(D_80106104);
+        Sce_slot_open_keep(st0f_room0_slots);
     }
     Sce_flag_on(0x1FF);
     return 0;
@@ -465,7 +465,7 @@ sint32 st0f_room1_first_script(STAGE_ROOM_WORK *wp)
         case 0:
             if (STAGE_GAME_VALUE_52 >= 2)
             {
-                slot = Sce_slot_open_keep(D_80106144);
+                slot = Sce_slot_open_keep(st0f_room1_slots_1);
                 wp->routine_4++;
                 if (Sce_flag_test(0x212) && !Sce_flag_test(0x214))
                 {
@@ -475,7 +475,7 @@ sint32 st0f_room1_first_script(STAGE_ROOM_WORK *wp)
                 }
                 if (Sce_flag_test(0x209) && !Sce_flag_test(0x211) && Sce_flag_test(0x545))
                 {
-                    Sce_slot_open_keep(D_80106118);
+                    Sce_slot_open_keep(st0f_room1_slots_0);
                 }
                 return 1;
             }

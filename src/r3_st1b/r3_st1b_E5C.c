@@ -202,14 +202,14 @@ sint32 st1b_room7_first_script(STAGE_ROOM *wp)
             }
             if (Sce_flag_test(0x2A) && !Sce_flag_test(0x249))
             {
-                Sce_slot_open_keep(D_8010DA8C);
+                Sce_slot_open_keep(st1b_room7_slots_1);
                 Sce_flag_on(0x249);
                 wp->routine_4 = 0xFF;
             }
             else if (Sce_flag_test(0x238) && !Sce_flag_test(0x239))
             {
                 Sce_flag_on(0x239);
-                Sce_slot_open_keep(D_8010D988);
+                Sce_slot_open_keep(st1b_room7_slots_0);
             }
             break;
         case 0xFF:

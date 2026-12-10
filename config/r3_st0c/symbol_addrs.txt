@@ -346,3 +346,5 @@ st0c_room0_script_9 = 0x8010122C; // type:func
 st0c_room_script_10_tbl = 0x8010C828;
 st0c_room0_script_10 = 0x80101280; // type:func
 st0c_room0_first_script = 0x801012D4; // type:func
+st0c_room0_slots_0 = 0x8010CB70;
+st0c_room0_slots_1 = 0x8010D874;

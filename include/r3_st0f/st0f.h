@@ -93,8 +93,8 @@ extern uint8 D_801058E8[];
 extern uint8 D_801058F0[];
 extern uint8 st0f_exit_lock_ids[];
 extern uint8 st0f_em13_03_box[];
-extern uint8 D_80106104[];
-extern uint8 D_80106118[];
+extern uint8 st0f_room0_slots[];
+extern uint8 st0f_room1_slots_0[];
 extern uint8 D_80106138[];
 
 void Sce_slot_open_list(uint8 *);
@@ -168,7 +168,7 @@ void st0f_em26_02_common_init(ST0F_OBJ *wp);
 void st0f_em13_03_move(ST0F_OBJ *wp);
 void st0f_em26_02_move(ST0F_OBJ *wp);
 
-extern uint8 D_80106144[];
+extern uint8 st0f_room1_slots_1[];
 extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_3cd8; // position for Camera_move_set_pause
 extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_4490; // position for Camera_move_set_pause
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);

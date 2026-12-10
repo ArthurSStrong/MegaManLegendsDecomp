@@ -116,8 +116,8 @@ extern uint8 D_80112F98[];
 extern uint8 D_80112FA0[];
 extern uint8 D_80112FA8[];
 extern uint8 st08_exit_lock_ids[];
-extern uint8 D_80113190[];
-extern uint8 D_801131B8[];
+extern uint8 st08_room1_slots_0[];
+extern uint8 st08_room5_slots_0[];
 extern uint8 st08_event_55_script[];
 extern uint8 st08_em4a_01_box[];
 extern uint8 st08_shl2f_box[];
@@ -195,8 +195,8 @@ void st08_em1b_01_model_init(STAGE_ACTOR *wp);
 
 void Sce_slot_open_keep(void *entry);
 void Sce_light_add(sint32 arg);
-extern uint8 D_801131CC[];
-extern STAGE_SCRIPT_ENTRY D_801131E0[];
+extern uint8 st08_room5_slots_1[];
+extern STAGE_SCRIPT_ENTRY st08_room5_slots_2[];
 sint32 st08_room5_first_script(STAGE_ROOM_WORK *wp);
 
 void st08_w50_39_init(STAGE_OBJ50 *wp);
@@ -286,7 +286,7 @@ typedef struct
 #define ST08_PL ((ST08_PL_WORK *)&Player_work)
 
 extern ST08_MUSIC D_8011297C[];
-extern uint8 D_801131A4[];
+extern uint8 st08_room1_slots_1[];
 void st08_room_map_obj_swap(void);
 void func_80101478(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);

@@ -592,7 +592,7 @@ extern uint8 st05_event_0e_camera_1[];
 extern uint8 st05_event_58_slots[];
 extern uint8 D_80130788[];
 extern uint8 D_80130984[];
-extern STAGE_SCRIPT_ENTRY D_8013098C[];
+extern STAGE_SCRIPT_ENTRY st05_room0_slots_0[];
 extern uint8 st05_exit_lock_ids[];
 extern uint8 st05_exit_lock_tbl[][8];
 extern uint8 D_80130A24[];
@@ -682,16 +682,16 @@ extern uint8 D_801322CD[];
 extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
 // Where each variant of st05_shl22_init's prop starts.
 extern STCOM_SVECTOR st05_shl22_start_pos_tbl[];
-extern STAGE_SCRIPT_ENTRY D_8013232C[];
+extern STAGE_SCRIPT_ENTRY st05_room0_slots_1[];
 extern STAGE_SCRIPT_ENTRY D_80132354[];
 extern uint16 st05_shl22_turn_tbl[];
 extern uint8 D_801323A0[];
 extern uint8 D_801323A8[];
 extern uint8 st05_shl02_box[];
 extern uint8 D_80137760[];
-extern STAGE_SCRIPT_ENTRY D_8013776C[];
-extern STAGE_SCRIPT_ENTRY D_80137780[]; // by STAGE_FRAME & 3
-extern STAGE_SCRIPT_ENTRY D_801377D0[]; // by (STAGE_FRAME & 0x30) >> 4
+extern STAGE_SCRIPT_ENTRY st05_room0_slots_2[];
+extern STAGE_SCRIPT_ENTRY st05_room0_slots_3[]; // by STAGE_FRAME & 3
+extern STAGE_SCRIPT_ENTRY st05_room0_slots_4[]; // by (STAGE_FRAME & 0x30) >> 4
 extern STCOM_SVECTOR D_80137820[];      // by value_E (st05_w50_1e_close)
 extern STCOM_SVECTOR D_80137840[][4];   // camera angles by variant and value_E (st05_w50_1e_close)
 extern uint8 D_801378B0[];

@@ -489,11 +489,11 @@ sint32 st08_room1_first_script(STAGE_ROOM *wp)
         }
         if (Sce_flag_test(0x22E) && Sce_flag_test(0x22F))
         {
-            Sce_slot_open_keep(D_80113190);
+            Sce_slot_open_keep(st08_room1_slots_0);
         }
         if (Sce_flag_test(0x55) && !Sce_flag_test(0x233))
         {
-            Sce_slot_open_keep(D_801131A4);
+            Sce_slot_open_keep(st08_room1_slots_1);
         }
         Sce_flag_on(0x7E6);
     }
@@ -507,15 +507,15 @@ sint32 st08_room5_first_script(STAGE_ROOM_WORK *wp)
     {
         if (!Sce_flag_test(0x234))
         {
-            Sce_slot_open_keep(D_801131B8);
+            Sce_slot_open_keep(st08_room5_slots_0);
             Sce_light_add(0xB);
         }
         else
         {
-            Sce_slot_open_keep(D_801131CC);
+            Sce_slot_open_keep(st08_room5_slots_1);
         }
-        Sce_slot_open_keep(&D_801131E0[0]);
-        Sce_slot_open_keep(&D_801131E0[1]);
+        Sce_slot_open_keep(&st08_room5_slots_2[0]);
+        Sce_slot_open_keep(&st08_room5_slots_2[1]);
     }
     Sce_flag_on(0x1FF);
     return 0;
