@@ -127,14 +127,14 @@ void st02_lens_flare_init(STAGE_OBJ *wp);
 void st02_uv_anim_open(STAGE_EV *wp);
 
 // Routines of this module (parameter types from their bodies and callers).
-void func_80100950(STAGE_ROOM *wp);
+void st02_script_step_0950(STAGE_ROOM *wp);
 void st02_em0a_04_pose_3_0(STAGE_OBJ *wp);
 void st02_event_script_step_17(STAGE_ROOM *wp);
 void st02_w5a4_05_04_pose_0_2(STAGE_OBJ *wp);
 void st02_w5a4_06_04_pose_9_1(STAGE_OBJ *wp);
 void st02_event_script_step_12(STAGE_ROOM *wp);
 void st02_w5a4_05_04_pose_9_1(STAGE_OBJ *wp);
-void func_80103818(STAGE_OBJ *wp);
+void st02_pose_7984_1(STAGE_OBJ *wp);
 void st02_event_script_step_5(STAGE_ROOM *wp);
 void st02_event_script_step_8(STAGE_ROOM *wp);
 void st02_event_script_step_9(STAGE_ROOM *wp);
@@ -147,7 +147,7 @@ void st02_w5a4_06_04_pose_9_0(STAGE_OBJ *wp);
 void st02_w5a4_06_04_pose_9_2(STAGE_OBJ *wp);
 void st02_event_script_step_27(STAGE_ROOM *wp);
 void st02_w5a4_05_04_pose_9_2(STAGE_OBJ *wp);
-void func_801037D4(STAGE_OBJ *wp);
+void st02_pose_7984_0(STAGE_OBJ *wp);
 void st02_em27_04_init(STAGE_OBJ *wp);
 void st02_actor_anim_15(STAGE_OBJ *wp);
 void st02_actor_anim_16(STAGE_OBJ *wp);
@@ -163,7 +163,7 @@ void st02_em0a_04_init(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_2(STAGE_OBJ *wp);
 void st02_em0a_04_pose_1(STAGE_OBJ *wp);
 void st02_w5a4_06_04_move(STAGE_OBJ *wp);
-void func_801010D4(STAGE_ROOM *wp);
+void st02_script_step_10d4(STAGE_ROOM *wp);
 void st02_w5a4_06_04_init(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_1(STAGE_OBJ *wp);
 void st02_w5a4_05_04_init(STAGE_OBJ *wp);
@@ -213,7 +213,7 @@ extern sint8 D_800BBCC0;
 
 extern sint32 st02_jet_flame_puff_color_tbl[];
 
-// A work slot whose +0x44 points at the object that made it (func_80103850).
+// A work slot whose +0x44 points at the object that made it (st02_pose_7984_2).
 typedef struct
 {
     uint8 reserved00[0xC];  // 00

@@ -5,3 +5,4 @@ shl07_move_tbl = 0x800D8C28;
 shl07_init = 0x800D8840; // type:func
 shl07_main = 0x800D888C; // type:func
 shl07_push_tbl = 0x800D8C30;
+shl07_nop = 0x800D8C20; // type:func

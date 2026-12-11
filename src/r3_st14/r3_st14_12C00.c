@@ -202,7 +202,8 @@ sint32 st14_eve17_box_test_6(void)
     return 0;
 }
 
-sint32 func_80113330(void)
+// Not referenced.
+sint32 st14_always_true(void)
 {
     return 1;
 }

@@ -85,7 +85,7 @@ void st12_room_reset(void);
 void st12_room_script(void);
 sint32 st12_first_script(void);
 void st12_event_script_step_1(STAGE_ROOM *wp);
-void func_80100B60(STAGE_ROOM *wp);
+void st12_script_step_0b60(STAGE_ROOM *wp);
 void st12_event_init(STAGE_ROOM *wp);
 
 extern STCOM_SVECTOR D_801087C0[];

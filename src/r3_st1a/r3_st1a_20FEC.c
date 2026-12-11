@@ -442,7 +442,8 @@ void st1a_shl32_atari_set(ST1A_DEBRIS *wp)
     wp->hit_C4 = 0;
 }
 
-void func_80122064(STAGE_OBJ *wp)
+// Opens explosion variant 2 at the object. Not referenced.
+void st1a_explosion_open(STAGE_OBJ *wp)
 {
     STAGE_OBJ50 *ep;
 
@@ -780,7 +781,8 @@ void st1a_shl33_atari_set(ST1A_10C *wp)
     wp->value_C4 = 0;
 }
 
-void func_80122C5C(STAGE_OBJ *wp)
+// Same code as st1a_explosion_open. Not referenced.
+void st1a_explosion_open_2c5c(STAGE_OBJ *wp)
 {
     STAGE_OBJ50 *ep;
 

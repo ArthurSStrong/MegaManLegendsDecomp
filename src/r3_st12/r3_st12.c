@@ -287,7 +287,9 @@ void st12_event_script_step_5(STAGE_ROOM *wp)
     }
 }
 
-void func_80100B60(STAGE_ROOM *wp)
+// Script step: hides two children, swaps four map models and requests entry 0.
+// Not referenced.
+void st12_script_step_0b60(STAGE_ROOM *wp)
 {
     uint32 i;
 

@@ -951,7 +951,7 @@ void st1a_w50_31_move(ST1A_50 *wp);
 void st1a_w50_37_setup(STAGE_FX *wp);
 void st1a_eve21_move(STAGE_EV *wp);
 
-void func_80122C5C(STAGE_OBJ *wp);
+void st1a_explosion_open_2c5c(STAGE_OBJ *wp);
 
 void st1a_face_update_144c8(STAGE_OBJ *wp, STAGE_FACE *face);
 void st1a_face_update_14b70(STAGE_OBJ *wp, STAGE_FACE *face);

@@ -358,7 +358,7 @@ void st06_event_0f_script_1_step_0(void);
 void st06_event_0f_script_1_step_1(void);
 
 void Sce_script_next(void);
-void func_80105C14(void);
+void st06_script_next(void);
 
 void st06_em28_02_close(STAGE_OBJ *wp);
 
@@ -379,7 +379,7 @@ void st06_shl16_close(STAGE_OBJ *wp);
 
 void st06_stcom36_script_run_2124(void);
 
-void func_8010313C(STAGE_OBJ *wp);
+void st06_script_38a4_step_1(STAGE_OBJ *wp);
 
 void st06_event_12_script_1_step_9(STAGE_ROOM *wp);
 
@@ -401,7 +401,7 @@ extern sint32 D_8012BECC;
 #else
 extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
 #endif
-void func_80101294(void);
+void st06_em_pair_close(void);
 
 void st06_em2e_state_2(STAGE_OBJ *wp);
 

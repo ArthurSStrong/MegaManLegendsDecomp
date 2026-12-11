@@ -371,7 +371,7 @@ void st00_event_01_script_step_2(STAGE_ROOM *wp);
 
 void st00_event_01_script_step_4(STAGE_ROOM *wp);
 
-void func_80100D04(STAGE_ROOM *wp);
+void st00_script_step_0d04(STAGE_ROOM *wp);
 
 void st00_event_01_script_step_15(STAGE_ROOM *wp);
 

@@ -3317,7 +3317,8 @@ void st0b_w5a4_0c_01_splash_open(ST0B_OBJ *wp)
     st0b_drops_open(1, 0, 8, &wp->pos_3C8);
 }
 
-void func_801070B0(ST0B_OBJ *wp)
+// Not referenced.
+void st0b_w5a4_0c_01_close_70b0(ST0B_OBJ *wp)
 {
     st0b_w5a4_0c_01_close(wp);
 }

@@ -1502,7 +1502,8 @@ sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp)
     return 1;
 }
 
-void func_8010F0D4(STAGE_OBJ *wp)
+// Not referenced.
+void st0a_w5a4_01_01_close_f0d4(STAGE_OBJ *wp)
 {
     st0a_w5a4_01_01_close(wp);
 }

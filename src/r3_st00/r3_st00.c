@@ -363,7 +363,8 @@ void st00_event_01_script_step_12(STAGE_ROOM *wp)
     }
 }
 
-void func_80100D04(STAGE_ROOM *wp)
+// Script step: on its first frame, sends child_30 to routine 3. Not referenced.
+void st00_script_step_0d04(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {

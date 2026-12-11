@@ -509,7 +509,7 @@ void st14_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void st14_w5a4_17_move(STAGE_OBJ *wp);
 void st14_w5a4_17_action_0(STAGE_OBJ *wp);
 void st14_w5a4_17_action_6(STAGE_OBJ *wp);
-sint32 func_80113330(void);
+sint32 st14_always_true(void);
 void st14_em4b_state_3(STAGE_OBJ *wp);
 void st14_event_25_script_1_step_2(STAGE_ROOM *wp);
 void st14_w5a4_15_pose_1(STAGE_OBJ *wp);

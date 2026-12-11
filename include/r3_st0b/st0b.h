@@ -363,7 +363,7 @@ void Sce_script_next(void);
 void st0b_event_26_script_0_step_0(void);
 
 void st0b_w5a4_0c_01_close(ST0B_OBJ *wp);
-void func_801070B0(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_close_70b0(ST0B_OBJ *wp);
 
 void st0b_w5a4_0c_01_action_4(STAGE_OBJ *wp);
 

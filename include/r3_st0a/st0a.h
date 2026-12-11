@@ -920,7 +920,7 @@ sint32 st0a_em00_06_damage(ST0A_EN *wp);
 void Sce_slot_open_list(uint8 *);
 void st0a_room_list_open(STAGE_ROOM *wp);
 void st0a_event_14_run(STAGE_ROOM *wp);
-void func_8010F0D4(STAGE_OBJ *wp);
+void st0a_w5a4_01_01_close_f0d4(STAGE_OBJ *wp);
 void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
 void st0a_event_15_run(STAGE_ROOM *wp);
 void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col);

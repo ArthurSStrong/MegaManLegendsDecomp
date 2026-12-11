@@ -115,6 +115,7 @@ void shl07_main(SHL_WORK *wp)
     }
 }
 
-void func_800D8C20(void)
+// Not referenced.
+void shl07_nop(void)
 {
 }

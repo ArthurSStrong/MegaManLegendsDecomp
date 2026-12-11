@@ -700,3 +700,4 @@ st00_w48_09_puff_open = 0x80118648; // type:func
 st00_w48_09_puff = 0x80118814; // type:func
 st00_nop_18518 = 0x80118518; // type:func
 st00_event_step_call_102c = 0x8010102C; // type:func
+st00_script_step_0d04 = 0x80100D04; // type:func

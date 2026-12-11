@@ -469,7 +469,8 @@ void st06_em_open(ST06_SPAWN *rec)
     }
 }
 
-void func_80101294(void)
+// Closes the two objects st06_em_pair_open spawns. Not referenced.
+void st06_em_pair_close(void)
 {
     Close_EM_WORK(D_8012BEC8[0]);
     Close_EM_WORK(D_8012BECC);
@@ -1446,7 +1447,8 @@ void st06_event_10_step_6(STAGE_ROOM *wp)
     wp->flags_0 = 0;
 }
 
-void func_8010305C(STAGE_ROOM *wp)
+// Steps of the script D_801238A4 (sound, XA and placement). Not referenced.
+void st06_script_38a4_step_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_6)
     {
@@ -1474,7 +1476,7 @@ void func_8010305C(STAGE_ROOM *wp)
     }
 }
 
-void func_8010313C(STAGE_OBJ *wp)
+void st06_script_38a4_step_1(STAGE_OBJ *wp)
 {
     if (wp->value_10 == 2)
     {
@@ -1482,7 +1484,7 @@ void func_8010313C(STAGE_OBJ *wp)
     }
 }
 
-void func_80103164(STAGE_ROOM *wp)
+void st06_script_38a4_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -1499,7 +1501,7 @@ void func_80103164(STAGE_ROOM *wp)
     }
 }
 
-void func_801031C4(STAGE_ROOM *wp)
+void st06_script_38a4_step_3(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_OBJ *child;
@@ -2892,7 +2894,8 @@ void st06_event_13_script_0_step_20_5b8c(STAGE_ROOM *wp)
     }
 }
 
-void func_80105C14(void)
+// Not referenced.
+void st06_script_next(void)
 {
     Sce_script_next();
 }

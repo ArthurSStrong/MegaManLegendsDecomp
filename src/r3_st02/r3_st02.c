@@ -307,7 +307,8 @@ void st02_event_script_step_9(STAGE_ROOM *wp)
     }
 }
 
-void func_80100950(STAGE_ROOM *wp)
+// Script step: on its first frame, sends child_24 to routine 4. Not referenced.
+void st02_script_step_0950(STAGE_ROOM *wp)
 {
     STAGE_OBJ *temp_v1;
 
@@ -566,7 +567,9 @@ void st02_event_script_step_21(STAGE_ROOM *wp)
     }
 }
 
-void func_801010D4(STAGE_ROOM *wp)
+// Script step: stops child_30 and sends it to routine 3, with puffs every 8 frames.
+// Not referenced.
+void st02_script_step_10d4(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -1690,14 +1693,15 @@ void st02_actor_anim_1(STAGE_OBJ *wp)
     }
 }
 
-void func_801037D4(STAGE_OBJ *wp)
+// Steps of the pose table at the end of D_801078D0 (0x80107984). Not referenced.
+void st02_pose_7984_0(STAGE_OBJ *wp)
 {
     EM_Char_Set(wp, 7, 0);
     wp->u_C.b.byte_C = 0x5A;
     wp->routine_2++;
 }
 
-void func_80103818(STAGE_OBJ *wp)
+void st02_pose_7984_1(STAGE_OBJ *wp)
 {
     wp->u_C.b.byte_C = (uint8)wp->u_C.b.byte_C - 1;
     if (*wp->anim_98 == 0x1C)
@@ -1706,7 +1710,7 @@ void func_80103818(STAGE_OBJ *wp)
     }
 }
 
-void func_80103850(ST02_CHILD *wp)
+void st02_pose_7984_2(ST02_CHILD *wp)
 {
     if (--wp->timer_C == 0)
     {
