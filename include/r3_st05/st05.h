@@ -2393,7 +2393,7 @@ typedef struct
 void SetTile(ST05_TILE *p);
 
 // A full-screen tile and its draw mode per display buffer (st05_event_06_step_4 sets them up,
-// func_80102944 draws them; the tiles' fields are also reached as their own symbols,
+// st05_event_06_dark_draw draws them; the tiles' fields are also reached as their own symbols,
 // D_80137DC4..D_80137DDE).
 extern ST05_TILE D_80137DC0[2];
 extern DR_MODE D_80137DE0[2];
@@ -2520,7 +2520,7 @@ void st05_event_06_step_0(STAGE_ROOM *wp);
 void st05_event_06_step_4(STAGE_ROOM *wp);
 void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp);
 void st05_event_06_step_6(STAGE_ROOM *wp);
-void func_80102944(void);
+void st05_event_06_dark_draw(void);
 void st05_event_task_set(uint8 index, uint8 kind);
 void st05_event_task_clear(void);
 
@@ -2550,7 +2550,7 @@ typedef struct
     sint32 value_4C;        // 4C
 } ST05_PRIZE;
 
-sint32 func_8012AFA0(void);
+sint32 st05_w50_1e_clear_check(void);
 
 extern ST05_PROP_FUNC st05_shl22_action_tbl[]; // routine_1 handlers (st05_shl22_main)
 

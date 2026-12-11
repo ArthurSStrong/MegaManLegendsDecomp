@@ -771,7 +771,7 @@ void st0e_w50_08_variant_0_1_action_1(STAGE_FX *wp);
 void st0e_event_19_script_1_step_3(STAGE_ROOM *wp);
 void st0e_em3e_action_0(STAGE_OBJ *wp);
 void st0e_shl1c_variant_4_main(STAGE_OBJ *wp);
-void func_80105414(ST0E_ACTOR *wp);
+void st0e_em3e_fall_step(ST0E_ACTOR *wp);
 void st0e_em3e_action_2_next(ST0E_ACTOR *wp);
 void st0e_em3e_action_2(STAGE_OBJ *wp);
 void st0e_w5a4_05_06_pose_1(STAGE_OBJ *wp);

@@ -449,3 +449,4 @@ st0a_event_15_fade = 0x80101BB4; // type:func
 st0a_w5a4_01_01_view_check = 0x8010E8A0; // type:func
 st0a_event_15_lift_move = 0x80101A78; // type:func
 st0a_w5a4_01_01_close_f0d4 = 0x8010F0D4; // type:func
+st0a_w5a4_01_01_vtx_shift = 0x8010E9C8; // type:func

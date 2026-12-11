@@ -131,7 +131,7 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
                     Map_obj_hit_damage(Scr_cell_get(&D_80137820[wp->value_E]) | 0xF0000, 10000);
                     Sce_flag_on(0x672);
                 }
-                func_8012AFA0();
+                st05_w50_1e_clear_check();
                 wp->fx_44 = fx;
                 wp->flags_0 &= ~2;
                 wp->routine_1++;
@@ -198,7 +198,7 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
                 {
                     Sce_flag_on(0x672);
                 }
-                func_8012AFA0();
+                st05_w50_1e_clear_check();
                 wp->routine_1++;
             }
             break;
@@ -217,7 +217,8 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
     }
 }
 
-sint32 func_8012AFA0(void)
+// Once both targets (flags 0x671 and 0x672) are broken, sets the result flags and lights.
+sint32 st05_w50_1e_clear_check(void)
 {
     if (Sce_flag_test(0x671) && Sce_flag_test(0x672))
     {

@@ -978,7 +978,7 @@ void st0a_w5a4_01_01_action_11(ST0A_EM *wp);
 sint32 st0a_w5a4_01_01_view_check(ST0A_EM *wp);
 sint32 st0a_w5a4_01_01_action_pick(ST0A_EM *wp);
 void st0a_w5a4_01_01_shot_pos_set(ST0A_EM *wp, sint32 index);
-void func_8010E9C8(ST0A_EM *wp, sint32 side);
+void st0a_w5a4_01_01_vtx_shift(ST0A_EM *wp, sint32 side);
 sint32 st0a_w5a4_01_01_shot_open(ST0A_EM *wp, sint32 index);
 uint8 *Model_face_get(void *model, sint32 id);
 sint32 Player_atari_off(void);

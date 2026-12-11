@@ -987,3 +987,5 @@ st05_event_07_pl_demo = 0x8010301C; // type:func
 st05_event_07_child_demo = 0x801032A0; // type:func
 st05_w50_32_main_2_next = 0x8012B8FC; // type:func
 st05_shl22_end_fx_open = 0x801267B0; // type:func
+st05_w50_1e_clear_check = 0x8012AFA0; // type:func
+st05_event_06_dark_draw = 0x80102944; // type:func

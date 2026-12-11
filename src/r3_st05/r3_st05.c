@@ -484,7 +484,7 @@ void st05_event_06_run(STAGE_ROOM *wp)
             Sce_camera_script_exec();
             if (D_80137DBC != 0)
             {
-                func_80102944();
+                st05_event_06_dark_draw();
             }
             switch (D_80137DF8)
             {
@@ -1113,7 +1113,8 @@ void st05_entry_set(uint8 arg0)
     D_800C3570 = 0xFF;
 }
 
-void func_80102944(void)
+// Draws the subtractive full-screen quad of event 06.
+void st05_event_06_dark_draw(void)
 {
     POLY_FT4 *poly;
     DR_MODE *mode;

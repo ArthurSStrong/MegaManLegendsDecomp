@@ -197,13 +197,14 @@ void st0e_em3e_action_2(STAGE_OBJ *wp)
     st0e_em3e_bottom_limit(wp);
     if (wp->routine_2 == 0)
     {
-        func_80105414(wp);
+        st0e_em3e_fall_step(wp);
         return;
     }
     st0e_em3e_action_2_next(wp);
 }
 
-void func_80105414(ST0E_ACTOR *wp)
+// Until value_A7 (landed) is set, falls at 0xF0 while value_A4 is 9; then stops and goes on.
+void st0e_em3e_fall_step(ST0E_ACTOR *wp)
 {
     if (wp->value_A7 != 0)
     {
@@ -247,7 +248,7 @@ void st0e_em3e_action_3(STAGE_OBJ *wp)
     st0e_em3e_bottom_limit(wp);
     if (wp->routine_2 == 0)
     {
-        func_80105414(wp);
+        st0e_em3e_fall_step(wp);
         return;
     }
     st0e_em3e_action_3_end(wp);

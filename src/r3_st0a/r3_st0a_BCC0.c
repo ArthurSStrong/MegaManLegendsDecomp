@@ -661,7 +661,7 @@ void st0a_w5a4_01_01_action_3(ST0A_EM *wp)
                 wp->routine_2++;
                 ext->timer_4 = 0xA;
             }
-            func_8010E9C8(wp, 0);
+            st0a_w5a4_01_01_vtx_shift(wp, 0);
             break;
         case 3:
             if (--ext->timer_4 < 0)
@@ -711,7 +711,7 @@ void st0a_w5a4_01_01_action_3(ST0A_EM *wp)
                 ext->timer_4 = 0xF;
                 ext->flags_0 &= ~2;
             }
-            func_8010E9C8(wp, 1);
+            st0a_w5a4_01_01_vtx_shift(wp, 1);
             break;
         case 6:
             if (--ext->timer_4 < 0)
@@ -771,7 +771,7 @@ void st0a_w5a4_01_01_action_4(ST0A_EM *wp)
                 wp->routine_2++;
                 ext->timer_4 = 0xA;
             }
-            func_8010E9C8(wp, 0);
+            st0a_w5a4_01_01_vtx_shift(wp, 0);
             break;
         case 3:
             if (--ext->timer_4 < 0)
@@ -820,7 +820,7 @@ void st0a_w5a4_01_01_action_4(ST0A_EM *wp)
                 ext->timer_4 = 0xF;
                 ext->flags_0 &= ~2;
             }
-            func_8010E9C8(wp, 1);
+            st0a_w5a4_01_01_vtx_shift(wp, 1);
             break;
         case 6:
             if (--ext->timer_4 < 0)
@@ -1280,7 +1280,9 @@ sint32 st0a_w5a4_01_01_action_pick(ST0A_EM *wp)
     return 3;
 }
 
-void func_8010E9C8(ST0A_EM *wp, sint32 side)
+// Moves vertices 4 and 5 of part 0x10E (all three levels) up (side 0) or down, with
+// their UVs.
+void st0a_w5a4_01_01_vtx_shift(ST0A_EM *wp, sint32 side)
 {
     ST0A_EM_EXT *ext;
     sint16 i;
