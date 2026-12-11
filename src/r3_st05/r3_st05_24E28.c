@@ -360,7 +360,7 @@ void st05_obj_nop_25c84(void)
 {
 }
 
-void func_80125C8C(ST05_OBJ *wp)
+void st05_shl22_state_4(ST05_OBJ *wp)
 {
     STCOM_SVECTOR pos;
     sint16 angle;
@@ -940,10 +940,10 @@ void st05_shl02_hit_effect_set(STAGE_SHOT *wp, sint32 arg)
 
 void st05_eve_kind_0(STAGE_OBJ *wp)
 {
-    D_80132408[wp->routine_0](wp);
+    st05_eve_kind_0_tbl[wp->routine_0](wp);
 }
 
-void func_80127190(ST05_EVENT *wp)
+void st05_eve_kind_0_init(ST05_EVENT *wp)
 {
     ST05_MODEL *model;
 
@@ -961,7 +961,7 @@ void func_80127190(ST05_EVENT *wp)
     wp->color_1C[1] = model->part_18[1]->color_24;
 }
 
-void func_80127224(ST05_GLOW_EV *wp)
+void st05_eve_kind_0_main(ST05_GLOW_EV *wp)
 {
     uint32 *colors;
     uint32 a;

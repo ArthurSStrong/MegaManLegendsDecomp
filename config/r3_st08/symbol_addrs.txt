@@ -477,3 +477,7 @@ st08_pl_pos_set_100c0 = 0x801100C0; // type:func
 st08_script_nop = 0x80102320; // type:func
 st08_room2_first_script = 0x80101404; // type:func
 st08_obj_nop = 0x8010A8E8; // type:func
+st08_rank_insert_low = 0x80110314; // type:func
+st08_prize_set = 0x801103A8; // type:func
+st08_entry_set_0724 = 0x80100724; // type:func
+st08_entry_set_159c = 0x8010159C; // type:func

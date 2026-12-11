@@ -1649,7 +1649,7 @@ void st1a_w5a4_05_07_move(STAGE_OBJ *wp)
 #ifdef __wasm32__
 void st1a_face_mouth_set_14478(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_eyes_set_144a0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void func_80114610(STAGE_OBJ *wp, STAGE_FACE *face);
+void st1a_face_update_14610(STAGE_OBJ *wp, STAGE_FACE *face);
 #endif
 
 void st1a_w5a4_05_07_variant_0_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_FACE *face)
@@ -1660,7 +1660,7 @@ void st1a_w5a4_05_07_variant_0_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_
             face->shadow_12 = 0;
             st1a_face_mouth_set_14478(wp, face, 0);
             st1a_face_eyes_set_144a0(wp, face, 0);
-            func_80114610(wp, face);
+            st1a_face_update_14610(wp, face);
             wp->routine_1++;
             break;
         case 1:
@@ -1697,7 +1697,7 @@ void st1a_w5a4_05_07_variant_0_init(ST1A_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_
                         break;
                 }
             }
-            func_80114610(wp, face);
+            st1a_face_update_14610(wp, face);
             break;
         case 2:
             if (scene->u_8.byte[1] == 8)
@@ -2320,7 +2320,7 @@ void st1a_face_update_144c8(STAGE_OBJ *wp, STAGE_FACE *face)
     face->prev_10 = face->shape_F;
 }
 
-void func_80114610(STAGE_OBJ *wp, STAGE_FACE *face)
+void st1a_face_update_14610(STAGE_OBJ *wp, STAGE_FACE *face)
 {
     STAGE_PL_VIEW *pl = &STAGE_PL;
 

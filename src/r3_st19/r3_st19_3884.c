@@ -1862,7 +1862,7 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
                 home->timer_16  = 0;
                 break;
             case 3:
-                if (func_80108CAC(pl->position, wp->position, 100, 100))
+                if (st19_em63_in_rect(pl->position, wp->position, 100, 100))
                 {
                     home->data_10 += 5;
                     st19_em63_cmd_read(wp);
@@ -1946,7 +1946,7 @@ void st19_em63_main(ST19_OBJ *wp)
     ST19_HOME *home;
 
     home = (ST19_HOME *)&wp->reserved348;
-    if (func_80108CAC(Player_work.position, wp->position, 0x1F40, 0x1F40))
+    if (st19_em63_in_rect(Player_work.position, wp->position, 0x1F40, 0x1F40))
     {
         wp->position_prev       = wp->position;
         wp->position_fixed_prev = wp->position_fixed.v;
@@ -2052,7 +2052,7 @@ void st19_em63_action_3(ST19_OBJ *wp)
     {
         wp->routine_0 = 1;
     }
-    if (home->value_18 != 0 || func_80108CAC(pl->position, wp->position, 100, 100))
+    if (home->value_18 != 0 || st19_em63_in_rect(pl->position, wp->position, 100, 100))
     {
         wp->routine_0 = 1;
     }
@@ -2069,7 +2069,7 @@ void st19_em63_action_4(ST19_OBJ *wp)
     {
         wp->routine_0 = 1;
     }
-    if (wp->value_360 != 0 || func_80108CAC(Player_work.position, wp->position, 100, 100))
+    if (wp->value_360 != 0 || st19_em63_in_rect(Player_work.position, wp->position, 100, 100))
     {
         wp->routine_0 = 1;
     }
@@ -2231,8 +2231,8 @@ void st19_em63_action_8(ST19_OBJ *wp)
         wp->routine_0 = 1;
         return;
     }
-    if (!func_80108CAC(wp->position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
-                       st19_em63_range_tbl[wp->variant_3][1]))
+    if (!st19_em63_in_rect(wp->position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
+                           st19_em63_range_tbl[wp->variant_3][1]))
     {
         wp->data_358  = D_80117C64;
         wp->routine_0 = 1;
@@ -2265,10 +2265,11 @@ void st19_em63_alert_check(ST19_OBJ *wp)
     }
     if (!(home->flags_14 & 1))
     {
-        if (func_80108CAC(STAGE_PL.position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
-                          st19_em63_range_tbl[wp->variant_3][1]) &&
-            func_80108CAC(STAGE_PL.position, wp->position, st19_em63_range_tbl[wp->variant_3][2],
-                          st19_em63_range_tbl[wp->variant_3][3]) &&
+        if (st19_em63_in_rect(STAGE_PL.position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
+                              st19_em63_range_tbl[wp->variant_3][1]) &&
+            st19_em63_in_rect(STAGE_PL.position, wp->position,
+                              st19_em63_range_tbl[wp->variant_3][2],
+                              st19_em63_range_tbl[wp->variant_3][3]) &&
             (wp->anim_AC != 0 || STAGE_PL.routine_1 >= 7 ||
              (STAGE_PL.routine_1 >= 2 && STAGE_PL.routine_1 < 4)))
         {
@@ -2281,8 +2282,9 @@ void st19_em63_alert_check(ST19_OBJ *wp)
             }
         }
     }
-    else if (!func_80108CAC(STAGE_PL.position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
-                            st19_em63_range_tbl[wp->variant_3][1]))
+    else if (!st19_em63_in_rect(STAGE_PL.position, home->pos_0,
+                                st19_em63_range_tbl[wp->variant_3][0],
+                                st19_em63_range_tbl[wp->variant_3][1]))
     {
         home->flags_14 &= ~1;
         home->data_C = D_80117C94[wp->variant_3];
@@ -2290,7 +2292,7 @@ void st19_em63_alert_check(ST19_OBJ *wp)
 }
 
 // Tests whether a is within w of b in x and d in z.
-uint8 func_80108CAC(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d)
+uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d)
 {
     if ((uint16)((a.x - b.x) + w) < w * 2 && (uint16)((a.z - b.z) + d) < d * 2)
     {
@@ -2326,7 +2328,7 @@ uint8 st19_em63_box_block(ST19_OBJ *wp)
     hit   = 0;
     pos.x = wp->position.x;
     pos.z = wp->position_prev.z;
-    if (func_80108CAC_box(D_80117EF0_S, pos, 0xAA, 0xFA))
+    if (st19_em63_in_rect_box(D_80117EF0_S, pos, 0xAA, 0xFA))
     {
         hit                    = 1;
         wp->position.x         = wp->position_prev.x;
@@ -2334,7 +2336,7 @@ uint8 st19_em63_box_block(ST19_OBJ *wp)
     }
     pos.x = wp->position_prev.x;
     pos.z = wp->position.z;
-    if (func_80108CAC_box(D_80117EF0_S, pos, 0xAA, 0xFA))
+    if (st19_em63_in_rect_box(D_80117EF0_S, pos, 0xAA, 0xFA))
     {
         wp->position.z         = wp->position_prev.z;
         wp->position_fixed.v.z = wp->position_fixed_prev.z;

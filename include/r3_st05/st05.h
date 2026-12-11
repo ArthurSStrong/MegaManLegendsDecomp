@@ -375,7 +375,7 @@ void st05_em00_06_close(STAGE_OBJ *wp);
 
 void st05_em05_03_close(STAGE_OBJ *wp);
 
-void func_801100DC(STAGE_OBJ *wp);
+void st05_em05_03_action_0(STAGE_OBJ *wp);
 
 void st05_em1a_action_0(STAGE_OBJ *wp);
 
@@ -439,7 +439,7 @@ void st05_shl22_end_run(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_shl22_demo_tbl[];
 void st05_shl22_demo_run(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC D_80132408[];
+extern STAGE_OBJ_FUNC st05_eve_kind_0_tbl[];
 void st05_eve_kind_0(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_w50_0e_tbl[];
@@ -811,8 +811,8 @@ extern sint16 *st05_pl_mouth_tbl[];
 extern sint16 *st05_pl_eyes_tbl[];
 extern STAGE_FX Effect_work_tbl[];
 sint32 Scr_cell_attr(void *arg);
-void func_80105E2C(sint8 index);
-uint8 func_80107D68(void);
+void st05_obj_end(sint8 index);
+uint8 st05_w50_32_open(void);
 
 extern void *st05_room_layer_tbl[];
 extern void *st05_room_spawn_tbl[];
@@ -1010,7 +1010,7 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp);
 extern uint32 stcom36_obj_bits;
 extern STAGE_SPAWNED *stcom36_E2_0000[];
 
-void func_80105F2C(sint8 index);
+void st05_obj_end_5f2c(sint8 index);
 
 void st05_room0_script_3(STAGE_ROOM *wp);
 void st05_room0_script_7(STAGE_ROOM *wp);
@@ -1560,7 +1560,7 @@ typedef void (*ST05_HOLDER_FUNC)(ST05_HOLDER *wp);
 
 extern ST05_HOLDER_FUNC st05_w5a4_09_05_tbl[];
 
-// A 0x24-byte event slot that cycles two four-color records (func_80127224).
+// A 0x24-byte event slot that cycles two four-color records (st05_eve_kind_0_main).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -1617,12 +1617,12 @@ extern STAGE_ROOM_FUNC *st05_room_script_tbl[];
 void Sce_exit_lock_list(void *a, void *b);
 
 sint32 Scr_height_calc(STCOM_SVECTOR *pos, void *a1, sint32 a2, sint32 a3);
-void func_8012B44C(STAGE_OBJ50 *wp);
+void st05_w50_23_matrix_set(STAGE_OBJ50 *wp);
 
 void Sce_flag_select(sint32 id);
 
 // A 0x34-byte record of the shop counters (by work slot value_F): where func_8012B680 puts the
-// player, and func_8012B948's numbers.
+// player, and st05_prize_set's numbers.
 typedef struct
 {
     sint32 value_0;         // 00
@@ -1806,7 +1806,8 @@ typedef struct
     uint32 *color_1C[2]; // 1C
 } ST05_EVENT;
 
-// A model part as func_80127190 reads it from a Stage_hed_model_get record: its colors at +0x24.
+// A model part as st05_eve_kind_0_init reads it from a Stage_hed_model_get record: its colors
+// at +0x24.
 typedef struct
 {
     uint8 reserved00[0x24]; // 00
@@ -1820,7 +1821,7 @@ typedef struct
     ST05_MODEL_PART *part_18[2]; // 18
 } ST05_MODEL;
 
-void func_80127190(ST05_EVENT *wp);
+void st05_eve_kind_0_init(ST05_EVENT *wp);
 
 // The bomb (SHL kind 6, a 0x10C-byte Open_SHL_WORK slot) a bomber carries above its head and
 // then throws.
@@ -2456,7 +2457,7 @@ sint32 st05_em00_06_damage(ST05_GUARD *wp);
 
 sint32 Muku_elevation(STCOM_SVECTOR *a, STCOM_SVECTOR *b, sint32 c, sint32 d);
 
-void func_8012B948(STAGE_OBJ50 *wp);
+void st05_prize_set(STAGE_OBJ50 *wp);
 
 // Player_work as the stage's player routines take it (r3_st03's ST03_PL): +0x428/+0x438 a second
 // position in 16.16 and in halfwords, +0x440 a rotation.
@@ -2501,7 +2502,7 @@ void Draw_dist_far(void);
 void Sce_script_timer_clear(void);
 void Gauge_clear(void);
 
-void func_80107CEC(void);
+void st05_em32_open(void);
 
 sint32 View_check(void *a, void *b, STCOM_SVECTOR *size, STCOM_FIXED_VECTOR *out);
 

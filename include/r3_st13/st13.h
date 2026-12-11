@@ -666,7 +666,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
 #else
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 #endif
-void func_80100988(void);
+void st13_room12_flags_clear(void);
 void st13_eve18_action_4(STAGE_OBJ *wp);
 void func_801009C8(void);
 sint32 st13_room13_first_script(STAGE_OBJ *wp);

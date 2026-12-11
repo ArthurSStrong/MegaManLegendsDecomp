@@ -688,3 +688,7 @@ st00_w50_03_variant_2_0 = 0x8011316C; // type:func
 st00_w50_03_variant_5_1_0 = 0x80113528; // type:func
 st00_w50_03_variant_3_1_2 = 0x801136A4; // type:func
 st00_w50_03_variant_4_1_3 = 0x80113B00; // type:func
+st00_jet_flame_3 = 0x80118520; // type:func
+st00_w48_04_open = 0x80113C30; // type:func
+st00_w48_03_open = 0x80113E10; // type:func
+st00_w48_09_open = 0x8011877C; // type:func

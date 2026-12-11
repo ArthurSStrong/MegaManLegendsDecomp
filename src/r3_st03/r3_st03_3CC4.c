@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st03.h"
 
-void func_80103CC4(sint8 index)
+void st03_obj_end(sint8 index)
 {
     STAGE_SPAWNED *obj;
 
@@ -352,7 +352,7 @@ void st03_script_nop_48d8(void)
 {
 }
 
-void func_801048E0(ST03_PL *wp)
+void st03_event_60_pl_pose_0(ST03_PL *wp)
 {
     STAGE_SCENE_WORK *scene;
     sint32 turn;
@@ -410,9 +410,9 @@ void func_801048E0(ST03_PL *wp)
     }
 }
 
-void func_80104A74(ST03_PL *wp)
+void st03_event_60_pl_update(ST03_PL *wp)
 {
-    D_80116790[wp->routine_C](wp);
+    st03_event_60_pl_pose_tbl[wp->routine_C](wp);
     Obj_pos_adj_round(&wp->fixed_428, &wp->pos_438);
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
@@ -458,7 +458,7 @@ void st03_event_60_run(STAGE_ROOM_WORK *wp)
             // fall through
         case 2:
             st03_event_step_call_4b40(wp);
-            func_80104A74(ST03_PL_PTR);
+            st03_event_60_pl_update(ST03_PL_PTR);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 2)
@@ -488,7 +488,7 @@ void st03_script_nop_4cfc(void)
 {
 }
 
-void func_80104D04(ST03_PL *wp)
+void st03_event_61_pl_pose_0(ST03_PL *wp)
 {
     STAGE_SCENE_WORK *scene;
 
@@ -551,9 +551,9 @@ void func_80104D04(ST03_PL *wp)
     }
 }
 
-void func_80104EBC(ST03_PL *wp)
+void st03_event_61_pl_update(ST03_PL *wp)
 {
-    D_80116860[wp->routine_C](wp);
+    st03_event_61_pl_pose_tbl[wp->routine_C](wp);
     Obj_pos_adj_round(&wp->fixed_428, &wp->pos_438);
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
@@ -607,7 +607,7 @@ void st03_event_61_run(STAGE_ROOM_WORK *wp)
             // fall through
         case 2:
             st03_event_step_call_4fb4(wp);
-            func_80104EBC(ST03_PL_PTR);
+            st03_event_61_pl_update(ST03_PL_PTR);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 2)

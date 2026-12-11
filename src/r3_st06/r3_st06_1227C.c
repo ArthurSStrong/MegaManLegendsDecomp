@@ -1103,7 +1103,7 @@ void st06_em2d_variant_0_init(ST06_OBJ *wp)
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
 
-void func_80114648(ST06_OBJ *wp)
+void st06_em2d_variant_0_state_1(ST06_OBJ *wp)
 {
     ST06_ANIM *anim;
 

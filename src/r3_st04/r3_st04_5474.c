@@ -426,7 +426,7 @@ void st04_em0f_02_move(ST04_ACTOR *wp)
     }
 }
 
-void func_801061D8(ST04_ACTOR *wp)
+void st04_em0f_02_variant_0(ST04_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // unused: reserves the frame's 0x10 extra bytes
     ST04_PL_WORK *pl;

@@ -164,7 +164,7 @@ void st13_room12_script_0(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8011729C);
-        func_80100988();
+        st13_room12_flags_clear();
         wp->value_4 = 0xFF;
     }
 }
@@ -203,7 +203,7 @@ sint32 st13_room0_first_script(void)
     return 0;
 }
 
-void func_80100988(void)
+void st13_room12_flags_clear(void)
 {
     sint32 var_s0;
 

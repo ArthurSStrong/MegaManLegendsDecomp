@@ -74,10 +74,10 @@ extern STAGE_SCRIPT_ENTRY D_80121AA8[];
 extern STAGE_SCRIPT_ENTRY D_80122060[];
 extern STAGE_SCRIPT_ENTRY D_80122074[];
 void Close_WORK_5A4(void *wp); // frees a 0x5A4-byte work slot
-void func_80117A40(sint32 unused, uint8 mode);
+void st17_entry_set_17a40(sint32 unused, uint8 mode);
 void func_80117BEC(sint8 index, sint8 model);
-void func_8011896C(void *camera, uint8 mode);
-void func_80119838(void *camera, uint8 mode);
+void st17_entry_set_1896c(void *camera, uint8 mode);
+void st17_entry_set_19838(void *camera, uint8 mode);
 
 // Routines of this module (parameter types from their bodies and callers).
 void st17_w5a4_0f_00_end(STAGE_OBJ *wp);
@@ -655,8 +655,8 @@ void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);
 void func_801189F0(STAGE_ROOM *wp);
 void st17_face_mouth_set_18b44(sint32 index);
 void st17_face_eyes_set_18b7c(sint32 index);
-void func_80118BB4(ST17_PL_FACE *pl);
-void func_80117AA4(sint32 index);
+void st17_face_update_18bb4(ST17_PL_FACE *pl);
+void st17_face_set_17aa4(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);
 void st17_homing_shot_charge_draw(ST17_10C *wp);
 // st17_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.

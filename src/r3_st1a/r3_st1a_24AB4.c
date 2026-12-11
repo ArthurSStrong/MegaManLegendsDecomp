@@ -4,7 +4,7 @@
 void st1a_w50_26_move(ST1A_50 *wp)
 {
     st1a_w50_26_tbl[wp->routine_0](wp, &Scene_work, &wp->rot_48);
-    func_80125438(wp, &wp->rot_48);
+    st1a_w50_26_matrix_set(wp, &wp->rot_48);
 }
 
 void st1a_w50_26_init(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
@@ -25,7 +25,7 @@ void st1a_w50_26_main(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     st1a_w50_26_main_variant_tbl[wp->variant_3](wp, scene, rot);
 }
 
-void func_80124BE4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
+void st1a_w50_26_main_variant_0(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
 {
     switch (wp->routine_1)
     {
@@ -131,7 +131,7 @@ void st1a_w50_26_main_variant_3(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xE)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -167,7 +167,7 @@ void st1a_w50_26_main_variant_4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xA)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -203,7 +203,7 @@ void st1a_w50_26_main_variant_5(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 5 && scene->value_10 == 8)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -239,7 +239,7 @@ void st1a_w50_26_main_variant_6(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xC)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -275,7 +275,7 @@ void st1a_w50_26_main_variant_7(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 6 && scene->value_10 == 8)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -311,7 +311,7 @@ void st1a_w50_26_main_variant_8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
         case 0:
             if (scene->u_8.byte[1] == 4 && scene->value_10 == 8)
             {
-                func_801255CC(wp);
+                st1a_w48_1c_open(wp);
                 wp->routine_1++;
             }
             break;
@@ -340,7 +340,7 @@ void st1a_w50_26_main_variant_8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     }
 }
 
-void func_80125438(ST1A_50 *wp, STCOM_SVECTOR *rot)
+void st1a_w50_26_matrix_set(ST1A_50 *wp, STCOM_SVECTOR *rot)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -392,7 +392,7 @@ void func_801254E8(ST1A_50 *wp, STAGE_SCENE_WORK *scene)
     packet->pad_20  = 8;
 }
 
-void func_801255CC(ST1A_50 *wp)
+void st1a_w48_1c_open(ST1A_50 *wp)
 {
     STCOM_EFFECT *fx;
 

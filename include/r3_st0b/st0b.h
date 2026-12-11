@@ -515,7 +515,7 @@ void st0b_w5a4_09_09_pose_2(STAGE_OBJ *wp);
 
 void st0b_w5a4_0b_06_pose_0(STAGE_OBJ *wp);
 
-void func_80101070(sint32 arg0, uint8 arg1);
+void st0b_entry_set_1070(sint32 arg0, uint8 arg1);
 
 extern STAGE_SLOT_FUNC *st0b_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st0b_w5a4_kind_tbl[];

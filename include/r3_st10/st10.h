@@ -389,7 +389,7 @@ extern uint8 st10_room0_slots_0[];
 extern uint8 st10_event_camera[];
 extern STAGE_SCRIPT_ENTRY st10_event_slot_tbl[];
 extern STAGE_ROOM2_FUNC st10_event_script[];
-extern ST10_PL_FUNC D_801101E0[];
+extern ST10_PL_FUNC st10_event_pl_pose_tbl[];
 extern void *st10_room_layer_tbl[];
 extern void *st10_room_spawn_tbl[];
 extern ST10_SPAWN D_8010F5D4;

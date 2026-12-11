@@ -166,7 +166,7 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             child            = wp->child_24;
             child->routine_1 = 9;
             child->routine_2 = 0;
-            func_80101070(0, 0);
+            st0b_entry_set_1070(0, 0);
             wp->routine_5++;
             break;
         case 1:
@@ -269,7 +269,7 @@ void st0b_event_21_step_2(STAGE_ROOM *wp)
                 wp->routine_5++;
                 break;
             case 3:
-                func_80101070(1, 2);
+                st0b_entry_set_1070(1, 2);
                 wp->flags_0 = 0;
                 break;
         }
@@ -324,7 +324,7 @@ void st0b_event_21_script_1_step_2(STAGE_ROOM *wp)
         Close_WORK_5A4(wp->child_24);
         Close_WORK_5A4(wp->child_28);
         Close_EM_WORK(wp->child_2C);
-        func_80101070(0, 2);
+        st0b_entry_set_1070(0, 2);
     }
 }
 
@@ -385,7 +385,7 @@ void st0b_event_21_script_1_step_5(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_30);
         Close_EM_WORK(wp->child_34);
         Close_EM_WORK(wp->child_38);
-        func_80101070(0, 0);
+        st0b_entry_set_1070(0, 0);
         wp->routine_6 = 0;
     }
     if (wp->routine_6 == 0)
@@ -466,7 +466,7 @@ void st0b_event_21_script_1_step_9(STAGE_ROOM *wp)
     }
 }
 
-void func_80101070(sint32 arg0, uint8 arg1)
+void st0b_entry_set_1070(sint32 arg0, uint8 arg1)
 {
     D_800C356C = -1;
     D_800C356E = 0xB;

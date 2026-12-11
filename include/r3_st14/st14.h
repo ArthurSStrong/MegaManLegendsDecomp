@@ -446,7 +446,7 @@ extern void *st14_room_exit_tbl[];
 extern uint8 st14_room_fog_tbl[][0x28];
 extern uint8 D_80114F4C[][8];
 extern sint32 D_80114F7C[];
-extern ST14_BOX D_80114FF8; // only x, z, w, h (func_801006DC)
+extern ST14_BOX D_80114FF8; // only x, z, w, h (st14_pl_in_box)
 extern uint8 D_80115064[];
 extern uint8 D_8011506C[];
 extern uint8 D_80115074[];
@@ -496,7 +496,7 @@ void st14_room1_script_6(void);
 void st14_room2_script_6(void);
 void st14_event_25_run(STAGE_ROOM *wp);
 void st14_event_28_run(STAGE_ROOM *wp);
-sint32 func_801006DC(ST14_BOX *box);
+sint32 st14_pl_in_box(ST14_BOX *box);
 void func_801010F4(void);
 void st14_shl28_move(ST14_PROP *wp);
 void st14_eve17_move(STAGE_OBJ *wp);

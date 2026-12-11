@@ -309,7 +309,7 @@ void func_80118518(void)
 {
 }
 
-void func_80118520(STAGE_OBJ *wp)
+void st00_jet_flame_3(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
@@ -379,7 +379,7 @@ void func_80118648(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owne
     }
 }
 
-void func_8011877C(STCOM_SVECTOR *pos, sint32 a1, sint32 a2)
+void st00_w48_09_open(STCOM_SVECTOR *pos, sint32 a1, sint32 a2)
 {
     ST00_POINT_FX *fx;
 

@@ -721,7 +721,7 @@ void st0d_room0_script_7(STAGE_OBJ *wp);
 void st0d_room0_script_8(STAGE_OBJ *wp);
 void st0d_room0_script_10(STAGE_OBJ *wp);
 void st0d_room0_script_9(STAGE_OBJ *wp);
-void func_80100D54(uint8 arg0, uint8 arg1);
+void st0d_entry_set_0d54(uint8 arg0, uint8 arg1);
 void st0d_entry_set(uint8 arg0);
 void st0d_room1_script_2(STAGE_ROOM *wp);
 void st0d_room1_script_3(STAGE_ROOM *wp);

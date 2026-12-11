@@ -1756,9 +1756,9 @@ void st05_event_0e_step_1(STAGE_ROOM_WORK *wp)
             {
                 wp->routine_6++;
                 D_800A395C = 1;
-                func_80105F2C(3);
-                func_80105F2C(4);
-                func_80105F2C(5);
+                st05_obj_end_5f2c(3);
+                st05_obj_end_5f2c(4);
+                st05_obj_end_5f2c(5);
                 stcom36_objs_end();
                 pl->fixed_428.x = 0x3F80000;
                 pl->fixed_428.y = 0xFFFF0000;
@@ -2781,7 +2781,7 @@ void st05_event_task_1(STAGE_REC_S *rec)
         case 3:
             if (Sce_flag_test(0x61A))
             {
-                func_80105E2C(1);
+                st05_obj_end(1);
                 st05_event_task_stop(1);
                 Sce_flag_on(0x61D);
             }
@@ -2900,7 +2900,7 @@ void st05_event_task_3(STAGE_REC_S *rec)
         case 4:
             if (Sce_flag_test(0x61C))
             {
-                func_80105E2C(3);
+                st05_obj_end(3);
                 st05_event_task_stop(3);
                 Sce_flag_on(0x61E);
             }

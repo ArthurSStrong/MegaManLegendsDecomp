@@ -389,7 +389,7 @@ void st06_event_12_script_1_step_12(STAGE_ROOM *wp);
 
 void st06_em2e_close(STAGE_OBJ *wp);
 
-void func_8010772C(STAGE_OBJ *wp);
+void st06_event_59_script_step_2(STAGE_OBJ *wp);
 
 // The two objects func_801010E4 spawns ([1] is also reached as D_8012BECC).
 extern STAGE_OBJ *D_8012BEC8[];
@@ -491,7 +491,7 @@ void st06_event_12_script_1_step_3(STAGE_ROOM *wp);
 extern sint32 D_8012BB18;
 void st06_eve07_init(STAGE_OBJ *wp);
 
-void func_801077EC(STAGE_OBJ *wp);
+void st06_event_59_script_step_4(STAGE_OBJ *wp);
 
 void st06_em14_0b_variant_0(STAGE_OBJ *wp);
 
@@ -502,7 +502,7 @@ void st06_actor_anim_d(STAGE_OBJ *wp);
 void st06_actor_anim_f(STAGE_OBJ *wp);
 
 extern uint32 D_801228A4;
-void func_80102238(void);
+void st06_objs_end(void);
 
 void st06_event_12_script_1_step_5(STAGE_ROOM *wp);
 
@@ -521,7 +521,7 @@ void st06_em25_04_talk(STAGE_OBJ *wp);
 
 void st06_em26_04_talk(STAGE_OBJ *wp);
 
-void func_80106A44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
+void st06_entry_set_6a44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void st06_event_10_step_3(sint8 *arg0);
 
@@ -531,8 +531,8 @@ void st06_event_11_script_step_3(STAGE_ROOM *wp);
 
 void st06_event_11_script_step_2(STAGE_ROOM *wp);
 
-void func_80107E08(STAGE_ROOM *wp);
-sint32 func_80107DB0(void);
+void st06_event_59_flag_mask(STAGE_ROOM *wp);
+sint32 st06_event_59_flag_index(void);
 
 void st06_event_13_script_0_step_11(STAGE_ROOM *wp);
 
@@ -616,7 +616,7 @@ extern STAGE_ROOM2_FUNC st06_event_0b_script_0[];
 extern STAGE_ROOM2_FUNC st06_event_0b_script_1[];
 extern STAGE_ROOM2_FUNC st06_event_0d_script[];
 extern uint8 st06_event_0d_camera[];
-// A group of objects func_8010214C spawns: how many, then their 0x14-byte spawn records (the first
+// A group of objects st06_objs_open spawns: how many, then their 0x14-byte spawn records (the first
 // byte is the scene slot).
 typedef struct
 {
@@ -680,7 +680,7 @@ extern ST06_PL_START D_801245FC[];
 extern ST06_SPAWN D_80124634[];
 extern uint8 *D_801247D8[];
 extern STAGE_ROOM2_FUNC st06_event_59_script[];
-extern STAGE_ROOM2_FUNC D_801247F4[];
+extern STAGE_ROOM2_FUNC st06_event_59_script_loop[];
 extern uint8 st06_event_62_camera[];
 extern STAGE_SCRIPT_ENTRY st06_event_62_slots[];
 extern STAGE_ROOM2_FUNC st06_event_62_script[];
@@ -709,7 +709,7 @@ typedef struct
 {
     uint8 anim_0;    // 0
     uint8 arg_1;     // 1
-    uint8 loops_2;   // 2: how often to play it (func_80114648)
+    uint8 loops_2;   // 2: how often to play it (st06_em2d_variant_0_state_1)
     uint8 reserved3; // 3
 } ST06_ANIM;
 
@@ -1024,13 +1024,13 @@ void st06_em14_01_variant_1_init(ST06_ACTOR *wp);
 void st06_em14_01_face_player(ST06_ACTOR *wp);
 void st06_em14_02_variant_0_init(ST06_ACTOR *wp);
 
-extern STAGE_PL_SCRIPT_FUNC D_801245AC[];
+extern STAGE_PL_SCRIPT_FUNC st06_event_1a_pl_pose_tbl[];
 
-extern STAGE_PL_SCRIPT_FUNC D_80124954[];
-void func_80108074(STAGE_PL_SCRIPT *wp);
+extern STAGE_PL_SCRIPT_FUNC st06_event_62_pl_pose_tbl[];
+void st06_event_62_pl_update(STAGE_PL_SCRIPT *wp);
 
 extern STAGE_SPAWNED *D_8012BE88[];
-void func_80102288(sint8 index);
+void st06_obj_end(sint8 index);
 
 void st06_em23_explosion_open(STCOM_SVECTOR *pos);
 
@@ -1599,7 +1599,7 @@ sint32 Scr_line_calc(STCOM_SVECTOR *pos, STCOM_SVECTOR *prev, void *info, sint32
 
 void Camera_return_set(void);
 
-void func_8010214C(sint8 index);
+void st06_objs_open(sint8 index);
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 
@@ -1714,7 +1714,7 @@ extern uint8 *st06_event_0b_camera_1;
 extern uint8 *st06_event_0b_camera_2;
 extern uint8 *st06_event_0b_camera_3;
 
-// STAGE_PL_SCRIPT with the talk target at +0x184 named (func_80107F24).
+// STAGE_PL_SCRIPT with the talk target at +0x184 named (st06_event_62_pl_pose_0).
 typedef struct
 {
     uint8 flags_0;                     // 00

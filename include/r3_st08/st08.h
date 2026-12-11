@@ -95,9 +95,9 @@ void st08_w50_39_move(STAGE_OBJ *wp);
 
 sint32 st08_room0_first_script(STAGE_ROOM *wp);
 
-void func_80100724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
+void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
 
-void func_8010159C(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
+void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void Sce_script_next(void);
 void st08_event_55_script_step_2(STAGE_FX *wp);
@@ -393,8 +393,8 @@ typedef struct
 extern ST08_SLOT10C Shl_work_tbl[];
 extern ST08_PAIR D_8011422C[]; // by Game_work +0x150
 void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle);
-uint8 func_80110314(ST08_RANK *tbl, uint32 score);
-void func_801103A8(STAGE_OBJ50 *wp);
+uint8 st08_rank_insert_low(ST08_RANK *tbl, uint32 score);
+void st08_prize_set(STAGE_OBJ50 *wp);
 uint8 func_80110434(STAGE_OBJ50 *wp);
 
 // A 0x10C-byte work slot as this stage's own objects use it (STCOM05_WORK's layout, with the hit

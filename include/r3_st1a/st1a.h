@@ -577,7 +577,7 @@ void st1a_spark_thrower_sleep(STAGE_OBJ *wp);
 
 void st1a_spark_thrower_chase(STAGE_OBJ *wp);
 
-void func_80127A68(STAGE_OBJ *wp);
+void st1a_w50_37_init_variant_4(STAGE_OBJ *wp);
 
 void st1a_spark_thrower_lunge_spin(ST1A_OBJ *wp);
 void st1a_spark_thrower_lunge(STAGE_OBJ *wp);
@@ -626,7 +626,7 @@ void st1a_entry_set(uint8 arg0);
 
 void st1a_w50_31_init(STAGE_FX *wp);
 
-void func_80103B34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
+void st1a_entry_set_3b34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
 
 void st1a_event_44_script_step_1(STAGE_ROOM *wp);
 
@@ -861,7 +861,7 @@ extern STAGE_PART_FUNC st1a_w50_3b_main_tbl[];
 
 void st1a_spark_thrower_chase_reset(ST1A_OBJ *wp);
 
-void func_80106F38(sint32 index);
+void st1a_entry_set_6f38(sint32 index);
 void st1a_face_mouth_set_6fbc(sint32 index);
 void st1a_face_eyes_set_6ff4(sint32 index);
 
@@ -908,11 +908,11 @@ typedef struct
     sint8 *eyes_C;       // C
 } ST1A_FACE2;
 
-void func_801024A8(void);
-void func_80103A4C(void);
+void st1a_face_update_24a8(void);
+void st1a_face_update_3a4c(void);
 
-// A 0x50-byte slot with a matrix at +0x18 and a rotation at +0x48 (func_80125438 builds the
-// matrix from it).
+// A 0x50-byte slot with a matrix at +0x18 and a rotation at +0x48 (st1a_w50_26_matrix_set
+// builds the matrix from it).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -926,7 +926,7 @@ typedef struct
     uint8 routine_1;        // 09
     uint8 routine_2;        // 0A
     uint8 routine_3;        // 0B
-    sint8 angle_C;          // 0C: in 64ths of a turn (func_8012642C)
+    sint8 angle_C;          // 0C: in 64ths of a turn (st1a_w50_31_matrix_set)
     sint8 value_D;          // 0D
     sint8 value_E;          // 0E
     uint8 reserved0F[9];    // 0F
@@ -938,7 +938,7 @@ typedef struct
 } ST1A_50;
 typedef void (*ST1A_50_FUNC)(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot);
 extern ST1A_50_FUNC st1a_w50_26_tbl[];
-void func_80125438(ST1A_50 *wp, STCOM_SVECTOR *rot);
+void st1a_w50_26_matrix_set(ST1A_50 *wp, STCOM_SVECTOR *rot);
 // Second-level tables, reached from st1a_w50_26_tbl[1] and st1a_w50_31_tbl[1] with the same
 // arguments
 extern ST1A_50_FUNC st1a_w50_26_main_variant_tbl[];
@@ -1598,7 +1598,7 @@ extern sint32 st1a_em30_shadow_tbl[];
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_1_tbl[];
 void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
-void func_8012806C(ST1A_50 *wp);
+void st1a_w50_37_open_1(ST1A_50 *wp);
 
 // Sets a face's mouth and eye scripts as one statement (the do-while changes
 // st1a_w5a4_13_00_variant_1_init's register allocation; found by the permuter).
@@ -2278,7 +2278,7 @@ typedef struct
 
 sint32 ratan2(sint32 y, sint32 x);
 
-void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot);
+void st1a_w50_31_matrix_set(ST1A_50 *wp, STCOM_SVECTOR *rot);
 
 void st1a_door_part_open(ST1A_50 *wp);
 
@@ -2499,12 +2499,12 @@ void st1a_door_matrix_set(ST1A_50 *wp);
 
 void *Obj_id_work(sint32 id); // the work slot with that id
 
-void func_801255CC(ST1A_50 *wp);
+void st1a_w48_1c_open(ST1A_50 *wp);
 
 // Called without arguments: it reads wp and the scene from a0/a1 as st1a_w50_26_main_variant_2
 // received them.
 void func_801254E8(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
-void func_801255CC(ST1A_50 *wp);
+void st1a_w48_1c_open(ST1A_50 *wp);
 
 void st1a_face_mouth_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_eyes_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
@@ -3901,7 +3901,7 @@ extern sint32 D_801396FC;
 void Sce_script_timer_clear(void);
 void func_80103B9C(uint8 shade);
 
-void func_8010702C(void);
+void st1a_face_update_702c(void);
 
 // A 0x50-byte slot (STAGE_50) as st1a_event_43_script_step_13 raises it.
 typedef struct

@@ -5,7 +5,7 @@
 void Sce_flag_off(sint32 flag);
 #endif
 
-void func_8010A9A8(STAGE_OBJ *wp)
+void st03_em00_02_action_2(STAGE_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_v0;
@@ -28,7 +28,7 @@ void func_8010A9A8(STAGE_OBJ *wp)
     }
 }
 
-void func_8010AA28(ST03_ACTOR *wp)
+void st03_em00_02_action_3(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     sint32 turn;
@@ -85,7 +85,7 @@ void func_8010AA28(ST03_ACTOR *wp)
     }
 }
 
-void func_8010AB8C(ST03_ACTOR *wp)
+void st03_em00_02_action_4(ST03_ACTOR *wp)
 {
     ST03_ACTOR_CTL *ctl;
     STCOM_SVECTOR *target;
@@ -129,7 +129,7 @@ void func_8010AB8C(ST03_ACTOR *wp)
     }
 }
 
-void func_8010ACFC(ST03_ACTOR *wp)
+void st03_em00_02_action_5(ST03_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
 

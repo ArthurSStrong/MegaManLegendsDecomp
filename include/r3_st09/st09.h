@@ -549,7 +549,7 @@ extern STAGE_SLOT_FUNC st09_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st09_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st09_room_script_tbl[];
 extern STAGE_ROOM2_FUNC st09_event_17_tbl[];
-extern STAGE_OBJ_FUNC D_8011E3AC[];
+extern STAGE_OBJ_FUNC st09_eve_kind_0_tbl[];
 extern STAGE_OBJ_FUNC st09_eve02_tbl[];
 extern STAGE_FX_FUNC st09_crate_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_tbl[];
@@ -665,7 +665,7 @@ void st09_event_17_run(STAGE_ROOM *wp);
 void st09_stcom36_script_run(void);
 void st09_puncher_arm_close(STAGE_OBJ *wp);
 void st09_shl0b_close(STAGE_OBJ *wp);
-void func_801170B0(STAGE_OBJ *wp);
+void st09_eve_kind_0(STAGE_OBJ *wp);
 void st09_eve02_move(STAGE_OBJ *wp);
 void st09_crate_move(STAGE_FX *wp);
 void st09_crate_close(STAGE_OBJ *wp);
@@ -723,7 +723,8 @@ sint32 Angle_range_check(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range,
 
 sint32 Search_Player_Ang(void *track, void *wp, sint32 angle);
 
-// A model part as func_801170EC reads it from a Stage_hed_model_get record: its colors at +0x24.
+// A model part as st09_eve_kind_0_init reads it from a Stage_hed_model_get record: its colors
+// at +0x24.
 typedef struct
 {
     uint8 reserved00[0x24]; // 00
@@ -750,7 +751,7 @@ typedef struct
 // A literal address: with the field at +2, retail's loads expand as lui at / addu at,reg,at.
 #define ST09_MAP_OBJS ((ST09_MAP_OBJ *)0x8015C000)
 
-// A 0x24-byte event slot of r3_st09_170B0.c: the glowing panels (func_801170B0) and the three
+// A 0x24-byte event slot of r3_st09_170B0.c: the glowing panels (st09_eve_kind_0) and the three
 // lifts (st09_eve02_move).
 typedef struct
 {
@@ -774,8 +775,8 @@ typedef struct
 extern ST09_MODEL_PART *D_8011E9C8;
 extern ST09_MODEL_PART *D_8011E9CC;
 
-void func_801170EC(ST09_EVENT *wp);
-void func_80117180(ST09_EVENT *wp);
+void st09_eve_kind_0_init(ST09_EVENT *wp);
+void st09_eve_kind_0_main(ST09_EVENT *wp);
 void st09_eve02_init(ST09_EVENT *wp);
 void st09_eve02_main(ST09_EVENT *wp);
 void st09_eve02_close(ST09_EVENT *wp);
@@ -841,7 +842,7 @@ typedef struct
 extern ST09_SPAWN D_8011DD68[];
 
 void st09_room0_script_0(STAGE_ROOM *wp);
-void func_80100B20(sint8 skip);
+void st09_room0_objs_open(sint8 skip);
 void st09_event_17_step_0(STAGE_ROOM_WORK *wp);
 void st09_room_reset(void);
 void func_80100BF0(void);

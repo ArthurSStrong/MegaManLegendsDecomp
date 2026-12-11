@@ -140,7 +140,7 @@ void st04_em09_02_move(ST04_ACTOR *wp)
     }
 }
 
-void func_8010506C(ST04_ACTOR *wp)
+void st04_em09_02_variant_0(ST04_ACTOR *wp)
 {
     STCOM_PL_WORK *pl;
     sint32 step;

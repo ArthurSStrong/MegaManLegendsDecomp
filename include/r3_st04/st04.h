@@ -423,7 +423,7 @@ extern void *st04_room_exit_tbl[]; // exit list by room
 extern sint32 D_8010AD9C[];
 extern uint8 D_8010AD54[][8]; // by D_8010AD9C[room]
 
-void func_8010207C(sint8 index);
+void st04_obj_end(sint8 index);
 
 extern ST04_ACTOR_FUNC st04_em00_01_action_tbl[];
 void st04_em00_01_main(ST04_ACTOR *wp);

@@ -96,7 +96,7 @@ void st17_event_36_script_1_step_7(STAGE_ROOM *wp)
         child = wp->child_28;
         child->flags_0 &= 0xFD;
         Sce_slot_open(st17_event_36_slots_4);
-        func_80119838(Room_entry, 0);
+        st17_entry_set_19838(Room_entry, 0);
     }
 }
 
@@ -140,7 +140,7 @@ void st17_event_36_script_1_step_11(STAGE_ROOM *wp)
         child->position_fixed.v.y = -0x1000000;
         child->position_fixed.v.z = 0;
         child->flags_0 |= 2;
-        func_80119838(Room_entry, 3);
+        st17_entry_set_19838(Room_entry, 3);
     }
     if (wp->frame_10 == 0xC8)
     {
@@ -150,7 +150,7 @@ void st17_event_36_script_1_step_11(STAGE_ROOM *wp)
 }
 
 // Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
-void func_80119838(void *camera, uint8 mode)
+void st17_entry_set_19838(void *camera, uint8 mode)
 {
     D_800C356F = mode;
     D_800C356C = -1;
@@ -176,7 +176,7 @@ void st17_face_eyes_set_198f4(sint32 index)
     D_80122B88.eyes_C                                           = D_801226D0[index];
 }
 
-void func_8011992C(void)
+void st17_face_update_1992c(void)
 {
     ST17_PL_FACE *pl;
     ST17_FACE2 *face;
@@ -436,7 +436,7 @@ void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
         case 2:
             break;
     }
-    func_8011992C();
+    st17_face_update_1992c();
 }
 
 void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
@@ -463,7 +463,7 @@ void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
             st17_face_eyes_set_198f4(2);
             break;
     }
-    func_8011992C();
+    st17_face_update_1992c();
 }
 
 void st17_script_nop_1a2f4(void)

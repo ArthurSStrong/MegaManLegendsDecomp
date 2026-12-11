@@ -101,7 +101,7 @@ void st09_room0_script_0(STAGE_ROOM *wp)
             }
             else
             {
-                func_80100B20(0);
+                st09_room0_objs_open(0);
                 wp->routine_4 = 1;
             }
             break;
@@ -240,7 +240,7 @@ void st09_stcom36_script_run(void)
     Sce_script_update();
 }
 
-void func_80100B20(sint8 skip)
+void st09_room0_objs_open(sint8 skip)
 {
     sint16 i;
     sint32 index;
@@ -289,7 +289,8 @@ void func_80100BF0(void)
     }
 }
 
-void func_80100D14(sint8 index)
+// Ends scene object `index` (see stcom36_objs_end). Not referenced.
+void st09_obj_end(sint8 index)
 {
     ST09_STCOM36_OBJ *obj;
     sint32 kind;

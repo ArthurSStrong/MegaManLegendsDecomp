@@ -350,3 +350,5 @@ st0d_script_nop = 0x80101110; // type:func
 st0d_script_nop_11bc = 0x801011BC; // type:func
 st0d_script_nop_11c4 = 0x801011C4; // type:func
 st0d_script_nop_1be0 = 0x80101BE0; // type:func
+st0d_entry_set_0d54 = 0x80100D54; // type:func
+st0d_event_53_pl_set = 0x80101E74; // type:func

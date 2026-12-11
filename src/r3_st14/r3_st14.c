@@ -129,7 +129,7 @@ void st14_room4_script_6(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            if (func_801006DC(&D_80114FF8))
+            if (st14_pl_in_box(&D_80114FF8))
             {
                 Sce_flag_on(0x41);
                 Sce_event_start(0x28);
@@ -151,7 +151,7 @@ void st14_room4_script_6(STAGE_ROOM *wp)
 }
 
 // The same test as st1a func_8012C1C0: the player's cell fits in a sint8.
-sint32 func_801006DC(ST14_BOX *box)
+sint32 st14_pl_in_box(ST14_BOX *box)
 {
     sint8 x;
     sint8 z;

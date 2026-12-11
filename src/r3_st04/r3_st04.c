@@ -115,7 +115,7 @@ void st04_room0_script_0(STAGE_ROOM *wp)
             {
                 stcom36_objs_open(4);
                 wp->routine_4 = 0xFF;
-                func_8010207C(1);
+                st04_obj_end(1);
             }
             else if (Sce_flag_test(0xF))
             {
@@ -135,8 +135,8 @@ void st04_room0_script_0(STAGE_ROOM *wp)
             else if (Sce_flag_test(0x20))
             {
                 stcom36_objs_open(0x22);
-                func_8010207C(2);
-                func_8010207C(3);
+                st04_obj_end(2);
+                st04_obj_end(3);
                 wp->routine_4 = 0xFF;
             }
             else if (Sce_flag_test(0x46))
@@ -201,8 +201,8 @@ void st04_room0_script_0(STAGE_ROOM *wp)
             }
             else if (Sce_flag_test(0x20))
             {
-                func_8010207C(2);
-                func_8010207C(3);
+                st04_obj_end(2);
+                st04_obj_end(3);
                 stcom36_objs_open(0x1C);
                 wp->routine_4 = 0xFF;
             }
@@ -221,8 +221,8 @@ void st04_room1_script_0(STAGE_ROOM *wp)
         if (Sce_flag_test(1))
         {
             stcom36_objs_open(7);
-            func_8010207C(1);
-            func_8010207C(2);
+            st04_obj_end(1);
+            st04_obj_end(2);
         }
         else
         {
@@ -661,7 +661,7 @@ void st04_room0_script_8(STAGE_ROOM *wp)
         stcom36_objs_open(0x1D);
         if (Sce_flag_test(0x22E) != 0)
         {
-            func_8010207C(3);
+            st04_obj_end(3);
         }
         wp->routine_4 = 0xFF;
     }
@@ -719,7 +719,7 @@ void st04_room0_script_9(STAGE_ROOM *wp)
         stcom36_objs_open(0x1E);
         if (Sce_flag_test(0x22E) != 0)
         {
-            func_8010207C(3);
+            st04_obj_end(3);
         }
         wp->routine_4 = 0xFF;
     }
@@ -777,7 +777,7 @@ void st04_room0_script_10(STAGE_ROOM *wp)
         stcom36_objs_open(0x1F);
         if (Sce_flag_test(0x22E) != 0)
         {
-            func_8010207C(3);
+            st04_obj_end(3);
         }
         wp->routine_4 = 0xFF;
     }

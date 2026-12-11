@@ -110,7 +110,7 @@ void st08_room1_script_1(STAGE_ROOM *wp)
     }
 }
 
-void func_80100724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
+void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
     D_800C356C = 2;
     D_800C356E = arg0;
@@ -140,17 +140,17 @@ void st08_room2_script(STAGE_ROOM *wp)
             {
                 if (Sce_flag_test(0x604))
                 {
-                    func_80100724(8, 3, 0, 0, 0);
+                    st08_entry_set_0724(8, 3, 0, 0, 0);
                 }
                 else if (Sce_flag_test(0x605))
                 {
-                    func_80100724(8, 4, 0, 0, 0);
+                    st08_entry_set_0724(8, 4, 0, 0, 0);
                 }
                 else if (Sce_flag_test(0x606))
                 {
                     Game_work.value_78 = 0;
                     Sce_flag_on(0x200);
-                    func_80100724(5, 0, 0x426, -1, 0x239F);
+                    st08_entry_set_0724(5, 0, 0x426, -1, 0x239F);
                 }
                 Sce_flag_off(0x604);
                 Sce_flag_off(0x605);
@@ -581,7 +581,7 @@ uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score)
     return 3;
 }
 
-void func_8010159C(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
+void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
 {
     D_800C356C = 1;
     D_800C356E = 8;
@@ -890,7 +890,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
         case 13:
             if (!(Moji_flag & 0x8000000))
             {
-                func_8010159C(-0xBE, -0x41, 0x296, 0x800);
+                st08_entry_set_159c(-0xBE, -0x41, 0x296, 0x800);
                 wp->routine_4 = 0xE;
             }
             break;

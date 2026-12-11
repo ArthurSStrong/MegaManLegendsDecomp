@@ -265,7 +265,7 @@ void st05_w50_23_init(STAGE_OBJ50 *wp)
     Model_work_init(wp, &wp->variant_3);
     STAGE_MATRIX_IDENTITY(wp->matrix.words);
     RotMatrixY(wp->value_F << 10, &wp->matrix.m);
-    func_8012B44C(wp);
+    st05_w50_23_matrix_set(wp);
     wp->color_40  = 0x808080;
     wp->model_10  = D_801378B0;
     wp->value_48  = 0;
@@ -308,7 +308,7 @@ void st05_w50_23_main(STAGE_OBJ50 *wp)
             }
             break;
     }
-    func_8012B44C(wp);
+    st05_w50_23_matrix_set(wp);
 }
 
 void st05_w50_23_state_2(STAGE_OBJ50 *wp)
@@ -374,7 +374,7 @@ void st05_w50_23_close(STAGE_OBJ50 *wp)
     }
 }
 
-void func_8012B44C(STAGE_OBJ50 *wp)
+void st05_w50_23_matrix_set(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -545,7 +545,7 @@ void func_8012B8FC(STAGE_OBJ *wp)
     wp->u_E.b.byte_E = (uint8)wp->u_E.b.byte_F + 1;
 }
 
-void func_8012B948(STAGE_OBJ50 *wp)
+void st05_prize_set(STAGE_OBJ50 *wp)
 {
     sint32 kind;
     uint32 d;
@@ -563,7 +563,7 @@ void func_8012B948(STAGE_OBJ50 *wp)
     }
 }
 
-uint8 func_8012BA14(STAGE_OBJ50 *wp)
+uint8 st05_rank_insert_low(STAGE_OBJ50 *wp)
 {
     sint32 i;
     sint32 j;
@@ -746,7 +746,7 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             break;
         case 2:
             Sound_call2(0x16A, &Player_work.position);
-            D_80138018 = func_8012BA14((STAGE_OBJ50 *)wp);
+            D_80138018 = st05_rank_insert_low((STAGE_OBJ50 *)wp);
             wp->routine_1++;
             if (D_80138018 != 0)
             {
@@ -847,7 +847,7 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
         case 0:
             if (Player_control_off(&Player_work))
             {
-                func_8012B948(wp);
+                st05_prize_set(wp);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x35);
                 if (Game_work_90[wp->value_F].kind_0 < 3)
@@ -941,7 +941,7 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
         case 0:
             if (Player_control_off(&Player_work))
             {
-                func_8012B948(wp);
+                st05_prize_set(wp);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x37);
                 if (Game_work_90[wp->value_F].kind_0 < 3)

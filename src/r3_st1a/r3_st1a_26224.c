@@ -4,7 +4,7 @@
 void st1a_w50_31_move(ST1A_50 *wp)
 {
     st1a_w50_31_tbl[wp->routine_0](wp, &Scene_work, &wp->rot_48);
-    func_8012642C(wp, &wp->rot_48);
+    st1a_w50_31_matrix_set(wp, &wp->rot_48);
 }
 
 void st1a_w50_31_init(STAGE_FX *wp)
@@ -69,7 +69,7 @@ void st1a_w50_31_main_variant_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
     }
 }
 
-void func_8012642C(ST1A_50 *wp, STCOM_SVECTOR *rot)
+void st1a_w50_31_matrix_set(ST1A_50 *wp, STCOM_SVECTOR *rot)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -631,7 +631,7 @@ void st1a_w50_37_init_variant_0(STAGE_OBJ *wp)
     func_8012800C(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
-    func_8012806C(wp);
+    st1a_w50_37_open_1(wp);
 }
 
 void st1a_w50_37_init_variant_1(STAGE_OBJ *wp)
@@ -642,7 +642,7 @@ void st1a_w50_37_init_variant_1(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_801280DC(ST1A_50 *wp);
+void st1a_w50_37_open_3(ST1A_50 *wp);
 #endif
 
 void st1a_w50_37_init_variant_2(STAGE_OBJ50 *wp)
@@ -663,7 +663,7 @@ void st1a_w50_37_init_variant_2(STAGE_OBJ50 *wp)
     wp->kind_2    = 0x37;
     wp->variant_3 = 2;
     wp->color_40  = 0x2808080;
-    func_801280DC(wp);
+    st1a_w50_37_open_3(wp);
     for (i = 0; i < 12; i++)
     {
         ep = (STAGE_OBJ50 *)Open_EFFECT_WORK();
@@ -698,7 +698,7 @@ void st1a_w50_37_init_variant_3(STAGE_OBJ *wp)
     wp->routine_3               = 0;
 }
 
-void func_80127A68(STAGE_OBJ *wp)
+void st1a_w50_37_init_variant_4(STAGE_OBJ *wp)
 {
     func_8012800C(wp);
     wp->u_C.b.byte_C = 2;
@@ -919,7 +919,7 @@ void func_8012800C(STAGE_FX *wp)
     wp->routine_3 = 0;
 }
 
-void func_8012806C(ST1A_50 *wp)
+void st1a_w50_37_open_1(ST1A_50 *wp)
 {
     ST1A_50 *child;
 
@@ -937,7 +937,7 @@ void func_8012806C(ST1A_50 *wp)
     }
 }
 
-void func_801280DC(ST1A_50 *wp)
+void st1a_w50_37_open_3(ST1A_50 *wp)
 {
     ST1A_50 *child;
 

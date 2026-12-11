@@ -84,7 +84,7 @@ void st05_em05_03_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_801100DC(STAGE_OBJ *wp)
+void st05_em05_03_action_0(STAGE_OBJ *wp)
 {
     uint8 temp_v0;
 
@@ -96,7 +96,7 @@ void func_801100DC(STAGE_OBJ *wp)
     }
 }
 
-void func_801100FC(ST05_OBJ *wp)
+void st05_em05_03_action_1(ST05_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -114,7 +114,7 @@ void func_801100FC(ST05_OBJ *wp)
     }
 }
 
-void func_80110154(ST05_OBJ *wp)
+void st05_em05_03_action_2(ST05_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -135,7 +135,7 @@ void func_80110154(ST05_OBJ *wp)
     }
 }
 
-void func_801101C0(ST05_OBJ *wp)
+void st05_em05_03_action_3(ST05_OBJ *wp)
 {
     switch (wp->routine_2)
     {
@@ -155,7 +155,7 @@ void func_801101C0(ST05_OBJ *wp)
     }
 }
 
-void func_80110214(ST05_ACTOR *wp)
+void st05_em05_03_action_5(ST05_ACTOR *wp)
 {
     ST05_ACTOR_CTL *ctl;
     STAGE_PL_VIEW *pl;

@@ -1310,7 +1310,7 @@ void st17_event_34_script_1_step_1(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            func_80117A40(0, 1);
+            st17_entry_set_17a40(0, 1);
             break;
         case 1:
             D_800BBAC8 = 0;
@@ -1330,19 +1330,19 @@ void st17_event_34_script_1_step_1(STAGE_ROOM *wp)
             STAGE_PL.value_442   = 0x400;
             STAGE_PL.value_444   = 0;
             pl->flags_0 |= 2;
-            func_80117AA4(0);
+            st17_face_set_17aa4(0);
             break;
         case 15:
-            func_80117AA4(1);
+            st17_face_set_17aa4(1);
             break;
         case 30:
-            func_80117AA4(1);
+            st17_face_set_17aa4(1);
             break;
         case 50:
-            func_80117AA4(2);
+            st17_face_set_17aa4(2);
             break;
         case 70:
-            func_80117AA4(0);
+            st17_face_set_17aa4(0);
             break;
     }
     st17_pl_face_update((ST17_PL_FACE *)pl);
@@ -1355,7 +1355,7 @@ void st17_event_34_script_1_step_2(STAGE_ROOM *wp)
         Map_layer_tbl[0].flags_0 = 0;
         Player_work.flags_0 &= ~2;
         Sce_slot_open(st17_event_34_slots_2);
-        func_80117A40(0, 2);
+        st17_entry_set_17a40(0, 2);
     }
 }
 
@@ -1381,7 +1381,7 @@ void st17_event_34_script_1_step_4(STAGE_ROOM *wp)
         ST17_MODEL_TBL[1].value_2F = 6;
         Close_WORK_5A4(wp->child_24);
         Sce_slot_open(st17_event_34_slots_3);
-        func_80117A40(0, 3);
+        st17_entry_set_17a40(0, 3);
     }
 }
 
@@ -1394,7 +1394,7 @@ void st17_event_34_script_1_step_5(STAGE_ROOM *wp)
         child = wp->child_28;
         child->flags_0 &= 0xFD;
         Sce_slot_open(st17_event_34_slots_2);
-        func_80117A40(0, 2);
+        st17_entry_set_17a40(0, 2);
     }
 }
 
@@ -1407,7 +1407,7 @@ void st17_event_34_script_1_step_6(STAGE_ROOM *wp)
         Close_WORK_5A4(wp->child_24);
         child = wp->child_28;
         child->flags_0 |= 2;
-        func_80117A40(0, 3);
+        st17_entry_set_17a40(0, 3);
     }
 }
 
@@ -1435,7 +1435,7 @@ void st17_event_34_script_1_step_8(STAGE_ROOM *wp)
             Close_EM_WORK(wp->child_24);
             Sce_slot_open(&st17_event_34_slots_4[0]);
             Sce_slot_open(&st17_event_34_slots_4[1]);
-            func_80117A40(0, 1);
+            st17_entry_set_17a40(0, 1);
             break;
         case 30:
             wp->routine_6++;
@@ -1462,7 +1462,7 @@ void st17_event_34_script_1_step_9(STAGE_ROOM *wp)
         Close_WORK_5A4(wp->child_24);
         Close_EM_WORK(wp->child_28);
         Sce_slot_open(st17_event_34_slots_0);
-        func_80117A40(0, 3);
+        st17_entry_set_17a40(0, 3);
     }
 }
 
@@ -1474,7 +1474,7 @@ void st17_event_34_script_1_step_10(STAGE_ROOM *wp)
         STAGE_MODEL_TBL[1].flags_0 = 0;
         Close_EM_WORK(wp->child_24);
         Sce_slot_open(st17_event_34_slots_2);
-        func_80117A40(0, 2);
+        st17_entry_set_17a40(0, 2);
     }
 }
 
@@ -1489,7 +1489,7 @@ void st17_event_34_script_1_step_11(STAGE_ROOM *wp)
         ST17_MODEL_TBL[1].value_2F = 2;
         Close_WORK_5A4(wp->child_24);
         Sce_slot_open(st17_event_34_slots_1);
-        func_80117A40(0, 3);
+        st17_entry_set_17a40(0, 3);
     }
 }
 
@@ -1565,7 +1565,7 @@ void st17_event_34_script_1_step_16(STAGE_ROOM *wp)
         Sce_slot_open(&st17_event_34_slots_2[2]);
         Sce_slot_open(&st17_event_34_slots_2[3]);
         Sce_slot_open(&st17_event_34_slots_2[4]);
-        func_80117A40(0, 2);
+        st17_entry_set_17a40(0, 2);
     }
 }
 
@@ -1586,7 +1586,7 @@ void st17_event_34_script_1_step_17(STAGE_ROOM *wp)
 }
 
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
-void func_80117A40(sint32 unused, uint8 mode)
+void st17_entry_set_17a40(sint32 unused, uint8 mode)
 {
     D_800C356C = -1;
     D_800C356E = 0x17;
@@ -1600,7 +1600,7 @@ void func_80117A40(sint32 unused, uint8 mode)
     D_800C356A = 0;
 }
 
-void func_80117AA4(sint32 index)
+void st17_face_set_17aa4(sint32 index)
 {
     D_80122B68.shape_0 = D_80122B68.prev_1 = D_80122B68.index_2 = 0;
     D_80122B68.mouth_8                                          = D_801219B0[index];
@@ -1915,7 +1915,7 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
         st17_face_eyes_set_18b7c(2);
     }
     func_801189F0(wp);
-    func_80118BB4((ST17_PL_FACE *)&Player_work);
+    st17_face_update_18bb4((ST17_PL_FACE *)&Player_work);
 }
 
 void st17_event_35_script_1_step_2(STAGE_ROOM *wp)
@@ -1938,7 +1938,7 @@ void st17_event_35_script_1_step_2(STAGE_ROOM *wp)
             break;
     }
     func_801189F0(wp);
-    func_80118BB4((ST17_PL_FACE *)&Player_work);
+    st17_face_update_18bb4((ST17_PL_FACE *)&Player_work);
 }
 
 void st17_event_35_script_1_step_3(STAGE_ROOM *wp)
@@ -1953,7 +1953,7 @@ void st17_event_35_script_1_step_3(STAGE_ROOM *wp)
         wp->child_24->flags_0 &= ~2;
         Sce_slot_open(&st17_event_35_slots_1[0]);
         Sce_slot_open(&st17_event_35_slots_1[1]);
-        func_8011896C(Room_entry, 1);
+        st17_entry_set_1896c(Room_entry, 1);
     }
     else if (wp->frame_10 == 1)
     {
@@ -1992,7 +1992,7 @@ void st17_event_35_script_1_step_6(STAGE_ROOM *wp)
             Close_EM_WORK(wp->child_30);
             wp->child_2C = NULL;
             wp->child_30 = NULL;
-            func_8011896C(Room_entry, 3);
+            st17_entry_set_1896c(Room_entry, 3);
             wp->reserved09[1] |= 0x80;
             Sound_call(0x181, 0, 0);
             Sound_call(0x183, 0, 0);
@@ -2045,7 +2045,7 @@ void st17_event_35_script_1_step_7(STAGE_ROOM *wp)
         child->flags_0 &= ~2;
         Close_WORK_5A4(wp->child_24);
         Sce_slot_open(st17_event_35_slots_2);
-        func_8011896C(Room_entry, 2);
+        st17_entry_set_1896c(Room_entry, 2);
     }
 }
 
@@ -2083,7 +2083,7 @@ void st17_event_35_script_1_step_12(STAGE_OBJ *wp)
 }
 
 // Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
-void func_8011896C(void *camera, uint8 mode)
+void st17_entry_set_1896c(void *camera, uint8 mode)
 {
     D_800C356F = mode;
     D_800C356C = -1;
@@ -2139,7 +2139,7 @@ void st17_face_eyes_set_18b7c(sint32 index)
     D_80122B78.eyes_4                                           = D_80121FCC[index];
 }
 
-void func_80118BB4(ST17_PL_FACE *pl)
+void st17_face_update_18bb4(ST17_PL_FACE *pl)
 {
     ST17_FACE *face;
 
@@ -2388,7 +2388,7 @@ void st17_event_36_script_1_step_2(STAGE_ROOM *wp)
         wp->child_28->flags_0 &= ~2;
         Sce_slot_open(&st17_event_36_slots_2[0]);
         Sce_slot_open(&st17_event_36_slots_2[1]);
-        func_80119838(Room_entry, 1);
+        st17_entry_set_19838(Room_entry, 1);
     }
     else if (wp->frame_10 == 1)
     {
@@ -2419,7 +2419,7 @@ void st17_event_36_script_1_step_3(STAGE_ROOM *wp)
         Close_EM_WORK(wp->child_30);
         wp->child_2C = NULL;
         wp->child_30 = NULL;
-        func_80119838(Room_entry, 3);
+        st17_entry_set_19838(Room_entry, 3);
     }
 }
 

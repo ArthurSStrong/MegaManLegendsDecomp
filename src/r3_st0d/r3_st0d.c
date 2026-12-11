@@ -118,7 +118,7 @@ void st0d_room0_script_4(STAGE_ROOM *wp)
             if (!(Moji_flag & 0x8000000) && Sce_flag_test(0x606))
             {
                 Sce_flag_off(0x606);
-                func_80100D54(0xD, 4);
+                st0d_entry_set_0d54(0xD, 4);
                 wp->routine_4++;
             }
             break;
@@ -348,7 +348,7 @@ void func_80100BA4(sint32 arg)
     Map_obj_model_swap(Scr_cell_get(&pos), key);
 }
 
-void func_80100D54(uint8 arg0, uint8 arg1)
+void st0d_entry_set_0d54(uint8 arg0, uint8 arg1)
 {
     D_800C356C = 2;
     D_800C356E = arg0;
@@ -940,7 +940,7 @@ void st0d_entry_set(uint8 arg0)
     D_800C3570 = 0xFF;
 }
 
-void func_80101E74(void)
+void st0d_event_53_pl_set(void)
 {
     STAGE_PL.routine_0   = 3;
     STAGE_PL.routine_1   = 1;
@@ -979,7 +979,7 @@ void st0d_event_53_run(STAGE_ROOM *wp)
                     obj->flags_0 = 1;
                     obj->kind_2  = 0x55;
                 }
-                func_80101E74();
+                st0d_event_53_pl_set();
                 Sce_camera_start(0, 0, 0);
                 D_800BC740 = -0x19F << 16;
                 D_800BC744 = -0x117 << 16;

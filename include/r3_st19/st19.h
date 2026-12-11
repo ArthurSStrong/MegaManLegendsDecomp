@@ -565,7 +565,7 @@ void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(uint8 *ids, uint8 *flags);
 
 sint32 Scr_height_check(void *wp);
-uint8 func_80108CAC(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
+uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
 extern uint8 D_8011835C[][2];
@@ -996,7 +996,7 @@ typedef struct
 
 STAGE_OBJ *Obj_id_work(sint32 id);
 sint32 Scr_height_check(void *wp);
-uint8 func_80108CAC(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
+uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
 void st19_entry_set(sint32 index, uint8 arg1);
@@ -1238,13 +1238,13 @@ typedef void (*ST19_WHEELS_FUNC)(ST19_WHEELS *wp);
 extern ST19_WHEELS_FUNC st19_twin_gun_wreck_tbl[];
 void st19_twin_gun_damage(ST19_WHEELS *wp);
 
-extern STCOM_SVECTOR D_80117EF0[]; // a box center for func_80108CAC
+extern STCOM_SVECTOR D_80117EF0[]; // a box center for st19_em63_in_rect
 
 // D_80117EF0 as st19_em63_box_block passes it: a plain object (not an array element) whose type was
 // still incomplete when it was declared, so GCC does not take the 8-byte struct for small data.
 // Each word of the by-value argument then gets its own address register, and CSE keeps them
 // relative to one saved register (halves at 0 and 4 through s3, 2 and 6 absolute). The calls
-// go through a view of func_80108CAC that takes this type.
+// go through a view of st19_em63_in_rect that takes this type.
 typedef struct ST19_BOX ST19_BOX;
 #ifdef PORT
 #define D_80117EF0_S (*(ST19_BOX *)D_80117EF0) // native: the same object
@@ -1255,7 +1255,8 @@ struct ST19_BOX
 {
     sint16 x, y, z, pad;
 };
-uint8 func_80108CAC_box(ST19_BOX a, STCOM_SVECTOR b, sint16 w, sint16 d) __asm__("func_80108CAC");
+uint8 st19_em63_in_rect_box(ST19_BOX a, STCOM_SVECTOR b, sint16 w, sint16 d)
+    __asm__("st19_em63_in_rect");
 
 // The twin gun once wrecked, throwing sparks from its joints (st19_twin_gun_wreck_spark).
 typedef struct
@@ -1588,7 +1589,7 @@ uint32 View_check_ang(void *wp, void *other, STCOM_SVECTOR *range, STCOM_FIXED_V
 extern uint8 st19_boss_cell_tbl[][4];
 
 extern uint8 D_80117C64[];
-// In D_80117C94's records: the range func_80108CAC checks.
+// In D_80117C94's records: the range st19_em63_in_rect checks.
 extern sint16 st19_em63_range_tbl[][0x1C];
 
 extern ST19_OBJ_FUNC st19_em63_action_tbl[];

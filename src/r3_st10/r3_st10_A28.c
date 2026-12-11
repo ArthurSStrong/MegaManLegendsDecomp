@@ -138,7 +138,7 @@ void st10_script_nop_e60(void)
 {
 }
 
-void func_80100E68(ST10_PL *wp)
+void st10_event_pl_pose_0(ST10_PL *wp)
 {
     STAGE_OBJ *obj;
     STCOM_EFFECT *effect;
@@ -213,9 +213,9 @@ void func_80100E68(ST10_PL *wp)
     }
 }
 
-void func_80101068(ST10_PL *wp)
+void st10_event_pl_update(ST10_PL *wp)
 {
-    D_801101E0[wp->routine_C](wp);
+    st10_event_pl_pose_tbl[wp->routine_C](wp);
     Obj_pos_adj_round(&wp->fixed_428, &wp->pos_438);
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
@@ -268,7 +268,7 @@ void st10_event_run(STAGE_ROOM *wp)
             // fall through
         case 2:
             st10_event_step_call((STAGE_ROOM_WORK *)wp);
-            func_80101068((ST10_PL *)&Player_work);
+            st10_event_pl_update((ST10_PL *)&Player_work);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 2)

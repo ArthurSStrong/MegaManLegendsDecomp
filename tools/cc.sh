@@ -84,7 +84,7 @@ case "$target" in
                # jtbl_801000A4, jtbl_801001B4, jtbl_801001CC, jtbl_801001E4).
                # st06_event_13_run's table packs at 4 bytes (jtbl_801000D4, right after jtbl_80100090's file).
                r3_st06) JT_FILE_OFFSET=4; JT_ASM_COUNT=1
-                        JT_FILE_ALIGN="st06_event_0f_step_0 st06_event_0f_step_2 st06_event_59_run func_80107F24 st06_event_62_run"
+                        JT_FILE_ALIGN="st06_event_0f_step_0 st06_event_0f_step_2 st06_event_59_run st06_event_62_pl_pose_0 st06_event_62_run"
                         JT_FILE_PACKED="st06_event_13_run" ;;
                # A zero word follows some C tables: jtbl_8010038C (then 0x801003BC) and jtbl_80100330
                # (then 0x80100348).
@@ -113,7 +113,7 @@ case "$target" in
                # r3_st0b_166EC.c: st0b_event_27_run's table packs at 4 bytes (jtbl_80100364).
                r3_st0b_166EC) JT_PACKED="st0b_event_27_run" ;;
                # r3_st03_3CC4.c: a zero word follows st03_bomber_knock_back's table (jtbl_801001E8).
-               r3_st03_3CC4) GFLAGS="-G0"; JT_ALIGN=2; JT_PAD_AFTER="st03_bomber_leap st03_bomber_knock_back"; JT_PAD_END=func_80104D04 ;;
+               r3_st03_3CC4) GFLAGS="-G0"; JT_ALIGN=2; JT_PAD_AFTER="st03_bomber_leap st03_bomber_knock_back"; JT_PAD_END=st03_event_61_pl_pose_0 ;;
                r3_st03_A9A8) GFLAGS="-G0"; JT_ALIGN=2 ;;
                # r3_st03_A594.c: a zero word follows st03_em00_02_init's table, the file's last
                # (0x80100260).

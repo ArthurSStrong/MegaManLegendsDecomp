@@ -2,7 +2,7 @@
 #include "stage_common/stcom36.h"
 
 // Ends one of stcom36's spawned objects if it is still left.
-void func_8010207C(sint8 index)
+void st04_obj_end(sint8 index)
 {
     STCOM36_OBJ *obj;
     sint32 kind;

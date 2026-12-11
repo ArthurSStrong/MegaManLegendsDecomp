@@ -1,12 +1,13 @@
 #include "common.h"
 #include "st09.h"
 
-void func_801170B0(STAGE_OBJ *wp)
+// Same code as st05_eve_kind_0. Not referenced: no slot of st09_eve_kind_tbl points here.
+void st09_eve_kind_0(STAGE_OBJ *wp)
 {
-    D_8011E3AC[wp->routine_0](wp);
+    st09_eve_kind_0_tbl[wp->routine_0](wp);
 }
 
-void func_801170EC(ST09_EVENT *wp)
+void st09_eve_kind_0_init(ST09_EVENT *wp)
 {
     ST09_MODEL *model;
 
@@ -24,7 +25,7 @@ void func_801170EC(ST09_EVENT *wp)
     wp->color_1C[1] = model->part_18[1]->color_24;
 }
 
-void func_80117180(ST09_EVENT *wp)
+void st09_eve_kind_0_main(ST09_EVENT *wp)
 {
     sint32 i;
     uint32 *color;

@@ -784,11 +784,11 @@ void st00_event_02_script_step_15(STAGE_ROOM *wp)
         pos.x = 0x260;
         pos.y = -0x1D70;
         pos.z = -0xF0;
-        func_8011877C(&pos, 0x250, 0x50);
+        st00_w48_09_open(&pos, 0x250, 0x50);
         pos.x = 0x1D0;
         pos.y = -0x1D70;
         pos.z = -0xB0;
-        func_8011877C(&pos, 0x250, 0x8E0);
+        st00_w48_09_open(&pos, 0x250, 0x8E0);
     }
 }
 

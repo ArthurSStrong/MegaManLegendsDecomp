@@ -235,7 +235,7 @@ remove:
 }
 
 // Routine 4: sets the bomb's sprite at its position, nothing else (no code moves it here).
-void func_800D8FEC(SHL_WORK *wp)
+void shl05_move_4(SHL_WORK *wp)
 {
     wp->draw.spr.code_88  = 0x3D48000E;
     wp->draw.spr.color_8c = 0x2C808080;

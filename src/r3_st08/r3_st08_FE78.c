@@ -145,7 +145,7 @@ void func_80110150(STAGE_OBJ *wp)
 }
 
 // Inserts `score` into a three-entry ranking (lowest first); returns its place, or 3.
-uint8 func_80110314(ST08_RANK *tbl, uint32 score)
+uint8 st08_rank_insert_low(ST08_RANK *tbl, uint32 score)
 {
     sint32 i;
     sint32 j;
@@ -173,7 +173,7 @@ uint8 func_80110314(ST08_RANK *tbl, uint32 score)
     return 3;
 }
 
-void func_801103A8(STAGE_OBJ50 *wp)
+void st08_prize_set(STAGE_OBJ50 *wp)
 {
     uint32 t;
     sint32 value;
@@ -318,7 +318,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
                     }
                     else
                     {
-                        func_801103A8(wp);
+                        st08_prize_set(wp);
                         MojiTaskExec2(0, 0x11);
                         Sound_call(0x23, 1, 0);
                         D_80118598 = 0xFF;
@@ -326,17 +326,18 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
                 }
                 else
                 {
-                    D_80118598 = func_80110314((ST08_RANK *)&ST08_GAME_WORD(0x144), wp->value_48);
+                    D_80118598 = st08_rank_insert_low((ST08_RANK *)&ST08_GAME_WORD(0x144),
+                                                      wp->value_48);
                     if (D_80118598 == 0)
                     {
-                        func_801103A8(wp);
+                        st08_prize_set(wp);
                         MojiTaskExec2(0, 0x13);
                         Sound_call(0x24, 1, 0);
                         Sound_call2(0x16E, &Player_work.position);
                     }
                     else
                     {
-                        func_801103A8(wp);
+                        st08_prize_set(wp);
                         MojiTaskExec2(0, 0x11);
                         Sound_call(0x23, 1, 0);
                     }
