@@ -198,7 +198,7 @@ void st05_obj_nop(void)
 {
 }
 
-void func_8010651C(void)
+void st05_nop(void)
 {
 }
 
@@ -310,7 +310,7 @@ void st05_event_58_script_step_4(STAGE_OBJ *wp)
     }
 }
 
-void func_8010689C(void)
+void st05_nop_689c(void)
 {
 }
 

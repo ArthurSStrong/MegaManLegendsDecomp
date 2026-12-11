@@ -162,7 +162,7 @@ void st02_uv_anim_4(STAGE_EV *wp)
     Quad_uv_set(u.c, 1, uv.w);
 }
 
-void func_801066DC(void)
+void st02_nop_66dc(void)
 {
 }
 

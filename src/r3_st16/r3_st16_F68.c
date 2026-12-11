@@ -426,7 +426,7 @@ void st16_w5a4_06_32_pose_0(STAGE_OBJ *wp)
     }
 }
 
-void func_80101CE0(void)
+void st16_nop(void)
 {
 }
 

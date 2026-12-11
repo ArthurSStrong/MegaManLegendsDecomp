@@ -7776,7 +7776,8 @@ sint32 st1a_w5a4_16_00_y_move(STAGE_OBJ *wp, sint32 dy)
     return landed;
 }
 
-sint32 func_8011F1AC(STAGE_OBJ *wp, sint32 dy)
+// Moves the object down by dy to the floor (y -1); returns 1 once there. Not referenced.
+sint32 st1a_obj_drop(STAGE_OBJ *wp, sint32 dy)
 {
     sint32 landed;
 

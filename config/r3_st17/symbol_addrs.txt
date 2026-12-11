@@ -574,3 +574,4 @@ st17_script_nop_192bc = 0x801192BC; // type:func
 st17_script_nop_19770 = 0x80119770; // type:func
 st17_script_nop_19bd4 = 0x80119BD4; // type:func
 st17_script_nop_1a2f4 = 0x8011A2F4; // type:func
+st17_nop = 0x80114D30; // type:func

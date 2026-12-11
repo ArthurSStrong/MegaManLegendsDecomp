@@ -31,7 +31,7 @@ void st02_jet_flame_blast_init(STAGE_FX *wp);
 void st02_jet_flame_blast_main(STAGE_FX *wp);
 extern STAGE_FX_FUNC st02_jet_flame_tbl[];
 
-// A song picked by a scene flag (func_80100238); flag 0xFFFF ends the list.
+// A song picked by a scene flag (st02_flag_event_start); flag 0xFFFF ends the list.
 typedef struct
 {
     uint16 flag;

@@ -947,3 +947,5 @@ st05_obj_nop_25c84 = 0x80125C84; // type:func
 st05_obj_nop_26034 = 0x80126034; // type:func
 st05_obj_nop_272a0 = 0x801272A0; // type:func
 st05_obj_nop_272a8 = 0x801272A8; // type:func
+st05_nop = 0x8010651C; // type:func
+st05_nop_689c = 0x8010689C; // type:func

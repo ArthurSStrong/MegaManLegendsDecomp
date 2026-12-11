@@ -1149,7 +1149,8 @@ sint32 st04_em13_02_pick_move(ST04_ACTOR *wp)
     return 1;
 }
 
-sint32 func_801077E8(ST04_ACTOR *wp)
+// Takes the hit's damage from the actor's life, marking it dead at zero. Not referenced.
+sint32 st04_actor_damage(ST04_ACTOR *wp)
 {
     uint32 hit;
     uint32 damage;

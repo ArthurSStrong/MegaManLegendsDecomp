@@ -79,7 +79,7 @@ void st01_script_nop_2d4(void)
 {
 }
 
-void func_801002DC(void)
+void st01_nop(void)
 {
 }
 

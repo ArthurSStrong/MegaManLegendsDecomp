@@ -59,7 +59,8 @@ void st00_room_init(void)
     Automap_room_set(st00_room_automap_tbl[Game_work.value_51]);
 }
 
-void func_80100598(void)
+// Starts the event of the first set flag in D_8011ADF8. Not referenced.
+void st00_flag_event_start(void)
 {
     ST00_FLAG_MUSIC *p;
 
@@ -743,7 +744,7 @@ void st00_script_nop_1670(void)
 {
 }
 
-void func_80101678(void)
+void st00_nop(void)
 {
 }
 

@@ -194,7 +194,7 @@ sint32 st04_em13_02_talk_check(ST04_ACTOR *wp);
 
 void st04_eve15_main(STAGE_OBJ50 *wp);
 
-sint32 func_801077E8(ST04_ACTOR *wp);
+sint32 st04_actor_damage(ST04_ACTOR *wp);
 
 void st04_em13_02_action_0(ST04_ACTOR *wp);
 

@@ -162,7 +162,7 @@ void st17_uv_anim_4(STAGE_EV *wp)
     Quad_uv_set(u.c, 1, uv.w);
 }
 
-void func_80114D30(void)
+void st17_nop(void)
 {
 }
 

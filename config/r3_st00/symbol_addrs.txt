@@ -670,3 +670,5 @@ st00_obj_nop_15e48 = 0x80115E48; // type:func
 st00_obj_nop_171c4 = 0x801171C4; // type:func
 st00_obj_nop_174bc = 0x801174BC; // type:func
 st00_obj_nop_174c4 = 0x801174C4; // type:func
+st00_nop = 0x80101678; // type:func
+st00_flag_event_start = 0x80100598; // type:func

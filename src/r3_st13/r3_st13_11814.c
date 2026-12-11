@@ -1052,7 +1052,7 @@ void st13_pl_face_update(void)
     pl->value_169                 = face->shape_F;
 }
 
-void func_801138B8(void)
+void st13_nop(void)
 {
 }
 

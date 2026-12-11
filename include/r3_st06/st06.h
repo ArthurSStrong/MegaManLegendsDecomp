@@ -546,15 +546,15 @@ void st06_event_13_script_0_step_20(STAGE_ROOM *wp);
 
 void st06_event_13_script_1_step_5(STAGE_ROOM *wp);
 
-void func_80105548(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_11_5548(STAGE_ROOM *wp);
 
-void func_80105730(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_14_5730(STAGE_ROOM *wp);
 
-void func_801057B8(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_15_57b8(STAGE_ROOM *wp);
 
-void func_80105A68(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_18_5a68(STAGE_ROOM *wp);
 
-void func_80105B8C(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_20_5b8c(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_2(STAGE_ROOM *wp);
 
@@ -565,11 +565,11 @@ void st06_event_59_step_4(STAGE_ROOM *wp);
 
 void st06_event_13_script_0_step_12(STAGE_ROOM *wp);
 
-void func_801055D0(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_12_55d0(STAGE_ROOM *wp);
 
 void st06_event_13_script_0_step_17(STAGE_ROOM *wp);
 
-void func_801059A0(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_17_59a0(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_7(STAGE_ROOM *wp);
 
@@ -1062,10 +1062,10 @@ typedef struct
 
 extern ST06_KIND **Em_param_tbl;
 
-void func_80105AF0(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_19_5af0(STAGE_ROOM *wp);
 
 void st06_room4_script_1(STAGE_ROOM *wp);
-void func_801054A8(STAGE_ROOM *wp);
+void st06_event_13_script_0_step_10_54a8(STAGE_ROOM *wp);
 
 void st06_em2a_01_init(ST06_ACTOR *wp);
 

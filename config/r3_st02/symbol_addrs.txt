@@ -242,3 +242,6 @@ st02_obj_nop_388c = 0x8010388C; // type:func
 st02_obj_nop_3988 = 0x80103988; // type:func
 st02_obj_nop_3a74 = 0x80103A74; // type:func
 st02_obj_nop_3c98 = 0x80103C98; // type:func
+st02_nop = 0x8010068C; // type:func
+st02_nop_66dc = 0x801066DC; // type:func
+st02_flag_event_start = 0x80100238; // type:func

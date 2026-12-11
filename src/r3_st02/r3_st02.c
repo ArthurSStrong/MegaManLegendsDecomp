@@ -41,7 +41,8 @@ void func_80100204(void)
     D_800989FC[0]++;
 }
 
-void func_80100238(void)
+// Starts the event of the first set flag in D_80106C28. Not referenced.
+void st02_flag_event_start(void)
 {
     ST02_MUSIC *p;
 
@@ -171,7 +172,7 @@ void st02_event_script_step_1(STAGE_ROOM *wp)
     }
 }
 
-void func_8010068C(void)
+void st02_nop(void)
 {
 }
 

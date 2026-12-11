@@ -5,7 +5,7 @@ void st1b_obj_nop(void)
 {
 }
 
-void func_80100224(void)
+void st1b_nop(void)
 {
 }
 
