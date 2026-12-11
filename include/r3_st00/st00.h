@@ -568,8 +568,8 @@ void func_80118518(void);
 void st00_jet_flame_3(STAGE_OBJ *wp);
 
 typedef struct ST00_POINT_FX ST00_POINT_FX;
-void func_80118814(ST00_POINT_FX *wp);
-void func_80118960(ST00_POINT_FX *wp);
+void st00_w48_09_puff(ST00_POINT_FX *wp);
+void st00_w48_09_emitter(ST00_POINT_FX *wp);
 void st00_w48_09_move(STAGE_OBJ *wp);
 
 void st00_w5a4_05_01_pose_1_6(STAGE_OBJ *wp);
@@ -1408,8 +1408,8 @@ void st00_bomb_thrower_turn(STAGE_STCOM15_WORK_4E0 *wp);
 sint32 st00_bomb_thrower_pick_move(STAGE_STCOM15_WORK_4E0 *wp);
 
 // A 0x48-byte effect slot (Open_EFFECT_WORK) of kind 9 placed at a point in 16.16
-// (st00_w48_09_open): an emitter (func_80118960) and the puffs it spawns (func_80118648,
-// func_80118814).
+// (st00_w48_09_open): an emitter (st00_w48_09_emitter) and the puffs it spawns
+// (st00_w48_09_puff_open, st00_w48_09_puff).
 struct ST00_POINT_FX
 {
     uint8 flags_0;           // 00
@@ -1442,14 +1442,15 @@ struct ST00_POINT_FX
     uint8 reserved40[8];     // 40
 };
 
-void func_80118648(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owner, uint8 variant);
+void st00_w48_09_puff_open(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owner,
+                           uint8 variant);
 STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
 
-void func_80113C98(STAGE_MATRIX_OBJ *wp);
+void st00_w48_03_open_3c98(STAGE_MATRIX_OBJ *wp);
 
 void st00_w48_04_open(STAGE_MATRIX_OBJ *wp);
 
-void func_80113D64(STAGE_MATRIX_OBJ *wp);
+void st00_w48_03_open_3d64(STAGE_MATRIX_OBJ *wp);
 void st00_w48_03_open(STAGE_MATRIX_OBJ *wp);
 
 // The hit block at +0x2C of ST00_TARGET (over the matrix's translation).
@@ -2083,7 +2084,7 @@ sint32 ratan2(sint32 y, sint32 x);
 
 void Cd_read_sync(void);
 
-void func_80117740(STAGE_FX *wp);
+void st00_w48_04_particles_open(STAGE_FX *wp);
 
 // A palette range of r3_st00's blend (st00_eve03_clut_blend): D_800AD168[offset], 16 colors;
 // blend 0 copies whole steps instead.

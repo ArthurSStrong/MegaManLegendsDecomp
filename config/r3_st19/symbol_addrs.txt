@@ -605,3 +605,5 @@ st19_w48_1f_particle_tbl = 0x801184A8;
 st19_w48_1f_particle = 0x80110220; // type:func
 st19_w48_1f_particle_close = 0x80110380; // type:func
 st19_em63_in_rect = 0x80108CAC; // type:func
+st19_em41_00_open = 0x80111D50; // type:func
+st19_w48_1f_emitters_open = 0x80111DE4; // type:func

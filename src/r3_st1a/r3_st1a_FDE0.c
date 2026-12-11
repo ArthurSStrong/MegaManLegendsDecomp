@@ -6031,7 +6031,7 @@ void st1a_w5a4_13_02_action_7(ST1A_OBJ *wp)
     }
 }
 
-sint32 func_8011BC80(void)
+sint32 st1a_w5a4_13_02_open(void)
 {
     STAGE_OBJ *op;
 

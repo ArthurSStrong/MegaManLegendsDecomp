@@ -304,13 +304,13 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            if (func_80101BB4(0) != 0)
+            if (st0a_event_15_fade(0) != 0)
             {
                 wp->routine_6++;
             }
             break;
         case 2:
-            func_80101BB4(1);
+            st0a_event_15_fade(1);
             if (func_80101A78(0) != 0)
             {
                 wp->routine_6++;
@@ -324,21 +324,21 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             child->position_fixed.v.y = low << 16;
             break;
         case 3:
-            func_80101BB4(1);
+            st0a_event_15_fade(1);
             if (wp->frame_10 == 0xB4)
             {
                 wp->routine_6++;
             }
             break;
         case 4:
-            func_80101BB4(1);
+            st0a_event_15_fade(1);
             if (wp->frame_10 == 0x208)
             {
                 wp->routine_6++;
             }
             break;
         case 5:
-            func_80101BB4(1);
+            st0a_event_15_fade(1);
             if (func_80101A78(1) != 0)
             {
                 wp->routine_6++;
@@ -356,7 +356,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             child->position_fixed.v.y = y << 16;
             break;
         default:
-            func_80101BB4(1);
+            st0a_event_15_fade(1);
             break;
     }
     ((STAGE_OBJ50 *)wp->child_34)->pos_38.y = D_8011B5FC;
@@ -401,7 +401,7 @@ void st0a_event_15_script_1_step_3(STAGE_ROOM *wp)
             wp->routine_6++;
             // fall through
         case 1:
-            if (func_80101BB4(2) != 0)
+            if (st0a_event_15_fade(2) != 0)
             {
                 wp->routine_6++;
             }
@@ -518,7 +518,7 @@ finish:
 
 // Draws a translucent black screen; mode 0 fades it in, 2 out, 1 holds it. Returns 1 once a fade
 // is done.
-sint32 func_80101BB4(sint32 mode)
+sint32 st0a_event_15_fade(sint32 mode)
 {
     STAGE_TILE *tile;
     DR_MODE *dm;

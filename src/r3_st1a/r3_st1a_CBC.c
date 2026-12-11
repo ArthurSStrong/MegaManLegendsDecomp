@@ -513,7 +513,7 @@ void st1a_event_43_script_step_27(ST1A_ROOM *wp)
     }
     if (wp->frame_10 >= 5)
     {
-        func_801022DC(wp, 0);
+        st1a_event_43_flicker(wp, 0);
     }
 }
 
@@ -521,7 +521,7 @@ void st1a_event_43_script_step_28(STAGE_ROOM *wp)
 {
     if (wp->frame_10 >= 5)
     {
-        func_801022DC(wp, 0);
+        st1a_event_43_flicker(wp, 0);
     }
 }
 
@@ -543,17 +543,17 @@ void st1a_event_43_script_step_29(STAGE_ROOM *wp)
             ep->value_D   = 0;
         }
     }
-    func_801022DC(wp, 0);
+    st1a_event_43_flicker(wp, 0);
 }
 
 void st1a_event_43_script_step_30(STAGE_ROOM *wp)
 {
-    func_801022DC(wp, 1);
+    st1a_event_43_flicker(wp, 1);
 }
 
 void st1a_event_43_script_step_31(STAGE_ROOM *wp)
 {
-    func_801022DC(wp, 2);
+    st1a_event_43_flicker(wp, 2);
 }
 
 void st1a_event_43_script_step_32(STAGE_ROOM *wp)
@@ -574,7 +574,7 @@ void st1a_event_43_script_step_32(STAGE_ROOM *wp)
             ep->value_D   = 1;
         }
     }
-    func_801022DC(wp, 0);
+    st1a_event_43_flicker(wp, 0);
 }
 
 void st1a_event_43_script_step_33(STAGE_ROOM *wp)
@@ -741,14 +741,14 @@ void st1a_event_43_script_step_38(ST1A_ROOM *wp)
         child->rotation.x         = 0;
         child->rotation.y         = 0x400;
     }
-    func_801022DC(wp, 1);
+    st1a_event_43_flicker(wp, 1);
 }
 
 void st1a_event_43_script_step_39(STAGE_ROOM *wp)
 {
     if (wp->frame_10 < 0x55)
     {
-        func_801022DC(wp, 1);
+        st1a_event_43_flicker(wp, 1);
     }
 }
 
@@ -884,7 +884,7 @@ void st1a_event_43_script_step_47(STAGE_OBJ *wp)
     }
 }
 
-void func_801022DC(void *wp, sint32 arg)
+void st1a_event_43_flicker(void *wp, sint32 arg)
 {
     ST1A_TILE *tile;
     DR_MODE *mode;
@@ -1593,7 +1593,7 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
             D_800C356A = 0x800;
             D_800C356D = 0;
             D_800C3571 = 0xFF;
-            func_8011BC80();
+            st1a_w5a4_13_02_open();
             Player_control_on(pl);
             wp->flags_0 = 0;
             break;
@@ -1666,7 +1666,7 @@ void st1a_entry_set_3b34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint
     D_800C356A = (sint16)arg4;
 }
 
-void func_80103B9C(uint8 shade)
+void st1a_event_45_darken(uint8 shade)
 {
     ST1A_TILE *tile;
     DR_MODE *mode;
@@ -2107,7 +2107,7 @@ void st1a_event_45_script_1_step_11(STAGE_ROOM *wp)
             break;
     }
     st1a_face_update_3a4c();
-    func_80103B9C(0x50);
+    st1a_event_45_darken(0x50);
 }
 
 void st1a_event_45_script_1_step_12(STAGE_ROOM *wp)

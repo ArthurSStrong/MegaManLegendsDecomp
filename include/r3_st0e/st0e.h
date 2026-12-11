@@ -786,10 +786,10 @@ void st0e_em3e_action_2_start(ST0E_ACTOR *wp);
 void st0e_shl1e_init(ST0E_VIEW *wp);
 void st0e_em35_01_move(ST0E_VIEW *wp);
 void st0e_shl1b_move(ST0E_VIEW *wp);
-void func_80108A44(ST0E_VIEW *);
-void func_80108AE4(ST0E_VIEW *);
+void st0e_em3e_open(ST0E_VIEW *);
+void st0e_shl1e_sparks_open(ST0E_VIEW *);
 void st0e_shl1e_damage(ST0E_VIEW *wp);
-void func_80108980(ST0E_VIEW *wp);
+void st0e_shl1e_spawn(ST0E_VIEW *wp);
 #ifdef __wasm32__
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
 #else

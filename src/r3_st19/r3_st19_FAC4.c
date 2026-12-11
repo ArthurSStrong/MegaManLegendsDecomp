@@ -2,7 +2,7 @@
 #include "st19.h"
 
 #ifdef __wasm32__
-void func_80111D50(void);
+void st19_em41_00_open(void);
 #endif
 
 void st19_w48_1b_move(STAGE_OBJ *wp)
@@ -404,7 +404,7 @@ void st19_event_41_step_2(STAGE_ROOM *wp)
             Map_obj_remove(0x25);
             Map_obj_remove(0x26);
             Map_obj_remove(0x27);
-            func_80111D50();
+            st19_em41_00_open();
             Sound_call(0x26, 0, 0);
             Fade_start(2);
             wp->flags_0 = 0;
@@ -909,7 +909,7 @@ void st19_event_41_script_1_step_24(STAGE_ROOM_WORK *wp)
                 Map_obj_remove(0x25);
                 Map_obj_remove(0x26);
                 Map_obj_remove(0x27);
-                func_80111DE4(0);
+                st19_w48_1f_emitters_open(0);
                 Fade_start(6);
                 wp->routine_5++;
             }
@@ -942,7 +942,7 @@ void st19_event_41_script_1_step_25(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 1)
     {
-        func_80111DE4(1);
+        st19_w48_1f_emitters_open(1);
         wp->child_2C->routine_1 = 5;
         wp->child_2C->routine_2 = 0;
         wp->child_30->routine_1 = 5;
@@ -956,7 +956,7 @@ void st19_event_41_script_1_step_26(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         Obj_work_flag_change(0x60, 0x80);
-        func_80111DE4(2);
+        st19_w48_1f_emitters_open(2);
     }
     if (wp->frame_10 == 0x46)
     {

@@ -66,7 +66,7 @@ void st19_pl_face_update(STAGE_PL_VIEW *pl)
 }
 
 // Spawns object kind 0x41.
-void func_80111D50(void)
+void st19_em41_00_open(void)
 {
     STAGE_OBJ *wp;
 
@@ -92,7 +92,7 @@ void func_80111D50(void)
 }
 
 // Spawns the two kind 0x1F effects (variant `variant`).
-void func_80111DE4(sint32 variant)
+void st19_w48_1f_emitters_open(sint32 variant)
 {
     STAGE_FX *fx;
     sint32 i;

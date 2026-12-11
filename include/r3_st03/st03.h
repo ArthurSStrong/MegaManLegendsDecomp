@@ -298,7 +298,7 @@ struct ST03_SPARK
     uint8 reserved30[0x18]; // 30
 };
 
-// A spark emitter's setup (func_80101918 passes it to st03_smoke_column_open).
+// A spark emitter's setup (st03_smoke_columns_open passes it to st03_smoke_column_open).
 typedef struct
 {
     STAGE_XYZ pos;       // 00
@@ -644,8 +644,8 @@ extern uint8 D_80114F32;
 extern uint8 D_80114F33;
 extern ST03_EMIT D_80115148[4];
 extern ST03_EMIT D_80115188[4];
-// D_80115148 and D_80115188 at their literal address: func_80101918 reads the fields this way, so
-// GCC doesn't relate them to the walking pointer.
+// D_80115148 and D_80115188 at their literal address: st03_smoke_columns_open reads the fields this
+// way, so GCC doesn't relate them to the walking pointer.
 #define ST03_EMIT_TBL ((ST03_EMIT(*)[4])0x80115148)
 extern STAGE_SCRIPT_ENTRY D_801151C8[];
 extern uint8 st03_room7_slots[];
@@ -703,7 +703,7 @@ extern STAGE_SLOT_FUNC st03_shl15_tbl[];
 extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
 extern uint8 st03_shl15_box2[];
 extern uint8 st03_shl15_box[];
-extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (func_80101918)
+extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (st03_smoke_columns_open)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
 extern ST03_CAM D_800BC730;
@@ -740,7 +740,7 @@ void Draw_dist_far(void);
 void Pl_pos_set(void *wp, sint32 x, sint32 y, sint32 z);
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);
-void func_80101B2C(void);
+void st03_smoke_columns_close(void);
 void st03_room_reset(void);
 void st03_room_script(void);
 void st03_room_objs_open_16(STAGE_ROOM *wp);
@@ -765,7 +765,7 @@ void st03_shl15_close(STAGE_OBJ *wp);
 void st03_event_1c_run(STAGE_ROOM *wp);
 void st03_event_1f_run(STAGE_ROOM *wp);
 void st03_bomber_hidden(uint8 *arg0);
-void func_8010B63C(ST03_ACTOR *wp);
+void st03_em00_07_init(ST03_ACTOR *wp);
 void st03_em24_01_close(STAGE_OBJ *wp);
 void st03_em24_01_action_0(STAGE_OBJ *wp);
 void st03_stcom37_talk_cab8(ST03_OBJ *wp);
@@ -800,7 +800,7 @@ void st03_room_objs_open_1f(STAGE_OBJ *wp);
 void st03_room_objs_open_21(STAGE_OBJ *wp);
 void st03_room_objs_open_22_156c(STAGE_OBJ *wp);
 void st03_room_objs_open_22_1638(STAGE_OBJ *wp);
-void func_80101B70(void);
+void st03_level_slots_open(void);
 sint32 st03_room8_first_script(STAGE_OBJ *wp);
 void st03_room_objs_open_13_and_25_10c8(STAGE_OBJ *wp);
 void st03_room_objs_open_13_and_25_1160(STAGE_OBJ *wp);
@@ -811,7 +811,7 @@ void st03_em00_02_action_2(STAGE_OBJ *wp);
 void Sce_slot_open_keep(uint8 *);
 sint32 st03_room7_first_script(ST03_VIEW *wp);
 void st03_em24_05_init(ST03_ACTOR *wp);
-void func_8010B2CC(ST03_ACTOR *wp);
+void st03_em00_06_init(ST03_ACTOR *wp);
 void st03_em39_01_model_init(ST03_VIEW *wp);
 void st03_event_60_pl_update(ST03_PL *wp);
 void st03_event_61_pl_update(ST03_PL *wp);
@@ -822,7 +822,7 @@ void st03_obj_end(sint8 index);
 void stcom36_objs_end(); // no parameters, but st03_room2_script_0 passes a 0
 
 void st03_em00_06_script(ST03_ACTOR *wp);
-void func_8010B444(ST03_ACTOR *wp);
+void st03_em00_07_script(ST03_ACTOR *wp);
 void st03_em24_05_run(ST03_ACTOR *wp);
 
 void st03_shl15_main(STAGE_PROP *wp);

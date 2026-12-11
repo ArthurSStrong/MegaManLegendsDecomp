@@ -118,7 +118,7 @@ void st03_room_reset(void)
     *(uint32 *)&D_800989F8.routine_4 = 0;
     if (D_801152E0 == 1)
     {
-        func_80101B2C();
+        st03_smoke_columns_close();
     }
     D_801152E0 = 0;
 }
@@ -146,7 +146,7 @@ void st03_room0_script_0(STAGE_OBJ *wp)
 }
 
 #ifdef __wasm32__
-void func_80101918(sint32 set);
+void st03_smoke_columns_open(sint32 set);
 #endif
 
 void st03_room1_script_0(STAGE_ROOM *wp)
@@ -166,31 +166,31 @@ void st03_room1_script_0(STAGE_ROOM *wp)
             {
                 stcom36_objs_open(4);
                 wp->routine_4 = 0xFF;
-                func_80101918(1);
+                st03_smoke_columns_open(1);
             }
             else if (Sce_flag_test(0xD))
             {
                 stcom36_objs_open(3);
                 wp->routine_4 = 0xFF;
-                func_80101918(1);
+                st03_smoke_columns_open(1);
             }
             else if (Sce_flag_test(0))
             {
                 stcom36_objs_open(2);
                 wp->routine_4 = 0xFF;
-                func_80101918(0);
+                st03_smoke_columns_open(0);
             }
             else if (Sce_flag_test(4))
             {
                 stcom36_objs_open(1);
                 wp->routine_4 = 2;
-                func_80101918(0);
+                st03_smoke_columns_open(0);
             }
             else if (Sce_flag_test(3))
             {
                 stcom36_objs_open(0);
                 wp->routine_4 = 1;
-                func_80101918(0);
+                st03_smoke_columns_open(0);
             }
             else
             {
@@ -198,7 +198,7 @@ void st03_room1_script_0(STAGE_ROOM *wp)
                 Sce_event_start(8);
                 Scene_work.reserved00[4] = 0;
                 wp->routine_4            = 1;
-                func_80101918(0);
+                st03_smoke_columns_open(0);
             }
             break;
         case 1:
@@ -680,7 +680,7 @@ sint32 st03_room7_first_script(ST03_VIEW *wp)
     {
         if (Sce_flag_test(0x239) != 0)
         {
-            func_80101B70();
+            st03_level_slots_open();
         }
         else
         {
@@ -696,7 +696,7 @@ sint32 st03_room8_first_script(STAGE_OBJ *wp)
 {
     if ((wp->value_4 == 0) && (Sce_flag_test(0x239) != 0))
     {
-        func_80101B70();
+        st03_level_slots_open();
     }
     Sce_flag_on(0x1FF);
     return 0;
@@ -708,7 +708,7 @@ sint32 st03_room3_first_script(void)
     return 0;
 }
 
-void func_80101918(sint32 set)
+void st03_smoke_columns_open(sint32 set)
 {
     ST03_EMIT *emit;
 
@@ -762,7 +762,7 @@ void func_80101918(sint32 set)
     }
 }
 
-void func_80101B2C(void)
+void st03_smoke_columns_close(void)
 {
     sint16 i;
     for (i = 0; i < 4; i++)
@@ -771,7 +771,7 @@ void func_80101B2C(void)
     }
 }
 
-void func_80101B70(void)
+void st03_level_slots_open(void)
 {
     uint8 state;
     uint8 *count;

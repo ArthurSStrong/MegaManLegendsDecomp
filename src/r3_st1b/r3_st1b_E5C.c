@@ -198,7 +198,7 @@ sint32 st1b_room7_first_script(STAGE_ROOM *wp)
         case 0:
             if (Sce_flag_test(0x239))
             {
-                func_8010157C();
+                st1b_level_slots_open();
             }
             if (Sce_flag_test(0x2A) && !Sce_flag_test(0x249))
             {
@@ -229,7 +229,7 @@ sint32 st1b_room8_first_script(STAGE_OBJ *wp)
         }
         else if (Sce_flag_test(0x239) != 0)
         {
-            func_8010157C();
+            st1b_level_slots_open();
         }
     }
     Sce_flag_on(0x1FF);
@@ -242,7 +242,7 @@ sint32 st1b_room3_first_script(void)
     return 0;
 }
 
-void func_8010157C(void)
+void st1b_level_slots_open(void)
 {
     uint8 state;
     uint8 *count;

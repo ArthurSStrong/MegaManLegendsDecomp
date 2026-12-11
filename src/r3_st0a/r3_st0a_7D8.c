@@ -156,7 +156,7 @@ void st0a_event_14_step_2(STAGE_ROOM *wp)
             {
                 Camera_return_set2();
             }
-            func_8010EB40();
+            st0a_w5a4_01_01_open();
             Close_WORK_5A4(wp->child_24);
             MojiTaskExec2(0, 0xA);
             wp->routine_5++;

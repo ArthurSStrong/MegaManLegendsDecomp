@@ -585,3 +585,6 @@ st17_entry_set_1896c = 0x8011896C; // type:func
 st17_entry_set_19838 = 0x80119838; // type:func
 st17_face_update_18bb4 = 0x80118BB4; // type:func
 st17_face_update_1992c = 0x8011992C; // type:func
+st17_event_35_fade = 0x801189F0; // type:func
+st17_event_37_flash = 0x80119A78; // type:func
+st17_layer_pos_set = 0x80117BEC; // type:func

@@ -487,7 +487,7 @@ extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
 
-// Sound_call2 as func_8010D984's file saw it: without a prototype, so the call returns int and
+// Sound_call2 as st14_w48_17_open's file saw it: without a prototype, so the call returns int and
 // sets v0 (which changes how GCC schedules the other value-returning call there).
 typedef sint32 (*ST14_SOUND_CALL2_FUNC)();
 #define ST14_SOUND_CALL2 ((ST14_SOUND_CALL2_FUNC)Sound_call2)
@@ -497,7 +497,7 @@ void st14_room2_script_6(void);
 void st14_event_25_run(STAGE_ROOM *wp);
 void st14_event_28_run(STAGE_ROOM *wp);
 sint32 st14_pl_in_box(ST14_BOX *box);
-void func_801010F4(void);
+void st14_w5a4_17_00_open(void);
 void st14_shl28_move(ST14_PROP *wp);
 void st14_eve17_move(STAGE_OBJ *wp);
 void st14_eve17_main(STAGE_OBJ *wp);
@@ -530,7 +530,7 @@ void st14_w5a4_17_damage(ST14_VILLAGER *wp);
 void st14_w5a4_17_wall_check(ST14_VILLAGER *wp);
 void st14_w5a4_17_atari_set(ST14_VILLAGER *wp);
 sint32 st14_em4b_atari_set(ST14_ACTOR *wp);
-void func_8010D984(ST14_ACTOR *wp, sint32 side);
+void st14_w48_17_open(ST14_ACTOR *wp, sint32 side);
 sint32 st14_em4b_damage(ST14_ACTOR *wp);
 void st14_em4b_pick_move(ST14_ACTOR *wp);
 sint16 st14_em4b_edge_check(ST14_ACTOR *wp);

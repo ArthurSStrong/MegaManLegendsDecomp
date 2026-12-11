@@ -782,7 +782,7 @@ void st0b_event_23_script_1_step_6(STAGE_ROOM *wp)
     {
         Fade_start(0xE);
     }
-    func_80101FB4(wp);
+    st0b_event_23_dust(wp);
 }
 
 void st0b_event_23_script_1_step_7(STAGE_ROOM *wp)
@@ -978,7 +978,7 @@ void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_80101FB4(STAGE_ROOM *wp)
+void st0b_event_23_dust(STAGE_ROOM *wp)
 {
     ST0B_DUST *ep;
     STCOM_SVECTOR pos[8] = {{-0xB8, -0x64, -0x1F4, 0},  {0x64, -0x2BC, 0xC8, 0},

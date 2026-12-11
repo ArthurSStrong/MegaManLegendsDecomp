@@ -304,9 +304,9 @@ stcom34_D_0000 = 0x80115A64;
 stcom34_D_0002 = 0x80115A66;
 stcom34_D_0004 = 0x80115A68;
 stcom34_move_tbl = 0x80115A74;
-// func_8010D984 runs to 0x8010DA30; stcom22 calls 0x8010D9F8 (a real function in r3_st0e),
+// st14_w48_17_open runs to 0x8010DA30; stcom22 calls 0x8010D9F8 (a real function in r3_st0e),
 // which here is the store before its Sound_call2 tail. The call goes through this alias.
-func_8010D984 = 0x8010D984; // type:func size:0xAC
+st14_w48_17_open = 0x8010D984; // type:func size:0xAC
 func_8010D9F8 = 0x8010D9F8; // absolute:True
 
 // Named after exact twins (tools/propagate_names.py).
@@ -486,3 +486,4 @@ st14_script_nop = 0x80100C94; // type:func
 st14_script_nop_10a0 = 0x801010A0; // type:func
 st14_w5a4_17_action_0 = 0x8010F0F0; // type:func
 st14_pl_in_box = 0x801006DC; // type:func
+st14_w5a4_17_00_open = 0x801010F4; // type:func

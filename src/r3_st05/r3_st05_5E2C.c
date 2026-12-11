@@ -2,7 +2,7 @@
 #include "st05.h"
 
 #ifdef __wasm32__
-void func_801016F0(void);
+void st05_w5a4_09_05_open(void);
 #endif
 
 // Ends scene object `index`: the one-object form of stcom36_objs_end.
@@ -477,7 +477,7 @@ void st05_room0_script_0(STAGE_ROOM_WORK *wp)
                 }
                 else
                 {
-                    func_801016F0();
+                    st05_w5a4_09_05_open();
                     wp->routine_4 = 1;
                 }
             }

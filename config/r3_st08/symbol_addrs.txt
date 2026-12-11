@@ -481,3 +481,5 @@ st08_rank_insert_low = 0x80110314; // type:func
 st08_prize_set = 0x801103A8; // type:func
 st08_entry_set_0724 = 0x80100724; // type:func
 st08_entry_set_159c = 0x8010159C; // type:func
+st08_w50_33_drops_open = 0x80110150; // type:func
+st08_w50_33_end_check = 0x80110434; // type:func

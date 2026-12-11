@@ -1718,7 +1718,7 @@ extern ST0B_DRIFT_FUNC st0b_drop_tbl[];
 
 void st0b_drop_fly(ST0B_DRIFT *wp);
 
-void func_80101FB4(STAGE_ROOM *wp);
+void st0b_event_23_dust(STAGE_ROOM *wp);
 
 STAGE_OBJ *Open_WORK_5A4(void);
 
@@ -2728,7 +2728,7 @@ void SetDrawMove(ST0B_DR_MOVE *p, RECT *rect, sint32 x, sint32 y);
 
 void Sound_se_stop_all(void);
 
-// A 0x48-byte effect slot (Open_EFFECT_WORK) as func_80101FB4 sets it up: a spark at a point.
+// A 0x48-byte effect slot (Open_EFFECT_WORK) as st0b_event_23_dust sets it up: a spark at a point.
 typedef struct
 {
     uint8 flags_0;          // 00

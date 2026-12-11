@@ -135,7 +135,7 @@ void st06_room1_script_0(ST06_OBJ *wp)
         {
             if (Sce_flag_test(2) != 0)
             {
-                func_801010E4(D_8012271C);
+                st06_em_pair_open(D_8012271C);
             }
             else
             {
@@ -228,7 +228,7 @@ void st06_room1_script_1(STAGE_ROOM *wp)
     {
         if (Sce_flag_test(0x13))
         {
-            func_801010E4(D_8012271C);
+            st06_em_pair_open(D_8012271C);
         }
         else if (Sce_flag_test(0x10))
         {
@@ -237,11 +237,11 @@ void st06_room1_script_1(STAGE_ROOM *wp)
         }
         else if (Sce_flag_test(0x2C))
         {
-            func_801010E4(D_80123F4C);
+            st06_em_pair_open(D_80123F4C);
         }
         else
         {
-            func_801010E4(D_8012271C);
+            st06_em_pair_open(D_8012271C);
         }
         wp->routine_4 = 0xFF;
     }
@@ -253,7 +253,7 @@ void st06_room4_script_1(STAGE_ROOM *wp)
     {
         if (Sce_flag_test(0x13))
         {
-            func_801010E4(D_8012271C);
+            st06_em_pair_open(D_8012271C);
         }
         else if (Sce_flag_test(0x10))
         {
@@ -262,11 +262,11 @@ void st06_room4_script_1(STAGE_ROOM *wp)
         }
         else if (Sce_flag_test(0x2C))
         {
-            func_801010E4(D_80123F4C);
+            st06_em_pair_open(D_80123F4C);
         }
         else
         {
-            func_801010E4(D_8012271C);
+            st06_em_pair_open(D_8012271C);
         }
         wp->routine_4 = 0xFF;
     }
@@ -410,7 +410,7 @@ sint32 st06_room1_first_script(void)
 {
     if (STAGE_GAME_VALUE_52 >= 2)
     {
-        func_801011D8(D_80122688);
+        st06_em_open(D_80122688);
     }
     Sce_flag_on(0x1FF);
     return 0;
@@ -422,7 +422,7 @@ sint32 st06_room2_first_script(void)
     return 0;
 }
 
-void func_801010E4(ST06_SPAWN *rec)
+void st06_em_pair_open(ST06_SPAWN *rec)
 {
     STAGE_OBJ *obj;
     sint32 i;
@@ -448,7 +448,7 @@ void func_801010E4(ST06_SPAWN *rec)
     }
 }
 
-void func_801011D8(ST06_SPAWN *rec)
+void st06_em_open(ST06_SPAWN *rec)
 {
     STAGE_OBJ *obj;
 
@@ -693,7 +693,7 @@ void st06_event_0b_main(STAGE_ROOM *wp)
             Camera_reset();
             Close_EM_WORK(wp->child_24);
             Close_EM_WORK(wp->child_28);
-            func_801010E4(D_8012271C);
+            st06_em_pair_open(D_8012271C);
             wp->flags_0 = 0;
             break;
     }
@@ -1441,7 +1441,7 @@ void st06_event_10_step_6(STAGE_ROOM *wp)
     }
     Player_control_on(&Player_work);
     Sce_flag_off(0x621);
-    func_801188E4(crab);
+    st06_w5a4_0d_01_open(crab);
     Close_WORK_5A4(crab);
     wp->flags_0 = 0;
 }

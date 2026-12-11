@@ -647,3 +647,4 @@ st0b_obj_nop_18448 = 0x80118448; // type:func
 st0b_obj_nop_184b8 = 0x801184B8; // type:func
 st0b_obj_nop_18504 = 0x80118504; // type:func
 st0b_entry_set_1070 = 0x80101070; // type:func
+st0b_event_23_dust = 0x80101FB4; // type:func

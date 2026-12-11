@@ -75,7 +75,7 @@ extern STAGE_SCRIPT_ENTRY D_80122060[];
 extern STAGE_SCRIPT_ENTRY D_80122074[];
 void Close_WORK_5A4(void *wp); // frees a 0x5A4-byte work slot
 void st17_entry_set_17a40(sint32 unused, uint8 mode);
-void func_80117BEC(sint8 index, sint8 model);
+void st17_layer_pos_set(sint8 index, sint8 model);
 void st17_entry_set_1896c(void *camera, uint8 mode);
 void st17_entry_set_19838(void *camera, uint8 mode);
 
@@ -652,7 +652,7 @@ extern sint16 st17_w5a4_0f_00_atari_size_tbl[8];        // their sizes
 extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0f_00_main)
 void st17_w5a4_0f_00_damage(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);
-void func_801189F0(STAGE_ROOM *wp);
+void st17_event_35_fade(STAGE_ROOM *wp);
 void st17_face_mouth_set_18b44(sint32 index);
 void st17_face_eyes_set_18b7c(sint32 index);
 void st17_face_update_18bb4(ST17_PL_FACE *pl);
@@ -673,7 +673,7 @@ STCOM_SVECTOR st17_homing_shot_aim(ST17_10C *wp);
 void st17_homing_shot_burst_draw(ST17_10C *wp);
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_2[];
 extern STCOM_SVECTOR D_80122A1C[];
-void func_80119A78(void);
+void st17_event_37_flash(void);
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_3[];
 extern STCOM_SVECTOR D_80122A2C[];
 extern STCOM_SVECTOR D_801219C8[];
@@ -1381,7 +1381,7 @@ extern STAGE_ROOM2_FUNC st17_event_34_script_0[];
 extern uint8 st17_event_34_camera_1[];
 extern STAGE_ROOM2_FUNC st17_event_34_script_1[];
 
-// PsyQ's TILE (a flat rectangle), as func_80119A78 fills it (ST02_TILE's layout).
+// PsyQ's TILE (a flat rectangle), as st17_event_37_flash fills it (ST02_TILE's layout).
 typedef struct
 {
     u_long tag;

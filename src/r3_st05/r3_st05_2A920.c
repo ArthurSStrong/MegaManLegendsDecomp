@@ -383,7 +383,7 @@ void st05_w50_23_matrix_set(STAGE_OBJ50 *wp)
     ScaleMatrix(&wp->matrix.m, &scale);
 }
 
-void func_8012B484(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 flag, uint8 value)
+void st05_shl1f_open(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 flag, uint8 value)
 {
     ST05_PROP *obj;
 
@@ -410,7 +410,7 @@ void func_8012B484(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 fla
     }
 }
 
-void func_8012B544(STAGE_OBJ50 *wp)
+void st05_w50_32_props_open(STAGE_OBJ50 *wp)
 {
     ST05_ITEM *item;
     ST05_SPOT_POS *pos;
@@ -421,22 +421,22 @@ void func_8012B544(STAGE_OBJ50 *wp)
     {
         if (item->flag_5 == 0)
         {
-            func_8012B484(wp, item->x_0, item->z_2, item->variant_4, 0, i);
+            st05_shl1f_open(wp, item->x_0, item->z_2, item->variant_4, 0, i);
         }
         else
         {
-            func_8012B484(wp, item->x_0, item->z_2, item->variant_4, item->flag_5, i);
+            st05_shl1f_open(wp, item->x_0, item->z_2, item->variant_4, item->flag_5, i);
         }
     }
     pos = D_801379E4[wp->value_F].spots_4;
     while (pos->x_0 != 0)
     {
-        func_8012B484(wp, pos->x_0, pos->z_2, 4, 0, 0);
+        st05_shl1f_open(wp, pos->x_0, pos->z_2, 4, 0, 0);
         pos++;
     }
 }
 
-void func_8012B680(STAGE_OBJ50 *wp)
+void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
 {
     sint16 x;
     sint16 z;
@@ -590,7 +590,7 @@ uint8 st05_rank_insert_low(STAGE_OBJ50 *wp)
     return 3;
 }
 
-void func_8012BB3C(void)
+void st05_w50_32_rides_close(void)
 {
     STAGE_50 *slot;
     uint32 mask;
@@ -623,7 +623,7 @@ void st05_w50_32_init(STAGE_OBJ50 *wp)
         case 0:
             Sound_fade_start(0x10);
             Sce_flag_on(0x7E0);
-            func_8012BB3C();
+            st05_w50_32_rides_close();
             wp->routine_1++;
             break;
         case 1:
@@ -688,13 +688,13 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
             if (Fade_busy == 0)
             {
                 Obj_work_flag_change(0x18, 0x80);
-                func_8012B680(wp);
+                st05_w50_32_pl_set(wp);
                 wp->routine_2++;
             }
             break;
         case 3:
             Fade_start(1);
-            func_8012B544(wp);
+            st05_w50_32_props_open(wp);
             wp->u_C.b.lo = 0;
             wp->value_48 = 0;
             wp->u_C.b.hi = 0;

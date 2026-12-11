@@ -48,7 +48,7 @@ void st0e_shl1e_main(ST0E_VIEW *wp)
     rot = &wp->rotation;
     if (wp->routine_0 != 2)
     {
-        func_80108980(wp);
+        st0e_shl1e_spawn(wp);
         wp->value_E8 = 0;
         wp->vec_E0   = wp->position;
         wp->vec_E0.y -= 0x80;
@@ -94,11 +94,11 @@ void st0e_shl1e_damage(ST0E_VIEW *wp)
 #endif
             while (D_80110504 < 8)
             {
-                func_80108A44(wp);
+                st0e_em3e_open(wp);
                 D_80110504++;
             }
-            func_80108AE4(wp);
-            func_80108AE4(wp);
+            st0e_shl1e_sparks_open(wp);
+            st0e_shl1e_sparks_open(wp);
             Sound_call2(0x157, &wp->position);
             wp->routine_0 = 2;
             wp->routine_1 = 0;
@@ -107,7 +107,7 @@ void st0e_shl1e_damage(ST0E_VIEW *wp)
     }
 }
 
-void func_80108980(ST0E_VIEW *wp)
+void st0e_shl1e_spawn(ST0E_VIEW *wp)
 {
     uint16 temp_v0;
 
@@ -118,8 +118,8 @@ void func_80108980(ST0E_VIEW *wp)
         {
             wp->value_F0 = D_80110514[rand() & 7];
             Sound_call2(0x157, &wp->position);
-            func_80108A44(wp);
-            func_80108AE4(wp);
+            st0e_em3e_open(wp);
+            st0e_shl1e_sparks_open(wp);
             D_80110504++;
             return;
         }
@@ -127,7 +127,7 @@ void func_80108980(ST0E_VIEW *wp)
     }
 }
 
-void func_80108A44(ST0E_VIEW *wp)
+void st0e_em3e_open(ST0E_VIEW *wp)
 {
     STAGE_OBJ *obj;
     obj = Open_EM_WORK();
@@ -148,7 +148,7 @@ void func_80108A44(ST0E_VIEW *wp)
     }
 }
 
-void func_80108AE4(ST0E_VIEW *wp)
+void st0e_shl1e_sparks_open(ST0E_VIEW *wp)
 {
     STCOM_SVECTOR pos;
     uint32 i;

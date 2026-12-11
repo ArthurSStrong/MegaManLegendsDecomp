@@ -94,7 +94,7 @@ case "$target" in
                r3_st09_5658) GFLAGS="-G0" ;;
                # r3_st0b.c: its .rodata starts at 0x80100004, after the id word (jtbl_80100030 is 8-aligned
                # in the module, after two assembly tables).
-               # func_80101FB4's local initializer sits in .rodata in function order (D_801000B8): -G0.
+               # st0b_event_23_dust's local initializer sits in .rodata in function order (D_801000B8): -G0.
                r3_st0b) JT_FILE_OFFSET=4; JT_ASM_COUNT=1; GFLAGS="-G0" ;;
                # r3_st0b_9CB0.c: func_8010E36C's local initializer follows the jump tables (D_80100278): -G0.
                # It is the file's last .rodata (10 bytes); retail pads the file's piece to 4 bytes.

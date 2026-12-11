@@ -3945,7 +3945,7 @@ void st05_w5a4_09_06_init(ST05_OBJ *wp)
 void st05_w5a4_09_06_main(ST05_OBJ *wp)
 {
     st05_w5a4_09_06_action_tbl[wp->routine_1](wp);
-    func_8011F5A0(wp);
+    st05_w5a4_09_06_mouth_update(wp);
 }
 
 void st05_w5a4_09_06_close(STAGE_OBJ *wp)
@@ -4307,7 +4307,7 @@ void st05_w5a4_09_06_action_1(ST05_OBJ *wp)
     }
 }
 
-void func_8011F5A0(ST05_OBJ *wp)
+void st05_w5a4_09_06_mouth_update(ST05_OBJ *wp)
 {
     ST05_TALK *talk;
 
@@ -4356,14 +4356,14 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
                 face->count_15         = 0;
                 st05_face_set(&face->face, 0);
                 EM_Char_Set(wp, st05_w5a4_09_07_anim_tbl[wp->routine_0], 0);
-                func_80120268(wp);
+                st05_w48_0b_open_20268(wp);
                 wp->routine_2++;
             }
             else
             {
                 if (!(wp->value_A4 & 1))
                 {
-                    func_80120268(wp);
+                    st05_w48_0b_open_20268(wp);
                 }
                 EM_Char_Move(wp);
             }
@@ -4372,14 +4372,14 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
             if (wp->routine_2 == 0)
             {
                 EM_Char_Set(wp, 0x19, 0);
-                func_80120268(wp);
+                st05_w48_0b_open_20268(wp);
                 wp->routine_2++;
             }
             else
             {
                 if (!(wp->value_A4 & 1))
                 {
-                    func_80120268(wp);
+                    st05_w48_0b_open_20268(wp);
                 }
                 EM_Char_Move(wp);
             }
@@ -4387,7 +4387,7 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
         case 2:
             if (face->count_15 & 1)
             {
-                func_80120268(wp);
+                st05_w48_0b_open_20268(wp);
             }
             face->count_15++;
             EM_Char_Set(wp, 0x1A, 0);
@@ -4401,7 +4401,7 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
             }
             if (wp->value_A4 == 9)
             {
-                func_80120348(wp);
+                st05_w48_0b_open_20348(wp);
             }
             EM_Char_Move(wp);
             if (Scene_work.reserved00[5] == 4 && Scene_work.u_8.byte[1] == 0 &&
@@ -4426,7 +4426,7 @@ void st05_w5a4_09_07_pose_1(ST05_OBJ *wp, ST05_FACE *face)
         face->count_15 = 0;
         face->value_14 = 0;
         st05_face_set(&face->face, 0);
-        func_80120348(wp);
+        st05_w48_0b_open_20348(wp);
         EM_Char_Set(wp, st05_w5a4_09_07_anim_tbl[wp->routine_0], 0);
         wp->routine_1++;
     }
@@ -4438,7 +4438,7 @@ void st05_w5a4_09_07_pose_1(ST05_OBJ *wp, ST05_FACE *face)
         (scene->value_10 == 0xE || scene->value_10 == 0x18 || scene->value_10 == 0x28))
     {
         st05_face_set(&face->face, 1);
-        func_80120434(wp);
+        st05_w48_0b_open_20434(wp);
     }
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }
@@ -4678,7 +4678,7 @@ void st05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
     }
 }
 
-void func_80120268(ST05_OBJ *wp)
+void st05_w48_0b_open_20268(ST05_OBJ *wp)
 {
     STCOM_EFFECT *fx;
     sint32 i;
@@ -4701,7 +4701,7 @@ void func_80120268(ST05_OBJ *wp)
     }
 }
 
-void func_80120348(ST05_OBJ *wp)
+void st05_w48_0b_open_20348(ST05_OBJ *wp)
 {
     STCOM_EFFECT *fx;
     sint32 i;
@@ -4724,7 +4724,7 @@ void func_80120348(ST05_OBJ *wp)
     }
 }
 
-void func_80120434(ST05_OBJ *wp)
+void st05_w48_0b_open_20434(ST05_OBJ *wp)
 {
     STCOM_EFFECT *fx;
     sint32 dx;

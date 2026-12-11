@@ -1505,7 +1505,7 @@ void em1c_es_walk(ST05_WALKER *wp)
             dz = wp->position.z - ctl->node_38->z_6;
             if (dx * dx + dz * dz < 0x200000)
             {
-                dir              = func_80115E98(wp);
+                dir              = em1c_walk_dir_pick(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
                 ctl->node_38     = &em1c_move_tbl[wp->variant_3][ctl->node_38->link_C[dir]];
@@ -1564,7 +1564,7 @@ void em1c_at_walk(ST05_WALKER *wp)
             dz = wp->position.z - ctl->node_38->z_6;
             if (dx * dx + dz * dz < 0x200000)
             {
-                dir              = func_80115E98(wp);
+                dir              = em1c_walk_dir_pick(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
                 ctl->node_38     = &em1c_move_tbl[wp->variant_3][ctl->node_38->link_C[dir]];
@@ -1618,7 +1618,7 @@ void em1c_st_walk(ST05_WALKER *wp)
             dz = wp->position.z - ctl->node_38->z_6;
             if (dx * dx + dz * dz < 0x200000)
             {
-                dir              = func_80115E98(wp);
+                dir              = em1c_walk_dir_pick(wp);
                 ctl->node_id_49  = ctl->node_38->id_0;
                 ctl->node_3C     = ctl->node_38;
                 ctl->node_38     = &em1c_move_tbl[wp->variant_3][ctl->node_38->link_C[dir]];
@@ -1687,14 +1687,14 @@ void em1c_es_attack(ST05_WALKER *wp)
             dist = dx * dx + dz * dz;
             if (dist < 0x200000)
             {
-                if (func_801160F8(wp) != 4)
+                if (em1c_turn_dir_pick(wp) != 4)
                 {
                     wp->routine_3 = 3;
                     dir           = ctl->dir_4A;
                 }
                 else
                 {
-                    dir = func_80115E98(wp);
+                    dir = em1c_walk_dir_pick(wp);
                     if (ctl->dir_4A != dir)
                     {
                         wp->routine_1             = 4;
@@ -1794,14 +1794,14 @@ void em1c_st_attack(ST05_WALKER *wp)
             dist = dx * dx + dz * dz;
             if (dist < 0x200000)
             {
-                if (func_801160F8(wp) != 4)
+                if (em1c_turn_dir_pick(wp) != 4)
                 {
                     wp->routine_3 = 3;
                     dir           = ctl->dir_4A;
                 }
                 else
                 {
-                    dir = func_80115E98(wp);
+                    dir = em1c_walk_dir_pick(wp);
                     if (ctl->dir_4A != dir)
                     {
                         wp->routine_1             = 4;
@@ -1983,7 +1983,7 @@ void em1c_move_touch(ST05_WALKER *wp)
 
 const ST05_DIRS D_801004E0 = {{0, 0, 0, 0}};
 
-sint32 func_80115E98(ST05_WALKER *wp)
+sint32 em1c_walk_dir_pick(ST05_WALKER *wp)
 {
     ST05_DIRS open;
     ST05_WALKER_CTL *ctl;
@@ -2051,7 +2051,7 @@ choose:
     return i;
 }
 
-sint16 func_801160F8(ST05_WALKER *wp)
+sint16 em1c_turn_dir_pick(ST05_WALKER *wp)
 {
     ST05_DIRS open;
     sint16 count;

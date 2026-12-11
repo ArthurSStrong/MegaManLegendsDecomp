@@ -101,7 +101,7 @@ void st14_em4b_main(ST14_ACTOR *wp)
     }
     if (side != 0)
     {
-        func_8010D984(wp, side - 1);
+        st14_w48_17_open(wp, side - 1);
     }
     if (ctl->flags_4 & 1)
     {
@@ -657,7 +657,7 @@ void st14_shl28_open(ST14_ACTOR *wp)
 }
 
 // Sound_call2 is called without a prototype here (ST14_SOUND_CALL2).
-void func_8010D984(ST14_ACTOR *wp, sint32 side)
+void st14_w48_17_open(ST14_ACTOR *wp, sint32 side)
 {
     STAGE_FX *fx;
     uint8 n;

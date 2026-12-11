@@ -521,7 +521,7 @@ sint32 st1b_room2_first_script(STAGE_OBJ *wp);
 void st1b_event_script_step_5(STAGE_ROOM *wp);
 void st1b_w5a4_06_00_pose_1(STAGE_OBJ *wp);
 void st1b_room6_script_4(STAGE_OBJ *wp);
-void func_8010157C(void);
+void st1b_level_slots_open(void);
 sint32 st1b_room8_first_script(STAGE_OBJ *wp);
 void st1b_room2_script_4(STAGE_OBJ *wp);
 void st1b_event_script_step_7(STAGE_ROOM *wp);

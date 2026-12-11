@@ -391,7 +391,7 @@ void st06_em2e_close(STAGE_OBJ *wp);
 
 void st06_event_59_script_step_2(STAGE_OBJ *wp);
 
-// The two objects func_801010E4 spawns ([1] is also reached as D_8012BECC).
+// The two objects st06_em_pair_open spawns ([1] is also reached as D_8012BECC).
 extern STAGE_OBJ *D_8012BEC8[];
 extern sint32 D_8012BECC;
 // D_800BC7F0 written as an array (the same symbol): an array store keeps its place among struct
@@ -597,7 +597,7 @@ extern uint8 D_80122678[];
 extern uint8 D_80122680[];
 extern uint8 st06_exit_lock_ids[];
 extern uint8 st06_exit_lock_tbl[][8];
-// A record func_801011D8 spawns an object from: kind, handler, variant, a word for +0xC, and the
+// A record st06_em_open spawns an object from: kind, handler, variant, a word for +0xC, and the
 // position with the angle in pad.
 typedef struct
 {
@@ -807,7 +807,7 @@ void st06_w5a4_0d_01_move(ST06_OBJ *wp);
 
 void st06_event_59_script_step_0(ST06_OBJ *wp);
 
-void func_801010E4(ST06_SPAWN *rec);
+void st06_em_pair_open(ST06_SPAWN *rec);
 void st06_room1_script_0(ST06_OBJ *wp);
 
 void st06_event_10_step_2(ST06_OBJ *wp);
@@ -824,7 +824,7 @@ void st06_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
 void Close_WORK_50(void *wp);
 
-void func_801011D8(ST06_SPAWN *rec);
+void st06_em_open(ST06_SPAWN *rec);
 extern ST06_SPAWN D_80122688[];
 extern void *st06_event_task_func_tbl[];
 

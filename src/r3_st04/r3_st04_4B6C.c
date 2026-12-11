@@ -149,7 +149,7 @@ void st04_em09_02_variant_0(ST04_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801051EC(wp);
+            st04_em09_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -188,7 +188,7 @@ void st04_em09_02_variant_0(ST04_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801051EC(ST04_ACTOR *wp)
+void st04_em09_02_init(ST04_ACTOR *wp)
 {
     sint16 temp_v0;
 

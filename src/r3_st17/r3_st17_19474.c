@@ -226,7 +226,7 @@ void st17_entry_set(uint8 value)
 }
 
 // Draws a translucent full-screen rectangle whose red flickers with the frame count.
-void func_80119A78(void)
+void st17_event_37_flash(void)
 {
     ST17_TILE *tile;
     DR_MODE *mode;
@@ -292,7 +292,7 @@ void st17_event_37_script_1_step_1(STAGE_ROOM *wp)
             wp->child_28->routine_0++;
             break;
     }
-    func_80119A78();
+    st17_event_37_flash();
 }
 
 void st17_event_37_script_1_step_2(STAGE_ROOM *wp)
@@ -311,7 +311,7 @@ void st17_event_37_script_1_step_2(STAGE_ROOM *wp)
         case 2: // empty, but it shapes the compare chain
             break;
     }
-    func_80119A78();
+    st17_event_37_flash();
 }
 
 void st17_event_37_script_1_step_3(STAGE_ROOM *wp)
@@ -330,7 +330,7 @@ void st17_event_37_script_1_step_3(STAGE_ROOM *wp)
             wp->child_30->routine_0++;
             break;
     }
-    func_80119A78();
+    st17_event_37_flash();
 }
 
 void st17_event_37_script_1_step_4(STAGE_ROOM *wp)

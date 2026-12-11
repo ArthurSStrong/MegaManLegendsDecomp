@@ -500,3 +500,4 @@ st09_eve_kind_0_init = 0x801170EC; // type:func
 st09_eve_kind_0_main = 0x80117180; // type:func
 st09_obj_end = 0x80100D14; // type:func
 st09_room0_objs_open = 0x80100B20; // type:func
+st09_objs_end = 0x80100BF0; // type:func

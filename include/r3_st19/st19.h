@@ -584,7 +584,7 @@ extern sint32 D_800BC7D4[];
 extern sint16 D_80118E88[];
 STAGE_OBJ *Open_EM_WORK(void);
 
-void func_80111DE4(sint32 variant);
+void st19_w48_1f_emitters_open(sint32 variant);
 extern STAGE_FX *D_8011F4A8[];
 
 extern uint8 st19_event_41_slots_0[];

@@ -397,7 +397,7 @@ void st05_shl1f_kind_0_close(STAGE_OBJ *wp);
 
 void st05_event_task_stop(uint8 index);
 
-void func_80103744(STAGE_ROOM *wp);
+void st05_event_07_child_next(STAGE_ROOM *wp);
 
 sint32 st05_room1_first_script(STAGE_ROOM *wp);
 
@@ -496,7 +496,7 @@ void func_8012B8FC(STAGE_OBJ *wp);
 
 extern ST05_OBJ_FUNC st05_w5a4_09_06_tbl[];
 extern ST05_OBJ_FUNC st05_w5a4_09_06_action_tbl[];
-void func_8011F5A0(ST05_OBJ *wp);
+void st05_w5a4_09_06_mouth_update(ST05_OBJ *wp);
 void st05_w5a4_09_06_main(ST05_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_shl2e_tbl[];
@@ -1449,8 +1449,8 @@ extern ST05_WALKER *Mixer_ptr2[];
 
 // The walker passes only two arguments (retail leaves a2 as the call before left it).
 void Obj_item_drop(void *wp, STCOM_SVECTOR *pos);
-sint32 func_80115E98(ST05_WALKER *wp); // callers copy v0 unextended: an int result
-sint16 func_801160F8(ST05_WALKER *wp);
+sint32 em1c_walk_dir_pick(ST05_WALKER *wp); // callers copy v0 unextended: an int result
+sint16 em1c_turn_dir_pick(ST05_WALKER *wp);
 
 // Fixed data area words outside the module (scene state).
 extern sint32 Mixer_flag;
@@ -1621,7 +1621,7 @@ void st05_w50_23_matrix_set(STAGE_OBJ50 *wp);
 
 void Sce_flag_select(sint32 id);
 
-// A 0x34-byte record of the shop counters (by work slot value_F): where func_8012B680 puts the
+// A 0x34-byte record of the shop counters (by work slot value_F): where st05_w50_32_pl_set puts the
 // player, and st05_prize_set's numbers.
 typedef struct
 {
@@ -1637,7 +1637,8 @@ typedef struct
 
 extern ST05_SPOT D_801379F8[];
 
-// A shop counter's item to put out (func_8012B544): position, variant and a flag; x == 0 ends the list.
+// A shop counter's item to put out (st05_w50_32_props_open): position, variant and a flag; x == 0
+// ends the list.
 typedef struct
 {
     sint16 x_0;      // 0
@@ -2141,9 +2142,9 @@ typedef struct
     uint8 timer_16;    // 16
 } ST05_FACE;
 
-void func_80120268(ST05_OBJ *wp);
-void func_80120348(ST05_OBJ *wp);
-void func_80120434(ST05_OBJ *wp);
+void st05_w48_0b_open_20268(ST05_OBJ *wp);
+void st05_w48_0b_open_20348(ST05_OBJ *wp);
+void st05_w48_0b_open_20434(ST05_OBJ *wp);
 
 #define ST05_PL (*(ST05_PL_VIEW *)&Player_work)
 
@@ -2407,7 +2408,7 @@ typedef struct
 
 extern ST05_RANK Game_work_84[] __asm__("Game_work+0x84");
 
-void func_8012BB3C(void);
+void st05_w50_32_rides_close(void);
 
 STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
 

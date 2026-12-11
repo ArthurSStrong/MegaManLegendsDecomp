@@ -845,7 +845,7 @@ void st09_room0_script_0(STAGE_ROOM *wp);
 void st09_room0_objs_open(sint8 skip);
 void st09_event_17_step_0(STAGE_ROOM_WORK *wp);
 void st09_room_reset(void);
-void func_80100BF0(void);
+void st09_objs_end(void);
 void Sce_script_timer_clear(void);
 void Message_event_clear(void);
 void Sound_se_stop_all(void);

@@ -200,9 +200,9 @@ void st04_em13_02_action_0(ST04_ACTOR *wp);
 
 void st04_em16_02_init(ST04_ACTOR *wp);
 
-void func_80106568(ST04_ACTOR *wp);
+void st04_em0f_02_init(ST04_ACTOR *wp);
 
-void func_801051EC(ST04_ACTOR *wp);
+void st04_em09_02_init(ST04_ACTOR *wp);
 
 void st04_em0d_02_init(ST04_ACTOR *wp);
 

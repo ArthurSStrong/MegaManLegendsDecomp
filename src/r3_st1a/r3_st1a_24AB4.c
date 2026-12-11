@@ -104,7 +104,7 @@ void st1a_w50_26_main_variant_2(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             {
                 if (scene->value_10 >= 5 && scene->value_10 < 0x36)
                 {
-                    func_801254E8(wp, scene);
+                    st1a_w50_26_variant_2_draw(wp, scene);
                 }
                 if (scene->value_10 == 0x3F)
                 {
@@ -361,7 +361,7 @@ void st1a_w50_26_matrix_set(ST1A_50 *wp, STCOM_SVECTOR *rot)
     RotMatrixZ(rot->pad, &wp->matrix_18.m);
 }
 
-void func_801254E8(ST1A_50 *wp, STAGE_SCENE_WORK *scene)
+void st1a_w50_26_variant_2_draw(ST1A_50 *wp, STAGE_SCENE_WORK *scene)
 {
     STCOM_SVECTOR *pos;
     uint32 step;

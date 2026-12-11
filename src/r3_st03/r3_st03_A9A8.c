@@ -228,7 +228,7 @@ void st03_em00_06_script(ST03_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_8010B2CC(wp);
+            st03_em00_06_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -347,7 +347,7 @@ void st03_em00_06_script(ST03_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010B2CC(ST03_ACTOR *wp)
+void st03_em00_06_init(ST03_ACTOR *wp)
 {
     sint16 y;
 
@@ -375,7 +375,7 @@ void st03_em00_07_move(ST03_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    func_8010B444(wp);
+    st03_em00_07_script(wp);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
@@ -390,7 +390,7 @@ void st03_em00_07_move(ST03_ACTOR *wp)
     }
 }
 
-void func_8010B444(ST03_ACTOR *wp)
+void st03_em00_07_script(ST03_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used: retail's frame reserves it
     STCOM_PL_WORK *pl;
@@ -399,7 +399,7 @@ void func_8010B444(ST03_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_8010B63C(wp);
+            st03_em00_07_init(wp);
             wp->routine_0++;
             wp->rotation.y += Muku(&wp->position, &((STAGE_OBJ *)STAGE_SCENE_OBJ(0))->position,
                                             wp->rotation.y, 0x800);
@@ -457,7 +457,7 @@ void func_8010B444(ST03_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_8010B63C(ST03_ACTOR *wp)
+void st03_em00_07_init(ST03_ACTOR *wp)
 {
     sint16 temp_v0;
 

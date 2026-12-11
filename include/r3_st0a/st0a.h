@@ -975,7 +975,7 @@ void st0a_w5a4_01_01_action_6(ST0A_EM *wp);
 void st0a_w5a4_01_01_action_7(ST0A_EM *wp);
 void st0a_w5a4_01_01_action_8(ST0A_EM *wp);
 void st0a_w5a4_01_01_action_11(ST0A_EM *wp);
-sint32 func_8010E8A0(ST0A_EM *wp);
+sint32 st0a_w5a4_01_01_view_check(ST0A_EM *wp);
 sint32 st0a_w5a4_01_01_action_pick(ST0A_EM *wp);
 void st0a_w5a4_01_01_shot_pos_set(ST0A_EM *wp, sint32 index);
 void func_8010E9C8(ST0A_EM *wp, sint32 side);
@@ -996,7 +996,7 @@ sint32 st0a_w5a4_01_01_damage(ST0A_EM *wp);
 sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp);
 sint16 *Model_vertex_get(void *model, sint32 id);
 
-sint32 func_80101BB4(sint32 arg);
+sint32 st0a_event_15_fade(sint32 arg);
 sint32 func_80101A78(sint32 down);
 void Close_WORK_5A4(void *wp);
 void Close_WORK_50(void *wp);
@@ -1012,6 +1012,6 @@ extern sint16 D_8011B600; // its step
 
 extern uint16 Pl_demo_pad[]; // the pad bits the player sees this frame
 
-sint32 func_8010EB40(void);
+sint32 st0a_w5a4_01_01_open(void);
 
 #endif

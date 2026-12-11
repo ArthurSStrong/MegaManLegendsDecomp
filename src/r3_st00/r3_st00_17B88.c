@@ -349,7 +349,8 @@ STAGE_FX *st00_jet_flame_open(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, ui
     return NULL;
 }
 
-void func_80118648(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owner, uint8 variant)
+void st00_w48_09_puff_open(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_FX *owner,
+                           uint8 variant)
 {
     STAGE_FX *fx;
 
@@ -399,7 +400,7 @@ void st00_w48_09_open(STCOM_SVECTOR *pos, sint32 a1, sint32 a2)
     }
 }
 
-void func_80118814(ST00_POINT_FX *wp)
+void st00_w48_09_puff(ST00_POINT_FX *wp)
 {
     STCOM_MATRIX m;
     STCOM_FIXED_VECTOR v;
@@ -441,7 +442,7 @@ void func_80118814(ST00_POINT_FX *wp)
     wp->z_20 = wp->z_30.value >> 16;
 }
 
-void func_80118960(ST00_POINT_FX *wp)
+void st00_w48_09_emitter(ST00_POINT_FX *wp)
 {
     STCOM_SVECTOR pos;
     sint32 step;
@@ -462,11 +463,11 @@ void func_80118960(ST00_POINT_FX *wp)
             {
                 wp->routine_1++;
             }
-            func_80118648(&pos, wp->value_38, wp->value_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
             break;
         case 1:
-            func_80118648(&pos, wp->value_38, wp->value_3A, wp, step);
-            func_80118648(&pos, wp->value_38, wp->value_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
             wp->value_E++;
             wp->speed_34.value += 0x10000;
             if (wp->value_E == 0x1E)
@@ -481,8 +482,8 @@ void st00_w48_09_move(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
-        func_80118960(wp);
+        st00_w48_09_emitter(wp);
         return;
     }
-    func_80118814(wp);
+    st00_w48_09_puff(wp);
 }

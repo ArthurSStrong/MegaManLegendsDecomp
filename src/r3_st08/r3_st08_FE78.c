@@ -104,7 +104,7 @@ void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle)
     ST08_PL->flags_bd |= 0x10;
 }
 
-void func_80110150(STAGE_OBJ *wp)
+void st08_w50_33_drops_open(STAGE_OBJ *wp)
 {
     ST08_DROP_SET *set;
     ST08_DROP *drops;
@@ -192,7 +192,7 @@ void st08_prize_set(STAGE_OBJ50 *wp)
 }
 
 // Whether the time is up or no slot of kind 0x26 is still running.
-uint8 func_80110434(STAGE_OBJ50 *wp)
+uint8 st08_w50_33_end_check(STAGE_OBJ50 *wp)
 {
     ST08_SLOT10C *p;
     sint32 i;
@@ -221,7 +221,7 @@ void st08_w50_33_init(STAGE_OBJ *wp)
         case 0:
             if (Player_control_off((STCOM_PL_WORK *)&Player_work) != 0)
             {
-                func_80110150(wp);
+                st08_w50_33_drops_open(wp);
                 Sound_fade_start(0x10);
                 st08_pl_pos_set_100c0(0, -1, 0x300, 0);
                 wp->routine_1++;
@@ -267,7 +267,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
             }
             break;
         case 2:
-            if (func_80110434(wp))
+            if (st08_w50_33_end_check(wp))
             {
                 wp->routine_1++;
             }
@@ -387,7 +387,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
             }
             break;
         case 8:
-            func_80110150((STAGE_OBJ *)wp);
+            st08_w50_33_drops_open((STAGE_OBJ *)wp);
             st08_pl_pos_set_100c0(0, -1, 0x300, 0);
             Fade_start(1);
             wp->routine_1++;

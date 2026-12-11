@@ -379,7 +379,8 @@ typedef void (*ST08_ACTOR_FUNC)(ST08_ACTOR *wp);
 #define ST08_SP_ROT_Z (*(sint16 *)0x1F80012C)
 void st08_em08_atari_set(ST08_ACTOR *wp, ST08_HIT *hit);
 
-// A 0x10C-byte slot of ROCK_NEO's pool at Shl_work_tbl (32 of them), as func_80110434 reads it.
+// A 0x10C-byte slot of ROCK_NEO's pool at Shl_work_tbl (32 of them), as st08_w50_33_end_check
+// reads it.
 typedef struct
 {
     sint8 flags_0;          // 00
@@ -395,7 +396,7 @@ extern ST08_PAIR D_8011422C[]; // by Game_work +0x150
 void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint8 st08_rank_insert_low(ST08_RANK *tbl, uint32 score);
 void st08_prize_set(STAGE_OBJ50 *wp);
-uint8 func_80110434(STAGE_OBJ50 *wp);
+uint8 st08_w50_33_end_check(STAGE_OBJ50 *wp);
 
 // A 0x10C-byte work slot as this stage's own objects use it (STCOM05_WORK's layout, with the hit
 // record at +0xBC).
@@ -503,7 +504,7 @@ extern uint8 st08_eve12_anim_tbl[2][29][2]; // per layer: frame, then frames to 
 extern uint8 st08_eve12_u_tbl[2][4];     // per layer: the four corners' base u
 extern uint8 st08_eve12_v_tbl[2][4];     // per layer: the four corners' base v
 
-// A falling rock's start: x and z, then its kind and a parameter (func_80110150).
+// A falling rock's start: x and z, then its kind and a parameter (st08_w50_33_drops_open).
 typedef struct
 {
     sint16 x;      // 0
@@ -521,7 +522,7 @@ typedef struct
 
 extern ST08_DROP_SET D_80114374[];
 
-void func_80110150(STAGE_OBJ *wp);
+void st08_w50_33_drops_open(STAGE_OBJ *wp);
 
 // Scene_work as the shooting game (st08_em08_close_1) reads it.
 typedef struct

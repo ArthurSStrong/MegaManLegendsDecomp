@@ -592,3 +592,4 @@ st13_room0_first_script = 0x80100968; // type:func
 st13_obj_nop = 0x8010160C; // type:func
 st13_nop = 0x801138B8; // type:func
 st13_room12_flags_clear = 0x80100988; // type:func
+st13_level_slots_open = 0x801009C8; // type:func

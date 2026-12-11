@@ -445,7 +445,7 @@ void st04_em0f_02_variant_0(ST04_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_80106568(wp);
+            st04_em0f_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -556,7 +556,7 @@ void st04_em0f_02_variant_0(ST04_ACTOR *wp)
     }
 }
 
-void func_80106568(ST04_ACTOR *wp)
+void st04_em0f_02_init(ST04_ACTOR *wp)
 {
     sint16 temp_v0;
 

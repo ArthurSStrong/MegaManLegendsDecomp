@@ -223,7 +223,7 @@ void st0a_w5a4_01_01_main(ST0A_EM *wp)
                 }
                 // fall through
             default:
-                func_8010E8A0(wp);
+                st0a_w5a4_01_01_view_check(wp);
                 wp->routine_1 = 6;
                 break;
         }
@@ -1239,7 +1239,7 @@ void st0a_w5a4_01_01_action_11(ST0A_EM *wp)
     }
 }
 
-sint32 func_8010E8A0(ST0A_EM *wp)
+sint32 st0a_w5a4_01_01_view_check(ST0A_EM *wp)
 {
     ST0A_EM_EXT *ext;
     STAGE_PL_VIEW *pl;
@@ -1308,7 +1308,7 @@ void func_8010E9C8(ST0A_EM *wp, sint32 side)
     }
 }
 
-sint32 func_8010EB40(void)
+sint32 st0a_w5a4_01_01_open(void)
 {
     ST0A_VIEW *obj;
 

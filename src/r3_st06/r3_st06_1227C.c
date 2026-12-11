@@ -97,7 +97,7 @@ void st06_em25_02_move(ST06_ACTOR *wp)
 }
 
 #ifdef __wasm32__
-void func_801129A4(ST06_ACTOR *wp);
+void st06_em25_02_init(ST06_ACTOR *wp);
 #endif
 
 void st06_em25_02_variant_0(ST06_ACTOR *wp)
@@ -115,7 +115,7 @@ void st06_em25_02_variant_0(ST06_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801129A4(wp);
+            st06_em25_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -215,7 +215,7 @@ void st06_em25_02_variant_1(ST06_ACTOR *wp)
     switch (wp->routine_0)
     {
         case 0:
-            func_801129A4(wp);
+            st06_em25_02_init(wp);
             wp->routine_0++;
             break;
         case 1:
@@ -254,7 +254,7 @@ void st06_em25_02_variant_1(ST06_ACTOR *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void func_801129A4(ST06_ACTOR *wp)
+void st06_em25_02_init(ST06_ACTOR *wp)
 {
     wp->rotation.x   = 0;
     wp->rotation.y   = 0x12C;

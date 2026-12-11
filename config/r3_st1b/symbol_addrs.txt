@@ -461,3 +461,4 @@ st1b_script_nop_f34 = 0x80100F34; // type:func
 st1b_room3_first_script = 0x8010155C; // type:func
 st1b_obj_nop = 0x8010021C; // type:func
 st1b_nop = 0x80100224; // type:func
+st1b_level_slots_open = 0x8010157C; // type:func

@@ -1139,10 +1139,10 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             wp->tbl_A4              = st17_event_34_script_0;
             Sce_slot_open(&st17_event_34_slots_0[0]);
             Sce_slot_open(&st17_event_34_slots_0[1]);
-            func_80117BEC(0, 0);
+            st17_layer_pos_set(0, 0);
             Map_layer_tbl[0].value_20 = 0;
             Map_layer_tbl[0].flags_0  = 3;
-            func_80117BEC(1, 1);
+            st17_layer_pos_set(1, 1);
             Map_layer_tbl[1].value_20 = 0;
             D_800BBAC8                = 3;
             wp->routine_5++;
@@ -1314,7 +1314,7 @@ void st17_event_34_script_1_step_1(STAGE_ROOM *wp)
             break;
         case 1:
             D_800BBAC8 = 0;
-            func_80117BEC(5, 0);
+            st17_layer_pos_set(5, 0);
             Map_layer_tbl[0].flags_0   = 3;
             ST17_MODEL_TBL[0].value_2F = 6;
             Close_EM_WORK(wp->child_24);
@@ -1376,7 +1376,7 @@ void st17_event_34_script_1_step_4(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80117BEC(1, 1);
+        st17_layer_pos_set(1, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         ST17_MODEL_TBL[1].value_2F = 6;
         Close_WORK_5A4(wp->child_24);
@@ -1416,7 +1416,7 @@ void st17_event_34_script_1_step_7(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         STAGE_MODEL_TBL[0].flags_0 = 0;
-        func_80117BEC(2, 1);
+        st17_layer_pos_set(2, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         Close_EM_WORK(wp->child_28);
         Sce_slot_open(st17_event_34_slots_0);
@@ -1429,7 +1429,7 @@ void st17_event_34_script_1_step_8(STAGE_ROOM *wp)
     {
         case 0:
             D_800BBAC8 = 0;
-            func_80117BEC(3, 0);
+            st17_layer_pos_set(3, 0);
             Map_layer_tbl[0].flags_0   = 3;
             ST17_MODEL_TBL[0].value_2F = 6;
             Close_EM_WORK(wp->child_24);
@@ -1455,8 +1455,8 @@ void st17_event_34_script_1_step_9(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80117BEC(0xC, 0);
-        func_80117BEC(6, 1);
+        st17_layer_pos_set(0xC, 0);
+        st17_layer_pos_set(6, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         ST17_MODEL_TBL[1].value_2F = 2;
         Close_WORK_5A4(wp->child_24);
@@ -1482,9 +1482,9 @@ void st17_event_34_script_1_step_11(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80117BEC(0xD, 0);
+        st17_layer_pos_set(0xD, 0);
         STAGE_MODEL_TBL[0].flags_0 = 3;
-        func_80117BEC(7, 1);
+        st17_layer_pos_set(7, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         ST17_MODEL_TBL[1].value_2F = 2;
         Close_WORK_5A4(wp->child_24);
@@ -1497,10 +1497,10 @@ void st17_event_34_script_1_step_12(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80117BEC(8, 0);
+        st17_layer_pos_set(8, 0);
         STAGE_MODEL_TBL[0].flags_0 = 3;
         ST17_MODEL_TBL[0].value_2F = 2;
-        func_80117BEC(9, 1);
+        st17_layer_pos_set(9, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         ST17_MODEL_TBL[1].value_2F = 6;
         Close_WORK_5A4(wp->child_28);
@@ -1527,10 +1527,10 @@ void st17_event_34_script_1_step_14(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80117BEC(0xB, 0);
+        st17_layer_pos_set(0xB, 0);
         STAGE_MODEL_TBL[0].flags_0 = 3;
         ST17_MODEL_TBL[0].value_2F = 2;
-        func_80117BEC(0xA, 1);
+        st17_layer_pos_set(0xA, 1);
         STAGE_MODEL_TBL[1].flags_0 = 3;
         ST17_MODEL_TBL[1].value_2F = 6;
         Sce_slot_open(st17_event_34_slots_1);
@@ -1642,7 +1642,7 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
     pl->eyes_169                 = face->shape_3;
 }
 
-void func_80117BEC(sint8 index, sint8 model)
+void st17_layer_pos_set(sint8 index, sint8 model)
 {
     Map_layer_tbl[model].pos_C.x      = D_801219C8[index].x;
     Map_layer_tbl[model].fpos_4.x     = Map_layer_tbl[model].pos_C.x << 16;
@@ -1914,7 +1914,7 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
         st17_face_mouth_set_18b44(2);
         st17_face_eyes_set_18b7c(2);
     }
-    func_801189F0(wp);
+    st17_event_35_fade(wp);
     st17_face_update_18bb4((ST17_PL_FACE *)&Player_work);
 }
 
@@ -1937,7 +1937,7 @@ void st17_event_35_script_1_step_2(STAGE_ROOM *wp)
             st17_face_eyes_set_18b7c(1);
             break;
     }
-    func_801189F0(wp);
+    st17_event_35_fade(wp);
     st17_face_update_18bb4((ST17_PL_FACE *)&Player_work);
 }
 
@@ -2098,7 +2098,7 @@ void st17_entry_set_1896c(void *camera, uint8 mode)
 }
 
 // Fades in a translucent grey full-screen rectangle, one step a frame up to 30.
-void func_801189F0(STAGE_ROOM *wp)
+void st17_event_35_fade(STAGE_ROOM *wp)
 {
     ST17_TILE *tile;
     DR_MODE *mode;

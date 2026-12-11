@@ -1256,7 +1256,7 @@ sint32 st06_w5a4_0d_01_area_check(ST06_CRAB *wp)
     return 1;
 }
 
-sint32 func_801188E4(ST06_CRAB *wp)
+sint32 st06_w5a4_0d_01_open(ST06_CRAB *wp)
 {
     STAGE_OBJ *obj;
 

@@ -475,7 +475,7 @@ void st14_event_28_step_2(STAGE_ROOM *wp)
     Cd_subcmd(0, 1, 0);
     Obj_work_flag_change(0x56, 0xA);
     Close_WORK_5A4(wp->child_24);
-    func_801010F4();
+    st14_w5a4_17_00_open();
     pl = &Player_work;
     Player_control_on(pl);
     pl->flags_0 |= 3;
@@ -536,7 +536,7 @@ void st14_event_28_script_1_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_801010F4(void)
+void st14_w5a4_17_00_open(void)
 {
     STAGE_OBJ *wp;
 

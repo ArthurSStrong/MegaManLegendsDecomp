@@ -384,7 +384,7 @@ void st05_script_nop_16e8(void)
 {
 }
 
-void func_801016F0(void)
+void st05_w5a4_09_05_open(void)
 {
     STAGE_OBJ *obj;
 
@@ -1535,7 +1535,7 @@ void st05_event_07_script_1_step_2(STAGE_ROOM *wp)
         STAGE_PL.value_168 = 0;
         STAGE_PL.value_169 = 0;
         pl->flags_0 &= ~2;
-        func_80103744(wp);
+        st05_event_07_child_next(wp);
     }
 }
 
@@ -1557,7 +1557,7 @@ void st05_event_07_script_1_step_4(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        func_80103744(wp);
+        st05_event_07_child_next(wp);
     }
     if (wp->routine_7 == 1)
     {
@@ -1574,7 +1574,7 @@ void st05_script_nop_373c(void)
 {
 }
 
-void func_80103744(STAGE_ROOM *wp)
+void st05_event_07_child_next(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     STAGE_OBJ *other;

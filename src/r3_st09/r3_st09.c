@@ -216,7 +216,7 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
     }
     if (wp->routine_6 != 0 && wp->routine_6 < 3 && Sce_skip_check())
     {
-        func_80100BF0();
+        st09_objs_end();
         MojiTaskKill();
         Message_event_clear();
         Cd_subcmd(0, 1, 0);
@@ -259,7 +259,7 @@ void st09_room0_objs_open(sint8 skip)
     }
 }
 
-void func_80100BF0(void)
+void st09_objs_end(void)
 {
     ST09_STCOM36_OBJ *obj;
     sint32 kind;

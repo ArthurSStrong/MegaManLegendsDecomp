@@ -617,7 +617,7 @@ void st1a_door_color_set(ST1A_50 *wp)
 void st1a_w50_37_move(STAGE_OBJ *wp)
 {
     st1a_w50_37_tbl[wp->routine_0](wp);
-    func_80127F3C(wp);
+    st1a_w50_37_matrix_set(wp);
 }
 
 void st1a_w50_37_init(STAGE_OBJ *wp)
@@ -628,7 +628,7 @@ void st1a_w50_37_init(STAGE_OBJ *wp)
 void st1a_w50_37_init_variant_0(STAGE_OBJ *wp)
 {
     wp->value_44.value = 0;
-    func_8012800C(wp);
+    st1a_w50_37_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
     st1a_w50_37_open_1(wp);
@@ -636,7 +636,7 @@ void st1a_w50_37_init_variant_0(STAGE_OBJ *wp)
 
 void st1a_w50_37_init_variant_1(STAGE_OBJ *wp)
 {
-    func_8012800C(wp);
+    st1a_w50_37_setup(wp);
     wp->u_C.b.byte_C = 1;
     wp->u_C.b.byte_D = 1;
 }
@@ -700,7 +700,7 @@ void st1a_w50_37_init_variant_3(STAGE_OBJ *wp)
 
 void st1a_w50_37_init_variant_4(STAGE_OBJ *wp)
 {
-    func_8012800C(wp);
+    st1a_w50_37_setup(wp);
     wp->u_C.b.byte_C = 2;
     wp->u_C.b.byte_D = wp->variant_3 != 4;
 }
@@ -877,7 +877,7 @@ void st1a_w50_37_close(STAGE_50 *wp)
     Close_WORK_50(wp);
 }
 
-void func_80127F3C(STAGE_OBJ50 *wp)
+void st1a_w50_37_matrix_set(STAGE_OBJ50 *wp)
 {
     STCOM_FIXED_VECTOR scale;
 
@@ -907,7 +907,8 @@ void func_80127F3C(STAGE_OBJ50 *wp)
     }
 }
 
-void func_8012800C(STAGE_FX *wp)
+// Same code as st1a_door_setup.
+void st1a_w50_37_setup(STAGE_FX *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);

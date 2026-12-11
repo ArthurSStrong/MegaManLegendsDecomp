@@ -415,3 +415,6 @@ st0e_w50_08_variant_1_tbl = 0x801106C4;
 st0e_w50_08_variant_1_0 = 0x8010BFB4; // type:func
 st0e_w50_08_variant_1_1 = 0x8010C1C0; // type:func
 st0e_w50_08_variant_1_close = 0x8010C694; // type:func
+st0e_shl1e_spawn = 0x80108980; // type:func
+st0e_em3e_open = 0x80108A44; // type:func
+st0e_shl1e_sparks_open = 0x80108AE4; // type:func

@@ -602,7 +602,7 @@ void st1a_w48_1c_variant_1_0(STAGE_OBJ *wp);
 void func_801120E4(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st1a_w50_37_tbl[];
-void func_80127F3C(STAGE_OBJ50 *wp);
+void st1a_w50_37_matrix_set(STAGE_OBJ50 *wp);
 void st1a_w50_37_move(STAGE_OBJ *wp);
 
 void st1a_event_43_script_step_44(STAGE_ROOM *wp);
@@ -616,10 +616,10 @@ void st1a_w5a4_13_00_model_init(STAGE_OBJ *wp, void *face); // face is unused bu
 extern STAGE_OBJ_FUNC st1a_w5a4_16_00_tbl[];
 void st1a_w5a4_16_00_move(STAGE_OBJ *wp);
 
-void func_80129BD8(STAGE_FX *wp);
+void st1a_w48_1c_variant_3_pos_set(STAGE_FX *wp);
 void st1a_w48_1c_variant_3_2(STAGE_OBJ *wp);
 
-void func_80129EC4(STAGE_FX *wp);
+void st1a_w48_1c_variant_4_pos_set(STAGE_FX *wp);
 void st1a_w48_1c_variant_4_2(STAGE_OBJ *wp);
 
 void st1a_entry_set(uint8 arg0);
@@ -833,7 +833,7 @@ void st1a_room_reset(void);
 extern ST1A_OBJ_FUNC st1a_shl34_tbl[];
 void st1a_shl34_move(ST1A_OBJ *wp);
 
-void func_801022DC(void *wp, sint32 arg);
+void st1a_event_43_flicker(void *wp, sint32 arg);
 
 extern sint8 *D_8013231C[];
 void Close_WORK_50(void *wp);
@@ -948,7 +948,7 @@ void st1a_w50_31_main(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot);
 
 extern ST1A_50_FUNC st1a_w50_31_tbl[];
 void st1a_w50_31_move(ST1A_50 *wp);
-void func_8012800C(STAGE_FX *wp);
+void st1a_w50_37_setup(STAGE_FX *wp);
 void st1a_eve21_move(STAGE_EV *wp);
 
 void func_80122C5C(STAGE_OBJ *wp);
@@ -2503,7 +2503,7 @@ void st1a_w48_1c_open(ST1A_50 *wp);
 
 // Called without arguments: it reads wp and the scene from a0/a1 as st1a_w50_26_main_variant_2
 // received them.
-void func_801254E8(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
+void st1a_w50_26_variant_2_draw(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
 void st1a_w48_1c_open(ST1A_50 *wp);
 
 void st1a_face_mouth_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
@@ -3876,7 +3876,7 @@ typedef struct
 
 extern ST1A_SOUND_VIEW Sound_work_view __asm__("Sound_work");
 
-// PsyQ's TILE (a flat rectangle), as func_80103B9C fills it.
+// PsyQ's TILE (a flat rectangle), as st1a_event_45_darken fills it.
 typedef struct
 {
     u_long tag;
@@ -3899,7 +3899,7 @@ void Draw_dist_far(void);
 
 extern sint32 D_801396FC;
 void Sce_script_timer_clear(void);
-void func_80103B9C(uint8 shade);
+void st1a_event_45_darken(uint8 shade);
 
 void st1a_face_update_702c(void);
 
@@ -3986,7 +3986,7 @@ typedef struct
 extern ST1A_UVF st1a_impact_anim0_tbl[];
 extern ST1A_UVF st1a_impact_anim1_tbl[];
 
-void func_80129714(STAGE_OBJ *wp);
+void st1a_w48_1c_variant_1_draw(STAGE_OBJ *wp);
 
 // The block at +0xBC of a copy slot (ST1A_COPY).
 typedef struct
@@ -4257,7 +4257,7 @@ typedef struct
     uint8 reserved4C[4];    // 4C
 } ST1A_HAND50;
 
-// The flame sprites' sizes and offsets by frame (func_80129EC4).
+// The flame sprites' sizes and offsets by frame (st1a_w48_1c_variant_4_pos_set).
 typedef struct
 {
     uint16 w_0;      // 0: the sprite width

@@ -87,7 +87,7 @@ void st1a_w48_1c_variant_1_2(STAGE_OBJ *wp)
     wp->position_fixed.f.x.words.integer =
         -0xC8 -
         ((sint32)(rcos((sint16)wp->position_fixed.f.pad.words.fraction * 0x10) * 0xC8) >> 0xC);
-    func_80129714(wp);
+    st1a_w48_1c_variant_1_draw(wp);
     temp_v0                                 = wp->position_fixed.f.pad.words.fraction + 1;
     wp->position_fixed.f.pad.words.fraction = temp_v0;
     if ((sint16)temp_v0 >= 0x81)
@@ -101,7 +101,7 @@ void st1a_w48_1c_variant_1_close(STCOM_EFFECT *arg0)
     Close_EFFECT_WORK(arg0);
 }
 
-void func_80129714(STAGE_OBJ *wp)
+void st1a_w48_1c_variant_1_draw(STAGE_OBJ *wp)
 {
     STCOM_SVECTOR pos;
     STCOM23_PACKET *p;
@@ -194,7 +194,7 @@ void st1a_w48_1c_variant_3_0(STAGE_FX *wp)
     wp->type_F  = rand() & 7;
     wp->mode_14 = 0x3DC00029;
     wp->w_24    = 0x40;
-    func_80129BD8(wp);
+    st1a_w48_1c_variant_3_pos_set(wp);
 }
 
 void st1a_w48_1c_variant_3_1(STAGE_OBJ *wp)
@@ -202,7 +202,7 @@ void st1a_w48_1c_variant_3_1(STAGE_OBJ *wp)
     STAGE_OBJ50 *owner;
 
     owner = Obj_id_work(wp->u_C.b.byte_C);
-    func_80129BD8(wp);
+    st1a_w48_1c_variant_3_pos_set(wp);
     if (++wp->u_E.b.byte_F >= 8)
     {
         wp->u_E.b.byte_F = 0;
@@ -222,7 +222,7 @@ void st1a_w48_1c_variant_3_2(STAGE_OBJ *wp)
     uint8 temp_v0;
 
     Obj_id_work((sint32)wp->u_C.b.byte_C);
-    func_80129BD8(wp);
+    st1a_w48_1c_variant_3_pos_set(wp);
     temp_v0       = wp->routine_3 - 2;
     wp->routine_3 = temp_v0;
     if (!(temp_v0 & 0xFF))
@@ -231,7 +231,7 @@ void st1a_w48_1c_variant_3_2(STAGE_OBJ *wp)
     }
 }
 
-void func_80129BD8(STAGE_FX *wp)
+void st1a_w48_1c_variant_3_pos_set(STAGE_FX *wp)
 {
     STAGE_OBJ50 *owner;
     STCOM_SVECTOR cam;
@@ -269,7 +269,7 @@ void st1a_w48_1c_variant_4_0(STAGE_OBJ *wp)
     wp->routine_3 = 0x10;
     wp->flags_0 |= 0x22;
     wp->u_E.b.byte_F = rand() & 1;
-    func_80129EC4(wp);
+    st1a_w48_1c_variant_4_pos_set(wp);
 }
 
 void st1a_w48_1c_variant_4_1(STAGE_OBJ *wp)
@@ -277,7 +277,7 @@ void st1a_w48_1c_variant_4_1(STAGE_OBJ *wp)
     STAGE_OBJ50 *owner;
 
     owner = Obj_id_work(wp->u_C.b.byte_C);
-    func_80129EC4(wp);
+    st1a_w48_1c_variant_4_pos_set(wp);
     if (++wp->u_E.b.byte_F >= 3)
     {
         wp->u_E.b.byte_F = 0;
@@ -297,7 +297,7 @@ void st1a_w48_1c_variant_4_2(STAGE_OBJ *wp)
     uint8 temp_v0;
 
     Obj_id_work((sint32)wp->u_C.b.byte_C);
-    func_80129EC4(wp);
+    st1a_w48_1c_variant_4_pos_set(wp);
     temp_v0       = wp->routine_3 - 2;
     wp->routine_3 = temp_v0;
     if (!(temp_v0 & 0xFF))
@@ -306,7 +306,7 @@ void st1a_w48_1c_variant_4_2(STAGE_OBJ *wp)
     }
 }
 
-void func_80129EC4(STAGE_FX *wp)
+void st1a_w48_1c_variant_4_pos_set(STAGE_FX *wp)
 {
     STAGE_OBJ50 *owner;
     STAGE_OBJ *target;

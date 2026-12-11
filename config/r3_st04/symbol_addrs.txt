@@ -363,3 +363,5 @@ st04_em00_01_action_0 = 0x80104E28; // type:func
 st04_em09_02_variant_0 = 0x8010506C; // type:func
 st04_em0f_02_variant_0 = 0x801061D8; // type:func
 st04_obj_end = 0x8010207C; // type:func
+st04_em09_02_init = 0x801051EC; // type:func
+st04_em0f_02_init = 0x80106568; // type:func
