@@ -1664,7 +1664,7 @@ void st06_em2e_segment_open(ST06_BEAM *wp, uint8 index);
 
 sint32 Map_obj_state_get(sint32 row, sint32 bit);
 
-sint16 func_8010EB68(void);
+sint16 st06_em14_02_changes_check(void);
 
 sint32 Money_check(sint32 a0);
 

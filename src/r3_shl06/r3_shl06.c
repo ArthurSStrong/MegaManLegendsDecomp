@@ -126,7 +126,7 @@ void shl06_explosion_set(SHL_WORK *wp)
     }
 }
 
-void func_800D8CB8(SHL_WORK *wp, MATRIX *m)
+void shl06_nop(SHL_WORK *wp, MATRIX *m)
 {
 }
 
@@ -221,7 +221,7 @@ void shl06_shot_launch(SHL_WORK *wp, sint32 rx, sint32 ry)
     wp->draw.spr.scale_97          = shl06_scale_tbl[0].scale_97;
     wp->draw.spr.size_98           = 0x18;
     wp->timer_b                    = 0;
-    func_800D8CB8(wp, &m);
+    shl06_nop(wp, &m);
     wp->routine_1 = 0;
     wp->routine_0++;
     if (wp->mode_a)

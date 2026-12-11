@@ -594,7 +594,7 @@ void st06_em14_02_face_player(ST06_ACTOR *wp)
     {
         if (wp->variant_3 & 0x80)
         {
-            if (func_8010EB68())
+            if (st06_em14_02_changes_check())
             {
                 MojiTaskExec2(0, 0x48);
                 wp->routine_1 = 0xA;
@@ -605,7 +605,7 @@ void st06_em14_02_face_player(ST06_ACTOR *wp)
                 wp->routine_1 = 0xFF;
             }
         }
-        else if (func_8010EB68())
+        else if (st06_em14_02_changes_check())
         {
             if (Sce_flag_test(0x232) && !Sce_flag_test(0x233))
             {
@@ -961,7 +961,7 @@ void st06_em14_02_turn_back(ST06_ACTOR *wp)
     }
 }
 
-sint16 func_8010EB68(void)
+sint16 st06_em14_02_changes_check(void)
 {
     sint16 changed;
 

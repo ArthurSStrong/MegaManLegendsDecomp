@@ -1406,7 +1406,7 @@ void st14_w5a4_17_wall_check(ST14_VILLAGER *wp)
 
 void st14_w5a4_17_action_0(STAGE_OBJ *wp)
 {
-    func_8010F888(wp);
+    st14_w5a4_17_action_1_set(wp);
 }
 
 void st14_w5a4_17_action_1(ST14_VILLAGER *wp)
@@ -1478,7 +1478,7 @@ void st14_w5a4_17_action_2(ST14_VILLAGER *wp)
     pl  = &Player_work;
     if (wp->value_A7 != 0)
     {
-        func_8010F888(wp);
+        st14_w5a4_17_action_1_set(wp);
         return;
     }
     if (wp->value_A4 == 0x12)
@@ -1530,7 +1530,7 @@ void st14_w5a4_17_action_3(ST14_VILLAGER *wp)
         if (wp->value_A7 != 0)
         {
             wp->ext.value_6C[5] = 0;
-            func_8010F888(wp);
+            st14_w5a4_17_action_1_set(wp);
         }
     }
 }
@@ -1539,7 +1539,7 @@ void st14_w5a4_17_action_4(ST14_VILLAGER *wp)
 {
     if (wp->value_A7 != 0)
     {
-        func_8010F888(wp);
+        st14_w5a4_17_action_1_set(wp);
     }
 }
 
@@ -1658,11 +1658,11 @@ void st14_w5a4_17_action_6_3(ST14_VILLAGER *wp)
     }
     if ((sint8)ext->fx_94->flags_0 == 0 && wp->value_A7 != 0)
     {
-        func_8010F888(wp);
+        st14_w5a4_17_action_1_set(wp);
     }
 }
 
-void func_8010F888(ST14_VILLAGER *wp)
+void st14_w5a4_17_action_1_set(ST14_VILLAGER *wp)
 {
     wp->anim_AC      = 1;
     wp->velocity.x   = 0x68;

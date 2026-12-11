@@ -463,7 +463,7 @@ void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
 // wp+20. A shift variable per arm (d1, d2) keeps w = variant + 1 in a3. a's sign extension is
 // written into the cross-block `ext` (used by both tests), so global alloc gives the shifts a's
 // register; a block-local extension would take v0 ahead of b.
-sint32 func_8012B788(ST05_RACE *wp)
+sint32 st05_w50_32_gate_check(ST05_RACE *wp)
 {
     STAGE_PL_VIEW *pl;
     ST05_ITEM *item;
@@ -536,7 +536,7 @@ sint32 func_8012B788(ST05_RACE *wp)
     return 3;
 }
 
-void func_8012B8FC(STAGE_OBJ *wp)
+void st05_w50_32_main_2_next(STAGE_OBJ *wp)
 {
     Sound_call(0x1D, 1, 0);
     wp->routine_1    = 0;
@@ -738,7 +738,7 @@ void st05_w50_32_main_1(ST05_RACE *wp)
         }
         wp->value_D--;
     }
-    switch (func_8012B788(wp) & 0xFF)
+    switch (st05_w50_32_gate_check(wp) & 0xFF)
     {
         case 1:
             wp->routine_2 = 0;
@@ -810,7 +810,7 @@ void st05_w50_32_main_2_0(STAGE_OBJ *wp)
         case 1:
             if (!(Moji_flag & 0x08000000) && (Sound_seq_end_check(0) == 0))
             {
-                func_8012B8FC(wp);
+                st05_w50_32_main_2_next(wp);
             }
             break;
     }
@@ -834,7 +834,7 @@ void st05_w50_32_main_2_1(STAGE_OBJ *wp)
         case 1:
             if (!(Moji_flag & 0x08000000) && (Sound_seq_end_check(0) == 0))
             {
-                func_8012B8FC(wp);
+                st05_w50_32_main_2_next(wp);
             }
             break;
     }
@@ -882,7 +882,7 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
-                func_8012B8FC((STAGE_OBJ *)wp);
+                st05_w50_32_main_2_next((STAGE_OBJ *)wp);
             }
             break;
     }
@@ -928,7 +928,7 @@ void st05_w50_32_main_2_3(STAGE_OBJ *wp)
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
                 Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                func_8012B8FC(wp);
+                st05_w50_32_main_2_next(wp);
             }
             break;
     }
@@ -969,7 +969,7 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
-                func_8012B8FC((STAGE_OBJ *)wp);
+                st05_w50_32_main_2_next((STAGE_OBJ *)wp);
             }
             break;
     }
@@ -1007,7 +1007,7 @@ void st05_w50_32_main_2_5(STAGE_OBJ *wp)
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
-                func_8012B8FC(wp);
+                st05_w50_32_main_2_next(wp);
             }
             break;
     }

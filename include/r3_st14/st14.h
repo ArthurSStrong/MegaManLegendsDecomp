@@ -525,7 +525,7 @@ void st14_w5a4_05_06_pose_1(STAGE_OBJ *wp);
 void Sce_exit_lock_list(void *a, void *b);
 // Open_WORK_50_index is declared in stage_common/stage.h.
 void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void func_8010F888(ST14_VILLAGER *wp);
+void st14_w5a4_17_action_1_set(ST14_VILLAGER *wp);
 void st14_w5a4_17_damage(ST14_VILLAGER *wp);
 void st14_w5a4_17_wall_check(ST14_VILLAGER *wp);
 void st14_w5a4_17_atari_set(ST14_VILLAGER *wp);

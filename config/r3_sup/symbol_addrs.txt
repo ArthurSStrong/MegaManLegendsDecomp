@@ -44,3 +44,6 @@ sup_move_load = 0x801DB800; // type:func
 sup_pl_pos_set = 0x801DBC5C; // type:func
 sup_pl_pos_tbl = 0x801DC0E8;
 sup_nop = 0x801D9524; // type:func
+sup_weapon_upgrade_select = 0x801D9794; // type:func
+sup_weapon_upgrade_stat = 0x801D99CC; // type:func
+sup_weapon_bar_draw = 0x801DA7DC; // type:func

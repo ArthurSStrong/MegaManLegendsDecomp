@@ -6,3 +6,4 @@ shl04_init = 0x800D8840; // type:func
 shl04_main = 0x800D8894; // type:func
 shl04_atari_set = 0x800D89F8; // type:func
 shl04_tip_rotate = 0x800D8AE4; // type:func
+shl04_nop = 0x800D8ADC; // type:func

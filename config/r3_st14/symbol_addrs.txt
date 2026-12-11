@@ -487,3 +487,4 @@ st14_script_nop_10a0 = 0x801010A0; // type:func
 st14_w5a4_17_action_0 = 0x8010F0F0; // type:func
 st14_pl_in_box = 0x801006DC; // type:func
 st14_w5a4_17_00_open = 0x801010F4; // type:func
+st14_w5a4_17_action_1_set = 0x8010F888; // type:func

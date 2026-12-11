@@ -1175,8 +1175,8 @@ void st05_event_07_step_0(STAGE_ROOM *wp)
 }
 
 #ifdef __wasm32__
-void func_8010301C(STAGE_ROOM *wp);
-void func_801032A0(STAGE_ROOM *wp);
+void st05_event_07_pl_demo(STAGE_ROOM *wp);
+void st05_event_07_child_demo(STAGE_ROOM *wp);
 #endif
 
 void st05_event_07_step_1(STAGE_ROOM *wp)
@@ -1204,8 +1204,8 @@ void st05_event_07_step_1(STAGE_ROOM *wp)
             wp->routine_5++;
             break;
         case 2:
-            func_8010301C(wp);
-            func_801032A0(wp);
+            st05_event_07_pl_demo(wp);
+            st05_event_07_child_demo(wp);
             if (wp->routine_6 == 1)
             {
                 wp->routine_5 = 0;
@@ -1338,7 +1338,7 @@ void st05_event_07_step_2(STAGE_ROOM *wp)
     }
 }
 
-void func_8010301C(STAGE_ROOM *wp)
+void st05_event_07_pl_demo(STAGE_ROOM *wp)
 {
     ST05_PL_VIEW *pl;
     sint16 angle;
@@ -1435,7 +1435,7 @@ void func_8010301C(STAGE_ROOM *wp)
     }
 }
 
-void func_801032A0(STAGE_ROOM *wp)
+void st05_event_07_child_demo(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     sint32 t;

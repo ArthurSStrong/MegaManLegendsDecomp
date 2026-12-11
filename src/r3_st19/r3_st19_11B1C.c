@@ -168,7 +168,8 @@ void st19_pl_face2_update(void)
     pl->value_169                 = face->shape_F;
 }
 
-void func_80111FE4(uint8 arg0)
+// Not referenced.
+void st19_entry_set_11fe4(uint8 arg0)
 {
     D_800C356C = -1;
     D_800C356E = 7;

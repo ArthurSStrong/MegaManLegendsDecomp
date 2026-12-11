@@ -100,8 +100,8 @@ typedef struct
     uint8 reserved9;
 } ST1D_ENTRY_DEST;
 
-// The panels func_80111D78 spawns on every cell whose attribute is key_0 or type_4: records 0 and
-// 2 for the first pair, 1 and 3 for the second.
+// The panels st1d_w50_35_panels_open spawns on every cell whose attribute is key_0 or type_4:
+// records 0 and 2 for the first pair, 1 and 3 for the second.
 typedef struct
 {
     uint32 key_0;  // 00
@@ -484,7 +484,7 @@ extern sint32 D_801155AC[]; // three scene flags
 extern sint32 D_801155B8[];
 extern STCOM_SVECTOR D_8011A6B0[1];
 extern STCOM_FIXED_VECTOR D_8011A6B8[1];
-extern uint32 D_8011A758; // the attribute of the cell func_80111D78 spawns panels on
+extern uint32 D_8011A758; // the attribute of the cell st1d_w50_35_panels_open spawns panels on
 extern uint16 D_8015C000[];
 extern uint16 D_8015C002[];
 extern uint16 D_8015C004[];
@@ -601,7 +601,7 @@ sint32 Search_Player_Ang(void *track, void *wp, sint32 angle);
 void Gauge_close(void *wp);
 
 void Sound_key_off_voice(sint32 voice);
-void func_80111D78(void);
+void st1d_w50_35_panels_open(void);
 extern STCOM16_KIND **Work_5A4_param_tbl; // a second record per kind
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 void func_80017684(void *src, void *dst, sint32 count);

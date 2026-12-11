@@ -305,7 +305,7 @@ void st00_jet_flame_blast(STAGE_FX *wp)
     st00_jet_flame_puff(wp);
 }
 
-void func_80118518(void)
+void st00_nop_18518(void)
 {
 }
 
@@ -313,7 +313,7 @@ void st00_jet_flame_3(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_D == 0)
     {
-        func_80118518();
+        st00_nop_18518();
         return;
     }
     st00_jet_flame_puff(wp);

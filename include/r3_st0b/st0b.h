@@ -465,8 +465,8 @@ void st0b_w50_15_variant_0(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_w50_15_variant_1_tbl[];
 void st0b_w50_15_variant_1(STAGE_OBJ *wp);
 
-void func_80118578(void);
-void func_80118580(STAGE_OBJ *wp);
+void st0b_w50_15_variant_2_0(void);
+void st0b_w50_15_variant_2_1(STAGE_OBJ *wp);
 void st0b_w50_15_variant_2(STAGE_OBJ *wp);
 
 void st0b_entry_set_186e8(uint8 arg0);

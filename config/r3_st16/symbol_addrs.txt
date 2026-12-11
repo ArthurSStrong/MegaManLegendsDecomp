@@ -124,3 +124,4 @@ st16_room_script_1_tbl = 0x801036B0;
 st16_script_nop = 0x80100320; // type:func
 st16_script_nop_a74 = 0x80100A74; // type:func
 st16_nop = 0x80101CE0; // type:func
+st16_nop_2c50 = 0x80102C50; // type:func

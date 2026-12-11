@@ -1174,7 +1174,7 @@ void st1a_face_update_11f80(ST1A_TALKER *wp, STAGE_FACE2 *face)
     }
 }
 
-void func_801120E4(STAGE_OBJ *wp)
+void st1a_em5b_bob(STAGE_OBJ *wp)
 {
     sint32 temp_v1;
 
@@ -1200,7 +1200,7 @@ void st1a_em5b_init(STAGE_OBJ *wp, STAGE_FACE2 *face)
 
 void st1a_em5b_scene_3(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
-    func_801120E4(wp);
+    st1a_em5b_bob(wp);
     if (Scene_work.value_10 == 1)
     {
         EM_Char_Set(wp, 0, 0);
@@ -1226,7 +1226,7 @@ void st1a_em5b_scene_3(STAGE_OBJ *wp, STAGE_FACE2 *face)
 
 void st1a_em5b_scene_4(STAGE_OBJ *wp, STAGE_FACE2 *face)
 {
-    func_801120E4(wp);
+    st1a_em5b_bob(wp);
     EM_Char_Move(wp);
     switch (Scene_work.value_10)
     {

@@ -17,7 +17,7 @@ extern uint8 D_80089AB6;
 extern SHL_FUNC shl04_move_tbl[]; // routine_0 handlers
 
 void shl04_atari_set(SHL_WORK *wp);
-void func_800D8ADC(SHL_WORK *wp, sint32 arg);
+void shl04_nop(SHL_WORK *wp, sint32 arg);
 void shl04_tip_rotate(SHL_PLAYER *tp, SVECTOR *rot);
 
 #endif // SHL04_H

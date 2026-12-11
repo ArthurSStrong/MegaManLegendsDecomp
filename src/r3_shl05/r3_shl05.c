@@ -294,7 +294,7 @@ sint16 shl05_map_bounce(SHL_WORK *wp)
                 {
                     fx->spr = wp->draw.spr;
                 }
-                func_800D9574(wp, (SHL_FX *)fx);
+                shl05_bounce_fx_set(wp, (SHL_FX *)fx);
             }
             else
             {
@@ -417,7 +417,7 @@ sint32 shl05_vec_distance(SVECTOR *a, SVECTOR *b)
 
 // Sets fx up as effect 0x19 at the bomb (when it lands where Game_work.value_50 is 11 and
 // y is -1; what that effect is is still unknown).
-void func_800D9574(SHL_WORK *wp, SHL_FX *fx)
+void shl05_bounce_fx_set(SHL_WORK *wp, SHL_FX *fx)
 {
     fx->routine_0 = 1;
     fx->kind_2    = 0x19;

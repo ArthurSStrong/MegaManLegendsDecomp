@@ -365,3 +365,5 @@ st0c_obj_nop = 0x8010B500; // type:func
 st0c_obj_nop_b54c = 0x8010B54C; // type:func
 st0c_obj_nop_b5bc = 0x8010B5BC; // type:func
 st0c_obj_nop_b608 = 0x8010B608; // type:func
+st0c_w50_15_variant_2_0 = 0x8010B67C; // type:func
+st0c_w50_15_variant_2_1 = 0x8010B684; // type:func

@@ -492,7 +492,7 @@ void st05_w5a4_09_05_state_4(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_w50_1e_tbl[];
 void st05_w50_1e_move(STAGE_OBJ *wp);
 
-void func_8012B8FC(STAGE_OBJ *wp);
+void st05_w50_32_main_2_next(STAGE_OBJ *wp);
 
 extern ST05_OBJ_FUNC st05_w5a4_09_06_tbl[];
 extern ST05_OBJ_FUNC st05_w5a4_09_06_action_tbl[];
@@ -827,7 +827,7 @@ void Sound_call(sint32 id, sint32 a1, sint32 a2);
 void Close_WORK_5A4(void *wp);
 sint32 Sound_seq_end_check(sint32 arg);
 void stcom36_objs_open(sint8 room);
-void func_801267B0(STAGE_OBJ *wp, uint8 kind);
+void st05_shl22_end_fx_open(STAGE_OBJ *wp, uint8 kind);
 void st05_room_reset(void);
 
 // A 0x20-byte control block of ST05_ACTOR (at +0x348 and +0x368).
@@ -2418,7 +2418,7 @@ void Obj_arc_vel_set_std(void *a0, void *a1, sint16 a2,
                          sint32 a3); // a3 passed without narrowing (st05_boss_shot)
 
 // A 0x50-byte slot that times a run past the shop counter's items (st05_w50_32_main_1,
-// func_8012B788):
+// st05_w50_32_gate_check):
 // the gate passed so far, the player's position last frame and the frame count.
 typedef struct
 {

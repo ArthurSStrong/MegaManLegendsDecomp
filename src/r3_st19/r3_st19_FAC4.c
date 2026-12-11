@@ -59,14 +59,14 @@ void st19_w48_1b_variant_0_2(ST19_TRAIL *wp)
     {
         wp->frame_E++;
     }
-    func_8010FCD4(wp);
+    st19_w48_1b_trail_draw(wp);
     if (STAGE_SCENE_BYTE(8) == D_8011835C[wp->value_C][1])
     {
         Close_EFFECT_WORK(wp);
     }
 }
 
-void func_8010FCD4(ST19_TRAIL *wp)
+void st19_w48_1b_trail_draw(ST19_TRAIL *wp)
 {
     STCOM23_PACKET *p;
     STCOM_SVECTOR_W pos;

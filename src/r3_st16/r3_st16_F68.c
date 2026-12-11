@@ -925,7 +925,7 @@ void st16_jet_flame_blast(STAGE_FX *wp)
     }
 }
 
-void func_80102C50(void)
+void st16_nop_2c50(void)
 {
 }
 
@@ -933,7 +933,7 @@ void st16_jet_flame_puffs(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
-        func_80102C50();
+        st16_nop_2c50();
     }
     else
     {

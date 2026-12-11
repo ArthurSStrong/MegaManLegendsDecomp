@@ -984,3 +984,6 @@ st1a_w48_1c_variant_1_draw = 0x80129714; // type:func
 st1a_w48_1c_variant_3_pos_set = 0x80129BD8; // type:func
 st1a_w48_1c_variant_4_pos_set = 0x80129EC4; // type:func
 st1a_w50_26_variant_2_draw = 0x801254E8; // type:func
+st1a_em5b_bob = 0x801120E4; // type:func
+st1a_event_44_glow_draw = 0x801025F4; // type:func
+st1a_event_46_fade = 0x80107110; // type:func

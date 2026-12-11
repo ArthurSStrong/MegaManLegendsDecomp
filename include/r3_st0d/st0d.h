@@ -730,7 +730,7 @@ void st0d_room1_script_5(STAGE_ROOM *wp);
 void st0d_event_20_script_1_step_1(STAGE_ROOM *wp);
 void st0d_event_20_script_1_step_8(STAGE_ROOM *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
-void func_80100BA4(sint32 arg);
+void st0d_room0_state_set(sint32 arg);
 void Sce_slot_open_list(uint8 *script);
 void st0d_entry_mode_set(sint32 mode, uint8 arg);
 void st0d_sign_init(ST0D_ACTOR *wp, uint16 *bob);

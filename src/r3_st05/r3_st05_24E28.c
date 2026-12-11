@@ -317,7 +317,7 @@ void st05_shl22_main(ST05_PROP *wp)
             if (wp->value_E >= 9)
             {
                 wp->rotation.y += st05_shl22_turn_tbl[wp->value_E & 7];
-                func_801267B0((STAGE_OBJ *)wp, 0);
+                st05_shl22_end_fx_open((STAGE_OBJ *)wp, 0);
             }
             wp->value_E--;
         }
@@ -483,7 +483,7 @@ void st05_shl22_end_1(STAGE_OBJ *wp)
             Sound_call2(0x18B, &wp->position);
         }
     }
-    func_801267B0(wp, 1);
+    st05_shl22_end_fx_open(wp, 1);
 }
 
 void st05_shl22_end_2(ST05_OBJ *wp)
@@ -503,7 +503,7 @@ void st05_shl22_end_2(ST05_OBJ *wp)
         wp->routine_3++;
         Sound_call2(0x18A, &wp->position);
     }
-    func_801267B0((STAGE_OBJ *)wp, 1);
+    st05_shl22_end_fx_open((STAGE_OBJ *)wp, 1);
 }
 
 void st05_shl22_end_3(ST05_OBJ *wp)
@@ -553,7 +553,7 @@ void st05_shl22_end_3(ST05_OBJ *wp)
         wp->rotation.y = (wp->rotation.y + 0x40) & 0xFFF;
         wp->value_44.half[0] -= 0x20;
     }
-    func_801267B0((STAGE_OBJ *)wp, 1);
+    st05_shl22_end_fx_open((STAGE_OBJ *)wp, 1);
 }
 
 void st05_shl22_end_4(ST05_OBJ *wp)
@@ -663,7 +663,7 @@ void st05_shl22_demo_2(ST05_OBJ *wp)
     }
 }
 
-void func_801267B0(STAGE_OBJ *wp, uint8 kind)
+void st05_shl22_end_fx_open(STAGE_OBJ *wp, uint8 kind)
 {
     STCOM_EFFECT *fx;
     STCOM_PL_WORK *pl;

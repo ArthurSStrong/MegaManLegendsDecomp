@@ -908,3 +908,4 @@ st06_em_open = 0x801011D8; // type:func
 st06_em_pair_open = 0x801010E4; // type:func
 st06_em25_02_init = 0x801129A4; // type:func
 st06_w5a4_0d_01_open = 0x801188E4; // type:func
+st06_em14_02_changes_check = 0x8010EB68; // type:func

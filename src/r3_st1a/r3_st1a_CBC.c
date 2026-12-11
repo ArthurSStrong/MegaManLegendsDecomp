@@ -971,7 +971,7 @@ void st1a_entry_set(uint8 arg0)
     D_800C3570 = 0xFF;
 }
 
-void func_801025F4(sint32 x, sint32 y, sint16 radius, sint16 shade)
+void st1a_event_44_glow_draw(sint32 x, sint32 y, sint16 radius, sint16 shade)
 {
     ST1A_POLY_G3 *p;
     DR_MODE *mode;
@@ -1233,7 +1233,7 @@ void st1a_event_44_script_step_7(ST1A_ROOM_FX *wp)
     {
         alpha = 0;
     }
-    func_801025F4(0xAA, 0x6C, 0x1E, alpha);
+    st1a_event_44_glow_draw(0xAA, 0x6C, 0x1E, alpha);
 }
 
 void st1a_event_44_script_step_8(ST1A_ROOM_FX *wp)
@@ -2535,7 +2535,7 @@ void st1a_event_46_script_step_3(STAGE_ROOM *wp)
         D_800BBB38 = 3;
         st1a_entry_set_6f38(0xD);
     }
-    func_80107110(3);
+    st1a_event_46_fade(3);
 }
 
 void st1a_event_46_script_step_4(ST1A_ROOM *wp)
@@ -2554,20 +2554,20 @@ void st1a_event_46_script_step_4(ST1A_ROOM *wp)
     }
     if (wp->routine_6 == 0)
     {
-        if (func_80107110(0) != 0)
+        if (st1a_event_46_fade(0) != 0)
         {
             wp->routine_6++;
         }
     }
     else
     {
-        func_80107110(1);
+        st1a_event_46_fade(1);
     }
 }
 
 void st1a_event_46_script_step_5(void)
 {
-    func_80107110(1);
+    st1a_event_46_fade(1);
 }
 
 void st1a_event_46_script_step_6(ST1A_ROOM *wp)
@@ -2755,7 +2755,7 @@ void st1a_event_46_script_step_15(STAGE_ROOM *wp)
         D_800BBB38 = 3;
         st1a_entry_set_6f38(0xD);
     }
-    func_80107110(3);
+    st1a_event_46_fade(3);
 }
 
 void st1a_event_46_script_step_16(ST1A_ROOM *wp)
@@ -2771,7 +2771,7 @@ void st1a_event_46_script_step_16(ST1A_ROOM *wp)
         D_80139734    = 0;
         wp->routine_6 = 0;
     }
-    if (wp->routine_6 == 0 && func_80107110(2) != 0)
+    if (wp->routine_6 == 0 && st1a_event_46_fade(2) != 0)
     {
         wp->routine_6++;
     }
@@ -2784,7 +2784,7 @@ void st1a_event_46_script_step_17(STAGE_ROOM *wp)
         D_80139734    = 0;
         wp->routine_6 = 0;
     }
-    if ((wp->routine_6 == 0) && (func_80107110(2) != 0))
+    if ((wp->routine_6 == 0) && (st1a_event_46_fade(2) != 0))
     {
         wp->routine_6++;
     }
@@ -3338,7 +3338,7 @@ void st1a_face_update_702c(void)
     STAGE_PL.value_169           = face->shape_B;
 }
 
-sint32 func_80107110(sint32 arg)
+sint32 st1a_event_46_fade(sint32 arg)
 {
     ST1A_TILE *tile;
     DR_MODE *mode;

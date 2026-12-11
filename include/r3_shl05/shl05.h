@@ -43,6 +43,6 @@ void shl05_pos_update(SHL_WORK *wp);
 void shl05_explosion_set(SHL_WORK *wp, SHL_FX *fx);
 void shl05_player_dist_set(SHL_WORK *wp);
 sint32 shl05_vec_distance(SVECTOR *a, SVECTOR *b);
-void func_800D9574(SHL_WORK *wp, SHL_FX *fx);
+void shl05_bounce_fx_set(SHL_WORK *wp, SHL_FX *fx);
 
 #endif // SHL05_H

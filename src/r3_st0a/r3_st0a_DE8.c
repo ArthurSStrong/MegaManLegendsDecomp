@@ -311,7 +311,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             break;
         case 2:
             st0a_event_15_fade(1);
-            if (func_80101A78(0) != 0)
+            if (st0a_event_15_lift_move(0) != 0)
             {
                 wp->routine_6++;
             }
@@ -339,7 +339,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             break;
         case 5:
             st0a_event_15_fade(1);
-            if (func_80101A78(1) != 0)
+            if (st0a_event_15_lift_move(1) != 0)
             {
                 wp->routine_6++;
             }
@@ -456,7 +456,7 @@ void st0a_event_15_script_1_step_5(STAGE_ROOM *wp)
 }
 
 // Moves the gate: raises it (down == 0) or lowers it; returns 1 once it is fully up or down.
-sint32 func_80101A78(sint32 down)
+sint32 st0a_event_15_lift_move(sint32 down)
 {
     sint32 done;
 

@@ -564,7 +564,7 @@ void st00_w5a4_08_03_move(STAGE_OBJ *wp);
 void st00_w50_07_state_6(STAGE_OBJ *wp);
 
 void st00_jet_flame_puff(STAGE_OBJ *wp);
-void func_80118518(void);
+void st00_nop_18518(void);
 void st00_jet_flame_3(STAGE_OBJ *wp);
 
 typedef struct ST00_POINT_FX ST00_POINT_FX;

@@ -300,9 +300,9 @@ void sup_obj0_run(void);
 void sup_obj1_run(void);
 void sup_draw(void);
 void sup_weapon_list_draw(void);
-void func_801D9794(void);
-void func_801D99CC(void);
+void sup_weapon_upgrade_select(void);
+void sup_weapon_upgrade_stat(void);
 void sup_weapon_upgrade_draw(void);
-void func_801DA7DC(sint32 w, sint32 y, sint32 v);
+void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v);
 
 #endif // SUP_H

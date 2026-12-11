@@ -181,7 +181,7 @@ jt_align() {
             /^\t\.rdata$/ { rd = 1 }
             /^\t\.text$/ { rd = 0 }
             rd && /^\t\.word\t/ { size += 4 }
-            # Local initializers (r3_st0d: func_80100BA4) are halves or bytes.
+            # Local initializers (r3_st0d: st0d_room0_state_set) are halves or bytes.
             rd && /^\t\.half\t/ { size += 2 }
             rd && /^\t\.byte\t/ { size += 1 }
             asmcount && /\.include "asm\// {

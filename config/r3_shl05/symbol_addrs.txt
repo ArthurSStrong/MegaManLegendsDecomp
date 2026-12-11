@@ -15,3 +15,4 @@ shl05_player_dist = 0x800D9600;
 shl05_scale_tbl = 0x800D95BC;
 shl05_box = 0x800D95B0;
 shl05_move_4 = 0x800D8FEC; // type:func
+shl05_bounce_fx_set = 0x800D9574; // type:func

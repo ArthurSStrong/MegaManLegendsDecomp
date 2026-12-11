@@ -56,7 +56,7 @@ void st0d_room0_script_2(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C770);
-        func_80100BA4(0);
+        st0d_room0_state_set(0);
         wp->value_4++;
     }
 }
@@ -83,7 +83,7 @@ void st0d_room0_script_3(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C770);
-        func_80100BA4(0);
+        st0d_room0_state_set(0);
         wp->value_4++;
     }
 }
@@ -111,7 +111,7 @@ void st0d_room0_script_4(STAGE_ROOM *wp)
     {
         case 0:
             Sce_slot_open_list(D_8010C780);
-            func_80100BA4(1);
+            st0d_room0_state_set(1);
             wp->routine_4++;
             break;
         case 1:
@@ -158,7 +158,7 @@ void st0d_room0_script_5(STAGE_ROOM *wp)
     {
         case 0:
             Sce_slot_open_list(D_8010C788);
-            func_80100BA4(2);
+            st0d_room0_state_set(2);
             wp->routine_4 = 1;
             break;
         case 1:
@@ -193,7 +193,7 @@ void st0d_room0_script_6(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C798);
-        func_80100BA4(3);
+        st0d_room0_state_set(3);
         wp->value_4++;
     }
 }
@@ -212,7 +212,7 @@ void st0d_room0_script_7(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C798);
-        func_80100BA4(3);
+        st0d_room0_state_set(3);
         wp->value_4++;
     }
 }
@@ -231,7 +231,7 @@ void st0d_room0_script_8(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C7A8);
-        func_80100BA4(3);
+        st0d_room0_state_set(3);
         wp->value_4++;
     }
 }
@@ -250,7 +250,7 @@ void st0d_room0_script_9(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C7B8);
-        func_80100BA4(3);
+        st0d_room0_state_set(3);
         wp->value_4++;
     }
 }
@@ -269,7 +269,7 @@ void st0d_room0_script_10(STAGE_OBJ *wp)
     if (wp->value_4 == 0)
     {
         Sce_slot_open_list(&D_8010C7C8);
-        func_80100BA4(3);
+        st0d_room0_state_set(3);
         wp->value_4++;
     }
 }
@@ -283,7 +283,7 @@ void st0d_room1_script_10(STAGE_ROOM *wp)
     }
 }
 
-void func_80100BA4(sint32 arg)
+void st0d_room0_state_set(sint32 arg)
 {
     uint32 key        = 0x1100;
     STCOM_SVECTOR pos = {0x100, 0, 0, 0};

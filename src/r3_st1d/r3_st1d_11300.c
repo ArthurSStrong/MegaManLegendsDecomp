@@ -122,7 +122,7 @@ void st1d_w50_35_move(STAGE_OBJ50 *wp)
     sint32 diff;
     if (wp->variant_3 == 1)
     {
-        func_80111D78();
+        st1d_w50_35_panels_open();
         Close_WORK_50(wp);
         return;
     }
@@ -340,7 +340,7 @@ void st1d_w50_35_state_7(STAGE_OBJ *wp)
 // (it stops at a loop end), which keeps the second for the loop pass; cse2 then drops the second
 // as redundant. A separate counter keeps the first pair's `k` below the hoisted cell offsets in
 // the allocator's priority order (s2 for the offset, s3 for the counter).
-void func_80111D78(void)
+void st1d_w50_35_panels_open(void)
 {
     sint32 x0;
     sint32 x1;

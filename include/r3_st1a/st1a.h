@@ -599,7 +599,7 @@ void st1a_event_44_script_step_16(STAGE_ROOM *wp);
 
 void st1a_w48_1c_variant_1_0(STAGE_OBJ *wp);
 
-void func_801120E4(STAGE_OBJ *wp);
+void st1a_em5b_bob(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st1a_w50_37_tbl[];
 void st1a_w50_37_matrix_set(STAGE_OBJ50 *wp);
@@ -3859,11 +3859,11 @@ void st1a_shooter_die(ST1A_VIEW_K *wp);
 // Obj_item_drop as st1a_shooter_die calls it: with two arguments (retail leaves a2 unset).
 void func_80047148_2(void *wp, STCOM_SVECTOR *pos) __asm__("Obj_item_drop");
 
-void func_801025F4(sint32 x, sint32 y, sint16 radius, sint16 shade);
+void st1a_event_44_glow_draw(sint32 x, sint32 y, sint16 radius, sint16 shade);
 
 void Sce_script_next(void);
 
-sint32 func_80107110(sint32 arg);
+sint32 st1a_event_46_fade(sint32 arg);
 
 // ROCK_NEO.EXE's sound work with the volume at +4 the room scripts fade out.
 typedef struct
@@ -3932,7 +3932,7 @@ void Gauge_clear(void);
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 color);
 void func_8005D4D4(void);
 
-// PsyQ's POLY_G3 (a gouraud triangle), as func_801025F4 fills it.
+// PsyQ's POLY_G3 (a gouraud triangle), as st1a_event_44_glow_draw fills it.
 typedef struct
 {
     u_long tag;

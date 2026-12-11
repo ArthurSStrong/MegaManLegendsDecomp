@@ -607,3 +607,5 @@ st19_w48_1f_particle_close = 0x80110380; // type:func
 st19_em63_in_rect = 0x80108CAC; // type:func
 st19_em41_00_open = 0x80111D50; // type:func
 st19_w48_1f_emitters_open = 0x80111DE4; // type:func
+st19_w48_1b_trail_draw = 0x8010FCD4; // type:func
+st19_entry_set_11fe4 = 0x80111FE4; // type:func

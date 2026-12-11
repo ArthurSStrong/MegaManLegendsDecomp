@@ -698,3 +698,5 @@ st00_w48_04_particles_open = 0x80117740; // type:func
 st00_w48_09_emitter = 0x80118960; // type:func
 st00_w48_09_puff_open = 0x80118648; // type:func
 st00_w48_09_puff = 0x80118814; // type:func
+st00_nop_18518 = 0x80118518; // type:func
+st00_event_step_call_102c = 0x8010102C; // type:func

@@ -444,7 +444,7 @@ void st19_smoke_column_move(STAGE_OBJ *wp);
 
 void st19_room1_script_9(STAGE_ROOM *wp);
 
-void func_80111FE4(uint8 arg0);
+void st19_entry_set_11fe4(uint8 arg0);
 
 void st19_w5a4_09_42_action_0(STAGE_OBJ *wp);
 
@@ -1636,7 +1636,7 @@ extern ST19_GUN st19_twin_gun_volley_tbl[];
 // An ST19_OBJ's joint points from +0x180.
 #define ST19_OBJ_JOINT(wp) ((STCOM_SVECTOR *)&(wp)->value_180)
 
-void func_8010FCD4(ST19_TRAIL *wp);
+void st19_w48_1b_trail_draw(ST19_TRAIL *wp);
 
 void st19_boss_damage(ST19_TURRET *wp);
 

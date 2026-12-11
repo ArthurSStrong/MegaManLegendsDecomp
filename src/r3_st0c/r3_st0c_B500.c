@@ -64,11 +64,11 @@ void st0c_w50_15_variant_1(STAGE_OBJ *wp)
     st0c_w50_15_variant_1_tbl[wp->routine_1](wp);
 }
 
-void func_8010B67C(void)
+void st0c_w50_15_variant_2_0(void)
 {
 }
 
-void func_8010B684(STAGE_OBJ *wp)
+void st0c_w50_15_variant_2_1(STAGE_OBJ *wp)
 {
     wp->u_C.timer += 0x11;
 }
@@ -77,10 +77,10 @@ void st0c_w50_15_variant_2(STAGE_OBJ *wp)
 {
     if (wp->routine_1 == 0)
     {
-        func_8010B67C();
+        st0c_w50_15_variant_2_0();
         return;
     }
-    func_8010B684(wp);
+    st0c_w50_15_variant_2_1(wp);
 }
 
 void st0c_w50_15_move(ST0C_WHEEL *wp)

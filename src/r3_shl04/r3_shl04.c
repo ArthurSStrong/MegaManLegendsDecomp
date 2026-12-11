@@ -34,7 +34,7 @@ void shl04_main(SHL_WORK *wp)
     wp->pos.vz = tp->pos_3c8.vz + (tp->pos_3c8.vz - tp->pos_3c0.vz) * 4;
     if (Shot_map_check(wp, 0x80))
     {
-        func_800D8ADC(wp, 1);
+        shl04_nop(wp, 1);
         Sound_call(0x125, 0, 0);
     }
     if (tp->state_170 == 4)
@@ -82,7 +82,7 @@ void shl04_atari_set(SHL_WORK *wp)
     wp->col_c8 = 0;
 }
 
-void func_800D8ADC(SHL_WORK *wp, sint32 arg)
+void shl04_nop(SHL_WORK *wp, sint32 arg)
 {
 }
 

@@ -476,7 +476,7 @@ void st00_event_01_step_5(ST00_ROOM_FX *wp)
     wp->tbl_A4                            = st00_event_01_script;
 }
 
-void func_8010102C(STAGE_ROOM_WORK *wp)
+void st00_event_step_call_102c(STAGE_ROOM_WORK *wp)
 {
     if (D_80122424 == 1)
     {
@@ -536,7 +536,7 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             wp->routine_4++;
             break;
         case 6:
-            func_8010102C(wp);
+            st00_event_step_call_102c(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (Fade_busy == 0 &&
@@ -551,7 +551,7 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             }
             break;
         case 7:
-            func_8010102C(wp);
+            st00_event_step_call_102c(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (Fade_busy == 0)

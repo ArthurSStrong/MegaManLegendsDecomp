@@ -617,7 +617,7 @@ void sup_weapon_equip_select(void)
 
 // The price row is reached as a pointer (`D_8008D8EC + kind * 20`): indexing the flat table
 // with `kind * 20 + level` folds into (kind * 20 + level) * 2 instead of retail's row + level * 2.
-void func_801D9794(void)
+void sup_weapon_upgrade_select(void)
 {
     if (D_801DC208.value_0a != 0)
     {
@@ -676,7 +676,7 @@ void func_801D9794(void)
     }
 }
 
-void func_801D99CC(void)
+void sup_weapon_upgrade_stat(void)
 {
     sint32 redraw;
     sint32 msg;
@@ -810,11 +810,16 @@ void sup_weapon_list_draw(void)
     }
     if (Sce_flag_test(D_801DC0C8[D_801DC208.value_60] + 0x4C0))
     {
-        func_801DA7DC(D_8008D7E8[i][0][(sint8)Player_work.level_4f4[D_801DC0C8[i]][0]], 0, 0);
-        func_801DA7DC(D_8008D7E8[i][1][(sint8)Player_work.level_4f4[D_801DC0C8[i]][1]], 12, 0);
-        func_801DA7DC(D_8008D7E8[i][2][(sint8)Player_work.level_4f4[D_801DC0C8[i]][2]], 24, 0);
-        func_801DA7DC(D_8008D7E8[i][3][(sint8)Player_work.level_4f4[D_801DC0C8[i]][3]], 36, 0);
-        func_801DA7DC(D_8008D7E8[i][4][(sint8)Player_work.level_4f4[D_801DC0C8[i]][4]], 48, 0);
+        sup_weapon_bar_draw(D_8008D7E8[i][0][(sint8)Player_work.level_4f4[D_801DC0C8[i]][0]],
+                            0, 0);
+        sup_weapon_bar_draw(D_8008D7E8[i][1][(sint8)Player_work.level_4f4[D_801DC0C8[i]][1]],
+                            12, 0);
+        sup_weapon_bar_draw(D_8008D7E8[i][2][(sint8)Player_work.level_4f4[D_801DC0C8[i]][2]],
+                            24, 0);
+        sup_weapon_bar_draw(D_8008D7E8[i][3][(sint8)Player_work.level_4f4[D_801DC0C8[i]][3]],
+                            36, 0);
+        sup_weapon_bar_draw(D_8008D7E8[i][4][(sint8)Player_work.level_4f4[D_801DC0C8[i]][4]],
+                            48, 0);
         p            = (*SUP_PACKET_PTR)++;
         *(u_long *)p = 0x09000000;
         if (D_801DC208.value_0a < 0)
@@ -844,7 +849,7 @@ void sup_weapon_list_draw(void)
              1)[*(Player_work.level_4f4[D_801DC0C8[i]] + D_801DC208.value_96)];
         if (j != 0)
         {
-            func_801DA7DC(j, D_801DC208.value_96 * 12, 1);
+            sup_weapon_bar_draw(j, D_801DC208.value_96 * 12, 1);
         }
     }
 
@@ -995,7 +1000,7 @@ void sup_weapon_list_draw(void)
     addPrim(SUP_OT + 0x28, p);
 }
 
-void func_801DA7DC(sint32 w, sint32 y, sint32 v)
+void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v)
 {
     POLY_FT4 *p;
     sint32 n;
@@ -1132,7 +1137,7 @@ void sup_weapon_upgrade(void)
             break;
         case 4:
             MojiTaskExec(3, SUP_SCRIPT, 2);
-            func_801D9794();
+            sup_weapon_upgrade_select();
             sup_weapon_upgrade_draw();
             switch (D_801DC208.value_90)
             {
@@ -1152,7 +1157,7 @@ void sup_weapon_upgrade(void)
             }
             break;
         case 5:
-            func_801D99CC();
+            sup_weapon_upgrade_stat();
             D_801DC208.value_9c = 0;
             sup_weapon_upgrade_draw();
             switch (D_801DC208.value_90)

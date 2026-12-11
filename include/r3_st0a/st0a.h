@@ -997,7 +997,7 @@ sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp);
 sint16 *Model_vertex_get(void *model, sint32 id);
 
 sint32 st0a_event_15_fade(sint32 arg);
-sint32 func_80101A78(sint32 down);
+sint32 st0a_event_15_lift_move(sint32 down);
 void Close_WORK_5A4(void *wp);
 void Close_WORK_50(void *wp);
 
@@ -1007,7 +1007,7 @@ void Draw_dist_far(void);
 void Moji_task_kill(sint32 arg);
 void Game_logo_kill(sint32 index);
 void Camera_return_set2(void);
-extern sint16 D_8011B5FC; // the gate's height (func_80101A78)
+extern sint16 D_8011B5FC; // the gate's height (st0a_event_15_lift_move)
 extern sint16 D_8011B600; // its step
 
 extern uint16 Pl_demo_pad[]; // the pad bits the player sees this frame

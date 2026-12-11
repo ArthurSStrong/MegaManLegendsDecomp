@@ -245,3 +245,4 @@ st02_obj_nop_3c98 = 0x80103C98; // type:func
 st02_nop = 0x8010068C; // type:func
 st02_nop_66dc = 0x801066DC; // type:func
 st02_flag_event_start = 0x80100238; // type:func
+st02_nop_5250 = 0x80105250; // type:func
