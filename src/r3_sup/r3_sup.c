@@ -88,7 +88,9 @@ void sup_leave(void)
     sup_draw();
 }
 
-void func_801D8448(void)
+// sup_tbl state 6: once the message ends, returns value_a0 from sup_run. No code here sets
+// routine_0 to 6.
+void sup_message_wait(void)
 {
     if (Moji_flag >= 0)
     {
@@ -1599,7 +1601,9 @@ void sup_pl_pos_set(sint32 i)
     Player_work.value_76 = Player_work.value_77 = 0;
 }
 
-void func_801DBD78(void)
+// sup_tbl state 5, entered from sup_menu while flag 0x24 is set: after message 0x1E, equips
+// weapon 0xB, reloads the player's parts and refills the weapon, then leaves (state 2).
+void sup_weapon_give(void)
 {
     switch (D_801DC208.routine_1)
     {
