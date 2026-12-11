@@ -456,7 +456,7 @@ void Game_support(GAME_WORK *wp)
         case 3:
             if (Cd_read_sync2() == 0)
             {
-                func_801D8130();
+                sup_init();
                 Light_player_set();
                 wp->routine_1++;
             }
@@ -470,7 +470,7 @@ void Game_support(GAME_WORK *wp)
             wp->routine_1++;
             // fall through
         case 5:
-            result = func_801D816C();
+            result = sup_run();
             if (result != 0)
             {
                 if (result > 0)

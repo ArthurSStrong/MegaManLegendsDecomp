@@ -68,7 +68,7 @@ Capcom's source files ([rock_neo_files.md](rock_neo_files.md)). In C: the `cd` f
 splat writes these to `build/rock_neo.exe/undefined_*_auto.txt`, which the link includes.
 
 - **Overlay code and data**, confirming ChrisNonyminus's load addresses ([disc.md](disc.md)): stage
-  code (`func_80101D94`), SUPPORT code (`func_801D8130`, `func_801D816C`), stage `HED`
+  code (`func_80101D94`), SUPPORT code (`sup_init`, `sup_run`), stage `HED`
   (`0x80139F04`, `0x8013A004`), `IDX` (`0x8015C000`–`0x8015D7A4`), `MDT` (`0x80164004`–`0x80164008`).
 - **The SHL area**, just past the image end: `0x800D9B00`–`0x800DD600`.
 - **Thread data, `0x801F8xxx`** (`0x801F8100`–`0x801F8300` referenced so far), just below the

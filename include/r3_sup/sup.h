@@ -61,7 +61,7 @@ typedef struct
 typedef void (*SUP_FUNC)(void);
 typedef void (*SUP_OBJ_FUNC)(SUP_OBJ *op);
 
-// The module's state (0xA4 bytes at 0x801DC208; func_801D8130 clears the first 0xA0).
+// The module's state (0xA4 bytes at 0x801DC208; sup_init clears the first 0xA0).
 typedef struct
 {
     uint8 routine_0; // 00
@@ -99,16 +99,17 @@ typedef struct
     sint32 value_98; // 98
     sint16 value_9c; // 9C
     uint8 reserved9e[2];
-    uint8 value_a0; // A0: not cleared by func_801D8130
-    sint8 count_a1; // A1: countdown in func_801DB2AC
-    sint8 found_a2; // A2: func_801DB43C's result
+    uint8 value_a0; // A0: not cleared by sup_init
+    sint8 count_a1; // A1: countdown in sup_develop_run
+    sint8 found_a2; // A2: sup_develop_check's result
     uint8 reserveda3;
 } SUP_WORK;
 
-// D_801DC208.value_60 as a scalar of its own: func_801D952C reaches it by symbol each time.
+// D_801DC208.value_60 as a scalar of its own: sup_weapon_equip_select reaches it by symbol each
+// time.
 extern sint32 D_801DC268;
-// D_801DC208.anim_94 as a scalar of its own: func_801DB2AC's case 5 stores it by symbol, which lets
-// the following routine_3 increment keep its address register.
+// D_801DC208.anim_94 as a scalar of its own: sup_develop_run's case 5 stores it by symbol, which
+// lets the following routine_3 increment keep its address register.
 #ifdef PORT
 #define D_801DC29C (D_801DC208.anim_94)
 #else
@@ -116,9 +117,9 @@ extern sint16 D_801DC29C;
 #endif
 
 // The module's own globals (its .data).
-extern SUP_FUNC D_801DC174[];     // D_801DC208.routine_0 handlers
-extern SUP_OBJ_FUNC D_801DC19C[]; // SUP_OBJ_0 routine_0 handlers
-extern SUP_OBJ_FUNC D_801DC1A8[]; // SUP_OBJ_1 routine_0 handlers
+extern SUP_FUNC sup_tbl[];        // D_801DC208.routine_0 handlers
+extern SUP_OBJ_FUNC sup_obj0_tbl[]; // SUP_OBJ_0 routine_0 handlers
+extern SUP_OBJ_FUNC sup_obj1_tbl[]; // SUP_OBJ_1 routine_0 handlers
 extern SUP_WORK D_801DC208;
 
 // ROCK_NEO.EXE.
@@ -204,7 +205,7 @@ extern uint8 D_800C356E;
 extern uint8 D_800C356F;
 extern uint32 D_800A4D40[][0x1000];
 extern SUP_LINK *Disp_env_ptr;
-extern uint32 D_801DC190[]; // routine word by Moji_flag
+extern uint32 sup_menu_tbl[]; // routine word by Moji_flag
 // Scenario flag combinations (flags 0x500 + n) and the flag (0x2F4 + n) they set.
 typedef struct
 {
@@ -217,27 +218,27 @@ typedef struct
     sint32 flag;
 } SUP_COMBO;
 
-extern SUP_COMBO D_801DBE90[];
+extern SUP_COMBO sup_develop_tbl[];
 
 extern sint16 D_800BBCF8[];      // sine table
 extern uint8 D_8008D7E8[][5][4]; // part values: [kind][part][level]
 extern uint8 D_801DC158[][2];    // texture u, v by kind
 
-// Camera offsets for func_801D8CC8.
+// Camera offsets for sup_cam_set.
 typedef struct
 {
     sint16 value_0, value_2, value_4, value_6, value_8, value_a;
 } SUP_CAM;
 
-extern SUP_CAM D_801DC1B4[];
-extern SVECTOR D_801DC0E8[];
+extern SUP_CAM sup_cam_tbl[];
+extern SVECTOR sup_pl_pos_tbl[];
 extern SVECTOR D_801DBF48[]; // sprite positions; pad holds value_3
 extern uint16 D_801DC0A4[];  // value_60 by Player_work.value_172
 extern uint16 D_801DC0C8[];  // per kind: scenario flags (minus 0x4C0) of sprites 13 to 25, part row
 extern uint8 D_801DC088[][2]; // message by kind
 extern uint8 D_801DC1E4[];    // message by kind
 extern uint8 D_801DC1F4[];    // message by kind // player start position and direction
-extern sint8 D_801DC138[];    // func_801DBC5C argument by Game_work.value_50
+extern sint8 D_801DC138[];    // sup_pl_pos_set argument by Game_work.value_50
 
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
 void MojiTaskKill(void);
@@ -271,37 +272,37 @@ void Obj_model_draw(void *obj, uint32 flags);
 #define SUP_SCRIPT ((uint8 *)0x801E4000)
 
 // This module.
-void func_801D8524(void);
-void func_801DBC5C(sint32 arg);
-void func_801DB2AC(void);
-void func_801D9388(void);
-void func_801D9504(void);
-void func_801D952C(void);
+void sup_map_draw(void);
+void sup_pl_pos_set(sint32 arg);
+void sup_develop_run(void);
+void sup_weapon_list_open(void);
+void sup_weapon_equip_draw(void);
+void sup_weapon_equip_select(void);
 sint32 Cd_read_sync2(void);
-void func_801D8DC0(void);
-void func_801D8E84(void);
-void func_801DB1E0(void);
-void func_801DB5B8(void);
-void func_801D8B68(void);
-void func_801DBBE0(void);
-void func_801DB800(void);
+void sup_talk_chat(void);
+void sup_weapon(void);
+void sup_develop(void);
+void sup_move(void);
+void sup_cam_move(void);
+void sup_save_card(void);
+void sup_move_load(void);
 void Map_obj_state_save(void);
 void Moji_task_kill(sint32 arg);
 void Moji_amount_set(sint32 price);
 void Moji_weapon_set(sint32 kind);
 void Obj_work_flag_change(sint32 a0, sint32 a1);
 sint32 Money_check(sint32 amount);
-void func_801D8F68(void);
-void func_801DAB58(void);
-sint32 func_801DB43C(void);
-void func_801D8564(void);
-void func_801D8594(void);
-void func_801D86C4(void);
-void func_801D8490(void);
-void func_801D9C74(void);
+void sup_weapon_equip(void);
+void sup_weapon_upgrade(void);
+sint32 sup_develop_check(void);
+void sup_objs_draw(void);
+void sup_obj0_run(void);
+void sup_obj1_run(void);
+void sup_draw(void);
+void sup_weapon_list_draw(void);
 void func_801D9794(void);
 void func_801D99CC(void);
-void func_801DB1C0(void);
+void sup_weapon_upgrade_draw(void);
 void func_801DA7DC(sint32 w, sint32 y, sint32 v);
 
 #endif // SUP_H

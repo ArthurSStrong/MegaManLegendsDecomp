@@ -308,8 +308,8 @@ void fade_wait_next2(GAME_WORK *wp);
 void support_warp_set(sint32 mode);
 void Sound_bgm_start(void);
 void Light_player_set(void);
-void func_801D8130(void);
-sint32 func_801D816C(void);
+void sup_init(void);
+sint32 sup_run(void);
 
 void Sce_update(void);
 void Message_event_update(void);

@@ -1947,6 +1947,8 @@ Work_5A4_tbl = 0x800C3580;
 Debug_work = 0x800C4C10; // size:0x38
 Scene_work = 0x800C4C48; // size:0xA8
 SHL_PROGBIN_LOAD_ADDRESS = 0x800D8800;
+sup_init = 0x801D8130; // type:func absolute:True
+sup_run = 0x801D816C; // type:func absolute:True
 Thread_current = 0x801F8300; // absolute:True
 // D_8009A770: stand-in CODE486_SOLID inside D_8009A710 (func_80051BE4)
 D_8009A770 = 0x8009A770;

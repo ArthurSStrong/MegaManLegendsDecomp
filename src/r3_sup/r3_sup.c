@@ -1,19 +1,19 @@
 #include "common.h"
 #include "sup.h"
 
-void func_801D8130(void)
+void sup_init(void)
 {
     func_800177CC((void *)0x801EF000, (void *)0x801EFFFC);
     func_800177CC(&D_801DC208, &D_801DC208.value_a0);
 }
 
-sint16 func_801D816C(void)
+sint16 sup_run(void)
 {
-    D_801DC174[D_801DC208.routine_0]();
+    sup_tbl[D_801DC208.routine_0]();
     return D_801DC208.value_08;
 }
 
-void func_801D81B0(void)
+void sup_open(void)
 {
     switch (D_801DC208.routine_1)
     {
@@ -32,7 +32,7 @@ void func_801D81B0(void)
             *(uint32 *)&SUP_OBJ_1->routine_0 = 0;
             SUP_OBJ_1->value_0               = 0x52003;
             SUP_OBJ_1->value_4               = 0x30000;
-            func_801DBC5C(D_801DC138[Game_work.area_50.b.stage]);
+            sup_pl_pos_set(D_801DC138[Game_work.area_50.b.stage]);
             Sound_se_stop_all();
             break;
         case 1:
@@ -46,7 +46,7 @@ void func_801D81B0(void)
     }
 }
 
-void func_801D82DC(void)
+void sup_menu(void)
 {
     if (D_801DC208.routine_1 == 0)
     {
@@ -54,7 +54,7 @@ void func_801D82DC(void)
         {
             *(uint32 *)&D_801DC208.routine_0 = 5;
             Sce_flag_off(0x24);
-            func_801D8490();
+            sup_draw();
             return;
         }
         D_801DC208.routine_1++;
@@ -62,12 +62,12 @@ void func_801D82DC(void)
     }
     if (Moji_flag >= 0)
     {
-        *(uint32 *)&D_801DC208.routine_0 = D_801DC190[Moji_flag & 0xFF];
+        *(uint32 *)&D_801DC208.routine_0 = sup_menu_tbl[Moji_flag & 0xFF];
     }
-    func_801D8490();
+    sup_draw();
 }
 
-void func_801D8390(void)
+void sup_leave(void)
 {
     switch (D_801DC208.routine_1)
     {
@@ -85,7 +85,7 @@ void func_801D8390(void)
             D_801DC208.value_08 = 1;
             break;
     }
-    func_801D8490();
+    sup_draw();
 }
 
 void func_801D8448(void)
@@ -94,42 +94,42 @@ void func_801D8448(void)
     {
         D_801DC208.value_08 = (sint8)D_801DC208.value_a0;
     }
-    func_801D8490();
+    sup_draw();
 }
 
-void func_801D8490(void)
+void sup_draw(void)
 {
     sint32 index;
     SUP_LINK *link;
 
-    func_801D8594();
-    func_801D86C4();
-    func_801D8524();
-    func_801D8564();
+    sup_obj0_run();
+    sup_obj1_run();
+    sup_map_draw();
+    sup_objs_draw();
     index = SUP_DISPLAY_INDEX;
     link  = Disp_env_ptr;
     setaddr(D_800A4D40[index], getaddr(&link->tag));
     setaddr(&link->tag, &D_800A4D40[index][0x1000] - 1);
 }
 
-void func_801D8524(void)
+void sup_map_draw(void)
 {
     Map_draw_near_cam(&D_801DC208.vec_0c, D_801DC208.value_1c, D_801DC208.value_20,
                       D_801DC208.value_24);
 }
 
-void func_801D8564(void)
+void sup_objs_draw(void)
 {
     Obj_parts_draw2(SUP_OBJ_0);
     Obj_parts_draw2(SUP_OBJ_1);
 }
 
-void func_801D8594(void)
+void sup_obj0_run(void)
 {
-    D_801DC19C[SUP_OBJ_0->routine_0](SUP_OBJ_0);
+    sup_obj0_tbl[SUP_OBJ_0->routine_0](SUP_OBJ_0);
 }
 
-void func_801D85D4(SUP_OBJ *op)
+void sup_obj0_init(SUP_OBJ *op)
 {
     op->rot.vz = 0;
     op->pos.vx = op->old_pos.vx = -0x30;
@@ -147,21 +147,21 @@ void func_801D85D4(SUP_OBJ *op)
     op->routine_0++;
 }
 
-void func_801D869C(SUP_OBJ *op)
+void sup_obj0_main(SUP_OBJ *op)
 {
     EM_Char_Move(op);
 }
 
-void func_801D86BC(SUP_OBJ *op)
+void sup_obj_nop(SUP_OBJ *op)
 {
 }
 
-void func_801D86C4(void)
+void sup_obj1_run(void)
 {
-    D_801DC1A8[SUP_OBJ_1->routine_0](SUP_OBJ_1);
+    sup_obj1_tbl[SUP_OBJ_1->routine_0](SUP_OBJ_1);
 }
 
-void func_801D8704(SUP_OBJ *op)
+void sup_obj1_init(SUP_OBJ *op)
 {
     op->old_pos.vx = op->pos.vx = 0x40;
     op->old_pos.vy = op->pos.vy = 0;
@@ -180,7 +180,7 @@ void func_801D8704(SUP_OBJ *op)
     D_801DC208.anim_94 = 0;
 }
 
-void func_801D87CC(SUP_OBJ *op)
+void sup_obj1_main(SUP_OBJ *op)
 {
     if (D_801DC208.anim_94)
     {
@@ -193,11 +193,11 @@ void func_801D87CC(SUP_OBJ *op)
     }
 }
 
-void func_801D881C(SUP_OBJ *op)
+void sup_obj_nop_81c(SUP_OBJ *op)
 {
 }
 
-void func_801D8824(void)
+void sup_talk(void)
 {
     switch (D_801DC208.routine_1)
     {
@@ -227,13 +227,13 @@ void func_801D8824(void)
             }
             break;
         case 4:
-            func_801D8DC0();
+            sup_talk_chat();
             break;
         case 5:
-            func_801D8E84();
+            sup_weapon();
             break;
         case 6:
-            func_801DB1E0();
+            sup_develop();
             break;
         case 7:
             if (Game_work.area_50.h == 0xB13)
@@ -242,7 +242,7 @@ void func_801D8824(void)
             }
             else
             {
-                func_801DB5B8();
+                sup_move();
             }
             break;
         case 8:
@@ -269,7 +269,7 @@ void func_801D8824(void)
             {
                 D_801DC208.routine_1++;
             }
-            func_801D8B68();
+            sup_cam_move();
             break;
         case 11:
             *(uint32 *)&D_801DC208.routine_0 = 1;
@@ -277,11 +277,11 @@ void func_801D8824(void)
     }
     if (D_801DC208.value_08 >= 0)
     {
-        func_801D8490();
+        sup_draw();
     }
 }
 
-void func_801D8B68(void)
+void sup_cam_move(void)
 {
     D_801DC208.vec_0c.vx = (D_801DC208.vec_28.vx * D_801DC208.value_0a +
                             D_801DC208.value_44 * (16 - D_801DC208.value_0a)) >>
@@ -303,22 +303,22 @@ void func_801D8B68(void)
                            4;
 }
 
-void func_801D8CC8(sint32 i)
+void sup_cam_set(sint32 i)
 {
     D_801DC208.vec_28   = D_801DC208.vec_0c;
     D_801DC208.value_38 = D_801DC208.value_1c;
     D_801DC208.value_3c = D_801DC208.value_20;
     D_801DC208.value_40 = D_801DC208.value_24;
-    D_801DC208.value_44 = D_801DC1B4[i].value_0;
-    D_801DC208.value_48 = D_801DC1B4[i].value_2;
-    D_801DC208.value_4c = D_801DC1B4[i].value_4;
-    D_801DC208.value_54 = D_801DC1B4[i].value_6;
-    D_801DC208.value_58 = D_801DC1B4[i].value_8;
-    D_801DC208.value_5c = D_801DC1B4[i].value_a;
+    D_801DC208.value_44 = sup_cam_tbl[i].value_0;
+    D_801DC208.value_48 = sup_cam_tbl[i].value_2;
+    D_801DC208.value_4c = sup_cam_tbl[i].value_4;
+    D_801DC208.value_54 = sup_cam_tbl[i].value_6;
+    D_801DC208.value_58 = sup_cam_tbl[i].value_8;
+    D_801DC208.value_5c = sup_cam_tbl[i].value_a;
     D_801DC208.value_0a = 0x10;
 }
 
-void func_801D8DC0(void)
+void sup_talk_chat(void)
 {
     switch (D_801DC208.routine_2)
     {
@@ -342,7 +342,7 @@ void func_801D8DC0(void)
     }
 }
 
-void func_801D8E84(void)
+void sup_weapon(void)
 {
     switch (D_801DC208.routine_2)
     {
@@ -359,10 +359,10 @@ void func_801D8E84(void)
             }
             break;
         case 2:
-            func_801D8F68();
+            sup_weapon_equip();
             break;
         case 3:
-            func_801DAB58();
+            sup_weapon_upgrade();
             break;
         case 4:
             *(uint32 *)&D_801DC208.routine_0 = 0x203;
@@ -370,7 +370,7 @@ void func_801D8E84(void)
     }
 }
 
-void func_801D8F68(void)
+void sup_weapon_equip(void)
 {
     SUP_OBJ *op;
 
@@ -396,7 +396,7 @@ void func_801D8F68(void)
             {
                 D_801DC208.routine_3++;
             }
-            func_801D8B68();
+            sup_cam_move();
             op->rot.vy += 0x24;
             break;
         case 2:
@@ -411,7 +411,7 @@ void func_801D8F68(void)
             D_801DC208.rot_88.vz   = 0;
             D_801DC208.rot_88.vy   = 0;
             D_801DC208.rot_88.vx   = 0;
-            func_801D9388();
+            sup_weapon_list_open();
             D_801DC208.value_0a = 0x10;
             D_801DC208.routine_3++;
             break;
@@ -426,7 +426,7 @@ void func_801D8F68(void)
                 D_801DC208.anim_94  = 8;
                 D_801DC208.value_90 = 0;
             }
-            func_801D9504();
+            sup_weapon_equip_draw();
             break;
         case 4:
             if (Cd_read_sync2() == 0)
@@ -435,7 +435,7 @@ void func_801D8F68(void)
                 {
                     case 0:
                     default:
-                        func_801D952C();
+                        sup_weapon_equip_select();
                         break;
                     case 1:
                         D_801DC208.routine_3 = 6;
@@ -445,10 +445,10 @@ void func_801D8F68(void)
                         break;
                 }
             }
-            func_801D9504();
+            sup_weapon_equip_draw();
             break;
         case 6:
-            func_801D9504();
+            sup_weapon_equip_draw();
             if (Moji_flag < 0)
             {
                 break;
@@ -476,7 +476,7 @@ void func_801D8F68(void)
             {
                 D_801DC208.routine_3++;
             }
-            func_801D8B68();
+            sup_cam_move();
             op->rot.vy -= 0x24;
             break;
         case 9:
@@ -488,7 +488,7 @@ void func_801D8F68(void)
 // Three groups of 13 sprites. The middle group's flag test reads D_801DC0C8[i - 13]; the
 // separate arms for the other two groups (merged later by cross-jumping) keep the loop large
 // enough that loop.c doesn't strength-reduce that read into its own pointer.
-void func_801D9388(void)
+void sup_weapon_list_open(void)
 {
     SUP_SPR *sp;
     SUP_SPR *tbl;
@@ -537,16 +537,16 @@ void func_801D9388(void)
     D_801DC208.value_92 = 0;
 }
 
-void func_801D9504(void)
+void sup_weapon_equip_draw(void)
 {
-    func_801D9C74();
+    sup_weapon_list_draw();
 }
 
-void func_801D9524(void)
+void sup_nop(void)
 {
 }
 
-void func_801D952C(void)
+void sup_weapon_equip_select(void)
 {
     if (D_801DC208.value_0a != 0)
     {
@@ -764,7 +764,7 @@ void func_801D99CC(void)
 // Notes for the match: the 0x60U/0x68U row offsets and the (sint16) on the model height stop
 // GCC re-associating the constants; the level table is [kind][8] because a flat byte array
 // indexed by `kind * 8 + n` across calls reserves stack temporaries retail does not have.
-void func_801D9C74(void)
+void sup_weapon_list_draw(void)
 {
     POLY_FT4 *p;
     SUP_SPR *sp;
@@ -1070,7 +1070,7 @@ void func_801DA7DC(sint32 w, sint32 y, sint32 v)
     }
 }
 
-void func_801DAB58(void)
+void sup_weapon_upgrade(void)
 {
     SUP_OBJ *op;
 
@@ -1096,7 +1096,7 @@ void func_801DAB58(void)
             {
                 D_801DC208.routine_3++;
             }
-            func_801D8B68();
+            sup_cam_move();
             op->rot.vy += 0x24;
             break;
         case 2:
@@ -1111,7 +1111,7 @@ void func_801DAB58(void)
             D_801DC208.rot_88.vz   = 0;
             D_801DC208.rot_88.vy   = 0;
             D_801DC208.rot_88.vx   = 0;
-            func_801D9388();
+            sup_weapon_list_open();
             D_801DC208.value_0a = 0x10;
             D_801DC208.routine_3++;
             break;
@@ -1128,12 +1128,12 @@ void func_801DAB58(void)
                 D_801DC208.anim_94  = 8;
                 D_801DC208.value_90 = 0;
             }
-            func_801D9504();
+            sup_weapon_equip_draw();
             break;
         case 4:
             MojiTaskExec(3, SUP_SCRIPT, 2);
             func_801D9794();
-            func_801DB1C0();
+            sup_weapon_upgrade_draw();
             switch (D_801DC208.value_90)
             {
                 case 0:
@@ -1154,7 +1154,7 @@ void func_801DAB58(void)
         case 5:
             func_801D99CC();
             D_801DC208.value_9c = 0;
-            func_801DB1C0();
+            sup_weapon_upgrade_draw();
             switch (D_801DC208.value_90)
             {
                 case 0:
@@ -1180,7 +1180,7 @@ void func_801DAB58(void)
             }
             break;
         case 7:
-            func_801DB1C0();
+            sup_weapon_upgrade_draw();
             if (!(Moji_flag & 0x8000000))
             {
                 if (Moji_flag & 0xFF)
@@ -1198,7 +1198,7 @@ void func_801DAB58(void)
         case 8:
             (*(Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]] + D_801DC208.value_96))++;
             Money_add(-D_801DC208.value_98, 0, 0);
-            func_801DB1C0();
+            sup_weapon_upgrade_draw();
             Player_weapon_refill();
             MojiTaskExec(0, SUP_SCRIPT, 0x87);
             Sound_call(0x89, 0, 0);
@@ -1206,7 +1206,7 @@ void func_801DAB58(void)
             break;
         case 6:
         case 9:
-            func_801DB1C0();
+            sup_weapon_upgrade_draw();
             if (!(Moji_flag & 0x8000000))
             {
                 MojiTaskExec(1, SUP_SCRIPT, 0x84);
@@ -1234,7 +1234,7 @@ void func_801DAB58(void)
             {
                 D_801DC208.routine_3++;
             }
-            func_801D8B68();
+            sup_cam_move();
             op->rot.vy -= 0x24;
             break;
         case 12:
@@ -1243,12 +1243,12 @@ void func_801DAB58(void)
     }
 }
 
-void func_801DB1C0(void)
+void sup_weapon_upgrade_draw(void)
 {
-    func_801D9C74();
+    sup_weapon_list_draw();
 }
 
-void func_801DB1E0(void)
+void sup_develop(void)
 {
     switch (D_801DC208.routine_2)
     {
@@ -1264,7 +1264,7 @@ void func_801DB1E0(void)
             }
             break;
         case 2:
-            func_801DB2AC();
+            sup_develop_run();
             break;
         case 3:
             *(uint32 *)&D_801DC208.routine_0 = 0x203;
@@ -1272,7 +1272,7 @@ void func_801DB1E0(void)
     }
 }
 
-void func_801DB2AC(void)
+void sup_develop_run(void)
 {
     switch (D_801DC208.routine_3)
     {
@@ -1294,7 +1294,7 @@ void func_801DB2AC(void)
             }
             break;
         case 3:
-            D_801DC208.found_a2 = func_801DB43C();
+            D_801DC208.found_a2 = sup_develop_check();
             Fade_start(1);
             D_801DC208.routine_3++;
             break;
@@ -1335,7 +1335,7 @@ void func_801DB2AC(void)
 // Clears every complete scenario-flag combination and sets its result flag. The one- and
 // two-flag cases jump into the three-flag case's clearing tail, which gives retail's branch
 // directions (plain nested ifs invert them).
-sint32 func_801DB43C(void)
+sint32 sup_develop_check(void)
 {
     SUP_KEY key;
     sint32 i;
@@ -1343,7 +1343,7 @@ sint32 func_801DB43C(void)
 
     found           = 0;
     i               = 0;
-    *(uint32 *)&key = *(uint32 *)&D_801DBE90[0].key;
+    *(uint32 *)&key = *(uint32 *)&sup_develop_tbl[0].key;
     while (key.b[0] != 0xFF)
     {
         if (key.b[2] == 0xFF)
@@ -1369,16 +1369,16 @@ sint32 func_801DB43C(void)
         clear_1:
             Sce_flag_off(key.b[0] | 0x500);
             found = 1;
-            Sce_flag_on(D_801DBE90[i].flag + 0x2F4);
+            Sce_flag_on(sup_develop_tbl[i].flag + 0x2F4);
         }
         i++;
-        *(uint32 *)&key = *(uint32 *)&D_801DBE90[i].key;
+        *(uint32 *)&key = *(uint32 *)&sup_develop_tbl[i].key;
     }
     Sound_call(found ? 0x8A : 0x8B, 0, 0);
     return found;
 }
 
-void func_801DB5B8(void)
+void sup_move(void)
 {
     switch (D_801DC208.routine_2)
     {
@@ -1452,7 +1452,7 @@ void func_801DB5B8(void)
             }
             Game_work.stage_79 = Game_work.area_50.b.stage;
             Game_work.room_7a  = Game_work.area_50.b.room;
-            func_801DB800();
+            sup_move_load();
             break;
         case 3:
             *(uint32 *)&D_801DC208.routine_0 = 0x203;
@@ -1460,7 +1460,7 @@ void func_801DB5B8(void)
     }
 }
 
-void func_801DB800(void)
+void sup_move_load(void)
 {
     switch (D_801DC208.routine_3)
     {
@@ -1479,13 +1479,13 @@ void func_801DB800(void)
             Sound_bgm_change_check();
             Sce_stage_load();
             Sce_room_load();
-            func_801DBC5C(D_801DC138[Game_work.area_50.b.stage]);
+            sup_pl_pos_set(D_801DC138[Game_work.area_50.b.stage]);
             D_801DC208.value_08 = -1;
             break;
     }
 }
 
-void func_801DB8F8(void)
+void sup_save(void)
 {
     switch (D_801DC208.routine_1)
     {
@@ -1525,7 +1525,7 @@ void func_801DB8F8(void)
             }
             break;
         case 4:
-            func_801DBBE0();
+            sup_save_card();
             break;
         case 9:
             D_801DC208.vec_28   = D_801DC208.vec_0c;
@@ -1547,16 +1547,16 @@ void func_801DB8F8(void)
             {
                 D_801DC208.routine_1++;
             }
-            func_801D8B68();
+            sup_cam_move();
             break;
         case 11:
             *(uint32 *)&D_801DC208.routine_0 = 1;
             break;
     }
-    func_801D8490();
+    sup_draw();
 }
 
-void func_801DBBE0(void)
+void sup_save_card(void)
 {
     switch (D_801DC208.routine_2)
     {
@@ -1571,7 +1571,7 @@ void func_801DBBE0(void)
     }
 }
 
-void func_801DBC5C(sint32 i)
+void sup_pl_pos_set(sint32 i)
 {
     if (Game_work.area_50.h == 0xB13)
     {
@@ -1581,14 +1581,14 @@ void func_801DBC5C(sint32 i)
     {
         i = 9;
     }
-    Player_work.pos.vx = Player_work.old_pos.vx = D_801DC0E8[i].vx;
+    Player_work.pos.vx = Player_work.old_pos.vx = sup_pl_pos_tbl[i].vx;
     Player_work.fpos.vx = Player_work.old_fpos.vx = Player_work.pos.vx << 16;
-    Player_work.pos.vy = Player_work.old_pos.vy = D_801DC0E8[i].vy;
+    Player_work.pos.vy = Player_work.old_pos.vy = sup_pl_pos_tbl[i].vy;
     Player_work.fpos.vy = Player_work.old_fpos.vy = Player_work.pos.vy << 16;
-    Player_work.pos.vz = Player_work.old_pos.vz = D_801DC0E8[i].vz;
+    Player_work.pos.vz = Player_work.old_pos.vz = sup_pl_pos_tbl[i].vz;
     Player_work.fpos.vz = Player_work.old_fpos.vz = Player_work.pos.vz << 16;
     Player_work.rot.vx = Player_work.old_rot.vx = 0;
-    Player_work.rot.vy = Player_work.old_rot.vy = D_801DC0E8[i].pad;
+    Player_work.rot.vy = Player_work.old_rot.vy = sup_pl_pos_tbl[i].pad;
     Player_work.rot.vz = Player_work.old_rot.vz = 0;
     Player_work.value_74 = Player_work.value_75 = 0;
     Player_work.value_76 = Player_work.value_77 = 0;
@@ -1612,7 +1612,7 @@ void func_801DBD78(void)
             D_801DC208.routine_1++;
             break;
         case 3:
-            func_801DBC5C(8);
+            sup_pl_pos_set(8);
             Player_work.value_170 = Player_work.value_172 = 0xB;
             Player_work.value_171 = Player_work.value_173 = 1;
             Player_work.value_44e                         = 1;
@@ -1622,5 +1622,5 @@ void func_801DBD78(void)
             *(uint32 *)&D_801DC208.routine_0 = 2;
             break;
     }
-    func_801D8490();
+    sup_draw();
 }
