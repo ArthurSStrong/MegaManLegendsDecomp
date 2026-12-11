@@ -1893,8 +1893,8 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
         STAGE_PL.value_440         = 0;
         STAGE_PL.value_448         = 0x81;
         STAGE_PL.flags_bd |= 0x10;
-        func_80118B44(0);
-        func_80118B7C(0);
+        st17_face_mouth_set_18b44(0);
+        st17_face_eyes_set_18b7c(0);
         obj_24                     = wp->child_24;
         obj_24->position.x         = -0x1000;
         obj_24->position.y         = -0x1400;
@@ -1911,8 +1911,8 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
     }
     else if (wp->frame_10 == 30)
     {
-        func_80118B44(2);
-        func_80118B7C(2);
+        st17_face_mouth_set_18b44(2);
+        st17_face_eyes_set_18b7c(2);
     }
     func_801189F0(wp);
     func_80118BB4((ST17_PL_FACE *)&Player_work);
@@ -1924,17 +1924,17 @@ void st17_event_35_script_1_step_2(STAGE_ROOM *wp)
     {
         case 25:
             Player_work.value_448 = 0x82;
-            func_80118B7C(3);
+            st17_face_eyes_set_18b7c(3);
             break;
         case 35:
-            func_80118B44(2);
-            func_80118B7C(1);
+            st17_face_mouth_set_18b44(2);
+            st17_face_eyes_set_18b7c(1);
             break;
         case 45:
-            func_80118B7C(3);
+            st17_face_eyes_set_18b7c(3);
             break;
         case 65:
-            func_80118B7C(1);
+            st17_face_eyes_set_18b7c(1);
             break;
     }
     func_801189F0(wp);
@@ -2127,13 +2127,13 @@ void func_801189F0(STAGE_ROOM *wp)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void func_80118B44(sint32 index)
+void st17_face_mouth_set_18b44(sint32 index)
 {
     D_80122B78.shape_8 = D_80122B78.prev_9 = D_80122B78.index_A = 0;
     D_80122B78.mouth_0                                          = D_80121FBC[index];
 }
 
-void func_80118B7C(sint32 index)
+void st17_face_eyes_set_18b7c(sint32 index)
 {
     D_80122B78.shape_B = D_80122B78.prev_C = D_80122B78.index_D = 0;
     D_80122B78.eyes_4                                           = D_80121FCC[index];

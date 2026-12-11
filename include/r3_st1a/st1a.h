@@ -862,8 +862,8 @@ extern STAGE_PART_FUNC st1a_w50_3b_main_tbl[];
 void st1a_spark_thrower_chase_reset(ST1A_OBJ *wp);
 
 void func_80106F38(sint32 index);
-void func_80106FBC(sint32 index);
-void func_80106FF4(sint32 index);
+void st1a_face_mouth_set_6fbc(sint32 index);
+void st1a_face_eyes_set_6ff4(sint32 index);
 
 extern ST1A_SCENE_FUNC *st1a_w5a4_05_07_variant_tbl[];
 

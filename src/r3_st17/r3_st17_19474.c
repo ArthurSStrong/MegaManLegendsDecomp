@@ -164,13 +164,13 @@ void func_80119838(void *camera, uint8 mode)
     D_800C356A = STAGE_PL_S16(0x442);
 }
 
-void func_801198BC(sint32 index)
+void st17_face_mouth_set_198bc(sint32 index)
 {
     D_80122B88.shape_0 = D_80122B88.prev_1 = D_80122B88.index_2 = 0;
     D_80122B88.mouth_8                                          = D_801226AC[index];
 }
 
-void func_801198F4(sint32 index)
+void st17_face_eyes_set_198f4(sint32 index)
 {
     D_80122B88.shape_3 = D_80122B88.prev_4 = D_80122B88.index_5 = 0;
     D_80122B88.eyes_C                                           = D_801226D0[index];
@@ -406,8 +406,8 @@ void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
             STAGE_PL.flags_bd |= 0x10;
             STAGE_PL.value_C0    = wp->child_28;
             STAGE_PL_BYTE(0x170) = 0;
-            func_801198BC(0);
-            func_801198F4(0);
+            st17_face_mouth_set_198bc(0);
+            st17_face_eyes_set_198f4(0);
             fx = Open_EFFECT_WORK();
             if (fx != NULL)
             {
@@ -448,19 +448,19 @@ void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
             wp->child_2C->routine_0++;
             break;
         case 10:
-            func_801198BC(3);
+            st17_face_mouth_set_198bc(3);
             break;
         case 30:
             wp->child_2C->routine_0++;
             break;
         case 160:
             STAGE_PL_BYTE(0x448) = 0x83;
-            func_801198BC(1);
-            func_801198F4(1);
+            st17_face_mouth_set_198bc(1);
+            st17_face_eyes_set_198f4(1);
             break;
         case 210:
-            func_801198BC(2);
-            func_801198F4(2);
+            st17_face_mouth_set_198bc(2);
+            st17_face_eyes_set_198f4(2);
             break;
     }
     func_8011992C();

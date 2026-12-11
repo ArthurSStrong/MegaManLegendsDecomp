@@ -910,13 +910,13 @@ void func_801022DC(void *wp, sint32 arg)
     }
 }
 
-void func_80102438(sint32 index)
+void st1a_face_mouth_set_2438(sint32 index)
 {
     D_80139700.shape_0 = D_80139700.prev_1 = D_80139700.index_2 = 0;
     D_80139700.mouth_8                                          = D_8012F74C[index];
 }
 
-void func_80102470(sint32 index)
+void st1a_face_eyes_set_2470(sint32 index)
 {
     D_80139700.shape_3 = D_80139700.prev_4 = D_80139700.index_5 = 0;
     D_80139700.eyes_C                                           = D_8012F794[index];
@@ -1141,11 +1141,11 @@ void st1a_event_44_script_step_3(STAGE_ROOM *wp)
             pl->fixed_428.x = pl->pos_438.x << 16;
             pl->fixed_428.y = pl->pos_438.y << 16;
             pl->fixed_428.z = pl->pos_438.z << 16;
-            func_80102470(0);
-            func_80102438(0);
+            st1a_face_eyes_set_2470(0);
+            st1a_face_mouth_set_2438(0);
             break;
         case 0x50:
-            func_80102438(3);
+            st1a_face_mouth_set_2438(3);
             STAGE_PL.value_448 = 0x85;
             break;
     }
@@ -1158,14 +1158,14 @@ void st1a_event_44_script_step_4(STAGE_ROOM *wp)
     {
         case 0:
             wp->child_24->routine_1 = 0;
-            func_80102470(1);
-            func_80102438(1);
+            st1a_face_eyes_set_2470(1);
+            st1a_face_mouth_set_2438(1);
             break;
         case 0x3C:
             wp->child_24->routine_1++;
             break;
         case 0x64:
-            func_80102438(4);
+            st1a_face_mouth_set_2438(4);
             break;
     }
     func_801024A8();
@@ -1390,19 +1390,19 @@ void st1a_event_44_script_step_15(STAGE_ROOM *wp)
     {
         case 0:
             pl->flags_0 |= 2;
-            func_80102470(2);
-            func_80102438(2);
+            st1a_face_eyes_set_2470(2);
+            st1a_face_mouth_set_2438(2);
             wp->child_24->routine_1 = 0;
             break;
         case 0x78:
-            func_80102438(5);
+            st1a_face_mouth_set_2438(5);
             break;
         case 0xF0:
-            func_80102470(3);
+            st1a_face_eyes_set_2470(3);
             break;
         case 0x127:
-            func_80102438(5);
-            func_80102470(2);
+            st1a_face_mouth_set_2438(5);
+            st1a_face_eyes_set_2470(2);
             break;
     }
     func_801024A8();
@@ -1605,13 +1605,13 @@ void st1a_event_44_run(STAGE_ROOM *wp)
     st1a_event_44_tbl[wp->routine_4](wp);
 }
 
-void func_801039DC(sint32 index)
+void st1a_face_mouth_set_39dc(sint32 index)
 {
     D_80139714.shape_0 = D_80139714.prev_1 = D_80139714.index_2 = 0;
     D_80139714.mouth_8                                          = D_8012FF0C[index];
 }
 
-void func_80103A14(sint32 index)
+void st1a_face_eyes_set_3a14(sint32 index)
 {
     D_80139714.shape_3 = D_80139714.prev_4 = D_80139714.index_5 = 0;
     D_80139714.eyes_C                                           = D_8012FF50[index];
@@ -1789,8 +1789,8 @@ void st1a_event_45_script_1_step_1(ST1A_ROOM_FX *wp)
             STAGE_PL.value_74    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            func_80103A14(0);
-            func_801039DC(0);
+            st1a_face_eyes_set_3a14(0);
+            st1a_face_mouth_set_39dc(0);
             pos.x     = 0x96;
             pos.y     = -0xC1;
             pos.z     = 0x5DC;
@@ -1812,7 +1812,7 @@ void st1a_event_45_script_1_step_1(ST1A_ROOM_FX *wp)
         case 2:
             if (Fade_busy == 0)
             {
-                func_801039DC(4);
+                st1a_face_mouth_set_39dc(4);
                 wp->routine_5++;
                 D_80139710 &= ~0x80;
                 wp->routine_6++;
@@ -1855,11 +1855,11 @@ void st1a_event_45_script_1_step_2(STAGE_ROOM *wp)
             pl            = &Player_work;
             wp->routine_6 = 0;
             pl->flags_0 |= 1;
-            func_80103A14(4);
-            func_801039DC(1);
+            st1a_face_eyes_set_3a14(4);
+            st1a_face_mouth_set_39dc(1);
             break;
         case 15:
-            func_80103A14(1);
+            st1a_face_eyes_set_3a14(1);
             break;
     }
     func_80103A4C();
@@ -1936,8 +1936,8 @@ void st1a_event_45_script_1_step_6(STAGE_ROOM *wp)
             STAGE_PL.value_74    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            func_80103A14(2);
-            func_801039DC(2);
+            st1a_face_eyes_set_3a14(2);
+            st1a_face_mouth_set_39dc(2);
             wp->routine_6++;
             break;
         case 1:
@@ -1956,7 +1956,7 @@ void st1a_event_45_script_1_step_6(STAGE_ROOM *wp)
         case 2:
             if (wp->frame_10 == 0x28)
             {
-                func_801039DC(5);
+                st1a_face_mouth_set_39dc(5);
             }
             break;
     }
@@ -2099,11 +2099,11 @@ void st1a_event_45_script_1_step_11(STAGE_ROOM *wp)
             STAGE_PL.value_74    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            func_80103A14(3);
-            func_801039DC(3);
+            st1a_face_eyes_set_3a14(3);
+            st1a_face_mouth_set_39dc(3);
             break;
         case 0x3C:
-            func_801039DC(6);
+            st1a_face_mouth_set_39dc(6);
             break;
     }
     func_80103A4C();
@@ -2393,8 +2393,8 @@ void st1a_event_46_step_0(STAGE_ROOM *wp)
                 pl->value_448   = 0x30;
                 pl->value_170   = 0;
                 pl->flags_bd |= 0x10;
-                func_80106FBC(0);
-                func_80106FF4(0);
+                st1a_face_mouth_set_6fbc(0);
+                st1a_face_eyes_set_6ff4(0);
                 Sce_camera_script_exec();
                 Sce_script_update();
                 wp->routine_5++;
@@ -2502,7 +2502,7 @@ void st1a_event_46_script_step_0(STAGE_ROOM *wp)
         case 1:
             if (wp->frame_10 == 0x5A)
             {
-                func_80106FBC(0xD);
+                st1a_face_mouth_set_6fbc(0xD);
             }
             if (wp->frame_10 >= 0x78)
             {
@@ -2622,8 +2622,8 @@ void st1a_event_46_script_step_8(STAGE_ROOM *wp)
             STAGE_PL.value_442   = 0x800;
             STAGE_PL.value_444   = 0;
             STAGE_PL.flags_bd |= 0x10;
-            func_80106FBC(0);
-            func_80106FF4(1);
+            st1a_face_mouth_set_6fbc(0);
+            st1a_face_eyes_set_6ff4(1);
             obj                     = wp->child_24;
             obj->position.y         = 8;
             obj->position.z         = 0x740;
@@ -2637,18 +2637,18 @@ void st1a_event_46_script_step_8(STAGE_ROOM *wp)
             break;
         case 10:
             STAGE_PL.value_448 = 0x80;
-            func_80106FBC(1);
-            func_80106FF4(0xB);
+            st1a_face_mouth_set_6fbc(1);
+            st1a_face_eyes_set_6ff4(0xB);
             break;
         case 25:
-            func_80106FF4(1);
+            st1a_face_eyes_set_6ff4(1);
             break;
         case 30:
             STAGE_PL.value_448 = 0x81;
-            func_80106FF4(0xB);
+            st1a_face_eyes_set_6ff4(0xB);
             break;
         case 60:
-            func_80106FF4(1);
+            st1a_face_eyes_set_6ff4(1);
             break;
     }
 }
@@ -2684,32 +2684,32 @@ void st1a_event_46_script_step_12(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            func_80106FBC(0);
-            func_80106FF4(0);
+            st1a_face_mouth_set_6fbc(0);
+            st1a_face_eyes_set_6ff4(0);
             STAGE_PL.value_448 = 0x82;
             break;
         case 0x32:
             STAGE_PL.value_448 = 0x83;
-            func_80106FBC(0xE);
-            func_80106FF4(0xC);
+            st1a_face_mouth_set_6fbc(0xE);
+            st1a_face_eyes_set_6ff4(0xC);
             break;
         case 0xBE:
         case 0x15E:
-            func_80106FBC(0xF);
+            st1a_face_mouth_set_6fbc(0xF);
             break;
         case 0x1F4:
             STAGE_PL.value_448 = 0x84;
-            func_80106FBC(3);
-            func_80106FF4(0xD);
+            st1a_face_mouth_set_6fbc(3);
+            st1a_face_eyes_set_6ff4(0xD);
             break;
         case 0x1FE:
-            func_80106FF4(3);
+            st1a_face_eyes_set_6ff4(3);
             break;
         case 0x208:
-            func_80106FF4(0xD);
+            st1a_face_eyes_set_6ff4(0xD);
             break;
         case 0x21E:
-            func_80106FF4(3);
+            st1a_face_eyes_set_6ff4(3);
             break;
     }
 }
@@ -2720,13 +2720,13 @@ void st1a_event_46_script_step_13(STAGE_ROOM *wp)
     {
         case 0x32:
             Player_work.value_448 = 0x85;
-            func_80106FBC(0x16);
-            func_80106FF4(0xE);
+            st1a_face_mouth_set_6fbc(0x16);
+            st1a_face_eyes_set_6ff4(0xE);
             break;
         case 0x78:
             Player_work.value_448 = 0x86;
-            func_80106FBC(0x17);
-            func_80106FF4(0x14);
+            st1a_face_mouth_set_6fbc(0x17);
+            st1a_face_eyes_set_6ff4(0x14);
             break;
     }
 }
@@ -2906,20 +2906,20 @@ void st1a_event_46_script_step_21(STAGE_ROOM *wp)
             STAGE_PL.value_444   = 0;
             pl->flags_0 |= 2;
             STAGE_PL.flags_bd |= 0x10;
-            func_80106FBC(4);
-            func_80106FF4(4);
+            st1a_face_mouth_set_6fbc(4);
+            st1a_face_eyes_set_6ff4(4);
             STAGE_PL.value_448 = 0x87;
             Sce_slot_open(&st1a_event_46_slots_4);
             func_80106F38(0xF);
             break;
         case 0x2D:
-            func_80106FF4(0xF);
+            st1a_face_eyes_set_6ff4(0xF);
             break;
         case 0x37:
-            func_80106FF4(4);
+            st1a_face_eyes_set_6ff4(4);
             break;
         case 0x78:
-            func_80106FBC(0x10);
+            st1a_face_mouth_set_6fbc(0x10);
             break;
     }
 }
@@ -2929,20 +2929,20 @@ void st1a_event_46_script_step_22(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            func_80106FBC(4);
-            func_80106FF4(4);
+            st1a_face_mouth_set_6fbc(4);
+            st1a_face_eyes_set_6ff4(4);
             break;
         case 0x1E:
-            func_80106FBC(0x10);
+            st1a_face_mouth_set_6fbc(0x10);
             break;
         case 0x2D:
-            func_80106FF4(0xF);
+            st1a_face_eyes_set_6ff4(0xF);
             break;
         case 0x46:
             STAGE_PL.value_448 = 0x88;
             break;
         case 0x5F:
-            func_80106FF4(4);
+            st1a_face_eyes_set_6ff4(4);
             break;
     }
 }
@@ -2967,18 +2967,18 @@ void st1a_event_46_script_step_24(STAGE_ROOM *wp)
     {
         case 0:
             pl->flags_0 |= 2;
-            func_80106FBC(4);
-            func_80106FF4(4);
+            st1a_face_mouth_set_6fbc(4);
+            st1a_face_eyes_set_6ff4(4);
             break;
         case 0x78:
         case 0x136:
         case 0x1EA:
-            func_80106FBC(0x10);
+            st1a_face_mouth_set_6fbc(0x10);
             break;
         case 0x262:
             Player_work.value_448 = 0x89;
-            func_80106FBC(0x11);
-            func_80106FF4(0x10);
+            st1a_face_mouth_set_6fbc(0x11);
+            st1a_face_eyes_set_6ff4(0x10);
             break;
     }
 }
@@ -2988,16 +2988,16 @@ void st1a_event_46_script_step_25(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            func_80106FBC(5);
-            func_80106FF4(5);
+            st1a_face_mouth_set_6fbc(5);
+            st1a_face_eyes_set_6ff4(5);
             break;
         case 15:
             STAGE_PL.value_448 = 0x8A;
-            func_80106FBC(0x12);
+            st1a_face_mouth_set_6fbc(0x12);
             break;
         case 20:
-            func_80106FBC(0xC);
-            func_80106FF4(6);
+            st1a_face_mouth_set_6fbc(0xC);
+            st1a_face_eyes_set_6ff4(6);
             break;
     }
 }
@@ -3045,8 +3045,8 @@ void st1a_event_46_script_step_28(STAGE_ROOM *wp)
             STAGE_PL.value_444   = 0;
             pl->flags_0 |= 2;
             STAGE_PL.flags_bd |= 0x10;
-            func_80106FBC(6);
-            func_80106FF4(7);
+            st1a_face_mouth_set_6fbc(6);
+            st1a_face_eyes_set_6ff4(7);
             STAGE_PL.value_448      = 0x80;
             obj                     = wp->child_24;
             obj->position.x         = 0x80;
@@ -3063,35 +3063,35 @@ void st1a_event_46_script_step_28(STAGE_ROOM *wp)
             break;
         case 0x46:
         case 0xB4:
-            func_80106FBC(0x13);
+            st1a_face_mouth_set_6fbc(0x13);
             break;
         case 0xFA:
             STAGE_PL.value_448 = 0x8B;
             break;
         case 0xFE:
-            func_80106FBC(7);
+            st1a_face_mouth_set_6fbc(7);
             break;
         case 0x104:
-            func_80106FBC(8);
+            st1a_face_mouth_set_6fbc(8);
             break;
         case 0x124:
-            func_80106FF4(0x11);
+            st1a_face_eyes_set_6ff4(0x11);
             break;
         case 0x13B:
-            func_80106FF4(7);
+            st1a_face_eyes_set_6ff4(7);
             break;
         case 0x14A:
-            func_80106FBC(0x14);
-            func_80106FF4(0x11);
+            st1a_face_mouth_set_6fbc(0x14);
+            st1a_face_eyes_set_6ff4(0x11);
             break;
         case 0x159:
-            func_80106FF4(7);
+            st1a_face_eyes_set_6ff4(7);
             break;
         case 0x168:
-            func_80106FF4(0x11);
+            st1a_face_eyes_set_6ff4(0x11);
             break;
         case 0x186:
-            func_80106FF4(7);
+            st1a_face_eyes_set_6ff4(7);
             break;
     }
 }
@@ -3124,22 +3124,22 @@ void st1a_event_46_script_step_30(STAGE_ROOM *wp)
             wp->child_28 = NULL;
             wp->child_2C = NULL;
             pl->flags_0 |= 2;
-            func_80106FBC(6);
-            func_80106FF4(8);
+            st1a_face_mouth_set_6fbc(6);
+            st1a_face_eyes_set_6ff4(8);
             STAGE_PL.value_448 = 0x80;
             wp->child_24->flags_0 |= 2;
             func_80106F38(2);
             break;
         case 0x2D:
         case 0x4B:
-            func_80106FF4(0x11);
+            st1a_face_eyes_set_6ff4(0x11);
             break;
         case 0x3C:
         case 0x5F:
-            func_80106FF4(8);
+            st1a_face_eyes_set_6ff4(8);
             break;
         case 0x69:
-            func_80106FBC(0x13);
+            st1a_face_mouth_set_6fbc(0x13);
             break;
     }
 }
@@ -3149,8 +3149,8 @@ void st1a_event_46_script_step_31(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 1:
-            func_80106FBC(9);
-            func_80106FF4(9);
+            st1a_face_mouth_set_6fbc(9);
+            st1a_face_eyes_set_6ff4(9);
             STAGE_PL.value_448 = 0x80;
             break;
         case 0x14:
@@ -3208,28 +3208,28 @@ void st1a_event_46_script_step_33(STAGE_ROOM *wp)
             STAGE_PL.value_448 = 0x8D;
             break;
         case 0x14:
-            func_80106FBC(0x14);
-            func_80106FF4(0x12);
+            st1a_face_mouth_set_6fbc(0x14);
+            st1a_face_eyes_set_6ff4(0x12);
             break;
         case 0x1E:
-            func_80106FBC(0xA);
-            func_80106FF4(0xA);
+            st1a_face_mouth_set_6fbc(0xA);
+            st1a_face_eyes_set_6ff4(0xA);
             break;
         case 0x3E:
             STAGE_PL.value_448 = 0x8E;
             break;
         case 0x50:
-            func_80106FBC(0x15);
+            st1a_face_mouth_set_6fbc(0x15);
             break;
         case 0x8C:
-            func_80106FBC(0x15);
-            func_80106FF4(0x13);
+            st1a_face_mouth_set_6fbc(0x15);
+            st1a_face_eyes_set_6ff4(0x13);
             break;
         case 0x98:
-            func_80106FF4(0xA);
+            st1a_face_eyes_set_6ff4(0xA);
             break;
         case 0xA4:
-            func_80106FBC(0xB);
+            st1a_face_mouth_set_6fbc(0xB);
             STAGE_PL.value_448 = 0x8F;
             break;
         case 0xA9:
@@ -3292,13 +3292,13 @@ void func_80106F38(sint32 index)
     D_800C356A = STAGE_PL.value_442;
 }
 
-void func_80106FBC(sint32 index)
+void st1a_face_mouth_set_6fbc(sint32 index)
 {
     D_80139724.shape_8 = D_80139724.prev_9 = D_80139724.index_A = 0;
     D_80139724.mouth_0                                          = D_801314EC[index];
 }
 
-void func_80106FF4(sint32 index)
+void st1a_face_eyes_set_6ff4(sint32 index)
 {
     D_80139724.shape_B = D_80139724.prev_C = D_80139724.index_D = 0;
     D_80139724.eyes_4                                           = D_8013154C[index];

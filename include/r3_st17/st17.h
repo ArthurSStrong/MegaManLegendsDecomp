@@ -653,8 +653,8 @@ extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0
 void st17_w5a4_0f_00_damage(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);
 void func_801189F0(STAGE_ROOM *wp);
-void func_80118B44(sint32 index);
-void func_80118B7C(sint32 index);
+void st17_face_mouth_set_18b44(sint32 index);
+void st17_face_eyes_set_18b7c(sint32 index);
 void func_80118BB4(ST17_PL_FACE *pl);
 void func_80117AA4(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);

@@ -575,3 +575,7 @@ st17_script_nop_19770 = 0x80119770; // type:func
 st17_script_nop_19bd4 = 0x80119BD4; // type:func
 st17_script_nop_1a2f4 = 0x8011A2F4; // type:func
 st17_nop = 0x80114D30; // type:func
+st17_face_mouth_set_18b44 = 0x80118B44; // type:func
+st17_face_eyes_set_18b7c = 0x80118B7C; // type:func
+st17_face_mouth_set_198bc = 0x801198BC; // type:func
+st17_face_eyes_set_198f4 = 0x801198F4; // type:func
