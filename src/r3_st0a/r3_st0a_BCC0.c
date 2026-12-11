@@ -1132,7 +1132,7 @@ void st0a_w5a4_01_01_action_8(ST0A_EM *wp)
     ext->value_F6 = (ext->value_F6 + 1) & 0xF;
 }
 
-void func_8010E584(STAGE_OBJ *wp)
+void st0a_w5a4_01_01_action_9(STAGE_OBJ *wp)
 {
     wp->anim_AC = 0xA;
 }

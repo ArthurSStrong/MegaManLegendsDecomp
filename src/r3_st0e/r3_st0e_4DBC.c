@@ -513,12 +513,12 @@ void st0e_pickup_float(ST0E_PROP *wp)
     }
 }
 
-void func_80105D6C(uint8 *arg0)
+void st0e_pickup_action_1(uint8 *arg0)
 {
     *arg0 &= 0xFD;
 }
 
-void func_80105D80(uint8 *arg0)
+void st0e_pickup_action_5(uint8 *arg0)
 {
     *arg0 |= 2;
 }

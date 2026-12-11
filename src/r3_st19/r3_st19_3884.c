@@ -1991,7 +1991,7 @@ void st19_em63_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-void func_80108038(STAGE_OBJ *wp)
+void st19_em63_action_0(STAGE_OBJ *wp)
 {
     wp->routine_0 = 1;
 }

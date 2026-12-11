@@ -1,7 +1,7 @@
 #include "common.h"
 #include "st0e.h"
 
-void func_801085B4(STAGE_OBJ *wp)
+void st0e_shl1c_variant_8(STAGE_OBJ *wp)
 {
     st0e_shl1c_variant_3(wp);
 }

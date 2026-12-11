@@ -147,7 +147,7 @@ typedef struct
     uint8 reserved20[4];    // 20
 } ST04_EV;
 
-extern STAGE_FUNC D_8010C974[];
+extern STAGE_FUNC st04_em00_01_tbl[];
 extern STAGE_FUNC st04_talker_tbl[];
 extern STAGE_FUNC st04_eve15_tbl[];
 extern STAGE_FUNC st04_eve16_tbl[];
@@ -158,8 +158,8 @@ extern STAGE_SLOT_FUNC st04_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st04_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st04_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC st04_event_09_tbl[];
-void func_80104B6C(STAGE_WORK *wp);
-void func_80104E08(STAGE_FX *wp);
+void st04_em00_01_move(STAGE_WORK *wp);
+void st04_em00_01_close(STAGE_FX *wp);
 void st04_talker_move(STAGE_WORK *wp);
 void st04_talker_close(STAGE_FX *wp);
 void st04_em13_02_close(STAGE_FX *wp);
@@ -425,8 +425,8 @@ extern uint8 D_8010AD54[][8]; // by D_8010AD9C[room]
 
 void func_8010207C(sint8 index);
 
-extern ST04_ACTOR_FUNC D_8010C980[];
-void func_80104CB8(ST04_ACTOR *wp);
+extern ST04_ACTOR_FUNC st04_em00_01_action_tbl[];
+void st04_em00_01_main(ST04_ACTOR *wp);
 
 // A 0x3C0-byte enemy slot of this stage set up by st04_em13_02_init (its own block at +0x348).
 typedef struct

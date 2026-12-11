@@ -150,12 +150,12 @@ void st05_pickup_float(ST05_PROP_B *wp)
     }
 }
 
-void func_80122E60(uint8 *arg0)
+void st05_pickup_action_1(uint8 *arg0)
 {
     *arg0 &= 0xFD;
 }
 
-void func_80122E74(uint8 *arg0)
+void st05_pickup_action_5(uint8 *arg0)
 {
     *arg0 |= 2;
 }

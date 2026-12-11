@@ -143,7 +143,7 @@ void st05_shl1f_kind_0(STAGE_OBJ *wp)
     st05_shl1f_kind_0_tbl[wp->routine_0](wp);
 }
 
-void func_801253EC(STAGE_OBJ *wp)
+void st05_shl1f_kind_1_0(STAGE_OBJ *wp)
 {
     wp->routine_0++;
 }
@@ -375,7 +375,7 @@ void func_80125C8C(ST05_OBJ *wp)
     wp->value_BC = 0;
 }
 
-void func_80125D5C(STAGE_OBJ *wp)
+void st05_shl22_action_0(STAGE_OBJ *wp)
 {
     wp->routine_1 = 1;
 }
@@ -938,7 +938,7 @@ void st05_shl02_hit_effect_set(STAGE_SHOT *wp, sint32 arg)
     }
 }
 
-void func_80127154(STAGE_OBJ *wp)
+void st05_eve_kind_0(STAGE_OBJ *wp)
 {
     D_80132408[wp->routine_0](wp);
 }

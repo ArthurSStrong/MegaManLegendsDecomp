@@ -955,3 +955,4 @@ st1a_obj_nop_27f14 = 0x80127F14; // type:func
 st1a_obj_nop_2a6c4 = 0x8012A6C4; // type:func
 st1a_obj_nop_2a6cc = 0x8012A6CC; // type:func
 st1a_obj_drop = 0x8011F1AC; // type:func
+st1a_w50_37_main_variant_2 = 0x80127EE8; // type:func

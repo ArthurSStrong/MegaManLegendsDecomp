@@ -78,7 +78,7 @@ void st00_em0a_02_pose_1_3(STAGE_OBJ *wp)
     Obj_pos_set(wp, 0x900, -0xFA, 0);
 }
 
-void func_80104764(STAGE_OBJ *wp)
+void st00_em0a_02_pose_1_4(STAGE_OBJ *wp)
 {
     Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
 }

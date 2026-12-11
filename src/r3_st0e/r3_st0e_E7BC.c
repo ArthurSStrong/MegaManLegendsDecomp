@@ -160,7 +160,7 @@ sint32 st0e_eve13_box_test_5(void)
     return 1;
 }
 
-sint32 func_8010ED60(void)
+sint32 st0e_eve13_box_test_0(void)
 {
     return 1;
 }

@@ -189,7 +189,7 @@ typedef struct
     uint8 b[8];
 } ST0E_UV8;
 
-// A model's part list record (8 bytes; +2 is saved by func_8010BFB4).
+// A model's part list record (8 bytes; +2 is saved by st0e_w50_08_variant_1_0).
 typedef struct
 {
     uint8 reserved0[2]; // 0
@@ -203,14 +203,14 @@ typedef struct
     ST0E_PART_REC *recs_24; // 24
 } ST0E_MODEL_PARTS;
 
-// A model as func_8010BFB4 reaches it.
+// A model as st0e_w50_08_variant_1_0 reaches it.
 typedef struct
 {
     uint8 reserved00[0x70];
     ST0E_MODEL_PARTS *parts_70; // 70
 } ST0E_MODEL;
 
-// A 0x50-byte slot of a panel whose face colors are kept per variant (func_8010BFB4).
+// A 0x50-byte slot of a panel whose face colors are kept per variant (st0e_w50_08_variant_1_0).
 typedef struct
 {
     uint8 flags_0;        // 00
@@ -674,7 +674,7 @@ extern STAGE_OBJ_FUNC st0e_shl1e_tbl[];
 extern STAGE_OBJ_FUNC st0e_spark_spinner_tbl[];
 extern STAGE_OBJ_FUNC st0e_w50_08_variant_tbl[];
 extern STAGE_OBJ_FUNC st0e_w50_08_variant_0_tbl[];
-extern STAGE_OBJ_FUNC D_801106C4[];
+extern STAGE_OBJ_FUNC st0e_w50_08_variant_1_tbl[];
 extern STAGE_OBJ_FUNC st0e_eve13_tbl[];
 extern STAGE_OBJ_FUNC st0e_eve13_action_tbl[];
 extern uint16 D_80110504;
@@ -709,7 +709,7 @@ extern ST0E_10C_FUNC st0e_shl1c_variant_tbl[];
 extern STAGE_SLOT_FUNC st0e_shl1c_variant_3_action_tbl[];
 extern uint16 D_80110514[];
 extern uint8 D_80110524[];
-extern uint32 D_80110698[]; // the panel model key (func_8010BFB4)
+extern uint32 D_80110698[]; // the panel model key (st0e_w50_08_variant_1_0)
 extern ST0E_LEVER_FUNC st0e_w50_08_variant_0_1_action_tbl[];
 extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];
 extern ST0E_SPARK_TEX st0e_drop_tex_tbl[];
@@ -718,8 +718,8 @@ extern ST0E_TEST_FUNC st0e_eve13_box_test_tbl[]; // whether each box may talk (s
 extern ST0E_BOX st0e_eve13_box_tbl[];
 extern sint32 st0e_eve13_box_flag_tbl[];
 extern uint8 st0e_eve13_msg_tbl[];
-extern ST0E_UV8 D_80110CF4[][16]; // face coordinates by variant (func_8010BFB4)
-extern ST0E_UV8 D_80110D74[][16]; // D_80110CF4[1]: by variant - 1 (func_8010C1C0)
+extern ST0E_UV8 D_80110CF4[][16]; // face coordinates by variant (st0e_w50_08_variant_1_0)
+extern ST0E_UV8 D_80110D74[][16]; // D_80110CF4[1]: by variant - 1 (st0e_w50_08_variant_1_1)
 extern ST0E_UV8 D_80110EF4[16];   // D_80110CF4[4]
 extern uint16 D_80110F42[][25];
 extern void *D_8015C008[];
@@ -738,14 +738,14 @@ void st0e_event_19_run(STAGE_ROOM *wp);
 void st0e_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void st0e_em3e_move(STAGE_OBJ *wp);
 void st0e_pickup_close(STAGE_OBJ *wp);
-void func_80105D6C(uint8 *arg0);
-void func_80105D80(uint8 *arg0);
+void st0e_pickup_action_1(uint8 *arg0);
+void st0e_pickup_action_5(uint8 *arg0);
 void st0e_pickup_collect(STAGE_OBJ *wp);
 void st0e_shl1b_close(STAGE_OBJ *wp);
 void st0e_shl1c_variant_3(STAGE_OBJ *wp);
 void st0e_shl1c_variant_3_close(STAGE_OBJ *wp);
 void st0e_shl1c_variant_4_close(STAGE_OBJ *wp);
-void func_801085B4(STAGE_OBJ *wp);
+void st0e_shl1c_variant_8(STAGE_OBJ *wp);
 void st0e_shl1e_move(STAGE_OBJ *wp);
 void st0e_shl1e_close(STAGE_OBJ *wp);
 void st0e_shl2a_close(STAGE_OBJ *wp);
@@ -753,15 +753,15 @@ void st0e_spark_spinner_move(STAGE_OBJ *wp);
 void st0e_w50_08_move(STAGE_OBJ *wp);
 void st0e_w50_08_variant_0(STAGE_OBJ *wp);
 void st0e_w50_08_variant_0_close(STAGE_OBJ *wp);
-void func_8010BF78(STAGE_OBJ *wp);
-void func_8010C694(STAGE_OBJ *wp);
+void st0e_w50_08_variant_1(STAGE_OBJ *wp);
+void st0e_w50_08_variant_1_close(STAGE_OBJ *wp);
 void st0e_drop_init(STAGE_OBJ *wp);
 void st0e_drop_rise(STAGE_OBJ *wp);
 void st0e_drop_end(STAGE_OBJ *wp);
 void st0e_eve13_move(STAGE_OBJ *wp);
 void st0e_eve13_main(STAGE_OBJ *wp);
 void st0e_eve13_close(STAGE_OBJ *wp);
-sint32 func_8010ED60(void);
+sint32 st0e_eve13_box_test_0(void);
 void st0e_event_19_script_1_step_2(STAGE_ROOM *wp);
 void st0e_em3e_top_limit(STAGE_OBJ *wp);
 void st0e_em3e_bottom_limit(STAGE_OBJ *wp);

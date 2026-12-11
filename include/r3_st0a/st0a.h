@@ -924,7 +924,7 @@ void func_8010F0D4(STAGE_OBJ *wp);
 void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
 void st0a_event_15_run(STAGE_ROOM *wp);
 void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col);
-void func_8010E584(STAGE_OBJ *wp);
+void st0a_w5a4_01_01_action_9(STAGE_OBJ *wp);
 void st0a_event_14_script_1_step_3(STAGE_ROOM *wp);
 void st0a_event_14_script_1_step_4(STAGE_ROOM *wp);
 void st0a_event_15_script_1_step_0(STAGE_OBJ *wp);

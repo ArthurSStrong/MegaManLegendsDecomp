@@ -175,15 +175,15 @@ void st19_w48_1f_move(STAGE_FX *wp)
 {
     if (wp->timer_D == 0)
     {
-        D_801184A0[wp->routine_0](wp);
+        st19_w48_1f_emitter_tbl[wp->routine_0](wp);
     }
     else
     {
-        D_801184A8[wp->routine_0](wp);
+        st19_w48_1f_particle_tbl[wp->routine_0](wp);
     }
 }
 
-void func_801100AC(ST19_FX *wp)
+void st19_w48_1f_emitter(ST19_FX *wp)
 {
     ST19_FX *ep;
     sint8 index;
@@ -217,12 +217,12 @@ void func_801100AC(ST19_FX *wp)
     }
 }
 
-void func_80110200(STCOM_EFFECT *arg0)
+void st19_w48_1f_emitter_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }
 
-void func_80110220(ST19_FX *wp)
+void st19_w48_1f_particle(ST19_FX *wp)
 {
     sint8 index;
 
@@ -242,7 +242,7 @@ void func_80110220(ST19_FX *wp)
     }
 }
 
-void func_80110380(STCOM_EFFECT *arg0)
+void st19_w48_1f_particle_close(STCOM_EFFECT *arg0)
 {
     Close_EFFECT_WORK(arg0);
 }

@@ -1,12 +1,12 @@
 #include "common.h"
 #include "st04.h"
 
-void func_80104B6C(STAGE_WORK *wp)
+void st04_em00_01_move(STAGE_WORK *wp)
 {
-    D_8010C974[wp->routine_0](wp);
+    st04_em00_01_tbl[wp->routine_0](wp);
 }
 
-void func_80104BA8(ST04_ACTOR *wp)
+void st04_em00_01_init(ST04_ACTOR *wp)
 {
     STCOM_FIXED_VECTOR fixed;
     ST04_ACTOR_CTL *ctl;
@@ -44,10 +44,10 @@ void func_80104BA8(ST04_ACTOR *wp)
     *(uint16 *)&wp->routine_2 = 0;
     EM_Char_Set(wp, 2, 0);
     Sce_flag_on(0xF);
-    func_80104CB8(wp);
+    st04_em00_01_main(wp);
 }
 
-void func_80104CB8(ST04_ACTOR *wp)
+void st04_em00_01_main(ST04_ACTOR *wp)
 {
     wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
@@ -55,7 +55,7 @@ void func_80104CB8(ST04_ACTOR *wp)
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
     wp->ctl2.value_2        = rand();
-    D_8010C980[wp->routine_1](wp);
+    st04_em00_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
         Close_EM_WORK(wp);
@@ -77,12 +77,12 @@ void func_80104CB8(ST04_ACTOR *wp)
     Solid_set(wp, 1, -1, 0x1000000);
 }
 
-void func_80104E08(STAGE_FX *wp)
+void st04_em00_01_close(STAGE_FX *wp)
 {
     Close_EM_WORK(wp);
 }
 
-void func_80104E28(ST04_ACTOR *wp)
+void st04_em00_01_action_0(ST04_ACTOR *wp)
 {
     ST04_ACTOR_CTL *ctl;
     sint32 dx;

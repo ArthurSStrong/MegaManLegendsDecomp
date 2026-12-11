@@ -361,13 +361,13 @@ typedef void (*ST05_PROP_FUNC)(ST05_PROP *wp);
 
 void st05_bomber_hidden(uint8 *arg0);
 
-void func_80122E60(uint8 *arg0);
+void st05_pickup_action_1(uint8 *arg0);
 
-void func_80122E74(uint8 *arg0);
+void st05_pickup_action_5(uint8 *arg0);
 
-void func_80125D5C(STAGE_OBJ *wp);
+void st05_shl22_action_0(STAGE_OBJ *wp);
 
-void func_801253EC(STAGE_OBJ *wp);
+void st05_shl1f_kind_1_0(STAGE_OBJ *wp);
 
 void st05_em00_05_close(STAGE_OBJ *wp);
 
@@ -440,7 +440,7 @@ extern STAGE_OBJ_FUNC st05_shl22_demo_tbl[];
 void st05_shl22_demo_run(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC D_80132408[];
-void func_80127154(STAGE_OBJ *wp);
+void st05_eve_kind_0(STAGE_OBJ *wp);
 
 extern STAGE_OBJ_FUNC st05_w50_0e_tbl[];
 void st05_w50_0e_move(STAGE_OBJ *wp);

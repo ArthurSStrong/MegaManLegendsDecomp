@@ -454,7 +454,7 @@ void st1a_w5a4_16_00_action_7(STAGE_OBJ *wp);
 
 void st1a_event_46_script_step_5(void);
 
-void func_80127EE8(STAGE_OBJ *wp);
+void st1a_w50_37_main_variant_2(STAGE_OBJ *wp);
 
 void st1a_shooter_close(STAGE_OBJ *wp);
 

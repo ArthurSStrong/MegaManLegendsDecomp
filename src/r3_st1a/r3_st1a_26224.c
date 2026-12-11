@@ -856,7 +856,7 @@ void st1a_w50_37_main_variant_1(ST1A_FOLLOWER *wp)
     }
 }
 
-void func_80127EE8(STAGE_OBJ *wp)
+void st1a_w50_37_main_variant_2(STAGE_OBJ *wp)
 {
     wp->value_48.value = (wp->value_48.value + 8) & 0xFFF;
 }

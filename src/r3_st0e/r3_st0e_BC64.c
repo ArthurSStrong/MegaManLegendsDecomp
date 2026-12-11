@@ -122,12 +122,12 @@ void st0e_w50_08_variant_0_1_action_1(STAGE_FX *wp)
     }
 }
 
-void func_8010BF78(STAGE_OBJ *wp)
+void st0e_w50_08_variant_1(STAGE_OBJ *wp)
 {
-    D_801106C4[wp->routine_0](wp);
+    st0e_w50_08_variant_1_tbl[wp->routine_0](wp);
 }
 
-void func_8010BFB4(ST0E_PANEL *wp)
+void st0e_w50_08_variant_1_0(ST0E_PANEL *wp)
 {
     ST0E_UV8 uv;
     ST0E_PART_REC *rec;
@@ -169,7 +169,7 @@ void func_8010BFB4(ST0E_PANEL *wp)
     wp->routine_3          = 0;
 }
 
-void func_8010C1C0(ST0E_PANEL *wp)
+void st0e_w50_08_variant_1_1(ST0E_PANEL *wp)
 {
     STAGE_PL_VIEW *pl;
     STCOM_SVECTOR vec;
@@ -293,7 +293,7 @@ void func_8010C1C0(ST0E_PANEL *wp)
     RotMatrixYXZ(&vec, &wp->matrix_18.m);
 }
 
-void func_8010C694(STAGE_OBJ *wp)
+void st0e_w50_08_variant_1_close(STAGE_OBJ *wp)
 {
     Close_WORK_50(wp);
 }

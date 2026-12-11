@@ -1404,7 +1404,7 @@ void st14_w5a4_17_wall_check(ST14_VILLAGER *wp)
     }
 }
 
-void func_8010F0F0(STAGE_OBJ *wp)
+void st14_w5a4_17_action_0(STAGE_OBJ *wp)
 {
     func_8010F888(wp);
 }

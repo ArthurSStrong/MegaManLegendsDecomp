@@ -507,7 +507,7 @@ void st14_w48_17_move(ST14_SPLASH *wp);
 void st14_w48_17_close(ST14_SPLASH *wp);
 void st14_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void st14_w5a4_17_move(STAGE_OBJ *wp);
-void func_8010F0F0(STAGE_OBJ *wp);
+void st14_w5a4_17_action_0(STAGE_OBJ *wp);
 void st14_w5a4_17_action_6(STAGE_OBJ *wp);
 sint32 func_80113330(void);
 void st14_em4b_state_3(STAGE_OBJ *wp);

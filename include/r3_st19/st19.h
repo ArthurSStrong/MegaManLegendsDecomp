@@ -326,7 +326,7 @@ typedef struct
     uint8 trail_28[16][2]; // 28
 } ST19_TRAIL;
 
-void func_80108038(STAGE_OBJ *wp);
+void st19_em63_action_0(STAGE_OBJ *wp);
 
 void st19_twin_gun_close(STAGE_OBJ *wp);
 
@@ -336,9 +336,9 @@ void st19_em63_close(STAGE_OBJ *wp);
 
 void st19_smoke_column_puff_close(STCOM_EFFECT *arg0);
 
-void func_80110200(STCOM_EFFECT *arg0);
+void st19_w48_1f_emitter_close(STCOM_EFFECT *arg0);
 
-void func_80110380(STCOM_EFFECT *arg0);
+void st19_w48_1f_particle_close(STCOM_EFFECT *arg0);
 
 void st19_em40_01_pose_3(STAGE_OBJ *wp);
 
@@ -573,8 +573,8 @@ extern uint8 D_8011835C[][2];
 void Sce_slot_open_list(uint8 *list);
 extern uint8 D_801171C0[];
 
-extern STAGE_FX_FUNC D_801184A0[];
-extern STAGE_FX_FUNC D_801184A8[];
+extern STAGE_FX_FUNC st19_w48_1f_emitter_tbl[];
+extern STAGE_FX_FUNC st19_w48_1f_particle_tbl[];
 
 extern uint8 st19_event_41_slots_1[];
 void Close_WORK_5A4(void *wp);
@@ -1117,7 +1117,7 @@ typedef struct
 
 extern sint16 st19_boss_cell_pos_tbl[][2]; // points on the floor (x, z)
 
-// A 16-byte spawn point of the falling-debris effect (D_801184B0, func_801100AC).
+// A 16-byte spawn point of the falling-debris effect (D_801184B0, st19_w48_1f_emitter).
 typedef struct
 {
     sint16 x, y, z;     // 0
