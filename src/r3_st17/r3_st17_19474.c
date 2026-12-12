@@ -152,16 +152,16 @@ void st17_event_36_script_1_step_11(STAGE_ROOM *wp)
 // Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
 void st17_entry_set_19838(void *camera, uint8 mode)
 {
-    D_800C356F = mode;
-    D_800C356C = -1;
-    D_800C356E = 0x17;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
-    D_800C3560 = STAGE_PL_S16(0x438);
-    D_800C3562 = STAGE_PL_S16(0x43A);
-    D_800C3564 = STAGE_PL_S16(0x43C);
-    D_800C356A = STAGE_PL_S16(0x442);
+    Room_entry_room = mode;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0x17;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
+    Room_entry_dest_x = STAGE_PL_S16(0x438);
+    Room_entry_dest_y = STAGE_PL_S16(0x43A);
+    Room_entry_dest_z = STAGE_PL_S16(0x43C);
+    Room_entry_rot = STAGE_PL_S16(0x442);
 }
 
 void st17_face_mouth_set_198bc(sint32 index)
@@ -213,16 +213,16 @@ void st17_face_update_1992c(void)
 
 void st17_entry_set(uint8 value)
 {
-    D_800C356C = -1;
-    D_800C356E = 0x17;
-    D_800C356F = value;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0x17;
+    Room_entry_room = value;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 // Draws a translucent full-screen rectangle whose red flickers with the frame count.
@@ -559,20 +559,20 @@ void st17_event_37_step_2(STAGE_ROOM *wp)
             wp->routine_5++;
             break;
         case 1:
-            D_800C356C = 1;
-            D_800C356E = 0x1B;
-            D_800C356F = 8;
-            D_800C3560 = 0x70;
-            D_800C3562 = -1;
-            D_800C3564 = 0xD8;
-            D_800C356A = 0xC00;
-            D_800C3571 = 0xA;
-            D_800C356D = 0;
-            D_800C3570 = 2;
+            Room_entry_mode = 1;
+            Room_entry_stage = 0x1B;
+            Room_entry_room = 8;
+            Room_entry_dest_x = 0x70;
+            Room_entry_dest_y = -1;
+            Room_entry_dest_z = 0xD8;
+            Room_entry_rot = 0xC00;
+            Room_entry_fade_out = 0xA;
+            Room_entry_flags = 0;
+            Room_entry_fade_in = 2;
             wp->routine_5++;
             break;
         case 2:
-            if (D_800C356C_A[0] == 2)
+            if (Room_entry_mode_A[0] == 2)
             {
                 Draw_dist_far();
                 pl = &Player_work;
@@ -583,7 +583,7 @@ void st17_event_37_step_2(STAGE_ROOM *wp)
                 pl->flags_0 |= 3;
                 STAGE_PL_BYTE(0x170) = D_80122B9C;
                 Camera_reset();
-                D_800C356C_A[0]++;
+                Room_entry_mode_A[0]++;
                 Sce_no_advance();
                 Sce_flag_on(0x2A);
                 wp->flags_0 = 0;

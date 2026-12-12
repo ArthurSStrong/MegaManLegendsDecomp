@@ -32,7 +32,7 @@ void st18_room_init(void)
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
     STAGE_MAP_WORK_PTR->exits = st18_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_80102044[D_801020C4[Game_work.value_51]], st18_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st18_room_reset();

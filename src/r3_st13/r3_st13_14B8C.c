@@ -157,16 +157,16 @@ void st13_eve1c_move(STAGE_EV *wp)
         case 2:
             if (Fade_busy == 0 && Sound_fade_flags == 0)
             {
-                D_800C356C = 2;
-                D_800C356E = 0x16;
-                D_800C356F = (wp->variant_3 == 0) * 2;
-                D_800C3560 = 0;
-                D_800C3562 = 0;
-                D_800C3564 = 0;
-                D_800C356A = 0;
-                D_800C356D = 0;
-                D_800C3571 = 0xFF;
-                D_800C3570 = 0xFF;
+                Room_entry_mode = 2;
+                Room_entry_stage = 0x16;
+                Room_entry_room = (wp->variant_3 == 0) * 2;
+                Room_entry_dest_x = 0;
+                Room_entry_dest_y = 0;
+                Room_entry_dest_z = 0;
+                Room_entry_rot = 0;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in = 0xFF;
                 Close_EVE_WORK(wp);
             }
             break;

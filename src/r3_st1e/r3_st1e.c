@@ -34,7 +34,7 @@ void st1e_room_init(void)
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
     STAGE_MAP_WORK_PTR->exits = st1e_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_801043A0[D_801043B8[Game_work.value_51]], st1e_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st1e_room_reset();
@@ -64,16 +64,16 @@ void st1e_room0_script_11(STAGE_ROOM *wp)
 // Sets the script camera.
 void st1e_entry_set(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 0x1E;
-    D_800C356F = mode;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0x1E;
+    Room_entry_room = mode;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void st1e_event_script_step_0(STAGE_ROOM *wp)
@@ -736,16 +736,16 @@ void st1e_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                D_800C356C  = 2;
-                D_800C356E  = 0x15;
-                D_800C356F  = 0;
-                D_800C3560  = 0;
-                D_800C3562  = 0;
-                D_800C3564  = 0;
-                D_800C356A  = 0;
-                D_800C356D  = 0;
-                D_800C3571  = 0xFF;
-                D_800C3570  = 0xFF;
+                Room_entry_mode  = 2;
+                Room_entry_stage  = 0x15;
+                Room_entry_room  = 0;
+                Room_entry_dest_x  = 0;
+                Room_entry_dest_y  = 0;
+                Room_entry_dest_z  = 0;
+                Room_entry_rot  = 0;
+                Room_entry_flags  = 0;
+                Room_entry_fade_out  = 0xFF;
+                Room_entry_fade_in  = 0xFF;
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_work.flags_0 |= 1;

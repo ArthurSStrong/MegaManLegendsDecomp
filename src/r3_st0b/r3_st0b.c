@@ -38,7 +38,7 @@ void st0b_room_init(void)
     }
     spawns    = st0b_room_spawn_tbl[room];
     mw->exits = st0b_room_exit_tbl[room];
-    Obj_spawn_list(spawns, D_800C356D);
+    Obj_spawn_list(spawns, Room_entry_flags);
     Fog_room_set(D_8011974C[D_80119774[Game_work.value_51]], st0b_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st0b_room_reset();
@@ -468,24 +468,24 @@ void st0b_event_21_script_1_step_9(STAGE_ROOM *wp)
 
 void st0b_entry_set_1070(sint32 arg0, uint8 arg1)
 {
-    D_800C356C = -1;
-    D_800C356E = 0xB;
-    D_800C356F = arg1;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0xB;
+    Room_entry_room = arg1;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
     if (arg0 != 0)
     {
-        D_800C3560 = 0xA00;
-        D_800C3562 = -0x262;
-        D_800C3564 = -0x2000;
-        D_800C356A = 0x600;
+        Room_entry_dest_x = 0xA00;
+        Room_entry_dest_y = -0x262;
+        Room_entry_dest_z = -0x2000;
+        Room_entry_rot = 0x600;
         return;
     }
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -631,16 +631,16 @@ void st0b_event_23_step_2(STAGE_ROOM_WORK *wp)
                 wp->routine_5++;
                 break;
             case 2:
-                D_800C356C          = 2;
-                D_800C356F          = 2;
-                D_800C356E          = 0xB;
-                D_800C3560          = -0x200;
-                D_800C3562          = -0x101;
-                D_800C3564          = -0x300;
-                D_800C356A          = 0x800;
-                D_800C356D          = 0;
-                D_800C3571          = 0xFF;
-                D_800C3570          = 2;
+                Room_entry_mode          = 2;
+                Room_entry_room          = 2;
+                Room_entry_stage          = 0xB;
+                Room_entry_dest_x          = -0x200;
+                Room_entry_dest_y          = -0x101;
+                Room_entry_dest_z          = -0x300;
+                Room_entry_rot          = 0x800;
+                Room_entry_flags          = 0;
+                Room_entry_fade_out          = 0xFF;
+                Room_entry_fade_in          = 2;
                 STAGE_PL.value_76   = 0;
                 STAGE_GAME.value_83 = 0;
                 Player_work.flags_0 |= 3;
@@ -942,16 +942,16 @@ void st0b_event_23_script_1_step_13(STAGE_ROOM *wp)
 
 void st0b_entry_set(uint8 arg0)
 {
-    D_800C356E = 0xB;
-    D_800C356C = -1;
-    D_800C356F = arg0;
-    D_800C356D = 0;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_stage = 0xB;
+    Room_entry_mode = -1;
+    Room_entry_room = arg0;
+    Room_entry_flags = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -1151,16 +1151,16 @@ void st0b_event_26_step_3(STAGE_ROOM_WORK *wp)
             }
             break;
         case 2:
-            D_800C356C        = 2;
-            D_800C356E        = 0xD;
-            D_800C3560        = 0x708;
-            D_800C3562        = -0x81;
-            D_800C356F        = 0;
-            D_800C3564        = -0x28;
-            D_800C356A        = 0;
-            D_800C356D        = 0;
-            D_800C3571        = 0xFF;
-            D_800C3570        = 2;
+            Room_entry_mode        = 2;
+            Room_entry_stage        = 0xD;
+            Room_entry_dest_x        = 0x708;
+            Room_entry_dest_y        = -0x81;
+            Room_entry_room        = 0;
+            Room_entry_dest_z        = -0x28;
+            Room_entry_rot        = 0;
+            Room_entry_flags        = 0;
+            Room_entry_fade_out        = 0xFF;
+            Room_entry_fade_in        = 2;
             STAGE_PL.value_76 = 0;
             Player_work.flags_0 |= 3;
             STAGE_GAME.value_83 = 0;

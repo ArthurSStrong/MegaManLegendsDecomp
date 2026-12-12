@@ -278,7 +278,7 @@ before the pointer increment (`nop; sw v1,8(v0)`); ours puts the pointer in `v1`
 `sound`, this round: banked `key_on_tone` (key on one tone: `SpuSetKeyOnWithAttr`), `Sound_stage_slot_set`
 (per-stage sound id slots by Sce flags), `voice_check` (voice priority / distance check against
 the player). `key_on_tone`'s first parameter is `uint16` (the caller zero-extends). Parked:
-- `Sound_stage_check`: same shape as `Sound_stage_play` but with `D_800C356E/F` as the "old" stage. Body
+- `Sound_stage_check`: same shape as `Sound_stage_play` but with `Room_entry_stage`/`Room_entry_room` as the "old" stage. Body
   is right; target keeps `list` in `a0`, `changed` in `a1`, the table base in `v1` (ours `v1`,
   `a0`, `a1`) and loads `Game_work+0x50`, then (after the `addu`) `+0x51`. Tried: declaration
   orders, local for the inner list (hoists the loads: worse), operand order of `!=`, if/else flip.
@@ -736,8 +736,8 @@ unless `ev_08` is 0xFF. Also banked: steps `func_80068344`, `func_80068728` (set
 `Scene_work.field_64`), `func_80068760`, and `event_scene_init` (the scene's setup: resets the camera
 with `Sce_camera_start(0, 0, 0)`, installs camera script `D_8008FFD8` in `Sce_camera_work.arg_C0` (a `uint32 *`
 command list stepped by `Sce_camera_script_exec`) and event table `D_8009039C`, opens the four `SCENE_OBJ_ENT`s of
-`D_8008FF88` with `Sce_slot_open`, clears `field_64`); `event_room_set(arg)` resets the bytes/halfwords `D_800C3560`-`D_800C3571`
-(`D_800C356F = arg`, `D_800C356E = 0x18`); `part_col_step(obj, n)` steps
+`D_8008FF88` with `Sce_slot_open`, clears `field_64`); `event_room_set(arg)` resets the bytes/halfwords `Room_entry_dest_x`-`Room_entry_fade_out`
+(`Room_entry_room = arg`, `Room_entry_stage = 0x18`); `part_col_step(obj, n)` steps
 `WORK_5A4.pos_180[n].col` by 0x421 up to 0x4210 (an RGB555 fade on `obj_24[1]`). It matches only with the
 field written at each use: a `sint16 *col = &wp->pos_180[n].col` local adds an `addiu 0x180`. Its 8-byte
 frame comes for free: no unused local needed.
@@ -766,10 +766,10 @@ Banked `Event_scene_main(sw)` (0x80068DAC), the scene's main routine, a switch o
 event table reached its 0xFF entry or `Sce_skip_check` says START skipped, `Fade_start(10)`) and 5:
 the per-frame work (`event_step_call`, `screen_tile_draw(field_68, 6C, 70, 74)` while `field_64`, the
 camera, `Sce_event_update`, the empty `func_80068DA4` at `timer_14 == 0x4680`, 5 minutes). In 5 with
-`Fade_busy == 0` it sets the `D_800C3560`.. block for the next stage (0x1B, 6), clears `unk00`, pauses
+`Fade_busy == 0` it sets the `Room_entry_dest_x`.. block for the next stage (0x1B, 6), clears `unk00`, pauses
 the CD (`Cd_subcmd(0, 1, 0)`), restores the player (`Player_control_on`), `Sce_flag_select(0x2EB)`,
 `Sce_flag_on(0x55)`, `Sce_no_advance`. So `screen_tile_draw` takes `uint8` r, g, b (the caller loads
-the low bytes of the `uint32` fields with `lbu`), and the stores only match with `D_800C356C = 2`
+the low bytes of the `uint32` fields with `lbu`), and the stores only match with `Room_entry_mode = 2`
 written first (its constant is loaded before the others; its store stays in place).
 
 `scene.c` (0x8001D928..0x8001F798): banked `sce_work_reset(keep)` (clears `D_800BE438[16]` unless `keep`,
@@ -779,9 +779,9 @@ matches as a walking pointer `*p++ = 0`, the indexed loop comes out descending),
 `obj_24[]`; needs a local `sw = &Scene_work` for `unk00` and the `obj_24` loop only, the target's loop base
 is `sw + 0x3C` with offset 0x24), `Sce_skip_check` (1 if `Joy1` START is pressed and `Game_work.unk05A` or
 scene flag `0x380 + Scene_work.unk01` is set; nested `if`s, a single condition gives `sltu`),
-`Sce_stage_file_seek` (seeks `Cd_seek_file` to the stage's first file from `Sce_stage_file_tbl[D_800C356E]` unless
-`Game_work.unk068` already has it, else to entry `D_800C356F + 1` unless negative or equal to `unk06A`; one
-call with a `file` local; `D_800C356F` is read into a local before the first test), `sce_stage_file_reset(n)`
+`Sce_stage_file_seek` (seeks `Cd_seek_file` to the stage's first file from `Sce_stage_file_tbl[Room_entry_stage]` unless
+`Game_work.unk068` already has it, else to entry `Room_entry_room + 1` unless negative or equal to `unk06A`; one
+call with a `file` local; `Room_entry_room` is read into a local before the first test), `sce_stage_file_reset(n)`
 (halfword copy job `Sce_stage_file_def_tbl[n]`, `HALF_COPY_ENT`). Parked `Sce_event_next` (`NON_MATCHING`; the event-table
 step of `Sce_event_update` without the frame test): only the first four instructions differ. GCC keeps the
 address of `Scene_work.ev_ptr_A4` in a register for the load and the store; the target uses `lui` + `%lo`

@@ -139,7 +139,7 @@ extern CODE643_OT *Disp_env_ptr;
 sint32 Sce_flag_test(sint32 flag);
 
 extern MEM_GAME_VIEW Game_work;
-extern uint8 D_800C3570;
+extern uint8 Room_entry_fade_in;
 // The memory card work (MEM_WORK, 0x14 bytes) starts here; retail reaches its first
 // halfword through $gp, so this file owns it as a small object.
 extern uint16 D_80098910;
@@ -423,11 +423,11 @@ extern uint8 D_800B5FB5;
 extern uint8 D_800B5FB6;
 extern uint8 D_800B5FB7;
 extern MEM_BYTES8 D_800B5F70;
-extern MEM_BYTES8 D_800C3560;
-extern uint8 D_800C356E;
-extern uint8 D_800C356F;
-extern uint8 D_800C356D;
-extern sint16 D_800C356A;
+extern MEM_BYTES8 Room_entry_dest_x;
+extern uint8 Room_entry_stage;
+extern uint8 Room_entry_room;
+extern uint8 Room_entry_flags;
+extern sint16 Room_entry_rot;
 #define MEM_GWB(off) (*((uint8 *)&Game_work + (off)))
 sint32 card_sw_event_wait(void);
 extern sint32 D_8008FF64[9];

@@ -3,16 +3,16 @@
 
 void event_room_set(sint32 arg)
 {
-    D_800C356C = -1;
-    D_800C356E = 0x18;
-    D_800C356F = arg;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0x18;
+    Room_entry_room = arg;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void screen_tile_draw(sint32 r, sint32 g, sint32 b, uint16 tpage)
@@ -568,16 +568,16 @@ void Event_scene_main(CODE68_WORK *wp)
             }
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                D_800C356C  = 2;
-                D_800C356E  = 0x1B;
-                D_800C356F  = 6;
-                D_800C3560  = -0x40;
-                D_800C3562  = -1;
-                D_800C3564  = 0xC0;
-                D_800C356A  = 0x800;
-                D_800C356D  = 0;
-                D_800C3571  = 0xFF;
-                D_800C3570  = 2;
+                Room_entry_mode  = 2;
+                Room_entry_stage  = 0x1B;
+                Room_entry_room  = 6;
+                Room_entry_dest_x  = -0x40;
+                Room_entry_dest_y  = -1;
+                Room_entry_dest_z  = 0xC0;
+                Room_entry_rot  = 0x800;
+                Room_entry_flags  = 0;
+                Room_entry_fade_out  = 0xFF;
+                Room_entry_fade_in  = 2;
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_work.routine_0 |= 1;

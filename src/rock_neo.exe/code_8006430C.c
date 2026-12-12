@@ -698,9 +698,9 @@ void Game_work_load(void)
     Game_work.halves_40[4]                  = D_800B7AD0;
     Game_work.halves_40[5]                  = D_800B7AD2;
     Game_work.word_4c                       = D_800B5F40;
-    D_800C356E                              = D_800B5F44;
+    Room_entry_stage                              = D_800B5F44;
     MEM_GWB(0x50)                           = D_800B5F44;
-    D_800C356F                              = D_800B5F45;
+    Room_entry_room                              = D_800B5F45;
     MEM_GWB(0x51)                           = D_800B5F45;
     MEM_GWB(0x52)                           = D_800B5F46;
     MEM_GWB(0x53)                           = D_800B5F47;
@@ -722,9 +722,9 @@ void Game_work_load(void)
     {
         MEM_GWB(0x67) = 0;
     }
-    D_800C3560    = D_800B5F70;
-    D_800C3570    = 2;
-    D_800C356D    = 0;
+    Room_entry_dest_x    = D_800B5F70;
+    Room_entry_fade_in    = 2;
+    Room_entry_flags    = 0;
     MEM_GWB(0x54) = D_800B5F48;
     MEM_GWB(0x55) = D_800B5F49;
     MEM_GWB(0x56) = D_800B5F4A;
@@ -732,7 +732,7 @@ void Game_work_load(void)
     MEM_GWB(0x59) = D_800B5F4D;
     MEM_GWB(0x5A) = D_800B5F4E;
     MEM_GWB(0x5B) = D_800B5F4F;
-    D_800C356A    = D_800B5F78;
+    Room_entry_rot    = D_800B5F78;
 }
 
 sint32 save_image_sum_check(void)
@@ -882,15 +882,15 @@ void Game_work_new(void)
     Game_work.word_64      = 0;
     if (flags & 0x80)
     {
-        D_800C3570 = 0xFF;
+        Room_entry_fade_in = 0xFF;
     }
     else if (Game_work.value_50 != 0)
     {
-        D_800C3570 = 2;
+        Room_entry_fade_in = 2;
     }
     else
     {
-        D_800C3570 = 0xFF;
+        Room_entry_fade_in = 0xFF;
     }
     ep->flags15 = 1;
 }

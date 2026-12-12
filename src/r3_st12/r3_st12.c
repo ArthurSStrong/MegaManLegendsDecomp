@@ -30,7 +30,7 @@ void st12_room_init(void)
     }
     STAGE_PL_BYTE(0x44E) = 0;
     STAGE_MAP_EXITS      = st12_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], D_800C356D);
+    Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], Room_entry_flags);
     Fog_room_set(D_801082B0[D_80108330[Game_work.value_51]], st12_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st12_room_reset();
@@ -157,14 +157,14 @@ sint32 st12_first_script(void)
 
 void st12_entry_set(uint8 arg0)
 {
-    D_800C356C = -1;
-    D_800C356E = 0xC;
-    D_800C356F = arg0;
-    D_800C3564 = 0;
-    D_800C3562 = 0;
-    D_800C3560 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0xC;
+    Room_entry_room = arg0;
+    Room_entry_dest_z = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
 }
 
 void st12_script_nop(void)
@@ -418,16 +418,16 @@ void st12_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 10 && Fade_busy == 0)
             {
-                D_800C356C      = 2;
-                D_800C356E      = 0x13;
-                D_800C356F      = 2;
-                D_800C3560      = 0x100;
-                D_800C3562      = -0x61;
-                D_800C3564      = 0x80;
-                D_800C356A      = 0x800;
-                D_800C356D      = 0;
-                D_800C3571      = 0xFF;
-                D_800C3570      = 2;
+                Room_entry_mode      = 2;
+                Room_entry_stage      = 0x13;
+                Room_entry_room      = 2;
+                Room_entry_dest_x      = 0x100;
+                Room_entry_dest_y      = -0x61;
+                Room_entry_dest_z      = 0x80;
+                Room_entry_rot      = 0x800;
+                Room_entry_flags      = 0;
+                Room_entry_fade_out      = 0xFF;
+                Room_entry_fade_in      = 2;
                 wp->flags_0     = 0;
                 pl->fixed_428.x = 0xFE << 16;
                 pl->fixed_428.y = -0x61 << 16;

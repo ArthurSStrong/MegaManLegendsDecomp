@@ -29,7 +29,7 @@ void st0d_room_init(void)
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
     STAGE_MAP_WORK_PTR->exits = st0d_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_8010C2E4[D_8010C2F4[Game_work.value_51]], st0d_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     *(uint32 *)&D_800989F8.routine_4 = 0;
@@ -350,16 +350,16 @@ void st0d_room0_state_set(sint32 arg)
 
 void st0d_entry_set_0d54(uint8 arg0, uint8 arg1)
 {
-    D_800C356C = 2;
-    D_800C356E = arg0;
-    D_800C356F = arg1;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xA;
-    D_800C3570 = 2;
+    Room_entry_mode = 2;
+    Room_entry_stage = arg0;
+    Room_entry_room = arg1;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xA;
+    Room_entry_fade_in = 2;
 }
 
 void st0d_event_20_run(STAGE_ROOM *wp)
@@ -447,14 +447,14 @@ void st0d_event_20_step_2(STAGE_ROOM *wp)
             wp->routine_5++;
             break;
         case 1:
-            if (D_800C356C_A[0] == 2)
+            if (Room_entry_mode_A[0] == 2)
             {
                 Player_control_on(&Player_work);
                 D_800A395C = 1;
                 Camera_reset();
                 Sce_no_advance();
                 wp->flags_0 = 0;
-                D_800C356C_A[0]++;
+                Room_entry_mode_A[0]++;
             }
             break;
     }
@@ -646,19 +646,19 @@ void st0d_entry_mode_set(sint32 mode, uint8 arg)
     switch (mode)
     {
         case 0:
-            D_800C356C = -1;
-            D_800C3571 = 0xFF;
-            D_800C3570 = 0xFF;
+            Room_entry_mode = -1;
+            Room_entry_fade_out = 0xFF;
+            Room_entry_fade_in = 0xFF;
             break;
         case 1:
-            D_800C356C = 1;
-            D_800C3571 = 8;
-            D_800C3570 = 2;
+            Room_entry_mode = 1;
+            Room_entry_fade_out = 8;
+            Room_entry_fade_in = 2;
             break;
         case 2:
-            D_800C356C = 1;
-            D_800C3571 = 0xA;
-            D_800C3570 = 2;
+            Room_entry_mode = 1;
+            Room_entry_fade_out = 0xA;
+            Room_entry_fade_in = 2;
             break;
     }
     entry->stage   = 0xD;
@@ -848,16 +848,16 @@ void st0d_event_22_step_2(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            D_800C356C        = 2;
-            D_800C356E        = 0xB;
-            D_800C3560        = 0x3200;
-            D_800C3562        = -0x262;
-            D_800C356F        = 2;
-            D_800C3564        = 0x400;
-            D_800C356A        = 0x400;
-            D_800C356D        = 0;
-            D_800C3571        = 0xFF;
-            D_800C3570        = 2;
+            Room_entry_mode        = 2;
+            Room_entry_stage        = 0xB;
+            Room_entry_dest_x        = 0x3200;
+            Room_entry_dest_y        = -0x262;
+            Room_entry_room        = 2;
+            Room_entry_dest_z        = 0x400;
+            Room_entry_rot        = 0x400;
+            Room_entry_flags        = 0;
+            Room_entry_fade_out        = 0xFF;
+            Room_entry_fade_in        = 2;
             STAGE_PL.value_76 = 0;
             STAGE_PL.flags_0 &= 0xFC;
             wp->flags_0 = 0;
@@ -928,16 +928,16 @@ void st0d_event_22_script_2_step_0(STAGE_ROOM *wp)
 
 void st0d_entry_set(uint8 arg0)
 {
-    D_800C356C = -1;
-    D_800C356E = 0xD;
-    D_800C3560 = 0x700;
-    D_800C3562 = -0x25C;
-    D_800C3564 = -0x4AA;
-    D_800C356F = arg0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0xD;
+    Room_entry_dest_x = 0x700;
+    Room_entry_dest_y = -0x25C;
+    Room_entry_dest_z = -0x4AA;
+    Room_entry_room = arg0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void st0d_event_53_pl_set(void)

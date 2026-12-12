@@ -30,7 +30,7 @@ void st02_room_init(void)
     mw->cells = STAGE_MAP_TBL[Game_work.value_51].cells;
     mw->info  = STAGE_CELL_INFO;
     mw->exits = st02_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawns, D_800C356D);
+    Obj_spawn_list(spawns, Room_entry_flags);
     Fog_room_set(D_80106A18[D_80106C18[Game_work.value_51]], st02_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
 }
@@ -63,16 +63,16 @@ void st02_flag_event_start(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st02_entry_set(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 2;
-    D_800C356F = mode;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 2;
+    Room_entry_room = mode;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -1024,16 +1024,16 @@ void st02_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 6 && Fade_busy == 0)
             {
-                D_800C356C = 2;
-                D_800C356E = 3;
-                D_800C356F = 1;
-                D_800C3560 = 0;
-                D_800C3562 = 0;
-                D_800C3564 = 0;
-                D_800C356A = 0;
-                D_800C356D = 0;
-                D_800C3571 = 0xFF;
-                D_800C3570 = 2;
+                Room_entry_mode = 2;
+                Room_entry_stage = 3;
+                Room_entry_room = 1;
+                Room_entry_dest_x = 0;
+                Room_entry_dest_y = 0;
+                Room_entry_dest_z = 0;
+                Room_entry_rot = 0;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in = 2;
                 Sce_flag_off(0x600);
                 Sce_flag_off(0);
                 wp->flags_0 = 0;

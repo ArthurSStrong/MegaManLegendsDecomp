@@ -88,7 +88,7 @@ void Sce_update(void)
     wp = &Scene_work;
     if (wp->routine_0 == 0)
     {
-        if (D_800C356C == 0)
+        if (Room_entry_mode == 0)
         {
             D_80088FA8[Game_work.stage_no]();
         }
@@ -953,7 +953,7 @@ sint32 Sce_room_load(void)
     sce_stage_init();
     gw = &Game_work;
     pw = (uint8 *)&Player_work;
-    if (D_800C356C != -1)
+    if (Room_entry_mode != -1)
     {
         cd = Sce_stage_file_tbl[routine][sub + 1];
         if (cd >= 0 && SCENE_GAME_FIXED.value_6A != cd)
@@ -970,7 +970,7 @@ sint32 Sce_room_load(void)
     if (Scene_work.routine_0 == 0)
     {
         *(uint8 *)0x1F800074 = 0;
-        if (D_800C356C != -1)
+        if (Room_entry_mode != -1)
         {
             *(uint32 *)(pw + 8) = 0;
             pw[0xBD] &= 0xBF;
@@ -1054,9 +1054,9 @@ void Sce_stage_file_seek(void)
     sint32 value;
     uint32 sub;
 
-    tbl   = Sce_stage_file_tbl[D_800C356E];
+    tbl   = Sce_stage_file_tbl[Room_entry_stage];
     value = tbl[0];
-    sub   = D_800C356F;
+    sub   = Room_entry_room;
     if (Game_work.value_68 != value || ((value = tbl[sub + 1]) >= 0 && Game_work.value_6A != value))
     {
         Cd_seek_file(value);

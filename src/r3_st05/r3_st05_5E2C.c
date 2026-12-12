@@ -168,23 +168,23 @@ void st05_event_50_run(STAGE_ROOM *wp)
         case 8:
             if (!(Moji_flag & 0x08000000))
             {
-                D_800C356C = 1;
-                D_800C356E = 8;
-                D_800C356F = 2;
-                D_800C3560 = -0x21;
-                D_800C3562 = -0x41;
-                D_800C3564 = 0x20F;
-                D_800C356A = 0x800;
-                D_800C356D = 0;
-                D_800C3571 = 0xA;
-                D_800C3570 = 2;
+                Room_entry_mode = 1;
+                Room_entry_stage = 8;
+                Room_entry_room = 2;
+                Room_entry_dest_x = -0x21;
+                Room_entry_dest_y = -0x41;
+                Room_entry_dest_z = 0x20F;
+                Room_entry_rot = 0x800;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xA;
+                Room_entry_fade_in = 2;
                 wp->routine_4++;
             }
             break;
         case 9:
-            if (D_800C356C_A[0] == 2)
+            if (Room_entry_mode_A[0] == 2)
             {
-                D_800C356C_A[0]++;
+                Room_entry_mode_A[0]++;
                 Sce_flag_off(0x7E0);
                 Sce_flag_off(0x208);
                 Player_control_on(&Player_work);
@@ -227,16 +227,16 @@ void st05_event_52_run(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            D_800C356C  = 2;
-            D_800C356E  = 0xF;
-            D_800C356F  = 1;
-            D_800C3560  = -0x40;
-            D_800C3562  = -1;
-            D_800C3564  = 0xD0;
-            D_800C356A  = 0x400;
-            D_800C356D  = 0;
-            D_800C3571  = 0xFF;
-            D_800C3570  = 2;
+            Room_entry_mode  = 2;
+            Room_entry_stage  = 0xF;
+            Room_entry_room  = 1;
+            Room_entry_dest_x  = -0x40;
+            Room_entry_dest_y  = -1;
+            Room_entry_dest_z  = 0xD0;
+            Room_entry_rot  = 0x400;
+            Room_entry_flags  = 0;
+            Room_entry_fade_out  = 0xFF;
+            Room_entry_fade_in  = 2;
             wp->flags_0 = 0;
             break;
     }

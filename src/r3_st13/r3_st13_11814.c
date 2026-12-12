@@ -1158,17 +1158,17 @@ void st13_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 10 && Fade_busy == 0)
             {
-                D_800C356C    = 2;
-                D_800C356E    = 0x12;
-                D_800C356F    = 0;
-                D_800C3560    = 0;
-                D_800C3562    = 0;
-                D_800C3564    = 0;
-                D_800C356A    = 0;
-                D_800C356D    = 0;
+                Room_entry_mode    = 2;
+                Room_entry_stage    = 0x12;
+                Room_entry_room    = 0;
+                Room_entry_dest_x    = 0;
+                Room_entry_dest_y    = 0;
+                Room_entry_dest_z    = 0;
+                Room_entry_rot    = 0;
+                Room_entry_flags    = 0;
                 wp->flags_0   = 0;
-                D_800C3571    = 0xFF;
-                D_800C3570    = 0xFF;
+                Room_entry_fade_out    = 0xFF;
+                Room_entry_fade_in    = 0xFF;
                 pl->value_170 = D_80118D48;
                 pl->value_171 = D_80118D4C;
                 Cd_subcmd(0, 1, 0);

@@ -30,7 +30,7 @@ void st07_room_init(void)
     mw->cells = STAGE_MAP_TBL[Game_work.value_51].cells;
     mw->info  = STAGE_CELL_INFO;
     mw->exits = st07_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawns, D_800C356D);
+    Obj_spawn_list(spawns, Room_entry_flags);
     Fog_room_set(D_801058C0[D_80105B00[Game_work.value_51]], st07_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st07_room_reset();
@@ -414,31 +414,31 @@ void st07_script_nop(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_0cd4(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 7;
-    D_800C356F = mode;
-    D_800C3560 = 0;
-    D_800C3562 = 0;
-    D_800C3564 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 7;
+    Room_entry_room = mode;
+    Room_entry_dest_x = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_z = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_0d38(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 7;
-    D_800C356F = mode;
-    D_800C3564 = 0;
-    D_800C3562 = 0;
-    D_800C3560 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 7;
+    Room_entry_room = mode;
+    Room_entry_dest_z = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void st07_event_16_script_step_0(STAGE_ROOM *wp)
@@ -748,23 +748,23 @@ void st07_event_16_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                D_800C356C = 2;
-                D_800C356E = 6;
+                Room_entry_mode = 2;
+                Room_entry_stage = 6;
                 if (Map_obj_state_get(6, 0x205) == 3)
                 {
-                    D_800C356F = 1;
+                    Room_entry_room = 1;
                 }
                 else
                 {
-                    D_800C356F = 4;
+                    Room_entry_room = 4;
                 }
-                D_800C3564  = -0x1C2;
-                D_800C356A  = 0x800;
-                D_800C3571  = 0xFF;
-                D_800C3560  = 0;
-                D_800C3562  = 0;
-                D_800C356D  = 0;
-                D_800C3570  = 2;
+                Room_entry_dest_z  = -0x1C2;
+                Room_entry_rot  = 0x800;
+                Room_entry_fade_out  = 0xFF;
+                Room_entry_dest_x  = 0;
+                Room_entry_dest_y  = 0;
+                Room_entry_flags  = 0;
+                Room_entry_fade_in  = 2;
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
                 pl->flags_0 |= 1;
@@ -778,16 +778,16 @@ void st07_event_16_run(STAGE_ROOM *wp)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_1678(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 7;
-    D_800C356F = mode;
-    D_800C3564 = 0;
-    D_800C3562 = 0;
-    D_800C3560 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 7;
+    Room_entry_room = mode;
+    Room_entry_dest_z = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void st07_event_24_script_step_0(STAGE_ROOM *wp)
@@ -1126,16 +1126,16 @@ void st07_event_24_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                D_800C356C  = 2;
-                D_800C356E  = 0xD;
-                D_800C3560  = 0x708;
-                D_800C3562  = -0x81;
-                D_800C3564  = 0x50;
-                D_800C356A  = 0x800;
-                D_800C356F  = 0;
-                D_800C356D  = 0;
-                D_800C3571  = 0xFF;
-                D_800C3570  = 2;
+                Room_entry_mode  = 2;
+                Room_entry_stage  = 0xD;
+                Room_entry_dest_x  = 0x708;
+                Room_entry_dest_y  = -0x81;
+                Room_entry_dest_z  = 0x50;
+                Room_entry_rot  = 0x800;
+                Room_entry_room  = 0;
+                Room_entry_flags  = 0;
+                Room_entry_fade_out  = 0xFF;
+                Room_entry_fade_in  = 2;
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
                 pl->flags_0 |= 1;

@@ -31,7 +31,7 @@ void st15_room_init(void)
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
     STAGE_MAP_WORK_PTR->exits = st15_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_80102738[D_80102760[Game_work.value_51]], st15_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st15_room_reset();
@@ -65,16 +65,16 @@ void st15_script_nop(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st15_entry_set(uint8 mode)
 {
-    D_800C356C = -1;
-    D_800C356E = 0x15;
-    D_800C356F = mode;
-    D_800C3564 = 0;
-    D_800C3562 = 0;
-    D_800C3560 = 0;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 0x15;
+    Room_entry_room = mode;
+    Room_entry_dest_z = 0;
+    Room_entry_dest_y = 0;
+    Room_entry_dest_x = 0;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 void st15_event_script_step_0(STAGE_ROOM_WORK *wp)

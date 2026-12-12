@@ -70,7 +70,7 @@ void st05_room_init(void)
     }
     spawns                    = st05_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_WORK_PTR->exits = st05_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawns, D_800C356D);
+    Obj_spawn_list(spawns, Room_entry_flags);
     Fog_room_set(D_8012E2D0[D_8012E438[Game_work.value_51]], st05_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st05_room_reset();
@@ -1101,16 +1101,16 @@ void st05_event_06_script_1_step_23(void)
 
 void st05_entry_set(uint8 arg0)
 {
-    D_800C356C = -1;
-    D_800C356E = 5;
-    D_800C3560 = 0x400;
-    D_800C3562 = -1;
-    D_800C3564 = 0x1BE0;
-    D_800C356A = 0x800;
-    D_800C356F = arg0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
+    Room_entry_mode = -1;
+    Room_entry_stage = 5;
+    Room_entry_dest_x = 0x400;
+    Room_entry_dest_y = -1;
+    Room_entry_dest_z = 0x1BE0;
+    Room_entry_rot = 0x800;
+    Room_entry_room = arg0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
 }
 
 // Draws the subtractive full-screen quad of event 06.

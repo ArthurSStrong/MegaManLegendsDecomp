@@ -202,8 +202,8 @@ typedef struct
     sint32 rot_48;          // 48
 } ST1B_CAM;
 
-// The room-entry request Room_entry (D_800C3560..D_800C3571 are also reached through their own
-// symbols).
+// The room-entry request Room_entry (Room_entry_dest_x..Room_entry_fade_out are also reached
+// through their own symbols).
 typedef struct
 {
     uint8 reserved00[8]; // 00

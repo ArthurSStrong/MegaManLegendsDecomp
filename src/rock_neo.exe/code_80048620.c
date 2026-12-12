@@ -67,14 +67,14 @@ void Entry_walk_main(CODE486_TASK *task)
         case 5:
             if (Sce_flag_test(0x7B2) == 0)
             {
-                D_800C356C = 1;
-                D_800C3571 = 10;
-                D_800C3570 = 2;
+                Room_entry_mode = 1;
+                Room_entry_fade_out = 10;
+                Room_entry_fade_in = 2;
                 task->routine_1++;
             }
             break;
         case 6:
-            if (D_800C356C == 2)
+            if (Room_entry_mode == 2)
             {
                 task->routine_1++;
             }
@@ -82,12 +82,12 @@ void Entry_walk_main(CODE486_TASK *task)
         case 7:
             if (Sce_flag_test(0x7B2) == 0)
             {
-                D_800C356C = 3;
+                Room_entry_mode = 3;
                 task->routine_1++;
             }
             break;
         case 8:
-            if (D_800C356C == 0)
+            if (Room_entry_mode == 0)
             {
                 D_800BC7F0[0] = D_8008A9E4[entry->rot >> 10];
                 Sce_camera_start(entry->dest.v.x, entry->dest.v.y, entry->dest.v.z);

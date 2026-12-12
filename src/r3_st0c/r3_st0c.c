@@ -235,23 +235,23 @@ void st0c_event_1e_step_1(STAGE_ROOM *wp)
         }
         else if (wp->routine_5 == 1)
         {
-            D_800C356C         = 1;
-            D_800C356E         = 3;
-            D_800C3560         = -0xCA0;
-            D_800C3562         = -1;
-            D_800C3564         = 0x600;
-            D_800C356A         = 0xC00;
-            D_800C3571         = 0xFF;
-            D_800C356F         = 1;
-            D_800C356D         = 0;
-            D_800C3570         = 2;
+            Room_entry_mode         = 1;
+            Room_entry_stage         = 3;
+            Room_entry_dest_x         = -0xCA0;
+            Room_entry_dest_y         = -1;
+            Room_entry_dest_z         = 0x600;
+            Room_entry_rot         = 0xC00;
+            Room_entry_fade_out         = 0xFF;
+            Room_entry_room         = 1;
+            Room_entry_flags         = 0;
+            Room_entry_fade_in         = 2;
             Game_work.value_79 = 3;
             Game_work.value_7A = 1;
             wp->routine_5++;
         }
-        else if (D_800C356C == 2 && Fade_busy == 0)
+        else if (Room_entry_mode == 2 && Fade_busy == 0)
         {
-            D_800C356C++;
+            Room_entry_mode++;
             wp->flags_0 = 0;
             Player_control_on(&Player_work);
         }
@@ -348,7 +348,7 @@ void st0c_room_init(void)
     }
     spawn                     = st0c_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_WORK_PTR->exits = st0c_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_8010C588[D_8010C788[Game_work.value_51]], st0c_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st0c_room_reset();
@@ -533,12 +533,12 @@ sint32 st0c_room1_first_script(void)
 
 void st0c_entry_set(uint8 arg0)
 {
-    D_800C356C = -1;
-    D_800C356F = arg0;
-    D_800C356D = 0;
-    D_800C3571 = 0xFF;
-    D_800C3570 = 0xFF;
-    D_800C356E = (uint8)Game_work.value_50;
+    Room_entry_mode = -1;
+    Room_entry_room = arg0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xFF;
+    Room_entry_fade_in = 0xFF;
+    Room_entry_stage = (uint8)Game_work.value_50;
 }
 
 void st0c_event_pl_pose_0(ST0C_OBJ *wp)
@@ -827,12 +827,12 @@ void st0c_event_run(STAGE_ROOM *wp)
         case 5:
             st0c_event_step_call(wp);
             st0c_event_pl_update(&Player_work);
-            if (D_800C356C_A[0] == -1)
+            if (Room_entry_mode_A[0] == -1)
             {
-                D_800C3560 = STAGE_PL.fixed_428.x >> 16;
-                D_800C3562 = STAGE_PL.fixed_428.y >> 16;
-                D_800C3564 = STAGE_PL.fixed_428.z >> 16;
-                D_800C356A = STAGE_PL.value_442;
+                Room_entry_dest_x = STAGE_PL.fixed_428.x >> 16;
+                Room_entry_dest_y = STAGE_PL.fixed_428.y >> 16;
+                Room_entry_dest_z = STAGE_PL.fixed_428.z >> 16;
+                Room_entry_rot = STAGE_PL.value_442;
             }
             Sce_camera_script_exec();
             Sce_script_update();
@@ -840,29 +840,29 @@ void st0c_event_run(STAGE_ROOM *wp)
             {
                 if (Game_work.value_50 == 0xB)
                 {
-                    D_800C356C_A[0] = 2;
-                    D_800C356E      = 0x14;
-                    D_800C3560      = 0x100;
-                    D_800C3562      = -1;
-                    D_800C3564      = -0x7300;
-                    D_800C356F      = 0;
-                    D_800C356A      = 0;
-                    D_800C356D      = 0;
-                    D_800C3571      = 0xFF;
-                    D_800C3570      = 2;
+                    Room_entry_mode_A[0] = 2;
+                    Room_entry_stage      = 0x14;
+                    Room_entry_dest_x      = 0x100;
+                    Room_entry_dest_y      = -1;
+                    Room_entry_dest_z      = -0x7300;
+                    Room_entry_room      = 0;
+                    Room_entry_rot      = 0;
+                    Room_entry_flags      = 0;
+                    Room_entry_fade_out      = 0xFF;
+                    Room_entry_fade_in      = 2;
                 }
                 else
                 {
-                    D_800C356C_A[0] = 2;
-                    D_800C356E      = 0xE;
-                    D_800C3560      = -0xC6B;
-                    D_800C3562      = -0x181;
-                    D_800C3564      = 0xB00;
-                    D_800C356A      = 0x400;
-                    D_800C356F      = 0;
-                    D_800C356D      = 0;
-                    D_800C3571      = 0xFF;
-                    D_800C3570      = 2;
+                    Room_entry_mode_A[0] = 2;
+                    Room_entry_stage      = 0xE;
+                    Room_entry_dest_x      = -0xC6B;
+                    Room_entry_dest_y      = -0x181;
+                    Room_entry_dest_z      = 0xB00;
+                    Room_entry_rot      = 0x400;
+                    Room_entry_room      = 0;
+                    Room_entry_flags      = 0;
+                    Room_entry_fade_out      = 0xFF;
+                    Room_entry_fade_in      = 2;
                 }
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);

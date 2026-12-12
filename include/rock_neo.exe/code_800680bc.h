@@ -122,16 +122,16 @@ extern uint8 D_8008FFD8[];
 extern CODE68_FUNC D_8009039C[];
 extern uint8 *D_800BC7F0;
 
-extern sint8 D_800C356C;
-extern sint8 D_800C356D;
-extern uint8 D_800C356E;
-extern uint8 D_800C356F;
-extern uint8 D_800C3570;
-extern uint8 D_800C3571;
-extern sint16 D_800C3560;
-extern sint16 D_800C3562;
-extern sint16 D_800C3564;
-extern sint16 D_800C356A;
+extern sint8 Room_entry_mode;
+extern sint8 Room_entry_flags;
+extern uint8 Room_entry_stage;
+extern uint8 Room_entry_room;
+extern uint8 Room_entry_fade_in;
+extern uint8 Room_entry_fade_out;
+extern sint16 Room_entry_dest_x;
+extern sint16 Room_entry_dest_y;
+extern sint16 Room_entry_dest_z;
+extern sint16 Room_entry_rot;
 extern sint16 Fade_busy;
 
 void event_room_set(sint32 arg);

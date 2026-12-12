@@ -201,8 +201,8 @@ typedef struct
 extern SUP_PAD Joy1;
 extern uint16 D_8008D8EC[]; // prices: [(kind * 5 + part) * 4 + level]
 extern uint32 Sound_flags;
-extern uint8 D_800C356E;
-extern uint8 D_800C356F;
+extern uint8 Room_entry_stage;
+extern uint8 Room_entry_room;
 extern uint32 D_800A4D40[][0x1000];
 extern SUP_LINK *Disp_env_ptr;
 extern uint32 sup_menu_tbl[]; // routine word by Moji_flag

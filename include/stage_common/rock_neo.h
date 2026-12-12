@@ -154,16 +154,16 @@ typedef struct
 
 extern STCOM_PL_WORK Player_work;
 extern STCOM_GAME_WORK Game_work;
-extern sint16 D_800C3560;
-extern sint16 D_800C3562;
-extern sint16 D_800C3564;
-extern sint16 D_800C356A;
-extern sint8 D_800C356C;
-extern sint8 D_800C356D;
-extern uint8 D_800C356E;
-extern uint8 D_800C356F;
-extern uint8 D_800C3570;
-extern uint8 D_800C3571;
+extern sint16 Room_entry_dest_x;
+extern sint16 Room_entry_dest_y;
+extern sint16 Room_entry_dest_z;
+extern sint16 Room_entry_rot;
+extern sint8 Room_entry_mode;
+extern sint8 Room_entry_flags;
+extern uint8 Room_entry_stage;
+extern uint8 Room_entry_room;
+extern uint8 Room_entry_fade_in;
+extern uint8 Room_entry_fade_out;
 extern sint16 Fade_busy;
 extern sint8 Message_event[]; // [0]: nonzero while the screen is fading
 extern uint32 Moji_flag;
@@ -248,9 +248,9 @@ void Close_EM_WORK(void *wp);
 // Hand-written: copies `count` 32-byte blocks.
 void func_800176DC(void *src, void *dst, sint32 count);
 
-// D_800C356C read as an array (the same symbol): GCC keeps an array's address in a register
+// Room_entry_mode read as an array (the same symbol): GCC keeps an array's address in a register
 // across calls, where the scalar gets a lui/%lo pair at each access.
-extern sint8 D_800C356C_A[] __asm__("D_800C356C");
+extern sint8 Room_entry_mode_A[] __asm__("Room_entry_mode");
 // Game_work's halfword at +0x5C (a life counter in st17) as an array, for the same reason.
 extern sint16 Game_work_5C[] __asm__("Game_work+0x5C");
 

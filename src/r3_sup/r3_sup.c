@@ -1481,8 +1481,8 @@ void sup_move_load(void)
             Sound_seq_stop_all();
             Sound_se_stop_all();
             Sound_flags |= 0x800;
-            D_800C356E = Game_work.area_50.b.stage;
-            D_800C356F = Game_work.area_50.b.room;
+            Room_entry_stage = Game_work.area_50.b.stage;
+            Room_entry_room = Game_work.area_50.b.room;
             Sound_bgm_change_check();
             Sce_stage_load();
             Sce_room_load();

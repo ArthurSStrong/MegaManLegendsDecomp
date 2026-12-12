@@ -153,7 +153,7 @@ void Bgm_set_st1D(sint32 arg)
     }
     else
     {
-        idx = D_800C356F;
+        idx = Room_entry_room;
     }
     switch (idx % 3)
     {
@@ -176,12 +176,12 @@ void Sound_bgm_change_check(void)
     SOUND_FUNC fn;
     sint32 diff;
 
-    fn = Bgm_set_tbl[D_800C356E];
+    fn = Bgm_set_tbl[Room_entry_stage];
     if (fn != 0)
     {
         fn(1);
     }
-    tbl  = Bgm_tbl[D_800C356E];
+    tbl  = Bgm_tbl[Room_entry_stage];
     diff = 0;
     if (tbl == 0)
     {
@@ -189,7 +189,7 @@ void Sound_bgm_change_check(void)
     }
     else
     {
-        v = tbl[D_800C356F];
+        v = tbl[Room_entry_room];
         if (v == 0xFFFF)
         {
             diff = 1;

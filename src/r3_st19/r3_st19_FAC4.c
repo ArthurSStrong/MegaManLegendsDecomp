@@ -385,16 +385,16 @@ void st19_event_41_step_2(STAGE_ROOM *wp)
             Draw_dist_far();
             D_800A395C = 1;
             Camera_reset();
-            D_800C356C = -1;
-            D_800C356E = 0x19;
-            D_800C3560 = -0xCE4;
-            D_800C3562 = -1;
-            D_800C3564 = -0x99C;
-            D_800C356A = 0xC00;
-            D_800C356F = 0;
-            D_800C356D = 0;
-            D_800C3571 = 0xFF;
-            D_800C3570 = 0xFF;
+            Room_entry_mode = -1;
+            Room_entry_stage = 0x19;
+            Room_entry_dest_x = -0xCE4;
+            Room_entry_dest_y = -1;
+            Room_entry_dest_z = -0x99C;
+            Room_entry_rot = 0xC00;
+            Room_entry_room = 0;
+            Room_entry_flags = 0;
+            Room_entry_fade_out = 0xFF;
+            Room_entry_fade_in = 0xFF;
             wp->routine_5++;
             break;
         case 5:

@@ -250,8 +250,8 @@ typedef struct
 } ST0D_ACTOR;
 
 typedef void (*ST0D_ACTOR_FUNC)(ST0D_ACTOR *wp);
-// The room-entry request Room_entry (D_800C356C..D_800C3571 are reached through their own
-// symbols).
+// The room-entry request Room_entry (Room_entry_mode..Room_entry_fade_out are reached through
+// their own symbols).
 typedef struct
 {
     uint8 reserved00[8]; // 00

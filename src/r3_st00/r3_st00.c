@@ -54,7 +54,7 @@ void st00_room_init(void)
     }
     spawns                    = st00_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_WORK_PTR->exits = st00_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawns, D_800C356D);
+    Obj_spawn_list(spawns, Room_entry_flags);
     Fog_room_set(D_8011AD1C[D_8011ADE4[Game_work.value_51]], st00_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(st00_room_automap_tbl[Game_work.value_51]);
 }
@@ -557,16 +557,16 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             Sce_script_update();
             if (Fade_busy == 0)
             {
-                D_800C356C = 2;
-                D_800C356E = 0;
-                D_800C356F = 1;
-                D_800C3560 = 0xB06;
-                D_800C3562 = -1;
-                D_800C3564 = -0x12E1;
-                D_800C356A = 0;
-                D_800C356D = 0;
-                D_800C3571 = 0xFF;
-                D_800C3570 = 2;
+                Room_entry_mode = 2;
+                Room_entry_stage = 0;
+                Room_entry_room = 1;
+                Room_entry_dest_x = 0xB06;
+                Room_entry_dest_y = -1;
+                Room_entry_dest_z = -0x12E1;
+                Room_entry_rot = 0;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in = 2;
                 Sce_flag_off(0x604);
                 Player_work.flags_0 |= 1;
                 Player_control_on(&Player_work);
@@ -944,16 +944,16 @@ void st00_event_02_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 7 && Fade_busy == 0)
             {
-                D_800C356C = 2;
-                D_800C356E = 2;
-                D_800C356F = 0;
-                D_800C3560 = 0;
-                D_800C3562 = 0;
-                D_800C3564 = 0;
-                D_800C356A = 0;
-                D_800C356D = 0;
-                D_800C3571 = 0xFF;
-                D_800C3570 = 0xFF;
+                Room_entry_mode = 2;
+                Room_entry_stage = 2;
+                Room_entry_room = 0;
+                Room_entry_dest_x = 0;
+                Room_entry_dest_y = 0;
+                Room_entry_dest_z = 0;
+                Room_entry_rot = 0;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in = 0xFF;
                 Sce_flag_off(0x605);
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);
@@ -1179,16 +1179,16 @@ void st00_event_03_run(STAGE_ROOM *wp)
             if (wp->routine_4 == 6 && Fade_busy == 0)
             {
                 Pl_life_full();
-                D_800C356C = 2;
-                D_800C356F = 4;
-                D_800C356E = 0;
-                D_800C3560 = 0;
-                D_800C3562 = 0;
-                D_800C3564 = 0;
-                D_800C356A = 0;
-                D_800C356D = 0;
-                D_800C3571 = 0xFF;
-                D_800C3570 = 0xFF;
+                Room_entry_mode = 2;
+                Room_entry_room = 4;
+                Room_entry_stage = 0;
+                Room_entry_dest_x = 0;
+                Room_entry_dest_y = 0;
+                Room_entry_dest_z = 0;
+                Room_entry_rot = 0;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in = 0xFF;
                 Sce_flag_off(0x606);
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);

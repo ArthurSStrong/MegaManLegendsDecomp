@@ -429,7 +429,7 @@ void st0b_sign_init(ST0B_ACTOR *wp, uint16 *bob)
 
 // Routine 1: when the player reads it, shows its message (by value_D), fades if its flag is set,
 // sets its scene flag and, the first time, sends the player to its room (st0b_sign_dest_tbl).
-// Same as st0d_sign_read but for the D_800C356D zero store, which sched hoists above the z store
+// Same as st0d_sign_read but for the Room_entry_flags zero store, which sched hoists above the z store
 // (retail: after the z store and the angle load).
 void st0b_sign_read(ST0B_ACTOR *wp, uint16 *bob)
 {

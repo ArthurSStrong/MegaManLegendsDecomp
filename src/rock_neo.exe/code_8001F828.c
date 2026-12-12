@@ -2026,7 +2026,7 @@ void Map_layer_set(uint16 **tbl)
     uint16 *src;
     sint32 i;
 
-    if (D_800C356C == -1)
+    if (Room_entry_mode == -1)
     {
         if (Scene_work.routine_0 != 0)
         {

@@ -311,9 +311,9 @@ void st1d_w50_35_state_6(STAGE_OBJ50 *wp)
         STAGE_ENTRY_REQ_PTR->fade_in  = 2;
         wp->routine_1++;
     }
-    else if (D_800C356C == 2)
+    else if (Room_entry_mode == 2)
     {
-        D_800C356C++;
+        Room_entry_mode++;
         Player_control_on(&Player_work);
         wp->routine_0 = 2;
     }

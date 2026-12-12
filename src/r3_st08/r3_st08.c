@@ -51,7 +51,7 @@ void st08_room_init(void)
     }
     spawn                     = st08_room_spawn_tbl[Game_work.value_51];
     STAGE_MAP_WORK_PTR->exits = st08_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(spawn, D_800C356D);
+    Obj_spawn_list(spawn, Room_entry_flags);
     Fog_room_set(D_801128E4[D_8011295C[Game_work.value_51]], st08_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st08_room_reset();
@@ -112,16 +112,16 @@ void st08_room1_script_1(STAGE_ROOM *wp)
 
 void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
-    D_800C356C = 2;
-    D_800C356E = arg0;
-    D_800C356F = arg1;
-    D_800C3560 = arg2;
-    D_800C3562 = arg3;
-    D_800C356A = 0;
-    D_800C356D = 0;
-    D_800C3571 = 0xA;
-    D_800C3570 = 2;
-    D_800C3564 = (sint16)arg4;
+    Room_entry_mode = 2;
+    Room_entry_stage = arg0;
+    Room_entry_room = arg1;
+    Room_entry_dest_x = arg2;
+    Room_entry_dest_y = arg3;
+    Room_entry_rot = 0;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xA;
+    Room_entry_fade_in = 2;
+    Room_entry_dest_z = (sint16)arg4;
 }
 
 void st08_room2_script(STAGE_ROOM *wp)
@@ -583,16 +583,16 @@ uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score)
 
 void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
 {
-    D_800C356C = 1;
-    D_800C356E = 8;
-    D_800C356F = 2;
-    D_800C3560 = arg0;
-    D_800C3562 = arg1;
-    D_800C3564 = arg2;
-    D_800C356A = arg3;
-    D_800C356D = 0;
-    D_800C3571 = 0xA;
-    D_800C3570 = 2;
+    Room_entry_mode = 1;
+    Room_entry_stage = 8;
+    Room_entry_room = 2;
+    Room_entry_dest_x = arg0;
+    Room_entry_dest_y = arg1;
+    Room_entry_dest_z = arg2;
+    Room_entry_rot = arg3;
+    Room_entry_flags = 0;
+    Room_entry_fade_out = 0xA;
+    Room_entry_fade_in = 2;
 }
 
 void st08_event_51_play(STAGE_ROOM *wp)
@@ -895,11 +895,11 @@ void st08_event_51_main(STAGE_ROOM *wp)
             }
             break;
         case 14:
-            if (D_800C356C_A[0] == 2)
+            if (Room_entry_mode_A[0] == 2)
             {
                 Sound_fade_start(0xA0);
                 STAGE_GAME.value_83 = 0;
-                D_800C356C_A[0]++;
+                Room_entry_mode_A[0]++;
                 Player_control_on(&Player_work);
                 D_800A395C         = 1;
                 ST08_PL->value_44B = 0;
@@ -1012,16 +1012,16 @@ void st08_event_55_step_3(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            D_800C356C = 2;
-            D_800C356E = 8;
-            D_800C356F = 1;
-            D_800C3560 = -0x100;
-            D_800C3562 = -1;
-            D_800C3564 = 0x80;
-            D_800C356A = 0;
-            D_800C356D = 0;
-            D_800C3571 = 0xFF;
-            D_800C3570 = 2;
+            Room_entry_mode = 2;
+            Room_entry_stage = 8;
+            Room_entry_room = 1;
+            Room_entry_dest_x = -0x100;
+            Room_entry_dest_y = -1;
+            Room_entry_dest_z = 0x80;
+            Room_entry_rot = 0;
+            Room_entry_flags = 0;
+            Room_entry_fade_out = 0xFF;
+            Room_entry_fade_in = 2;
             pl->flags_0 |= 3;
             Sce_flag_on(0x22E);
             wp->flags_0 = 0;

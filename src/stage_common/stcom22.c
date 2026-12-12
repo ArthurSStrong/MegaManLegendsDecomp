@@ -429,43 +429,43 @@ void stcom22_lift_exit(STCOM22_WORK *wp)
     STCOM22_ENTRY *entry;
 
     entry      = &Room_entry;
-    D_800C356C = 1;
+    Room_entry_mode = 1;
     Sound_call2(0x179, &wp->pos_38);
     if (Game_work.value_50 == 0xE)
     {
-        D_800C356E = 0xC;
-        D_800C3560 = 0xBEC;
-        D_800C3562 = -1;
-        D_800C356F = 0;
-        D_800C3564 = 0x13FD;
-        D_800C356A = 0;
+        Room_entry_stage = 0xC;
+        Room_entry_dest_x = 0xBEC;
+        Room_entry_dest_y = -1;
+        Room_entry_room = 0;
+        Room_entry_dest_z = 0x13FD;
+        Room_entry_rot = 0;
     }
     else if (Game_work.value_50 == 0x14)
     {
-        D_800C356E = 0xB;
-        D_800C356F = 2;
-        D_800C3560 = -0x200;
-        D_800C3562 = -0x101;
-        D_800C3564 = -0x271;
-        D_800C356A = 0;
+        Room_entry_stage = 0xB;
+        Room_entry_room = 2;
+        Room_entry_dest_x = -0x200;
+        Room_entry_dest_y = -0x101;
+        Room_entry_dest_z = -0x271;
+        Room_entry_rot = 0;
     }
     else if (STCOM22_GAME->value_7B != 0)
     {
-        D_800C356E = 0x13;
-        D_800C356F = 0xC;
-        D_800C3562 = -1;
-        D_800C3564 = -0x1C0;
-        D_800C3560 = 0;
-        D_800C356A = 0x800;
+        Room_entry_stage = 0x13;
+        Room_entry_room = 0xC;
+        Room_entry_dest_y = -1;
+        Room_entry_dest_z = -0x1C0;
+        Room_entry_dest_x = 0;
+        Room_entry_rot = 0x800;
     }
     else
     {
-        D_800C356E = 0xA;
-        D_800C3560 = -0x1A00;
-        D_800C3562 = -0x601;
-        D_800C356F = 0;
-        D_800C3564 = 0x17E0;
-        D_800C356A = 0;
+        Room_entry_stage = 0xA;
+        Room_entry_dest_x = -0x1A00;
+        Room_entry_dest_y = -0x601;
+        Room_entry_room = 0;
+        Room_entry_dest_z = 0x17E0;
+        Room_entry_rot = 0;
     }
     entry->fade_out = 0xFF;
     entry->flags15  = 0;
@@ -478,9 +478,9 @@ void stcom22_lift_exit_wait(STCOM22_WORK *wp)
     // Never used; it reserves retail's frame.
     sint32 unused;
 
-    if (D_800C356C == 2 && Fade_busy == 0)
+    if (Room_entry_mode == 2 && Fade_busy == 0)
     {
-        D_800C356C++;
+        Room_entry_mode++;
         Player_control_on(&Player_work);
     }
 }

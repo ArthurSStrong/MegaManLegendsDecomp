@@ -173,9 +173,9 @@ void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 sint32 rsin(sint32 angle);
 sint32 rcos(sint32 angle);
-extern sint8 D_800C356C;
-extern uint8 D_800C3570;
-extern uint8 D_800C3571;
+extern sint8 Room_entry_mode;
+extern uint8 Room_entry_fade_in;
+extern uint8 Room_entry_fade_out;
 sint32 scr_collision_calc(PL_SHORT_VECTOR *out, PL_SHORT_VECTOR *in, sint32 arg2, sint32 arg3);
 sint32 solid_floor_find(PL_WORK *pl, sint32 a0, PL_FIXED_VECTOR *pos, sint32 a3, sint32 slide);
 void solid_prev_follow(sint32 a0, PL_WORK *pl, PL_FIXED_VECTOR *a2, PL_FIXED_VECTOR *a3,

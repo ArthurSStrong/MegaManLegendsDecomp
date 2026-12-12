@@ -151,7 +151,7 @@ typedef struct
 extern C8001F828_MODEL Map_layer_tbl[11];
 extern sint32 D_80098970;
 extern sint32 D_80098A78;
-extern sint8 D_800C356C;
+extern sint8 Room_entry_mode;
 
 // Short vector as stored on the stack before a GTE load (vx, vy, vz, pad)
 typedef struct

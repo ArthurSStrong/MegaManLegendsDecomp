@@ -1036,23 +1036,23 @@ void st05_w50_32_close(STAGE_OBJ50 *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                D_800C356C = 1;
-                D_800C356E = 8;
-                D_800C356F = 2;
-                D_800C3560 = 0x35F;
-                D_800C3562 = -0x41;
-                D_800C3564 = 0x160;
-                D_800C356A = 0xC00;
-                D_800C356D = 0;
-                D_800C3571 = 0xA;
-                D_800C3570 = 2;
+                Room_entry_mode = 1;
+                Room_entry_stage = 8;
+                Room_entry_room = 2;
+                Room_entry_dest_x = 0x35F;
+                Room_entry_dest_y = -0x41;
+                Room_entry_dest_z = 0x160;
+                Room_entry_rot = 0xC00;
+                Room_entry_flags = 0;
+                Room_entry_fade_out = 0xA;
+                Room_entry_fade_in = 2;
                 wp->routine_1++;
             }
             break;
         case 2:
-            if (D_800C356C == 2)
+            if (Room_entry_mode == 2)
             {
-                D_800C356C++;
+                Room_entry_mode++;
                 Sound_work.volume_6 = 0x7F;
                 Sce_flag_off(0x7E0);
                 Sce_flag_off(0x200);
