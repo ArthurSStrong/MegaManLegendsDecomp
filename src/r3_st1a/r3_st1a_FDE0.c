@@ -7809,7 +7809,7 @@ void st1a_w5a4_16_00_debris_drop(void)
     }
 }
 
-STAGE_OBJ *func_8011F27C(void)
+STAGE_OBJ *st1a_w5a4_16_open(void)
 {
     STAGE_OBJ *op;
 

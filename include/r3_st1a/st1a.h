@@ -3955,7 +3955,7 @@ typedef struct
     STCOM_SVECTOR joints_180[14]; // 180
 } ST1A_JOINTS_OBJ;
 
-// STAGE_ROOM with the object st1a_event_45_step_2 keeps at +0xA0 (from func_8011F27C).
+// STAGE_ROOM with the object st1a_event_45_step_2 keeps at +0xA0 (from st1a_w5a4_16_open).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -3965,7 +3965,7 @@ typedef struct
     STAGE_OBJ *obj_A0;      // A0
 } ST1A_ROOM_A0;
 
-STAGE_OBJ *func_8011F27C(void);
+STAGE_OBJ *st1a_w5a4_16_open(void);
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 
 STAGE_FX *st1a_smoke_column_open(STCOM_SVECTOR *pos, sint32 frame, sint32 type, sint32 count,

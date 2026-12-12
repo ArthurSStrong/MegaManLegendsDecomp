@@ -180,7 +180,7 @@ void st08_em1b_01_move(STAGE_ACTOR *wp);
 
 extern ST08_FX_ARG_FUNC st08_shl26_tbl[];
 void Sce_flag_off(sint32 flag);
-STAGE_ACTOR *func_80107FF8(void);
+STAGE_ACTOR *st08_em50_find(void);
 
 void Sce_flag_off(sint32 flag);
 void st08_event_51_prize_set(STAGE_ROOM *wp);

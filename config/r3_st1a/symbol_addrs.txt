@@ -989,3 +989,4 @@ st1a_event_44_glow_draw = 0x801025F4; // type:func
 st1a_event_46_fade = 0x80107110; // type:func
 st1a_explosion_open = 0x80122064; // type:func
 st1a_explosion_open_2c5c = 0x80122C5C; // type:func
+st1a_w5a4_16_open = 0x8011F27C; // type:func

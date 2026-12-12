@@ -2,7 +2,8 @@
 #include "st08.h"
 
 // The first live 0x3C0-byte slot of kind 0x50.
-STAGE_ACTOR *func_80107FF8(void)
+// The first live enemy of kind 0x50 in Em_work_tbl (one past the 16 slots if none).
+STAGE_ACTOR *st08_em50_find(void)
 {
     STAGE_ACTOR *wp;
     sint32 i;
@@ -60,7 +61,7 @@ void st08_em4a_01_action_0(ST08_ACTOR *wp)
         {
             Sce_event_start(0x57);
             ST08_SCENE_OBJ(0) = wp;
-            ST08_SCENE_OBJ(1) = func_80107FF8();
+            ST08_SCENE_OBJ(1) = st08_em50_find();
             wp->routine_1     = 2;
         }
         else
@@ -98,7 +99,7 @@ void st08_em4a_01_action_1(ST08_ACTOR *wp)
     switch (wp->routine_2)
     {
         case 0:
-            other = func_80107FF8();
+            other = st08_em50_find();
             cam.x = other->position.x + 0x20;
             cam.y = other->position.y - 0x79;
             cam.z = other->position.z + 0x18;

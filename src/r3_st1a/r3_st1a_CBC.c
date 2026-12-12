@@ -2323,7 +2323,7 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
             D_800C356D = 0;
             D_800C3571 = 0xFF;
             D_800C3570 = 0xFF;
-            wp->obj_A0 = func_8011F27C();
+            wp->obj_A0 = st1a_w5a4_16_open();
             Sound_call(0x2F, 1, 0);
             Player_control_on(pl);
             wp->flags_0 = 0;
