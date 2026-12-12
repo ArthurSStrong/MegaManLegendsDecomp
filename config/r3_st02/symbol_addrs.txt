@@ -251,3 +251,4 @@ st02_script_step_10d4 = 0x801010D4; // type:func
 st02_pose_7984_0 = 0x801037D4; // type:func
 st02_pose_7984_1 = 0x80103818; // type:func
 st02_pose_7984_2 = 0x80103850; // type:func
+st02_event_script_step_28 = 0x80101500; // type:func

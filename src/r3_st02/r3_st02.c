@@ -701,7 +701,7 @@ void st02_event_script_step_27(STAGE_ROOM *wp)
     }
 }
 
-void func_80101500(STAGE_ROOM *wp)
+void st02_event_script_step_28(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {

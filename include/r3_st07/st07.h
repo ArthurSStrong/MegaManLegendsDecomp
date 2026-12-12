@@ -180,7 +180,7 @@ void st07_em00_04_init(STAGE_OBJ *wp);
 void st07_event_0a_script_1_step_6(STAGE_ROOM *wp);
 void st07_w5a4_0b_16_init(STAGE_OBJ *wp);
 void st07_event_16_script_step_1(STAGE_ROOM *wp);
-void func_80101810(STAGE_ROOM *wp);
+void st07_event_24_script_step_1(STAGE_ROOM *wp);
 void st07_event_24_script_step_5(STAGE_ROOM *wp);
 void st07_w5a4_09_16_init(STAGE_OBJ *wp);
 void st07_smoke_emitter_main(STAGE_OBJ *wp);
