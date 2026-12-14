@@ -74,7 +74,7 @@ extern sint16 D_8015D7A0;
 extern sint16 D_8015D7A2;
 extern sint16 D_8015D7A4;
 extern uint32 D_800B6230[];
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void map_obj_repair_load(void);
 uint32 Stage_hed_model_get(uint32 key);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);

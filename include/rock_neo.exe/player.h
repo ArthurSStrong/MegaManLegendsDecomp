@@ -303,7 +303,7 @@ void Swing_Camera2(); // takes a CAM_DELTA pointer; see code_80037fb4.h
 void pl_effect_pos_set(PL_WORK *pl, PL_EFFECT *fx, sint32 arg);
 void Obj_pos_adj_round(); // signature differs between callers; see code_8002e7a8.h
 // Hand-written copy entry in asm_fastmem.s; not in the symbol registry yet.
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
 // Player_work by its fixed address: GCC 2.7 rebuilds a literal address with lui at
 // each access instead of keeping the symbol's address in a register (Game_auto_map).

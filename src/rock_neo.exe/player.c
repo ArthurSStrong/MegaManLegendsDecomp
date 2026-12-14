@@ -86,9 +86,9 @@ void pl_init(PL_WORK *pl, sint32 arg)
         pl->reserved44E[0]                    = save[0x1DE];
         pl->reserved44E[1]                    = save[0x1DF];
         PL_AT(pl, 0x450, uint32)              = PL_AT(save, 0x208, uint32);
-        func_800176DC(save + 0x20C, (uint8 *)pl + 0x454, 1);
-        func_800176DC(save + 0x1C80, (uint8 *)pl + 0x474, 4);
-        func_800176DC(save + 0x22C, (uint8 *)pl + 0x4F4, 8);
+        Mem_copy_blocks(save + 0x20C, (uint8 *)pl + 0x454, 1);
+        Mem_copy_blocks(save + 0x1C80, (uint8 *)pl + 0x474, 4);
+        Mem_copy_blocks(save + 0x22C, (uint8 *)pl + 0x4F4, 8);
         Player_weapon_refill();
     }
 }

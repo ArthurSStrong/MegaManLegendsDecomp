@@ -929,7 +929,7 @@ void Automap_reset(sint32 arg0)
     }
     else
     {
-        func_800176DC(&D_800B7030, Automap_visited, 0x50);
+        Mem_copy_blocks(&D_800B7030, Automap_visited, 0x50);
     }
 }
 

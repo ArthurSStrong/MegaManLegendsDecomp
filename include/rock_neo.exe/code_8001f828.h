@@ -286,7 +286,7 @@ void map_layer_wrap(C8001F828_LAYER *lp);
 void Map_layer_draw(void);
 uint32 *quad_split2(void);
 uint32 *quad_split3(void);
-extern uint32 D_800BADB0[];
+extern uint32 Map_shade_tbl[];
 uint32 *quad_split(void);
 extern sint32 D_80097C78[];
 extern sint32 D_80097C84[];
@@ -408,7 +408,7 @@ extern sint16 D_800981EE, D_800981F2, D_8009823A, D_8009823E, D_80098240;
 extern uint16 D_800C0DE6;
 extern uint8 D_80097C90[];
 // 32-byte block copy inside the hand-written asm_fastmem.s (0x800176DC, not in the registry yet)
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
 // The 0x10C-byte pool at 0x8009CF88 (game.h's Shl_work_tbl, GAME_WORK_10C[32]; game.h cannot be
 // included beside scene.h here).

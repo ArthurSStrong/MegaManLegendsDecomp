@@ -615,12 +615,12 @@ void save_image_make(void)
     save->pl_44e[0]   = MEM_B(pl, 0x44E);
     save->pl_44e[1]   = MEM_B(pl, 0x44F);
     save->pl_450      = MEM_W(pl, 0x450);
-    func_800176DC(&MEM_B(pl, 0x454), save->pl_454, 1);
-    func_800176DC(&MEM_B(pl, 0x474), save->pl_474, 4);
-    func_800176DC(&MEM_B(pl, 0x4F4), save->pl_4f4, 8);
-    func_800176DC(Sce_flag, save->sce_flag, 8);
-    func_800176DC(Map_obj_state, save->block_480, 0x70);
-    func_800176DC(Automap_visited, save->block_1280, 0x50);
+    Mem_copy_blocks(&MEM_B(pl, 0x454), save->pl_454, 1);
+    Mem_copy_blocks(&MEM_B(pl, 0x474), save->pl_474, 4);
+    Mem_copy_blocks(&MEM_B(pl, 0x4F4), save->pl_4f4, 8);
+    Mem_copy_blocks(Sce_flag, save->sce_flag, 8);
+    Mem_copy_blocks(Map_obj_state, save->block_480, 0x70);
+    Mem_copy_blocks(Automap_visited, save->block_1280, 0x50);
     func_800176A4(gw->records_84, save->records, 15);
 }
 

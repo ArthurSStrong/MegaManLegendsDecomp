@@ -222,7 +222,7 @@ extern uint8 D_800B6130[];
 void func_80067E18(void);
 void func_80067E4C(void);
 // Hand-written block copy entry inside func_80017618 (not yet in the registry).
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void Draw_dist_far(void);
 void Draw_dist_mid(void);
 void Draw_dist_near(void);

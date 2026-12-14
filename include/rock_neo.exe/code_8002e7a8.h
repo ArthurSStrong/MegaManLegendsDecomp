@@ -958,8 +958,8 @@ sint32 model_dir_search(RES_OWNER *wp, sint32 *dir, uint8 *key);
 // Hand-written copies inside asm_fastmem.s (0x80017684 words, 0x800176DC 32-byte blocks; not
 // in the registry yet)
 void func_80017684(void *src, void *dst, sint32 count);
-void func_800176DC(void *src, void *dst, sint32 count);
-extern uint32 D_800BADB0[];
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
+extern uint32 Map_shade_tbl[];
 extern uint8 Fog_clut_tbl[];
 extern FOGSAVE_WORK D_800BC7F8;
 #define FOG_FAR_MODE (*(uint8 *)0x1F800078)

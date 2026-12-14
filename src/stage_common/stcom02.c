@@ -70,7 +70,7 @@ void stcom02_clut_blend(STCOM02_WORK *wp)
     }
     else if (wp->frame_D == 0)
     {
-        func_800176DC(wp->src_14, &D_800AD168[offset], count / 16);
+        Mem_copy_blocks(wp->src_14, &D_800AD168[offset], count / 16);
     }
 }
 

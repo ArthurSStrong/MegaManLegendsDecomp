@@ -53,7 +53,7 @@ void Sce_flag_init(sint32 arg)
     }
     else
     {
-        func_800176DC(D_800B6130, Sce_flag, 8);
+        Mem_copy_blocks(D_800B6130, Sce_flag, 8);
     }
 }
 

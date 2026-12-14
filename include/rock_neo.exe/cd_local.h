@@ -149,6 +149,6 @@ extern uint32 D_80098868;   // shadow rows touched
 void Sound_seq_stop_all(void);
 void func_80017684(void *src, void *dst, sint32 count);
 void func_800176A4(void *src, void *dst, sint32 count);
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
 #endif // CD_LOCAL_H

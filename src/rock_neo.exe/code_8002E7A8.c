@@ -4043,7 +4043,7 @@ void Fog_room_set(uint32 *blocks, uint32 *arg1)
 {
     FOGSAVE_WORK *fog = (FOGSAVE_WORK *)arg1;
 
-    func_800176DC(blocks, D_800BADB0, 8);
+    Mem_copy_blocks(blocks, Map_shade_tbl, 8);
     D_800BC7F8 = *fog;
     D_8009A350 = D_800BC7F8;
     SetFarColor(fog->b[0x20], fog->b[0x21], fog->b[0x22]);

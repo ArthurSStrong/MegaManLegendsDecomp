@@ -1123,9 +1123,9 @@ void st05_event_06_dark_draw(void)
 
     poly              = *STAGE_PACKET_PTR;
     *STAGE_PACKET_PTR = poly + 2;
-    func_800176DC(&st05_event_06_dark_tiles[ST05_BUFFER_INDEX], poly, 4);
+    Mem_copy_blocks(&st05_event_06_dark_tiles[ST05_BUFFER_INDEX], poly, 4);
     mode = (DR_MODE *)(poly + 1);
-    func_800176DC(&st05_event_06_dark_modes[ST05_BUFFER_INDEX], mode, 3);
+    Mem_copy_blocks(&st05_event_06_dark_modes[ST05_BUFFER_INDEX], mode, 3);
     SetDrawMode(mode, 0, 0, GetTPage(2, 2, 0, 0), NULL);
     addPrim(&Disp_env_ptr->ot_74, poly);
     addPrim(&Disp_env_ptr->ot_74, mode);

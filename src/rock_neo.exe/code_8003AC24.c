@@ -242,7 +242,7 @@ void Map_obj_state_reset(sint32 mode)
     }
     else
     {
-        func_800176DC(D_800B6230, Map_obj_state, 0x70);
+        Mem_copy_blocks(D_800B6230, Map_obj_state, 0x70);
     }
 }
 

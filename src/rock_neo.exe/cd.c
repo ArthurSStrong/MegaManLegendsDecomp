@@ -461,7 +461,7 @@ void cd_cmd_read_comb(void)
                     case 1:
                         if (D_800C5604.size >= 0x800)
                         {
-                            func_800176DC(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.dest, 0x40);
+                            Mem_copy_blocks(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.dest, 0x40);
                             D_800C5604.size -= 0x800;
                             D_800C5604.u.dest += 0x800;
                         }
@@ -518,7 +518,8 @@ void cd_cmd_read_comb(void)
                         }
                         else if (D_800C5604.u.vab.size >= 0x800)
                         {
-                            func_800176DC(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.vab.head, 0x40);
+                            Mem_copy_blocks(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.vab.head,
+                                            0x40);
                             D_800C5604.u.vab.head += 0x800;
                             D_800C5604.u.vab.size -= 0x800;
                         }
@@ -548,8 +549,8 @@ void cd_cmd_read_comb(void)
                         {
                             if (D_800C5604.u.seq.load != 0)
                             {
-                                func_800176DC(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.seq.dest,
-                                              0x40);
+                                Mem_copy_blocks(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.seq.dest,
+                                                0x40);
                             }
                             D_800C5604.size -= 0x800;
                             D_800C5604.u.seq.dest += 0x800;
@@ -574,8 +575,8 @@ void cd_cmd_read_comb(void)
                         {
                             if (D_800C5604.u.sep.load != 0)
                             {
-                                func_800176DC(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.sep.dest,
-                                              0x40);
+                                Mem_copy_blocks(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.sep.dest,
+                                                0x40);
                             }
                             D_800C5604.size -= 0x800;
                             D_800C5604.u.sep.dest += 0x800;

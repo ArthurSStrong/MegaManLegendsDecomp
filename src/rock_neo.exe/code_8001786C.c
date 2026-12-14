@@ -54,9 +54,9 @@ void Clut_buf_stp_set(void)
 
 void func_80017994(void)
 {
-    func_800176DC(D_800AD168, D_80098B70, 8);
-    func_800176DC(D_800AD168 + 0x80, D_80098B70 + 0x100, 8);
-    func_800176DC(D_800AD168 + 0x980, D_80098B70 + 0x200, 8);
+    Mem_copy_blocks(D_800AD168, D_80098B70, 8);
+    Mem_copy_blocks(D_800AD168 + 0x80, D_80098B70 + 0x100, 8);
+    Mem_copy_blocks(D_800AD168 + 0x980, D_80098B70 + 0x200, 8);
 }
 
 void Clut_light_apply(void)

@@ -298,7 +298,7 @@ sint32 Scr_collision_check(void *wp);
 // Frees a 0x3C0-byte work slot.
 void Close_EM_WORK(void *wp);
 // Hand-written: copies `count` 32-byte blocks.
-void func_800176DC(void *src, void *dst, sint32 count);
+void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
 // Room_entry_mode read as an array (the same symbol): GCC keeps an array's address in a register
 // across calls, where the scalar gets a lui/%lo pair at each access.

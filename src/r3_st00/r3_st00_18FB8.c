@@ -27,12 +27,18 @@ void st00_eve01_init(STAGE_EVENT *ep)
     wp->scroll_C = 0;
     wp->value_14 = 0;
     wp->timer_B  = 0;
-    func_800176DC((void *)(wp->set_18[0]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[0], 1);
-    func_800176DC((void *)(wp->set_18[0]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[1], 1);
-    func_800176DC((void *)(wp->set_18[1]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[2], 1);
-    func_800176DC((void *)(wp->set_18[1]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[3], 1);
-    func_800176DC((void *)(wp->set_18[2]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[4], 1);
-    func_800176DC((void *)(wp->set_18[2]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[5], 1);
+    Mem_copy_blocks((void *)(wp->set_18[0]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[0],
+                    1);
+    Mem_copy_blocks((void *)(wp->set_18[0]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[1],
+                    1);
+    Mem_copy_blocks((void *)(wp->set_18[1]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[2],
+                    1);
+    Mem_copy_blocks((void *)(wp->set_18[1]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[3],
+                    1);
+    Mem_copy_blocks((void *)(wp->set_18[2]->clut_18->data_8 & 0xFFFFFF), st00_eve01_clut_save[4],
+                    1);
+    Mem_copy_blocks((void *)(wp->set_18[2]->clut_1C->data_8 & 0xFFFFFF), st00_eve01_clut_save[5],
+                    1);
 }
 
 // k holds the scroll step before it counts the CLUT loop (retail reuses its register). The second
@@ -171,7 +177,7 @@ void st00_eve03_clut_blend(STCOM02_WORK *wp)
     }
     else if (wp->frame_D == 0)
     {
-        func_800176DC(wp->src_14, &D_800AD168[offset], 1);
+        Mem_copy_blocks(wp->src_14, &D_800AD168[offset], 1);
     }
 }
 

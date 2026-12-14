@@ -1358,8 +1358,8 @@ void map_tile_model_draw(uint8 *data, C8001F828_SVEC *pos, uint32 id)
     }
     else
     {
-        shade                 = *(uint32 *)((uint8 *)D_800BADB0 + ((id * 2) & 0xF8));
-        *(uint32 *)0x1F800180 = *(uint32 *)((uint8 *)D_800BADB0 + ((id * 2) & 0xF8) + 4);
+        shade                 = *(uint32 *)((uint8 *)Map_shade_tbl + ((id * 2) & 0xF8));
+        *(uint32 *)0x1F800180 = *(uint32 *)((uint8 *)Map_shade_tbl + ((id * 2) & 0xF8) + 4);
         *(uint32 *)0x1F80013C = (shade & 0xFFFF0000) | 0x1D;
         shade &= 0xFF;
     }
@@ -1659,8 +1659,8 @@ void map_tile_model_draw2(uint8 *data, C8001F828_SVEC *pos, uint32 id)
     }
     else
     {
-        shade                 = *(uint32 *)((uint8 *)D_800BADB0 + ((id * 2) & 0xF8));
-        *(uint32 *)0x1F800180 = *(uint32 *)((uint8 *)D_800BADB0 + ((id * 2) & 0xF8) + 4);
+        shade                 = *(uint32 *)((uint8 *)Map_shade_tbl + ((id * 2) & 0xF8));
+        *(uint32 *)0x1F800180 = *(uint32 *)((uint8 *)Map_shade_tbl + ((id * 2) & 0xF8) + 4);
         *(uint32 *)0x1F80013C = (shade & 0xFFFF0000) | 0x1D;
         shade &= 0xFF;
     }
@@ -2275,8 +2275,8 @@ void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
             C8001F828_SCR_7C = 0x2000000;
         }
         C8001F828_SCR_1BC = C8001F828_SCR_1C0 + 0x172;
-        func_800176DC(Fog_clut_tbl, (void *)0x1F800100, 1);
-        func_800176DC(D_80097C90, (void *)0x1F800120, 1);
+        Mem_copy_blocks(Fog_clut_tbl, (void *)0x1F800100, 1);
+        Mem_copy_blocks(D_80097C90, (void *)0x1F800120, 1);
         C8001F828_SCR_04 = 0;
         scr->vxy         = 0;
         scr->vz.w        = 0;
@@ -2300,7 +2300,7 @@ void Map_draw(void)
     D_800989AC       = 0;
     C8001F828_SCR_75 = D_800C0DE6;
     GTE_SET_MATRIX(0x1F800008);
-    func_800176DC(D_80097C90, (void *)0x1F8001D0, 1);
+    Mem_copy_blocks(D_80097C90, (void *)0x1F8001D0, 1);
     C8001F828_TIME_START = VSync(1);
     if (C8001F828_SCR_75 == 1)
     {
@@ -2346,8 +2346,8 @@ void Map_draw(void)
         C8001F828_SCR_7C = 0x2000000;
     }
     C8001F828_SCR_1BC = C8001F828_SCR_1C0 + 0x172;
-    func_800176DC(Fog_clut_tbl, (void *)0x1F800100, 1);
-    func_800176DC(D_80097C90, (void *)0x1F800120, 1);
+    Mem_copy_blocks(Fog_clut_tbl, (void *)0x1F800100, 1);
+    Mem_copy_blocks(D_80097C90, (void *)0x1F800120, 1);
     C8001F828_TIME_START = VSync(1);
     map_cells_mode_draw();
     C8001F828_TIME_B = (VSync(1) - C8001F828_TIME_START) & 0xFFFF;
