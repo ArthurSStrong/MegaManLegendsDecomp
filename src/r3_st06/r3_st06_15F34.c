@@ -463,7 +463,7 @@ void st06_w5a4_0d_00_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST06_FLOAT *fl
             }
             break;
         case 1:
-            wp->position.y         = ((D_800BBCF8[fl->count_0 & 0x3F] * 16) >> 12) + fl->base_2;
+            wp->position.y         = ((Sin_tbl[fl->count_0 & 0x3F] * 16) >> 12) + fl->base_2;
             wp->position_fixed.v.y = wp->position.y << 16;
             fl->count_0++;
             if (scene->u_8.byte[1] == 1 && scene->value_10 == 0x3C)
@@ -790,7 +790,7 @@ void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
             wp->value_4C.half[0] = (wp->value_4C.half[0] > 0x40) ? 0x40 : wp->value_4C.half[0];
             wp->value_4C.half[1] = pl->position.y - (sint16)(wp->position.y + 0x40);
             Obj_pos_set(wp, wp->value_4C.half[0] << 4,
-                          (D_800BBCF8[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
+                          (Sin_tbl[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
             if (st06_w5a4_0d_01_obj_ahead_check(wp))
             {
                 wp->routine_2 = 5;
@@ -1191,7 +1191,7 @@ void st06_w5a4_0d_01_action_6(ST06_CRAB *wp)
                     }
                 }
                 Obj_pos_set(wp, wp->value_4C.half[0] + 0x100,
-                              ((D_800BBCF8[body->u_4.h.timer_4] * 5) >> 7) + wp->value_4C.half[1],
+                              ((Sin_tbl[body->u_4.h.timer_4] * 5) >> 7) + wp->value_4C.half[1],
                               0);
                 body->u_4.h.timer_4 = (body->u_4.h.timer_4 + 1) & 0x3F;
                 if (wp->value_4C.half[0] < 0x80)

@@ -67,9 +67,9 @@ void Entry_walk_main(CODE486_TASK *task)
         case 5:
             if (Sce_flag_test(0x7B2) == 0)
             {
-                Room_entry_mode = 1;
+                Room_entry_mode     = 1;
                 Room_entry_fade_out = 10;
-                Room_entry_fade_in = 2;
+                Room_entry_fade_in  = 2;
                 task->routine_1++;
             }
             break;
@@ -4611,7 +4611,7 @@ void Ride_clear(sint32 key)
     PL_WORK5A4 *objs5a4;
     PL_WORK10C *objs10c;
 
-    mask    = D_8009888C;
+    mask    = Player_work_used;
     players = (PL_WORK5F4 *)&Player_work;
     for (i = 0; i < 2; i++, players++)
     {

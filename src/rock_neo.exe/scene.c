@@ -71,7 +71,7 @@ void sce_work_reset(sint32 arg)
         }
     }
     *(uint32 *)&Scene_work = 0;
-    D_800989F8             = 0;
+    Room_work              = 0;
     D_800989FC             = 0;
     D_80098A00             = 0;
 }
@@ -494,22 +494,22 @@ void Sce_camera_apply(void)
     SCENE_SLOT *slot;
     SCENE_CAM *cam;
 
-    cam = &D_800BC730;
-    if (D_800BC730.flag_3 == 0)
+    cam = &Sce_camera_work;
+    if (Sce_camera_work.flag_3 == 0)
     {
-        pos[0] = (D_800BC730.pos_10 + D_800BC730.off_A0) >> 16;
-        pos[1] = (D_800BC730.pos_14 + D_800BC730.off_A4) >> 16;
-        pos[2] = (D_800BC730.pos_18 + D_800BC730.off_A8) >> 16;
+        pos[0] = (Sce_camera_work.pos_10 + Sce_camera_work.off_A0) >> 16;
+        pos[1] = (Sce_camera_work.pos_14 + Sce_camera_work.off_A4) >> 16;
+        pos[2] = (Sce_camera_work.pos_18 + Sce_camera_work.off_A8) >> 16;
     }
     else
     {
-        slot              = Scene_work.slot_24[D_800BC730.index_9];
-        D_800BC730.pos_10 = slot->pos_1C + D_800BC730.value_B0;
-        D_800BC730.pos_14 = slot->pos_20 + D_800BC730.value_B4;
-        D_800BC730.pos_18 = slot->pos_24 + D_800BC730.value_B8;
-        pos[0]            = D_800BC730.pos_10 >> 16;
-        pos[1]            = D_800BC730.pos_14 >> 16;
-        pos[2]            = D_800BC730.pos_18 >> 16;
+        slot                   = Scene_work.slot_24[Sce_camera_work.index_9];
+        Sce_camera_work.pos_10 = slot->pos_1C + Sce_camera_work.value_B0;
+        Sce_camera_work.pos_14 = slot->pos_20 + Sce_camera_work.value_B4;
+        Sce_camera_work.pos_18 = slot->pos_24 + Sce_camera_work.value_B8;
+        pos[0]                 = Sce_camera_work.pos_10 >> 16;
+        pos[1]                 = Sce_camera_work.pos_14 >> 16;
+        pos[2]                 = Sce_camera_work.pos_18 >> 16;
     }
     if (cam->mode_8 == 0)
     {
@@ -684,7 +684,7 @@ void Sce_camera_script_exec(void)
     sint32 done;
 
     sw  = &Scene_work;
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     if (*(sint32 *)D_800BC7F0 != -1)
     {
         done = 0;

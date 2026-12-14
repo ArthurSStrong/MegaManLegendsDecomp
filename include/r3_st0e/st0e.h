@@ -798,7 +798,7 @@ void Obj_item_drop(void *wp, STCOM_SVECTOR *pos, STCOM_EFFECT *effect);
 
 void st0e_pickup_main(ST0E_PROP *wp);
 
-extern sint16 D_800BBCF8[]; // ROCK_NEO.EXE: a sine table
+extern sint16 Sin_tbl[]; // ROCK_NEO.EXE: a sine table
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 void st0e_w50_08_variant_0_1(ST0E_LEVER *wp);

@@ -551,7 +551,7 @@ extern sint32 D_800BC770;
 extern sint32 D_800BC774;
 extern sint32 D_800BC778;
 
-extern ST1B_CAM D_800BC730;
+extern ST1B_CAM Sce_camera_work;
 extern ST1B_ENTRY Room_entry;
 
 #endif

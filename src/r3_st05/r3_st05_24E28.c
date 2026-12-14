@@ -653,12 +653,12 @@ void st05_shl22_demo_2(ST05_OBJ *wp)
     if (wp->routine_3 >= 4)
     {
         Sce_camera_start(0, 0, 0);
-        D_800BC730.pos_10 = wp->position.x << 16;
-        D_800BC730.pos_14 = (wp->position.y - 0x12C) << 16;
-        D_800BC730.pos_18 = wp->position.z << 16;
-        D_800BC730.rot_40 = (wp->rotation.y + 0x600) << 16;
-        D_800BC730.rot_44 = 0x01000000;
-        D_800BC730.rot_48 = 0x03000000;
+        Sce_camera_work.pos_10 = wp->position.x << 16;
+        Sce_camera_work.pos_14 = (wp->position.y - 0x12C) << 16;
+        Sce_camera_work.pos_18 = wp->position.z << 16;
+        Sce_camera_work.rot_40 = (wp->rotation.y + 0x600) << 16;
+        Sce_camera_work.rot_44 = 0x01000000;
+        Sce_camera_work.rot_48 = 0x03000000;
         wp->u_C.b.byte_C++;
     }
 }

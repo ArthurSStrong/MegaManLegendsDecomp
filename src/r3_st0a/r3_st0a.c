@@ -44,14 +44,14 @@ void st0a_room_init(void)
 void st0a_room_reset(void)
 {
     Sce_slot_list_clear();
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
     Sce_exit_lock_list(st0a_exit_lock_ids, st0a_exit_lock_tbl[STAGE_GAME_VALUE_52]);
 }
 
 // Runs the current room's script.
 void st0a_room_script(void)
 {
-    st0a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st0a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st0a_script_nop(void)

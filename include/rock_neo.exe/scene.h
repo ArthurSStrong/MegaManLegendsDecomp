@@ -152,7 +152,7 @@ extern uint16 D_800C0C2A;
 extern uint32 D_800988E8;
 extern uint32 D_800ACDBC[];
 extern uint32 D_800BE438[];
-extern uint32 D_800989F8;
+extern uint32 Room_work;
 extern uint32 D_800989FC;
 extern uint32 D_80098A00;
 extern sint32 D_800BC740;
@@ -267,7 +267,7 @@ typedef struct
     uint32 *cmd_C0;
 } SCENE_CAM;
 
-extern SCENE_CAM D_800BC730;
+extern SCENE_CAM Sce_camera_work;
 SCENE_SLOT *Open_EM_WORK(void);
 SCENE_SLOT *Open_WORK_5A4(void);
 SCENE_SLOT *Open_SHL_WORK(void);

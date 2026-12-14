@@ -250,7 +250,7 @@ void Sce_room_load(void);
 extern uint32 Sound_flags;
 void Sub_screen_gauge_set(sint32 x, sint32 y, sint32 width, sint32 row);
 void Sub_screen_status_calc(SUB_WORK *wp, sint32 slot);
-extern uint8 D_8008D7E8[][5][4];
+extern uint8 Weapon_bar_tbl[][5][4];
 extern uint16 D_8008DB08[];
 extern uint8 D_8008D7EC[];
 // Defined as uint8 in code_8005C258.c; Sub_screen_item tests v0 without an andi, so it saw int.

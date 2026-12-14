@@ -428,44 +428,44 @@ void stcom22_lift_exit(STCOM22_WORK *wp)
 {
     STCOM22_ENTRY *entry;
 
-    entry      = &Room_entry;
+    entry           = &Room_entry;
     Room_entry_mode = 1;
     Sound_call2(0x179, &wp->pos_38);
     if (Game_work.value_50 == 0xE)
     {
-        Room_entry_stage = 0xC;
+        Room_entry_stage  = 0xC;
         Room_entry_dest_x = 0xBEC;
         Room_entry_dest_y = -1;
-        Room_entry_room = 0;
+        Room_entry_room   = 0;
         Room_entry_dest_z = 0x13FD;
-        Room_entry_rot = 0;
+        Room_entry_rot    = 0;
     }
     else if (Game_work.value_50 == 0x14)
     {
-        Room_entry_stage = 0xB;
-        Room_entry_room = 2;
+        Room_entry_stage  = 0xB;
+        Room_entry_room   = 2;
         Room_entry_dest_x = -0x200;
         Room_entry_dest_y = -0x101;
         Room_entry_dest_z = -0x271;
-        Room_entry_rot = 0;
+        Room_entry_rot    = 0;
     }
     else if (STCOM22_GAME->value_7B != 0)
     {
-        Room_entry_stage = 0x13;
-        Room_entry_room = 0xC;
+        Room_entry_stage  = 0x13;
+        Room_entry_room   = 0xC;
         Room_entry_dest_y = -1;
         Room_entry_dest_z = -0x1C0;
         Room_entry_dest_x = 0;
-        Room_entry_rot = 0x800;
+        Room_entry_rot    = 0x800;
     }
     else
     {
-        Room_entry_stage = 0xA;
+        Room_entry_stage  = 0xA;
         Room_entry_dest_x = -0x1A00;
         Room_entry_dest_y = -0x601;
-        Room_entry_room = 0;
+        Room_entry_room   = 0;
         Room_entry_dest_z = 0x17E0;
-        Room_entry_rot = 0;
+        Room_entry_rot    = 0;
     }
     entry->fade_out = 0xFF;
     entry->flags15  = 0;

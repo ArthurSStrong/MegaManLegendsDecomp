@@ -43,7 +43,7 @@ void st0f_room_reset(void)
 {
     Sce_slot_list_clear();
     Sce_exit_lock_list(st0f_exit_lock_ids, st0f_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -51,11 +51,11 @@ void st0f_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st0f_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st0f_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st0f_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st0f_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 
@@ -447,7 +447,7 @@ void st0f_room3_script_10(STAGE_ROOM_WORK *wp)
 
 sint32 st0f_room0_first_script(void)
 {
-    if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x27) && Sce_flag_test(0x207) &&
+    if (Room_work.routine_4 == 0 && Sce_flag_test(0x27) && Sce_flag_test(0x207) &&
         !Sce_flag_test(0x545))
     {
         Sce_slot_open_keep(st0f_room0_slots);

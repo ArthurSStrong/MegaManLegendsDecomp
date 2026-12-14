@@ -42,7 +42,7 @@ typedef struct
 typedef void (*ST02_EV_FUNC)(STAGE_EV *wp);
 
 extern ST02_MUSIC D_80106C28[];
-extern uint8 D_800989FC[]; // the room work's routine_4 (D_800989F8 + 4)
+extern uint8 D_800989FC[]; // the room work's routine_4 (Room_work + 4)
 extern sint8 D_800BBB38;
 extern sint8 D_800BBB70;
 extern sint8 D_800BBBA8;

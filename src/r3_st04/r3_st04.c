@@ -77,7 +77,7 @@ void st04_room_reset(void)
             Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[12]);
         }
     }
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -85,11 +85,11 @@ void st04_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st04_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st04_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st04_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st04_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 

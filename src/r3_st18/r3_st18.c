@@ -41,13 +41,13 @@ void st18_room_init(void)
 // Resets the room script's routines.
 void st18_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st18_room_script(void)
 {
-    st18_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st18_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st18_room0_script_0(STAGE_ROOM_WORK *wp)

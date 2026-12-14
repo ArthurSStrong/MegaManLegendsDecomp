@@ -5176,7 +5176,7 @@ void st1a_w5a4_13_02_action_0(ST1A_OBJ *wp)
         case 1:
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(wp, 0,
-                          ((D_800BBCF8[bp->hit_0.value_4] << 8) >> 16) + wp->value_4C.words.integer,
+                          ((Sin_tbl[bp->hit_0.value_4] << 8) >> 16) + wp->value_4C.words.integer,
                           0);
             if (bp->hit_0.value_4 == 0x3F)
             {
@@ -5246,7 +5246,7 @@ void st1a_w5a4_13_02_action_1(ST1A_OBJ *wp)
             wp->value_4C.words.integer = STAGE_PL.value_3AA + bp->value_50 - wp->position.y;
             Obj_pos_set(
                 wp, wp->value_4C.half[0],
-                ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer, 0);
+                ((Sin_tbl[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer, 0);
             if (wp->value_4C.half[0] < 0x600)
             {
                 wp->value_4C.half[0] += 0x60;
@@ -5318,7 +5318,7 @@ void st1a_w5a4_13_02_action_2(ST1A_OBJ *wp)
             wp->value_64.words.integer += wp->value_64.half[0];
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
                 0);
             for (i = 0; i < 16; i++)
             {
@@ -5357,7 +5357,7 @@ void st1a_w5a4_13_02_action_2(ST1A_OBJ *wp)
         case 3:
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
                 0);
             for (i = 0; i < 16; i++)
             {
@@ -5405,7 +5405,7 @@ void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
                              0xFFF;
             wp->value_4C.words.integer = STAGE_PL.value_3AA + bp->value_50 - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer,
                 0);
             bp->hit_0.value_4 = (bp->hit_0.value_4 + 2) & 0x3F;
             if (wp->value_A7 < 0)
@@ -5536,7 +5536,7 @@ void st1a_w5a4_13_02_action_4(ST1A_OBJ *wp)
             wp->value_64.words.integer += wp->value_64.half[0];
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
                 0);
             for (i = 0; i < 16; i++)
             {
@@ -5631,7 +5631,7 @@ void st1a_w5a4_13_02_action_4(ST1A_OBJ *wp)
             wp->value_64.words.integer -= wp->value_64.half[0];
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 24) + wp->value_4C.words.integer,
                 0);
             for (i = 0; i < 16; i++)
             {
@@ -5806,7 +5806,7 @@ void st1a_w5a4_13_02_action_6(ST1A_OBJ *wp)
         case 1:
             wp->value_4C.words.integer = STAGE_PL.value_3AA + bp->value_50 - wp->position.y;
             Obj_pos_set(
-                wp, 0, ((D_800BBCF8[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer,
+                wp, 0, ((Sin_tbl[bp->hit_0.value_4] << 16) >> 22) + wp->value_4C.words.integer,
                 0);
             bp->hit_0.value_4 = (bp->hit_0.value_4 + 2) & 0x3F;
             if (--bp->hit_0.value_6 < 0)
@@ -6006,7 +6006,7 @@ void st1a_w5a4_13_02_action_7(ST1A_OBJ *wp)
         case 1:
             wp->value_4C.words.integer = bp->value_50 + Scr_height_check(wp) - wp->position.y;
             Obj_pos_set(wp, 0,
-                          ((D_800BBCF8[bp->hit_0.value_4] << 8) >> 16) + wp->value_4C.words.integer,
+                          ((Sin_tbl[bp->hit_0.value_4] << 8) >> 16) + wp->value_4C.words.integer,
                           0);
             if (bp->hit_0.value_4 == 0x3F)
             {
@@ -7202,9 +7202,9 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
                     fx->value_D           = 3;
                     fx->timer_E           = 1;
                     fx->variant_3         = 0x22;
-                    fx->sprite.position.x = wp->position.x + ((D_800BBCF8[i] << 16) >> 20);
+                    fx->sprite.position.x = wp->position.x + ((Sin_tbl[i] << 16) >> 20);
                     fx->sprite.position.y = -0x1F - (rand() & 0x3F);
-                    fx->sprite.position.z = wp->position.z + ((D_800BAEB0[i] << 16) >> 20);
+                    fx->sprite.position.z = wp->position.z + ((Cos_tbl[i] << 16) >> 20);
                     i                     = (i + 0x15) & 0x3F;
                 }
             }

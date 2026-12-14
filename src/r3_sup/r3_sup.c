@@ -110,8 +110,8 @@ void sup_draw(void)
     sup_objs_draw();
     index = SUP_DISPLAY_INDEX;
     link  = Disp_env_ptr;
-    setaddr(D_800A4D40[index], getaddr(&link->tag));
-    setaddr(&link->tag, &D_800A4D40[index][0x1000] - 1);
+    setaddr(Ot_buf[index], getaddr(&link->tag));
+    setaddr(&link->tag, &Ot_buf[index][0x1000] - 1);
 }
 
 void sup_map_draw(void)
@@ -617,7 +617,7 @@ void sup_weapon_equip_select(void)
     }
 }
 
-// The price row is reached as a pointer (`D_8008D8EC + kind * 20`): indexing the flat table
+// The price row is reached as a pointer (`Weapon_price_tbl + kind * 20`): indexing the flat table
 // with `kind * 20 + level` folds into (kind * 20 + level) * 2 instead of retail's row + level * 2.
 void sup_weapon_upgrade_select(void)
 {
@@ -669,7 +669,7 @@ void sup_weapon_upgrade_select(void)
     {
         Moji_task_kill(0);
         Moji_amount_set(
-            (D_8008D8EC +
+            (Weapon_price_tbl +
              D_801DC208.value_60 * 20)[Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]][0]] *
             10);
         MojiTaskExec(0, SUP_SCRIPT, 0x99);
@@ -712,7 +712,8 @@ void sup_weapon_upgrade_stat(void)
         }
     }
     level = *(Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]] + D_801DC208.value_96);
-    price = ((uint16(*)[5][4])D_8008D8EC)[D_801DC208.value_60][D_801DC208.value_96][level] * 10;
+    price =
+        ((uint16(*)[5][4])Weapon_price_tbl)[D_801DC208.value_60][D_801DC208.value_96][level] * 10;
     if (redraw)
     {
         Moji_task_kill(0);
@@ -796,7 +797,7 @@ void sup_weapon_list_draw(void)
     {
         p                 = (*SUP_PACKET_PTR)++;
         *(u_long *)p      = 0x09000000;
-        j                 = D_800BBCF8[(SUP_SCRATCH_02 & 0xF) * 2] >> 5;
+        j                 = Sin_tbl[(SUP_SCRATCH_02 & 0xF) * 2] >> 5;
         *(u_long *)&p->r0 = 0x2E000000 | (j << 16) | (j << 8) | j;
         p->x0 = p->x2 = D_801DC208.value_64 + 0x11;
         p->x1 = p->x3 = D_801DC208.value_64 + 0x31;
@@ -812,15 +813,15 @@ void sup_weapon_list_draw(void)
     }
     if (Sce_flag_test(D_801DC0C8[D_801DC208.value_60] + 0x4C0))
     {
-        sup_weapon_bar_draw(D_8008D7E8[i][0][(sint8)Player_work.level_4f4[D_801DC0C8[i]][0]],
+        sup_weapon_bar_draw(Weapon_bar_tbl[i][0][(sint8)Player_work.level_4f4[D_801DC0C8[i]][0]],
                             0, 0);
-        sup_weapon_bar_draw(D_8008D7E8[i][1][(sint8)Player_work.level_4f4[D_801DC0C8[i]][1]],
+        sup_weapon_bar_draw(Weapon_bar_tbl[i][1][(sint8)Player_work.level_4f4[D_801DC0C8[i]][1]],
                             12, 0);
-        sup_weapon_bar_draw(D_8008D7E8[i][2][(sint8)Player_work.level_4f4[D_801DC0C8[i]][2]],
+        sup_weapon_bar_draw(Weapon_bar_tbl[i][2][(sint8)Player_work.level_4f4[D_801DC0C8[i]][2]],
                             24, 0);
-        sup_weapon_bar_draw(D_8008D7E8[i][3][(sint8)Player_work.level_4f4[D_801DC0C8[i]][3]],
+        sup_weapon_bar_draw(Weapon_bar_tbl[i][3][(sint8)Player_work.level_4f4[D_801DC0C8[i]][3]],
                             36, 0);
-        sup_weapon_bar_draw(D_8008D7E8[i][4][(sint8)Player_work.level_4f4[D_801DC0C8[i]][4]],
+        sup_weapon_bar_draw(Weapon_bar_tbl[i][4][(sint8)Player_work.level_4f4[D_801DC0C8[i]][4]],
                             48, 0);
         p            = (*SUP_PACKET_PTR)++;
         *(u_long *)p = 0x09000000;
@@ -847,7 +848,7 @@ void sup_weapon_list_draw(void)
     }
     if (D_801DC208.routine_2 == 3 && D_801DC208.routine_3 >= 5 && D_801DC208.routine_3 < 8)
     {
-        j = (D_8008D7E8[i][D_801DC208.value_96] +
+        j = (Weapon_bar_tbl[i][D_801DC208.value_96] +
              1)[*(Player_work.level_4f4[D_801DC0C8[i]] + D_801DC208.value_96)];
         if (j != 0)
         {
@@ -1482,7 +1483,7 @@ void sup_move_load(void)
             Sound_se_stop_all();
             Sound_flags |= 0x800;
             Room_entry_stage = Game_work.area_50.b.stage;
-            Room_entry_room = Game_work.area_50.b.room;
+            Room_entry_room  = Game_work.area_50.b.room;
             Sound_bgm_change_check();
             Sce_stage_load();
             Sce_room_load();

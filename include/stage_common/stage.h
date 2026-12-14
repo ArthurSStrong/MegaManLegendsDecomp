@@ -45,7 +45,7 @@ typedef struct
 // A 0x3C0-byte work slot (defined below).
 typedef struct STAGE_WORK STAGE_WORK;
 
-// The room script work at D_800989F8 (ROCK_NEO's CODE68_WORK).
+// The room script work, Room_work (ROCK_NEO's CODE68_WORK).
 typedef struct STAGE_ROOM_WORK STAGE_ROOM_WORK;
 typedef void (*STAGE_ROOM_FUNC)(STAGE_ROOM_WORK *wp);
 
@@ -195,10 +195,10 @@ typedef struct
 } STAGE_SCENE_WORK;
 
 extern STAGE_SCENE_WORK Scene_work;
-extern STAGE_ROOM_WORK D_800989F8;
+extern STAGE_ROOM_WORK Room_work;
 // An array: GCC keeps its address in a register for a read-modify-write.
 extern STAGE_SUB_STATE Code800133D8_work[];
-extern uint8 D_80098A8C;
+extern uint8 Disp_env_hold;
 extern uint8 D_800A395C;
 extern uint8 *D_800BC7F0;
 void Title_task(void); // ROCK_NEO.EXE
@@ -722,7 +722,7 @@ typedef struct
 } STAGE_SOUND_WORK;
 
 extern STAGE_SOUND_WORK Sound_work;
-extern uint8 D_80098840;
+extern uint8 Sound_fade_speed;
 extern uint8 Sound_fade_flags;
 void Cd_read_comb(sint32 id);
 sint32 Cd_read_sync2(void);

@@ -192,16 +192,16 @@ void st1a_event_43_step_2(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            Room_entry_mode = 2;
-            Room_entry_stage = 0x1A;
-            Room_entry_room = 1;
-            Room_entry_dest_y = -1;
-            Room_entry_dest_z = 0x800;
-            Room_entry_rot = 0x800;
-            Room_entry_dest_x = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 0x1A;
+            Room_entry_room     = 1;
+            Room_entry_dest_y   = -1;
+            Room_entry_dest_z   = 0x800;
+            Room_entry_rot      = 0x800;
+            Room_entry_dest_x   = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 1;
+            Room_entry_fade_in  = 1;
             Sound_call(0x2D, 0, 0);
             wp->flags_0 = 0;
             break;
@@ -959,16 +959,16 @@ void st1a_face_update_24a8(void)
 
 void st1a_entry_set(uint8 arg0)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x1A;
-    Room_entry_room = arg0;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x1A;
+    Room_entry_room     = arg0;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void st1a_event_44_glow_draw(sint32 x, sint32 y, sint16 radius, sint16 shade)
@@ -1583,15 +1583,15 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
             {
                 Fade_start(0);
             }
-            Room_entry_mode = -1;
-            Room_entry_fade_in = 0xFF;
-            Room_entry_stage = 0x1A;
-            Room_entry_room = 0xF;
-            Room_entry_dest_y = -1;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_rot = 0x800;
-            Room_entry_flags = 0;
+            Room_entry_mode     = -1;
+            Room_entry_fade_in  = 0xFF;
+            Room_entry_stage    = 0x1A;
+            Room_entry_room     = 0xF;
+            Room_entry_dest_y   = -1;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_rot      = 0x800;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
             st1a_w5a4_13_02_open();
             Player_control_on(pl);
@@ -1654,16 +1654,16 @@ void st1a_face_update_3a4c(void)
 
 void st1a_entry_set_3b34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x1A;
-    Room_entry_room = arg0;
-    Room_entry_dest_x = arg1;
-    Room_entry_dest_y = arg2;
-    Room_entry_dest_z = arg3;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x1A;
+    Room_entry_room     = arg0;
+    Room_entry_dest_x   = arg1;
+    Room_entry_dest_y   = arg2;
+    Room_entry_dest_z   = arg3;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
-    Room_entry_rot = (sint16)arg4;
+    Room_entry_fade_in  = 0xFF;
+    Room_entry_rot      = (sint16)arg4;
 }
 
 void st1a_event_45_darken(uint8 shade)
@@ -2313,17 +2313,17 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
             pos.z = 0xB00;
             Map_obj_model_swap(Scr_map_cell_get(2, &pos), 0x40B00);
             Map_obj_model_swap(Scr_map_cell_get(0xF, &pos), 0x40B00);
-            Room_entry_mode = -1;
-            Room_entry_stage = 0x1A;
-            Room_entry_room = 0xF;
-            Room_entry_dest_y = -1;
-            Room_entry_rot = 0x800;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = -1;
+            Room_entry_stage    = 0x1A;
+            Room_entry_room     = 0xF;
+            Room_entry_dest_y   = -1;
+            Room_entry_rot      = 0x800;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 0xFF;
-            wp->obj_A0 = st1a_w5a4_16_open();
+            Room_entry_fade_in  = 0xFF;
+            wp->obj_A0          = st1a_w5a4_16_open();
             Sound_call(0x2F, 1, 0);
             Player_control_on(pl);
             wp->flags_0 = 0;
@@ -2472,16 +2472,16 @@ void st1a_event_46_step_2(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            Room_entry_mode = 2;
-            Room_entry_stage = 0x1B;
-            Room_entry_room = 1;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_y = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_rot = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 0x1B;
+            Room_entry_room     = 1;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_y   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_rot      = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 0xFF;
+            Room_entry_fade_in  = 0xFF;
             Sce_no_advance();
             wp->flags_0 = 0;
             break;
@@ -3280,16 +3280,16 @@ void st1a_event_46_script_step_34(STAGE_ROOM *wp)
 
 void st1a_entry_set_6f38(sint32 index)
 {
-    Room_entry_room = index;
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x17;
-    Room_entry_flags = 0;
+    Room_entry_room     = index;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x17;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
-    Room_entry_dest_x = STAGE_PL.pos_438.x;
-    Room_entry_dest_y = STAGE_PL.pos_438.y;
-    Room_entry_dest_z = STAGE_PL.pos_438.z;
-    Room_entry_rot = STAGE_PL.value_442;
+    Room_entry_fade_in  = 0xFF;
+    Room_entry_dest_x   = STAGE_PL.pos_438.x;
+    Room_entry_dest_y   = STAGE_PL.pos_438.y;
+    Room_entry_dest_z   = STAGE_PL.pos_438.z;
+    Room_entry_rot      = STAGE_PL.value_442;
 }
 
 void st1a_face_mouth_set_6fbc(sint32 index)

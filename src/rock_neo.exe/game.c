@@ -33,7 +33,7 @@ void Game_init(GAME_WORK *wp)
     wp->value6c        = -1;
     wp->flags_81       = 0;
     wp->flags_83       = 0;
-    Room_entry_mode         = 0;
+    Room_entry_mode    = 0;
     Work_init_all(1);
     if (mode == 0)
     {
@@ -316,8 +316,8 @@ void game_update(void)
     Em_work_draw();
     index = CODE800133D8_DISPLAY_INDEX;
     link  = Disp_env_ptr;
-    setaddr(D_800A4D40[index], getaddr(&link->tag));
-    setaddr(&link->tag, &D_800A4D40[index][0x1000] - 1);
+    setaddr(Ot_buf[index], getaddr(&link->tag));
+    setaddr(&link->tag, &Ot_buf[index][0x1000] - 1);
 }
 
 void player_entry_set(PL_WORK *wp, ROOM_ENTRY *entry, sint32 reset)
@@ -522,16 +522,16 @@ void support_warp_set(sint32 mode)
 {
     if (mode == 2)
     {
-        Room_entry_mode         = 3;
-        Room_entry_stage         = 24;
-        Room_entry_dest_y         = -1;
-        Room_entry_fade_in         = 255;
+        Room_entry_mode    = 3;
+        Room_entry_stage   = 24;
+        Room_entry_dest_y  = -1;
+        Room_entry_fade_in = 255;
         Game_work.flags_79 = 27;
-        Room_entry_room         = 0;
-        Room_entry_dest_x         = 0;
-        Room_entry_dest_z         = 0;
-        Room_entry_rot         = 0;
-        Room_entry_flags         = 0;
+        Room_entry_room    = 0;
+        Room_entry_dest_x  = 0;
+        Room_entry_dest_z  = 0;
+        Room_entry_rot     = 0;
+        Room_entry_flags   = 0;
         Game_work.flags_7a = 1;
     }
 }

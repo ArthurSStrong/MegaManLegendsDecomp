@@ -537,7 +537,7 @@ typedef struct
 
 #define ST08_SCENE (*(ST08_SCENE_WORK *)&Scene_work)
 
-extern STAGE_CAM D_800BC730;
+extern STAGE_CAM Sce_camera_work;
 
 void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner);
 

@@ -62,7 +62,7 @@ void st03_event_1c_step_1(ST03_ROOM_WORK *wp)
     ST03_CAM *cam;
     ST03_PL *pl;
 
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     pl  = ST03_PL_PTR;
     switch (wp->routine_5)
     {
@@ -253,12 +253,12 @@ void st03_event_1f_step_1(ST03_ROOM_WORK *wp)
             pl->rot_440.y = Calc_degree2(&pl->pos_438, &wp->child_24->position);
             pl->rot_440.z = 0;
             Sce_camera_start(0, 0, 0);
-            D_800BC730.pos_10 = 0xF6400000;
-            D_800BC730.pos_14 = 0xFF7C0000;
-            D_800BC730.pos_18 = 0xAEB90000;
-            D_800BC730.rot_40 = 0x8000000;
-            D_800BC730.rot_44 = 0;
-            D_800BC730.rot_48 = 0;
+            Sce_camera_work.pos_10 = 0xF6400000;
+            Sce_camera_work.pos_14 = 0xFF7C0000;
+            Sce_camera_work.pos_18 = 0xAEB90000;
+            Sce_camera_work.rot_40 = 0x8000000;
+            Sce_camera_work.rot_44 = 0;
+            Sce_camera_work.rot_48 = 0;
             pl->flags_0 &= ~2;
             wp->routine_5++;
             break;

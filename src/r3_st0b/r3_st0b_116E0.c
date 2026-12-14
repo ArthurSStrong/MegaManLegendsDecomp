@@ -133,7 +133,7 @@ void st0b_scene_boat_main(ST0B_ACTOR_C *wp, uint16 *bob)
     switch (wp->routine_1)
     {
         case 0:
-            wp->position.y = bob[1] + ((D_800BBCF8[bob[0] & 0x3F] * 5) >> 12);
+            wp->position.y = bob[1] + ((Sin_tbl[bob[0] & 0x3F] * 5) >> 12);
             bob[0]++;
             wp->position_fixed.y = wp->position.y << 16;
             break;
@@ -391,7 +391,7 @@ void st0b_sign_move(STAGE_PROP *wp, uint16 *bob)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     st0b_sign_tbl[wp->routine_0](wp, bob);
-    wp->position.y = bob[1] + ((D_800BBCF8[bob[0] & 0x3F] * 5) >> 12);
+    wp->position.y = bob[1] + ((Sin_tbl[bob[0] & 0x3F] * 5) >> 12);
     bob[0]++;
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
@@ -572,7 +572,7 @@ void st0b_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
 {
     if (wp->u_C.b.byte_C == 0)
     {
-        wp->position.y = bob[1] + ((D_800BBCF8[bob[0] & 0x3F] * 5) >> 12);
+        wp->position.y = bob[1] + ((Sin_tbl[bob[0] & 0x3F] * 5) >> 12);
         bob[0]++;
     }
     else

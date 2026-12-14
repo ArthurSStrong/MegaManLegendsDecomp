@@ -718,7 +718,7 @@ typedef struct
 extern SPAWN_GAME_VIEW Spawn_game __asm__("Game_work");
 #define SPAWN_GAME Spawn_game
 
-extern uint32 D_8009888C;
+extern uint32 Player_work_used;
 void Obj_spawn_list(SPAWN_ENTRY *e, sint32 spawn_player);
 
 // Skeleton owner for the bone-matrix pass.

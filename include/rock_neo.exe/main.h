@@ -58,7 +58,7 @@ typedef struct
     char *text;
 } DEBUG_TEXT;
 
-extern uint8 D_80098A8C;
+extern uint8 Disp_env_hold;
 extern volatile sint32 D_80098A90;
 extern sint32 D_800D9B00;
 extern sint32 D_800D9BCC;
@@ -68,8 +68,8 @@ extern u_long D_8009AE48[][0x200];
 extern uint32 D_800806EC[][2];
 extern uint8 D_800C0FC0[];
 extern DISP_ENV D_800C0C48[2];
-extern sint16 D_800BAEB0[];
-extern sint16 D_800BBCF8[];
+extern sint16 Cos_tbl[];
+extern sint16 Sin_tbl[];
 extern DEBUG_TEXT D_80080730[];
 extern DEBUG_TEXT D_80080858[];
 extern char D_800979A4[];

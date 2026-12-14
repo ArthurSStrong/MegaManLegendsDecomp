@@ -410,7 +410,7 @@ typedef struct
     uint8 value_44E;                   // 44E
 } ST04_PL_WORK;
 
-extern STAGE_CAM D_800BC730;
+extern STAGE_CAM Sce_camera_work;
 void Moji_task_kill(sint32 arg);
 
 #define ST04_PL ((ST04_PL_WORK *)&Player_work)

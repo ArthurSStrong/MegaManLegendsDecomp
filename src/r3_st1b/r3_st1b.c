@@ -33,17 +33,17 @@ void st1b_event_54_run(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            Room_entry_mode  = 2;
-            Room_entry_stage  = 8;
-            Room_entry_room  = 1;
-            Room_entry_dest_x  = -0x100;
-            Room_entry_dest_y  = -1;
-            Room_entry_rot  = 0;
-            Room_entry_dest_z  = 0x80;
-            Room_entry_flags  = 0;
-            Room_entry_fade_out  = 0xFF;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 8;
+            Room_entry_room     = 1;
+            Room_entry_dest_x   = -0x100;
+            Room_entry_dest_y   = -1;
+            Room_entry_rot      = 0;
+            Room_entry_dest_z   = 0x80;
+            Room_entry_flags    = 0;
+            Room_entry_fade_out = 0xFF;
             Room_entry_fade_in  = 2;
-            wp->flags_0 = 0;
+            wp->flags_0         = 0;
             break;
     }
 }
@@ -83,7 +83,7 @@ void st1b_event_56_step_1(STAGE_ROOM *wp)
     ST1B_CAM *cam;
     ST1B_ENTRY *req;
     STAGE_PL_VIEW *pl;
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     req = &Room_entry;
     pl  = &STAGE_PL;
     switch (wp->routine_5)
@@ -250,7 +250,7 @@ void st1b_room_reset(void)
 {
     Sce_slot_list_clear();
     Sce_exit_lock_list(st1b_exit_lock_ids, st1b_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -260,7 +260,7 @@ void st1b_room_script(void)
     {
         if (STAGE_GAME_VALUE_52 != 0xB)
         {
-            st1b_first_script_tbl[Game_work.value_51](&D_800989F8);
+            st1b_first_script_tbl[Game_work.value_51](&Room_work);
         }
         else
         {
@@ -269,7 +269,7 @@ void st1b_room_script(void)
     }
     if (Sce_flag_test(0x1FF))
     {
-        st1b_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st1b_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 

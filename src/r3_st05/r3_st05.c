@@ -1101,16 +1101,16 @@ void st05_event_06_script_1_step_23(void)
 
 void st05_entry_set(uint8 arg0)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 5;
-    Room_entry_dest_x = 0x400;
-    Room_entry_dest_y = -1;
-    Room_entry_dest_z = 0x1BE0;
-    Room_entry_rot = 0x800;
-    Room_entry_room = arg0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 5;
+    Room_entry_dest_x   = 0x400;
+    Room_entry_dest_y   = -1;
+    Room_entry_dest_z   = 0x1BE0;
+    Room_entry_rot      = 0x800;
+    Room_entry_room     = arg0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 // Draws the subtractive full-screen quad of event 06.
@@ -1455,7 +1455,7 @@ void st05_event_07_child_demo(STAGE_ROOM *wp)
             t                         = wp->frame_10 - 0x3C;
             child->position.x         = (t * 0x8C + (0x20 - t) * 0x400) / 32;
             child->position.z         = (t * 0x1C7B + (0x20 - t) * 0x2100) / 32;
-            child->position.y         = Scr_height_check(child) + (-(D_800BBCF8[t] << 9) >> 12);
+            child->position.y         = Scr_height_check(child) + (-(Sin_tbl[t] << 9) >> 12);
             child->position_fixed.v.x = child->position.x << 16;
             child->position_fixed.v.y = child->position.y << 16;
             child->position_fixed.v.z = child->position.z << 16;

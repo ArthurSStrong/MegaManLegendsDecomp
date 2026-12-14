@@ -40,13 +40,13 @@ void st15_room_init(void)
 // Resets the room script's routines.
 void st15_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st15_room_script(void)
 {
-    st15_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st15_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st15_room0_script_11(STAGE_ROOM_WORK *wp)
@@ -65,16 +65,16 @@ void st15_script_nop(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st15_entry_set(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x15;
-    Room_entry_room = mode;
-    Room_entry_dest_z = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_x = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x15;
+    Room_entry_room     = mode;
+    Room_entry_dest_z   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_x   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void st15_event_script_step_0(STAGE_ROOM_WORK *wp)

@@ -471,7 +471,7 @@ typedef struct
     sint32 rot_48;          // 48
 } ST03_CAM;
 
-// The room script work (D_800989F8, STAGE_ROOM_WORK) with the object its scripts drive typed.
+// The room script work (Room_work, STAGE_ROOM_WORK) with the object its scripts drive typed.
 typedef struct
 {
     uint8 flags_0;         // 00
@@ -706,7 +706,7 @@ extern uint8 st03_shl15_box[];
 extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (st03_smoke_columns_open)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
-extern ST03_CAM D_800BC730;
+extern ST03_CAM Sce_camera_work;
 extern uint8 D_8011CA88;
 extern ST03_KIND **Em_param_tbl;
 extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (st03_event_1c_step_1)

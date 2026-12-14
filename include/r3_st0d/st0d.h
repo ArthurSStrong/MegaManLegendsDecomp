@@ -616,7 +616,7 @@ extern STAGE_OBJ_FUNC st0d_wake_variant_tbl[];
 extern uint8 st0d_event_20_slots_2[];
 extern uint8 st0d_event_22_slots_1[];
 extern uint8 D_8010C788[];
-extern sint16 D_800BBCF8[];
+extern sint16 Sin_tbl[];
 extern uint16 D_800C0C26;
 // Player_work declared as a work slot (not a cast view): GCC relates its field addresses through one
 // base register (st0d_ferry_main).

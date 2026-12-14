@@ -433,7 +433,7 @@ void st04_em0f_02_variant_0(ST04_ACTOR *wp)
     STAGE_CAM *cam;
     sint16 step;
 
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     pl  = ST04_PL;
     if (wp->routine_0 >= 0x15 && Sce_skip_check())
     {

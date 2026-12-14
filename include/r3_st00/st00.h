@@ -717,7 +717,7 @@ extern STAGE_SLOT_FUNC st00_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 
-extern sint32 D_8009888C;
+extern sint32 Player_work_used;
 extern sint32 Billboard_count;
 extern sint32 D_800BC744[];
 extern uint32 *Billboard_queue[];

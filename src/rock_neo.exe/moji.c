@@ -31,7 +31,7 @@ uint8 D_800986E0;
 uint8 D_800986E4;
 uint8 D_800986E8;
 uint8 D_800986EC;
-uint32 D_800987E0;
+uint32 Moji_amount_input;
 
 void Moji_init(void)
 {
@@ -2445,7 +2445,7 @@ sint32 Moji_cmd_level_label(MOJI_WORK *wp)
     sint32 i;
 
     index = wp->pos_6C[1];
-    row   = D_8008D8EC[Moji_weapon][index];
+    row   = Weapon_price_tbl[Moji_weapon][index];
     if (Moji_weapon != 0)
     {
         level = &((sint8(*)[8])((uint8 *)&Player_work + 0x4FC))[Moji_weapon][index];
@@ -2485,7 +2485,7 @@ sint32 Moji_cmd_level_branch(MOJI_WORK *wp)
 
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 5);
     index                           = wp->pos_6C[1];
-    row                             = D_8008D8EC[Moji_weapon][index];
+    row                             = Weapon_price_tbl[Moji_weapon][index];
     if (Moji_weapon != 0)
     {
         level = &((sint8(*)[8])((uint8 *)&Player_work + 0x4FC))[Moji_weapon][index];
@@ -3211,7 +3211,7 @@ void Moji_text_repair_name(MOJI_WORK *wp)
 // Number entry. As in Moji_cmd_name_entry, a uint8 cursor plus a copy shifted into the top byte
 // (cur << 24) for the left-arrow test gives retail's cursor load and sll; done = 1 written last
 // in the two confirm branches gives retail's placement.
-// Enters an amount digit by digit, capped at the money and Moji_amount (D_800987E0).
+// Enters an amount digit by digit into Moji_amount_input, capped at the money and Moji_amount.
 sint32 Moji_cmd_amount_entry(MOJI_WORK *wp)
 {
     uint8 cur;
@@ -3244,7 +3244,7 @@ sint32 Moji_cmd_amount_entry(MOJI_WORK *wp)
     {
         if (wp->val_BA & 0x4000)
         {
-            if (D_800987E0 != 0)
+            if (Moji_amount_input != 0)
             {
                 Sound_call(0x82, 1, 0);
                 wp->flags_0 &= ~0x01000000;
@@ -3258,7 +3258,7 @@ sint32 Moji_cmd_amount_entry(MOJI_WORK *wp)
         else if (wp->val_BA & 0x1000)
         {
             Sound_call(0x83, 1, 0);
-            D_800987E0 = 0;
+            Moji_amount_input = 0;
             wp->flags_0 &= ~0x01000000;
             done = 1;
         }
@@ -3362,11 +3362,11 @@ sint32 Moji_cmd_amount_entry(MOJI_WORK *wp)
         {
             D_800986EC = -D_800986EC;
         }
-        D_800987E0 = 0;
+        Moji_amount_input = 0;
         for (i = 0; i < wp->v_72.skip - 1; i++)
         {
-            D_800987E0 *= 10;
-            D_800987E0 += NAME_REC(wp, i)[2] - D_8008D028[0];
+            Moji_amount_input *= 10;
+            Moji_amount_input += NAME_REC(wp, i)[2] - D_8008D028[0];
         }
         if (Money_check(-Moji_amount) != 0)
         {
@@ -3376,20 +3376,20 @@ sint32 Moji_cmd_amount_entry(MOJI_WORK *wp)
         {
             limit = Moji_amount;
         }
-        if (limit < D_800987E0)
+        if (limit < Moji_amount_input)
         {
             num_to_text(2, limit, Moji_list);
             for (i = 0; i < wp->v_72.skip - 1; i++)
             {
                 NAME_REC(wp, i)[2] = Moji_list[i + 1];
             }
-            D_800987E0    = limit;
-            NAME_CHAR(wp) = NAME_REC(wp, (sint8)wp->val_71)[2] - D_8008D028[0];
+            Moji_amount_input = limit;
+            NAME_CHAR(wp)     = NAME_REC(wp, (sint8)wp->val_71)[2] - D_8008D028[0];
         }
     }
     else
     {
-        num_to_text(2, D_800987E0, Moji_list);
+        num_to_text(2, Moji_amount_input, Moji_list);
         for (i = 0; i < wp->v_72.skip - 1; i++)
         {
             NAME_REC(wp, i)[2] = Moji_list[i + 1];

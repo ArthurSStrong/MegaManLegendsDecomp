@@ -58,13 +58,13 @@ void st19_room_reset(void)
 {
     Sce_slot_list_clear();
     Sce_exit_lock_list(st19_exit_lock_ids, st19_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st19_room_script(void)
 {
-    st19_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st19_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st19_room0_script_0(STAGE_ROOM *wp)

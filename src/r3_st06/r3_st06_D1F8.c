@@ -728,13 +728,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 2:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value1 = &STAGE_GAME.value_28;
                     sum    = *value1;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value1 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
@@ -745,13 +745,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 3:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value2 = &STAGE_GAME.value_2C;
                     sum    = *value2;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value2 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
@@ -762,13 +762,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 4:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value3 = &STAGE_GAME.value_30;
                     sum    = *value3;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value3 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
@@ -779,13 +779,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 5:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value4 = &STAGE_GAME.value_34;
                     sum    = *value4;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value4 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
@@ -796,13 +796,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 6:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value5 = &STAGE_GAME.value_3C;
                     sum    = *value5;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value5 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;
@@ -813,13 +813,13 @@ void st06_em14_02_talk(ST06_ACTOR *wp)
         case 7:
             if (!(Moji_flag & 0x80000000))
             {
-                if (D_800987E0 != 0)
+                if (Moji_amount_input != 0)
                 {
                     value6 = &STAGE_GAME.value_38;
                     sum    = *value6;
-                    sum += D_800987E0;
+                    sum += Moji_amount_input;
                     *value6 = sum;
-                    Money_add(-D_800987E0, 0, 1);
+                    Money_add(-Moji_amount_input, 0, 1);
                     MojiTaskExec2(0, 0x73);
                 }
                 wp->routine_1 = 0xFF;

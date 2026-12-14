@@ -192,7 +192,7 @@ void st17_eve0a_init(STAGE_OBJ *wp)
         }
         ST17_GAME.value_174 = 0;
         wp->flags_6 |= 0x20;
-        switch (D_800989F8.routine_4)
+        switch (Room_work.routine_4)
         {
             case 1:
                 wp->variant_3 = 0;
@@ -1265,17 +1265,17 @@ void st17_event_34_step_2(STAGE_ROOM *wp)
             wp->routine_5++;
             break;
         case 2:
-            Room_entry_mode  = -1;
-            Room_entry_stage  = 0x17;
-            Room_entry_room  = 3;
-            Room_entry_dest_y  = -0x5C1;
-            Room_entry_rot  = 0x800;
-            Room_entry_dest_x  = 0;
-            Room_entry_dest_z  = 0;
-            Room_entry_flags  = 0;
-            Room_entry_fade_out  = 0xFF;
+            Room_entry_mode     = -1;
+            Room_entry_stage    = 0x17;
+            Room_entry_room     = 3;
+            Room_entry_dest_y   = -0x5C1;
+            Room_entry_rot      = 0x800;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_flags    = 0;
+            Room_entry_fade_out = 0xFF;
             Room_entry_fade_in  = 0xFF;
-            wp->flags_0 = 0;
+            wp->flags_0         = 0;
             break;
     }
     if (wp->reserved09[1] != 0)
@@ -1588,16 +1588,16 @@ void st17_event_34_script_1_step_17(STAGE_ROOM *wp)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st17_entry_set_17a40(sint32 unused, uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x17;
-    Room_entry_room = mode;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x17;
+    Room_entry_room     = mode;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
+    Room_entry_fade_in  = 0xFF;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
 }
 
 void st17_face_set_17aa4(sint32 index)
@@ -1837,16 +1837,16 @@ void st17_event_35_step_2(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            Room_entry_mode = -1;
-            Room_entry_stage = 0x17;
-            Room_entry_room = 3;
-            Room_entry_dest_y = -0x5C1;
-            Room_entry_rot = 0x800;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = -1;
+            Room_entry_stage    = 0x17;
+            Room_entry_room     = 3;
+            Room_entry_dest_y   = -0x5C1;
+            Room_entry_rot      = 0x800;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 0xFF;
+            Room_entry_fade_in  = 0xFF;
             STAGE_PL.flags_bd |= 0x40;
             wp->flags_0 = 0;
             break;
@@ -2085,16 +2085,16 @@ void st17_event_35_script_1_step_12(STAGE_OBJ *wp)
 // Sets the room-entry request (Room_entry): stage 0x17, room `mode`, at the player's position.
 void st17_entry_set_1896c(void *camera, uint8 mode)
 {
-    Room_entry_room = mode;
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x17;
-    Room_entry_flags = 0;
+    Room_entry_room     = mode;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x17;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
-    Room_entry_dest_x = STAGE_PL_S16(0x438);
-    Room_entry_dest_y = STAGE_PL_S16(0x43A);
-    Room_entry_dest_z = STAGE_PL_S16(0x43C);
-    Room_entry_rot = STAGE_PL_S16(0x442);
+    Room_entry_fade_in  = 0xFF;
+    Room_entry_dest_x   = STAGE_PL_S16(0x438);
+    Room_entry_dest_y   = STAGE_PL_S16(0x43A);
+    Room_entry_dest_z   = STAGE_PL_S16(0x43C);
+    Room_entry_rot      = STAGE_PL_S16(0x442);
 }
 
 // Fades in a translucent grey full-screen rectangle, one step a frame up to 30.
@@ -2352,16 +2352,16 @@ void st17_event_36_step_2(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            Room_entry_mode = -1;
-            Room_entry_stage = 0x17;
-            Room_entry_room = 3;
-            Room_entry_dest_y = -0x5C1;
-            Room_entry_rot = 0x800;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = -1;
+            Room_entry_stage    = 0x17;
+            Room_entry_room     = 3;
+            Room_entry_dest_y   = -0x5C1;
+            Room_entry_rot      = 0x800;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 0xFF;
+            Room_entry_fade_in  = 0xFF;
             STAGE_PL.flags_bd |= 0x40;
             wp->flags_0 = 0;
             break;

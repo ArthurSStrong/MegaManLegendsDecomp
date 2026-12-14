@@ -42,13 +42,13 @@ void st14_room_init(void)
 void st14_room_reset(void)
 {
     Sce_exit_lock_list(st14_exit_lock_ids, st14_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st14_room_script(void)
 {
-    st14_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st14_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st14_room0_script_6(STAGE_ROOM *wp)

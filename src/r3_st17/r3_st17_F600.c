@@ -101,7 +101,7 @@ void st17_w5a4_12_03_pose_3(STAGE_OBJ *wp)
     }
     else
     {
-        wp->position.y += D_800BBCF8[ST17_FRAME & 0x3F] >> 11;
+        wp->position.y += Sin_tbl[ST17_FRAME & 0x3F] >> 11;
     }
 }
 

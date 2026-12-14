@@ -114,16 +114,16 @@ void st0a_eve0d_variant_1(ST0A_EV *wp)
             break;
         case 5:
             Player_control_on(pl);
-            Room_entry_mode = 2;
-            Room_entry_stage = 7;
-            Room_entry_room = 5;
-            Room_entry_dest_x = 0;
-            Room_entry_dest_y = 0;
-            Room_entry_dest_z = 0;
-            Room_entry_rot = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 7;
+            Room_entry_room     = 5;
+            Room_entry_dest_x   = 0;
+            Room_entry_dest_y   = 0;
+            Room_entry_dest_z   = 0;
+            Room_entry_rot      = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 0xFF;
+            Room_entry_fade_in  = 0xFF;
             Close_EVE_WORK(wp);
             break;
     }

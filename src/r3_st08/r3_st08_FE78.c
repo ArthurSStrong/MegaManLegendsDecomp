@@ -413,16 +413,16 @@ void st08_w50_33_close(STAGE_OBJ50 *wp)
         case 1:
             if (!(Moji_flag & 0x8000000))
             {
-                Room_entry_mode = 1;
-                Room_entry_stage = 8;
-                Room_entry_room = 2;
-                Room_entry_dest_x = -0xBE;
-                Room_entry_dest_y = -0x41;
-                Room_entry_dest_z = 0x296;
-                Room_entry_rot = 0x800;
-                Room_entry_flags = 0;
+                Room_entry_mode     = 1;
+                Room_entry_stage    = 8;
+                Room_entry_room     = 2;
+                Room_entry_dest_x   = -0xBE;
+                Room_entry_dest_y   = -0x41;
+                Room_entry_dest_z   = 0x296;
+                Room_entry_rot      = 0x800;
+                Room_entry_flags    = 0;
                 Room_entry_fade_out = 0xA;
-                Room_entry_fade_in = 2;
+                Room_entry_fade_in  = 2;
                 wp->routine_1++;
             }
             break;

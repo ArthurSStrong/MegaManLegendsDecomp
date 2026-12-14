@@ -574,7 +574,7 @@ void st0b_em1d_03_main(ST0B_BOBBER *wp, ST0B_BOB_B *bob)
     if (bob->period_4 > 0)
     {
         wp->position.y =
-            bob->base_A + ((bob->height_2 * D_800BBCF8[(bob->phase_8 << 6) / bob->period_4]) >> 12);
+            bob->base_A + ((bob->height_2 * Sin_tbl[(bob->phase_8 << 6) / bob->period_4]) >> 12);
         wp->position_fixed.y = wp->position.y << 16;
         bob->phase_8++;
         bob->phase_8 %= bob->period_4;
@@ -1096,7 +1096,7 @@ void st0b_sub_course(STAGE_OBJ *wp, ST0B_BOB *bob)
 // Bobs on the surface.
 void st0b_sub_bob(STAGE_OBJ *wp, ST0B_BOB *bob)
 {
-    wp->position.y         = ((D_800BBCF8[bob->count_26 & 0x3F] * 5) >> 12) - 1;
+    wp->position.y         = ((Sin_tbl[bob->count_26 & 0x3F] * 5) >> 12) - 1;
     wp->position_fixed.v.y = wp->position.y << 16;
     bob->count_26++;
 }
@@ -2297,7 +2297,7 @@ void st0b_em32_04_move(STAGE_OBJ *wp)
             wp->position.z -= wp->u_E.b.byte_F;
         }
         wp->position.y = height[wp->u_C.b.byte_C] +
-                         ((D_800BBCF8[(wp->routine_3 + wp->u_C.b.byte_C * 7) & 0x3F] << 8) >> 16);
+                         ((Sin_tbl[(wp->routine_3 + wp->u_C.b.byte_C * 7) & 0x3F] << 8) >> 16);
     }
     else if (wp->u_C.b.byte_D != 0)
     {
@@ -2306,7 +2306,7 @@ void st0b_em32_04_move(STAGE_OBJ *wp)
     }
     else
     {
-        wp->position.y = height[0] + ((D_800BBCF8[wp->routine_3 & 0x3F] << 8) >> 16);
+        wp->position.y = height[0] + ((Sin_tbl[wp->routine_3 & 0x3F] << 8) >> 16);
     }
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;

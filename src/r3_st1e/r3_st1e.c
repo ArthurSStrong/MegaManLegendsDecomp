@@ -43,13 +43,13 @@ void st1e_room_init(void)
 // Resets the room script's routines.
 void st1e_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st1e_room_script(void)
 {
-    st1e_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st1e_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st1e_room0_script_11(STAGE_ROOM *wp)
@@ -64,16 +64,16 @@ void st1e_room0_script_11(STAGE_ROOM *wp)
 // Sets the script camera.
 void st1e_entry_set(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x1E;
-    Room_entry_room = mode;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x1E;
+    Room_entry_room     = mode;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void st1e_event_script_step_0(STAGE_ROOM *wp)
@@ -641,14 +641,14 @@ void st1e_event_script_step_21(STAGE_ROOM *wp)
         case 4:
             break;
         case 5:
-            D_80098840 = 1;
+            Sound_fade_speed = 1;
             Sound_fade_start(0x40);
             wp->routine_5++;
             break;
         case 6:
             if (Sound_fade_flags == 0)
             {
-                D_80098840          = 4;
+                Sound_fade_speed    = 4;
                 Sound_work.volume_6 = 0x7F;
                 Fade_start(0xB);
                 wp->routine_5++;
@@ -736,17 +736,17 @@ void st1e_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                Room_entry_mode  = 2;
-                Room_entry_stage  = 0x15;
-                Room_entry_room  = 0;
-                Room_entry_dest_x  = 0;
-                Room_entry_dest_y  = 0;
-                Room_entry_dest_z  = 0;
-                Room_entry_rot  = 0;
-                Room_entry_flags  = 0;
-                Room_entry_fade_out  = 0xFF;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 0x15;
+                Room_entry_room     = 0;
+                Room_entry_dest_x   = 0;
+                Room_entry_dest_y   = 0;
+                Room_entry_dest_z   = 0;
+                Room_entry_rot      = 0;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
                 Room_entry_fade_in  = 0xFF;
-                wp->flags_0 = 0;
+                wp->flags_0         = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_work.flags_0 |= 1;
                 Player_control_on(&Player_work);

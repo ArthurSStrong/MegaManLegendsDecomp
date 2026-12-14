@@ -235,18 +235,18 @@ void st0c_event_1e_step_1(STAGE_ROOM *wp)
         }
         else if (wp->routine_5 == 1)
         {
-            Room_entry_mode         = 1;
-            Room_entry_stage         = 3;
-            Room_entry_dest_x         = -0xCA0;
-            Room_entry_dest_y         = -1;
-            Room_entry_dest_z         = 0x600;
-            Room_entry_rot         = 0xC00;
-            Room_entry_fade_out         = 0xFF;
-            Room_entry_room         = 1;
-            Room_entry_flags         = 0;
-            Room_entry_fade_in         = 2;
-            Game_work.value_79 = 3;
-            Game_work.value_7A = 1;
+            Room_entry_mode     = 1;
+            Room_entry_stage    = 3;
+            Room_entry_dest_x   = -0xCA0;
+            Room_entry_dest_y   = -1;
+            Room_entry_dest_z   = 0x600;
+            Room_entry_rot      = 0xC00;
+            Room_entry_fade_out = 0xFF;
+            Room_entry_room     = 1;
+            Room_entry_flags    = 0;
+            Room_entry_fade_in  = 2;
+            Game_work.value_79  = 3;
+            Game_work.value_7A  = 1;
             wp->routine_5++;
         }
         else if (Room_entry_mode == 2 && Fade_busy == 0)
@@ -360,7 +360,7 @@ void st0c_room_reset(void)
 {
     Sce_slot_list_clear();
     Sce_exit_lock_list(st0c_exit_lock_ids, st0c_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -368,11 +368,11 @@ void st0c_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st0c_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st0c_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st0c_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st0c_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 
@@ -517,7 +517,7 @@ void st0c_room0_script_10(STAGE_OBJ *wp)
 
 sint32 st0c_room0_first_script(void)
 {
-    if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x22A))
+    if (Room_work.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x22A))
     {
         Sce_slot_open_keep(st0c_room0_slots_1);
     }
@@ -533,12 +533,12 @@ sint32 st0c_room1_first_script(void)
 
 void st0c_entry_set(uint8 arg0)
 {
-    Room_entry_mode = -1;
-    Room_entry_room = arg0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_room     = arg0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
-    Room_entry_stage = (uint8)Game_work.value_50;
+    Room_entry_fade_in  = 0xFF;
+    Room_entry_stage    = (uint8)Game_work.value_50;
 }
 
 void st0c_event_pl_pose_0(ST0C_OBJ *wp)
@@ -832,7 +832,7 @@ void st0c_event_run(STAGE_ROOM *wp)
                 Room_entry_dest_x = STAGE_PL.fixed_428.x >> 16;
                 Room_entry_dest_y = STAGE_PL.fixed_428.y >> 16;
                 Room_entry_dest_z = STAGE_PL.fixed_428.z >> 16;
-                Room_entry_rot = STAGE_PL.value_442;
+                Room_entry_rot    = STAGE_PL.value_442;
             }
             Sce_camera_script_exec();
             Sce_script_update();
@@ -841,28 +841,28 @@ void st0c_event_run(STAGE_ROOM *wp)
                 if (Game_work.value_50 == 0xB)
                 {
                     Room_entry_mode_A[0] = 2;
-                    Room_entry_stage      = 0x14;
-                    Room_entry_dest_x      = 0x100;
-                    Room_entry_dest_y      = -1;
-                    Room_entry_dest_z      = -0x7300;
+                    Room_entry_stage     = 0x14;
+                    Room_entry_dest_x    = 0x100;
+                    Room_entry_dest_y    = -1;
+                    Room_entry_dest_z    = -0x7300;
                     Room_entry_room      = 0;
-                    Room_entry_rot      = 0;
-                    Room_entry_flags      = 0;
-                    Room_entry_fade_out      = 0xFF;
-                    Room_entry_fade_in      = 2;
+                    Room_entry_rot       = 0;
+                    Room_entry_flags     = 0;
+                    Room_entry_fade_out  = 0xFF;
+                    Room_entry_fade_in   = 2;
                 }
                 else
                 {
                     Room_entry_mode_A[0] = 2;
-                    Room_entry_stage      = 0xE;
-                    Room_entry_dest_x      = -0xC6B;
-                    Room_entry_dest_y      = -0x181;
-                    Room_entry_dest_z      = 0xB00;
-                    Room_entry_rot      = 0x400;
+                    Room_entry_stage     = 0xE;
+                    Room_entry_dest_x    = -0xC6B;
+                    Room_entry_dest_y    = -0x181;
+                    Room_entry_dest_z    = 0xB00;
+                    Room_entry_rot       = 0x400;
                     Room_entry_room      = 0;
-                    Room_entry_flags      = 0;
-                    Room_entry_fade_out      = 0xFF;
-                    Room_entry_fade_in      = 2;
+                    Room_entry_flags     = 0;
+                    Room_entry_fade_out  = 0xFF;
+                    Room_entry_fade_in   = 2;
                 }
                 wp->flags_0 = 0;
                 Cd_subcmd(0, 1, 0);

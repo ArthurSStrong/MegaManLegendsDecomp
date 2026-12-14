@@ -45,7 +45,7 @@ void st06_boat_wait(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->position_prev       = wp->position;
             wp->position_fixed_prev = wp->position_fixed;
             wp->rotation_prev       = wp->rotation;
-            wp->position.y          = ((D_800BBCF8[ctl->wave_4] * 16) >> 12) - 0x610;
+            wp->position.y          = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0x610;
             ctl->wave_4             = (ctl->wave_4 + 1) & 0x3F;
             if (STAGE_SCENE_PTR->reserved00[0] == 0)
             {
@@ -82,7 +82,7 @@ void st06_boat_arrive(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             break;
         case 1:
             wp->position.x -= 0xC;
-            wp->position.y = ((D_800BBCF8[ctl->wave_4] * 16) >> 12) - 0xC00;
+            wp->position.y = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0xC00;
             ctl->wave_4    = (ctl->wave_4 + 1) & 0x3F;
             if (wp->position.x < 0)
             {
@@ -96,7 +96,7 @@ void st06_boat_arrive(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->rotation.y = (wp->rotation.y + 2) & 0xFFF;
             wp->position.x = (uint32)(rsin(ctl->angle_2) * 0xB) >> 4;
             wp->position.z = ((rcos(ctl->angle_2) * 0xB00) >> 12) + 0x7D8;
-            wp->position.y = ((D_800BBCF8[ctl->wave_4] * 16) >> 12) - 0xC00;
+            wp->position.y = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0xC00;
             ctl->wave_4    = (ctl->wave_4 + 1) & 0x3F;
             if (wp->rotation.y == 0x800)
             {
@@ -105,7 +105,7 @@ void st06_boat_arrive(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             break;
         case 3:
             wp->position.z += 0xC;
-            wp->position.y = ((D_800BBCF8[ctl->wave_4] * 16) >> 12) - 0xC00;
+            wp->position.y = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0xC00;
             ctl->wave_4    = (ctl->wave_4 + 1) & 0x3F;
             if (wp->position.z > 0x1000)
             {
@@ -139,7 +139,7 @@ void st06_boat_circle(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
     wp->rotation.y       = (wp->rotation.y + 2) & 0xFFF;
     wp->position.x       = (uint32)(rsin(ctl->angle_2) * 0xB) >> 4;
     wp->position.z       = ((rcos(ctl->angle_2) * 0xB00) >> 12) + 0x1000;
-    wp->position.y       = ((D_800BBCF8[ctl->wave_4] * 16) >> 12) - 0xC00;
+    wp->position.y       = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0xC00;
     ctl->wave_4          = (ctl->wave_4 + 1) & 0x3F;
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;

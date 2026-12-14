@@ -553,7 +553,7 @@ extern uint8 D_800A395A;
 extern uint8 D_800A395B;
 extern sint32 D_800A3964;
 extern sint32 D_800A3988;
-extern sint16 D_800BBCF8[];
+extern sint16 Sin_tbl[];
 extern sint32 D_800BC7D4;
 extern STAGE_50 Work_50_tbl[];
 extern uint32 Work_50_used;
@@ -1605,7 +1605,7 @@ void st05_em05_03_main(ST05_ACTOR *wp);
 
 extern ST05_OBJ_FUNC st05_shl22_tbl[];
 
-extern STAGE_CAM D_800BC730;
+extern STAGE_CAM Sce_camera_work;
 
 void st05_em00_05_main(ST05_ACTOR *wp);
 void st05_em00_05_init(ST05_ACTOR *wp);

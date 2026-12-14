@@ -38,7 +38,7 @@ void st01_room_init(void)
 // Runs the current room's script.
 void st01_room_script(void)
 {
-    st01_room_script_tbl[Game_work.value_51](&D_800989F8);
+    st01_room_script_tbl[Game_work.value_51](&Room_work);
 }
 
 // Room 0: fades and starts scene event 0x47.
@@ -54,7 +54,7 @@ void st01_room0_script(STAGE_ROOM_WORK *wp)
             if (Fade_busy == 0)
             {
                 Sce_event_start(0x47);
-                D_80098A8C = 0;
+                Disp_env_hold = 0;
                 wp->routine_4++;
             }
             break;

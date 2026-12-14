@@ -29,7 +29,7 @@ void st10_room_list_open_a90(STAGE_ROOM *wp)
 
 sint32 st10_room0_first_script(void)
 {
-    if (D_800989F8.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x229))
+    if (Room_work.routine_4 == 0 && Sce_flag_test(0x21B) && !Sce_flag_test(0x229))
     {
         Sce_slot_open_keep(st10_room0_slots_1);
     }

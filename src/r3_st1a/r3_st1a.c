@@ -69,7 +69,7 @@ void st1a_room_reset(void)
 // Runs the current room's script.
 void st1a_room_script(void)
 {
-    st1a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st1a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st1a_room0_script_0(STAGE_ROOM *wp)

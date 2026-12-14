@@ -94,7 +94,7 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
     uint16 turn;
     uint16 pl_turn;
 
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     pl  = &STAGE_PL;
     switch (wp->routine_1)
     {

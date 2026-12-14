@@ -331,9 +331,9 @@ void obj_face_color_lod_draw(C80027678_LOD *lod, uint32 *colors, uint32 rgb);
 extern sint32 D_80098554;
 
 extern uint8 Scene_work;            // same as game.h
-extern uint32 D_800A4D40[][0x1000]; // same as code_800133d8.h
-extern sint16 D_800BBCF8[];         // sine table, 64 entries (same as main.h)
-extern sint16 D_800BAEB0[];         // cosine table, 64 entries (same as main.h)
+extern uint32 Ot_buf[][0x1000]; // same as code_800133d8.h
+extern sint16 Sin_tbl[];            // sine table, 64 entries (same as main.h)
+extern sint16 Cos_tbl[];            // cosine table, 64 entries (same as main.h)
 sint32 Pl_invincible_get(void);
 sint32 Pl_invisible_get(void);
 

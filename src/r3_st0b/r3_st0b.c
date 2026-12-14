@@ -54,7 +54,7 @@ void st0b_room_reset(void)
 // Runs the current room's script.
 void st0b_room_script(void)
 {
-    st0b_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st0b_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st0b_room2_script_5(STAGE_ROOM_WORK *wp)
@@ -468,24 +468,24 @@ void st0b_event_21_script_1_step_9(STAGE_ROOM *wp)
 
 void st0b_entry_set_1070(sint32 arg0, uint8 arg1)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0xB;
-    Room_entry_room = arg1;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0xB;
+    Room_entry_room     = arg1;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
     if (arg0 != 0)
     {
         Room_entry_dest_x = 0xA00;
         Room_entry_dest_y = -0x262;
         Room_entry_dest_z = -0x2000;
-        Room_entry_rot = 0x600;
+        Room_entry_rot    = 0x600;
         return;
     }
     Room_entry_dest_x = 0;
     Room_entry_dest_y = 0;
     Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
+    Room_entry_rot    = 0;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -631,16 +631,16 @@ void st0b_event_23_step_2(STAGE_ROOM_WORK *wp)
                 wp->routine_5++;
                 break;
             case 2:
-                Room_entry_mode          = 2;
-                Room_entry_room          = 2;
-                Room_entry_stage          = 0xB;
-                Room_entry_dest_x          = -0x200;
-                Room_entry_dest_y          = -0x101;
-                Room_entry_dest_z          = -0x300;
-                Room_entry_rot          = 0x800;
-                Room_entry_flags          = 0;
-                Room_entry_fade_out          = 0xFF;
-                Room_entry_fade_in          = 2;
+                Room_entry_mode     = 2;
+                Room_entry_room     = 2;
+                Room_entry_stage    = 0xB;
+                Room_entry_dest_x   = -0x200;
+                Room_entry_dest_y   = -0x101;
+                Room_entry_dest_z   = -0x300;
+                Room_entry_rot      = 0x800;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in  = 2;
                 STAGE_PL.value_76   = 0;
                 STAGE_GAME.value_83 = 0;
                 Player_work.flags_0 |= 3;
@@ -942,16 +942,16 @@ void st0b_event_23_script_1_step_13(STAGE_ROOM *wp)
 
 void st0b_entry_set(uint8 arg0)
 {
-    Room_entry_stage = 0xB;
-    Room_entry_mode = -1;
-    Room_entry_room = arg0;
-    Room_entry_flags = 0;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
+    Room_entry_stage    = 0xB;
+    Room_entry_mode     = -1;
+    Room_entry_room     = arg0;
+    Room_entry_flags    = 0;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -1151,17 +1151,17 @@ void st0b_event_26_step_3(STAGE_ROOM_WORK *wp)
             }
             break;
         case 2:
-            Room_entry_mode        = 2;
-            Room_entry_stage        = 0xD;
-            Room_entry_dest_x        = 0x708;
-            Room_entry_dest_y        = -0x81;
-            Room_entry_room        = 0;
-            Room_entry_dest_z        = -0x28;
-            Room_entry_rot        = 0;
-            Room_entry_flags        = 0;
-            Room_entry_fade_out        = 0xFF;
-            Room_entry_fade_in        = 2;
-            STAGE_PL.value_76 = 0;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 0xD;
+            Room_entry_dest_x   = 0x708;
+            Room_entry_dest_y   = -0x81;
+            Room_entry_room     = 0;
+            Room_entry_dest_z   = -0x28;
+            Room_entry_rot      = 0;
+            Room_entry_flags    = 0;
+            Room_entry_fade_out = 0xFF;
+            Room_entry_fade_in  = 2;
+            STAGE_PL.value_76   = 0;
             Player_work.flags_0 |= 3;
             STAGE_GAME.value_83 = 0;
             Sce_flag_off(0x1F);
@@ -2249,7 +2249,7 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
         ctl->flags_0 = (ctl->flags_0 & ~0x1000) | 2;
     }
     wp->rotation.y         = (wp->rotation.y - 2) & 0xFFF;
-    wp->position.y         = (D_800BBCF8[ctl->wave_CC++] >> 8) - 1;
+    wp->position.y         = (Sin_tbl[ctl->wave_CC++] >> 8) - 1;
     wp->position_fixed.v.y = wp->position.y << 16;
     ctl->wave_CC &= 0x3F;
     st0b_w5a4_0c_01_action_tbl[wp->routine_1](wp);
@@ -2414,7 +2414,7 @@ void st0b_w5a4_0c_01_variant_0_main(ST0B_OBJ *wp)
     ctl->child_D0->scale.v.pad = 0x4210;
     ctl->rand_2                = rand();
     Gauge_life_keep();
-    wp->position.y         = ctl->base_DA + (D_800BBCF8[ctl->wave_CC++] >> 8);
+    wp->position.y         = ctl->base_DA + (Sin_tbl[ctl->wave_CC++] >> 8);
     wp->position_fixed.v.y = wp->position.y << 16;
     ctl->wave_CC &= 0x3F;
     st0b_w5a4_0c_01_action_tbl[wp->routine_1](wp);

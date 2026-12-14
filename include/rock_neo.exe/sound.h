@@ -151,7 +151,7 @@ extern sint16 SsIsEos(sint16 vab_id, sint16 prog);
 extern sint16 D_8008222A[];
 #define D_80082224 (D_8008222A - 5)
 extern sint16 D_8008222C;
-extern uint8 D_80098840;
+extern uint8 Sound_fade_speed;
 extern sint16 D_80098AF8[][4];
 extern sint8 D_80098AFA[][8];
 extern uint8 D_80098AFC[][8];

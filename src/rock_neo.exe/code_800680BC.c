@@ -3,16 +3,16 @@
 
 void event_room_set(sint32 arg)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0x18;
-    Room_entry_room = arg;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 0x18;
+    Room_entry_room     = arg;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void screen_tile_draw(sint32 r, sint32 g, sint32 b, uint16 tpage)
@@ -41,7 +41,7 @@ void screen_tile_draw(sint32 r, sint32 g, sint32 b, uint16 tpage)
     addPrim(&Disp_env_ptr->tag74, mode);
 }
 
-void func_80068244(CODE68_WORK *wp)
+void Event_scene_step_0(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -55,7 +55,7 @@ void func_80068244(CODE68_WORK *wp)
     }
 }
 
-void func_80068290(CODE68_WORK *wp)
+void Event_scene_step_1(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -77,7 +77,7 @@ void func_80068290(CODE68_WORK *wp)
     }
 }
 
-void func_80068344(CODE68_WORK *wp)
+void Event_scene_step_2(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -93,7 +93,7 @@ void func_80068344(CODE68_WORK *wp)
 }
 
 // The 0xD2 colours are set in field order; that keeps 0x2108 and 0x2D6B live together.
-void func_80068388(CODE68_WORK *wp)
+void Event_scene_step_3(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -148,7 +148,7 @@ void func_80068388(CODE68_WORK *wp)
     }
 }
 
-void func_8006849C(CODE68_WORK *wp)
+void Event_scene_step_4(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -176,7 +176,7 @@ void part_col_step(CODE68_CHILD *child, sint32 index)
     }
 }
 
-void func_8006854C(CODE68_WORK *wp)
+void Event_scene_step_5(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -237,7 +237,7 @@ void func_8006854C(CODE68_WORK *wp)
     }
 }
 
-void func_80068728(CODE68_WORK *wp)
+void Event_scene_step_6(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -251,7 +251,7 @@ void func_80068728(CODE68_WORK *wp)
     }
 }
 
-void func_80068760(CODE68_WORK *wp)
+void Event_scene_step_7(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -277,7 +277,7 @@ void func_80068760(CODE68_WORK *wp)
     }
 }
 
-void func_800687D8(CODE68_WORK *wp)
+void Event_scene_step_8(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -305,7 +305,7 @@ void func_800687D8(CODE68_WORK *wp)
     }
 }
 
-void func_8006885C(CODE68_WORK *wp)
+void Event_scene_step_9(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -318,7 +318,7 @@ void func_8006885C(CODE68_WORK *wp)
     }
 }
 
-void func_8006888C(CODE68_WORK *wp)
+void Event_scene_step_10(CODE68_WORK *wp)
 {
     if (wp->timer_10 == 0xA)
     {
@@ -326,7 +326,7 @@ void func_8006888C(CODE68_WORK *wp)
     }
 }
 
-void func_800688BC(CODE68_WORK *wp)
+void Event_scene_step_11(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -338,7 +338,7 @@ void func_800688BC(CODE68_WORK *wp)
     }
 }
 
-void func_800688E4(CODE68_WORK *wp)
+void Event_scene_step_12(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -350,7 +350,7 @@ void func_800688E4(CODE68_WORK *wp)
     }
 }
 
-void func_8006890C(CODE68_WORK *wp)
+void Event_scene_step_13(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
     CODE68_CHILD *other;
@@ -369,7 +369,7 @@ void func_8006890C(CODE68_WORK *wp)
     }
 }
 
-void func_80068998(CODE68_WORK *wp)
+void Event_scene_step_14(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -386,7 +386,7 @@ void func_80068998(CODE68_WORK *wp)
     }
 }
 
-void func_80068A24(CODE68_WORK *wp)
+void Event_scene_step_15(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
     CODE68_CHILD *other;
@@ -405,7 +405,7 @@ void func_80068A24(CODE68_WORK *wp)
     }
 }
 
-void func_80068AB0(CODE68_WORK *wp)
+void Event_scene_step_16(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -422,7 +422,7 @@ void func_80068AB0(CODE68_WORK *wp)
     }
 }
 
-void func_80068B3C(CODE68_WORK *wp)
+void Event_scene_step_17(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -437,7 +437,7 @@ void func_80068B3C(CODE68_WORK *wp)
     }
 }
 
-void func_80068BC0(CODE68_WORK *wp)
+void Event_scene_step_18(CODE68_WORK *wp)
 {
     if (wp->timer_10 == 0)
     {
@@ -445,7 +445,7 @@ void func_80068BC0(CODE68_WORK *wp)
     }
 }
 
-void func_80068BE4(CODE68_WORK *wp)
+void Event_scene_step_19(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -473,7 +473,7 @@ void func_80068BE4(CODE68_WORK *wp)
     }
 }
 
-void func_80068CB8(CODE68_WORK *wp)
+void Event_scene_step_20(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
@@ -485,15 +485,15 @@ void func_80068CB8(CODE68_WORK *wp)
     }
 }
 
-// Starts the scene: camera, the event table D_8009039C and the four objects.
+// Starts the scene: camera, the event table Event_scene_script and the four objects.
 void event_scene_init(CODE68_WORK *wp)
 {
     CODE68_ENTRY *entry;
 
     Sce_camera_start(0, 0, 0);
-    entry      = D_8008FF88;
-    D_800BC7F0 = D_8008FFD8;
-    wp->tbl_a4 = D_8009039C;
+    entry      = Event_scene_slots;
+    D_800BC7F0 = Event_scene_camera;
+    wp->tbl_a4 = Event_scene_script;
     Sce_slot_open(entry);
     Sce_slot_open(entry + 1);
     Sce_slot_open(entry + 2);
@@ -509,7 +509,7 @@ void event_step_call(CODE68_WORK *wp)
     }
 }
 
-void func_80068DA4(void)
+void event_scene_nop(void)
 {
 }
 
@@ -564,21 +564,21 @@ void Event_scene_main(CODE68_WORK *wp)
             Sce_script_update();
             if (wp->word_14 == 0x4680)
             {
-                func_80068DA4();
+                event_scene_nop();
             }
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                Room_entry_mode  = 2;
-                Room_entry_stage  = 0x1B;
-                Room_entry_room  = 6;
-                Room_entry_dest_x  = -0x40;
-                Room_entry_dest_y  = -1;
-                Room_entry_dest_z  = 0xC0;
-                Room_entry_rot  = 0x800;
-                Room_entry_flags  = 0;
-                Room_entry_fade_out  = 0xFF;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 0x1B;
+                Room_entry_room     = 6;
+                Room_entry_dest_x   = -0x40;
+                Room_entry_dest_y   = -1;
+                Room_entry_dest_z   = 0xC0;
+                Room_entry_rot      = 0x800;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
                 Room_entry_fade_in  = 2;
-                wp->flags_0 = 0;
+                wp->flags_0         = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_work.routine_0 |= 1;
                 Player_control_on(&Player_work);

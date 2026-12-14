@@ -199,11 +199,11 @@ typedef struct
 } SUP_PAD;
 
 extern SUP_PAD Joy1;
-extern uint16 D_8008D8EC[]; // prices: [(kind * 5 + part) * 4 + level]
+extern uint16 Weapon_price_tbl[]; // prices: [(kind * 5 + part) * 4 + level]
 extern uint32 Sound_flags;
 extern uint8 Room_entry_stage;
 extern uint8 Room_entry_room;
-extern uint32 D_800A4D40[][0x1000];
+extern uint32 Ot_buf[][0x1000];
 extern SUP_LINK *Disp_env_ptr;
 extern uint32 sup_menu_tbl[]; // routine word by Moji_flag
 // Scenario flag combinations (flags 0x500 + n) and the flag (0x2F4 + n) they set.
@@ -220,8 +220,8 @@ typedef struct
 
 extern SUP_COMBO sup_develop_tbl[];
 
-extern sint16 D_800BBCF8[];      // sine table
-extern uint8 D_8008D7E8[][5][4]; // part values: [kind][part][level]
+extern sint16 Sin_tbl[];         // sine table
+extern uint8 Weapon_bar_tbl[][5][4]; // part values: [kind][part][level]
 extern uint8 D_801DC158[][2];    // texture u, v by kind
 
 // Camera offsets for sup_cam_set.

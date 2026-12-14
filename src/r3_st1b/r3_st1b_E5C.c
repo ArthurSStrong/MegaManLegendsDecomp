@@ -854,17 +854,17 @@ void st1b_event_49_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 6 && Fade_busy == 0)
             {
-                Room_entry_mode  = 2;
-                Room_entry_stage  = 0x1E;
-                Room_entry_room  = 0;
-                Room_entry_dest_x  = 0;
-                Room_entry_dest_y  = 0;
-                Room_entry_dest_z  = 0;
-                Room_entry_rot  = 0;
-                Room_entry_flags  = 0;
-                Room_entry_fade_out  = 0xFF;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 0x1E;
+                Room_entry_room     = 0;
+                Room_entry_dest_x   = 0;
+                Room_entry_dest_y   = 0;
+                Room_entry_dest_z   = 0;
+                Room_entry_rot      = 0;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
                 Room_entry_fade_in  = 0xFF;
-                wp->flags_0 = 0;
+                wp->flags_0         = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_work.flags_0 |= 1;
                 Player_control_on(&Player_work);

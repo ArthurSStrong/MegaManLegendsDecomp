@@ -63,16 +63,16 @@ void st02_flag_event_start(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st02_entry_set(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 2;
-    Room_entry_room = mode;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 2;
+    Room_entry_room     = mode;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 // Draws a translucent full-screen rectangle (abr: the blend mode).
@@ -1024,16 +1024,16 @@ void st02_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 6 && Fade_busy == 0)
             {
-                Room_entry_mode = 2;
-                Room_entry_stage = 3;
-                Room_entry_room = 1;
-                Room_entry_dest_x = 0;
-                Room_entry_dest_y = 0;
-                Room_entry_dest_z = 0;
-                Room_entry_rot = 0;
-                Room_entry_flags = 0;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 3;
+                Room_entry_room     = 1;
+                Room_entry_dest_x   = 0;
+                Room_entry_dest_y   = 0;
+                Room_entry_dest_z   = 0;
+                Room_entry_rot      = 0;
+                Room_entry_flags    = 0;
                 Room_entry_fade_out = 0xFF;
-                Room_entry_fade_in = 2;
+                Room_entry_fade_in  = 2;
                 Sce_flag_off(0x600);
                 Sce_flag_off(0);
                 wp->flags_0 = 0;

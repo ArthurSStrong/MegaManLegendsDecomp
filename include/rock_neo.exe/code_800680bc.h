@@ -117,9 +117,9 @@ typedef struct
     uint8 reserved00[0x14];
 } CODE68_ENTRY;
 
-extern CODE68_ENTRY D_8008FF88[];
-extern uint8 D_8008FFD8[];
-extern CODE68_FUNC D_8009039C[];
+extern CODE68_ENTRY Event_scene_slots[];
+extern uint8 Event_scene_camera[];
+extern CODE68_FUNC Event_scene_script[];
 extern uint8 *D_800BC7F0;
 
 extern sint8 Room_entry_mode;
@@ -146,7 +146,7 @@ void Sce_slot_open(CODE68_ENTRY *entry);
 #endif
 void event_scene_init(CODE68_WORK *wp);
 void event_step_call(CODE68_WORK *wp);
-void func_80068DA4(void);
+void event_scene_nop(void);
 void Fade_start(sint32 arg);
 void Cd_subcmd(sint32 arg0, sint32 arg1, sint32 arg2);
 void Cd_xa_play_id(uint32 arg);

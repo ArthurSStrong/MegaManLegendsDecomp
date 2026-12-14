@@ -657,7 +657,7 @@ void st17_boss_side_fire(STAGE_OBJ *wp, ST17_BOSS *ext)
         ext->timer_18 = 0;
         ext->flags_14 |= 1;
     }
-    y                      = ext->y_1C + (D_800BBCF8[ext->timer_18 & 0x3F] >> shift);
+    y                      = ext->y_1C + (Sin_tbl[ext->timer_18 & 0x3F] >> shift);
     wp->position.y         = y;
     wp->position_fixed.v.y = y << 16;
 }
@@ -706,7 +706,7 @@ void st17_boss_center_fire(STAGE_OBJ *wp, ST17_BOSS *ext)
         ext->timer_18 = 0;
         ext->flags_14 |= 1;
     }
-    y                      = ext->y_1C + (D_800BBCF8[ext->timer_18 & 0x3F] >> shift);
+    y                      = ext->y_1C + (Sin_tbl[ext->timer_18 & 0x3F] >> shift);
     wp->position.y         = y;
     wp->position_fixed.v.y = y << 16;
 }
@@ -770,7 +770,7 @@ void st17_boss_homing(STAGE_OBJ *wp, ST17_BOSS *ext)
     }
     if (wp->routine_2 >= 2)
     {
-        y                      = ext->y_1C + (D_800BBCF8[ext->timer_1A & 0x3F] >> shift);
+        y                      = ext->y_1C + (Sin_tbl[ext->timer_1A & 0x3F] >> shift);
         wp->position.y         = y;
         wp->position_fixed.v.y = y << 16;
         if (ext->homing_4 != NULL)

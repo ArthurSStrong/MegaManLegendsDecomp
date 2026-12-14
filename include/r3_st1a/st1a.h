@@ -692,7 +692,7 @@ extern ST1A_KIND **Work_5A4_param_tbl;
 extern sint32 D_800989FC;
 extern uint8 D_800A395F;
 extern STCOM_FIXED_VECTOR D_800A39F0; // the camera position (ROCK_NEO's PL_FIXED_VECTOR)
-extern sint16 D_800BAEB0[];
+extern sint16 Cos_tbl[];
 extern sint32 D_800BBA94;
 extern sint32 D_800BBA98;
 extern sint16 D_800BBA9C;
@@ -706,7 +706,7 @@ extern sint32 D_800BBB08;
 extern sint16 D_800BBB0C;
 extern sint16 D_800BBB0E;
 extern uint8 D_800BBB38;
-extern sint16 D_800BBCF8[];
+extern sint16 Sin_tbl[];
 extern sint16 D_800BBD38[];
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100004[];

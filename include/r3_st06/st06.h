@@ -583,12 +583,12 @@ extern STAGE_SLOT_FUNC st06_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st06_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
-extern sint32 D_800987E0;
+extern sint32 Moji_amount_input;
 extern uint8 D_800989FC;
 extern uint8 D_800989FD;
-extern sint16 D_800BBCF8[];
+extern sint16 Sin_tbl[];
 extern sint16 D_800BBD38[];
-extern STAGE_CAM D_800BC730;
+extern STAGE_CAM Sce_camera_work;
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100474[];
 extern sint32 D_801224F0[];
@@ -1507,7 +1507,7 @@ typedef struct
 {
     uint16 flags_0;     // 00: bit 0 while it can be hit
     sint16 angle_2;     // 02
-    sint16 wave_4;      // 04: index into D_800BBCF8, 0 to 63
+    sint16 wave_4;      // 04: index into Sin_tbl, 0 to 63
     uint8 reserved6[2]; // 06
     sint32 life_8;      // 08
     sint32 life_prev_C; // 0C

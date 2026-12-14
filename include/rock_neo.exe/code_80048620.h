@@ -130,7 +130,7 @@ typedef struct
     uint8 reserved[0x10C - 0xC4];
 } PL_WORK10C;
 
-extern uint32 D_8009888C;
+extern uint32 Player_work_used;
 extern uint32 Em_work_used;
 extern uint32 Work_5A4_used;
 extern uint32 Shl_work_used;

@@ -13,7 +13,7 @@ THREAD_FUNC Thread_change_entry;
 sint32 Thread_change_flag;
 sint32 Debug_break;
 long D_800988D8;
-uint8 D_80098A8C;
+uint8 Disp_env_hold;
 volatile sint32 D_80098A90;
 
 void main(void)
@@ -35,7 +35,7 @@ void main(void)
         D_80098A90              = DrawSync(1);
         DrawSync(0);
         ResetGraph(1);
-        if (D_80098A8C == 0)
+        if (Disp_env_hold == 0)
         {
             PutDispEnv(&CURRENT_DISP_ENV->disp);
             PutDrawEnv(&CURRENT_DISP_ENV->draw);
@@ -48,9 +48,9 @@ void main(void)
         Pad_update_all();
         SCRATCH_BUFFER_INDEX ^= 1;
         Disp_env_ptr     = (CODE800133D8_LINK *)&Joy1.disp_env[SCRATCH_BUFFER_INDEX];
-        SCRATCH_PRIM_PTR = D_800A4D40[SCRATCH_BUFFER_INDEX];
+        SCRATCH_PRIM_PTR = Ot_buf[SCRATCH_BUFFER_INDEX];
         ClearOTagR(CURRENT_DISP_ENV->ot, OT_LEN);
-        ClearOTagR((u_long *)D_800A4D40[SCRATCH_BUFFER_INDEX], 0x1000);
+        ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
         ClearOTagR(D_8009BF88[SCRATCH_BUFFER_INDEX], 0x200);
         ClearOTagR(D_8009AE48[SCRATCH_BUFFER_INDEX], 0x200);
         SCRATCH_SCREEN_WORD = D_800806EC[D_80098864][SCRATCH_BUFFER_INDEX];
@@ -78,7 +78,7 @@ void System_init(void)
     ResetCallback();
     Cd_init();
     ResetGraph(3);
-    D_80098A8C = 1;
+    Disp_env_hold = 1;
     func_80077748(0);
     InitGeom();
     func_8007B118(0xA0, 0x78);
@@ -104,8 +104,8 @@ void System_init(void)
     D_80098864 = 0;
     for (angle = 0; angle < 0x1000; angle += 0x40)
     {
-        D_800BAEB0[angle >> 6] = rcos(angle);
-        D_800BBCF8[angle >> 6] = rsin(angle);
+        Cos_tbl[angle >> 6] = rcos(angle);
+        Sin_tbl[angle >> 6] = rsin(angle);
     }
     Print_clear();
 }
@@ -273,9 +273,9 @@ long exception_viewer(void)
         Pad_update_all();
         SCRATCH_BUFFER_INDEX ^= 1;
         Disp_env_ptr     = (CODE800133D8_LINK *)&D_800C0C48[SCRATCH_BUFFER_INDEX];
-        SCRATCH_PRIM_PTR = D_800A4D40[SCRATCH_BUFFER_INDEX];
+        SCRATCH_PRIM_PTR = Ot_buf[SCRATCH_BUFFER_INDEX];
         ClearOTagR(CURRENT_DISP_ENV->ot, OT_LEN);
-        ClearOTagR((u_long *)D_800A4D40[SCRATCH_BUFFER_INDEX], 0x1000);
+        ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
         SCRATCH_SCREEN_WORD = (SCRATCH_BUFFER_INDEX << 17) + 0x801B8000;
         Print_draw();
         D_800987D4 = 0;

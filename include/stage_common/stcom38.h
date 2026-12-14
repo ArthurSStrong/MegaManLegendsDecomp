@@ -3,7 +3,7 @@
 
 #include "common.h"
 
-// The room script work (ROCK_NEO's CODE68_WORK at D_800989F8): only the field used here.
+// The room script work (Room_work, ROCK_NEO's CODE68_WORK): only the field used here.
 typedef struct
 {
     uint8 flags_0;       // 00

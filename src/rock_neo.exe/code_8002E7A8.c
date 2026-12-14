@@ -123,7 +123,7 @@ void Obj_spawn_list(SPAWN_ENTRY *e, sint32 spawn_player)
                 if (spawn_player != 0)
                 {
                     pl = (SPAWN_SLOT *)&Player_work2;
-                    D_8009888C |= 0x80000000U >> e->w2.b.byte_3;
+                    Player_work_used |= 0x80000000U >> e->w2.b.byte_3;
                     if (e->w2.b.byte_3 == 0)
                     {
                         pl--;
@@ -229,14 +229,14 @@ void Obj_work_flag_change(sint32 mask, sint32 flags)
     if (mask & 1)
     {
         pl   = (uint8 *)&Player_work;
-        bits = D_8009888C;
+        bits = Player_work_used;
         for (i = 0; i < 2; i++, pl += 0x5F4)
         {
             if ((sint32)(bits << i) < 0)
             {
                 if (flags & 0x80)
                 {
-                    D_8009888C &= ~(0x80000000U >> i);
+                    Player_work_used &= ~(0x80000000U >> i);
                     *pl = 0;
                 }
                 else

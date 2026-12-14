@@ -135,18 +135,18 @@ void stcom05_walker_warp(STCOM05_WORK *wp)
     }
     else if (wp->routine_1 == 1)
     {
-        Room_entry_mode         = 1;
-        Room_entry_stage         = 3;
-        Room_entry_dest_x         = -0xCA0;
-        Room_entry_dest_y         = -1;
-        Room_entry_dest_z         = 0x600;
-        Room_entry_rot         = 0xC00;
-        Room_entry_fade_out         = 0xFF;
-        Room_entry_room         = 1;
-        Room_entry_flags         = 0;
-        Room_entry_fade_in         = 2;
-        Game_work.value_79 = 3;
-        Game_work.value_7A = 1;
+        Room_entry_mode     = 1;
+        Room_entry_stage    = 3;
+        Room_entry_dest_x   = -0xCA0;
+        Room_entry_dest_y   = -1;
+        Room_entry_dest_z   = 0x600;
+        Room_entry_rot      = 0xC00;
+        Room_entry_fade_out = 0xFF;
+        Room_entry_room     = 1;
+        Room_entry_flags    = 0;
+        Room_entry_fade_in  = 2;
+        Game_work.value_79  = 3;
+        Game_work.value_7A  = 1;
         wp->routine_1++;
     }
     else if (Room_entry_mode == 2 && Fade_busy == 0)

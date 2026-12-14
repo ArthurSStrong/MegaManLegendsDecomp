@@ -37,16 +37,16 @@ void st1c_room_init(void)
     st1c_room_reset();
 }
 
-// Resets the room script's routines (routine_4..7 of D_800989F8).
+// Resets the room script's routines (routine_4..7 of Room_work).
 void st1c_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st1c_room_script(void)
 {
-    st1c_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st1c_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 // Room 0: opens the slot list for the exhibit level once (and closes slot 0 while

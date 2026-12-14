@@ -144,7 +144,7 @@ void st0d_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
 {
     if (wp->u_C.b.byte_C == 0)
     {
-        wp->position.y = bob[1] + ((D_800BBCF8[bob[0] & 0x3F] * 5) >> 12);
+        wp->position.y = bob[1] + ((Sin_tbl[bob[0] & 0x3F] * 5) >> 12);
         bob[0]++;
     }
     else

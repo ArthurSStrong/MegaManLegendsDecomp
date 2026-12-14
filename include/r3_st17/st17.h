@@ -572,7 +572,7 @@ typedef struct
 
 // A scratchpad frame counter (stcom08's STCOM08_FRAME).
 #define ST17_FRAME (*(uint16 *)0x1F800002)
-extern sint16 D_800BBCF8[]; // ROCK_NEO's sine table (64 entries)
+extern sint16 Sin_tbl[]; // ROCK_NEO's sine table (64 entries)
 extern uint32 st17_uv_anim_model_tbl[];
 extern STAGE_ANIM st17_uv_anim_1_frames_tbl[];
 extern STAGE_ANIM st17_uv_anim_2_frames_tbl[];

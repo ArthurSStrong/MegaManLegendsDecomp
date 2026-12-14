@@ -251,13 +251,13 @@ void Sound_init(void)
     func_8006B594();
     SsSetTableSize(D_800C1010, 4, 4);
     SsSetTickMode(1);
-    Sound_fade_flags       = 0;
-    Sound_call_ptr       = Sound_call_buf;
-    Sound_flags       = 0;
+    Sound_fade_flags = 0;
+    Sound_call_ptr   = Sound_call_buf;
+    Sound_flags      = 0;
     Sound_work.unk04 = 0x7F;
     Sound_work.unk08 = 0x40;
     Sound_work.unk0A = 0x64;
-    D_80098840       = 4;
+    Sound_fade_speed = 4;
     Sound_work.unk06 = 0x7F;
     Sound_work.unk12 = 0x7F;
     Sound_work.unk10 = 0x7F;
@@ -743,7 +743,7 @@ sint32 sound_fade_step(sint32 flags, uint16 *p)
         r = 1;
         if (flags & 1)
         {
-            *p -= D_80098840;
+            *p -= Sound_fade_speed;
             if ((sint16)*p <= 0)
             {
                 *p = 0;
@@ -752,7 +752,7 @@ sint32 sound_fade_step(sint32 flags, uint16 *p)
         }
         else
         {
-            *p += D_80098840;
+            *p += Sound_fade_speed;
             if ((sint16)*p >= 0x7F)
             {
                 *p = 0x7F;

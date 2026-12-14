@@ -776,7 +776,7 @@ void st0d_em1d_01_bob_move(ST0D_BOBBER *wp, ST0D_BOB *bob)
     if (bob->period_4 > 0)
     {
         wp->position.y =
-            bob->base_A + ((bob->height_2 * D_800BBCF8[(bob->phase_8 << 6) / bob->period_4]) >> 12);
+            bob->base_A + ((bob->height_2 * Sin_tbl[(bob->phase_8 << 6) / bob->period_4]) >> 12);
         wp->position_fixed.y = wp->position.y << 16;
         bob->phase_8++;
         bob->phase_8 %= bob->period_4;

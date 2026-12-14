@@ -234,9 +234,9 @@ void st03_em00_06_script(ST03_ACTOR *wp)
         case 1:
             if (pl->target_184 == wp)
             {
-                pl->target_184        = NULL;
-                D_800989F8.routine_4  = 4;
-                wp->routine_2         = 5;
+                pl->target_184      = NULL;
+                Room_work.routine_4 = 4;
+                wp->routine_2       = 5;
                 wp->routine_0++;
             }
             break;

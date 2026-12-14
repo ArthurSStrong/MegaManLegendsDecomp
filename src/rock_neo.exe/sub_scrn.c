@@ -126,7 +126,8 @@ sint32 Sub_screen_item(SUB_WORK *wp)
                     break;
                 case 0x41:
                     slot = pl->value_172;
-                    if (D_8008D7E8[D_8008DB08[slot]][1][((sint8 *)pl + (slot << 3))[0x4F5]] == 0xFF)
+                    if (Weapon_bar_tbl[D_8008DB08[slot]][1]
+                                      [((sint8 *)pl + (slot << 3))[0x4F5]] == 0xFF)
                     {
                         MojiTaskExec(0, (uint8 *)0x801F2000, 0x3B);
                         wp->routine_1 += 2;
@@ -1518,11 +1519,11 @@ void Sub_screen_status_calc(SUB_WORK *arg, sint32 slot)
         wp->entry[4].val_1  = 0;
         return;
     }
-    wp->entry[0].val_1 = D_8008D7E8[D_8008DB08[slot]][0][((sint8 *)pl)[slot * 8 + 0x4F4 + 0]];
-    wp->entry[1].val_1 = D_8008D7E8[D_8008DB08[slot]][1][((sint8 *)pl)[slot * 8 + 0x4F4 + 1]];
-    wp->entry[2].val_1 = D_8008D7E8[D_8008DB08[slot]][2][((sint8 *)pl)[slot * 8 + 0x4F4 + 2]];
-    wp->entry[3].val_1 = D_8008D7E8[D_8008DB08[slot]][3][((sint8 *)pl)[slot * 8 + 0x4F4 + 3]];
-    wp->entry[4].val_1 = D_8008D7E8[D_8008DB08[slot]][4][((sint8 *)pl)[slot * 8 + 0x4F4 + 4]];
+    wp->entry[0].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][0][((sint8 *)pl)[slot * 8 + 0x4F4 + 0]];
+    wp->entry[1].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][1][((sint8 *)pl)[slot * 8 + 0x4F4 + 1]];
+    wp->entry[2].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][2][((sint8 *)pl)[slot * 8 + 0x4F4 + 2]];
+    wp->entry[3].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][3][((sint8 *)pl)[slot * 8 + 0x4F4 + 3]];
+    wp->entry[4].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][4][((sint8 *)pl)[slot * 8 + 0x4F4 + 4]];
     if (wp->entry[0].val_1 == 0xFF)
     {
         wp->entry[0].val_1  = 0x58;

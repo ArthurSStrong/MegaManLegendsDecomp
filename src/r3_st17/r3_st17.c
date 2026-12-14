@@ -46,7 +46,7 @@ void st17_room_reset(void)
 // Runs the current room's script.
 void st17_room_script(void)
 {
-    st17_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st17_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st17_script_nop(void)
@@ -465,10 +465,10 @@ void st17_em0a_07_pose_0(STAGE_OBJ *wp)
 
 void st17_em0a_07_pose_1(STAGE_OBJ *wp)
 {
-    wp->position.y += D_800BBCF8[ST17_FRAME & 0x3F] >> 10;
+    wp->position.y += Sin_tbl[ST17_FRAME & 0x3F] >> 10;
     if (wp->u_C.b.byte_C != 0)
     {
-        wp->rotation.z -= D_800BBCF8[Scene_work.value_10 & 0x3F] >> 10;
+        wp->rotation.z -= Sin_tbl[Scene_work.value_10 & 0x3F] >> 10;
     }
 }
 
@@ -490,7 +490,7 @@ void st17_em0a_07_pose_2(STAGE_OBJ *wp)
             break;
     }
     frame = ST17_FRAME;
-    wp->position.y += D_800BBCF8[frame & 0x3F] >> 10;
+    wp->position.y += Sin_tbl[frame & 0x3F] >> 10;
     if (wp->u_C.b.byte_C != 0)
     {
         wp->rotation.z += st17_em0a_07_roll_tbl[frame & 3];
@@ -557,7 +557,7 @@ void st17_em0a_07_pose_6(STAGE_OBJ *wp)
     }
     if (Scene_work.value_10 < 0x6E)
     {
-        wp->position.y += D_800BBCF8[ST17_FRAME & 0x3F] >> 10;
+        wp->position.y += Sin_tbl[ST17_FRAME & 0x3F] >> 10;
     }
     else if (Scene_work.value_10 < 0x86)
     {

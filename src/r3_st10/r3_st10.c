@@ -70,7 +70,7 @@ void st10_room_init(void)
 // routines.
 void st10_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
     Sce_slot_list_clear();
     Sce_exit_lock_list(st10_exit_lock_ids, st10_exit_lock_tbl[STAGE_GAME_VALUE_52]);
 }
@@ -80,11 +80,11 @@ void st10_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st10_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st10_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st10_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st10_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 

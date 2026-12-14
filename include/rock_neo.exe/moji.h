@@ -204,7 +204,7 @@ void time_to_text(uint32 frames, uint8 *out);
 void num2_to_text(uint32 value, uint8 *out);
 extern uint16 D_8008FD7C[];
 extern uint8 D_80097FF4[];
-extern uint16 D_8008D8EC[][5][4];
+extern uint16 Weapon_price_tbl[][5][4];
 extern uint8 D_80097FEC[];
 extern uint8 D_80097FE4[];
 extern uint8 D_80097FDC[];
@@ -248,7 +248,7 @@ extern uint8 D_800986E4;
 extern uint8 Moji_weapon;
 extern uint8 D_800986E8;
 extern uint8 D_800986EC;
-extern uint32 D_800987E0;
+extern uint32 Moji_amount_input;
 typedef sint32 (*MOJI_CMD_FUNC)(MOJI_WORK *);
 extern MOJI_CMD_FUNC D_8008A91C[];
 // Text opcode table (0x8008ACD4) minus 0x84 entries: indexed by the opcode byte (>= 0x84)

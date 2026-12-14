@@ -257,7 +257,7 @@ sint32 pl_body_ot_set(void *work, void *arg)
         {
             if (a != 0)
             {
-                c                    = (D_800BBCF8[(C80027678_SCRATCH_02 & 0x1F) * 2] >> 6) + 0xBF;
+                c                    = (Sin_tbl[(C80027678_SCRATCH_02 & 0x1F) * 2] >> 6) + 0xBF;
                 C80027678_SCRATCH_E4 = 0x24000000 | c | (c << 8) | (c << 16);
             }
             if (b != 0)
@@ -279,18 +279,18 @@ sint32 pl_body_ot_set(void *work, void *arg)
     D_80098550 = z;
     if (lo >= 0)
     {
-        addPrims(&D_800A4D40[C80027678_SCRATCH_00][lo >> 1], ot + lo - z - 1, ot);
+        addPrims(&Ot_buf[C80027678_SCRATCH_00][lo >> 1], ot + lo - z - 1, ot);
     }
     for (i = lo; i < hi; i += 2)
     {
         if (i >= 0)
         {
-            addPrims(&D_800A4D40[C80027678_SCRATCH_00][i >> 1], &ot[i - z + 1], &ot[i - z]);
+            addPrims(&Ot_buf[C80027678_SCRATCH_00][i >> 1], &ot[i - z + 1], &ot[i - z]);
         }
     }
     if (end >= 0)
     {
-        addPrims(&D_800A4D40[C80027678_SCRATCH_00][end >> 1], &ot[0x1FF], ot + hi - z);
+        addPrims(&Ot_buf[C80027678_SCRATCH_00][end >> 1], &ot[0x1FF], ot + hi - z);
     }
     return 1;
 }
@@ -941,8 +941,8 @@ void Obj_sprite_draw(C80027678_SPRITE *obj, uint32 flags)
     p              = prim; // a separate copy, as retail (lw into v1, move to a3)
     if (flags & 0x20)
     {
-        s         = (D_800BBCF8[obj->angle & 0x3F] * size) >> 12;
-        c         = (D_800BAEB0[obj->angle & 0x3F] * size) >> 12;
+        s         = (Sin_tbl[obj->angle & 0x3F] * size) >> 12;
+        c         = (Cos_tbl[obj->angle & 0x3F] * size) >> 12;
         pts[0].vx = v[0] - c + s;
         pts[0].vy = v[1] - c - s;
         pts[1].vx = v[0] + c + s;

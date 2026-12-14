@@ -49,7 +49,7 @@ extern uint32 D_800808A8[];
 extern uint32 D_800808D0[];
 extern uint32 D_800979DC[];
 extern uint32 D_800979EC[];
-extern uint32 D_800A4D40[][0x1000];
+extern uint32 Ot_buf[][0x1000];
 extern uint32 D_800A4F50[][0x1000];
 extern CODE800133D8_LINK *Disp_env_ptr;
 

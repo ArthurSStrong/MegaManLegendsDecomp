@@ -69,7 +69,7 @@ void st08_room_reset(void)
     {
         Sce_exit_lock(4, 0, 0);
     }
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -77,11 +77,11 @@ void st08_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st08_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st08_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st08_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st08_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 
@@ -112,16 +112,16 @@ void st08_room1_script_1(STAGE_ROOM *wp)
 
 void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
-    Room_entry_mode = 2;
-    Room_entry_stage = arg0;
-    Room_entry_room = arg1;
-    Room_entry_dest_x = arg2;
-    Room_entry_dest_y = arg3;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = 2;
+    Room_entry_stage    = arg0;
+    Room_entry_room     = arg1;
+    Room_entry_dest_x   = arg2;
+    Room_entry_dest_y   = arg3;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xA;
-    Room_entry_fade_in = 2;
-    Room_entry_dest_z = (sint16)arg4;
+    Room_entry_fade_in  = 2;
+    Room_entry_dest_z   = (sint16)arg4;
 }
 
 void st08_room2_script(STAGE_ROOM *wp)
@@ -583,16 +583,16 @@ uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score)
 
 void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
 {
-    Room_entry_mode = 1;
-    Room_entry_stage = 8;
-    Room_entry_room = 2;
-    Room_entry_dest_x = arg0;
-    Room_entry_dest_y = arg1;
-    Room_entry_dest_z = arg2;
-    Room_entry_rot = arg3;
-    Room_entry_flags = 0;
+    Room_entry_mode     = 1;
+    Room_entry_stage    = 8;
+    Room_entry_room     = 2;
+    Room_entry_dest_x   = arg0;
+    Room_entry_dest_y   = arg1;
+    Room_entry_dest_z   = arg2;
+    Room_entry_rot      = arg3;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xA;
-    Room_entry_fade_in = 2;
+    Room_entry_fade_in  = 2;
 }
 
 void st08_event_51_play(STAGE_ROOM *wp)
@@ -683,7 +683,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
 {
     STAGE_CAM *cam;
 
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     switch (wp->routine_4)
     {
         case 0:
@@ -1012,16 +1012,16 @@ void st08_event_55_step_3(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            Room_entry_mode = 2;
-            Room_entry_stage = 8;
-            Room_entry_room = 1;
-            Room_entry_dest_x = -0x100;
-            Room_entry_dest_y = -1;
-            Room_entry_dest_z = 0x80;
-            Room_entry_rot = 0;
-            Room_entry_flags = 0;
+            Room_entry_mode     = 2;
+            Room_entry_stage    = 8;
+            Room_entry_room     = 1;
+            Room_entry_dest_x   = -0x100;
+            Room_entry_dest_y   = -1;
+            Room_entry_dest_z   = 0x80;
+            Room_entry_rot      = 0;
+            Room_entry_flags    = 0;
             Room_entry_fade_out = 0xFF;
-            Room_entry_fade_in = 2;
+            Room_entry_fade_in  = 2;
             pl->flags_0 |= 3;
             Sce_flag_on(0x22E);
             wp->flags_0 = 0;
@@ -1088,7 +1088,7 @@ void st08_event_57_step_1(STAGE_ROOM *wp)
     sint16 turn;
 
     pl    = ST08_PL;
-    cam   = &D_800BC730;
+    cam   = &Sce_camera_work;
     actor = (ST08_ACTOR *)wp->child_24;
     other = wp->child_28;
     switch (wp->routine_5)

@@ -74,7 +74,7 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
     STAGE_CAM *cam;
     STCOM_EFFECT *fx;
 
-    cam = &D_800BC730;
+    cam = &Sce_camera_work;
     pl  = &STAGE_PL;
     switch (wp->routine_1)
     {
@@ -1036,16 +1036,16 @@ void st05_w50_32_close(STAGE_OBJ50 *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                Room_entry_mode = 1;
-                Room_entry_stage = 8;
-                Room_entry_room = 2;
-                Room_entry_dest_x = 0x35F;
-                Room_entry_dest_y = -0x41;
-                Room_entry_dest_z = 0x160;
-                Room_entry_rot = 0xC00;
-                Room_entry_flags = 0;
+                Room_entry_mode     = 1;
+                Room_entry_stage    = 8;
+                Room_entry_room     = 2;
+                Room_entry_dest_x   = 0x35F;
+                Room_entry_dest_y   = -0x41;
+                Room_entry_dest_z   = 0x160;
+                Room_entry_rot      = 0xC00;
+                Room_entry_flags    = 0;
                 Room_entry_fade_out = 0xA;
-                Room_entry_fade_in = 2;
+                Room_entry_fade_in  = 2;
                 wp->routine_1++;
             }
             break;

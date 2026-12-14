@@ -1546,7 +1546,7 @@ void st05_plane_wait(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
 {
     if (Sce_flag_test(0x610) == 0)
     {
-        wp->position.y = ((D_800BBCF8[ctl->timer_4 & 0x3F] * 3) >> 9) - 0x400;
+        wp->position.y = ((Sin_tbl[ctl->timer_4 & 0x3F] * 3) >> 9) - 0x400;
         ctl->timer_4++;
     }
     else

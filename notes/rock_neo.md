@@ -719,38 +719,38 @@ list at `Solid_mover_ptr` when `routine_0 & 3`, and clears `+0x7C`).
 `Scr_line_check`), `field_7C`, `field_88`, `rgbc_8C`, `x_90`..`z_94`, `field_96`/`97`, `field_9A`, `dir_A4`,
 `tgt_BC` (tested as two words, Capcom's `*(uint32 *)&v.vx` idiom).
 
-`code_800680BC.c` (event steps): `D_8009039C` is an event table of 8-byte entries (`u8`, `u8`, `s16` frame,
+`code_800680BC.c` (event steps): `Event_scene_script` is an event table of 8-byte entries (`u8`, `u8`, `s16` frame,
 step function), installed as `Scene_work+0xA4` by `event_scene_init` (from `Event_scene_main`, a `Event_scene_tbl`
 scene routine called with `&Scene_work`). `Sce_event_update` advances it when `Scene_work.timer_10` reaches the
 entry's frame and resets the timer. Entry bytes 0 and 1 are copied to `Scene_work.ev_08`/`ev_09`;
 `timer_18` restarts when `ev_08` changes and `timer_1C` when either changes. `Sce_event_set(table, arg)`
 (called only from overlays ST15/ST1B/ST1E) installs a table and sets `D_800BC7F0 = arg`; `Sce_event_timer_clear`
-(many overlays) clears the timers and both bytes. Banked steps `func_8006885C`, `func_8006888C` (calls stage code
-`func_80101D94` at frame 10), `func_800688BC`, `func_800688E4`, `func_80068BC0`, `func_80068CB8`: at frame 0
+(many overlays) clears the timers and both bytes. Banked steps `Event_scene_step_9`, `Event_scene_step_10` (calls stage code
+`func_80101D94` at frame 10), `Event_scene_step_11`, `Event_scene_step_12`, `Event_scene_step_18`, `Event_scene_step_20`: at frame 0
 each sets `field_9` (and clears `field_A`) of one of `Scene_work.obj_24[0..2]`. `obj_24` is `void *[16]`:
 `slot_alloc` fills it from four pools by the kind byte of each object entry, and this scene's entries
-(`D_8008FF88`, opened by `event_scene_init`) make `[0]` a `WORK_3C0`, `[1]`/`[2]` `WORK_5A4`, `[3]` a `WORK_50`.
+(`Event_scene_slots`, opened by `event_scene_init`) make `[0]` a `WORK_3C0`, `[1]`/`[2]` `WORK_5A4`, `[3]` a `WORK_50`.
 The object must be read into a local of that type: the byte stores alias the array.
 Entries are typed `EVENT_ENT` (`scene.h`); `event_step_call` (0x80068D64) runs the current entry's function
-unless `ev_08` is 0xFF. Also banked: steps `func_80068344`, `func_80068728` (sets `obj_24[3]->field_E` and
-`Scene_work.field_64`), `func_80068760`, and `event_scene_init` (the scene's setup: resets the camera
-with `Sce_camera_start(0, 0, 0)`, installs camera script `D_8008FFD8` in `Sce_camera_work.arg_C0` (a `uint32 *`
-command list stepped by `Sce_camera_script_exec`) and event table `D_8009039C`, opens the four `SCENE_OBJ_ENT`s of
-`D_8008FF88` with `Sce_slot_open`, clears `field_64`); `event_room_set(arg)` resets the bytes/halfwords `Room_entry_dest_x`-`Room_entry_fade_out`
+unless `ev_08` is 0xFF. Also banked: steps `Event_scene_step_2`, `Event_scene_step_6` (sets `obj_24[3]->field_E` and
+`Scene_work.field_64`), `Event_scene_step_7`, and `event_scene_init` (the scene's setup: resets the camera
+with `Sce_camera_start(0, 0, 0)`, installs camera script `Event_scene_camera` in `Sce_camera_work.arg_C0` (a `uint32 *`
+command list stepped by `Sce_camera_script_exec`) and event table `Event_scene_script`, opens the four `SCENE_OBJ_ENT`s of
+`Event_scene_slots` with `Sce_slot_open`, clears `field_64`); `event_room_set(arg)` resets the bytes/halfwords `Room_entry_dest_x`-`Room_entry_fade_out`
 (`Room_entry_room = arg`, `Room_entry_stage = 0x18`); `part_col_step(obj, n)` steps
 `WORK_5A4.pos_180[n].col` by 0x421 up to 0x4210 (an RGB555 fade on `obj_24[1]`). It matches only with the
 field written at each use: a `sint16 *col = &wp->pos_180[n].col` local adds an `addiu 0x180`. Its 8-byte
 frame comes for free: no unused local needed.
-Also banked: `func_80068244`, `func_8006849C`, `func_8006890C`, `func_80068998`, `func_80068AB0`,
-`func_80068B3C`: call `event_room_set(0/1/2)` and set or clear bit 1 (sometimes bit 0) of
-`obj_24[0..2]->routine_0`. `func_8006849C` tests `Scene_work.field_0C` (0x0C, otherwise only cleared by
+Also banked: `Event_scene_step_0`, `Event_scene_step_4`, `Event_scene_step_13`, `Event_scene_step_14`, `Event_scene_step_16`,
+`Event_scene_step_17`: call `event_room_set(0/1/2)` and set or clear bit 1 (sometimes bit 0) of
+`obj_24[0..2]->routine_0`. `Event_scene_step_4` tests `Scene_work.field_0C` (0x0C, otherwise only cleared by
 `Sce_event_start`) instead of `timer_10`. Two matching idioms: when two objects clear bit 1, the mask is an
 `int` local (`mask = ~2`; a literal folds to `andi 0xFD` at each use, the target loads -3 once), and the
 register split shows which objects shared one pointer local (`obj_24[0]` separate, `[1]`/`[2]` one local).
-Also banked: steps `func_80068290`, `func_80068388`, `func_800687D8`, `func_80068A24`, `func_80068BE4`,
-`func_8006854C` (frames 14-20 run `part_col_step` on ten parts of `obj_24[1]`; frames 90-120 raise
+Also banked: steps `Event_scene_step_1`, `Event_scene_step_3`, `Event_scene_step_8`, `Event_scene_step_15`, `Event_scene_step_19`,
+`Event_scene_step_5` (frames 14-20 run `part_col_step` on ten parts of `obj_24[1]`; frames 90-120 raise
 `Scene_work.field_68`/`6C`/`70` by 9, clamped to 0xFF together: probably an RGB fade level).
-`func_80068388` writes `obj_24[1]`'s per-part entries (`WORK_5A4.slot_F8[n].field_3`, `pos_180[n].col`).
+`Event_scene_step_3` writes `obj_24[1]`'s per-part entries (`WORK_5A4.slot_F8[n].field_3`, `pos_180[n].col`).
 WORK_5A4 has 24 parts: `slot_F8[24]` (4 bytes), `pos_180[24]` (8 bytes), then 0x300 bytes to `base` at
 0x540, which is `CHILD_PARENT.blk_240` as 24 entries of 0x20. **Merged:** `CHILD_PARENT` was a view of
 WORK_5A4 (the same parts at the same offsets; `blk_240[24]` fills 0x240-0x53F exactly), so
@@ -765,7 +765,7 @@ Banked `Event_scene_main(sw)` (0x80068DAC), the scene's main routine, a switch o
 `Fade_start(2)`; 3 `event_scene_init` and falls through to 4 (ends when `Fade_busy == 0` and the
 event table reached its 0xFF entry or `Sce_skip_check` says START skipped, `Fade_start(10)`) and 5:
 the per-frame work (`event_step_call`, `screen_tile_draw(field_68, 6C, 70, 74)` while `field_64`, the
-camera, `Sce_event_update`, the empty `func_80068DA4` at `timer_14 == 0x4680`, 5 minutes). In 5 with
+camera, `Sce_event_update`, the empty `event_scene_nop` at `timer_14 == 0x4680`, 5 minutes). In 5 with
 `Fade_busy == 0` it sets the `Room_entry_dest_x`.. block for the next stage (0x1B, 6), clears `unk00`, pauses
 the CD (`Cd_subcmd(0, 1, 0)`), restores the player (`Player_control_on`), `Sce_flag_select(0x2EB)`,
 `Sce_flag_on(0x55)`, `Sce_no_advance`. So `screen_tile_draw` takes `uint8` r, g, b (the caller loads
@@ -773,7 +773,7 @@ the low bytes of the `uint32` fields with `lbu`), and the stores only match with
 written first (its constant is loaded before the others; its store stays in place).
 
 `scene.c` (0x8001D928..0x8001F798): banked `sce_work_reset(keep)` (clears `D_800BE438[16]` unless `keep`,
-then `Scene_work` bytes 0-3 with one word store and `D_800989F8`/`_9FC`/`_A00`; the clear loop only
+then `Scene_work` bytes 0-3 with one word store and `Room_work`/`_9FC`/`_A00`; the clear loop only
 matches as a walking pointer `*p++ = 0`, the indexed loop comes out descending), `Sce_event_start(arg)`
 (unless `Player_work[0].unk6E < 0`: `unk00 = 1`, `unk01 = arg`, clears the event bytes, timers and
 `obj_24[]`; needs a local `sw = &Scene_work` for `unk00` and the `obj_24` loop only, the target's loop base
@@ -882,7 +882,7 @@ clears `unk_71..73`, sets `cmd_top_48` to the stepped `cmd_ptr_6C`, `unk_3C = un
 `flag = &Sce_flag[0x63]` assigned first: with `Sce_flag[0x63]` written inline the hoisted address moves
 after the counter inits), `Moji_text_list_from_flags` (text twin over 64 flags from `Sce_flag[0xA8]` (0x540-0x57F),
 count in pool word `Moji_list_count`, now tentative in `moji.c`; rest of `Moji_list[0..0x7F]` set to 0xFF),
-`Moji_cmd_level_branch` (push, then message byte 2, 3 or 4 of the command by `D_8008D8EC[Moji_weapon][n]`: `[0]`
+`Moji_cmd_level_branch` (push, then message byte 2, 3 or 4 of the command by `Weapon_price_tbl[Moji_weapon][n]`: `[0]`
 zero, `[Player_work[0].rec[r].idx[n]]` zero (r = 0, or `Moji_weapon + 1`), or neither; clears/sets `Moji_flag`
 bit `0x20000`). Parked `six_digit_set` (`NON_MATCHING`; six digits of `n` by `D_8008AF24` (100000..1),
 leading zeros as `D_8008AF3C[pad]` until a nonzero digit (flag in `.sbss` `D_800986F0[0]`), terminator

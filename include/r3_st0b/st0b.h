@@ -210,7 +210,7 @@ typedef struct
     ST0B_HITBOX hit_90;          // 90
     ST0B_ACT act_A4[4];          // A4: [0], [1] the guns; [2] (+0x434) the volley; [3] the shot
     uint8 reservedC4[8];         // C4
-    sint32 wave_CC;              // CC (+0x44C): into D_800BBCF8, 0 to 63
+    sint32 wave_CC;              // CC (+0x44C): into Sin_tbl, 0 to 63
     STAGE_OBJ *child_D0;         // D0 (+0x450)
     STCOM_SVECTOR *path_D4;      // D4: into st0b_w5a4_0c_01_path_tbl
     uint16 msg_D8;               // D8: messages already shown
@@ -530,7 +530,7 @@ extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
 // Used by functions still in assembly (types from their accesses).
 extern sint32 D_800989FC;
 extern uint8 D_800A395E[];
-extern sint16 D_800BBCF8[];
+extern sint16 Sin_tbl[];
 extern sint32 D_800BC7D4[];
 extern uint8 D_801000B8[];
 extern sint32 D_80119774[];

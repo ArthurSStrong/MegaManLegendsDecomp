@@ -36,10 +36,10 @@ void st12_room_init(void)
     st12_room_reset();
 }
 
-// Resets the room script's routines (routine_4..7 of D_800989F8).
+// Resets the room script's routines (routine_4..7 of Room_work).
 void st12_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -47,11 +47,11 @@ void st12_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st12_first_script_tbl[Game_work.value_51](&D_800989F8);
+        st12_first_script_tbl[Game_work.value_51](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st12_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+        st12_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
     }
 }
 
@@ -157,14 +157,14 @@ sint32 st12_first_script(void)
 
 void st12_entry_set(uint8 arg0)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 0xC;
-    Room_entry_room = arg0;
+    Room_entry_mode   = -1;
+    Room_entry_stage  = 0xC;
+    Room_entry_room   = arg0;
     Room_entry_dest_z = 0;
     Room_entry_dest_y = 0;
     Room_entry_dest_x = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_rot    = 0;
+    Room_entry_flags  = 0;
 }
 
 void st12_script_nop(void)
@@ -418,20 +418,20 @@ void st12_event_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 10 && Fade_busy == 0)
             {
-                Room_entry_mode      = 2;
-                Room_entry_stage      = 0x13;
-                Room_entry_room      = 2;
-                Room_entry_dest_x      = 0x100;
-                Room_entry_dest_y      = -0x61;
-                Room_entry_dest_z      = 0x80;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 0x13;
+                Room_entry_room     = 2;
+                Room_entry_dest_x   = 0x100;
+                Room_entry_dest_y   = -0x61;
+                Room_entry_dest_z   = 0x80;
                 Room_entry_rot      = 0x800;
-                Room_entry_flags      = 0;
-                Room_entry_fade_out      = 0xFF;
-                Room_entry_fade_in      = 2;
-                wp->flags_0     = 0;
-                pl->fixed_428.x = 0xFE << 16;
-                pl->fixed_428.y = -0x61 << 16;
-                pl->fixed_428.z = 0xBF << 16;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_fade_in  = 2;
+                wp->flags_0         = 0;
+                pl->fixed_428.x     = 0xFE << 16;
+                pl->fixed_428.y     = -0x61 << 16;
+                pl->fixed_428.z     = 0xBF << 16;
                 pl->flags_0 |= 3;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
                 pl->value_440 = 0;

@@ -925,7 +925,7 @@ void st03_em39_01_init(ST03_ACTOR *wp)
             if (*(uint8 *)&Moji_flag == 0)
             {
                 wp->routine_1++;
-                D_800989F8.routine_4 = 0;
+                Room_work.routine_4 = 0;
                 Sce_flag_off(0x1FF);
             }
             else

@@ -39,13 +39,13 @@ void st07_room_init(void)
 // Resets the room script's routines.
 void st07_room_reset(void)
 {
-    *(uint32 *)&D_800989F8.routine_4 = 0;
+    *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st07_room_script(void)
 {
-    st07_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&D_800989F8);
+    st07_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
 }
 
 void st07_room0_script_0(STAGE_ROOM *wp)
@@ -414,31 +414,31 @@ void st07_script_nop(void)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_0cd4(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 7;
-    Room_entry_room = mode;
-    Room_entry_dest_x = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_z = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 7;
+    Room_entry_room     = mode;
+    Room_entry_dest_x   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_z   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_0d38(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 7;
-    Room_entry_room = mode;
-    Room_entry_dest_z = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_x = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 7;
+    Room_entry_room     = mode;
+    Room_entry_dest_z   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_x   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void st07_event_16_script_step_0(STAGE_ROOM *wp)
@@ -748,7 +748,7 @@ void st07_event_16_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                Room_entry_mode = 2;
+                Room_entry_mode  = 2;
                 Room_entry_stage = 6;
                 if (Map_obj_state_get(6, 0x205) == 3)
                 {
@@ -758,14 +758,14 @@ void st07_event_16_run(STAGE_ROOM *wp)
                 {
                     Room_entry_room = 4;
                 }
-                Room_entry_dest_z  = -0x1C2;
-                Room_entry_rot  = 0x800;
-                Room_entry_fade_out  = 0xFF;
-                Room_entry_dest_x  = 0;
-                Room_entry_dest_y  = 0;
-                Room_entry_flags  = 0;
+                Room_entry_dest_z   = -0x1C2;
+                Room_entry_rot      = 0x800;
+                Room_entry_fade_out = 0xFF;
+                Room_entry_dest_x   = 0;
+                Room_entry_dest_y   = 0;
+                Room_entry_flags    = 0;
                 Room_entry_fade_in  = 2;
-                wp->flags_0 = 0;
+                wp->flags_0         = 0;
                 Cd_subcmd(0, 1, 0);
                 pl->flags_0 |= 1;
                 Player_control_on(pl);
@@ -778,16 +778,16 @@ void st07_event_16_run(STAGE_ROOM *wp)
 // Sets the room-entry request (Room_entry): this stage's room `mode`, at the origin.
 void st07_entry_set_1678(uint8 mode)
 {
-    Room_entry_mode = -1;
-    Room_entry_stage = 7;
-    Room_entry_room = mode;
-    Room_entry_dest_z = 0;
-    Room_entry_dest_y = 0;
-    Room_entry_dest_x = 0;
-    Room_entry_rot = 0;
-    Room_entry_flags = 0;
+    Room_entry_mode     = -1;
+    Room_entry_stage    = 7;
+    Room_entry_room     = mode;
+    Room_entry_dest_z   = 0;
+    Room_entry_dest_y   = 0;
+    Room_entry_dest_x   = 0;
+    Room_entry_rot      = 0;
+    Room_entry_flags    = 0;
     Room_entry_fade_out = 0xFF;
-    Room_entry_fade_in = 0xFF;
+    Room_entry_fade_in  = 0xFF;
 }
 
 void st07_event_24_script_step_0(STAGE_ROOM *wp)
@@ -1126,17 +1126,17 @@ void st07_event_24_run(STAGE_ROOM *wp)
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
-                Room_entry_mode  = 2;
-                Room_entry_stage  = 0xD;
-                Room_entry_dest_x  = 0x708;
-                Room_entry_dest_y  = -0x81;
-                Room_entry_dest_z  = 0x50;
-                Room_entry_rot  = 0x800;
-                Room_entry_room  = 0;
-                Room_entry_flags  = 0;
-                Room_entry_fade_out  = 0xFF;
+                Room_entry_mode     = 2;
+                Room_entry_stage    = 0xD;
+                Room_entry_dest_x   = 0x708;
+                Room_entry_dest_y   = -0x81;
+                Room_entry_dest_z   = 0x50;
+                Room_entry_rot      = 0x800;
+                Room_entry_room     = 0;
+                Room_entry_flags    = 0;
+                Room_entry_fade_out = 0xFF;
                 Room_entry_fade_in  = 2;
-                wp->flags_0 = 0;
+                wp->flags_0         = 0;
                 Cd_subcmd(0, 1, 0);
                 pl->flags_0 |= 1;
                 Player_control_on(&Player_work);

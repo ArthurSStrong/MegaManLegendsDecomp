@@ -19,8 +19,8 @@ void pl_init(PL_WORK *pl, sint32 arg)
 {
     uint8 *save;
 
-    D_8009888C = 0x80000000;
-    save       = Cd_ring_buf;
+    Player_work_used = 0x80000000;
+    save             = Cd_ring_buf;
     if (Game_work.flags_82 & 0x80)
     {
         pl->routine_0 = 0;

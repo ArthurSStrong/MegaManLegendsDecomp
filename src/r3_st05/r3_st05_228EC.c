@@ -133,7 +133,7 @@ void st05_pickup_float(ST05_PROP_B *wp)
                 {
                     wp->rotation.v.z = (wp->rotation.v.z + 0x10) & 0xFFF;
                 }
-                wp->position.y = wp->accel.y + (wp->velocity.v.y * D_800BBCF8[ctl->timer_4] >> 12);
+                wp->position.y = wp->accel.y + (wp->velocity.v.y * Sin_tbl[ctl->timer_4] >> 12);
                 wp->position_fixed.y = wp->velocity.v.y << 12;
                 ctl->timer_4         = (ctl->timer_4 + 1) & 0x3F;
             } while (0);

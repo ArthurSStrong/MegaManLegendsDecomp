@@ -153,8 +153,8 @@ void title_obj_update(void)
     Em_work_draw();
     index = CODE800133D8_DISPLAY_INDEX;
     link  = Disp_env_ptr;
-    setaddr(D_800A4D40[index], getaddr(&link->tag));
-    setaddr(&link->tag, &D_800A4D40[index][0x1000] - 1);
+    setaddr(Ot_buf[index], getaddr(&link->tag));
+    setaddr(&link->tag, &Ot_buf[index][0x1000] - 1);
 }
 
 void Title_restart(CODE800133D8_STATE *wp)
