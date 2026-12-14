@@ -1474,7 +1474,7 @@ void Pl_r1_side_jump(PL_WORK *pl)
     Pl_move(pl, pl->value44, pl->value46, pl->value48);
 }
 
-void func_8003E4A8(PL_WORK *pl)
+void Pl_r1_area_bounce(PL_WORK *pl)
 {
     PL_EFFECT *fx;
 
@@ -2074,7 +2074,7 @@ void Pl_r1_talk(PL_WORK *pl)
     }
 }
 
-void func_8003F498(PL_WORK *pl)
+void Pl_r1_vend_insert(PL_WORK *pl)
 {
     if (pl->routine_2 == 0)
     {
@@ -2101,7 +2101,7 @@ void func_8003F538(PL_WORK *pl)
     }
 }
 
-void func_8003F588(PL_WORK *pl)
+void Pl_r1_drink(PL_WORK *pl)
 {
     if (pl->routine_2 == 0)
     {
@@ -2489,7 +2489,7 @@ void Pl_r1_side_jump_check(void)
 {
 }
 
-void func_80040138(void)
+void Pl_r1_area_bounce_check(void)
 {
 }
 
@@ -2551,7 +2551,7 @@ void Pl_r1_talk_check(void)
 {
 }
 
-void func_800402A4(void)
+void Pl_r1_vend_insert_check(void)
 {
 }
 
@@ -2563,7 +2563,7 @@ void func_800402B4(void)
 {
 }
 
-void func_800402BC(void)
+void Pl_r1_drink_check(void)
 {
 }
 
