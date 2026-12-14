@@ -656,3 +656,6 @@ st19_pl_face2_eyes_2 = 0x801196CC;
 st19_pl_face2_eyes_3 = 0x80119768;
 st19_pl_face2_eyes_4 = 0x80119784;
 st19_pl_face2_eyes_5 = 0x801197A4;
+st19_room0_layer_0 = 0x8011A3F4;
+st19_room_shade_tbl = 0x80116B38;
+st19_room_shade_idx = 0x80116B90;

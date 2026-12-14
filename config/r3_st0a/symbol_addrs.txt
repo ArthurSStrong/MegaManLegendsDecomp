@@ -453,3 +453,6 @@ st0a_w5a4_01_01_vtx_shift = 0x8010E9C8; // type:func
 st0a_room0_spawns = 0x801149A0;
 st0a_room0_exits = 0x801149CC;
 st0a_room0_layers = 0x8011B5BC;
+st0a_room0_layer_0 = 0x8011659C;
+st0a_room_shade_tbl = 0x80114A40;
+st0a_room_shade_idx = 0x80114AD8;

@@ -583,7 +583,7 @@ extern sint16 Sin_tbl[];
 extern sint16 D_800BBD38[];
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100474[];
-extern sint32 D_801224F0[];
+extern sint32 st06_room_shade_idx[];
 extern uint8 D_80122668[];
 extern uint8 D_80122678[];
 extern uint8 D_80122680[];
@@ -824,7 +824,7 @@ extern void *st06_room_layer_tbl[];
 extern void *st06_room_spawn_tbl[];
 extern void *st06_room_exit_tbl[];
 extern uint8 st06_room_fog_tbl[][0x28];
-extern uint8 D_80122310[][8];
+extern uint8 st06_room_shade_tbl[][8];
 
 void Sound_key_off_voice(sint32 voice);
 void Close_WORK_5A4(void *wp);

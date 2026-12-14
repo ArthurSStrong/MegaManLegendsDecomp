@@ -31,7 +31,8 @@ void st12_room_init(void)
     STAGE_PL_BYTE(0x44E) = 0;
     STAGE_MAP_EXITS      = st12_room_exit_tbl[Game_work.value_51];
     Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], Room_entry_flags);
-    Fog_room_set(D_801082B0[D_80108330[Game_work.value_51]], st12_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st12_room_shade_tbl[st12_room_shade_idx[Game_work.value_51]],
+                 st12_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st12_room_reset();
 }

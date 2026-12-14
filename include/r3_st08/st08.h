@@ -181,7 +181,7 @@ void st08_event_51_prize_set(STAGE_ROOM *wp);
 void Sce_flag_off(sint32 flag);
 void st08_shl26_move(STAGE_FX *wp);
 
-extern uint8 D_801128E4[][8]; // by D_8011295C[room]
+extern uint8 st08_room_shade_tbl[][8]; // by st08_room_shade_idx[room]
 extern uint8 D_80112F78[];
 
 void st08_em1b_01_model_init(STAGE_ACTOR *wp);
@@ -306,7 +306,7 @@ void Sce_flag_select(sint32 a0);
 extern void *st08_room_layer_tbl[]; // room models by room
 extern void *st08_room_spawn_tbl[]; // spawn list by room
 extern void *st08_room_exit_tbl[]; // exit list by room
-extern sint32 D_8011295C[];
+extern sint32 st08_room_shade_idx[];
 extern STCOM_SVECTOR D_80112974;
 
 // A hit block whose word at +8 receives Set_Atari's result.

@@ -14,8 +14,8 @@ extern void *st15_room_layer_tbl[];       // model table by room
 extern void *st15_room_spawn_tbl[];       // spawn list by room
 extern void *st15_room_exit_tbl[];       // exit list by room
 extern uint8 st15_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_80102738[][8];    // by D_80102760[room]
-extern sint32 D_80102760[];
+extern uint8 st15_room_shade_tbl[][8];    // by st15_room_shade_idx[room]
+extern sint32 st15_room_shade_idx[];
 extern STAGE_ROOM_FUNC *st15_room_script_tbl[];
 extern STAGE_FUNC st15_w5a4_09_pose_tbl[];
 void st15_w5a4_09_lips_cue(STAGE_WORK *wp);

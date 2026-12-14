@@ -419,8 +419,8 @@ extern uint8 D_8010AABB;
 extern uint8 D_8010AAA2;
 extern void *st04_room_spawn_tbl[]; // spawn list by room
 extern void *st04_room_exit_tbl[]; // exit list by room
-extern sint32 D_8010AD9C[];
-extern uint8 D_8010AD54[][8]; // by D_8010AD9C[room]
+extern sint32 st04_room_shade_idx[];
+extern uint8 st04_room_shade_tbl[][8]; // by st04_room_shade_idx[room]
 
 void st04_obj_end(sint8 index);
 

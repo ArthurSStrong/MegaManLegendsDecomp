@@ -727,8 +727,8 @@ extern void *st00_room_layer_tbl[];       // model table by room (Map_layer_set)
 extern void *st00_room_spawn_tbl[];       // spawn list by room
 extern void *st00_room_exit_tbl[];       // exit list by room
 extern uint8 st00_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_8011AD1C[][8];    // by D_8011ADE4[room]
-extern sint32 D_8011ADE4[];
+extern uint8 st00_room_shade_tbl[][8];    // by st00_room_shade_idx[room]
+extern sint32 st00_room_shade_idx[];
 extern STAGE_SCRIPT_ENTRY st00_event_01_slots[];
 extern uint8 st00_event_01_camera[];
 extern STAGE_ROOM2_FUNC st00_event_01_script[];

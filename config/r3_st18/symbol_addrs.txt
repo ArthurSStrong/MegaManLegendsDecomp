@@ -93,3 +93,6 @@ st18_room2_spawns = 0x80101F74;
 st18_room0_exits = 0x80101FA8;
 st18_room0_layers = 0x80107834;
 st18_room1_layers = 0x80107874;
+st18_room0_layer_0 = 0x80102814;
+st18_room_shade_tbl = 0x80102044;
+st18_room_shade_idx = 0x801020C4;

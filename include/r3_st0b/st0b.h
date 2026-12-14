@@ -531,7 +531,7 @@ extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
 extern sint32 D_800989FC;
 extern sint16 Sin_tbl[];
 extern uint8 D_801000B8[];
-extern sint32 D_80119774[];
+extern sint32 st0b_room_shade_idx[];
 extern uint8 D_80119898[];
 extern STAGE_SCRIPT_ENTRY st0b_event_21_slots_0[];
 extern STAGE_SCRIPT_ENTRY st0b_event_21_slots_1[];
@@ -655,7 +655,7 @@ extern void *st0b_room_layer_tbl[];
 extern void *st0b_room_spawn_tbl[];
 extern void *st0b_room_exit_tbl[];
 extern uint8 st0b_room_fog_tbl[][0x28];
-extern uint8 D_8011974C[][8];
+extern uint8 st0b_room_shade_tbl[][8];
 
 sint32 Search_Player(void *track, void *wp);
 sint32 Search_Player_Ang(void *track, void *target, sint32 angle);

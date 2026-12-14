@@ -691,3 +691,6 @@ stcom02_script_23 = 0x8011C024;
 stcom02_script_24 = 0x8011C034;
 stcom02_script_25 = 0x8011C03C;
 stcom02_script_26 = 0x8011C04C;
+st0b_room2_layer_0 = 0x8011C438;
+st0b_room_shade_tbl = 0x8011974C;
+st0b_room_shade_idx = 0x80119774;

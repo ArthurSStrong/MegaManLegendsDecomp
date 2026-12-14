@@ -269,3 +269,6 @@ st12_room1_spawns = 0x80108138;
 st12_room0_exits = 0x80108174;
 st12_room1_exits = 0x801081BC;
 st12_room0_layers = 0x8010E4DC;
+st12_room0_layer_0 = 0x801094BC;
+st12_room_shade_tbl = 0x801082B0;
+st12_room_shade_idx = 0x80108330;

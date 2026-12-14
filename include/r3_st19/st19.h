@@ -611,8 +611,8 @@ extern void *st19_room_layer_tbl[];
 extern void *st19_room_spawn_tbl[];
 extern void *st19_room_exit_tbl[];
 extern uint8 st19_room_fog_tbl[][0x28];
-extern uint8 D_80116B38[][8];
-extern sint32 D_80116B90[];
+extern uint8 st19_room_shade_tbl[][8];
+extern sint32 st19_room_shade_idx[];
 
 void st19_room_reset(void);
 

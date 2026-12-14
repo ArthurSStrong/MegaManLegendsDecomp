@@ -143,8 +143,8 @@ extern void *st1e_room_layer_tbl[];       // model table by room
 extern void *st1e_room_spawn_tbl[];       // spawn list by room
 extern void *st1e_room_exit_tbl[];       // exit list by room
 extern uint8 st1e_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_801043A0[][8];    // by D_801043B8[room]
-extern sint32 D_801043B8[];
+extern uint8 st1e_room_shade_tbl[][8];    // by st1e_room_shade_idx[room]
+extern sint32 st1e_room_shade_idx[];
 void st1e_room_reset(void);
 
 #endif // ST1E_H

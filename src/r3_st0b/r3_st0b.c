@@ -39,7 +39,8 @@ void st0b_room_init(void)
     spawns    = st0b_room_spawn_tbl[room];
     mw->exits = st0b_room_exit_tbl[room];
     Obj_spawn_list(spawns, Room_entry_flags);
-    Fog_room_set(D_8011974C[D_80119774[Game_work.value_51]], st0b_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st0b_room_shade_tbl[st0b_room_shade_idx[Game_work.value_51]],
+                 st0b_room_fog_tbl[Game_work.value_51]);
     Automap_room_set(0);
     st0b_room_reset();
 }

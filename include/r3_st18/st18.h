@@ -14,8 +14,8 @@ extern void *st18_room_layer_tbl[];       // model table by room
 extern void *st18_room_spawn_tbl[];       // spawn list by room
 extern void *st18_room_exit_tbl[];       // exit list by room
 extern uint8 st18_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_80102044[][8];    // by D_801020C4[room]
-extern sint32 D_801020C4[];
+extern uint8 st18_room_shade_tbl[][8];    // by st18_room_shade_idx[room]
+extern sint32 st18_room_shade_idx[];
 extern STAGE_ROOM_FUNC *st18_room_script_tbl[];  // room scripts by script set, then room
 extern STAGE_EFFECT_FUNC st18_smoke_puff_action_tbl[]; // routine_1 handlers (st18_smoke_puff_main)
 extern uint16 D_8010214C[];

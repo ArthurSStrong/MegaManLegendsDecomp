@@ -473,3 +473,6 @@ st10_room4_exits = 0x8010F6F4;
 st10_room5_exits = 0x8010F724;
 st10_room0_layers = 0x80113E04;
 st10_room1_layers = 0x80113E44;
+st10_room0_layer_0 = 0x801101E4;
+st10_room_shade_tbl = 0x8010F85C;
+st10_room_shade_idx = 0x8010F8F4;

@@ -436,3 +436,6 @@ stcom36_room54_spawns = 0x8010BFA4;
 stcom36_room55_spawns = 0x8010BFB8;
 stcom36_room56_spawns = 0x8010B6BC;
 stcom36_room57_spawns = 0x8010B950;
+st04_room0_layer_0 = 0x8010CBE4;
+st04_room_shade_tbl = 0x8010AD54;
+st04_room_shade_idx = 0x8010AD9C;

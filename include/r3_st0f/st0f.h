@@ -188,6 +188,6 @@ void Sce_flag_select(sint32 arg);
 extern void *st0f_room_spawn_tbl[];       // spawn list by room
 extern void *st0f_room_exit_tbl[];       // exit list by room
 extern uint8 st0f_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_80104D04[][8];    // by D_80104D14[room]
-extern sint32 D_80104D14[];      // by room
+extern uint8 st0f_room_shade_tbl[][8];    // by st0f_room_shade_idx[room]
+extern sint32 st0f_room_shade_idx[];      // by room
 #endif                           // ST0F_H

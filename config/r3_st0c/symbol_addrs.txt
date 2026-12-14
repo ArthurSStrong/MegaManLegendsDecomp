@@ -375,3 +375,6 @@ st0c_room0_exits = 0x8010C478;
 st0c_room1_exits = 0x8010C4C0;
 st0c_room0_layers = 0x80112920;
 st0c_room1_layers = 0x80112960;
+st0c_room0_layer_0 = 0x8010D900;
+st0c_room_shade_tbl = 0x8010C588;
+st0c_room_shade_idx = 0x8010C788;

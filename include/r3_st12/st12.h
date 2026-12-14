@@ -106,8 +106,8 @@ extern void *st12_room_layer_tbl[];       // model table by room
 extern void *st12_room_exit_tbl[];       // exit list by room
 extern void *st12_room_spawn_tbl[];       // spawn list by room
 extern uint8 st12_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_801082B0[][8];    // by D_80108330[room]
-extern sint32 D_80108330[];
+extern uint8 st12_room_shade_tbl[][8];    // by st12_room_shade_idx[room]
+extern sint32 st12_room_shade_idx[];
 // The circle a ST12_ORBITER runs round (+0xCC).
 typedef struct
 {

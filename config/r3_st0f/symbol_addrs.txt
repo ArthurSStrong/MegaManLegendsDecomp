@@ -201,3 +201,5 @@ st0f_room0_exits = 0x80104B34;
 st0f_room1_exits = 0x80104B94;
 st0f_room2_exits = 0x80104BC4;
 st0f_room3_exits = 0x80104C0C;
+st0f_room_shade_tbl = 0x80104D04;
+st0f_room_shade_idx = 0x80104D14;

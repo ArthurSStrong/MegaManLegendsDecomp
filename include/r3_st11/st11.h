@@ -51,8 +51,8 @@ extern void *st11_room_layer_tbl[];       // model table by room
 extern void *st11_room_exit_tbl[];       // exit list by room
 extern void *st11_room_spawn_tbl[];       // spawn list by room
 extern uint8 st11_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_8010984C[][8];    // by D_801098E4[room]
-extern sint32 D_801098E4[];
+extern uint8 st11_room_shade_tbl[][8];    // by st11_room_shade_idx[room]
+extern sint32 st11_room_shade_idx[];
 void st11_shl02_main(STAGE_SHOT *wp);
 void st11_shl02_atari_set(STAGE_SHOT *wp);
 void st11_shl02_hit_effect_set(STAGE_SHOT *wp, sint32 arg);

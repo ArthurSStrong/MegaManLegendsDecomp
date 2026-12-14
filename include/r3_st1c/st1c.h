@@ -80,8 +80,8 @@ void st1c_room_script(void);
 extern void *st1c_room_spawn_tbl[];       // spawn list by room
 extern void *st1c_room_exit_tbl[];       // exit list by room
 extern uint8 st1c_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_80103998[][8];    // by D_80103A18[room]
-extern sint32 D_80103A18[];
+extern uint8 st1c_room_shade_tbl[][8];    // by st1c_room_shade_idx[room]
+extern sint32 st1c_room_shade_idx[];
 void st1c_room_reset(void);
 extern uint8 D_80103C3C[][8]; // by level (st1c_room0_script)
 extern uint8 D_80103C5C[][8]; // by level (st1c_room1_script)

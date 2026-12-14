@@ -10,8 +10,8 @@ extern void *st17_room_layer_tbl[];       // model table by room (Map_layer_set)
 extern void *st17_room_spawn_tbl[];       // spawn list by room
 extern void *st17_room_exit_tbl[];       // exit list by room
 extern uint8 st17_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_8011ADF4[][8];    // by D_8011AE74[room]
-extern sint32 D_8011AE74[];
+extern uint8 st17_room_shade_tbl[][8];    // by st17_room_shade_idx[room]
+extern sint32 st17_room_shade_idx[];
 void st17_room_reset(void);
 extern STAGE_SLOT_FUNC *st17_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st17_w5a4_kind_tbl[];

@@ -285,3 +285,6 @@ st11_room0_script_6 = 0x80100428; // type:func
 st11_room0_spawns = 0x8010976C;
 st11_room0_exits = 0x801097C0;
 st11_room0_layers = 0x8010E0B8;
+st11_room0_layer_0 = 0x8010A498;
+st11_room_shade_tbl = 0x8010984C;
+st11_room_shade_idx = 0x801098E4;

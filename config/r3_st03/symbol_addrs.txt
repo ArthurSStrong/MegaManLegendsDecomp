@@ -655,3 +655,6 @@ stcom29_script_2 = 0x8011C898;
 stcom29_script_3 = 0x8011C8A4;
 stcom29_move_0_tbl = 0x8011C8D0;
 stcom29_move_1_tbl = 0x8011C8D8;
+st03_room0_layer_0 = 0x80117494;
+st03_room_shade_tbl = 0x80114D08;
+st03_room_shade_idx = 0x80114F08;

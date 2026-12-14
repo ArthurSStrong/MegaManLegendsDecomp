@@ -132,3 +132,5 @@ st1c_room0_spawns = 0x80103870;
 st1c_room1_spawns = 0x80103898;
 st1c_room0_exits = 0x801038C8;
 st1c_room1_exits = 0x80103910;
+st1c_room_shade_tbl = 0x80103998;
+st1c_room_shade_idx = 0x80103A18;

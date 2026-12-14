@@ -1138,3 +1138,7 @@ st05_face_eyes_3 = 0x80131C24;
 st05_face_eyes_4 = 0x80131C2C;
 st05_face_eyes_5 = 0x80131C1C;
 st05_face_eyes_6 = 0x80131C60;
+st05_room0_layer_0 = 0x80132418;
+st05_room0_layer_1 = 0x80137438;
+st05_room_shade_tbl = 0x8012E2D0;
+st05_room_shade_idx = 0x8012E438;

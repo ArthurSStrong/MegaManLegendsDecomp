@@ -539,3 +539,6 @@ stcom25_course7_start = 0x80113ED8;
 stcom25_course8_start = 0x80113EF8;
 stcom25_course9_start = 0x80113F10;
 stcom25_course0_order = 0x80113F30;
+st08_room0_layer_0 = 0x801143B4;
+st08_room_shade_tbl = 0x801128E4;
+st08_room_shade_idx = 0x8011295C;
