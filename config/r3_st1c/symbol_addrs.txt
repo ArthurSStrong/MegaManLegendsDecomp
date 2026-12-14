@@ -128,3 +128,7 @@ st1c_room_spawn_tbl = 0x801038C0;
 st1c_room_exit_tbl = 0x80103940;
 st1c_room_fog_tbl = 0x80103948;
 st1c_room_script_0_tbl = 0x80103C7C;
+st1c_room0_spawns = 0x80103870;
+st1c_room1_spawns = 0x80103898;
+st1c_room0_exits = 0x801038C8;
+st1c_room1_exits = 0x80103910;

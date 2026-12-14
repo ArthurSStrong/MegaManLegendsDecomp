@@ -282,3 +282,6 @@ st11_room_script_2_tbl = 0x801098EC;
 st11_room0_script_2 = 0x801003C4; // type:func
 st11_room_script_6_tbl = 0x801098F0;
 st11_room0_script_6 = 0x80100428; // type:func
+st11_room0_spawns = 0x8010976C;
+st11_room0_exits = 0x801097C0;
+st11_room0_layers = 0x8010E0B8;
