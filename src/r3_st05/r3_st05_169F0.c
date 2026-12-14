@@ -24,9 +24,9 @@ void st05_em24_02_init(ST05_VILLAGER *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 0;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_80137F58               = wp->position_fixed;
+    st05_em24_02_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_80137F58, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st05_em24_02_origin, wp->rotation.y, 0x100, 0, 0);
     ctl->timer_A              = 0;
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;

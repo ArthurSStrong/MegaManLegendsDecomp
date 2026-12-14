@@ -44,16 +44,16 @@ void st05_w50_0f_init(STAGE_OBJ50 *wp)
         wp->matrix.words[6] = 0;
         wp->matrix.words[7] = 0;
         wp->flags_0 |= 6;
-        D_80137FA8   = 0x400;
-        D_80137FA4   = 0x400;
-        D_80137FA0.x = 0x400;
-        ScaleMatrix(&wp->matrix.m, &D_80137FA0);
+        st05_w50_0f_scale_z = 0x400;
+        st05_w50_0f_scale_y = 0x400;
+        st05_w50_0f_scale.x = 0x400;
+        ScaleMatrix(&wp->matrix.m, &st05_w50_0f_scale);
         Model_work_init(wp, NULL);
-        D_80137FB0    = 0;
-        wp->color_40  = 0x808080;
-        wp->value_E   = 0x10;
-        wp->value_F   = 0;
-        wp->routine_1 = 0;
+        st05_w50_0f_angle = 0;
+        wp->color_40      = 0x808080;
+        wp->value_E       = 0x10;
+        wp->value_F       = 0;
+        wp->routine_1     = 0;
         wp->routine_0++;
     }
 }
@@ -66,7 +66,7 @@ void st05_w50_0f_main(STAGE_OBJ50 *wp)
             if (wp->value_E != 0)
             {
                 wp->value_E--;
-                D_80137FB0 -= 0x40;
+                st05_w50_0f_angle -= 0x40;
             }
             else
             {
@@ -85,7 +85,7 @@ void st05_w50_0f_main(STAGE_OBJ50 *wp)
             if (wp->value_E != 0)
             {
                 wp->value_E--;
-                D_80137FB0 += 0x80;
+                st05_w50_0f_angle += 0x80;
             }
             else
             {
@@ -94,8 +94,8 @@ void st05_w50_0f_main(STAGE_OBJ50 *wp)
             break;
     }
     STAGE_MATRIX_IDENTITY_SCALAR(wp->matrix.words);
-    RotMatrixX(D_80137FB0, &wp->matrix.m);
-    ScaleMatrix(&wp->matrix.m, &D_80137FA0);
+    RotMatrixX(st05_w50_0f_angle, &wp->matrix.m);
+    ScaleMatrix(&wp->matrix.m, &st05_w50_0f_scale);
 }
 
 void st05_w50_0f_close(STAGE_50 *wp)

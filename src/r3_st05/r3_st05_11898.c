@@ -50,12 +50,14 @@ void st05_em1a_move(ST05_WAGON *wp)
             ST05_SP_JOINT[ctl->joint_48].x = ctl->value_40[ctl->joint_48 >> 2];
             ST05_SP_JOINT[ctl->joint_48].y = 0;
             ST05_SP_JOINT[ctl->joint_48].z = 0;
-            RotMatrix(ST05_SP_JOINT, &D_80137E90);
-            TransposeMatrix(&D_80137E90, &D_80137EB0);
-            RotMatrix(&ST05_SP_JOINT[ctl->joint_48], &D_80137ED0);
-            MulMatrix0(&D_80137E90, &D_80137ED0, &D_80137EF0);
-            MulMatrix0(&D_80137EB0, &wp->matrix_1E8[ctl->joint_48].m, &D_80137F10);
-            MulMatrix0(&D_80137EF0, &D_80137F10, &wp->matrix_1E8[ctl->joint_48].m);
+            RotMatrix(ST05_SP_JOINT, &st05_em1a_base_mat);
+            TransposeMatrix(&st05_em1a_base_mat, &st05_em1a_base_inv_mat);
+            RotMatrix(&ST05_SP_JOINT[ctl->joint_48], &st05_em1a_joint_mat);
+            MulMatrix0(&st05_em1a_base_mat, &st05_em1a_joint_mat, &st05_em1a_world_mat);
+            MulMatrix0(&st05_em1a_base_inv_mat, &wp->matrix_1E8[ctl->joint_48].m,
+                       &st05_em1a_local_mat);
+            MulMatrix0(&st05_em1a_world_mat, &st05_em1a_local_mat,
+                       &wp->matrix_1E8[ctl->joint_48].m);
         }
     }
     EM_World_Pos_Calc(wp);
@@ -146,7 +148,7 @@ void st05_em1a_init(ST05_WAGON *wp)
         if (variant == 2)
         {
             wp->routine_1             = 3;
-            D_80138024                = variant;
+            st05_em1a_turn            = variant;
             *(uint16 *)&wp->routine_2 = 0;
         }
         else
@@ -289,14 +291,14 @@ void st05_em1a_action_1(STAGE_OBJ *obj)
         case 0:
             owner = (STAGE_OBJ *)wp->ctl.link_34;
             wp->routine_2++;
-            wp->anim_AC     = 0;
-            wp->ctl.value_8 = 0;
-            wp->ctl.timer_4 = 0x20;
-            D_80137F30[0]   = owner->position;
-            D_80137F38      = ((STAGE_OBJ *)wp->ctl.link_34)->position_fixed.v;
-            Obj_pos_move(D_80137F30, &D_80137F38, ((STAGE_OBJ *)wp->ctl.link_34)->rotation.y,
-                         0x100, 0, 0);
-            wp->turn_66 = Muku(&wp->position, D_80137F30, wp->rotation.y, 0x800) >> 5;
+            wp->anim_AC         = 0;
+            wp->ctl.value_8     = 0;
+            wp->ctl.timer_4     = 0x20;
+            st05_em1a_target[0] = owner->position;
+            st05_em1a_origin    = ((STAGE_OBJ *)wp->ctl.link_34)->position_fixed.v;
+            Obj_pos_move(st05_em1a_target, &st05_em1a_origin,
+                         ((STAGE_OBJ *)wp->ctl.link_34)->rotation.y, 0x100, 0, 0);
+            wp->turn_66 = Muku(&wp->position, st05_em1a_target, wp->rotation.y, 0x800) >> 5;
             // fall through
         case 1:
             if (--ctl->timer_4 < 0)
@@ -432,7 +434,7 @@ void st05_em1a_action_3(ST05_WAGON *wp)
             pitch          = Muku_elevation(&wp->joint_180[ctl->side_3A], &ctl->pl_54->joint_3A8[8],
                                            *ctl->value_3C, 0x10);
             *ctl->value_3C = (*ctl->value_3C + pitch) & 0xFFF;
-            if (D_80138024 == wp->variant_3 && ctl->timer_38 == 0 && wp->value_80 < 0xC80000)
+            if (st05_em1a_turn == wp->variant_3 && ctl->timer_38 == 0 && wp->value_80 < 0xC80000)
             {
                 ctl->obj_50 = (ST05_PROP_B *)Open_SHL_WORK();
                 if (ctl->obj_50 != NULL)
@@ -461,7 +463,7 @@ void st05_em1a_action_3(ST05_WAGON *wp)
             {
                 ctl->timer_4--;
             }
-            else if (D_80138024 == wp->variant_3)
+            else if (st05_em1a_turn == wp->variant_3)
             {
                 wp->routine_2++;
                 ctl->timer_4 = 0x1E;
@@ -475,7 +477,7 @@ void st05_em1a_action_3(ST05_WAGON *wp)
         case 4:
             if (--ctl->timer_4 < 0)
             {
-                D_80138024 = (D_80138024 + 1) % 3;
+                st05_em1a_turn = (st05_em1a_turn + 1) % 3;
                 ctl->flags_0 |= 1;
                 wp->u_E.b.byte_F &= ~1;
             }
@@ -987,13 +989,13 @@ void em1c_move_init(ST05_WALKER *wp)
     Search_Player_Init(ctl->track_24, Em_param_tbl[wp->kind_2]->track_F, -0x200);
     if (!(ctl->flags_0 & 0x200))
     {
-        ctl->node_38              = &em1c_move_tbl[wp->variant_3][D_801317B4[wp->variant_3]];
-        ctl->node_3C              = &em1c_move_tbl[wp->variant_3][D_801317BA[wp->variant_3]];
+        ctl->node_38              = &em1c_move_tbl[wp->variant_3][em1c_init_tbl[0][wp->variant_3]];
+        ctl->node_3C              = &em1c_move_tbl[wp->variant_3][em1c_init_tbl[2][wp->variant_3]];
         ctl->node_id_49           = 3;
         ctl->target_40.x          = ctl->node_38->x_4;
         ctl->target_40.y          = 0;
         ctl->target_40.z          = ctl->node_38->z_6;
-        ctl->dir_4A               = D_801317B7[wp->variant_3];
+        ctl->dir_4A               = em1c_init_tbl[1][wp->variant_3];
         Mixer_ptr[wp->variant_3]  = ctl->part_34;
         Mixer_ptr2[wp->variant_3] = wp;
         Mixer_touch_timer         = 0;
@@ -1006,7 +1008,7 @@ void em1c_move_init(ST05_WALKER *wp)
                 Mixer_key->flags_0   = 1;
                 Mixer_key->kind_2    = 0xD;
                 Mixer_key->variant_3 = 0;
-                D_801380A4->u_E.b.byte_F |= 0x40;
+                Mixer_ptr[1]->u_E.b.byte_F |= 0x40;
             }
         }
     }
@@ -1038,54 +1040,54 @@ void em1c_move_main(ST05_WALKER *wp)
         {
             for (i = 0; i < 3; i++)
             {
-                D_80137F48    = Mixer_ptr[touch_tbl[i][0]];
-                D_80137F4C    = Mixer_ptr[touch_tbl[i][1]];
-                dx            = D_80137F48->position.x - D_80137F4C->position.x;
-                dz            = D_80137F48->position.z - D_80137F4C->position.z;
+                em1c_mp       = Mixer_ptr[touch_tbl[i][0]];
+                em1c_mp2      = Mixer_ptr[touch_tbl[i][1]];
+                dx            = em1c_mp->position.x - em1c_mp2->position.x;
+                dz            = em1c_mp->position.z - em1c_mp2->position.z;
                 Mixer_dist[i] = dx * dx + dz * dz;
             }
             for (i = 0; i < 3; i++)
             {
                 if (Mixer_dist[i] < 0x800000)
                 {
-                    D_80137F48 = Mixer_ptr[touch_tbl[i][0]];
-                    D_80137F4C = Mixer_ptr[touch_tbl[i][1]];
-                    D_80137F50 = Mixer_ptr2[touch_tbl[i][0]];
-                    D_80137F54 = Mixer_ptr2[touch_tbl[i][1]];
-                    if (((D_80137F48->u_E.b.byte_F | D_80137F4C->u_E.b.byte_F) & 0x40) &&
-                        !(D_80137F48->u_E.b.byte_E & 0x4C) && !(D_80137F4C->u_E.b.byte_E & 0x4C))
+                    em1c_mp  = Mixer_ptr[touch_tbl[i][0]];
+                    em1c_mp2 = Mixer_ptr[touch_tbl[i][1]];
+                    em1c_mp3 = Mixer_ptr2[touch_tbl[i][0]];
+                    em1c_mp4 = Mixer_ptr2[touch_tbl[i][1]];
+                    if (((em1c_mp->u_E.b.byte_F | em1c_mp2->u_E.b.byte_F) & 0x40) &&
+                        !(em1c_mp->u_E.b.byte_E & 0x4C) && !(em1c_mp2->u_E.b.byte_E & 0x4C))
                     {
-                        D_80137F48->u_C.b.byte_D = touch_tbl[i][1];
-                        D_80137F48->u_E.b.byte_E |= 2;
-                        if (D_80137F48->u_E.b.byte_F & 0x40)
+                        em1c_mp->u_C.b.byte_D = touch_tbl[i][1];
+                        em1c_mp->u_E.b.byte_E |= 2;
+                        if (em1c_mp->u_E.b.byte_F & 0x40)
                         {
-                            D_80137F48->u_E.b.byte_E |= 0x80;
-                            D_80137F48->routine_1 = 8;
-                            D_80137F50->routine_1 = 0xA;
+                            em1c_mp->u_E.b.byte_E |= 0x80;
+                            em1c_mp->routine_1  = 8;
+                            em1c_mp3->routine_1 = 0xA;
                         }
                         else
                         {
-                            D_80137F48->routine_1 = 7;
-                            D_80137F50->routine_1 = 0xA;
+                            em1c_mp->routine_1  = 7;
+                            em1c_mp3->routine_1 = 0xA;
                         }
-                        *(uint16 *)&D_80137F48->routine_2 = 0;
-                        *(uint16 *)&D_80137F50->routine_2 = 0;
-                        D_80137F4C->u_C.b.byte_D          = touch_tbl[i][0];
-                        D_80137F4C->u_E.b.byte_E |= 2;
-                        if (D_80137F4C->u_E.b.byte_F & 0x40)
+                        *(uint16 *)&em1c_mp->routine_2  = 0;
+                        *(uint16 *)&em1c_mp3->routine_2 = 0;
+                        em1c_mp2->u_C.b.byte_D          = touch_tbl[i][0];
+                        em1c_mp2->u_E.b.byte_E |= 2;
+                        if (em1c_mp2->u_E.b.byte_F & 0x40)
                         {
-                            D_80137F4C->u_E.b.byte_E |= 0x80;
-                            D_80137F4C->routine_1 = 8;
-                            D_80137F54->routine_1 = 0xA;
+                            em1c_mp2->u_E.b.byte_E |= 0x80;
+                            em1c_mp2->routine_1 = 8;
+                            em1c_mp4->routine_1 = 0xA;
                         }
                         else
                         {
-                            D_80137F4C->routine_1 = 7;
-                            D_80137F54->routine_1 = 0xA;
+                            em1c_mp2->routine_1 = 7;
+                            em1c_mp4->routine_1 = 0xA;
                         }
-                        *(uint16 *)&D_80137F4C->routine_2 = 0;
-                        *(uint16 *)&D_80137F54->routine_2 = 0;
-                        Mixer_touch_flag                  = 1;
+                        *(uint16 *)&em1c_mp2->routine_2 = 0;
+                        *(uint16 *)&em1c_mp4->routine_2 = 0;
+                        Mixer_touch_flag                = 1;
                         break;
                     }
                 }
@@ -1111,7 +1113,7 @@ void em1c_move_main(ST05_WALKER *wp)
         switch (wp->routine_1)
         {
             case 1:
-                wp->routine_1 = D_801317C8[wp->variant_3];
+                wp->routine_1 = em1c_stop_tbl[wp->variant_3];
                 break;
             case 9:
                 if (Angle_ck(&wp->position_fixed.v, wp->rotation.y, 0x400,
@@ -2173,7 +2175,8 @@ sint32 em1c_ck_atari2(ST05_WALKER *wp)
         *(uint16 *)&wp->routine_2           = 0;
         ctl->part_34->routine_1             = 0;
         *(uint16 *)&ctl->part_34->routine_2 = 0;
-        Gauge_open(wp, 0, D_801317CC[wp->variant_3], 0x60, D_801317D0[wp->variant_3]);
+        Gauge_open(wp, 0, em1c_gauge_y_tbl[wp->variant_3], 0x60,
+                   em1c_gauge_color_tbl[wp->variant_3]);
     }
     return 1;
 }

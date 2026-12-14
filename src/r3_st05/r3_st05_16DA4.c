@@ -406,8 +406,8 @@ void st05_em2a_init(ST05_ACTOR *wp)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
-    wp->value_E          = D_80131890[0].value_4;
-    EM_Char_Set(wp, (&D_80131890[wp->value_D])->anim_0, 0);
+    wp->value_E          = st05_em2a_pose_tbl[0].value_4;
+    EM_Char_Set(wp, (&st05_em2a_pose_tbl[wp->value_D])->anim_0, 0);
     st05_em2a_obj = wp;
     wp->routine_0++;
 }
@@ -557,7 +557,7 @@ void st05_em2a_talk(ST05_ACTOR *wp)
                 STAGE_PL.flags_bd &= ~0x20;
                 pl->flags_0 |= 2;
                 wp->routine_0       = 1;
-                wp->value_E         = D_80131890[wp->value_D].value_4;
+                wp->value_E         = st05_em2a_pose_tbl[wp->value_D].value_4;
                 STAGE_SCENE_BYTE(1) = 0;
                 STAGE_SCENE_BYTE(0) = 0;
             }
@@ -614,8 +614,8 @@ void st05_em2a_scene_1(ST05_ACTOR *wp)
     if ((uint32)st05_calc_distance(&Player_work.position, &wp->position) < 0x80)
     {
         *(uint32 *)&wp->ctl.flags_0 = 1;
-        D_801380AC                  = -(rcos(back) * 0xA8) >> 10;
-        D_80138098                  = -(rsin(back) * 0xA8) >> 10;
+        st05_em2a_push_z            = -(rcos(back) * 0xA8) >> 10;
+        st05_em2a_push_x            = -(rsin(back) * 0xA8) >> 10;
     }
     else
     {
@@ -635,7 +635,7 @@ void st05_em2a_scene_2(ST05_ACTOR *wp)
         wp->routine_1++;
         pl->value_448 = 0x82;
         wp->value_F   = 0;
-        EM_Char_Set(wp, D_80131890[0].anim_0, 0);
+        EM_Char_Set(wp, st05_em2a_pose_tbl[0].anim_0, 0);
         angle          = Calc_degree2(&pl->position, &wp->position);
         pl->angle_442  = angle;
         wp->rotation.y = angle - 0x800;
@@ -656,8 +656,8 @@ void st05_em2a_scene_2(ST05_ACTOR *wp)
     }
     if ((uint32)st05_calc_distance(&pl->position, &wp->position) < 0x80)
     {
-        pl->push_428.x += D_80138098 << 8;
-        pl->push_428.z += D_801380AC << 8;
+        pl->push_428.x += st05_em2a_push_x << 8;
+        pl->push_428.z += st05_em2a_push_z << 8;
         Obj_pos_adj_round(&pl->push_428, &pl->push_438);
         pl->value_448 = 0xD;
         pl->angle_442 = Calc_degree2(&pl->position, &wp->position);
@@ -697,7 +697,7 @@ void st05_em2a_scene_4(ST05_ACTOR *wp)
                 wp->value_D = 2;
                 wp->timer_C = 1;
                 wp->value_E = 0;
-                EM_Char_Set(wp, D_80131890[wp->value_D].anim_0, 0);
+                EM_Char_Set(wp, st05_em2a_pose_tbl[wp->value_D].anim_0, 0);
             }
             if (wp->value_E == 3)
             {
@@ -717,7 +717,7 @@ void st05_em2a_scene_4(ST05_ACTOR *wp)
                 ST05_PL.value_448 = 0x83;
                 wp->timer_C = wp->value_D = 2;
                 wp->value_E               = 0;
-                EM_Char_Set(wp, D_80131890[wp->value_D].anim_0, 0);
+                EM_Char_Set(wp, st05_em2a_pose_tbl[wp->value_D].anim_0, 0);
             }
             break;
         case 2:
@@ -725,7 +725,7 @@ void st05_em2a_scene_4(ST05_ACTOR *wp)
             {
                 wp->timer_C = wp->value_D = 3;
                 wp->value_E               = 0;
-                EM_Char_Set(wp, D_80131890[wp->value_D].anim_0, 0);
+                EM_Char_Set(wp, st05_em2a_pose_tbl[wp->value_D].anim_0, 0);
             }
             break;
         case 3:
@@ -734,7 +734,7 @@ void st05_em2a_scene_4(ST05_ACTOR *wp)
                 wp->value_D = 0;
                 wp->timer_C = 4;
                 wp->value_E = 0;
-                EM_Char_Set(wp, D_80131890[wp->value_D].anim_0, 0);
+                EM_Char_Set(wp, st05_em2a_pose_tbl[wp->value_D].anim_0, 0);
                 wp->routine_1++;
             }
             break;
@@ -756,7 +756,7 @@ void st05_em2a_scene_6(STAGE_OBJ *wp)
     {
         STAGE_PL.flags_bd &= ~0x20;
         wp->routine_0       = 1;
-        wp->u_E.b.byte_E    = D_80131890[wp->u_C.b.byte_D].value_4;
+        wp->u_E.b.byte_E    = st05_em2a_pose_tbl[wp->u_C.b.byte_D].value_4;
         STAGE_SCENE_BYTE(1) = 0;
         STAGE_SCENE_BYTE(0) = 0;
     }
@@ -779,7 +779,7 @@ void st05_em2a_place(STAGE_OBJ *wp)
         wp->u_E.b.byte_F = 0;
         wp->flags_0 |= 2;
         wp->routine_1++;
-        EM_Char_Set(wp, D_80131890[0].anim_0, 0);
+        EM_Char_Set(wp, st05_em2a_pose_tbl[0].anim_0, 0);
     }
     else
     {
@@ -4637,8 +4637,8 @@ void st05_face_set(STAGE_FACE16 *face, sint32 index)
 {
     face->shape_0 = face->prev_2 = face->index_4 = 0;
     face->shape_6 = face->prev_8 = face->index_A = 0;
-    face->mouth_C                                = D_80131C64[index];
-    face->eyes_10                                = D_80131C80[index];
+    face->mouth_C                                = st05_face_mouth_tbl[index];
+    face->eyes_10                                = st05_face_eyes_tbl[index];
 }
 
 void st05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)

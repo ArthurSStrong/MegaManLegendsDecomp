@@ -572,8 +572,8 @@ extern uint8 st05_event_06_camera_1[];
 extern uint8 st05_event_06_camera_2[];
 extern STAGE_ROOM2_FUNC st05_event_06_script_0[];
 extern STAGE_ROOM2_FUNC st05_event_06_script_1[];
-extern sint16 D_8012EF00[];
-extern uint8 D_8012EF14[];
+extern sint16 st05_event_06_shake_tbl[];
+extern uint8 st05_event_07_child_slots[];
 extern uint8 st05_event_07_slots_0[];
 extern uint8 st05_event_07_slots_1[];
 extern uint8 st05_event_07_camera_0[];
@@ -585,15 +585,15 @@ extern uint8 st05_event_0e_camera_0[];
 extern STAGE_ROOM_FUNC st05_event_0e_script_1[]; // [0] is also read as a byte (0xFF: no script)
 extern uint8 st05_event_0e_camera_1[];
 extern uint8 st05_event_58_slots[];
-extern uint8 D_80130788[];
-extern uint8 D_80130984[];
+extern uint8 st05_event_58_camera[];
+extern uint8 st05_room0_cell_pos[];
 extern STAGE_SCRIPT_ENTRY st05_room0_slots_0[];
 extern uint8 st05_exit_lock_ids[];
 extern uint8 st05_exit_lock_tbl[][8];
-extern uint8 D_80130A24[];
-extern uint8 D_80130A2C[];
-extern uint8 D_80130A34[];
-extern STCOM_SVECTOR D_80130A3C; // st05_room1_script_0's map cell
+extern uint8 st05_room0_exit_locks[];
+extern uint8 st05_room1_exit_locks_0[];
+extern uint8 st05_room1_exit_locks_1[];
+extern STCOM_SVECTOR st05_room1_cell_pos; // st05_room1_script_0's map cell
 extern uint8 st05_bomber_stay_odds_tbl[];
 extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 st05_em00_05_box[];
@@ -610,13 +610,12 @@ extern uint8 st05_em1a_action_6_timer_tbl[];
 extern uint8 em1c_adjust_size[];
 extern sint16 spd_tbl[];
 extern uint16 dir_tbl[];
-extern uint8 D_801317B4[];
-extern uint8 D_801317B7[];
-extern uint8 D_801317BA[];
+// em1c_move_init's tbl: start node, direction and previous node, per mixer (Capcom's tcrf).
+extern uint8 em1c_init_tbl[3][3];
 extern uint8 touch_tbl[3][2]; // the pairs of walkers that can meet
-extern uint8 D_801317C8[];
-extern uint8 D_801317CC[];
-extern sint32 D_801317D0[];
+extern uint8 em1c_stop_tbl[];
+extern uint8 em1c_gauge_y_tbl[];
+extern sint32 em1c_gauge_color_tbl[];
 extern uint8 st05_em24_02_box[];
 extern uint8 st05_em26_03_box[];
 extern uint8 st05_em28_01_box[];
@@ -678,35 +677,37 @@ extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
 // Where each variant of st05_shl22_init's prop starts.
 extern STCOM_SVECTOR st05_shl22_start_pos_tbl[];
 extern STAGE_SCRIPT_ENTRY st05_room0_slots_1[];
-extern STAGE_SCRIPT_ENTRY D_80132354[];
+extern STAGE_SCRIPT_ENTRY st05_shl22_slots[];
 extern uint16 st05_shl22_turn_tbl[];
-extern uint8 D_801323A0[];
-extern uint8 D_801323A8[];
+extern uint8 st05_shl22_msg_tbl_0[];
+extern uint8 st05_shl22_msg_tbl_1[];
 extern uint8 st05_shl02_box[];
-extern uint8 D_80137760[];
+extern uint8 st05_w50_1e_model[];
 extern STAGE_SCRIPT_ENTRY st05_room0_slots_2[];
 extern STAGE_SCRIPT_ENTRY st05_room0_slots_3[]; // by STAGE_FRAME & 3
 extern STAGE_SCRIPT_ENTRY st05_room0_slots_4[]; // by (STAGE_FRAME & 0x30) >> 4
-extern STCOM_SVECTOR D_80137820[];      // by value_E (st05_w50_1e_close)
-extern STCOM_SVECTOR D_80137840[][4];   // camera angles by variant and value_E (st05_w50_1e_close)
-extern uint8 D_801378B0[];
+extern STCOM_SVECTOR st05_w50_1e_cell_pos_tbl[];    // by value_E (st05_w50_1e_close)
+// Camera angles by variant and value_E (st05_w50_1e_close).
+extern STCOM_SVECTOR st05_w50_1e_cam_rot_tbl[][4];
+extern uint8 st05_w50_23_model[];
 extern uint8 D_801378BC[];
 extern uint8 D_801378BD[];
-// The shop counters' time limits by kind: D_801379F8's 0x34-byte records seen from 0xC bytes earlier.
+// The shop counters' time limits by kind: st05_w50_32_prize_tbl's 0x34-byte records seen from
+// 0xC bytes earlier.
 typedef struct
 {
     uint32 limit_0[3];      // 00: by kind
     uint8 reserved0C[0x28]; // 0C
 } ST05_LIMIT;
 
-extern ST05_LIMIT D_801379EC[];
-extern STAGE_PL_VIEW *D_80137DA0;
-extern sint16 D_80137DA8;
+extern ST05_LIMIT st05_w50_32_limit_tbl[];
+extern STAGE_PL_VIEW *st05_event_05_pl;
+extern sint16 st05_event_06_pl_vy;
 extern sint16 D_80137DAC;
 extern uint8 D_80137DB0;
 extern uint16 D_80137DB4;
 extern uint16 D_80137DB8;
-extern uint8 D_80137DBC;
+extern uint8 st05_event_06_dark_on;
 extern uint8 D_80137DC4;
 extern uint8 D_80137DC5;
 extern uint8 D_80137DC6;
@@ -723,7 +724,7 @@ extern sint16 D_80137DD8;
 extern sint16 D_80137DDA;
 extern sint16 D_80137DDC;
 extern sint16 D_80137DDE;
-extern uint8 D_80137DF8;
+extern uint8 st05_event_06_shake_on;
 extern sint16 D_80137E02;
 extern sint16 D_80137E04;
 extern sint16 D_80137E06;
@@ -732,15 +733,15 @@ extern sint16 D_80137E0A;
 extern sint16 *D_80137E0C;
 extern sint32 D_80137E10;
 extern uint8 D_80137E78;
-extern STCOM_MATRIX D_80137E90;
-extern STCOM_MATRIX D_80137EB0;
-extern STCOM_MATRIX D_80137ED0;
-extern STCOM_MATRIX D_80137EF0;
-extern STCOM_MATRIX D_80137F10;
+extern STCOM_MATRIX st05_em1a_base_mat;
+extern STCOM_MATRIX st05_em1a_base_inv_mat;
+extern STCOM_MATRIX st05_em1a_joint_mat;
+extern STCOM_MATRIX st05_em1a_world_mat;
+extern STCOM_MATRIX st05_em1a_local_mat;
 extern STCOM_SVECTOR
-    D_80137F30[]; // one vector; an array keeps its address in a register (st05_em1a_action_1)
-extern STCOM_FIXED_VECTOR D_80137F38;
-extern STCOM_FIXED_VECTOR D_80137F58;
+    st05_em1a_target[]; // one vector; an array keeps its address in a register (st05_em1a_action_1)
+extern STCOM_FIXED_VECTOR st05_em1a_origin;
+extern STCOM_FIXED_VECTOR st05_em24_02_origin;
 extern sint32 D_80137F6C;
 extern sint32 D_80137F70;
 extern sint32 D_80137F80;
@@ -749,14 +750,14 @@ extern sint16 *D_80137F84;
 extern sint16 *D_80137F8C;
 extern sint32 D_80137F98;
 extern sint32 D_80137F9C;
-// A scale vector whose y and z st05_w50_0f_init writes as their own symbols (D_80137FA4,
-// D_80137FA8).
-extern STCOM_FIXED_VECTOR D_80137FA0;
-extern sint32 D_80137FA4;
-extern sint32 D_80137FA8;
-extern sint16 D_80137FB0;
-extern uint8 D_80138018;
-extern sint32 D_80138024;
+// A scale vector whose y and z st05_w50_0f_init writes as their own symbols (st05_w50_0f_scale_y,
+// st05_w50_0f_scale_z).
+extern STCOM_FIXED_VECTOR st05_w50_0f_scale;
+extern sint32 st05_w50_0f_scale_y;
+extern sint32 st05_w50_0f_scale_z;
+extern sint16 st05_w50_0f_angle;
+extern uint8 st05_w50_32_rank;
+extern sint32 st05_em1a_turn;
 extern uint8 D_80138034;
 extern sint32 D_8013803C;
 extern sint32 D_80138040;
@@ -766,9 +767,9 @@ extern sint32 D_8013804C;
 extern sint16 D_8013807C;
 extern uint8 D_80138084;
 extern STAGE_OBJ *D_80138088[2]; // [1] is st05_em2a_obj, the animal st05_em2a_init sets up
-extern sint32 D_80138098;
+extern sint32 st05_em2a_push_x;
 extern sint32 D_801380A8;
-extern sint32 D_801380AC;
+extern sint32 st05_em2a_push_z;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -792,8 +793,8 @@ extern STAGE_REC st05_event_task_tbl[];
 
 void Work_stage_close(void *wp);
 
-extern sint16 *D_80131C64[];
-extern sint16 *D_80131C80[];
+extern sint16 *st05_face_mouth_tbl[];
+extern sint16 *st05_face_eyes_tbl[];
 
 extern void *st05_event_task_func_tbl[];
 
@@ -1436,7 +1437,6 @@ extern ST05_KIND **Work_5A4_param_tbl; // the boss's kinds (st05_boss_atari_set 
 // The walkers' shared state outside the module.
 extern STAGE_10C *Mixer_key;
 extern STAGE_OBJ *Mixer_ptr[];  // each variant's part
-extern STAGE_OBJ *D_801380A4;   // Mixer_ptr[1]
 
 // Mixer_ptr as st05_bomber_pop_pass reads it: the parts are villagers.
 #define ST05_VILLAGERS ((ST05_VILLAGER **)Mixer_ptr)
@@ -1453,10 +1453,10 @@ extern sint32 Mixer_touch_flag;
 extern sint32 Mixer_touch_timer;
 
 // The pair of walkers em1c_move_main checks, with their parts, and the distances of all pairs.
-extern STAGE_OBJ *D_80137F48;
-extern STAGE_OBJ *D_80137F4C;
-extern ST05_WALKER *D_80137F50;
-extern ST05_WALKER *D_80137F54;
+extern STAGE_OBJ *em1c_mp;
+extern STAGE_OBJ *em1c_mp2;
+extern ST05_WALKER *em1c_mp3;
+extern ST05_WALKER *em1c_mp4;
 extern uint32 Mixer_dist[3];
 
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
@@ -1571,14 +1571,14 @@ void st05_face_set(STAGE_FACE16 *face, sint32 index);
 // symbol address would be kept in a register).
 #define ST05_SCENE_STEP (STAGE_SCENE_PTR->reserved00[7])
 
-// Per variant: an animation and a value (D_80131890; st05_em2a_scene_6, st05_em2a_place).
+// Per variant: an animation and a value (st05_em2a_pose_tbl; st05_em2a_scene_6, st05_em2a_place).
 typedef struct
 {
     sint32 anim_0;  // 0
     sint32 value_4; // 4
 } ST05_VARIANT_ANIM;
 
-extern ST05_VARIANT_ANIM D_80131890[];
+extern ST05_VARIANT_ANIM st05_em2a_pose_tbl[];
 // The same table read from the first value, as st05_em2a_main reads it: variant i's value at
 // [i * 2], its animation at [i * 2 - 1] (as st05_w5a4_09_05_anim_tbl).
 extern sint32 st05_em2a_anim_tbl[];
@@ -1629,7 +1629,7 @@ typedef struct
     uint8 reserved1E[0x16]; // 1E
 } ST05_SPOT;
 
-extern ST05_SPOT D_801379F8[];
+extern ST05_SPOT st05_w50_32_prize_tbl[];
 
 // A shop counter's item to put out (st05_w50_32_props_open): position, variant and a flag; x == 0
 // ends the list.
@@ -1656,7 +1656,7 @@ typedef struct
     uint8 reserved08[0x2C]; // 08
 } ST05_COUNTER;
 
-extern ST05_COUNTER D_801379E4[];
+extern ST05_COUNTER st05_w50_32_course_tbl[];
 
 // A 0x3C0-byte work slot as this stage's villagers use it: STAGE_ACTOR with the blocks at +0x348
 // and +0x368 named.
@@ -2389,8 +2389,8 @@ void SetTile(ST05_TILE *p);
 // A full-screen tile and its draw mode per display buffer (st05_event_06_step_4 sets them up,
 // st05_event_06_dark_draw draws them; the tiles' fields are also reached as their own symbols,
 // D_80137DC4..D_80137DDE).
-extern ST05_TILE D_80137DC0[2];
-extern DR_MODE D_80137DE0[2];
+extern ST05_TILE st05_event_06_dark_tiles[2];
+extern DR_MODE st05_event_06_dark_modes[2];
 
 // Game_work's 0x10-byte records from +0x84: three best results per shop counter (value_F).
 typedef struct

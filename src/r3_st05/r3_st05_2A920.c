@@ -27,7 +27,7 @@ void st05_w50_1e_init(STAGE_OBJ50 *wp)
     y             = Scr_height_calc(&wp->pos_38, NULL, 0, wp->index_1);
     wp->color_40  = 0x808080;
     wp->pos_38.y  = y - 0xA;
-    wp->model_10  = D_80137760;
+    wp->model_10  = st05_w50_1e_model;
     wp->value_48  = 0;
     wp->value_4C  = 0;
     wp->routine_1 = 0;
@@ -89,9 +89,9 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
             cam->pos_10 = wp->pos_38.x << 16;
             cam->pos_14 = wp->pos_38.y << 16;
             cam->pos_18 = wp->pos_38.z << 16;
-            cam->rot_40 = D_80137840[wp->variant_3][wp->value_E].x << 16;
-            cam->rot_44 = D_80137840[wp->variant_3][wp->value_E].y << 16;
-            cam->rot_48 = D_80137840[wp->variant_3][wp->value_E].z << 16;
+            cam->rot_40 = st05_w50_1e_cam_rot_tbl[wp->variant_3][wp->value_E].x << 16;
+            cam->rot_44 = st05_w50_1e_cam_rot_tbl[wp->variant_3][wp->value_E].y << 16;
+            cam->rot_48 = st05_w50_1e_cam_rot_tbl[wp->variant_3][wp->value_E].z << 16;
             wp->routine_1++;
             break;
         case 2:
@@ -128,7 +128,8 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
                 }
                 else if (wp->variant_3 == 2)
                 {
-                    Map_obj_hit_damage(Scr_cell_get(&D_80137820[wp->value_E]) | 0xF0000, 10000);
+                    Map_obj_hit_damage(
+                        Scr_cell_get(&st05_w50_1e_cell_pos_tbl[wp->value_E]) | 0xF0000, 10000);
                     Sce_flag_on(0x672);
                 }
                 st05_w50_1e_clear_check();
@@ -268,7 +269,7 @@ void st05_w50_23_init(STAGE_OBJ50 *wp)
     RotMatrixY(wp->value_F << 10, &wp->matrix.m);
     st05_w50_23_matrix_set(wp);
     wp->color_40  = 0x808080;
-    wp->model_10  = D_801378B0;
+    wp->model_10  = st05_w50_23_model;
     wp->value_48  = 0;
     wp->value_4C  = 0;
     wp->routine_1 = 0;
@@ -417,7 +418,7 @@ void st05_w50_32_props_open(STAGE_OBJ50 *wp)
     ST05_SPOT_POS *pos;
     sint32 i;
 
-    item = D_801379E4[wp->value_F].items_0;
+    item = st05_w50_32_course_tbl[wp->value_F].items_0;
     for (i = 0; item->x_0 != 0; i++, item++)
     {
         if (item->flag_5 == 0)
@@ -429,7 +430,7 @@ void st05_w50_32_props_open(STAGE_OBJ50 *wp)
             st05_shl1f_open(wp, item->x_0, item->z_2, item->variant_4, item->flag_5, i);
         }
     }
-    pos = D_801379E4[wp->value_F].spots_4;
+    pos = st05_w50_32_course_tbl[wp->value_F].spots_4;
     while (pos->x_0 != 0)
     {
         st05_shl1f_open(wp, pos->x_0, pos->z_2, 4, 0, 0);
@@ -445,16 +446,16 @@ void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
     Player_work.routine_0 = 3;
     Player_work.routine_1 = 1;
     Player_work.flags_bd |= 0x10;
-    x                    = D_801379F8[wp->value_F].x_18;
+    x                    = st05_w50_32_prize_tbl[wp->value_F].x_18;
     STAGE_PL.pos_438.y   = -1;
     STAGE_PL.pos_438.x   = x;
-    z                    = D_801379F8[wp->value_F].z_1A;
+    z                    = st05_w50_32_prize_tbl[wp->value_F].z_1A;
     STAGE_PL.fixed_428.x = x << 16;
     STAGE_PL.fixed_428.y = 0xFFFF0000;
     STAGE_PL.value_440   = 0;
     STAGE_PL.pos_438.z   = z;
     STAGE_PL.fixed_428.z = z << 16;
-    STAGE_PL.value_442   = D_801379F8[wp->value_F].angle_1C;
+    STAGE_PL.value_442   = st05_w50_32_prize_tbl[wp->value_F].angle_1C;
     STAGE_PL.value_444   = 0;
     STAGE_PL.value_448   = 0;
 }
@@ -482,7 +483,7 @@ sint32 st05_w50_32_gate_check(ST05_RACE *wp)
 
     i    = 0;
     pl   = &STAGE_PL;
-    item = D_801379E4[wp->value_F].items_0;
+    item = st05_w50_32_course_tbl[wp->value_F].items_0;
     pos  = &wp->pos_14;
     for (;;)
     {
@@ -555,12 +556,12 @@ void st05_prize_set(STAGE_OBJ50 *wp)
     kind = Game_work_90[wp->value_F].kind_0;
     if (kind == 3)
     {
-        d = (uint32)(D_801379F8[wp->value_F].value_0 - (wp->value_48 & ~3)) / 15;
-        Moji_amount_set(D_801379F8[wp->value_F].value_10 + d * d);
+        d = (uint32)(st05_w50_32_prize_tbl[wp->value_F].value_0 - (wp->value_48 & ~3)) / 15;
+        Moji_amount_set(st05_w50_32_prize_tbl[wp->value_F].value_10 + d * d);
     }
     else
     {
-        Moji_amount_set(D_801379F8[wp->value_F].value_4[kind]);
+        Moji_amount_set(st05_w50_32_prize_tbl[wp->value_F].value_4[kind]);
     }
 }
 
@@ -747,9 +748,9 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             break;
         case 2:
             Sound_call2(0x16A, &Player_work.position);
-            D_80138018 = st05_rank_insert_low((STAGE_OBJ50 *)wp);
+            st05_w50_32_rank = st05_rank_insert_low((STAGE_OBJ50 *)wp);
             wp->routine_1++;
-            if (D_80138018 != 0)
+            if (st05_w50_32_rank != 0)
             {
                 if (Game_work_90[wp->value_F].kind_0 == 3 &&
                     Sce_flag_test(wp->value_F + 0x201) == 0)
@@ -778,7 +779,8 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             Sound_call2(0x167, &Player_work.position);
             // fall through
         case 0:
-            if (wp->time_48 >= D_801379EC[wp->value_F].limit_0[Game_work_90[wp->value_F].kind_0])
+            if (wp->time_48 >=
+                st05_w50_32_limit_tbl[wp->value_F].limit_0[Game_work_90[wp->value_F].kind_0])
             {
                 wp->routine_2 = 1;
                 wp->routine_1++;
@@ -859,11 +861,11 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
             }
             break;
         case 1:
-            if (D_80138018 < 3)
+            if (st05_w50_32_rank < 3)
             {
                 if (!(Moji_flag & 0x08000000))
                 {
-                    Moji_weapon_set(wp->value_F * 3 + D_80138018);
+                    Moji_weapon_set(wp->value_F * 3 + st05_w50_32_rank);
                     MojiTaskExec2(0, 2);
                     wp->routine_3++;
                 }
@@ -897,18 +899,18 @@ void st05_w50_32_main_2_3(STAGE_OBJ *wp)
             if (Player_control_off(&Player_work))
             {
                 Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                Moji_item_set(D_801379F8[wp->u_E.b.byte_F].value_14[0]);
+                Moji_item_set(st05_w50_32_prize_tbl[wp->u_E.b.byte_F].value_14[0]);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x36);
                 wp->routine_3++;
             }
             break;
         case 1:
-            if (D_80138018 < 3)
+            if (st05_w50_32_rank < 3)
             {
                 if (!(Moji_flag & 0x08000000))
                 {
-                    Moji_weapon_set(wp->u_E.b.byte_F * 3 + D_80138018);
+                    Moji_weapon_set(wp->u_E.b.byte_F * 3 + st05_w50_32_rank);
                     MojiTaskExec2(0, 2);
                     wp->routine_3++;
                 }
@@ -955,7 +957,7 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                Moji_weapon_set(wp->value_F * 3 + D_80138018);
+                Moji_weapon_set(wp->value_F * 3 + st05_w50_32_rank);
                 MojiTaskExec2(0, 2);
                 wp->routine_3++;
             }
@@ -984,7 +986,7 @@ void st05_w50_32_main_2_5(STAGE_OBJ *wp)
             if (Player_control_off(&Player_work))
             {
                 Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                Moji_item_set(D_801379F8[wp->u_E.b.byte_F].value_14[0]);
+                Moji_item_set(st05_w50_32_prize_tbl[wp->u_E.b.byte_F].value_14[0]);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x4D);
                 wp->routine_3++;
@@ -993,7 +995,7 @@ void st05_w50_32_main_2_5(STAGE_OBJ *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                Moji_weapon_set(wp->u_E.b.byte_F * 3 + D_80138018);
+                Moji_weapon_set(wp->u_E.b.byte_F * 3 + st05_w50_32_rank);
                 MojiTaskExec2(0, 2);
                 wp->routine_3++;
             }

@@ -271,7 +271,7 @@ void st05_shl22_main(ST05_PROP *wp)
             {
                 if (wp->variant_3 == 0)
                 {
-                    msg         = D_801323A0[wp->value_F];
+                    msg         = st05_shl22_msg_tbl_0[wp->value_F];
                     wp->value_F = (wp->value_F + 1) % 6;
                     if (--wp->value_C == 0)
                     {
@@ -282,7 +282,7 @@ void st05_shl22_main(ST05_PROP *wp)
                 }
                 else
                 {
-                    msg         = D_801323A8[wp->value_F];
+                    msg         = st05_shl22_msg_tbl_1[wp->value_F];
                     wp->value_F = (wp->value_F + 1) % 4;
                     Sce_light_add(0x1C);
                 }
@@ -514,22 +514,22 @@ void st05_shl22_end_3(ST05_OBJ *wp)
 
     if (wp->value_44.half[0] < 0x20 || Scr_collision_check(wp) != 0)
     {
-        obj                 = Sce_slot_open_keep(&D_80132354[0]);
+        obj                 = Sce_slot_open_keep(&st05_shl22_slots[0]);
         obj->position       = wp->position;
         obj->position_fixed = wp->position_fixed;
         obj->rotation       = wp->rotation;
         obj->rotation.y += STAGE_FRAME & 0x1FF;
         obj->value_44.words.integer = -0xC0;
-        obj                         = Sce_slot_open_keep(&D_80132354[0]);
+        obj                         = Sce_slot_open_keep(&st05_shl22_slots[0]);
         obj->position               = wp->position;
         obj->position_fixed         = wp->position_fixed;
         obj->rotation               = wp->rotation;
         obj->rotation.y -= STAGE_FRAME & 0x1FF;
         obj->value_44.words.integer = -0xC0;
-        mark                        = Sce_slot_open_keep(&D_80132354[1]);
+        mark                        = Sce_slot_open_keep(&st05_shl22_slots[1]);
         mark->sprite.position       = wp->position;
         mark->value_F               = (uint8)wp->rotation.y >> 6;
-        obj                         = Sce_slot_open_keep(&D_80132354[2]);
+        obj                         = Sce_slot_open_keep(&st05_shl22_slots[2]);
         obj->position               = wp->u_B8.part->position;
         obj->position_fixed         = wp->u_B8.part->position_fixed;
         obj->rotation               = wp->u_B8.part->rotation;
