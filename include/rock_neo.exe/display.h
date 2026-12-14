@@ -22,6 +22,7 @@ typedef struct
     u_long ot[OT_LEN];
 } DISP_ENV;
 
+extern DISP_ENV Disp_env[2]; // the two display buffers
 extern volatile uint32 Vsync_count;
 
 void Vsync_handler(void);

@@ -617,18 +617,18 @@ void st08_event_51_play(STAGE_ROOM *wp)
             obj->routine_0 = 2;
         }
     }
-    mask = D_800C0C2A_A;
+    mask = &Joy1.pressed;
     *mask &= pl->key_12C | pl->key_12E | (pl->key_13A | pl->key_13C) | 9;
-    D_800C0C26_S.value &=
+    Joy1.held &=
         pl->key_134 | (pl->key_12C | pl->key_12E | (pl->key_13A | pl->key_13C)) | 9;
     if (Player_work.position.x < -200)
     {
-        D_800C0C26_S.value &= ~pl->key_12C;
+        Joy1.held &= ~pl->key_12C;
         *mask &= ~pl->key_12C;
     }
     if (Player_work.position.x > 200)
     {
-        D_800C0C26_S.value &= ~pl->key_12E;
+        Joy1.held &= ~pl->key_12E;
         *mask &= ~pl->key_12E;
     }
 }
@@ -901,7 +901,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
                 STAGE_GAME.value_83 = 0;
                 Room_entry_mode_A[0]++;
                 Player_control_on(&Player_work);
-                D_800A395C         = 1;
+                Camera_work.mode_4 = 1;
                 ST08_PL->value_44B = 0;
                 Camera_reset();
                 Sound_work.volume_6 = 0x7F;
@@ -936,8 +936,8 @@ void st08_event_55_step_0(STAGE_ROOM *wp)
             slot = Sce_slot_open(st08_event_55_slots);
             slot->flags_6 &= ~0x20;
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0 = st08_event_55_camera;
-            wp->tbl_A4 = (STAGE_ROOM2_FUNC *)st08_event_55_script;
+            Sce_camera_work.cmd_C0 = st08_event_55_camera;
+            wp->tbl_A4             = (STAGE_ROOM2_FUNC *)st08_event_55_script;
             wp->routine_5++;
             // fall through
         case 1:
@@ -1006,7 +1006,7 @@ void st08_event_55_step_3(STAGE_ROOM *wp)
             {
                 Draw_dist_far();
                 Player_control_on(pl);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_5++;
             }
@@ -1297,7 +1297,7 @@ void st08_event_57_step_2(STAGE_ROOM *wp)
             Sce_light_add(0x18);
             Sce_flag_select(0x2E8);
             Player_control_on(&Player_work);
-            D_800A395C = 1;
+            Camera_work.mode_4 = 1;
             ST08_PL->value_A++;
             Camera_reset();
             wp->flags_0 = 0;

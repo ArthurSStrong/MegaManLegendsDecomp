@@ -2,6 +2,7 @@
 #define MOJI_H
 
 #include "common.h"
+#include "camera.h"
 #include "player.h"
 #include "psyq/libgpu.h"
 #include "display.h"
@@ -163,7 +164,6 @@ void Camera_move_set(sint32 *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 sint32 Camera_moving(void);
 extern MOJI_POS *D_800987B8;
 extern uint8 Message_event[];
-extern sint32 D_800A396C;
 extern uint8 Scene_work;
 void Cd_subcmd(sint32 arg0, sint32 arg1, sint32 arg2);
 sint32 Money_check(sint32 arg0);

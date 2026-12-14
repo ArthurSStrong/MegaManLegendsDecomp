@@ -147,7 +147,7 @@ void Game_play(GAME_WORK *wp)
                     wp->routine_1++;
                 }
                 game_update();
-                D_800A3A00 = D_800A39F0;
+                Camera_work.vec_A8 = Camera_work.pos_98;
                 Sound_bgm_start();
             }
             break;
@@ -165,9 +165,9 @@ void Game_play(GAME_WORK *wp)
                         delta.y = 0;
                         delta.x = entry->dest.v.x - player->position.x;
                         delta.z = entry->dest.v.z - player->position.z;
-                        D_800A39F0.x += delta.x;
-                        D_800A39F4 += delta.y;
-                        D_800A39F8 += delta.z;
+                        Camera_work.pos_98.x += delta.x;
+                        Camera_work.pos_98.y += delta.y;
+                        Camera_work.pos_98.z += delta.z;
                         Camera_pos_shift(&delta);
                         Obj_work_flag_change(0x200, 0x80);
                         Work_room_change(0x1FE, &delta);
@@ -191,12 +191,12 @@ void Game_play(GAME_WORK *wp)
             else if (Scene_work == 0 && Fade_busy == 0 && !(Moji_flag & 0x0F000000) &&
                      player->life >= 0 && (sint8)player->flags_bd == 0 && player->kind == 1)
             {
-                if ((D_800C0C2A & 8) || D_800C0C24 == 255)
+                if ((Joy1.pressed & 8) || Joy1.type == 255)
                 {
                     *(uint32 *)&wp->routine_0 = 4;
                     break;
                 }
-                if ((D_800C0C2A & 1) && wp->flags_83 == 0)
+                if ((Joy1.pressed & 1) && wp->flags_83 == 0)
                 {
                     if (D_80098004 != 0)
                     {
@@ -568,7 +568,7 @@ void Game_auto_map(GAME_WORK *wp)
             break;
         case 1:
             Automap_screen_update();
-            if ((D_800C0C2A & 1) || (D_800C0C2A & 0x1000))
+            if ((Joy1.pressed & 1) || (Joy1.pressed & 0x1000))
             {
                 Sub_screen_sound_reinit(&Player_work);
                 PLAYER_WORK_PTR->flags_bd &= 0xBF;
@@ -677,7 +677,7 @@ void Game_over(GAME_WORK *wp)
             break;
         case 4:
             game_over_draw();
-            if ((D_800C0C2A & 8) || Sound_seq_end_check(0) == 0)
+            if ((Joy1.pressed & 8) || Sound_seq_end_check(0) == 0)
             {
                 wp->routine_1++;
                 Sound_fade_start(0x10);
@@ -748,7 +748,7 @@ void Game_over2(GAME_WORK *wp)
             break;
         case 4:
             game_over_draw();
-            if ((D_800C0C2A & 8) || Sound_seq_end_check(0) == 0)
+            if ((Joy1.pressed & 8) || Sound_seq_end_check(0) == 0)
             {
                 wp->routine_1++;
                 Sound_fade_start(0x10);
@@ -783,7 +783,7 @@ void soft_reset_check(void)
 {
     if ((sint8)Game_work.routine_0 >= 3 && (sint8)Game_work.routine_0 != 6 && D_80098910 == 0)
     {
-        if ((D_800C0C26 & 9) == 9)
+        if ((Joy1.held & 9) == 9)
         {
             if (Game_work.work08.words.value0a++ >= 61)
             {

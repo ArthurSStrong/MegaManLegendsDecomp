@@ -188,7 +188,7 @@ void st05_event_50_run(STAGE_ROOM *wp)
                 Sce_flag_off(0x7E0);
                 Sce_flag_off(0x208);
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->flags_0 = 0;
             }
@@ -270,7 +270,7 @@ void st05_event_58_script_step_1(STAGE_ROOM *wp)
         STAGE_PL.value_442   = 0x200;
         wp->routine_7        = 1;
         Sce_camera_start(0, 0, 0);
-        D_800BC7F0 = D_80130788;
+        Sce_camera_work.cmd_C0 = D_80130788;
         Fade_start(1);
         Sce_script_next();
     }
@@ -387,7 +387,7 @@ void st05_event_58_run(STAGE_ROOM *wp)
             if (Fade_busy == 0)
             {
                 Fade_start(1);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_4++;
                 Close_EM_WORK(wp->child_24);

@@ -958,7 +958,7 @@ void st19_boss_main(ST19_TURRET *wp)
             ctl->flags_7B &= ~2;
             if (ctl->flags_7B & 1)
             {
-                if (D_800A395F == 0)
+                if (Camera_work.flag_7 == 0)
                 {
                     Swing_Camera2(0xF, 0x7D0, 0x1388, &wp->position);
                 }

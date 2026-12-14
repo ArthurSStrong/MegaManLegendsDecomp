@@ -17,13 +17,6 @@ typedef struct
     sint32 value_4;
 } ST08_PAIR;
 
-// The pad's held-key mask (D_800C0C26) as a one-field record: in-struct memory to GCC, so a
-// store to it stays ahead of a later key load through a player pointer (st08_event_51_play).
-typedef struct
-{
-    uint16 value;
-} ST08_PAD_MASK;
-
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x20.
 typedef struct
 {
@@ -302,10 +295,6 @@ typedef struct
 
 uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score);
 
-extern ST08_PAD_MASK D_800C0C26_S __asm__("D_800C0C26");
-// The shared input mask as an array, so its address stays in a base register (st08_event_51_play).
-extern uint16 D_800C0C2A_A[] __asm__("D_800C0C2A");
-
 extern uint8 st08_event_55_slots[];
 extern uint8 st08_event_55_camera[];
 void Draw_dist_far(void);
@@ -537,7 +526,6 @@ typedef struct
 
 #define ST08_SCENE (*(ST08_SCENE_WORK *)&Scene_work)
 
-extern STAGE_CAM Sce_camera_work;
 
 void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner);
 

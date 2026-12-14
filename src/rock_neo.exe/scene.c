@@ -287,7 +287,7 @@ uint32 Sce_skip_check(void)
 {
     if (Game_work.option_5A != 0 || Sce_flag_test(Scene_work.routine_1 + 0x380) != 0)
     {
-        if (D_800C0C2A & 8)
+        if (Joy1.pressed & 8)
         {
             return 1;
         }
@@ -524,35 +524,37 @@ void Sce_camera_apply(void)
 
 void Sce_camera_start(sint32 arg0, sint32 arg1, sint32 arg2)
 {
-    D_800BC7D0 = arg0 << 16;
-    D_800A395C = 3;
-    D_800BC7D4 = arg1 << 16;
-    D_800BC7D8 = arg2 << 16;
-    D_800BC750 = D_800BC754 = D_800BC758 = 0;
-    D_800BC780 = D_800BC784 = D_800BC788 = 0;
-    D_800BC7B0 = D_800BC7B4 = D_800BC7B8 = 0;
-    D_800BC738                           = 0;
-    D_800BC740                           = D_800A39A0 << 16;
-    D_800BC744                           = D_800A39A4 << 16;
-    D_800BC748                           = D_800A39A8 << 16;
-    D_800BC770                           = (D_800A3968 & 0xFFF) << 16;
-    D_800BC774                           = (D_800A396C & 0xFFF) << 16;
-    D_800BC778                           = (D_800A3964 & 0xFFF) << 16;
+    Sce_camera_work.off_A0 = arg0 << 16;
+    Camera_work.mode_4     = 3;
+    Sce_camera_work.off_A4 = arg1 << 16;
+    Sce_camera_work.off_A8 = arg2 << 16;
+
+    Sce_camera_work.vel_20 = Sce_camera_work.vel_24 = Sce_camera_work.vel_28 = 0;
+    Sce_camera_work.rot_vel_50 = Sce_camera_work.rot_vel_54 = Sce_camera_work.rot_vel_58 = 0;
+    Sce_camera_work.vel_80 = Sce_camera_work.vel_84 = Sce_camera_work.vel_88 = 0;
+
+    Sce_camera_work.mode_8   = 0;
+    Sce_camera_work.pos_10   = Camera_work.pos_48.x << 16;
+    Sce_camera_work.pos_14   = Camera_work.pos_48.y << 16;
+    Sce_camera_work.pos_18   = Camera_work.pos_48.z << 16;
+    Sce_camera_work.rot_40.w = (Camera_work.rot_10 & 0xFFF) << 16;
+    Sce_camera_work.rot_44.w = (Camera_work.height_14 & 0xFFF) << 16;
+    Sce_camera_work.rot_48.w = (Camera_work.dist_0C & 0xFFF) << 16;
     Swing_Camera(0);
 }
 
 void camera_pos_set(sint32 a, sint32 b, sint32 c)
 {
-    D_800BC740 = a << 16;
-    D_800BC744 = b << 16;
-    D_800BC748 = c << 16;
+    Sce_camera_work.pos_10 = a << 16;
+    Sce_camera_work.pos_14 = b << 16;
+    Sce_camera_work.pos_18 = c << 16;
 }
 
 void camera_rot_set(sint32 a, sint32 b, sint32 c)
 {
-    D_800BC770 = a << 16;
-    D_800BC774 = b << 16;
-    D_800BC778 = c << 16;
+    Sce_camera_work.rot_40.w = a << 16;
+    Sce_camera_work.rot_44.w = b << 16;
+    Sce_camera_work.rot_48.w = c << 16;
 }
 
 sint32 Sce_point_angle(sint16 x0, sint16 y0, sint16 x1, sint16 y1)
@@ -685,7 +687,7 @@ void Sce_camera_script_exec(void)
 
     sw  = &Scene_work;
     cam = &Sce_camera_work;
-    if (*(sint32 *)D_800BC7F0 != -1)
+    if ((sint32)Sce_camera_work.cmd_C0[0] != -1)
     {
         done = 0;
         do
@@ -883,12 +885,12 @@ void Sce_script_timer_clear(void)
     Scene_work.flag_9  = 0;
 }
 
-void Sce_script_set(uint8 *script, uint32 arg)
+void Sce_script_set(uint8 *script, uint32 *camera)
 {
-    D_800BC7F0           = arg;
-    Scene_work.script_A4 = script;
-    Scene_work.flag_8    = script[0];
-    Scene_work.flag_9    = script[1];
+    Sce_camera_work.cmd_C0 = camera;
+    Scene_work.script_A4   = script;
+    Scene_work.flag_8      = script[0];
+    Scene_work.flag_9      = script[1];
 }
 
 sint32 Sce_stage_load(void)

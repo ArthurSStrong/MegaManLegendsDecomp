@@ -65,22 +65,22 @@ void st1b_event_56_step_0(STAGE_ROOM *wp)
         STAGE_PL.value_444   = 0;
         STAGE_PL.value_442   = 0xB2C;
         Sce_camera_start(0, 0, 0);
-        D_800BC740    = -0x120000;
-        D_800BC744    = -0x970000;
-        D_800BC748    = -0x340000;
-        D_800BC770    = 0x10000000;
-        D_800BC774    = 0;
-        D_800BC778    = 0;
-        wp->routine_5 = 0;
-        wp->routine_6 = 0;
-        wp->routine_7 = 0;
+        Sce_camera_work.pos_10 = -0x120000;
+        Sce_camera_work.pos_14 = -0x970000;
+        Sce_camera_work.pos_18 = -0x340000;
+        Sce_camera_work.rot_40 = 0x10000000;
+        Sce_camera_work.rot_44 = 0;
+        Sce_camera_work.rot_48 = 0;
+        wp->routine_5          = 0;
+        wp->routine_6          = 0;
+        wp->routine_7          = 0;
         wp->routine_4++;
     }
 }
 
 void st1b_event_56_step_1(STAGE_ROOM *wp)
 {
-    ST1B_CAM *cam;
+    STAGE_CAM *cam;
     ST1B_ENTRY *req;
     STAGE_PL_VIEW *pl;
     cam = &Sce_camera_work;
@@ -143,7 +143,7 @@ void st1b_event_56_step_1(STAGE_ROOM *wp)
             if (req->mode == 2)
             {
                 req->mode++;
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_5++;
             }

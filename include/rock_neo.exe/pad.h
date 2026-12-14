@@ -32,13 +32,10 @@ typedef struct
     uint8 unk37;
     uint8 repeat_state[8];
     uint8 repeat_count[8];
-    DISP_ENV disp_env[2];
 } PAD_WORK;
 
 extern PAD_WORK Joy1;
 extern PAD_WORK Joy2;
-extern uint16 D_800C0D8E[];
-extern uint16 D_800C0C26;
 
 void Pad_update(PAD_WORK *pad);
 void Pad_update_all(void);

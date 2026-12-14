@@ -495,7 +495,8 @@ sint32 stcom12_examine_check(STCOM12_WORK *wp)
         stcom12_camera_pos.y = target->value_180.y - 0x20;
         stcom12_camera_pos.z = target->value_180.z;
         Camera_move_set_pause(&stcom12_camera_pos, 0x100,
-                              Calc_degree2(&pl->position, &target->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &target->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;

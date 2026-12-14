@@ -2,6 +2,7 @@
 #define ROCK_CODE_8006430C_H
 
 #include "common.h"
+#include "pad.h"
 #include "psyq/libapi.h"
 #include "psyq/libgpu.h"
 #include "player.h"
@@ -149,8 +150,6 @@ extern uint16 D_80098918[2];
 extern MEM_FUNC Card_screen_tbl[];
 extern MEM_FUNC Card_sub_tbl[];
 extern char *D_8008FA5C[];
-extern uint16 D_800C0C2A;
-extern uint16 D_800C0C26;
 extern sint32 D_800BE428;
 extern sint32 D_800BE42C;
 extern sint32 D_800BE430;

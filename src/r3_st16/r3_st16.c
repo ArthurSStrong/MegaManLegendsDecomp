@@ -175,8 +175,8 @@ void st16_event_31_step_5(STAGE_ROOM_WORK *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = st16_event_31_camera;
-    wp->tbl_A4 = st16_event_31_script;
+    Sce_camera_work.cmd_C0 = st16_event_31_camera;
+    wp->tbl_A4             = st16_event_31_script;
     for (i = 0; i < 3; i++)
     {
         Sce_slot_open(&st16_event_31_slots[i]);
@@ -373,8 +373,8 @@ void st16_event_32_step_5(STAGE_ROOM_WORK *wp)
 {
     sint32 i;
 
-    D_800BC7F0 = st16_event_32_camera;
-    wp->tbl_A4 = st16_event_32_script;
+    Sce_camera_work.cmd_C0 = st16_event_32_camera;
+    wp->tbl_A4             = st16_event_32_script;
     for (i = 0; i < 3; i++)
     {
         Sce_slot_open(&st16_event_32_slots[i]);

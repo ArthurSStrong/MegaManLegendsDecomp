@@ -89,7 +89,8 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
                 cam.y = wp->value_180.y - 0x20;
                 cam.z = wp->value_180.z;
                 Camera_move_set_pause(
-                    &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                    &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
+                    Camera_work.height_14);
                 wp->routine_1++;
             }
             break;
@@ -842,7 +843,7 @@ void st0d_em55_init(ST0D_MARKER *wp)
 
 void st0d_em55_main(ST0D_MARKER *wp)
 {
-    if (D_800C0C2A & 0x2000)
+    if (Joy1.pressed & 0x2000)
     {
         if (++wp->anim_360 >= 4)
         {
@@ -851,27 +852,27 @@ void st0d_em55_main(ST0D_MARKER *wp)
         EM_Char_Set(wp, wp->anim_360, 0);
         return;
     }
-    if (D_800C0C26 & 0x10)
+    if (Joy1.held & 0x10)
     {
         wp->position.x -= 10;
     }
-    if (D_800C0C26 & 0x40)
+    if (Joy1.held & 0x40)
     {
         wp->position.x += 10;
     }
-    if (D_800C0C26 & 0x80)
+    if (Joy1.held & 0x80)
     {
         wp->position.z -= 10;
     }
-    if (D_800C0C26 & 0x20)
+    if (Joy1.held & 0x20)
     {
         wp->position.z += 10;
     }
-    if (D_800C0C26 & 0x400)
+    if (Joy1.held & 0x400)
     {
         wp->position.y -= 10;
     }
-    if (D_800C0C26 & 0x100)
+    if (Joy1.held & 0x100)
     {
         wp->position.y += 10;
     }

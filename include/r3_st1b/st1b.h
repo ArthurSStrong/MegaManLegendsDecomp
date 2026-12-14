@@ -188,20 +188,6 @@ typedef struct
     uint8 reservedDC[0x30];                 // DC
 } ST1B_ORBITER;
 
-// From r3_st04 (ST04_CAM).
-// The camera block at 0x800BC730 (ROCK_NEO's SCENE_CAM): position and angles, 16.16.
-typedef struct
-{
-    uint8 reserved00[0x10]; // 00
-    sint32 pos_10;          // 10
-    sint32 pos_14;          // 14
-    sint32 pos_18;          // 18
-    uint8 reserved1C[0x24]; // 1C
-    sint32 rot_40;          // 40
-    sint32 rot_44;          // 44
-    sint32 rot_48;          // 48
-} ST1B_CAM;
-
 // The room-entry request Room_entry (Room_entry_dest_x..Room_entry_fade_out are also reached
 // through their own symbols).
 typedef struct
@@ -544,14 +530,7 @@ sint32 st1b_room0_first_script(ST1B_VIEW *wp);
 void st1b_em25_05_move(ST1B_VIEW *wp);
 
 // ROCK_NEO.EXE's camera work (scene.h): its position (16.16) and the value at +0x30.
-extern sint32 D_800BC740;
-extern sint32 D_800BC744;
-extern sint32 D_800BC748;
-extern sint32 D_800BC770;
-extern sint32 D_800BC774;
-extern sint32 D_800BC778;
 
-extern ST1B_CAM Sce_camera_work;
 extern ST1B_ENTRY Room_entry;
 
 #endif

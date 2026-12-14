@@ -21,10 +21,10 @@ void Entry_walk_start(CODE486_TASK *task)
         case 1:
             if (Player_control_off(&Player_work) != 0)
             {
-                D_800BC7F0[0]   = D_8008A9D4[entry->rot_from >> 10];
-                task->value_a4  = D_8008A9F4;
-                task->value0c   = 0;
-                task->routine_1 = 0;
+                Sce_camera_work.cmd_C0 = D_8008A9D4[entry->rot_from >> 10];
+                task->value_a4         = D_8008A9F4;
+                task->value0c          = 0;
+                task->routine_1        = 0;
                 task->routine_0++;
             }
             break;
@@ -89,7 +89,7 @@ void Entry_walk_main(CODE486_TASK *task)
         case 8:
             if (Room_entry_mode == 0)
             {
-                D_800BC7F0[0] = D_8008A9E4[entry->rot >> 10];
+                Sce_camera_work.cmd_C0 = D_8008A9E4[entry->rot >> 10];
                 Sce_camera_start(entry->dest.v.x, entry->dest.v.y, entry->dest.v.z);
                 pl->kind                   = 3;
                 pl->routine_1              = 1;
@@ -145,7 +145,7 @@ void Entry_walk_end(PL_WORK *pl)
 {
     Player_control_on(&Player_work);
     *(uint32 *)&Player_work.kind = 0;
-    D_800A395C                   = 1;
+    Camera_work.mode_4           = 1;
     Camera_reset();
     Sce_flag_off(0x7B3);
     pl->routine_0 = 0;

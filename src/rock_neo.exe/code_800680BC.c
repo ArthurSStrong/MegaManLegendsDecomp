@@ -491,9 +491,9 @@ void event_scene_init(CODE68_WORK *wp)
     CODE68_ENTRY *entry;
 
     Sce_camera_start(0, 0, 0);
-    entry      = Event_scene_slots;
-    D_800BC7F0 = Event_scene_camera;
-    wp->tbl_a4 = Event_scene_script;
+    entry                  = Event_scene_slots;
+    Sce_camera_work.cmd_C0 = Event_scene_camera;
+    wp->tbl_a4             = Event_scene_script;
     Sce_slot_open(entry);
     Sce_slot_open(entry + 1);
     Sce_slot_open(entry + 2);

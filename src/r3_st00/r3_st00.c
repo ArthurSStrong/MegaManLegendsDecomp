@@ -449,7 +449,7 @@ void st00_event_01_step_5(ST00_ROOM_FX *wp)
     STAGE_FX *ep;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = st00_event_01_camera;
+    Sce_camera_work.cmd_C0 = st00_event_01_camera;
     for (i = 0; i < 16; i++)
     {
         obj = Sce_slot_open(&st00_event_01_slots[i]);
@@ -483,11 +483,11 @@ void st00_event_step_call_102c(STAGE_ROOM_WORK *wp)
     {
         if (STAGE_FRAME & 2)
         {
-            D_800BC744[0] += 0x20000;
+            Sce_camera_work.pos_14 += 0x20000;
         }
         else
         {
-            D_800BC744[0] -= 0x20000;
+            Sce_camera_work.pos_14 -= 0x20000;
         }
     }
     if (wp->routine_8 != 0xFF)
@@ -875,7 +875,7 @@ void st00_event_02_step_5(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = st00_event_02_camera;
+    Sce_camera_work.cmd_C0 = st00_event_02_camera;
     for (i = 0; i < 14; i++)
     {
         Sce_slot_open(&st00_event_02_slots[i]);
@@ -1112,8 +1112,8 @@ void st00_event_03_step_4(STAGE_ROOM *wp)
 
     Player_work.flags_0 &= ~3;
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = st00_event_03_camera;
-    D_800C3588 = 2;
+    Sce_camera_work.cmd_C0 = st00_event_03_camera;
+    D_800C3588             = 2;
     Sce_slot_open(&st00_event_03_slots[0]);
     Sce_slot_open(&st00_event_03_slots[1]);
     wp->tbl_A4        = st00_event_03_script;

@@ -145,13 +145,13 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0           = st09_event_17_camera;
-                wp->tbl_A4           = st09_event_17_script;
-                STAGE_PL.routine_0   = 3;
-                STAGE_PL.routine_1   = 1;
-                STAGE_PL.fixed_428.x = 0x58620000;
-                STAGE_PL.fixed_428.y = 0xFDBF0000;
-                STAGE_PL.fixed_428.z = 0x1D8B0000;
+                Sce_camera_work.cmd_C0 = st09_event_17_camera;
+                wp->tbl_A4             = st09_event_17_script;
+                STAGE_PL.routine_0     = 3;
+                STAGE_PL.routine_1     = 1;
+                STAGE_PL.fixed_428.x   = 0x58620000;
+                STAGE_PL.fixed_428.y   = 0xFDBF0000;
+                STAGE_PL.fixed_428.z   = 0x1D8B0000;
                 STAGE_PL.flags_bd |= 0x10;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
                 STAGE_PL.value_442 = 0xDD4;
@@ -199,8 +199,8 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
             if (Sce_flag_test(0xC))
             {
                 Player_control_on(pl);
-                wp->flags_0 = 0;
-                D_800A395C  = 1;
+                wp->flags_0        = 0;
+                Camera_work.mode_4 = 1;
                 Obj_work_flag_change(0x3FE, 0xA);
                 obj->flags_0 |= 3;
                 obj->flags_6 |= 3;

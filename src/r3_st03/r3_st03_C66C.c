@@ -986,7 +986,8 @@ sint32 st03_stcom04_talk_check(ST03_ACTOR *wp)
         st03_stcom04_cam_target.y = wp->value_180[0].y - 0x20;
         st03_stcom04_cam_target.z = wp->value_180[0].z;
         Camera_move_set_pause(&st03_stcom04_cam_target, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;

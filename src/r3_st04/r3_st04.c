@@ -878,8 +878,8 @@ void st04_event_09_step_0(STAGE_ROOM *wp)
     {
         Sce_script_timer_clear();
         Sce_camera_start(0, 0, 0);
-        D_800BC7F0 = st04_event_09_camera_0;
-        wp->tbl_A4 = st04_event_09_script_0;
+        Sce_camera_work.cmd_C0 = st04_event_09_camera_0;
+        wp->tbl_A4             = st04_event_09_script_0;
         wp->routine_6++;
     }
     if (*(uint8 *)wp->tbl_A4 != 0xFF)
@@ -900,13 +900,13 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0           = st04_event_09_camera_1;
-                wp->tbl_A4           = st04_event_09_script_1;
-                STAGE_PL.routine_0   = 3;
-                STAGE_PL.routine_1   = 1;
-                STAGE_PL.fixed_428.x = -0x20 << 16;
-                STAGE_PL.fixed_428.y = -1 << 16;
-                STAGE_PL.fixed_428.z = 0x130 << 16;
+                Sce_camera_work.cmd_C0 = st04_event_09_camera_1;
+                wp->tbl_A4             = st04_event_09_script_1;
+                STAGE_PL.routine_0     = 3;
+                STAGE_PL.routine_1     = 1;
+                STAGE_PL.fixed_428.x   = -0x20 << 16;
+                STAGE_PL.fixed_428.y   = -1 << 16;
+                STAGE_PL.fixed_428.z   = 0x130 << 16;
                 STAGE_PL.flags_bd |= 0x10;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
                 STAGE_PL.value_440 = 0;
@@ -926,8 +926,8 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
             }
             if (!(Moji_flag & 0x80000000))
             {
-                D_800A395C  = 1;
-                wp->flags_0 = 0;
+                Camera_work.mode_4 = 1;
+                wp->flags_0        = 0;
                 Player_control_on(pl);
             }
             break;
@@ -939,8 +939,8 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
             }
             if (!(Moji_flag & 0x80000000))
             {
-                D_800A395C  = 1;
-                wp->flags_0 = 0;
+                Camera_work.mode_4 = 1;
+                wp->flags_0        = 0;
                 Player_control_on(pl);
             }
             break;

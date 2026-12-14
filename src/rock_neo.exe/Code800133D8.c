@@ -35,7 +35,7 @@ void Title_task(void)
     func_80017994();
     while (1)
     {
-        if ((sint8)wp->routine_0 == 2 && (D_800C0C2A & 0x4008))
+        if ((sint8)wp->routine_0 == 2 && (Joy1.pressed & 0x4008))
         {
             Sound_call(0x82, 1, 0);
             if (Fade_busy > 0 || (Fade_busy == 0 && D_80098A70 == 0))
@@ -195,19 +195,19 @@ void Title_menu(CODE800133D8_STATE *wp)
         case 3:
             title_logo_draw();
             title_menu_draw(wp->menu_index);
-            if ((D_800C0C2A & 0x10) && wp->menu_index > 0)
+            if ((Joy1.pressed & 0x10) && wp->menu_index > 0)
             {
                 Sound_call(0x81, 1, 0);
                 wp->menu_index--;
                 break;
             }
-            if ((D_800C0C2A & 0x40) && wp->menu_index < (gp->flags_18 != 0 ? 3 : 2))
+            if ((Joy1.pressed & 0x40) && wp->menu_index < (gp->flags_18 != 0 ? 3 : 2))
             {
                 Sound_call(0x81, 1, 0);
                 wp->menu_index++;
                 break;
             }
-            if ((D_800C0C2A & 0x80) && wp->menu_index == 3)
+            if ((Joy1.pressed & 0x80) && wp->menu_index == 3)
             {
                 Sound_call(0x81, 1, 0);
                 if (--gp->option_5b < (gp->flags_1a != 0 ? 0 : 1))
@@ -215,7 +215,7 @@ void Title_menu(CODE800133D8_STATE *wp)
                     gp->option_5b = 2;
                 }
             }
-            if ((D_800C0C2A & 0x20) && wp->menu_index == 3)
+            if ((Joy1.pressed & 0x20) && wp->menu_index == 3)
             {
                 Sound_call(0x81, 1, 0);
                 if (++gp->option_5b >= 3)
@@ -230,7 +230,7 @@ void Title_menu(CODE800133D8_STATE *wp)
                     }
                 }
             }
-            if (D_800C0C2A & 0x4008)
+            if (Joy1.pressed & 0x4008)
             {
                 switch (wp->menu_index)
                 {
@@ -267,7 +267,7 @@ void Title_menu(CODE800133D8_STATE *wp)
                         break;
                 }
             }
-            else if (D_800C0C2A & 0x1000)
+            else if (Joy1.pressed & 0x1000)
             {
                 Sound_call(0x83, 1, 0);
                 wp->flags_0e  = 1;
@@ -305,8 +305,8 @@ void Title_continue(CODE800133D8_STATE *wp)
             wp->routine_1++;
             break;
         case 2:
-            D_800C0C2A = 0;
-            D_800C0C26 = 0;
+            Joy1.pressed = 0;
+            Joy1.held    = 0;
             Card_screen_exec(0);
             title_obj_update();
             title_fade_wait_next(wp);
@@ -356,9 +356,9 @@ void Title_option(CODE800133D8_STATE *wp)
             title_obj_update();
             break;
         case 2:
-            if ((Moji_flag & 0x40000000) || (D_800C0C2A & 8))
+            if ((Moji_flag & 0x40000000) || (Joy1.pressed & 8))
             {
-                if (D_800C0C2A & 8)
+                if (Joy1.pressed & 8)
                 {
                     Sound_call(0x83, 1, 0);
                 }

@@ -39,6 +39,59 @@ typedef struct
     sint32 x, y, z, pad;
 } STCOM_FIXED_VECTOR;
 
+// ROCK_NEO's camera work at 0x800A3958 (its CAM_WORK, camera.h).
+typedef struct
+{
+    uint8 routine_0;           // 00
+    uint8 mode_1;              // 01
+    uint8 flag_2;              // 02
+    uint8 flag_3;              // 03
+    uint8 mode_4;              // 04: 1 follows the player, 3 the scene camera
+    uint8 flag_5;              // 05
+    uint8 flag_6;              // 06
+    uint8 flag_7;              // 07: the shake Swing_Camera sets
+    uint8 flag_8;              // 08
+    sint8 step_9;              // 09
+    sint8 angle_A;             // 0A
+    uint8 reserved0B;          // 0B
+    sint32 dist_0C;            // 0C
+    sint32 rot_10;             // 10
+    sint32 height_14;          // 14
+    sint32 value_18;           // 18
+    sint32 value_1C;           // 1C
+    sint32 value_20;           // 20
+    sint32 dist_24;            // 24
+    sint32 rot_28;             // 28
+    sint32 height_2C;          // 2C
+    sint32 value_30;           // 30
+    sint32 value_34;           // 34
+    sint32 value_38;           // 38
+    sint32 dist_3C;            // 3C
+    sint32 rot_40;             // 40
+    sint32 height_44;          // 44
+    STCOM_FIXED_VECTOR pos_48; // 48
+    STCOM_FIXED_VECTOR vec_58; // 58
+    STCOM_FIXED_VECTOR pos_68; // 68
+    STCOM_FIXED_VECTOR vec_78; // 78
+    STCOM_FIXED_VECTOR pos_88; // 88
+    STCOM_FIXED_VECTOR pos_98; // 98: the camera position
+    STCOM_FIXED_VECTOR vec_A8; // A8
+    uint8 reservedB8[0x2C];    // B8
+} STCOM_CAM_WORK;
+
+extern STCOM_CAM_WORK Camera_work;
+
+// ROCK_NEO's first pad (its PAD_WORK, pad.h): the button words the stages read.
+typedef struct
+{
+    uint8 reserved00[0x26];
+    uint16 held;     // 26
+    uint16 previous; // 28
+    uint16 pressed;  // 2A
+} STCOM_PAD;
+
+extern STCOM_PAD Joy1;
+
 // A short vector also written as two words.
 typedef union
 {
@@ -167,7 +220,6 @@ extern uint8 Room_entry_fade_out;
 extern sint16 Fade_busy;
 extern sint8 Message_event[]; // [0]: nonzero while the screen is fading
 extern uint32 Moji_flag;
-extern sint32 D_800A396C;
 extern uint16 D_800AD168[]; // shadow copy of the texture pages (palettes live here)
 
 sint32 rand(void);

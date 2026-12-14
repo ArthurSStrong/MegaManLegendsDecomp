@@ -2,6 +2,7 @@
 #define ROCK_NEO_PLAYER_H
 
 #include "common.h"
+#include "pad.h"
 
 // Position/rotation snapshots used when entering a room.
 typedef struct
@@ -255,7 +256,6 @@ sint32 pl_run_start(PL_WORK *pl);
 void Camera_view_default(void);
 void Pl00_shot_enable_off(PL_WORK *pl);
 void Solid_mover_set(PL_WORK *pl);
-extern uint16 D_800C0C26, D_800C0C2A, D_800C0C2C, D_800C0C2E;
 extern uint16 Pl_demo_pad[];
 extern uint16 D_800C0F9A, D_800C0F9C, D_800C0F9E;
 extern uint16 D_800C0FE6, D_800C0FEA, D_800C0FEC, D_800C0FEE;

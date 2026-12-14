@@ -81,7 +81,7 @@ void st06_em05_05_talk_check(ST06_ACTOR *wp)
         cam.y = wp->value_180.y - 0x20;
         cam.z = wp->value_180.z;
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
-                              D_800A396C);
+                              Camera_work.height_14);
         EM_Char_Set(wp, 1, 0);
         st06_em05_05_talk_angle = Calc_degree2(&wp->position, &pl->position);
         wp->routine_0           = 2;

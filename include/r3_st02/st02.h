@@ -43,22 +43,6 @@ typedef void (*ST02_EV_FUNC)(STAGE_EV *wp);
 
 extern ST02_MUSIC D_80106C28[];
 extern uint8 D_800989FC[]; // the room work's routine_4 (Room_work + 4)
-extern sint8 D_800BBB38;
-extern sint8 D_800BBB70;
-extern sint8 D_800BBBA8;
-extern sint8 D_800BBBE0;
-extern sint8 D_800BBC18;
-extern sint8 D_800BBC50;
-extern sint8 D_800BBC88;
-extern sint16 D_800BBAB0;
-extern sint16 D_800BBC00[]; // an array: GCC keeps its address in a register for a read-modify-write
-extern sint16 D_800BBC02;
-extern sint16 D_800BBC72;
-extern sint16 D_800BBCAA;
-extern sint32 D_800BBC54;
-extern sint32 D_800BBC58;
-extern sint32 D_800BBC8C;
-extern sint32 D_800BBC90;
 extern uint8 D_8010A5E0; // the screen shake: 0 off, 1 vertical, 2 horizontal
 extern uint8 D_8010A5E4; // nonzero: st02_screen_tile_draw tints the screen
 extern uint8 D_8010A5E8;
@@ -205,11 +189,6 @@ void st02_event_script_step_30(STAGE_ROOM *wp);
 void st02_lens_flare_draw(STAGE_OBJ *wp);
 void st02_event_run(STAGE_ROOM *wp);
 
-extern sint16 D_800BBAB0;
-extern sint32 D_800BBA98;
-extern sint32 D_800BBAD0;
-extern sint8 D_800BBC18;
-extern sint8 D_800BBCC0;
 
 extern sint32 st02_jet_flame_puff_color_tbl[];
 
@@ -273,9 +252,6 @@ typedef struct
 
 extern STAGE_LIP_CUES D_8010A620;
 extern STAGE_OBJ *D_8010A5D4;
-extern sint16 D_800BBC3A;
-extern sint16 D_800BBCE2;
-extern sint8 D_800BBCF0;
 extern STAGE_MOUTH_CUE D_80107868[];
 extern STAGE_MOUTH_CUE D_801078D0[];
 
@@ -407,8 +383,6 @@ extern sint16 D_80107A6C[];
 typedef void (*ST02_INIT3_FUNC)(void *wp, uint8 *variant, sint32 arg);
 extern sint16 D_801074B4[]; // the vertical shake, by frame & 3
 extern sint16 D_801074BC[]; // the horizontal shake, by frame & 1
-extern sint32 D_800BC7D0;   // the screen shake offsets (16.16)
-extern sint32 D_800BC7D4;
 void st02_event_init(STAGE_ROOM *wp);
 void st02_event_step_call(STAGE_ROOM *wp);
 // ROCK_NEO's Cd_subcmd as st02_event_run called it: with two arguments (stage.h has three; retail

@@ -52,11 +52,11 @@ sint32 Sub_screen_top(sint32 *wp)
                 break;
         }
     }
-    else if (D_800C0C2A & 1)
+    else if (Joy1.pressed & 1)
     {
         *wp = 7;
     }
-    else if (D_800C0C2A & 8)
+    else if (Joy1.pressed & 8)
     {
         *wp = 8;
     }
@@ -902,7 +902,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
     uint32 n;
 
     pl  = &Player_work;
-    pad = D_800C0C2A;
+    pad = Joy1.pressed;
     switch (wp->routine_1)
     {
         case 0:
@@ -1099,9 +1099,9 @@ sint32 Sub_screen_option(SUB_WORK *wp)
             wp->routine_1++;
             break;
         case 2:
-            if ((Moji_flag & 0x40000000) || (D_800C0C2A & 8))
+            if ((Moji_flag & 0x40000000) || (Joy1.pressed & 8))
             {
-                if (D_800C0C2A & 8)
+                if (Joy1.pressed & 8)
                 {
                     Sound_call(0x83, 1, 0);
                 }
@@ -1197,7 +1197,7 @@ sint32 Sub_screen_exit(SUB_PARTS *wp)
 
 sint32 Sub_screen_cancel_check(void)
 {
-    if (D_800C0C2A & 0x1008)
+    if (Joy1.pressed & 0x1008)
     {
         Sound_call(0x83, 1, 0);
         MojiTaskKill();
@@ -1212,7 +1212,7 @@ void Sub_screen_shift_check(SUB_WORK *wp)
 {
     uint16 pad;
 
-    pad = D_800C0C2A;
+    pad = Joy1.pressed;
     if (pad & 0xC00)
     {
         Sound_call(0x82, 1, 0);

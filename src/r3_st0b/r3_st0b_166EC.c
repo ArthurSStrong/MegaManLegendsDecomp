@@ -82,7 +82,7 @@ void st0b_eve09_init(ST0B_EVENT *wp)
     pl->value_74            = 0;
     pl->held_C0             = D_80120364;
     wp->timer_1C            = 0;
-    D_800A395E[0]           = 1;
+    Camera_work.flag_6      = 1;
     STAGE_GAME.value_83     = 1;
     wp->routine_0           = 1;
     wp->value_C             = 0;
@@ -1375,11 +1375,11 @@ void st0b_event_init(STAGE_ROOM *wp)
     Obj_work_flag_change(0x56, 0x80);
     if (STAGE_GAME.value_50 == 0xB)
     {
-        D_800BC7F0 = st0b_event_camera_1;
+        Sce_camera_work.cmd_C0 = st0b_event_camera_1;
     }
     else
     {
-        D_800BC7F0 = st0b_event_camera_0;
+        Sce_camera_work.cmd_C0 = st0b_event_camera_0;
     }
     wp->tbl_A4 = st0b_event_script;
     for (i = 0; i < 10; i++)

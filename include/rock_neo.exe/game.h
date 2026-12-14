@@ -2,9 +2,11 @@
 #define ROCK_NEO_GAME_H
 
 #include "common.h"
+#include "pad.h"
 #include "system.h"
 #include "player.h"
 #include "room_entry.h"
+#include "camera.h"
 
 #define GAME_TIMER_MAX 0xA4CB7F
 
@@ -186,12 +188,7 @@ typedef struct
     sint16 x, y, z;
 } GAME_DELTA;
 
-extern PL_FIXED_VECTOR D_800A39F0;
-extern PL_FIXED_VECTOR D_800A3A00;
-extern sint32 D_800A39F4;
-extern sint32 D_800A39F8;
 extern sint32 D_80098004;
-extern uint8 D_800C0C24;
 extern uint8 Scene_work;
 extern GAME_WORK_3C0 Em_work_tbl[16];
 extern GAME_WORK_3C0 *Em_work_cur;

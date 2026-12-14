@@ -158,9 +158,9 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
             wp->reserved09[1] = 0x80;
-            // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
+            // A plain (non-struct) store: retail keeps it before Sce_camera_work.cmd_C0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = st0b_event_21_camera_0;
+            Sce_camera_work.cmd_C0  = st0b_event_21_camera_0;
             wp->tbl_A4              = st0b_event_21_script_0;
             Sce_slot_open(&st0b_event_21_slots_0[0]);
             child            = wp->child_24;
@@ -199,9 +199,9 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = st0b_event_21_camera_1;
-                wp->tbl_A4    = st0b_event_21_script_1;
-                wp->routine_5 = 0;
+                Sce_camera_work.cmd_C0 = st0b_event_21_camera_1;
+                wp->tbl_A4             = st0b_event_21_script_1;
+                wp->routine_5          = 0;
                 wp->reserved09[1] &= 1;
                 wp->routine_4++;
             }
@@ -260,7 +260,7 @@ void st0b_event_21_step_2(STAGE_ROOM *wp)
                 }
                 break;
             case 2:
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 pl = &Player_work;
                 Player_control_on(pl);
@@ -528,9 +528,9 @@ void st0b_event_23_step_0(STAGE_ROOM *wp)
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
             wp->reserved09[1] = 0x80;
-            // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
+            // A plain (non-struct) store: retail keeps it before Sce_camera_work.cmd_C0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = st0b_event_23_camera_0;
+            Sce_camera_work.cmd_C0  = st0b_event_23_camera_0;
             wp->tbl_A4              = st0b_event_23_script_0;
             st0b_entry_set(4);
             Cd_read_comb(0x7F);
@@ -565,8 +565,8 @@ void st0b_event_23_step_0(STAGE_ROOM *wp)
             {
                 Fade_start(2);
                 Sce_script_timer_clear();
-                D_800BC7F0 = st0b_event_23_camera_1;
-                wp->tbl_A4 = st0b_event_23_script_1;
+                Sce_camera_work.cmd_C0 = st0b_event_23_camera_1;
+                wp->tbl_A4             = st0b_event_23_script_1;
                 wp->routine_5++;
             }
             break;
@@ -625,7 +625,7 @@ void st0b_event_23_step_2(STAGE_ROOM_WORK *wp)
                 break;
             case 1:
                 Draw_dist_far();
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Player_control_on(&Player_work);
                 wp->routine_5++;
@@ -679,7 +679,7 @@ void st0b_event_23_script_1_step_0(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        D_800BC7D4[0] = D_8011A2C0[STAGE_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = D_8011A2C0[STAGE_FRAME & 3] << 16;
     }
     if (wp->routine_7 != 0)
     {
@@ -694,24 +694,24 @@ void st0b_event_23_script_1_step_1(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            wp->routine_6       = 0;
-            D_800BC7D4[0]       = 0;
-            child               = wp->child_24;
-            child->routine_1    = 2;
-            child->routine_2    = 0;
-            child->u_C.b.byte_D = 0;
+            wp->routine_6          = 0;
+            Sce_camera_work.off_A4 = 0;
+            child                  = wp->child_24;
+            child->routine_1       = 2;
+            child->routine_2       = 0;
+            child->u_C.b.byte_D    = 0;
             break;
         case 0xB4:
             wp->routine_6++;
             break;
         case 0xFA:
-            wp->routine_6 = 0;
-            D_800BC7D4[0] = 0;
+            wp->routine_6          = 0;
+            Sce_camera_work.off_A4 = 0;
             break;
     }
     if (wp->routine_6 != 0)
     {
-        D_800BC7D4[0] = D_8011A2C8[STAGE_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = D_8011A2C8[STAGE_FRAME & 3] << 16;
     }
 }
 
@@ -1066,9 +1066,9 @@ void st0b_event_26_step_0(STAGE_ROOM *wp)
             break;
         case 2:
             Sce_camera_start(0, 0, 0);
-            // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
+            // A plain (non-struct) store: retail keeps it before Sce_camera_work.cmd_C0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = st0b_event_26_camera_1;
+            Sce_camera_work.cmd_C0  = st0b_event_26_camera_1;
             wp->tbl_A4              = st0b_event_26_script_1;
             Fade_start(2);
             Sce_camera_script_exec();
@@ -1080,11 +1080,11 @@ void st0b_event_26_step_0(STAGE_ROOM *wp)
             Sce_script_update();
             if (Fade_busy == 0)
             {
-                D_800BC7F0    = st0b_event_26_camera_0;
-                wp->tbl_A4    = st0b_event_26_script_0;
-                wp->routine_5 = 0;
-                wp->routine_6 = 0;
-                wp->routine_7 = 0;
+                Sce_camera_work.cmd_C0 = st0b_event_26_camera_0;
+                wp->tbl_A4             = st0b_event_26_script_0;
+                wp->routine_5          = 0;
+                wp->routine_6          = 0;
+                wp->routine_7          = 0;
                 wp->routine_4++;
             }
             break;
@@ -1144,7 +1144,7 @@ void st0b_event_26_step_3(STAGE_ROOM_WORK *wp)
                 }
                 Sce_script_next();
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Cd_subcmd(0, 1, 0);
                 wp->routine_5++;

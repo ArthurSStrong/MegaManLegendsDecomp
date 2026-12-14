@@ -373,9 +373,9 @@ void st0d_event_20_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = st0d_event_20_camera_0;
-            wp->tbl_A4  = st0d_event_20_script_0;
-            wp->timer_C = 0;
+            Sce_camera_work.cmd_C0 = st0d_event_20_camera_0;
+            wp->tbl_A4             = st0d_event_20_script_0;
+            wp->timer_C            = 0;
             Sce_slot_open(st0d_event_20_slots_0);
             Sce_slot_open(st0d_event_20_slots_0 + 0x14);
             Sound_fade_start(0x10);
@@ -407,8 +407,8 @@ void st0d_event_20_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading())
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = st0d_event_20_camera_1;
-                wp->tbl_A4 = st0d_event_20_script_1;
+                Sce_camera_work.cmd_C0 = st0d_event_20_camera_1;
+                wp->tbl_A4             = st0d_event_20_script_1;
                 wp->routine_5++;
             }
             break;
@@ -450,7 +450,7 @@ void st0d_event_20_step_2(STAGE_ROOM *wp)
             if (Room_entry_mode_A[0] == 2)
             {
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Sce_no_advance();
                 wp->flags_0 = 0;
@@ -732,16 +732,16 @@ void st0d_event_22_step_0(STAGE_ROOM *wp)
             wp->timer_C = 0;
             if (wp->reserved09[2] == 0)
             {
-                D_800BC7F0 = st0d_event_22_camera_0;
-                wp->tbl_A4 = st0d_event_22_script_0;
+                Sce_camera_work.cmd_C0 = st0d_event_22_camera_0;
+                wp->tbl_A4             = st0d_event_22_script_0;
                 Sce_slot_open(st0d_event_22_slots_2);
                 Sce_slot_open(st0d_event_22_slots_2 + 0x14);
                 Cd_read_comb(0x8A);
             }
             else
             {
-                D_800BC7F0 = st0d_event_22_camera_2;
-                wp->tbl_A4 = st0d_event_22_script_0;
+                Sce_camera_work.cmd_C0 = st0d_event_22_camera_2;
+                wp->tbl_A4             = st0d_event_22_script_0;
             }
             Fade_start(2);
             Sce_camera_script_exec();
@@ -782,13 +782,13 @@ void st0d_event_22_step_0(STAGE_ROOM *wp)
                 Sce_script_timer_clear();
                 if (wp->reserved09[2] == 0)
                 {
-                    D_800BC7F0 = st0d_event_22_camera_1;
-                    wp->tbl_A4 = st0d_event_22_script_1;
+                    Sce_camera_work.cmd_C0 = st0d_event_22_camera_1;
+                    wp->tbl_A4             = st0d_event_22_script_1;
                 }
                 else
                 {
-                    D_800BC7F0 = st0d_event_22_camera_3;
-                    wp->tbl_A4 = st0d_event_22_script_2;
+                    Sce_camera_work.cmd_C0 = st0d_event_22_camera_3;
+                    wp->tbl_A4             = st0d_event_22_script_2;
                 }
                 wp->routine_5 = 0;
                 wp->routine_6 = 0;
@@ -842,7 +842,7 @@ void st0d_event_22_step_2(STAGE_ROOM *wp)
             if (Sound_fade_flags == 0 && Fade_busy == 0)
             {
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_5++;
             }
@@ -981,12 +981,12 @@ void st0d_event_53_run(STAGE_ROOM *wp)
                 }
                 st0d_event_53_pl_set();
                 Sce_camera_start(0, 0, 0);
-                D_800BC740 = -0x19F << 16;
-                D_800BC744 = -0x117 << 16;
-                D_800BC748 = -0xED << 16;
-                D_800BC770 = 0xC00 << 16;
-                D_800BC774 = 0x150 << 16;
-                D_800BC778 = 0x200 << 16;
+                Sce_camera_work.pos_10 = -0x19F << 16;
+                Sce_camera_work.pos_14 = -0x117 << 16;
+                Sce_camera_work.pos_18 = -0xED << 16;
+                Sce_camera_work.rot_40 = 0xC00 << 16;
+                Sce_camera_work.rot_44 = 0x150 << 16;
+                Sce_camera_work.rot_48 = 0x200 << 16;
                 Fade_start(1);
                 wp->routine_4++;
             }

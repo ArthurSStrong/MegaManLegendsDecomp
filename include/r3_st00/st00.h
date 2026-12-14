@@ -719,7 +719,6 @@ extern STAGE_SLOT_FUNC st00_w50_kind_tbl[];
 
 extern sint32 Player_work_used;
 extern sint32 Billboard_count;
-extern sint32 D_800BC744[];
 extern uint32 *Billboard_queue[];
 extern uint8 D_800C3588;
 extern uint8 D_801000CC[];

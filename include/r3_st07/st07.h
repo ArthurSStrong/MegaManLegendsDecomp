@@ -217,6 +217,10 @@ void st07_event_24_run(STAGE_ROOM *wp);
 void st07_event_16_run(STAGE_ROOM *wp);
 
 extern sint32 D_80108C0C;
+// Room models' fields through their own symbols (every access repeats its lui; Map_layer_tbl
+// would share one base register).
+extern uint8 D_800BBAC8;
+extern uint8 D_800BBB00;
 extern uint8 D_800BBB38;
 extern uint8 D_800BBC18;
 extern sint16 D_800BBAB0;

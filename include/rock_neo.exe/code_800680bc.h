@@ -4,6 +4,7 @@
 #include "common.h"
 #include "psyq/libgpu.h"
 #include "player.h"
+#include "sce_camera.h"
 
 // Local views: only the fields these routines touch.
 typedef struct
@@ -118,9 +119,8 @@ typedef struct
 } CODE68_ENTRY;
 
 extern CODE68_ENTRY Event_scene_slots[];
-extern uint8 Event_scene_camera[];
+extern uint32 Event_scene_camera[];
 extern CODE68_FUNC Event_scene_script[];
-extern uint8 *D_800BC7F0;
 
 extern sint8 Room_entry_mode;
 extern sint8 Room_entry_flags;

@@ -250,7 +250,8 @@ void st1b_em25_05_main(ST1B_ACTOR *wp)
                 cam.y         = wp->value_180.y - 0x20;
                 cam.z         = wp->value_180.z;
                 Camera_move_set_pause(
-                    &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                    &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
+                    Camera_work.height_14);
                 pl->flags_0 &= ~2;
                 wp->routine_2++;
             }
@@ -525,7 +526,8 @@ sint32 st1b_stcom04_talk_check(ST1B_ACTOR *wp)
         st1b_stcom04_cam_target.y = wp->value_180.y - 0x20;
         st1b_stcom04_cam_target.z = wp->value_180.z;
         Camera_move_set_pause(&st1b_stcom04_cam_target, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;

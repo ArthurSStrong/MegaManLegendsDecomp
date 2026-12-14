@@ -410,7 +410,6 @@ typedef struct
     uint8 value_44E;                   // 44E
 } ST04_PL_WORK;
 
-extern STAGE_CAM Sce_camera_work;
 void Moji_task_kill(sint32 arg);
 
 #define ST04_PL ((ST04_PL_WORK *)&Player_work)
@@ -562,14 +561,8 @@ extern ST04_ACTOR_FUNC st04_em13_02_tbl[];
 
 // The talk camera (st04_em13_02_action_1): ROCK_NEO's camera settings it saves, overrides and
 // restores.
-extern uint8 D_800A395A[];
-extern sint32 D_800A3964;
-extern sint32 D_800A3988[]; // [0]: the talk camera distance
-extern sint32 D_800A398C;
-extern sint32 D_800A3990;
-extern STCOM_FIXED_VECTOR D_800A39D0; // the talk camera's point
-extern uint8 D_80111D60;              // the saved D_800A395A[0]
-extern uint8 D_80111D64;              // the saved D_800A395A[1]
+extern uint8 D_80111D60;              // the saved Camera_work.flag_2
+extern uint8 D_80111D64;              // the saved Camera_work.flag_3
 
 void st04_em13_02_action_1(ST04_ACTOR *wp);
 
@@ -579,7 +572,6 @@ extern STAGE_ROOM2_FUNC st04_event_09_script_1[];
 // The music player (st04_eve15_close): volume and song by the slot's u_C.b.lo.
 extern uint8 st04_eve15_volume_tbl[];
 extern uint32 st04_eve15_xa_tbl[];
-extern uint16 D_800C0C26;
 
 extern STAGE_SCRIPT_ENTRY st04_room0_slots[]; // the villagers st04_room0_script_0 places
 ST04_ACTOR *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry);

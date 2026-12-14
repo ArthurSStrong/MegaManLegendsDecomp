@@ -158,7 +158,8 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp)
         st05_stcom04_cam_target.y = wp->value_180.y - 0x20;
         st05_stcom04_cam_target.z = wp->value_180.z;
         Camera_move_set_pause(&st05_stcom04_cam_target, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;
@@ -530,7 +531,7 @@ void st05_em2a_talk(ST05_ACTOR *wp)
             cam.x = wp->value_180.x;
             cam.y = wp->value_180.y - 0x20;
             cam.z = wp->value_180.z;
-            Camera_move_set_pause(&cam, 0x100, 0x400, D_800A396C + 0x40);
+            Camera_move_set_pause(&cam, 0x100, 0x400, Camera_work.height_14 + 0x40);
             wp->routine_1++;
             break;
         case 1:
@@ -550,9 +551,9 @@ void st05_em2a_talk(ST05_ACTOR *wp)
         case 3:
             if (Camera_moving() == 0)
             {
-                D_800A395A = D_80138084;
-                D_800A395B = D_80138034;
-                D_800A3988 = D_800A3964;
+                Camera_work.flag_2   = D_80138084;
+                Camera_work.flag_3   = D_80138034;
+                Camera_work.value_30 = Camera_work.dist_0C;
                 STAGE_PL.flags_bd &= ~0x20;
                 pl->flags_0 |= 2;
                 wp->routine_0       = 1;
@@ -606,7 +607,7 @@ void st05_em2a_scene_1(ST05_ACTOR *wp)
     do
     {
         back = Calc_degree2(&wp->position, &Player_work.position);
-        Camera_move_set_pause(&cam, 0x180, angle - 0x500, D_800A396C);
+        Camera_move_set_pause(&cam, 0x180, angle - 0x500, Camera_work.height_14);
     } while (0);
     wp->turn_B4 = Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x80);
     EM_Char_Set(wp, 0x14, 0);
@@ -3821,7 +3822,7 @@ void st05_w5a4_09_05_talk(ST05_OBJ *wp)
             cam.x = wp->joint_180[0].x;
             cam.y = wp->joint_180[0].y + 0x10;
             cam.z = wp->joint_180[0].z;
-            Camera_move_set_pause(&cam, 0x100, 0xC00, D_800A396C);
+            Camera_move_set_pause(&cam, 0x100, 0xC00, Camera_work.height_14);
             wp->u_E.b.byte_F = 0;
             wp->routine_2++;
             break;

@@ -617,7 +617,6 @@ extern uint8 st0d_event_20_slots_2[];
 extern uint8 st0d_event_22_slots_1[];
 extern uint8 D_8010C788[];
 extern sint16 Sin_tbl[];
-extern uint16 D_800C0C26;
 // Player_work declared as a work slot (not a cast view): GCC relates its field addresses through one
 // base register (st0d_ferry_main).
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
@@ -678,12 +677,6 @@ extern uint8 D_80164005[];
 extern uint8 D_80164006[];
 extern uint8 D_80164007[];
 extern void *D_80164008[];
-extern sint32 D_800BC740; // the camera's position and target (ROCK_NEO's scene.h)
-extern sint32 D_800BC744;
-extern sint32 D_800BC748;
-extern sint32 D_800BC770;
-extern sint32 D_800BC774;
-extern sint32 D_800BC778;
 
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);

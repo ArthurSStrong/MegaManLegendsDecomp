@@ -18,8 +18,8 @@ void debug_main(void)
     DEBUG_WORK *wp;
 
     wp               = &Debug_work;
-    Debug_work.pad_4 = D_800C0C2A;
-    Debug_work.pad_6 = D_800C0C26;
+    Debug_work.pad_4 = Joy1.pressed;
+    Debug_work.pad_6 = Joy1.held;
     Debug_mode_tbl[Debug_work.mode_8](wp);
 }
 

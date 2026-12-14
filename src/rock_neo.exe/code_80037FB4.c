@@ -38,31 +38,31 @@ void Camera_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
     sint32 v[3];
     sint32 r;
 
-    *(CAM_VEC *)&D_80098678   = *vec;
-    D_800A3958.work.rot_B8.vx = -arg3 & 0xFFF;
-    D_80098688                = arg1;
-    D_8009868C                = arg2;
-    D_80098690                = arg3;
-    D_800A3A12                = arg2 & 0xFFF;
-    D_800A3A14                = 0;
-    RotMatrixYXZ(&D_800A3958.work.rot_B8, CAM_MATRIX_C);
+    *(CAM_VEC *)&D_80098678 = *vec;
+    Camera_work.rot_B8.vx   = -arg3 & 0xFFF;
+    D_80098688              = arg1;
+    D_8009868C              = arg2;
+    D_80098690              = arg3;
+    Camera_work.rot_B8.vy   = arg2 & 0xFFF;
+    Camera_work.rot_B8.vz   = 0;
+    RotMatrixYXZ(&Camera_work.rot_B8, CAM_MATRIX_C);
     TransposeMatrix(CAM_MATRIX_C, CAM_MATRIX_E);
     r    = arg1 << CAM_SHIFT;
     v[0] = (-vec->x << CAM_SHIFT) + ((((r * rsin(arg2)) >> 12) * rcos(arg3)) >> 12);
     v[1] = (-vec->y << CAM_SHIFT) + ((r * rsin(arg3)) >> 12);
     v[2] = (-vec->z << CAM_SHIFT) + ((((r * rcos(arg2)) >> 12) * rcos(arg3)) >> 12);
     ApplyMatrixLV(CAM_MATRIX_E, v, CAM_VECTOR_F);
-    *CAM_MATRIX_A = *CAM_MATRIX_E;
-    v[0]          = ((((arg1 * rsin(arg2)) >> 12) * rcos(arg3)) >> 12) - vec->x;
-    v[1]          = ((arg1 * rsin(arg3)) >> 12) - vec->y;
-    v[2]          = ((((arg1 * rcos(arg2)) >> 12) * rcos(arg3)) >> 12) - vec->z;
-    D_800A3A00    = *(CAM_VEC *)&D_800A39F0;
-    CAM_POS_X     = -v[0];
-    D_800A39F0    = CAM_POS_X;
-    CAM_POS_Y     = -v[1];
-    D_800A39F4    = CAM_POS_Y;
-    CAM_POS_Z     = -v[2];
-    D_800A39F8    = CAM_POS_Z;
+    *CAM_MATRIX_A        = *CAM_MATRIX_E;
+    v[0]                 = ((((arg1 * rsin(arg2)) >> 12) * rcos(arg3)) >> 12) - vec->x;
+    v[1]                 = ((arg1 * rsin(arg3)) >> 12) - vec->y;
+    v[2]                 = ((((arg1 * rcos(arg2)) >> 12) * rcos(arg3)) >> 12) - vec->z;
+    Camera_work.vec_A8   = Camera_work.pos_98;
+    CAM_POS_X            = -v[0];
+    Camera_work.pos_98.x = CAM_POS_X;
+    CAM_POS_Y            = -v[1];
+    Camera_work.pos_98.y = CAM_POS_Y;
+    CAM_POS_Z            = -v[2];
+    Camera_work.pos_98.z = CAM_POS_Z;
     ApplyMatrixLV(CAM_MATRIX_E, v, v);
     CAM_VIEW[0] = v[0];
     CAM_VIEW[1] = v[1];
@@ -71,7 +71,7 @@ void Camera_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 
 void Camera_pos_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    D_800A39A0 = *vec;
+    Camera_work.pos_48 = *vec;
     Camera_set(vec, arg1, arg2, arg3);
 }
 
@@ -82,9 +82,9 @@ void Camera_look_at(CAM_VEC *vec, CAM_VEC *target)
     sint32 sq;
     sint32 yaw;
 
-    D_800A39A0 = *vec;
-    sq = (vec->x - target->x) * (vec->x - target->x) + (vec->z - target->z) * (vec->z - target->z);
-    dist = SquareRoot0(sq);
+    Camera_work.pos_48 = *vec;
+    sq                 = (vec->x - target->x) * (vec->x - target->x) + (vec->z - target->z) * (vec->z - target->z);
+    dist               = SquareRoot0(sq);
     if (dist != 0)
     {
         dist = (sq / dist + dist) >> 1;
@@ -95,7 +95,7 @@ void Camera_look_at(CAM_VEC *vec, CAM_VEC *target)
 
 void Camera_look_at2(CAM_VEC *vec, CAM_VEC *target)
 {
-    D_800A39A0 = *vec;
+    Camera_work.pos_48 = *vec;
     Camera_look_at(vec, target);
 }
 
@@ -106,10 +106,10 @@ void camera_angle_set(CAM_VEC *pos, sint32 arg1, sint32 arg2)
     sint16 y;
     sint16 z;
 
-    D_800A3958.work.rot_B8.vx = -arg2 & 0xFFF;
-    D_800A3A12                = arg1 & 0xFFF;
-    D_800A3A14                = 0;
-    RotMatrixYXZ(&D_800A3958.work.rot_B8, CAM_MATRIX_C);
+    Camera_work.rot_B8.vx = -arg2 & 0xFFF;
+    Camera_work.rot_B8.vy = arg1 & 0xFFF;
+    Camera_work.rot_B8.vz = 0;
+    RotMatrixYXZ(&Camera_work.rot_B8, CAM_MATRIX_C);
     TransposeMatrix(CAM_MATRIX_C, CAM_MATRIX_E);
     v[0] = -pos->x;
     v[1] = -pos->y;
@@ -138,45 +138,45 @@ void Camera_init(void)
     sint32 z;
     sint32 i;
 
-    cw = &D_800A3958.save;
+    cw = (CAM_SAVE *)&Camera_work;
     func_800177CC(cw, &cw->w[0x38]);
     *(uint8 *)cw = 1;
     x            = Player_work.position.x;
     y            = Player_work.position.y;
     z            = Player_work.position.z;
-    D_800A3964 = D_800A397C = D_800A3994 = 0x200;
-    D_800A396C = D_800A3984 = D_800A399C = 0x30;
-    D_800A39B4                           = 0x96;
-    D_800A3959                           = 0;
-    D_800A395A                           = 0;
-    D_800A395B                           = 0;
-    *(uint32 *)&D_800A395C               = 0;
-    *(uint32 *)&D_800A3960               = 0;
-    D_800A3970                           = 0;
-    D_800A3978                           = 0;
-    D_800A3974                           = 0;
-    D_800A3968 = D_800A3980 = D_800A3998 = 0;
+    Camera_work.dist_0C = Camera_work.dist_24 = Camera_work.dist_3C = 0x200;
+    Camera_work.height_14 = Camera_work.height_2C = Camera_work.height_44 = 0x30;
+    Camera_work.vec_58.y           = 0x96;
+    Camera_work.mode_1             = 0;
+    Camera_work.flag_2             = 0;
+    Camera_work.flag_3             = 0;
+    *(uint32 *)&Camera_work.mode_4 = 0;
+    *(uint32 *)&Camera_work.flag_8 = 0;
+    Camera_work.value_18           = 0;
+    Camera_work.value_20           = 0;
+    Camera_work.value_1C           = 0;
+    Camera_work.rot_10 = Camera_work.rot_28 = Camera_work.rot_40 = 0;
     cw->w[0x38]                          = 0;
-    D_800A39F0 = D_800A39A0.x = D_800A39C0.x = D_800A39E0.value = x;
-    D_800A39F4 = D_800A39A0.y = D_800A39C4.value = D_800A39E4.value = y;
-    D_800A39F8 = D_800A39A0.z = D_800A39C8.value = D_800A39E8.value = z;
-    D_800A395D                                                      = 0;
-    D_800A395E                                                      = 0;
-    D_800A395F                                                      = 0;
-    D_800A395C                                                      = 1;
-    D_800A3962                                                      = -1;
-    D_80098668                                                      = 0;
-    D_8009866C                                                      = 0;
-    D_80098670                                                      = 0;
-    D_80098674                                                      = 0;
-    D_80098680                                                      = 0;
-    D_8009867C                                                      = 0;
-    D_80098678                                                      = 0;
-    D_80098690                                                      = 0;
-    D_8009868C                                                      = 0;
-    D_80098688                                                      = 0;
-    D_80098694                                                      = 0;
-    D_80097D28                                                      = 0;
+    Camera_work.pos_98.x = Camera_work.pos_48.x = Camera_work.pos_68.x = Camera_work.pos_88.x = x;
+    Camera_work.pos_98.y = Camera_work.pos_48.y = Camera_work.pos_68.y = Camera_work.pos_88.y = y;
+    Camera_work.pos_98.z = Camera_work.pos_48.z = Camera_work.pos_68.z = Camera_work.pos_88.z = z;
+    Camera_work.flag_5  = 0;
+    Camera_work.flag_6  = 0;
+    Camera_work.flag_7  = 0;
+    Camera_work.mode_4  = 1;
+    Camera_work.angle_A = -1;
+    D_80098668          = 0;
+    D_8009866C          = 0;
+    D_80098670          = 0;
+    D_80098674          = 0;
+    D_80098680          = 0;
+    D_8009867C          = 0;
+    D_80098678          = 0;
+    D_80098690          = 0;
+    D_8009868C          = 0;
+    D_80098688          = 0;
+    D_80098694          = 0;
+    D_80097D28          = 0;
     for (i = 15; i >= 0; i--)
     {
         D_8009A598[i - 15] = 0;
@@ -198,7 +198,7 @@ void Camera_init(void)
     func_800397E8();
 }
 
-// Camera update through the cw pointer (retail keeps &D_800A3958 in s0). Retail reuses its
+// Camera update through the cw pointer (retail keeps &Camera_work in s0). Retail reuses its
 // locals: the case 0 blend weight is blend, case 4's angle difference is rot (computed before
 // the cur < want test), and the wrap test keeps value_34 - rot in speed. The abs is a ternary.
 void Camera_update(void)
@@ -221,20 +221,20 @@ void Camera_update(void)
 
     camera_cmd_exec();
     cw = &Camera_work;
-    if (D_800A395C != 1)
+    if (Camera_work.mode_4 != 1)
     {
         Sce_camera_apply();
         D_80098668 = 0;
         return;
     }
     D_80098668++;
-    if (D_800A395E != 0)
+    if (Camera_work.flag_6 != 0)
     {
         camera_behind_player();
-        D_8009866C = D_800A395E;
+        D_8009866C = Camera_work.flag_6;
         return;
     }
-    switch (D_800A395D)
+    switch (Camera_work.flag_5)
     {
         case 0:
             if (cw->angle_A >= 0)
@@ -387,13 +387,13 @@ void Camera_update(void)
             }
             break;
         case 1:
-            if (D_800C0D92 & 0x400)
+            if (Joy2.pressed & 0x400)
             {
                 cw->flag_5 = 2;
             }
             break;
         case 2:
-            if (D_800C0D92 & 0x400)
+            if (Joy2.pressed & 0x400)
             {
                 cw->flag_5 = 3;
             }
@@ -406,7 +406,7 @@ void Camera_update(void)
             }
             break;
         case 3:
-            if (D_800C0D92 & 0x400)
+            if (Joy2.pressed & 0x400)
             {
                 cw->flag_5 = 5;
                 goto follow;
@@ -465,7 +465,7 @@ void Camera_update(void)
             cw->pos_48.z = Player_work.position.z;
             break;
         default:
-            if (D_800C0D92 & 0x400)
+            if (Joy2.pressed & 0x400)
             {
                 cw->flag_5 = 0;
             }
@@ -523,7 +523,7 @@ void Camera_update(void)
     }
 }
 
-// Camera behind the player while D_800A395E is set; pad bit 1 switches the distance between
+// Camera behind the player while Camera_work.flag_6 is set; pad bit 1 switches the distance between
 // 0x4B0 and 0x190 over 16 frames.
 void camera_behind_player(void)
 {
@@ -543,7 +543,7 @@ void camera_behind_player(void)
         Camera_work.dist_0C =
             (Camera_work.dist_0C * D_80097D50 + D_80097D54 * (0x10 - D_80097D50)) >> 4;
     }
-    else if (D_800C0C2A & 1)
+    else if (Joy1.pressed & 1)
     {
         if (++Camera_work.flag_6 >= 3)
         {
@@ -590,39 +590,39 @@ void func_800394A4(void)
 // Leaving aim: blends back to distance 0x200 / height 0x30, or snaps there if no blend runs.
 void Camera_aim_end(void)
 {
-    if (Camera_work.flag_8 != 0)
+    if (CAMERA_WORK_VIEW.flag_8 != 0)
     {
-        Camera_work.angle_A   = 0x40 - (uint8)Camera_work.angle_A;
-        Camera_work.dist_24   = Camera_work.dist_0C;
-        Camera_work.height_2C = Camera_work.height_14;
-        Camera_work.pos_68    = Camera_work.pos_48;
-        Camera_work.dist_3C   = 0x200;
-        Camera_work.height_44 = 0x30;
-        Camera_work.pos_88    = Camera_work.pos_48;
-        Camera_work.vec_58.y  = 0x96;
-        Camera_work.pos_88.y  = Player_work.position.y - 0x96;
-        Camera_work.flag_8    = 0;
-        Camera_work.step_9    = -8;
-        Camera_work.rot_40    = Camera_work.rot_10;
-        Camera_work.rot_28    = Camera_work.rot_10;
+        CAMERA_WORK_VIEW.angle_A   = 0x40 - (uint8)CAMERA_WORK_VIEW.angle_A;
+        CAMERA_WORK_VIEW.dist_24   = CAMERA_WORK_VIEW.dist_0C;
+        CAMERA_WORK_VIEW.height_2C = CAMERA_WORK_VIEW.height_14;
+        CAMERA_WORK_VIEW.pos_68    = CAMERA_WORK_VIEW.pos_48;
+        CAMERA_WORK_VIEW.dist_3C   = 0x200;
+        CAMERA_WORK_VIEW.height_44 = 0x30;
+        CAMERA_WORK_VIEW.pos_88    = CAMERA_WORK_VIEW.pos_48;
+        CAMERA_WORK_VIEW.vec_58.y  = 0x96;
+        CAMERA_WORK_VIEW.pos_88.y  = Player_work.position.y - 0x96;
+        CAMERA_WORK_VIEW.flag_8    = 0;
+        CAMERA_WORK_VIEW.step_9    = -8;
+        CAMERA_WORK_VIEW.rot_40    = CAMERA_WORK_VIEW.rot_10;
+        CAMERA_WORK_VIEW.rot_28    = CAMERA_WORK_VIEW.rot_10;
     }
     else
     {
-        Camera_work.height_14 = 0x30;
-        Camera_work.dist_0C   = 0x200;
-        Camera_work.angle_A   = 0;
+        CAMERA_WORK_VIEW.height_14 = 0x30;
+        CAMERA_WORK_VIEW.dist_0C   = 0x200;
+        CAMERA_WORK_VIEW.angle_A   = 0;
     }
 }
 
 // Snaps height 0x30, distance 0x200 and the mode fields back to their defaults.
 void Camera_view_default(void)
 {
-    D_800A396C = 0x30;
-    D_800A3964 = 0x200;
-    D_800A3962 = -1;
-    D_800A3960 = 0;
-    D_800A39B4 = 0x96;
-    D_800A3959 = 0;
+    Camera_work.height_14 = 0x30;
+    Camera_work.dist_0C   = 0x200;
+    Camera_work.angle_A   = -1;
+    Camera_work.flag_8    = 0;
+    Camera_work.vec_58.y  = 0x96;
+    Camera_work.mode_1    = 0;
 }
 
 void Camera_height_set(sint32 arg)
@@ -667,10 +667,10 @@ void Camera_height_set(sint32 arg)
 
 void func_800397E8(void)
 {
-    D_800A396C = 0x30;
-    D_800A3964 = D_80097D2C = 0x200;
-    D_800A3962              = -1;
-    Player_work.value44d    = 0;
+    Camera_work.height_14 = 0x30;
+    Camera_work.dist_0C = D_80097D2C = 0x200;
+    Camera_work.angle_A  = -1;
+    Player_work.value44d = 0;
 }
 
 void Camera_reset(void)
@@ -680,27 +680,27 @@ void Camera_reset(void)
     sint32 z;
     sint32 rot;
 
-    x          = Player_work.position.x;
-    y          = Player_work.position.y;
-    z          = Player_work.position.z;
-    rot        = Player_work.rotation.y;
-    D_800A396C = 0x30;
-    D_800A3964 = D_80097D2C = 0x200;
-    D_800A3962              = -1;
-    D_800A3959              = 0;
-    Player_work.value44d    = 0;
-    D_800A39B4              = 0x96;
-    D_800A39A0.x = D_800A39C0.x = D_800A39E0.value = x;
-    D_800A39A0.y = D_800A39C4.value = D_800A39E4.value = y;
-    D_800A39A0.z = D_800A39C8.value = D_800A39E8.value = z;
-    D_800A3968                                         = rot + 0x800;
+    x                     = Player_work.position.x;
+    y                     = Player_work.position.y;
+    z                     = Player_work.position.z;
+    rot                   = Player_work.rotation.y;
+    Camera_work.height_14 = 0x30;
+    Camera_work.dist_0C = D_80097D2C = 0x200;
+    Camera_work.angle_A  = -1;
+    Camera_work.mode_1   = 0;
+    Player_work.value44d = 0;
+    Camera_work.vec_58.y = 0x96;
+    Camera_work.pos_48.x = Camera_work.pos_68.x = Camera_work.pos_88.x = x;
+    Camera_work.pos_48.y = Camera_work.pos_68.y = Camera_work.pos_88.y = y;
+    Camera_work.pos_48.z = Camera_work.pos_68.z = Camera_work.pos_88.z = z;
+    Camera_work.rot_10 = rot + 0x800;
 }
 
 void Swing_Camera(sint32 arg0)
 {
     if (arg0 > 0)
     {
-        D_800A395F = arg0;
+        Camera_work.flag_7 = arg0;
     }
 }
 
@@ -721,7 +721,7 @@ void Swing_Camera2(sint32 arg0, uint32 arg1, uint32 arg2, CAM_DELTA *pos)
             {
                 d[2] = arg1;
             }
-            D_800A395F = (arg2 - dist) * arg0 / (arg2 - arg1);
+            Camera_work.flag_7 = (arg2 - dist) * arg0 / (arg2 - arg1);
         }
     }
 }
@@ -762,17 +762,17 @@ void camera_cmd_exec(void)
             case 6:
                 break;
             case 1:
-                D_800A395D = 0;
+                Camera_work.flag_5 = 0;
                 break;
             case 3:
-                D_8009A478 = D_800A3958.save;
-                D_800A395D = 6;
+                D_8009A478         = *(CAM_SAVE *)&Camera_work;
+                Camera_work.flag_5 = 6;
                 break;
             case 4:
-                D_800A3958.save = D_8009A478;
+                *(CAM_SAVE *)&Camera_work = D_8009A478;
                 // fall through
             case 2:
-                D_800A395D = 4;
+                Camera_work.flag_5 = 4;
                 break;
         }
     }
@@ -780,67 +780,67 @@ void camera_cmd_exec(void)
 
 sint32 Camera_pitch_get(void)
 {
-    if (D_800A3960 == 0)
+    if (Camera_work.flag_8 == 0)
     {
         return 0;
     }
-    return D_800A396C;
+    return Camera_work.height_14;
 }
 
 void func_80039BA4(uint8 arg0, uint8 arg1)
 {
-    D_800A395A = arg0;
-    D_800A395B = arg1;
+    Camera_work.flag_2 = arg0;
+    Camera_work.flag_3 = arg1;
 }
 
 void camera_now_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    D_800A39A0 = *vec;
-    D_800A3964 = arg1;
-    D_800A3968 = arg2;
-    D_800A396C = arg3;
+    Camera_work.pos_48    = *vec;
+    Camera_work.dist_0C   = arg1;
+    Camera_work.rot_10    = arg2;
+    Camera_work.height_14 = arg3;
 }
 
 void func_80039C08(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    D_800A39D0 = *vec;
-    D_800A3988 = arg1;
-    D_800A398C = arg2;
-    D_800A3990 = arg3;
+    Camera_work.vec_78   = *vec;
+    Camera_work.value_30 = arg1;
+    Camera_work.value_34 = arg2;
+    Camera_work.value_38 = arg3;
 }
 
 void Camera_blend_from_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    D_800A39C0 = *vec;
-    D_800A397C = arg1;
-    D_800A3980 = arg2;
-    D_800A3984 = arg3;
+    Camera_work.pos_68    = *vec;
+    Camera_work.dist_24   = arg1;
+    Camera_work.rot_28    = arg2;
+    Camera_work.height_2C = arg3;
 }
 
 void func_80039CA0(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    D_800A39B0 = *vec;
-    D_800A3970 = arg1;
-    D_800A3974 = arg2;
-    D_800A3978 = arg3;
+    Camera_work.vec_58   = *vec;
+    Camera_work.value_18 = arg1;
+    Camera_work.value_1C = arg2;
+    Camera_work.value_20 = arg3;
 }
 
 void camera_blend_to_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
-    *(CAM_VEC *)&D_800A39E0 = *vec;
-    D_800A3994              = arg1;
-    D_800A3998              = arg2;
-    D_800A399C              = arg3;
+    Camera_work.pos_88    = *vec;
+    Camera_work.dist_3C   = arg1;
+    Camera_work.rot_40    = arg2;
+    Camera_work.height_44 = arg3;
 }
 
 void Camera_pos_shift(CAM_DELTA *delta)
 {
-    D_800A39C0.x += delta->x;
-    D_800A39C4.value += delta->y;
-    D_800A39C8.value += delta->z;
-    D_800A39E0.value += delta->x;
-    D_800A39E4.value += delta->y;
-    D_800A39E8.value += delta->z;
+    Camera_work.pos_68.x += delta->x;
+    Camera_work.pos_68.y += delta->y;
+    Camera_work.pos_68.z += delta->z;
+    Camera_work.pos_88.x += delta->x;
+    Camera_work.pos_88.y += delta->y;
+    Camera_work.pos_88.z += delta->z;
 }
 
 // Restores the scene routines saved by Camera_move_set_pause, without the camera return.
@@ -954,7 +954,7 @@ void Camera_move_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 
 sint32 Camera_moving(void)
 {
-    return D_800A3962 >= 0;
+    return Camera_work.angle_A >= 0;
 }
 
 sint32 camera_rot_limit(sint32 arg0, sint32 arg1, sint32 arg2)
@@ -968,7 +968,7 @@ sint32 camera_rot_limit(sint32 arg0, sint32 arg1, sint32 arg2)
     sint32 lim;
 
     arg0 &= 0xFFF;
-    b = D_800A3968 & 0xFFF;
+    b = Camera_work.rot_10 & 0xFFF;
     if (arg0 < b)
     {
         near  = b - arg0;
@@ -1035,7 +1035,7 @@ sint32 camera_rot_dist(sint32 arg0)
     sint32 wrap;
 
     arg0 &= 0xFFF;
-    b = D_800A3968 & 0xFFF;
+    b = Camera_work.rot_10 & 0xFFF;
     if (arg0 < b)
     {
         near = b - arg0;

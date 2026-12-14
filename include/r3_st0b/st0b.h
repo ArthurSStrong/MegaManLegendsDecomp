@@ -529,9 +529,7 @@ extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 extern sint32 D_800989FC;
-extern uint8 D_800A395E[];
 extern sint16 Sin_tbl[];
-extern sint32 D_800BC7D4[];
 extern uint8 D_801000B8[];
 extern sint32 D_80119774[];
 extern uint8 D_80119898[];

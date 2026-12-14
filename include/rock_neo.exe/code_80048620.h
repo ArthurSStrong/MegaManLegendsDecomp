@@ -2,6 +2,8 @@
 #define ROCK_NEO_CODE_80048620_H
 
 #include "player.h"
+#include "camera.h"
+#include "sce_camera.h"
 #include "room_entry.h"
 
 // Scratchpad fields used by the collision-map helpers.
@@ -93,7 +95,6 @@ void Camera_reset(void);
 void Sce_flag_off(sint32 flag);
 uint32 Obj_id_class(uint32 id);
 sint32 scr_wall_dist_calc(PL_SHORT_VECTOR *pos, PL_HEIGHT_INFO *info, sint32 dir, sint32 kind);
-extern uint8 D_800A395C;
 extern uint8 D_8008AA04[];
 extern uint16 Pl_demo_pad[];
 #define CODE486_GAME_BYTE50 (*(sint8 *)(Game_work + 0x50))
@@ -138,11 +139,10 @@ extern PL_WORK3C0 Em_work_tbl[];
 extern PL_WORK5A4 Work_5A4_tbl[];
 extern PL_WORK10C Shl_work_tbl[];
 void ride_clear_one(sint32 key, CODE486_LINK *link);
-extern uint32 D_8008A9D4[];
+extern uint32 *D_8008A9D4[];
 extern uint8 D_8008A9F4[];
 // Current room-entry handler (scene.c sees it as a pointer); a one-element array here.
-extern uint32 D_800BC7F0[1];
-extern uint32 D_8008A9E4[];
+extern uint32 *D_8008A9E4[];
 void Obj_work_flag_change(sint32 mask, sint32 flags);
 sint32 Player_control_off(PL_WORK *pl);
 

@@ -242,9 +242,9 @@ void st1a_w48_1c_variant_3_pos_set(STAGE_FX *wp)
     wp->x_1C = owner->pos_38.x;
     wp->y_1E = owner->pos_38.y;
     wp->z_20 = owner->pos_38.z;
-    cam.x    = D_800A39F0.x;
-    cam.y    = D_800A39F0.y;
-    cam.z    = D_800A39F0.z;
+    cam.x    = Camera_work.pos_98.x;
+    cam.y    = Camera_work.pos_98.y;
+    cam.z    = Camera_work.pos_98.z;
     angle    = ratan2(cam.x - wp->x_1C, cam.z - wp->z_20) & 0xFFF;
     wp->x_1C += (rsin(angle) * 60) >> 12;
     wp->y_1E -= 0xE6;

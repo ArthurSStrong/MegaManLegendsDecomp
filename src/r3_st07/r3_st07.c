@@ -86,11 +86,11 @@ void st07_event_0a_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0        = st07_event_0a_camera_0;
-            wp->tbl_A4        = st07_event_0a_script_0;
-            wp->reserved09[1] = 0x80;
-            wp->reserved09[2] = 0;
-            wp->timer_C       = 0;
+            Sce_camera_work.cmd_C0 = st07_event_0a_camera_0;
+            wp->tbl_A4             = st07_event_0a_script_0;
+            wp->reserved09[1]      = 0x80;
+            wp->reserved09[2]      = 0;
+            wp->timer_C            = 0;
             Sce_slot_open(&st07_event_0a_slots);
             for (i = 0; i < 8; i++)
             {
@@ -120,15 +120,15 @@ void st07_event_0a_step_0(STAGE_ROOM *wp)
             if (wp->reserved09[2] == 0x1E)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = st07_event_0a_camera_1;
-                wp->tbl_A4    = st07_event_0a_script_1;
-                wp->routine_4 = 1;
-                wp->routine_5 = 0;
+                Sce_camera_work.cmd_C0 = st07_event_0a_camera_1;
+                wp->tbl_A4             = st07_event_0a_script_1;
+                wp->routine_4          = 1;
+                wp->routine_5          = 0;
             }
             wp->reserved09[2]++;
             break;
     }
-    if (D_800C0C2A & 8)
+    if (Joy1.pressed & 8)
     {
         wp->reserved09[1] |= 1;
     }
@@ -168,7 +168,7 @@ void st07_event_0a_step_1(STAGE_ROOM *wp)
             }
             break;
     }
-    if (D_800C0C2A & 8)
+    if (Joy1.pressed & 8)
     {
         wp->reserved09[1] |= 1;
     }
@@ -194,7 +194,7 @@ void st07_event_0a_step_2(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            D_800A395C = 1;
+            Camera_work.mode_4 = 1;
             Camera_reset();
             STAGE_GAME_FLAGS_82 &= 0x7F;
             wp->flags_0 = 0;
@@ -679,10 +679,10 @@ void st07_event_16_step_3(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    i          = 0;
-    entry      = D_80106164;
-    D_800BC7F0 = st07_event_16_camera;
-    wp->tbl_A4 = st07_event_16_script;
+    i                      = 0;
+    entry                  = D_80106164;
+    Sce_camera_work.cmd_C0 = st07_event_16_camera;
+    wp->tbl_A4             = st07_event_16_script;
     do
     {
         Sce_slot_open(entry);
@@ -1057,10 +1057,10 @@ void st07_event_24_step_3(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    i          = 0;
-    entry      = D_80106394;
-    D_800BC7F0 = st07_event_24_camera;
-    wp->tbl_A4 = st07_event_24_script;
+    i                      = 0;
+    entry                  = D_80106394;
+    Sce_camera_work.cmd_C0 = st07_event_24_camera;
+    wp->tbl_A4             = st07_event_24_script;
     do
     {
         Sce_slot_open(entry);

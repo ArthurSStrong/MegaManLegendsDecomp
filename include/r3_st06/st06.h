@@ -394,13 +394,6 @@ void st06_event_59_script_step_2(STAGE_OBJ *wp);
 // The two objects st06_em_pair_open spawns ([1] is also reached as D_8012BECC).
 extern STAGE_OBJ *D_8012BEC8[];
 extern sint32 D_8012BECC;
-// D_800BC7F0 written as an array (the same symbol): an array store keeps its place among struct
-// stores (st06_event_0b_init). The native port's compiler assumes two declarations never overlap.
-#ifdef PORT
-#define D_800BC7F0_A (&D_800BC7F0)
-#else
-extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
-#endif
 void st06_em_pair_close(void);
 
 void st06_em2e_state_2(STAGE_OBJ *wp);
@@ -588,7 +581,6 @@ extern uint8 D_800989FC;
 extern uint8 D_800989FD;
 extern sint16 Sin_tbl[];
 extern sint16 D_800BBD38[];
-extern STAGE_CAM Sce_camera_work;
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100474[];
 extern sint32 D_801224F0[];

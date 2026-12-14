@@ -179,7 +179,7 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
         case 7:
             if (!(Moji_flag & 0x8000000))
             {
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Player_control_on(pl);
                 pl->flags_0 |= 2;

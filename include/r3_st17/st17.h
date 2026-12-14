@@ -1354,7 +1354,6 @@ extern sint32 D_80122B98;
 void Sce_script_timer_clear(void);
 extern STAGE_SCRIPT_ENTRY st17_event_34_slots_4[];
 extern sint16 D_80121978[]; // shake offsets
-extern sint32 D_800BC7D4;   // the screen shake
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_0[];
 extern uint8 st17_event_37_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_37_script_0[];

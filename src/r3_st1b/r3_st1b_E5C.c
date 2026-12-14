@@ -628,7 +628,7 @@ void st1b_event_48_run(STAGE_ROOM *wp)
             if (wp->routine_4 == 5 && Fade_busy == 0)
             {
                 Cd_subcmd(0, 1, 0);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 STAGE_PL.flags_0 |= 2;
                 Player_control_on(&Player_work);

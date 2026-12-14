@@ -123,9 +123,9 @@ void st01_event_init(STAGE_ROOM_WORK *wp)
     uint8 *entry;
 
     Sce_camera_start(0, 0, 0);
-    entry      = st01_event_slot_tbl;
-    D_800BC7F0 = st01_event_camera;
-    wp->tbl_A4 = st01_event_script;
+    entry                  = st01_event_slot_tbl;
+    Sce_camera_work.cmd_C0 = st01_event_camera;
+    wp->tbl_A4             = st01_event_script;
     Sce_slot_open(entry);
 }
 
@@ -189,7 +189,7 @@ void st01_event_run(STAGE_ROOM_WORK *wp)
                 Obj_work_flag_change(0x56, 0x80);
                 Cd_subcmd(0, 1, 0);
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 STAGE_GAME_FLAGS_82 &= 0x7F;
                 wp->flags_0 = 0;

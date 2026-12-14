@@ -265,7 +265,7 @@ void st04_em0d_02_variant_0(ST04_ACTOR *wp)
                 pos.y = -1;
                 pos.z = 0xE10;
                 Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pos, &wp->position) + 0x800,
-                                      D_800A396C);
+                                      Camera_work.height_14);
                 pl->flags_0 &= ~2;
                 wp->routine_0 = 0xA;
             }
@@ -546,7 +546,7 @@ void st04_em0f_02_variant_0(ST04_ACTOR *wp)
         case 29:
             if (!Camera_moving())
             {
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Player_control_on(pl);
                 pl->flags_0 |= 2;
@@ -1013,26 +1013,26 @@ void st04_em13_02_action_1(ST04_ACTOR *wp)
             }
             wp->turn_64 = dir >> 3;
             ctl[1].value_1E = 0;
-            D_80111D60      = D_800A395A[0];
+            D_80111D60      = Camera_work.flag_2;
             pl->flags_0 &= ~2;
-            D_80111D64      = D_800A395A[1];
-            D_800A395A[0]   = 0x10;
-            D_800A395A[1]   = 0xF0;
-            D_800A39D0.x = wp->value_180.x;
-            D_800A39D0.y = wp->value_180.y;
-            D_800A39D0.z = wp->value_180.z;
-            D_800A3988[0] = 0x100;
-            D_800A398C = Calc_degree2(&pl->position, &wp->position) + 0x800;
-            D_800A3990 = D_800A396C;
+            D_80111D64           = Camera_work.flag_3;
+            Camera_work.flag_2   = 0x10;
+            Camera_work.flag_3   = 0xF0;
+            Camera_work.vec_78.x = wp->value_180.x;
+            Camera_work.vec_78.y = wp->value_180.y;
+            Camera_work.vec_78.z = wp->value_180.z;
+            Camera_work.value_30 = 0x100;
+            Camera_work.value_34 = Calc_degree2(&pl->position, &wp->position) + 0x800;
+            Camera_work.value_38 = Camera_work.height_14;
             break;
         case 1:
-            if (D_800A395A[0] != 0)
+            if (Camera_work.flag_2 != 0)
             {
-                D_800A395A[0]--;
+                Camera_work.flag_2--;
             }
             turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
-            if (turn == 0 && D_800A395A[0] == 1)
+            if (turn == 0 && Camera_work.flag_2 == 1)
             {
                 wp->routine_2 = 2;
                 wp->anim_AC   = 8;
@@ -1052,19 +1052,19 @@ void st04_em13_02_action_1(ST04_ACTOR *wp)
             }
             break;
         case 3:
-            if (D_800A395A[0] >= 0x10)
+            if (Camera_work.flag_2 >= 0x10)
             {
                 Player_work.target_184 = NULL;
-                D_800A395A[0]          = D_80111D60;
-                D_800A395A[1]          = D_80111D64;
-                D_800A3988[0]             = D_800A3964;
+                Camera_work.flag_2     = D_80111D60;
+                Camera_work.flag_3     = D_80111D64;
+                Camera_work.value_30   = Camera_work.dist_0C;
                 Player_work.flags_bd &= 0x7F;
                 pl->flags_0 |= 2;
                 wp->ctl.flags_0 |= 0x11;
             }
             else
             {
-                D_800A395A[0]++;
+                Camera_work.flag_2++;
             }
             break;
     }

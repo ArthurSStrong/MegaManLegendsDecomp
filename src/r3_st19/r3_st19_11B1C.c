@@ -748,8 +748,8 @@ void st19_event_init(STAGE_ROOM *wp)
     STAGE_FX *fx;
     sint32 i;
 
-    D_800BC7F0 = st19_event_camera;
-    wp->tbl_A4 = st19_event_script;
+    Sce_camera_work.cmd_C0 = st19_event_camera;
+    wp->tbl_A4             = st19_event_script;
     for (i = 0; i < 9; i++)
     {
         fx = (STAGE_FX *)Open_EFFECT_WORK();

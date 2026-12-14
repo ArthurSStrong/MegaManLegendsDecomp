@@ -580,7 +580,6 @@ extern uint8 st19_event_41_slots_1[];
 void Close_WORK_5A4(void *wp);
 
 // ROCK_NEO scalar declared as an array: GCC then keeps later struct loads after the stores.
-extern sint32 D_800BC7D4[];
 extern sint16 D_80118E88[];
 STAGE_OBJ *Open_EM_WORK(void);
 
@@ -1559,9 +1558,6 @@ extern STAGE_ROOM2_FUNC st19_event_41_script_1[];
 void Sound_se_stop_all(void);
 void Sce_script_timer_clear(void);
 
-// D_800BC7F0 read as an array (the same symbol): an array store keeps its place among struct
-// stores (st19_event_41_step_0).
-extern uint8 *D_800BC7F0_A[] __asm__("D_800BC7F0");
 
 // The twin gun's block at +0x2C8 while it turns with its owner (st19_twin_gun_follow).
 typedef struct
@@ -1678,7 +1674,6 @@ extern ST19_TURRET_FUNC st19_boss_wreck_tbl[]; // by routine_1 (st19_boss_wreck_
 
 extern ST19_TURRET_FUNC st19_boss_gun_tbl[]; // by ctl.count_7D
 
-extern uint8 D_800A395F;
 
 extern uint16 st19_em63_sound_tbl[][2]; // sound scripts: (id, frames) pairs
 

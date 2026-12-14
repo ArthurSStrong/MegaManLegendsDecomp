@@ -344,8 +344,8 @@ void st12_event_init(STAGE_ROOM *wp)
     sint32 i;
 
     Sce_camera_start(0, 0, 0);
-    D_800BC7F0 = st12_event_camera;
-    wp->tbl_A4 = st12_event_script;
+    Sce_camera_work.cmd_C0 = st12_event_camera;
+    wp->tbl_A4             = st12_event_script;
     for (i = 0; i < 0xC; i++)
     {
         Sce_slot_open(&st12_event_slot_tbl[i]);

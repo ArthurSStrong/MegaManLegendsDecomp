@@ -1133,9 +1133,9 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
             wp->reserved09[1] = 0x80;
-            // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
+            // A plain (non-struct) store: retail keeps it before Sce_camera_work.cmd_C0's.
             *(uint32 *)&wp->timer_C = 0;
-            D_800BC7F0              = st17_event_34_camera_0;
+            Sce_camera_work.cmd_C0  = st17_event_34_camera_0;
             wp->tbl_A4              = st17_event_34_script_0;
             Sce_slot_open(&st17_event_34_slots_0[0]);
             Sce_slot_open(&st17_event_34_slots_0[1]);
@@ -1144,7 +1144,7 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             Map_layer_tbl[0].flags_0  = 3;
             st17_layer_pos_set(1, 1);
             Map_layer_tbl[1].value_20 = 0;
-            D_800BBAC8                = 3;
+            Map_layer_tbl[1].flags_0  = 3;
             wp->routine_5++;
             break;
         case 1:
@@ -1180,7 +1180,7 @@ void st17_event_34_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0                = st17_event_34_camera_1;
+                Sce_camera_work.cmd_C0    = st17_event_34_camera_1;
                 wp->tbl_A4                = st17_event_34_script_1;
                 Map_layer_tbl[0].value_20 = 0x8C;
                 Map_layer_tbl[1].value_20 = -0x3C;
@@ -1233,7 +1233,7 @@ void st17_event_34_step_2(STAGE_ROOM *wp)
             if (Fade_busy == 0)
             {
                 Map_layer_tbl[0].flags_0 = 0;
-                D_800BBAC8               = 0;
+                Map_layer_tbl[1].flags_0 = 0;
                 Obj_work_flag_change(0x5E, 0x80);
                 STAGE_PL.routine_0   = 3;
                 STAGE_PL.routine_1   = 1;
@@ -1252,7 +1252,7 @@ void st17_event_34_step_2(STAGE_ROOM *wp)
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
                 Draw_dist_far();
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_5++;
             }
@@ -1313,7 +1313,7 @@ void st17_event_34_script_1_step_1(STAGE_ROOM *wp)
             st17_entry_set_17a40(0, 1);
             break;
         case 1:
-            D_800BBAC8 = 0;
+            Map_layer_tbl[1].flags_0 = 0;
             st17_layer_pos_set(5, 0);
             Map_layer_tbl[0].flags_0   = 3;
             ST17_MODEL_TBL[0].value_2F = 6;
@@ -1428,7 +1428,7 @@ void st17_event_34_script_1_step_8(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            D_800BBAC8 = 0;
+            Map_layer_tbl[1].flags_0 = 0;
             st17_layer_pos_set(3, 0);
             Map_layer_tbl[0].flags_0   = 3;
             ST17_MODEL_TBL[0].value_2F = 6;
@@ -1441,13 +1441,13 @@ void st17_event_34_script_1_step_8(STAGE_ROOM *wp)
             wp->routine_6++;
             break;
         case 80:
-            wp->routine_6 = 0;
-            D_800BC7D4    = 0;
+            wp->routine_6          = 0;
+            Sce_camera_work.off_A4 = 0;
             break;
     }
     if (wp->routine_6 != 0)
     {
-        D_800BC7D4 = D_80121978[ST17_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = D_80121978[ST17_FRAME & 3] << 16;
     }
 }
 
@@ -1667,9 +1667,9 @@ void st17_event_35_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = st17_event_35_camera_0;
-            wp->tbl_A4  = st17_event_35_script_0;
-            wp->timer_C = 0;
+            Sce_camera_work.cmd_C0 = st17_event_35_camera_0;
+            wp->tbl_A4             = st17_event_35_script_0;
+            wp->timer_C            = 0;
             Sce_slot_open(&st17_event_35_slots_0[0]);
             Sce_slot_open(&st17_event_35_slots_0[1]);
             wp->reserved09[1] = 0x80;
@@ -1726,8 +1726,8 @@ void st17_event_35_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = st17_event_35_camera_1;
-                wp->tbl_A4 = st17_event_35_script_1;
+                Sce_camera_work.cmd_C0 = st17_event_35_camera_1;
+                wp->tbl_A4             = st17_event_35_script_1;
                 Fade_start(1);
                 wp->routine_5 = 1;
             }
@@ -1806,7 +1806,7 @@ void st17_event_35_step_2(STAGE_ROOM *wp)
                 STAGE_PL_BYTE(0x169) = 0;
                 STAGE_PL.flags_bd |= 0x10;
                 Draw_dist_far();
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Cd_subcmd(0, 1, 0);
                 if (wp->reserved09[1] & 2)
@@ -2187,9 +2187,9 @@ void st17_event_36_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = st17_event_36_camera_0;
-            wp->tbl_A4  = st17_event_36_script_0;
-            wp->timer_C = 0;
+            Sce_camera_work.cmd_C0 = st17_event_36_camera_0;
+            wp->tbl_A4             = st17_event_36_script_0;
+            wp->timer_C            = 0;
             Sce_slot_open(st17_event_36_slots_0);
             wp->reserved09[1] = 0x80;
             wp->routine_5++;
@@ -2250,9 +2250,9 @@ void st17_event_36_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = st17_event_36_camera_1;
-                wp->tbl_A4    = st17_event_36_script_1;
-                wp->routine_5 = 1;
+                Sce_camera_work.cmd_C0 = st17_event_36_camera_1;
+                wp->tbl_A4             = st17_event_36_script_1;
+                wp->routine_5          = 1;
                 wp->reserved09[1] &= 0x7F;
             }
             break;
@@ -2321,7 +2321,7 @@ void st17_event_36_step_2(STAGE_ROOM *wp)
                 STAGE_PL.value_448   = 0;
                 STAGE_PL.flags_bd |= 0x10;
                 Draw_dist_far();
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Cd_subcmd(0, 1, 0);
                 if (wp->reserved09[1] & 2)

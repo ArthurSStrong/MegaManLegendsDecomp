@@ -19,9 +19,9 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = st0c_event_1e_camera_0;
-            wp->tbl_A4  = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_0;
-            wp->timer_C = 0;
+            Sce_camera_work.cmd_C0 = st0c_event_1e_camera_0;
+            wp->tbl_A4             = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_0;
+            wp->timer_C            = 0;
             if (Player_control_off(pl) != 0)
             {
                 owner                   = (ST0C_VIEW *)Open_SHL_WORK();
@@ -109,7 +109,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
         case 3:
             if (!(Moji_flag & 0x8000000))
             {
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 MojiTaskExec2(0, 9);
                 wp->routine_5++;
@@ -157,10 +157,10 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
                 Pl_demo_pad = 0;
                 D_801129A0->flags_0 |= 6;
                 Sce_camera_start(0, 0, 0);
-                D_800BC7F0    = st0c_event_1e_camera_1;
-                wp->tbl_A4    = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_1;
-                wp->timer_C   = 0;
-                wp->routine_6 = 0xF0;
+                Sce_camera_work.cmd_C0 = st0c_event_1e_camera_1;
+                wp->tbl_A4             = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_1;
+                wp->timer_C            = 0;
+                wp->routine_6          = 0xF0;
                 wp->routine_5++;
             }
             break;
@@ -206,7 +206,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
             Sound_call2(0x17D, &D_801129A0->position);
             Player_control_on(&Player_work);
             Obj_work_flag_change(8, 2);
-            D_800A395C = 1;
+            Camera_work.mode_4 = 1;
             Camera_return_set2();
             wp->flags_0 = 0;
             break;
@@ -217,7 +217,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
     {
         Sound_call2(0x188, &D_801129A0->position);
         Moji_task_kill(0);
-        D_800A395C = 1;
+        Camera_work.mode_4 = 1;
         Camera_reset();
         wp->routine_4 = 2;
         wp->routine_5 = 0;
@@ -756,11 +756,11 @@ void st0c_event_init(STAGE_ROOM *wp)
     Obj_work_flag_change(0x56, 0x80);
     if (STAGE_GAME.value_50 == 0xB)
     {
-        D_800BC7F0 = st0c_event_camera_1;
+        Sce_camera_work.cmd_C0 = st0c_event_camera_1;
     }
     else
     {
-        D_800BC7F0 = st0c_event_camera_0;
+        Sce_camera_work.cmd_C0 = st0c_event_camera_0;
     }
     wp->tbl_A4 = st0c_event_script;
     for (i = 0; i < 10; i++)

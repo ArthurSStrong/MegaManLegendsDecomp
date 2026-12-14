@@ -458,19 +458,6 @@ typedef struct
     uint8 value_A; // 0A: how long it stays down (st03_bomber_leap)
 } ST03_KIND;
 
-// The camera block at 0x800BC730 (ROCK_NEO's SCENE_CAM): position and angles, 16.16.
-typedef struct
-{
-    uint8 reserved00[0x10]; // 00
-    sint32 pos_10;          // 10
-    sint32 pos_14;          // 14
-    sint32 pos_18;          // 18
-    uint8 reserved1C[0x24]; // 1C
-    sint32 rot_40;          // 40
-    sint32 rot_44;          // 44
-    sint32 rot_48;          // 48
-} ST03_CAM;
-
 // The room script work (Room_work, STAGE_ROOM_WORK) with the object its scripts drive typed.
 typedef struct
 {
@@ -706,7 +693,6 @@ extern uint8 st03_shl15_box[];
 extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (st03_smoke_columns_open)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
-extern ST03_CAM Sce_camera_work;
 extern uint8 D_8011CA88;
 extern ST03_KIND **Em_param_tbl;
 extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (st03_event_1c_step_1)

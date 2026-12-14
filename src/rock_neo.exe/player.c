@@ -105,10 +105,10 @@ void Player_move(void)
         {
             if (!(flags & 0x20))
             {
-                Player_work.pad_cur  = D_800C0C26;
-                Player_work.pad_trg  = D_800C0C2A;
-                Player_work.value120 = D_800C0C2C;
-                Player_work.value122 = D_800C0C2E;
+                Player_work.pad_cur  = Joy1.held;
+                Player_work.pad_trg  = Joy1.pressed;
+                Player_work.value120 = Joy1.released;
+                Player_work.value122 = Joy1.repeat;
             }
             else
             {

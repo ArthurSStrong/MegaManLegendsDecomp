@@ -294,7 +294,8 @@ sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp)
         st06_stcom04_cam_target_d8a4.y = wp->value_180.y - 0x20;
         st06_stcom04_cam_target_d8a4.z = wp->value_180.z;
         Camera_move_set_pause(&st06_stcom04_cam_target_d8a4, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;
@@ -379,7 +380,7 @@ void st06_em14_01_talk_check(ST06_ACTOR *wp)
         cam.y = wp->value_180.y - 0x20;
         cam.z = wp->value_180.z;
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
-                              D_800A396C);
+                              Camera_work.height_14);
         EM_Char_Set(wp, 1, 0);
         st06_em14_01_talk_angle = Calc_degree2(&wp->position, &pl->position);
         wp->routine_0           = 2;
@@ -534,7 +535,7 @@ void st06_em14_02_talk_check(ST06_ACTOR *wp)
         cam.y = wp->value_180.y - 0x20;
         cam.z = wp->value_180.z;
         Camera_move_set_pause(&cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
-                              D_800A396C);
+                              Camera_work.height_14);
         EM_Char_Set(wp, 1, 0);
         st06_em14_02_talk_angle = Calc_degree2(&wp->position, &pl->position);
         wp->routine_0           = 2;
@@ -1119,7 +1120,8 @@ sint32 st06_em14_0b_talk_start(ST06_ACTOR *wp)
         st06_em14_0b_cam_target.y = wp->value_180.y - 0x20;
         st06_em14_0b_cam_target.z = wp->value_180.z;
         Camera_move_set_pause(&st06_em14_0b_cam_target, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;

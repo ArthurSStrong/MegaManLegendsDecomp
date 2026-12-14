@@ -47,7 +47,7 @@ void main(void)
         }
         Pad_update_all();
         SCRATCH_BUFFER_INDEX ^= 1;
-        Disp_env_ptr     = (CODE800133D8_LINK *)&Joy1.disp_env[SCRATCH_BUFFER_INDEX];
+        Disp_env_ptr     = (CODE800133D8_LINK *)&Disp_env[SCRATCH_BUFFER_INDEX];
         SCRATCH_PRIM_PTR = Ot_buf[SCRATCH_BUFFER_INDEX];
         ClearOTagR(CURRENT_DISP_ENV->ot, OT_LEN);
         ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
@@ -95,7 +95,7 @@ void System_init(void)
     ChangeClearPAD(0);
     Disp_env_set();
     thread_init();
-    Disp_env_ptr         = (CODE800133D8_LINK *)D_800C0C48;
+    Disp_env_ptr         = (CODE800133D8_LINK *)Disp_env;
     D_800D9B00           = 0;
     SCRATCH_BUFFER_INDEX = 0;
     SCRATCH_VSYNC_WAIT   = 2;
@@ -112,12 +112,12 @@ void System_init(void)
 
 void Disp_env_set(void)
 {
-    SetDefDrawEnv(&Joy1.disp_env[0].draw, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT);
-    SetDefDispEnv(&Joy1.disp_env[0].disp, 0, DISPLAY_BUFFER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT);
-    SetDefDrawEnv(&Joy1.disp_env[1].draw, 0, DISPLAY_BUFFER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT);
-    SetDefDispEnv(&Joy1.disp_env[1].disp, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT);
-    Disp_env_init(&Joy1.disp_env[0]);
-    Disp_env_init(&Joy1.disp_env[1]);
+    SetDefDrawEnv(&Disp_env[0].draw, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT);
+    SetDefDispEnv(&Disp_env[0].disp, 0, DISPLAY_BUFFER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT);
+    SetDefDrawEnv(&Disp_env[1].draw, 0, DISPLAY_BUFFER_Y, DISPLAY_WIDTH, DISPLAY_HEIGHT);
+    SetDefDispEnv(&Disp_env[1].disp, 0, 0, DISPLAY_WIDTH, DISPLAY_HEIGHT);
+    Disp_env_init(&Disp_env[0]);
+    Disp_env_init(&Disp_env[1]);
 }
 
 void Disp_env_init(DISP_ENV *buf)
@@ -214,7 +214,7 @@ void Vsync_handler(void)
 
 void debug_break_toggle(void)
 {
-    if ((D_800C0C26 & 0xF00) == 0xF00 && (D_800C0D8E[0] & 0x2000))
+    if ((Joy1.held & 0xF00) == 0xF00 && (Joy2.held & 0x2000))
     {
         Debug_break ^= 1;
     }
@@ -246,23 +246,23 @@ long exception_viewer(void)
     cause = cur->reg[TCB_R_CAUSE];
     epc   = (uint32 *)cur->reg[TCB_R_EPC];
     func_8007FF80();
-    sel                       = 0;
-    bank[0]                   = 0x80000000;
-    bank[1]                   = 0x1F800000;
-    D_800C0C48[0].draw.ofs[1] = 0;
-    D_800C0C48[0].draw.clip.y = 0;
-    D_800C0C48[0].disp.disp.y = 0x100;
-    D_800C0C48[0].draw.isbg   = 1;
-    D_800C0C48[0].draw.dtd    = 0;
-    D_800C0C48[0].draw.dfe    = 1;
-    D_800C0C48[1].draw.ofs[1] = 0x100;
-    D_800C0C48[1].draw.clip.y = 0x100;
-    D_800C0C48[1].disp.disp.y = 0;
-    D_800C0C48[1].draw.isbg   = 1;
-    D_800C0C48[1].draw.dtd    = 0;
-    D_800C0C48[1].draw.dfe    = 1;
-    D_80098824                = 0;
-    page                      = 0;
+    sel                     = 0;
+    bank[0]                 = 0x80000000;
+    bank[1]                 = 0x1F800000;
+    Disp_env[0].draw.ofs[1] = 0;
+    Disp_env[0].draw.clip.y = 0;
+    Disp_env[0].disp.disp.y = 0x100;
+    Disp_env[0].draw.isbg   = 1;
+    Disp_env[0].draw.dtd    = 0;
+    Disp_env[0].draw.dfe    = 1;
+    Disp_env[1].draw.ofs[1] = 0x100;
+    Disp_env[1].draw.clip.y = 0x100;
+    Disp_env[1].disp.disp.y = 0;
+    Disp_env[1].draw.isbg   = 1;
+    Disp_env[1].draw.dtd    = 0;
+    Disp_env[1].draw.dfe    = 1;
+    D_80098824              = 0;
+    page                    = 0;
     func_80020A40();
     while (1)
     {
@@ -272,7 +272,7 @@ long exception_viewer(void)
         DrawOTag(&CURRENT_DISP_ENV->ot[OT_LEN - 1]);
         Pad_update_all();
         SCRATCH_BUFFER_INDEX ^= 1;
-        Disp_env_ptr     = (CODE800133D8_LINK *)&D_800C0C48[SCRATCH_BUFFER_INDEX];
+        Disp_env_ptr     = (CODE800133D8_LINK *)&Disp_env[SCRATCH_BUFFER_INDEX];
         SCRATCH_PRIM_PTR = Ot_buf[SCRATCH_BUFFER_INDEX];
         ClearOTagR(CURRENT_DISP_ENV->ot, OT_LEN);
         ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
@@ -357,7 +357,7 @@ void exception_addr_move(uint32 *value)
     uint16 *buttons;
     RECT rect; // Retail reserves eight bytes of unused local storage.
 
-    buttons  = D_800C0D8E;
+    buttons  = &Joy2.held;
     original = *value;
     step     = 1;
     if (*buttons & 0x8000)

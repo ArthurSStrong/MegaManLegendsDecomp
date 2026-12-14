@@ -2,8 +2,10 @@
 #define CODE_8001F828_H
 
 #include "common.h"
+#include "pad.h"
 #include "psyq/libgpu.h"
 #include "rock_neo.exe/scene.h"
+#include "rock_neo.exe/camera.h"
 
 // Scratchpad work area
 #define C8001F828_SCR_C8(i)  (*(uint32 *)(0x1F8001C8 + (i) * 4))
@@ -442,51 +444,17 @@ typedef struct
 
 #define C8001F828_PRIM_PTR (*(uint8 **)0x1F800070)
 extern uint32 Moji_flag;
-extern uint16 D_800C0D8E[];
 extern uint8 D_80089888[];
 extern uint16 D_80097C44[];
 extern sint8 D_80097C40;
 extern sint8 D_80098340, D_80098344, D_80098348, D_8009834C;
 
-// Camera vector block (code_80037fb4.h's CAM_VEC; that header can't be co-included here)
-typedef struct
-{
-    sint32 x, y, z, w;
-} C8001F828_CAM_VEC;
-
 // Camera setup; Map_draw_near_cam passes its own four arguments through unchanged
-void Camera_set(C8001F828_CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3);
-void Map_draw_near_cam(C8001F828_CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3);
+void Camera_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3);
+void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 
-// Camera block D_800A3958 (code_80037fb4.h's CAM_BLOCK and CAM_WORK, which can't be co-included
-// here): the fields this file reads. Reaching them through the block lets GCC relate their
+// Camera_work's fields (camera.h) are reached through its declaration: GCC relates their
 // addresses, so retail keeps one field address in a register and reaches the others from it.
-typedef struct
-{
-    sint16 vx;
-    sint16 vy;
-    sint16 vz;
-    sint16 pad;
-} C8001F828_CAM_ROT;
-
-typedef struct
-{
-    uint8 reserved00[0x48];
-    C8001F828_CAM_VEC pos_48; // 48
-    uint8 reserved58[0x40];
-    C8001F828_CAM_VEC pos_98; // 98
-    C8001F828_CAM_VEC vec_A8; // A8
-    C8001F828_CAM_ROT rot_B8; // B8
-    uint8 reservedC0[0x24];
-} C8001F828_CAM_WORK;
-
-typedef union
-{
-    uint32 save[0x39];
-    C8001F828_CAM_WORK work;
-} C8001F828_CAM_BLOCK;
-
-extern C8001F828_CAM_BLOCK D_800A3958;
 
 void Map_list_draw_near(uint32 *list, sint32 mode);
 

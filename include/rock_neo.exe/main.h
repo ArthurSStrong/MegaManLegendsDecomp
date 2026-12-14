@@ -2,6 +2,7 @@
 #define ROCK_MAIN_H
 
 #include "common.h"
+#include "pad.h"
 #include "display.h"
 #include "code_8001786c.h"
 #include "debug.h"
@@ -67,7 +68,6 @@ extern u_long D_8009BF88[][0x200];
 extern u_long D_8009AE48[][0x200];
 extern uint32 D_800806EC[][2];
 extern uint8 D_800C0FC0[];
-extern DISP_ENV D_800C0C48[2];
 extern sint16 Cos_tbl[];
 extern sint16 Sin_tbl[];
 extern DEBUG_TEXT D_80080730[];

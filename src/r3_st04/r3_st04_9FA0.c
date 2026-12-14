@@ -71,7 +71,7 @@ void st04_eve15_close(STAGE_OBJ50 *wp)
             }
             break;
         case 5:
-            if (D_800C0C26 != 0 || !(Moji_flag & 0x8000000) || !Sce_cd_reading())
+            if (Joy1.held != 0 || !(Moji_flag & 0x8000000) || !Sce_cd_reading())
             {
                 pl->value_448 = 0x31;
                 Moji_task_kill(0);

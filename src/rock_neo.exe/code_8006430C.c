@@ -906,8 +906,8 @@ void Card_screen_init(void)
 sint32 Card_screen_exec(sint16 arg)
 {
     D_80098912    = arg;
-    D_80098918[1] = D_800C0C2A;
-    D_80098918[0] = D_800C0C26;
+    D_80098918[1] = Joy1.pressed;
+    D_80098918[0] = Joy1.held;
     return Card_screen_tbl[D_80098914]((MEM_WORK *)&D_80098910);
 }
 

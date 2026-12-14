@@ -2,6 +2,7 @@
 #define ROCK_SUB_SCRN_H
 
 #include "common.h"
+#include "pad.h"
 #include "psyq/libgpu.h"
 
 // Byte read both signed and unsigned by different helpers.
@@ -177,7 +178,6 @@ extern SUB_BYTE Rock_buster_parts_tbl[][8];
 extern SUB_BYTE D_8008FE65[][8];
 extern SUB_BYTE D_8008FE66[][8];
 extern SUB_BYTE D_8008FE67[][8];
-extern uint16 D_800C0C2A;
 extern uint8 D_80098B2D;
 extern uint8 D_80098B31;
 extern uint8 D_80098B2E;

@@ -161,9 +161,9 @@ void st0e_event_19_step_0(STAGE_ROOM *wp)
                 Obj_work_flag_change(0x28, 0x80);
                 Sce_camera_start(0, 0, 0);
                 wp->reserved09[1] = 2;
-                // A plain (non-struct) store: retail keeps it before D_800BC7F0's.
+                // A plain (non-struct) store: retail keeps it before Sce_camera_work.cmd_C0's.
                 *(uint32 *)&wp->timer_C = 0;
-                D_800BC7F0              = st0e_event_19_camera_0;
+                Sce_camera_work.cmd_C0  = st0e_event_19_camera_0;
                 wp->tbl_A4              = st0e_event_19_script_0;
                 Sce_slot_open(&st0e_event_19_slots[0]);
                 Sce_slot_open(&st0e_event_19_slots[1]);
@@ -191,9 +191,9 @@ void st0e_event_19_step_0(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0 && Fade_busy == 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0    = st0e_event_19_camera_1;
-                wp->tbl_A4    = st0e_event_19_script_1;
-                wp->routine_5 = 0;
+                Sce_camera_work.cmd_C0 = st0e_event_19_camera_1;
+                wp->tbl_A4             = st0e_event_19_script_1;
+                wp->routine_5          = 0;
                 wp->reserved09[1] &= 3;
                 wp->routine_4++;
             }
@@ -253,7 +253,7 @@ void st0e_event_19_step_2(STAGE_ROOM *wp)
             case 1:
                 Cd_subcmd(0, 1, 0);
                 Draw_dist_far();
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 Player_control_on(&Player_work);
                 Player_work.flags_0 |= 3;

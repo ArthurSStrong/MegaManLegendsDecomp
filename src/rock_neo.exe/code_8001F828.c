@@ -629,14 +629,14 @@ void Print_draw(void)
     {
         return;
     }
-    if (D_800C0D8E[0] & 1)
+    if (Joy2.held & 1)
     {
-        if (D_800C0D8E[2] & 0x10)
+        if (Joy2.pressed & 0x10)
         {
             D_80097C40 = 0;
             D_800987DC++;
         }
-        else if (D_800C0D8E[0] & 0x10)
+        else if (Joy2.held & 0x10)
         {
             if (D_80097C40 >= 0x10)
             {
@@ -647,12 +647,12 @@ void Print_draw(void)
                 D_80097C40++;
             }
         }
-        else if (D_800C0D8E[2] & 0x40)
+        else if (Joy2.pressed & 0x40)
         {
             D_80097C40 = 0;
             D_800987DC--;
         }
-        else if (D_800C0D8E[0] & 0x40)
+        else if (Joy2.held & 0x40)
         {
             if (D_80097C40 >= 0x10)
             {
@@ -906,7 +906,7 @@ void map_tile_all_scan(void)
 
 // Visible tile window from the camera angles. The camera-pitch terms are ABS() macro
 // expansions, so each calls rcos/rsin twice as retail does. The camera angles and position are
-// fields of the camera block D_800A3958. The locals are reused across roles (cx: yaw sine,
+// fields of the camera block Camera_work. The locals are reused across roles (cx: yaw sine,
 // window centre x, pitch offset, angle a; cz: yaw cosine, window centre z; w: width, span, map
 // centre and tile). w ending as the tile argument gives it retail's preference for a2.
 void map_tile_window(void)
@@ -938,8 +938,8 @@ void map_tile_window(void)
     {
         C8001F828_S16(0x1F800076) = D_80097C78[*(uint8 *)0x1F800074];
     }
-    cx = rsin(D_800A3958.work.rot_B8.vy);
-    cz = rcos(D_800A3958.work.rot_B8.vy);
+    cx = rsin(Camera_work.rot_B8.vy);
+    cz = rcos(Camera_work.rot_B8.vy);
     if (cx == 0x1000)
     {
         cx = 0xFFF;
@@ -956,10 +956,10 @@ void map_tile_window(void)
     {
         cz = -0xFFF;
     }
-    w  = C8001F828_ABS(rcos(D_800A3958.work.rot_B8.vx)) * 2;
+    w  = C8001F828_ABS(rcos(Camera_work.rot_B8.vx)) * 2;
     cx = ((C8001F828_S16(0x1F800028) + (cx * w) / 4096) / 512) + 0x40;
     cz = ((C8001F828_S16(0x1F80002C) + (cz * w) / 4096) / 512) + 0x40;
-    w  = C8001F828_ABS(rcos(D_800A3958.work.rot_B8.vx)) / 256;
+    w  = C8001F828_ABS(rcos(Camera_work.rot_B8.vx)) / 256;
     x0 = cx - w;
     if (x0 < *(uint8 *)0x1F800040)
     {
@@ -980,8 +980,8 @@ void map_tile_window(void)
     {
         y1 = *(uint8 *)0x1F800043;
     }
-    cx                        = C8001F828_ABS(rsin(D_800A3958.work.rot_B8.vx) / 352);
-    w                         = (D_800A3958.work.pos_48.x + 0x100) / 512;
+    cx                        = C8001F828_ABS(rsin(Camera_work.rot_B8.vx) / 352);
+    w                         = (Camera_work.pos_48.x + 0x100) / 512;
     C8001F828_S16(0x1F800100) = w - cx + 0x3D;
     if (C8001F828_S16(0x1F800100) < *(uint8 *)0x1F800040)
     {
@@ -992,7 +992,7 @@ void map_tile_window(void)
     {
         C8001F828_S16(0x1F800104) = *(uint8 *)0x1F800042;
     }
-    w                         = (D_800A3958.work.pos_48.z + 0x100) / 512;
+    w                         = (Camera_work.pos_48.z + 0x100) / 512;
     C8001F828_S16(0x1F800102) = w - cx + 0x3D;
     if (C8001F828_S16(0x1F800102) < *(uint8 *)0x1F800041)
     {
@@ -1003,7 +1003,7 @@ void map_tile_window(void)
     {
         C8001F828_S16(0x1F800106) = *(uint8 *)0x1F800043;
     }
-    yaw = D_800A3958.work.rot_B8.vy;
+    yaw = Camera_work.rot_B8.vy;
     cx  = yaw - 0x100;
     cx &= 0xFFF;
     b = (yaw + 0x100) & 0xFFF;
@@ -1011,7 +1011,7 @@ void map_tile_window(void)
     d = rsin(b) + 1;
     e = rcos(cx) + 1;
     f = rcos(b) + 1;
-    if (!((D_800A3958.work.rot_B8.vy - 0x200) & 0x400))
+    if (!((Camera_work.rot_B8.vy - 0x200) & 0x400))
     {
         C8001F828_S16(0x1F800108) = (e << 12) / -c;
         C8001F828_S16(0x1F80010A) = (f << 12) / -d;
@@ -1063,7 +1063,7 @@ void map_tile_scan2(sint32 x0, sint32 x1, sint32 y0, sint32 y1)
     sint32 row;
     sint32 tile;
 
-    if ((D_800A3958.work.rot_B8.vy - 0x200) & 0x800)
+    if ((Camera_work.rot_B8.vy - 0x200) & 0x800)
     {
         d0 = C8001F828_S16(0x1F800108);
         d1 = C8001F828_S16(0x1F80010A);
@@ -1145,7 +1145,7 @@ void map_tile_scan(sint32 x0, sint32 x1, sint32 y0, sint32 y1)
     sint32 hy;
     sint32 tile;
 
-    if ((D_800A3958.work.rot_B8.vy - 0x200) & 0x800)
+    if ((Camera_work.rot_B8.vy - 0x200) & 0x800)
     {
         d0 = C8001F828_S16(0x1F800108);
         cx = C8001F828_S16(0x1F80002C);
@@ -2071,7 +2071,7 @@ void Map_layer_set(uint16 **tbl)
     }
 }
 
-// Camera-relative tile layers. The camera words are fields of the camera block D_800A3958
+// Camera-relative tile layers. The camera words are fields of the camera block Camera_work
 // (pos_98, vec_A8, rot_B8, pos_48.y): through the block GCC keeps &pos_98.x in a saved register
 // and reaches rot_B8.vy (+0x22) and the others from it, as retail does with s5. The y offset's
 // sign test is a conditional whose two arms each subtract pos_48.y (jump2 merges the tails).
@@ -2116,11 +2116,11 @@ void Map_layer_draw(void)
         return;
     }
     D_800D9BD8 = VSync(1);
-    x          = D_800A3958.work.pos_98.x;
-    t          = D_800A3958.work.vec_A8.x;
+    x          = Camera_work.pos_98.x;
+    t          = Camera_work.vec_A8.x;
     dx         = x - t;
-    y          = D_800A3958.work.pos_98.z;
-    h          = D_800A3958.work.vec_A8.z;
+    y          = Camera_work.pos_98.z;
+    h          = Camera_work.vec_A8.z;
     dz         = y - h;
     p          = *(uint32 **)0x1F800070;
     start      = p;
@@ -2131,7 +2131,7 @@ void Map_layer_draw(void)
         dist = (d2 / dist + dist) >> 1;
     }
     D_80098970++;
-    D_80098A78 -= (dist * rsin(D_800A3958.work.rot_B8.vy - ratan2(dx, dz))) / 24;
+    D_80098A78 -= (dist * rsin(Camera_work.rot_B8.vy - ratan2(dx, dz))) / 24;
     for (m = Map_layer_tbl; m < Map_layer_tbl + 11; m++)
     {
         if (m->id.b.lo & 1)
@@ -2143,15 +2143,15 @@ void Map_layer_draw(void)
             if (m->id.b.flag == 0)
             {
                 m->x_4 =
-                    (((((D_800A3958.work.rot_B8.vy + m->body.xy_1c.x + D_80098A78 / (t * t)) * 8) +
+                    (((((Camera_work.rot_B8.vy + m->body.xy_1c.x + D_80098A78 / (t * t)) * 8) +
                        ((uint32)((sint16)m->body.w20 * D_80098970) >> 8)) &
                       0x7FFF)
                      << 5) *
                     t * 2;
-                a           = D_800A3958.work.rot_B8.vx;
+                a           = Camera_work.rot_B8.vx;
                 m->body.y_8 = (m->body.xy_1c.y << 16) -
-                              (((a < 0x800) ? a * 0xF0 / 13 - D_800A3958.work.pos_48.y
-                                            : (a - 0x1000) * 0xF0 / 13 - D_800A3958.work.pos_48.y)
+                              (((a < 0x800) ? a * 0xF0 / 13 - Camera_work.pos_48.y
+                                            : (a - 0x1000) * 0xF0 / 13 - Camera_work.pos_48.y)
                                << 11);
             }
             else
@@ -2249,7 +2249,7 @@ void map_layer_wrap(C8001F828_LAYER *lp)
 
 // Takes the camera arguments and passes them through to Camera_set unchanged: a0-a3 stay
 // live, so reload puts the GTE pointer constants in t0 as retail does.
-void Map_draw_near_cam(C8001F828_CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
+void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
 {
     C8001F828_SCRVEC *scr = C8001F828_SCRV;
     C8001F828_SVEC pos;

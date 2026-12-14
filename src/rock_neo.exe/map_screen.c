@@ -25,7 +25,7 @@ sint32 Map_screen_task(void)
     sint32 cursor;
 
     wp  = &Map_screen_work;
-    pad = D_800C0C2A;
+    pad = Joy1.pressed;
     switch (Map_screen_work.routine_0)
     {
         case 0:

@@ -117,7 +117,8 @@ sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
         st0f_stcom04_cam_target_3cd8.y = wp->value_180.y - 0x20;
         st0f_stcom04_cam_target_3cd8.z = wp->value_180.z;
         Camera_move_set_pause(&st0f_stcom04_cam_target_3cd8, 0x100,
-                              Calc_degree2(&pl->position, &wp->position) + 0x800, D_800A396C);
+                              Calc_degree2(&pl->position, &wp->position) + 0x800,
+                              Camera_work.height_14);
         return 1;
     }
     return 0;

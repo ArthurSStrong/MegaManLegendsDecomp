@@ -148,7 +148,7 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
         case 6:
             if (Message_event[0] == 0)
             {
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 wp->routine_1++;
             }

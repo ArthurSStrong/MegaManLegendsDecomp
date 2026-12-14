@@ -1058,13 +1058,13 @@ sint32 Moji_cmd_camera(MOJI_WORK *wp)
         {
             Camera_move_set_pause(vec, get_le16(wp->pos_6C + 3),
                                   Calc_degree2(&pos, &pl->position) + get_le16(wp->pos_6C + 5),
-                                  D_800A396C + get_le16(wp->pos_6C + 7));
+                                  Camera_work.height_14 + get_le16(wp->pos_6C + 7));
         }
         else
         {
             Camera_move_set(vec, get_le16(wp->pos_6C + 3),
                             Calc_degree2(&pos, &pl->position) + get_le16(wp->pos_6C + 5),
-                            D_800A396C + get_le16(wp->pos_6C + 7));
+                            Camera_work.height_14 + get_le16(wp->pos_6C + 7));
         }
         wp->flags_0 |= 0x10000;
         state[1] = get_le16(wp->pos_6C + 1);

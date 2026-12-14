@@ -95,15 +95,14 @@ typedef struct
     uint8 reserved1C[4];      // 1C
     sint16 value_20;          // 20
     sint16 value_22;          // 22
-    uint8 reserved24[0x14];   // 24
+    uint8 reserved24[0xC];    // 24
+    sint8 value_30;           // 30
+    uint8 reserved31[7];      // 31
 } STAGE_MODEL;
 
 // The room model table (ROCK_NEO's C8001F828_MODEL records) through its symbol: GCC keeps the
-// address in a register for a read-modify-write, and indexes it with the symbol first. Models 1
-// and 2's flags are also reached through their own symbols.
+// address in a register for a read-modify-write, and indexes it with the symbol first.
 extern STAGE_MODEL Map_layer_tbl[];
-extern uint8 D_800BBAC8;
-extern uint8 D_800BBB00;
 
 // A room script command (ROCK_NEO's CODE68_ENTRY).
 typedef struct
@@ -199,8 +198,6 @@ extern STAGE_ROOM_WORK Room_work;
 // An array: GCC keeps its address in a register for a read-modify-write.
 extern STAGE_SUB_STATE Code800133D8_work[];
 extern uint8 Disp_env_hold;
-extern uint8 D_800A395C;
-extern uint8 *D_800BC7F0;
 void Title_task(void); // ROCK_NEO.EXE
 
 void Map_layer_set(void *tbl);
@@ -216,7 +213,6 @@ void func_80067B7C(void);
 sint32 Sce_flag_test(sint32 flag);
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
 extern uint8 *D_8008CE90;
-extern uint16 D_800C0C2A;
 void Sound_seq_stop_all(void);
 void Cd_xa_play_id(uint32 arg);
 uint32 Sce_cd_reading(void);
@@ -1736,19 +1732,52 @@ typedef struct
 
 #define STAGE_WHEEL_SP ((STAGE_WHEEL_SCRATCH *)0x1F800000)
 
-// The camera block at 0x800BC730 (ROCK_NEO's SCENE_CAM): position and angles, 16.16 (r3_st04,
-// r3_st05).
+// The scene camera Sce_camera_work at 0x800BC730 (ROCK_NEO's SCENE_CAM): position, angles
+// and their speeds (16.16), the shake offsets, and the camera script Sce_camera_script_exec walks.
 typedef struct
 {
-    uint8 reserved00[0x10]; // 00
+    uint8 reserved00[3];    // 00
+    uint8 flag_3;           // 03
+    uint8 reserved04[4];    // 04
+    uint8 mode_8;           // 08
+    uint8 index_9;          // 09
+    uint8 reserved0A[6];    // 0A
     sint32 pos_10;          // 10
     sint32 pos_14;          // 14
     sint32 pos_18;          // 18
-    uint8 reserved1C[0x24]; // 1C
+    uint8 reserved1C[4];    // 1C
+    sint32 vel_20;          // 20
+    sint32 vel_24;          // 24
+    sint32 vel_28;          // 28
+    uint8 reserved2C[0x14]; // 2C
     sint32 rot_40;          // 40
     sint32 rot_44;          // 44
     sint32 rot_48;          // 48
+    uint8 reserved4C[4];    // 4C
+    sint32 rot_vel_50;      // 50
+    sint32 rot_vel_54;      // 54
+    sint32 rot_vel_58;      // 58
+    uint8 reserved5C[0x14]; // 5C
+    sint32 pos_70;          // 70
+    sint32 pos_74;          // 74
+    sint32 pos_78;          // 78
+    uint8 reserved7C[4];    // 7C
+    sint32 vel_80;          // 80
+    sint32 vel_84;          // 84
+    sint32 vel_88;          // 88
+    uint8 reserved8C[0x14]; // 8C
+    sint32 off_A0;          // A0: the screen shake offsets
+    sint32 off_A4;          // A4
+    sint32 off_A8;          // A8
+    uint8 reservedAC[4];    // AC
+    sint32 value_B0;        // B0
+    sint32 value_B4;        // B4
+    sint32 value_B8;        // B8
+    uint8 reservedBC[4];    // BC
+    uint8 *cmd_C0;          // C0: the camera script
 } STAGE_CAM;
+
+extern STAGE_CAM Sce_camera_work;
 
 // A STAGE_REC as its handlers see it: a signed step and a timer (r3_st05 D_80130638, r3_st06).
 typedef struct

@@ -3935,9 +3935,9 @@ sint32 lockon_probe_move(TRACK_SLOT *t)
         case 0:
         default:
             range.vx = range.vy = range.vz = 9;
-            dir.vx                         = D_800A39F0.x;
-            dir.vy                         = D_800A39F4;
-            dir.vz                         = D_800A39F8;
+            dir.vx                         = Camera_work.pos_98.x;
+            dir.vy                         = Camera_work.pos_98.y;
+            dir.vz                         = Camera_work.pos_98.z;
             if (!(view_cone_check((DELTA0_WORK *)&dir, (DELTA0_WORK *)&tg->pos_14, &range.vx,
                                   Player_work.rotation.y) &
                   2))

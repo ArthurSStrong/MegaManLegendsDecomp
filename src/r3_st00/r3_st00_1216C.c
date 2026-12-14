@@ -622,7 +622,7 @@ void st00_w50_03_variant_3_1_1(ST00_FX *wp)
     if (wp->value_38.words.integer > 0)
     {
         st00_w48_04_open((STAGE_MATRIX_OBJ *)wp);
-        D_800BC744[0] += 0x100000;
+        Sce_camera_work.pos_14 += 0x100000;
         wp->routine_2++;
         return;
     }
@@ -634,7 +634,7 @@ void st00_w50_03_variant_3_1_1(ST00_FX *wp)
 
 void st00_w50_03_variant_3_1_2(STAGE_OBJ *wp)
 {
-    D_800BC744[0] -= 0x100000;
+    Sce_camera_work.pos_14 -= 0x100000;
     wp->routine_2++;
 }
 
@@ -726,7 +726,7 @@ void st00_w50_03_variant_4_1_2(ST00_MATRIX_OBJ *wp)
     {
         wp->count_D = 0;
         wp->routine_2++;
-        D_800BC744[0] += 0x100000;
+        Sce_camera_work.pos_14 += 0x100000;
     }
     wp->pos_38.z -= 0x49;
     if (!(rand() & 3))
@@ -737,7 +737,7 @@ void st00_w50_03_variant_4_1_2(ST00_MATRIX_OBJ *wp)
 
 void st00_w50_03_variant_4_1_3(STAGE_OBJ *wp)
 {
-    D_800BC744[0] -= 0x100000;
+    Sce_camera_work.pos_14 -= 0x100000;
     wp->routine_2++;
 }
 

@@ -1051,7 +1051,8 @@ void stcom01_talk_cam_start(STCOM01_WORK *wp)
     v.x = wp->position.x;
     v.y = wp->position.y - 0x30;
     v.z = wp->position.z;
-    Camera_move_set_pause(&v, 0x100, Calc_degree2(&pos, &pl->position), D_800A396C + 0x6C);
+    Camera_move_set_pause(&v, 0x100, Calc_degree2(&pos, &pl->position),
+                          Camera_work.height_14 + 0x6C);
     wp->anim_AC = stcom01_stand_anim(wp->kind_2);
     ctl->turn   = STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >> 3;
     ctl->routine++;

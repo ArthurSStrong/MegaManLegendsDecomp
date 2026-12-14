@@ -26,9 +26,9 @@ void st0a_event_14_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Sce_camera_start(0, 0, 0);
-            D_800BC7F0  = st0a_event_14_camera_0;
-            wp->tbl_A4  = st0a_event_14_script_0;
-            wp->timer_C = 0;
+            Sce_camera_work.cmd_C0 = st0a_event_14_camera_0;
+            wp->tbl_A4             = st0a_event_14_script_0;
+            wp->timer_C            = 0;
             Obj_work_flag_change(0xA, 0x80);
             tbl = st0a_event_14_slots;
             Sce_slot_open(&tbl[0]);
@@ -90,8 +90,8 @@ void st0a_event_14_step_1(STAGE_ROOM *wp)
             if (Sce_cd_reading() != 0)
             {
                 Sce_script_timer_clear();
-                D_800BC7F0 = st0a_event_14_camera_1;
-                wp->tbl_A4 = st0a_event_14_script_1;
+                Sce_camera_work.cmd_C0 = st0a_event_14_camera_1;
+                wp->tbl_A4             = st0a_event_14_script_1;
                 wp->reserved09[1] &= 0x7F;
                 wp->routine_5++;
             }
@@ -147,7 +147,7 @@ void st0a_event_14_step_2(STAGE_ROOM *wp)
             break;
         case 1:
             Player_control_on(&Player_work);
-            D_800A395C = 1;
+            Camera_work.mode_4 = 1;
             if (wp->reserved09[1] & 1)
             {
                 Camera_reset();

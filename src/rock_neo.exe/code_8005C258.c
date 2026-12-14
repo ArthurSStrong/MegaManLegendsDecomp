@@ -1056,7 +1056,7 @@ void Automap_screen_update(void)
 
     if (D_80098004 & 2)
     {
-        pad = D_800C0C26;
+        pad = Joy1.held;
         if (pad & 0x10)
         {
             Automap_scroll_y -= 2;

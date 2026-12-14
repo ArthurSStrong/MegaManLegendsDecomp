@@ -2,6 +2,7 @@
 #define ROCK_NEO_CODE_800133D8_H
 
 #include "common.h"
+#include "pad.h"
 #include "system.h"
 #include "game.h"
 #include "psyq/libgpu.h"
@@ -55,8 +56,6 @@ extern CODE800133D8_LINK *Disp_env_ptr;
 
 extern CODE800133D8_FUNC Code800133D8_main_tbl[];
 extern sint16 D_80098A70;
-extern uint16 D_800C0C26;
-extern uint16 D_800C0C2A;
 extern uint8 *D_8008CB64[];
 extern uint32 Moji_flag;
 

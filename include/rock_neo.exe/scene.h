@@ -2,6 +2,9 @@
 #define ROCK_NEO_SCENE_H
 
 #include "common.h"
+#include "pad.h"
+#include "camera.h"
+#include "sce_camera.h"
 
 // Two bytes written one at a time and read back as one halfword
 typedef union
@@ -148,20 +151,12 @@ extern uint8 Sce_flag[];
 extern SCENE_FUNC Sce_stage_init_tbl[];
 extern uint8 Sound_fade_flags;
 extern uint8 D_80098AB8;
-extern uint16 D_800C0C2A;
 extern uint32 D_800988E8;
 extern uint32 D_800ACDBC[];
 extern uint32 D_800BE438[];
 extern uint32 Room_work;
 extern uint32 D_800989FC;
 extern uint32 D_80098A00;
-extern sint32 D_800BC740;
-extern sint32 D_800BC744;
-extern sint32 D_800BC748;
-extern sint32 D_800BC770;
-extern sint32 D_800BC774;
-extern sint32 D_800BC778;
-extern uint32 D_800BC7F0;
 
 extern uint16 Sce_light_tbl[];
 void Sce_flag_on(uint32 flag);
@@ -181,26 +176,6 @@ extern uint8 Room_entry_stage;
 extern uint8 Room_entry_room;
 extern sint16 *Sce_stage_file_tbl[];
 extern SCENE_COPY Sce_stage_file_def_tbl[];
-extern uint8 D_800A395C;
-extern sint32 D_800A3964;
-extern sint32 D_800A3968;
-extern sint32 D_800A396C;
-extern sint32 D_800A39A0;
-extern sint32 D_800A39A4;
-extern sint32 D_800A39A8;
-extern sint32 D_800BC7D0;
-extern sint32 D_800BC7D4;
-extern sint32 D_800BC7D8;
-extern sint32 D_800BC750;
-extern sint32 D_800BC754;
-extern sint32 D_800BC758;
-extern sint32 D_800BC780;
-extern sint32 D_800BC784;
-extern sint32 D_800BC788;
-extern sint32 D_800BC7B0;
-extern sint32 D_800BC7B4;
-extern sint32 D_800BC7B8;
-extern uint8 D_800BC738;
 void Swing_Camera(sint32 arg);
 void Cd_seek_file(sint32 index);
 extern sint32 D_800891F0[];
@@ -212,71 +187,10 @@ SCENE_SLOT *Sce_slot_open(SCENE_CMD *cmd);
 uint32 Sce_flag_test(uint32 flag);
 void sce_stage_file_reset(sint32 arg);
 
-// 16.16 fixed-point word, also read as its integer half.
-typedef union
-{
-    sint32 w;
-    struct
-    {
-        uint16 frac;
-        sint16 i;
-    } h;
-} SCENE_FIX;
-
-// Local view of the camera block at 0x800BC730
-typedef struct
-{
-    uint8 reserved00[3];
-    uint8 flag_3;
-    uint8 reserved04[4];
-    uint8 mode_8;
-    uint8 index_9;
-    uint8 reserved0a[6];
-    sint32 pos_10;
-    sint32 pos_14;
-    sint32 pos_18;
-    uint8 reserved1c[4];
-    sint32 vel_20;
-    sint32 vel_24;
-    sint32 vel_28;
-    uint8 reserved2c[0x14];
-    SCENE_FIX rot_40;
-    SCENE_FIX rot_44;
-    SCENE_FIX rot_48;
-    uint8 reserved4c[4];
-    sint32 rot_vel_50;
-    sint32 rot_vel_54;
-    sint32 rot_vel_58;
-    uint8 reserved5c[0x14];
-    sint32 pos_70;
-    sint32 pos_74;
-    sint32 pos_78;
-    uint8 reserved7c[4];
-    sint32 vel_80;
-    sint32 vel_84;
-    sint32 vel_88;
-    uint8 reserved8c[0x14];
-    sint32 off_A0;
-    sint32 off_A4;
-    sint32 off_A8;
-    uint8 reservedac[4];
-    sint32 value_B0;
-    sint32 value_B4;
-    sint32 value_B8;
-    uint8 reservedbc[4];
-    uint32 *cmd_C0;
-} SCENE_CAM;
-
-extern SCENE_CAM Sce_camera_work;
 SCENE_SLOT *Open_EM_WORK(void);
 SCENE_SLOT *Open_WORK_5A4(void);
 SCENE_SLOT *Open_SHL_WORK(void);
 SCENE_SLOT *Open_WORK_50(void);
-extern uint8 D_800BC733;
-extern uint8 D_800BC739;
-extern sint32 D_800BC7E0;
-extern sint32 D_800BC7E4;
-extern sint32 D_800BC7E8;
 void Camera_pos_set(sint32 *pos, sint16 a, sint16 b, sint16 c);
 #ifdef __wasm32__
 void Camera_look_at2(sint32 *pos, sint32 *target);

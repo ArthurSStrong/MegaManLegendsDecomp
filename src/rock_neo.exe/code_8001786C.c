@@ -312,16 +312,16 @@ void Fade_effect_freeze(void)
         case 0:
             if (CODE800133D8_DISPLAY_INDEX != 0)
             {
-                D_800C0C66 = 0;
-                D_800C0C5E = 0;
-                D_800C0C4A = 0;
-                D_800C0C74 = 0;
-                D_800C0C73 = 0;
-                D_800C0CF6 = 0;
-                D_800C0CEE = 0;
-                D_800C0CDA = 0;
-                D_800C0D04 = 0;
-                D_800C0D03 = 0;
+                Disp_env[0].draw.ofs[1] = 0;
+                Disp_env[0].draw.clip.y = 0;
+                Disp_env[0].disp.disp.y = 0;
+                Disp_env[0].draw.isbg   = 0;
+                Disp_env[0].draw.dfe    = 0;
+                Disp_env[1].draw.ofs[1] = 0;
+                Disp_env[1].draw.clip.y = 0;
+                Disp_env[1].disp.disp.y = 0;
+                Disp_env[1].draw.isbg   = 0;
+                Disp_env[1].draw.dfe    = 0;
                 MojiTaskKill();
                 D_80098810 = 1;
                 D_80098824 = 1;
@@ -345,16 +345,16 @@ void Fade_effect_freeze2(void)
         case 0:
             if (CODE800133D8_DISPLAY_INDEX != 0)
             {
-                D_800C0C66 = 0;
-                D_800C0C5E = 0;
-                D_800C0C4A = 0;
-                D_800C0C74 = 0;
-                D_800C0C73 = 0;
-                D_800C0CF6 = 0;
-                D_800C0CEE = 0;
-                D_800C0CDA = 0;
-                D_800C0D04 = 0;
-                D_800C0D03 = 0;
+                Disp_env[0].draw.ofs[1] = 0;
+                Disp_env[0].draw.clip.y = 0;
+                Disp_env[0].disp.disp.y = 0;
+                Disp_env[0].draw.isbg   = 0;
+                Disp_env[0].draw.dfe    = 0;
+                Disp_env[1].draw.ofs[1] = 0;
+                Disp_env[1].draw.clip.y = 0;
+                Disp_env[1].disp.disp.y = 0;
+                Disp_env[1].draw.isbg   = 0;
+                Disp_env[1].draw.dfe    = 0;
                 MojiTaskKill();
                 D_80098810 = 1;
                 D_80098824 = 1;
@@ -385,21 +385,21 @@ void Fade_effect_unfreeze(void)
             }
             else if (D_80098824 == 0)
             {
-                D_800C0C66 = 0;
-                D_800C0C5E = 0;
-                D_800C0C4A = 256;
-                D_800C0C74 = 1;
-                D_800C0C72 = 0;
-                D_800C0C73 = 1;
-                D_800C0CF6 = 256;
-                D_800C0CEE = 256;
-                D_800C0CDA = 0;
-                D_800C0D04 = 1;
-                D_800C0D02 = 0;
-                D_800C0D03 = 1;
-                D_80098810 = 0;
-                D_80098824 = 0;
-                D_80098864 = 0;
+                Disp_env[0].draw.ofs[1] = 0;
+                Disp_env[0].draw.clip.y = 0;
+                Disp_env[0].disp.disp.y = 256;
+                Disp_env[0].draw.isbg   = 1;
+                Disp_env[0].draw.dtd    = 0;
+                Disp_env[0].draw.dfe    = 1;
+                Disp_env[1].draw.ofs[1] = 256;
+                Disp_env[1].draw.clip.y = 256;
+                Disp_env[1].disp.disp.y = 0;
+                Disp_env[1].draw.isbg   = 1;
+                Disp_env[1].draw.dtd    = 0;
+                Disp_env[1].draw.dfe    = 1;
+                D_80098810              = 0;
+                D_80098824              = 0;
+                D_80098864              = 0;
                 D_80098A6B++;
             }
             break;
@@ -426,20 +426,20 @@ void Fade_effect_unfreeze2(void)
             }
             else if (D_80098824 == 0)
             {
-                D_800C0C66 = 0;
-                D_800C0C5E = 0;
-                D_800C0C4A = 256;
-                D_800C0C74 = 1;
-                D_800C0C72 = 0;
-                D_800C0C73 = 1;
-                D_800C0CF6 = 256;
-                D_800C0CEE = 256;
-                D_800C0CDA = 0;
-                D_800C0D04 = 1;
-                D_800C0D02 = 0;
-                D_800C0D03 = 1;
-                D_80098810 = 0;
-                D_80098824 = 0;
+                Disp_env[0].draw.ofs[1] = 0;
+                Disp_env[0].draw.clip.y = 0;
+                Disp_env[0].disp.disp.y = 256;
+                Disp_env[0].draw.isbg   = 1;
+                Disp_env[0].draw.dtd    = 0;
+                Disp_env[0].draw.dfe    = 1;
+                Disp_env[1].draw.ofs[1] = 256;
+                Disp_env[1].draw.clip.y = 256;
+                Disp_env[1].disp.disp.y = 0;
+                Disp_env[1].draw.isbg   = 1;
+                Disp_env[1].draw.dtd    = 0;
+                Disp_env[1].draw.dfe    = 1;
+                D_80098810              = 0;
+                D_80098824              = 0;
 
                 D_80098A6B++;
             }

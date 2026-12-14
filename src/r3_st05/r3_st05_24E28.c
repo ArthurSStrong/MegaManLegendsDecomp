@@ -560,7 +560,7 @@ void st05_shl22_end_4(ST05_OBJ *wp)
 {
     if (*wp->u_B8.flag == 0)
     {
-        D_800A395C = 1;
+        Camera_work.mode_4 = 1;
         Camera_reset();
         wp->routine_3++;
     }

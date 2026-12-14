@@ -307,7 +307,7 @@ void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
             if (Fade_busy == 0)
             {
                 Map_layer_tbl[0].flags_0 &= 0xFC;
-                D_800BBAC8 |= 3;
+                Map_layer_tbl[1].flags_0 |= 3;
                 Obj_work_flag_change(0x56, 0x80);
                 Fade_start(2);
                 wp->timer_C = 0;
@@ -325,7 +325,7 @@ void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
             if (Fade_busy == 0)
             {
                 Map_layer_tbl[1].flags_0 &= 0xFC; // model 1's flags
-                D_800BBB00 |= 3;
+                Map_layer_tbl[2].flags_0 |= 3;
                 Fade_start(2);
                 wp->timer_C = 0;
                 wp->routine_5++;
@@ -340,7 +340,7 @@ void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
             }
             break;
         case 4:
-            if (wp->timer_C == 0x5DC || (D_800C0C2A & 8))
+            if (wp->timer_C == 0x5DC || (Joy1.pressed & 8))
             {
                 Fade_start(11);
                 wp->routine_5++;
@@ -421,7 +421,7 @@ void st15_event_run(STAGE_ROOM_WORK *wp)
                 wp->flags_0 = 0;
                 Player_work.flags_0 |= 1;
                 Player_control_on(&Player_work);
-                D_800A395C = 1;
+                Camera_work.mode_4 = 1;
                 Camera_reset();
                 *(uint32 *)&Code800133D8_work[0] = 0;
                 STAGE_GAME_FLAGS_82 &= 0x7F;
