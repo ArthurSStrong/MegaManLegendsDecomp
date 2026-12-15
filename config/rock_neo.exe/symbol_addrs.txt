@@ -2169,5 +2169,5 @@ D_8008F168 = 0x8008F168; // type:u32
 // D_8008D19C: CODE5C_ROOM[40]
 Automap_room_tbl = 0x8008D19C; // size:0x1E0 type:u32
 // Stack pointers asm_fastmem saves while it runs on the scratchpad (linker_syms_rock_neo.exe.ld).
-D_80098B44 = 0x80098B44; // size:0x4
+Stack_scratch_save = 0x80098B44; // size:0x4
 D_80098B68 = 0x80098B68; // size:0x4

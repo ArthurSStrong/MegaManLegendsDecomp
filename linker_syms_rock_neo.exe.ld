@@ -17,7 +17,7 @@ EXE_TEXT_SIZE = tail_ROM_END - main_ROM_START;
    `lui (0xADDR >> 16)` / `ori (0xADDR & 0xFFFF)` pair it finds a LUI_ADDR for here into
    `%hi(LUI_ADDR)` / `%lo(SYMBOL)`; %hi() of SYMBOL - 0x8000 is SYMBOL's plain high half.
    ld warns that these HI16 relocations have no matching LO16; that is intended. */
-LUI_80098B44 = D_80098B44 - 0x8000;
+LUI_80098B44 = Stack_scratch_save - 0x8000;
 LUI_80098B68 = D_80098B68 - 0x8000;
 LUI_80098868 = D_80098868 - 0x8000;
 LUI_800AD168 = D_800AD168 - 0x8000;
