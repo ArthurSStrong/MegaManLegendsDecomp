@@ -699,11 +699,11 @@ void st00_w5a4_05_02_main(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_7(STAGE_OBJ *wp);
 
-extern uint8 D_80122428;
-extern uint8 D_8012242C;
-extern uint8 D_80122430;
-extern uint8 D_80122434;
-extern uint8 D_80122438;
+extern uint8 st00_event_01_tint_on;
+extern uint8 st00_event_01_tint_r;
+extern uint8 st00_event_01_tint_g;
+extern uint8 st00_event_01_tint_b;
+extern uint8 st00_event_01_tint_abr;
 void st00_event_01_script_step_0(STAGE_ROOM *wp);
 
 void st00_event_01_script_step_12(STAGE_ROOM *wp);
@@ -800,13 +800,13 @@ extern sint32 D_8011CB10;
 extern ST00_BOX_FUNC st00_trigger_kind_tbl[];
 extern ST00_BOX *st00_trigger_room_tbl[];
 extern sint32 st00_trigger_comb_tbl[];
-extern uint32 D_8011CCE0;
+extern uint32 st00_trigger_17_wait;
 extern sint32 D_8011CD0C[];
 extern uint8 D_8011CD14[];
 extern uint8 D_8011CD20[];
-extern sint32 D_8011CD74[];
+extern sint32 st00_w48_02_color_tbl[];
 extern sint16 st00_w48_03_u_tbl[];
-extern uint8 D_8011CDCC[];
+extern uint8 st00_w48_04_frame_tbl[];
 extern uint8 D_8011CDCD[];
 extern uint8 D_8011CDCE[];
 extern uint8 D_8011CDCF[];
@@ -817,7 +817,7 @@ extern sint32 st00_jet_flame_puff_color_tbl[];
 extern uint32 st00_eve01_set_key_tbl[];
 extern STCOM02_STEP *st00_eve03_script_tbl[]; // palette fade scripts, by index_3 (st00_eve03_init)
 
-extern uint8 D_80122424;
+extern uint8 st00_event_01_shake;
 extern STAGE_FX *st00_em0a_02_jet_flame_0;
 extern STAGE_FX *st00_em0a_02_jet_flame_1;
 extern sint16 D_8012245A;
@@ -2175,7 +2175,7 @@ typedef struct
 } ST00_POOL;
 
 extern ST00_UV8 st00_w50_08_uv_tbl[16]; // the surface's texture coordinates
-extern uint16 D_801225EC[25];   // its vertices' heights
+extern uint16 st00_w50_08_heights[25];   // its vertices' heights
 
 void Model_face_uv_set(void *model, sint32 id, ST00_UV8 *uv);
 
@@ -2214,7 +2214,7 @@ typedef union
     uint32 words[4];
 } ST00_HIT_REC;
 
-extern ST00_HIT_REC D_80122620[2];
+extern ST00_HIT_REC st00_w50_08_hits[2];
 
 typedef void (*ST00_STCOM19_FUNC)(ST00_STCOM19_WORK *wp);
 

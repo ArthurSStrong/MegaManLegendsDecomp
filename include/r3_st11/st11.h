@@ -14,11 +14,11 @@ extern STAGE_SLOT_FUNC st11_w50_kind_tbl[];
 void st11_shl02_move(STAGE_OBJ *wp);
 void st11_slot_tbl_set(void);
 
-extern uint8 D_80109B8C[];
-extern uint8 D_80109B94[];
-extern uint8 D_80109B9C[];
-extern uint8 D_80109BA4[];
-extern uint8 D_80109BAC[];
+extern uint8 st11_room0_script_1_list[];
+extern uint8 st11_room0_list[];
+extern uint8 st11_room0_script_8_list[];
+extern uint8 st11_room0_script_9_list[];
+extern uint8 st11_room0_script_10_list[];
 extern uint8 st11_exit_lock_ids[];
 extern uint8 st11_shl02_box[];
 extern uint8 st11_first_script_slots_0[];

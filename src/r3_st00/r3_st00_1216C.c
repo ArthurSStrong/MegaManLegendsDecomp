@@ -1645,7 +1645,7 @@ void st00_trigger_kind_17(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 pl->flags_bd |= 0x40;
                 // fall through
             case 1:
-                if (D_8011CCE0 > 60)
+                if (st00_trigger_17_wait > 60)
                 {
                     if (st00_trigger_inside_check(wp, box))
                     {
@@ -1655,7 +1655,7 @@ void st00_trigger_kind_17(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 }
                 else
                 {
-                    D_8011CCE0++;
+                    st00_trigger_17_wait++;
                 }
                 break;
             case 2:
@@ -1882,10 +1882,10 @@ void st00_w50_08_init(ST00_POOL *wp)
         wp->pos_38.y -= 0x20;
     }
     RotMatrixY((wp->variant_3 & 0x60) << 5, &wp->matrix_18.m);
-    D_80122620[wp->variant_3 & 1].words[0] = 0;
-    D_80122620[wp->variant_3 & 1].words[1] = 0;
-    D_80122620[wp->variant_3 & 1].words[2] = 0;
-    D_80122620[wp->variant_3 & 1].words[3] = 0;
+    st00_w50_08_hits[wp->variant_3 & 1].words[0] = 0;
+    st00_w50_08_hits[wp->variant_3 & 1].words[1] = 0;
+    st00_w50_08_hits[wp->variant_3 & 1].words[2] = 0;
+    st00_w50_08_hits[wp->variant_3 & 1].words[3] = 0;
     if (wp->variant_3 >= 0x80)
     {
         if (wp->variant_3 == 0x81)
@@ -1898,7 +1898,7 @@ void st00_w50_08_init(ST00_POOL *wp)
             rec = wp->model_14->parts_70->recs_24;
             for (i = 0; i < 25; i++)
             {
-                D_801225EC[i] = rec[i].value_2;
+                st00_w50_08_heights[i] = rec[i].value_2;
             }
         }
         wp->routine_0 = 5;
@@ -1924,7 +1924,7 @@ void st00_w50_08_main(ST00_ORBIT *wp)
     STCOM_SVECTOR pos;
     uint32 damage;
 
-    damage = D_80122620[wp->variant_3 & 1].f.hit_0 & 0xFFFFFF;
+    damage = st00_w50_08_hits[wp->variant_3 & 1].f.hit_0 & 0xFFFFFF;
     if (damage != 0)
     {
         wp->color_40 = 0xFFFFFF;
@@ -1951,9 +1951,9 @@ void st00_w50_08_main(ST00_ORBIT *wp)
         wp->value_10           = 0;
     }
     if ((sint32)(wp->routine_2 - damage) < 0 ||
-        (D_80122620[wp->variant_3 & 1].f.hit_0 & 0x20000000))
+        (st00_w50_08_hits[wp->variant_3 & 1].f.hit_0 & 0x20000000))
     {
-        pos = D_80122620[wp->variant_3 & 1].f.from_8;
+        pos = st00_w50_08_hits[wp->variant_3 & 1].f.from_8;
         if (pos.pad == 0)
         {
             wp->matrix_18.f.angle_30 = -ratan2(pos.x, -pos.z);
@@ -1973,8 +1973,8 @@ void st00_w50_08_main(ST00_ORBIT *wp)
     }
     else
     {
-        wp->routine_2                         = wp->routine_2 - damage;
-        D_80122620[wp->variant_3 & 1].f.hit_0 = 0;
+        wp->routine_2                               = wp->routine_2 - damage;
+        st00_w50_08_hits[wp->variant_3 & 1].f.hit_0 = 0;
         if (damage != 0)
         {
             Sound_call2(0xA0, &wp->pos_38);
@@ -1982,8 +1982,8 @@ void st00_w50_08_main(ST00_ORBIT *wp)
     }
     pos = wp->pos_38;
     pos.y -= 0x28;
-    Set_Atari(&pos, 0x50, 0, 0x8000, wp->index_1, &D_80122620[wp->variant_3 & 1].f.hit_0, 0x4000000,
-              0x800000, 0);
+    Set_Atari(&pos, 0x50, 0, 0x8000, wp->index_1, &st00_w50_08_hits[wp->variant_3 & 1].f.hit_0,
+              0x4000000, 0x800000, 0);
     Solid_set(wp, 5, -1, 0);
 }
 
@@ -2092,7 +2092,7 @@ void st00_w50_08_state_5(ST00_POOL *wp)
         rec = wp->model_14->parts_70->recs_24;
         for (i = 0; i < 25; i++)
         {
-            rec->value_2 = D_801225EC[i] - ((rand() & 7) - 4);
+            rec->value_2 = st00_w50_08_heights[i] - ((rand() & 7) - 4);
             rec++;
         }
     }
@@ -2344,7 +2344,7 @@ void st00_w48_02_variant_1(STAGE_FX *wp)
         {
             ep->mode_14 = 0x3C880026;
         }
-        ep->color_18   = (D_8011CD74[ep->frame_E] << 7) | 0x2E000000;
+        ep->color_18   = (st00_w48_02_color_tbl[ep->frame_E] << 7) | 0x2E000000;
         ep->u_22       = 0x80;
         ep->w_24       = 1;
         ep->routine_3  = 0x20;
@@ -2369,15 +2369,15 @@ void st00_w48_02_init(STAGE_FX *wp)
         case 0:
             if (wp->routine_3 >= 9)
             {
-                wp->color_18 += D_8011CD74[wp->frame_E] << 3;
+                wp->color_18 += st00_w48_02_color_tbl[wp->frame_E] << 3;
             }
             else
             {
-                wp->color_18 -= D_8011CD74[wp->frame_E] << 4;
+                wp->color_18 -= st00_w48_02_color_tbl[wp->frame_E] << 4;
             }
             break;
         case 1:
-            wp->color_18 -= D_8011CD74[wp->frame_E] << 2;
+            wp->color_18 -= st00_w48_02_color_tbl[wp->frame_E] << 2;
             wp->x_2C.value += wp->u_28.count;
             wp->u_28.count -= 8;
             wp->w_24 = (uint32)wp->x_2C.value >> 8;
@@ -2513,7 +2513,7 @@ void st00_w48_04_init(STAGE_FX *wp)
 {
     wp->y_1E += (sint8)D_8011CDCD[wp->routine_2 * 4];
     wp->z_20 += wp->frame_E;
-    wp->u_22 = D_8011CDCC[wp->routine_2 * 4];
+    wp->u_22 = st00_w48_04_frame_tbl[wp->routine_2 * 4];
     wp->w_24 += (sint8)D_8011CDCF[wp->routine_2 * 4];
     if (--wp->routine_1 == 0)
     {
@@ -2560,11 +2560,11 @@ void st00_w48_04_particles_open(STAGE_FX *wp)
             ep->y_1E      = wp->y_1E;
             ep->mode_14   = 0x3D48002E;
             ep->color_18  = 0x2E403028;
-            ep->u_22      = D_8011CDCC[0];
+            ep->u_22      = st00_w48_04_frame_tbl[0];
             ep->v_23      = 0;
             ep->w_24      = (rand() & 7) + 0x1D;
             ep->routine_0 = 0;
-            ep->routine_1 = D_8011CDCC[2] + (rand() & 3);
+            ep->routine_1 = st00_w48_04_frame_tbl[2] + (rand() & 3);
             ep->routine_2 = 0;
         }
     }

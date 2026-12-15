@@ -446,10 +446,10 @@ extern void *st14_room_exit_tbl[];
 extern uint8 st14_room_fog_tbl[][0x28];
 extern uint8 st14_room_shade_tbl[][8];
 extern sint32 st14_room_shade_idx[];
-extern ST14_BOX D_80114FF8; // only x, z, w, h (st14_pl_in_box)
-extern uint8 D_80115064[];
-extern uint8 D_8011506C[];
-extern uint8 D_80115074[];
+extern ST14_BOX st14_room4_script_6_box; // only x, z, w, h (st14_pl_in_box)
+extern uint8 st14_room4_script_6_locks_0[];
+extern uint8 st14_room4_script_6_locks_1[];
+extern uint8 st14_room4_script_6_slot[];
 extern STAGE_SCRIPT_ENTRY st14_event_25_slots[];
 extern uint8 st14_event_25_camera_0[];
 extern uint8 st14_event_25_camera_1[];

@@ -532,7 +532,7 @@ extern sint32 D_800989FC;
 extern sint16 Sin_tbl[];
 extern uint8 D_801000B8[];
 extern sint32 st0b_room_shade_idx[];
-extern uint8 D_80119898[];
+extern uint8 st0b_room2_script_6_list[];
 extern STAGE_SCRIPT_ENTRY st0b_event_21_slots_0[];
 extern STAGE_SCRIPT_ENTRY st0b_event_21_slots_1[];
 extern uint8 st0b_event_21_camera_0[];
@@ -598,13 +598,15 @@ extern uint8 st0b_splash_scale_tbl[];
 extern sint32 st0b_wake_dist_tbl[];
 extern sint32 st0b_wake_size_tbl[];
 extern sint32 st0b_wake_height_tbl[];
-extern uint8 D_8011BE78[];
-extern uint8 D_8011BE79[];
-extern uint8 D_8011BE84[];
-extern uint8 D_8011BE8C[];
+// st0b_w48_19's six frames: u, v pairs (st0b_w48_19_uv_tbl_v is the v of the first pair), the
+// frames each lasts, and the width by age (routine_1).
+extern uint8 st0b_w48_19_uv_tbl[];
+extern uint8 st0b_w48_19_uv_tbl_v[];
+extern uint8 st0b_w48_19_time_tbl[];
+extern uint8 st0b_w48_19_w_tbl[];
 extern sint16 st0b_event_26_dist;
 extern STCOM_FIXED_VECTOR D_80120350;
-extern STAGE_OBJ *D_80120364; // the slot st0b_shl12_open spawns
+extern STAGE_OBJ *st0b_shl12_obj; // the slot st0b_shl12_open spawns
 extern STAGE_OBJ *st0b_w5a4_0c_obj;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -1497,7 +1499,7 @@ typedef struct
 
 typedef void (*ST0B_BOB_FUNC)(STAGE_PROP *wp, uint16 *bob);
 
-extern const STCOM_FIXED_VECTOR D_80100284;
+extern const STCOM_FIXED_VECTOR st0b_model_scale;
 extern ST0B_BOB_FUNC st0b_moored_boat_tbl[];
 void st0b_moored_boat_move(STAGE_PROP *wp, uint16 *bob);
 
@@ -2742,7 +2744,7 @@ typedef struct
     uint8 reserved40[8];    // 40
 } ST0B_DUST;
 
-extern STCOM_SVECTOR D_8011A2D0[];
+extern STCOM_SVECTOR st0b_event_23_dust_pos[];
 
 // Where a sign sends the player once it is read (st0b_sign_dest_tbl): a room-entry request.
 typedef struct

@@ -634,13 +634,13 @@ extern ST03_EMIT D_80115188[4];
 // D_80115148 and D_80115188 at their literal address: st03_smoke_columns_open reads the fields this
 // way, so GCC doesn't relate them to the walking pointer.
 #define ST03_EMIT_TBL ((ST03_EMIT(*)[4])0x80115148)
-extern STAGE_SCRIPT_ENTRY D_801151C8[];
+extern STAGE_SCRIPT_ENTRY st03_level_slots[];
 extern uint8 st03_room7_slots[];
-extern sint32 D_801152E0;
+extern sint32 st03_smoke_columns_on;
 extern uint8 st03_exit_lock_ids[];
 extern uint8 st03_exit_lock_tbl[][8];
-extern uint8 D_80115364[];
-extern uint8 D_80115368[];
+extern uint8 st03_level_slot_counts[];
+extern uint8 st03_level_slot_counts_room8[];
 extern uint8 st03_event_08_script_0[];
 extern uint8 st03_event_08_camera_0[];
 extern uint8 st03_event_08_script_1[];
@@ -693,11 +693,11 @@ extern uint8 st03_shl15_box[];
 extern ST03_SPARK *st03_smoke_sparks[4]; // the four spark emitters (st03_smoke_columns_open)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
-extern uint8 D_8011CA88;
+extern uint8 st03_event_1c_skip;
 extern ST03_KIND **Em_param_tbl;
 extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (st03_event_1c_step_1)
 extern sint16 Pl_demo_pressed;
-extern uint8 D_8011CA90;
+extern uint8 st03_event_1f_skip;
 extern STCOM_FIXED_VECTOR D_8011CA98;
 extern STCOM_FIXED_VECTOR D_8011CAB8;
 extern STCOM_FIXED_VECTOR D_8011CAC8;

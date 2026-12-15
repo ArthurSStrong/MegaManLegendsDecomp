@@ -27,7 +27,7 @@ extern STAGE_ROOM_FUNC st16_event_32_script[];
 extern STAGE_FUNC st16_em0a_31_pose_tbl[];
 extern STAGE_OBJ_FUNC st16_w5a4_06_31_pose_tbl[];
 extern STAGE_FUNC st16_em27_31_tbl[];
-extern sint16 D_8010E050;
+extern sint16 st16_event_31_voice;
 extern sint8 *st16_face_eyes_tbl_14a4[]; // eye scripts (st16_face_eyes_set_14a4)
 extern sint8 *st16_face_mouth_tbl_14cc[]; // mouth scripts (st16_face_mouth_set_14cc)
 extern sint8 *st16_face_eyes_tbl_1f34[];

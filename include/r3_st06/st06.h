@@ -667,9 +667,9 @@ typedef struct
     sint32 angle;
 } ST06_PL_START;
 
-extern ST06_PL_START D_801245FC[];
-extern ST06_SPAWN D_80124634[];
-extern uint8 *D_801247D8[];
+extern ST06_PL_START st06_event_59_pl_starts[];
+extern ST06_SPAWN st06_event_59_slots[];
+extern uint8 *st06_event_59_camera_tbl[];
 extern STAGE_ROOM2_FUNC st06_event_59_script[];
 extern STAGE_ROOM2_FUNC st06_event_59_script_loop[];
 extern uint8 st06_event_62_camera[];

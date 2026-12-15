@@ -5,7 +5,7 @@ void st0a_room_list_open(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80114EE0);
+        Sce_slot_open_list(st0a_room_list);
         wp->routine_4 = 0xFF;
     }
 }

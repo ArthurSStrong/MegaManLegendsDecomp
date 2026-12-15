@@ -178,3 +178,4 @@ st16_face_eyes_1f34_1 = 0x80103BDC;
 st16_face_eyes_1f84_1 = 0x80103BE8;
 st16_face_mouth_1f5c_1 = 0x80103BFC;
 st16_face_mouth_1fac_1 = 0x80103C20;
+st16_event_31_voice = 0x8010E050;

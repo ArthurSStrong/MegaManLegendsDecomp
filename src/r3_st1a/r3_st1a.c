@@ -151,7 +151,7 @@ void st1a_room2_script_0(STAGE_ROOM *wp)
             }
             else
             {
-                Sce_slot_open_list(D_8012E944);
+                Sce_slot_open_list(st1a_room2_script_0_list);
                 wp->routine_4 = 1;
             }
             break;

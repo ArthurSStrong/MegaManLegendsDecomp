@@ -441,3 +441,4 @@ st04_room_shade_tbl = 0x8010AD54;
 st04_room_shade_idx = 0x8010AD9C;
 st04_em13_02_cam_flag_2 = 0x80111D60;
 st04_em13_02_cam_flag_3 = 0x80111D64;
+st04_eve16_slot = 0x80111D2C;

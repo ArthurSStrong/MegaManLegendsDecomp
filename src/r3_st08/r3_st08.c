@@ -37,7 +37,7 @@ void st08_room_init(void)
             pl->value_44E = 0;
             if (STAGE_GAME_VALUE_52 >= 5)
             {
-                Map_obj_model_swap(Scr_cell_get(&D_80112974), 0x93300);
+                Map_obj_model_swap(Scr_cell_get(&st08_room_swap_cell), 0x93300);
             }
             break;
         case 4:
@@ -133,7 +133,7 @@ void st08_room2_script(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F78);
+            Sce_slot_open_list(st08_room2_script_list);
             wp->routine_4++;
             break;
         case 1:
@@ -170,9 +170,9 @@ void st08_room2_script(STAGE_ROOM *wp)
 
 void st08_room3_script(STAGE_ROOM *wp)
 {
-    ST08_MUSIC *p;
+    ST08_FLAG_EVENT *p;
 
-    for (p = D_8011297C; p->flag != 0xFFFF; p++)
+    for (p = st08_flag_event_tbl; p->flag != 0xFFFF; p++)
     {
         if (Sce_flag_test(p->flag))
         {
@@ -189,10 +189,10 @@ void st08_room3_script(STAGE_ROOM *wp)
 
 void st08_room4_script(STAGE_ROOM *wp)
 {
-    ST08_MUSIC *p;
+    ST08_FLAG_EVENT *p;
     STAGE_50 *obj;
 
-    for (p = D_8011297C; p->flag != 0xFFFF; p++)
+    for (p = st08_flag_event_tbl; p->flag != 0xFFFF; p++)
     {
         if (Sce_flag_test(p->flag))
         {
@@ -216,7 +216,7 @@ void st08_room_list_open_a48(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80112F90);
+        Sce_slot_open_list(st08_room_list_a48);
         wp->routine_4 = 0xFF;
     }
 }
@@ -226,7 +226,7 @@ void st08_room0_script_2(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F80);
+            Sce_slot_open_list(st08_room0_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(2);
@@ -248,7 +248,7 @@ void st08_room_list_open_b48(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80112F70);
+        Sce_slot_open_list(st08_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -258,7 +258,7 @@ void st08_room0_script_3(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F80);
+            Sce_slot_open_list(st08_room0_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(2);
@@ -280,7 +280,7 @@ void st08_room_list_open_c48(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80112F70);
+        Sce_slot_open_list(st08_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -290,7 +290,7 @@ void st08_room0_script_4(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F80);
+            Sce_slot_open_list(st08_room0_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(2);
@@ -312,7 +312,7 @@ void st08_room_list_open_d48(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80112F70);
+        Sce_slot_open_list(st08_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -322,7 +322,7 @@ void st08_room0_script_5(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F80);
+            Sce_slot_open_list(st08_room0_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(2);
@@ -344,7 +344,7 @@ void st08_room_list_open_e48(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80112F70);
+        Sce_slot_open_list(st08_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -354,7 +354,7 @@ void st08_room0_script_6(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F88);
+            Sce_slot_open_list(st08_room0_script_6_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(5);
@@ -377,7 +377,7 @@ void st08_room0_script_7(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F88);
+            Sce_slot_open_list(st08_room0_script_6_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(5);
@@ -400,7 +400,7 @@ void st08_room0_script_8(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_80112F98);
+            Sce_slot_open_list(st08_room0_script_8_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(5);
@@ -424,7 +424,7 @@ void st08_room0_script_9(STAGE_ROOM_WORK *wp)
     {
         case 0:
             st08_room_map_obj_swap();
-            Sce_slot_open_list(D_80112FA0);
+            Sce_slot_open_list(st08_room0_script_9_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(5);
@@ -448,7 +448,7 @@ void st08_room0_script_10(STAGE_ROOM_WORK *wp)
     {
         case 0:
             st08_room_map_obj_swap();
-            Sce_slot_open_list(D_80112FA8);
+            Sce_slot_open_list(st08_room0_script_10_list);
             if (Sce_flag_test(0x37))
             {
                 Sce_slot_close(5);
@@ -676,7 +676,7 @@ void st08_event_51_prize_set(STAGE_ROOM *wp)
     }
     else
     {
-        Moji_amount_set(D_80113208[ST08_GAME_WORD(0x120)].value_0);
+        Moji_amount_set(st08_event_51_prize_tbl[ST08_GAME_WORD(0x120)].value_0);
     }
 }
 
@@ -776,20 +776,21 @@ void st08_event_51_main(STAGE_ROOM *wp)
         case 7:
             if (!(Moji_flag & 0x8000000) && Sound_fade_flags == 0)
             {
-                if (Scene_work.value_A < (uint8)D_80113208[ST08_GAME_WORD(0x120)].value_4)
+                if (Scene_work.value_A <
+                    (uint8)st08_event_51_prize_tbl[ST08_GAME_WORD(0x120)].value_4)
                 {
                     Sound_call(0x1A, 1, 0);
                     MojiTaskExec2(0, 3);
-                    D_80118510    = 0xFF;
-                    wp->routine_4 = 8;
+                    st08_event_51_rank = 0xFF;
+                    wp->routine_4      = 8;
                     break;
                 }
-                D_80118510 =
+                st08_event_51_rank =
                     st08_rank_insert((ST08_RANK *)&ST08_GAME_WORD(0x114), Scene_work.value_A);
                 Sce_light_add(7);
                 if (!Sce_flag_test(0x314))
                 {
-                    if (D_80118510 == 0)
+                    if (st08_event_51_rank == 0)
                     {
                         if (ST08_GAME_WORD(0x120) == 3)
                         {
@@ -821,7 +822,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
                         Sound_call(0x1B, 1, 0);
                     }
                 }
-                else if (D_80118510 == 0)
+                else if (st08_event_51_rank == 0)
                 {
                     st08_event_51_prize_set(wp);
                     MojiTaskExec2(0, 6);
@@ -844,9 +845,9 @@ void st08_event_51_main(STAGE_ROOM *wp)
         case 8:
             if (!(Moji_flag & 0x8000000))
             {
-                if (D_80118510 < 3)
+                if (st08_event_51_rank < 3)
                 {
-                    Moji_weapon_set(D_80118510 + 9);
+                    Moji_weapon_set(st08_event_51_rank + 9);
                     MojiTaskExec2(0, 0x1C);
                 }
                 else
@@ -1063,7 +1064,7 @@ void st08_event_57_step_0(STAGE_ROOM *wp)
         ST08_PL->rot_440.x   = 0;
         ST08_PL->rot_440.z   = 0;
         ST08_PL->value_A     = 0;
-        D_80118514           = 0;
+        st08_event_57_skip   = 0;
         ST08_PL->pos_438.x   = ST08_PL->position.x;
         ST08_PL->pos_438.y   = ST08_PL->position.y;
         ST08_PL->pos_438.z   = ST08_PL->position.z;
@@ -1267,8 +1268,8 @@ void st08_event_57_step_1(STAGE_ROOM *wp)
             Camera_return_set();
         }
         Moji_task_kill(0);
-        D_80118514    = 1;
-        wp->routine_5 = 0;
+        st08_event_57_skip = 1;
+        wp->routine_5      = 0;
         wp->routine_4++;
     }
 }
@@ -1279,7 +1280,7 @@ void st08_event_57_step_2(STAGE_ROOM *wp)
     {
         case 0:
             ST08_PL->flags_bd |= 0x10;
-            if (D_80118514 != 0)
+            if (st08_event_57_skip != 0)
             {
                 ST08_PL->pos_438.x   = -0x514;
                 ST08_PL->pos_438.z   = 0x692;

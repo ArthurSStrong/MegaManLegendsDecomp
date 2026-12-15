@@ -80,7 +80,7 @@ void st0b_eve09_init(ST0B_EVENT *wp)
     pl->rotation_prev       = pl->rotation;
     pl->value_76            = 1;
     pl->value_74            = 0;
-    pl->held_C0             = D_80120364;
+    pl->held_C0             = st0b_shl12_obj;
     wp->timer_1C            = 0;
     Camera_work.flag_6      = 1;
     STAGE_GAME.value_83     = 1;
@@ -718,7 +718,7 @@ void st0b_shl12_open(STAGE_OBJ *wp)
         obj->position_prev       = obj->position;
         obj->position_fixed_prev = obj->position_fixed.v;
         obj->rotation_prev       = obj->rotation;
-        D_80120364               = obj;
+        st0b_shl12_obj           = obj;
     }
 }
 
@@ -740,7 +740,7 @@ void st0b_w5a4_0c_open(ST0B_EVENT *wp)
         obj->position_fixed.v.y = obj->position.y << 16;
         obj->position_fixed.v.z = obj->position.z << 16;
         obj->rotation.y         = 0xC00;
-        obj->u_C.b.byte_C       = D_80120364->value_1;
+        obj->u_C.b.byte_C       = st0b_shl12_obj->value_1;
         obj->u_E.b.byte_F       = 1;
         st0b_w5a4_0c_obj        = obj;
     }

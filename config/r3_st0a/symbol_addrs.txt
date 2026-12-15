@@ -463,3 +463,6 @@ st0a_event_15_gate_y = 0x8011B5FC;
 st0a_event_15_gate_step = 0x8011B600;
 st0a_event_15_fade_timer = 0x8011B604;
 st0a_w5a4_01_01_hit_ofs = 0x80116260;
+st0a_room0_script_1_list = 0x80114EB8;
+st0a_room_list = 0x80114EE0;
+st0a_room_cmds = 0x80114E04;

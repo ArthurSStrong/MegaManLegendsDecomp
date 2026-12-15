@@ -117,11 +117,11 @@ void st03_room_reset(void)
         }
     }
     *(uint32 *)&Room_work.routine_4 = 0;
-    if (D_801152E0 == 1)
+    if (st03_smoke_columns_on == 1)
     {
         st03_smoke_columns_close();
     }
-    D_801152E0 = 0;
+    st03_smoke_columns_on = 0;
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -713,7 +713,7 @@ void st03_smoke_columns_open(sint32 set)
 {
     ST03_EMIT *emit;
 
-    D_801152E0 = 1;
+    st03_smoke_columns_on = 1;
     switch (set)
     {
         case 0:
@@ -808,17 +808,17 @@ void st03_level_slots_open(void)
     }
     if (Game_work.value_51 == 8)
     {
-        count = &D_80115368[state];
+        count = &st03_level_slot_counts_room8[state];
         base  = 0xA;
     }
     else
     {
-        count = &D_80115364[state];
+        count = &st03_level_slot_counts[state];
         base  = 2;
     }
     for (i = 0; i < *count; i++)
     {
-        Sce_slot_open_keep(&D_801151C8[base + i]);
+        Sce_slot_open_keep(&st03_level_slots[base + i]);
     }
 }
 

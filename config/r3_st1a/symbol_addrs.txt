@@ -1384,3 +1384,6 @@ st1a_face_mouth_190ec_13 = 0x80132CF0;
 st1a_face_mouth_190ec_14 = 0x80132D14;
 st1a_event_44_skip = 0x801396FC;
 st1a_event_45_skip = 0x80139710;
+st1a_room2_script_0_list = 0x8012E944;
+st1a_room2_script_0_cmds = 0x8012E91C;
+st1a_event_46_slot = 0x80130610;

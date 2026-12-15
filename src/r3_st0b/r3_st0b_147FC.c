@@ -731,10 +731,10 @@ void st0b_w48_19_init(STAGE_FX *wp)
     wp->mode_14  = 0x3DC8000A;
     wp->color_18 = 0x2E808080;
     wp->flags_0 |= 2;
-    wp->u_22      = D_8011BE78[0];
-    wp->v_23      = D_8011BE79[0];
-    wp->w_24      = D_8011BE8C[0];
-    wp->routine_3 = D_8011BE84[0];
+    wp->u_22      = st0b_w48_19_uv_tbl[0];
+    wp->v_23      = st0b_w48_19_uv_tbl_v[0];
+    wp->w_24      = st0b_w48_19_w_tbl[0];
+    wp->routine_3 = st0b_w48_19_time_tbl[0];
     wp->routine_2 = 0;
     wp->routine_0++;
     wp->routine_1 = 0;
@@ -759,10 +759,10 @@ void st0b_w48_19_close(STAGE_FX *wp)
             Close_EFFECT_WORK(wp);
             return;
         }
-        wp->routine_3 = D_8011BE84[i];
-        wp->u_22      = D_8011BE78[i * 2];
-        wp->v_23      = D_8011BE79[i * 2];
-        wp->w_24      = D_8011BE8C[wp->routine_1];
-        wp->y_1E      = wp->timer_D - (D_8011BE8C[wp->routine_1] >> 1);
+        wp->routine_3 = st0b_w48_19_time_tbl[i];
+        wp->u_22      = st0b_w48_19_uv_tbl[i * 2];
+        wp->v_23      = st0b_w48_19_uv_tbl_v[i * 2];
+        wp->w_24      = st0b_w48_19_w_tbl[wp->routine_1];
+        wp->y_1E      = wp->timer_D - (st0b_w48_19_w_tbl[wp->routine_1] >> 1);
     }
 }

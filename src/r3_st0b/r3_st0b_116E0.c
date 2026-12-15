@@ -2,7 +2,7 @@
 #include "st0b.h"
 
 // The ferries' model scale, copied by several routines.
-const STCOM_FIXED_VECTOR D_80100284 = {0x200, 0x200, 0x200, 0};
+const STCOM_FIXED_VECTOR st0b_model_scale = {0x200, 0x200, 0x200, 0};
 
 void st0b_shl10_move(STAGE_OBJ *wp)
 {
@@ -69,7 +69,7 @@ void st0b_scene_boat_move(ST0B_FERRY *wp, ST0B_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
-    scale                   = D_80100284;
+    scale                   = st0b_model_scale;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
@@ -174,7 +174,7 @@ void st0b_ferry_move(ST0B_FERRY *wp, ST0B_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
 
-    scale                   = D_80100284;
+    scale                   = st0b_model_scale;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
@@ -386,7 +386,7 @@ void st0b_sign_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
 
-    scale                   = D_80100284;
+    scale                   = st0b_model_scale;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
@@ -557,7 +557,7 @@ void st0b_sign_read(ST0B_ACTOR *wp, uint16 *bob)
 void st0b_moored_boat_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
-    scale                   = D_80100284;
+    scale                   = st0b_model_scale;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;

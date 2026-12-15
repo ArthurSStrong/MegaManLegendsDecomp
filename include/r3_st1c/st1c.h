@@ -83,8 +83,8 @@ extern uint8 st1c_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 st1c_room_shade_tbl[][8];    // by st1c_room_shade_idx[room]
 extern sint32 st1c_room_shade_idx[];
 void st1c_room_reset(void);
-extern uint8 D_80103C3C[][8]; // by level (st1c_room0_script)
-extern uint8 D_80103C5C[][8]; // by level (st1c_room1_script)
+extern uint8 st1c_room0_script_list[][8]; // by level (st1c_room0_script)
+extern uint8 st1c_room1_script_list[][8]; // by level (st1c_room1_script)
 extern uint8
     st1c_exhibit_weight_tbl[]; // weights by scene flag (st1c_exhibit_level; indexed from 0x38)
 void Sce_slot_open_list(void *entry);

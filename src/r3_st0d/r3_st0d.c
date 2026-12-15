@@ -56,7 +56,7 @@ void st0d_room0_script_2(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C770);
+        Sce_slot_open_list(&st0d_room0_list_2);
         st0d_room0_state_set(0);
         wp->value_4++;
     }
@@ -66,7 +66,7 @@ void st0d_room1_script_2(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C778);
+        Sce_slot_open_list(&st0d_room1_list_2);
         if (Sce_flag_test(0x31) == 0)
         {
             Sce_flag_on(0x7E1);
@@ -83,7 +83,7 @@ void st0d_room0_script_3(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C770);
+        Sce_slot_open_list(&st0d_room0_list_2);
         st0d_room0_state_set(0);
         wp->value_4++;
     }
@@ -93,7 +93,7 @@ void st0d_room1_script_3(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C778);
+        Sce_slot_open_list(&st0d_room1_list_2);
         if (Sce_flag_test(0x31) == 0)
         {
             Sce_flag_on(0x7E1);
@@ -111,7 +111,7 @@ void st0d_room0_script_4(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_8010C780);
+            Sce_slot_open_list(st0d_room0_script_4_list);
             st0d_room0_state_set(1);
             wp->routine_4++;
             break;
@@ -130,7 +130,7 @@ void st0d_room1_script_4(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C778);
+        Sce_slot_open_list(&st0d_room1_list_2);
         if (Sce_flag_test(0x31) == 0)
         {
             Sce_flag_on(0x7E1);
@@ -158,7 +158,7 @@ void st0d_room0_script_5(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_8010C788);
+            Sce_slot_open_list(st0d_room0_script_5_list);
             st0d_room0_state_set(2);
             wp->routine_4 = 1;
             break;
@@ -176,7 +176,7 @@ void st0d_room1_script_5(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C790);
+        Sce_slot_open_list(&st0d_room1_script_5_list);
         if (Sce_flag_test(0x31) == 0)
         {
             Sce_flag_on(0x7E1);
@@ -193,7 +193,7 @@ void st0d_room0_script_6(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C798);
+        Sce_slot_open_list(&st0d_room0_list_6);
         st0d_room0_state_set(3);
         wp->value_4++;
     }
@@ -203,7 +203,7 @@ void st0d_room1_script_6(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C7A0);
+        Sce_slot_open_list(&st0d_room1_list_6);
         wp->routine_5++;
     }
 }
@@ -212,7 +212,7 @@ void st0d_room0_script_7(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C798);
+        Sce_slot_open_list(&st0d_room0_list_6);
         st0d_room0_state_set(3);
         wp->value_4++;
     }
@@ -222,7 +222,7 @@ void st0d_room1_script_7(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C7A0);
+        Sce_slot_open_list(&st0d_room1_list_6);
         wp->routine_5++;
     }
 }
@@ -231,7 +231,7 @@ void st0d_room0_script_8(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C7A8);
+        Sce_slot_open_list(&st0d_room0_script_8_list);
         st0d_room0_state_set(3);
         wp->value_4++;
     }
@@ -241,7 +241,7 @@ void st0d_room1_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C7B0);
+        Sce_slot_open_list(&st0d_room1_script_8_list);
         wp->routine_5++;
     }
 }
@@ -250,7 +250,7 @@ void st0d_room0_script_9(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C7B8);
+        Sce_slot_open_list(&st0d_room0_script_9_list);
         st0d_room0_state_set(3);
         wp->value_4++;
     }
@@ -260,7 +260,7 @@ void st0d_room1_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C7C0);
+        Sce_slot_open_list(&st0d_room1_script_9_list);
         wp->routine_5++;
     }
 }
@@ -269,7 +269,7 @@ void st0d_room0_script_10(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010C7C8);
+        Sce_slot_open_list(&st0d_room0_script_10_list);
         st0d_room0_state_set(3);
         wp->value_4++;
     }
@@ -279,7 +279,7 @@ void st0d_room1_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_5 == 0)
     {
-        Sce_slot_open_list(&D_8010C7D0);
+        Sce_slot_open_list(&st0d_room1_script_10_list);
         wp->routine_5++;
     }
 }

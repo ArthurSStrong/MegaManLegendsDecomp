@@ -953,3 +953,6 @@ st06_obj_bits = 0x801228A4;
 st06_em_pair = 0x8012BEC8;
 st06_eve08_effects = 0x8012BB20;
 st06_crab_kills = 0x8012BAA4;
+st06_event_59_pl_starts = 0x801245FC;
+st06_event_59_slots = 0x80124634;
+st06_event_59_camera_tbl = 0x801247D8;

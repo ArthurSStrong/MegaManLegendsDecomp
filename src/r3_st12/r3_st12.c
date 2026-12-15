@@ -60,7 +60,7 @@ void st12_room0_script_2(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80108798);
+        Sce_slot_open_list(st12_room0_script_2_list);
         wp->routine_4++;
     }
 }
@@ -69,7 +69,7 @@ void st12_room0_script_6(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_801087A0);
+        Sce_slot_open_list(st12_room0_list);
         wp->routine_4++;
     }
 }
@@ -79,7 +79,7 @@ void st12_room0_script_0(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            Sce_slot_open_list(D_801087A0);
+            Sce_slot_open_list(st12_room0_list);
             wp->routine_4++;
             break;
         case 1:
@@ -104,9 +104,9 @@ void st12_room0_script_8(STAGE_ROOM_WORK *wp)
     {
         for (i = 0; i < 4; i++)
         {
-            Map_obj_model_swap(Scr_cell_get(&D_801087C0[i]), D_801087E0[i]);
+            Map_obj_model_swap(Scr_cell_get(&st12_room0_swap_cells[i]), st12_room0_swap_models[i]);
         }
-        Sce_slot_open_list(D_801087A8);
+        Sce_slot_open_list(st12_room0_script_8_list);
         wp->routine_4++;
     }
 }
@@ -119,9 +119,9 @@ void st12_room0_script_9(STAGE_ROOM_WORK *wp)
     {
         for (i = 0; i < 4; i++)
         {
-            Map_obj_model_swap(Scr_cell_get(&D_801087C0[i]), D_801087E0[i]);
+            Map_obj_model_swap(Scr_cell_get(&st12_room0_swap_cells[i]), st12_room0_swap_models[i]);
         }
-        Sce_slot_open_list(D_801087B0);
+        Sce_slot_open_list(st12_room0_script_9_list);
         wp->routine_4++;
     }
 }
@@ -134,9 +134,9 @@ void st12_room0_script_10(STAGE_ROOM_WORK *wp)
     {
         for (i = 0; i < 4; i++)
         {
-            Map_obj_model_swap(Scr_cell_get(&D_801087C0[i]), D_801087E0[i]);
+            Map_obj_model_swap(Scr_cell_get(&st12_room0_swap_cells[i]), st12_room0_swap_models[i]);
         }
-        Sce_slot_open_list(D_801087B8);
+        Sce_slot_open_list(st12_room0_script_10_list);
         wp->routine_4++;
     }
 }
@@ -300,7 +300,8 @@ void st12_script_step_0b60(STAGE_ROOM *wp)
         wp->child_28->flags_0 = 0;
         for (i = 0; i < 4; i++)
         {
-            Map_obj_model_swap(Scr_map_cell_get(0, &D_80108AC0[i]), D_80108AE0[i]);
+            Map_obj_model_swap(Scr_map_cell_get(0, &st12_script_0b60_swap_cells[i]),
+                               st12_script_0b60_swap_models[i]);
         }
         st12_entry_set(0);
     }

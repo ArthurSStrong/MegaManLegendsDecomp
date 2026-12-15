@@ -208,9 +208,9 @@ void st16_event_31_run(STAGE_ROOM_WORK *wp)
             break;
         case 1:
             Sound_seq_stop_all();
-            D_8010E050     = (rand() >> 8) & 3;
-            scene->value_A = 0;
-            switch (D_8010E050)
+            st16_event_31_voice = (rand() >> 8) & 3;
+            scene->value_A      = 0;
+            switch (st16_event_31_voice)
             {
                 case 0:
                     Cd_xa_play_id(0x20010010);

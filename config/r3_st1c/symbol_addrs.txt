@@ -134,3 +134,5 @@ st1c_room0_exits = 0x801038C8;
 st1c_room1_exits = 0x80103910;
 st1c_room_shade_tbl = 0x80103998;
 st1c_room_shade_idx = 0x80103A18;
+st1c_room0_script_list = 0x80103C3C;
+st1c_room1_script_list = 0x80103C5C;

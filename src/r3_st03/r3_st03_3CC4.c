@@ -48,7 +48,7 @@ void st03_event_1c_step_0(STAGE_ROOM_WORK *wp)
         }
         Pl_demo_pressed     = 0;
         Pl_demo_pad[0]      = 0;
-        D_8011CA88          = 0;
+        st03_event_1c_skip  = 0;
         STAGE_PL_BYTE(0xBD) = (STAGE_PL_BYTE(0xBD) | 0x20) & ~0x40;
         wp->routine_5       = 0;
         wp->routine_6       = 0;
@@ -149,8 +149,8 @@ void st03_event_1c_step_1(ST03_ROOM_WORK *wp)
     if (Sce_skip_check() && wp->routine_4 == 1)
     {
         Moji_task_kill(0);
-        D_8011CA88    = 1;
-        wp->routine_5 = 0;
+        st03_event_1c_skip = 1;
+        wp->routine_5      = 0;
         wp->routine_4++;
     }
 }
@@ -160,7 +160,7 @@ void st03_event_1c_step_2(ST03_ROOM_WORK *wp)
     switch (wp->routine_5)
     {
         case 0:
-            if (D_8011CA88 != 0)
+            if (st03_event_1c_skip != 0)
             {
                 ST03_PL_PTR->pos_438.x   = 0x1884;
                 ST03_PL_PTR->pos_438.y   = -1;
@@ -216,7 +216,7 @@ void st03_event_1f_step_0(ST03_ROOM_WORK *wp)
         ST03_PL_PTR->flags_BD |= 0x10;
         ST03_PL_PTR->rot_440.x   = 0;
         ST03_PL_PTR->rot_440.z   = 0;
-        D_8011CA90               = 0;
+        st03_event_1f_skip       = 0;
         ST03_PL_PTR->pos_438.x   = ST03_PL_PTR->position.x;
         ST03_PL_PTR->pos_438.y   = ST03_PL_PTR->position.y;
         ST03_PL_PTR->pos_438.z   = ST03_PL_PTR->position.z;
@@ -301,7 +301,7 @@ void st03_event_1f_step_1(ST03_ROOM_WORK *wp)
     }
     if (Sce_skip_check() && wp->routine_4 == 1)
     {
-        D_8011CA90 = 1;
+        st03_event_1f_skip = 1;
         Moji_task_kill(0);
         wp->routine_5 = 0;
         wp->routine_4++;
@@ -316,7 +316,7 @@ void st03_event_1f_step_2(STAGE_ROOM_WORK *wp)
     switch (wp->routine_5)
     {
         case 0:
-            if (D_8011CA90 != 0)
+            if (st03_event_1f_skip != 0)
             {
                 pl->pos_438.x   = -0xB12;
                 pl->pos_438.y   = -1;

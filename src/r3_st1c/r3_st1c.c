@@ -59,7 +59,7 @@ void st1c_room0_script(STAGE_ROOM_WORK *wp)
     level = st1c_exhibit_level();
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(&D_80103C3C[level]);
+        Sce_slot_open_list(&st1c_room0_script_list[level]);
         if (STAGE_GAME_VALUE_52 < 8)
         {
             Sce_slot_close(0);
@@ -79,7 +79,7 @@ void st1c_room1_script(STAGE_ROOM_WORK *wp)
     level = st1c_exhibit_level();
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(&D_80103C5C[level]);
+        Sce_slot_open_list(&st1c_room1_script_list[level]);
         for (i = 0; i < 8; i++)
         {
             if (Sce_flag_test(i + 0x38))

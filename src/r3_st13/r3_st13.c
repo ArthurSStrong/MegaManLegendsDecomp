@@ -155,7 +155,7 @@ void st13_room_list_open(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80117294);
+        Sce_slot_open_list(st13_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -164,7 +164,7 @@ void st13_room12_script_0(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8011729C);
+        Sce_slot_open_list(&st13_room12_script_0_list);
         st13_room12_flags_clear();
         wp->value_4 = 0xFF;
     }
@@ -181,7 +181,7 @@ sint32 st13_room12_first_script(STAGE_ROOM *wp)
         else
         {
             Sce_flag_on(0x239);
-            Sce_slot_open_keep(D_8011738C);
+            Sce_slot_open_keep(st13_level_slots);
         }
     }
     Sce_flag_on(0x1FF);
@@ -252,17 +252,17 @@ void st13_level_slots_open(void)
     }
     if (Game_work.value_51 == 0xD)
     {
-        count = &D_801174FC[state];
+        count = &st13_level_slot_counts_room13[state];
         base  = 9;
     }
     else
     {
-        count = &D_801174F8[state];
+        count = &st13_level_slot_counts[state];
         base  = 1;
     }
     for (i = 0; i < *count; i++)
     {
-        Sce_slot_open_keep(&D_8011738C[base + i]);
+        Sce_slot_open_keep(&st13_level_slots[base + i]);
     }
 }
 

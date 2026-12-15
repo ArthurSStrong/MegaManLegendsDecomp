@@ -398,7 +398,7 @@ void st0c_room_list_open_f58(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010CB40);
+        Sce_slot_open_list(st0c_room_list_f58);
         wp->routine_4 = 0xFF;
     }
 }
@@ -411,7 +411,7 @@ void st0c_room_list_open_fac(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010CB40);
+        Sce_slot_open_list(st0c_room_list_f58);
         wp->routine_4 = 0xFF;
     }
 }
@@ -439,7 +439,7 @@ void st0c_room0_script_3(STAGE_ROOM *wp)
             if (Sce_flag_test(0x30))
             {
                 Map_obj_remove(0x19D);
-                Sce_exit_lock_list(st0c_exit_lock_ids, D_8010CBC0);
+                Sce_exit_lock_list(st0c_exit_lock_ids, st0c_room0_script_3_locks);
                 wp->routine_4 = 0xFF;
             }
             break;
@@ -460,7 +460,7 @@ void st0c_room0_script_4(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB48);
+        Sce_slot_open_list(&st0c_room0_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }
@@ -470,7 +470,7 @@ void st0c_room0_script_5(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB48);
+        Sce_slot_open_list(&st0c_room0_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }
@@ -480,7 +480,7 @@ void st0c_room0_script_6(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB50);
+        Sce_slot_open_list(&st0c_room0_script_6_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }
@@ -490,7 +490,7 @@ void st0c_room0_script_8(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB58);
+        Sce_slot_open_list(&st0c_room0_script_8_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }
@@ -500,7 +500,7 @@ void st0c_room0_script_9(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB60);
+        Sce_slot_open_list(&st0c_room0_script_9_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }
@@ -510,7 +510,7 @@ void st0c_room0_script_10(STAGE_OBJ *wp)
 {
     if (wp->value_4 == 0)
     {
-        Sce_slot_open_list(&D_8010CB68);
+        Sce_slot_open_list(&st0c_room0_script_10_list);
         Map_obj_remove(0x19D);
         wp->value_4 = 0xFF;
     }

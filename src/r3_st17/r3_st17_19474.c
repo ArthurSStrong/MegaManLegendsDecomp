@@ -104,7 +104,7 @@ void st17_event_36_script_1_step_8(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        Sce_slot_open(D_80122074);
+        Sce_slot_open(st17_event_36_slot_8);
     }
 }
 
@@ -112,7 +112,7 @@ void st17_event_36_script_1_step_9(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        Sce_slot_open(D_80122060);
+        Sce_slot_open(st17_event_36_slot_9);
     }
 }
 
@@ -283,9 +283,9 @@ void st17_event_37_script_1_step_1(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            st17_smoke_column_open(&D_80122A04[0], 4, 1, 0x14, -3, 0);
-            st17_smoke_column_open(&D_80122A04[1], 5, 2, 0x14, -4, 0);
-            st17_smoke_column_open(&D_80122A04[2], 0xA, 3, 0x14, -6, 0);
+            st17_smoke_column_open(&st17_event_37_smoke_pos_1[0], 4, 1, 0x14, -3, 0);
+            st17_smoke_column_open(&st17_event_37_smoke_pos_1[1], 5, 2, 0x14, -4, 0);
+            st17_smoke_column_open(&st17_event_37_smoke_pos_1[2], 0xA, 3, 0x14, -6, 0);
             break;
         case 21:
         case 31:
@@ -305,8 +305,8 @@ void st17_event_37_script_1_step_2(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            st17_smoke_column_open(&D_80122A1C[0], 0xA, 3, 0x14, -5, 0);
-            st17_smoke_column_open(&D_80122A1C[1], 5, 1, 0x14, -6, 0);
+            st17_smoke_column_open(&st17_event_37_smoke_pos_2[0], 0xA, 3, 0x14, -5, 0);
+            st17_smoke_column_open(&st17_event_37_smoke_pos_2[1], 5, 1, 0x14, -6, 0);
             break;
         case 2: // empty, but it shapes the compare chain
             break;
@@ -324,7 +324,7 @@ void st17_event_37_script_1_step_3(STAGE_ROOM *wp)
             Obj_work_flag_change(0x60, 0x80);
             break;
         case 1:
-            st17_smoke_column_open(D_80122A2C, 0xA, 3, 0x14, -5, 0);
+            st17_smoke_column_open(st17_event_37_smoke_pos_3, 0xA, 3, 0x14, -5, 0);
             break;
         case 20:
             wp->child_30->routine_0++;
@@ -348,7 +348,7 @@ void st17_event_37_script_1_step_4(STAGE_ROOM *wp)
         case 1:
             if (wp->frame_10 == 170)
             {
-                D_80122B98 |= 0x80;
+                st17_event_37_skip |= 0x80;
                 Fade_start(0xF);
                 wp->routine_6++;
             }
@@ -429,7 +429,7 @@ void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
         case 1:
             if (Fade_busy == 0)
             {
-                D_80122B98 &= ~0x80;
+                st17_event_37_skip &= ~0x80;
                 wp->routine_6++;
             }
             break;
@@ -499,7 +499,7 @@ void st17_event_37_step_0(STAGE_ROOM *wp)
         case 2:
             if (Fade_busy == 0)
             {
-                D_80122B98 = 0;
+                st17_event_37_skip = 0;
                 Cd_xa_play_id(0x20010005);
                 wp->routine_5 = 0;
                 wp->routine_6 = 0;
@@ -529,10 +529,10 @@ void st17_event_37_step_1(STAGE_ROOM *wp)
         case 1:
             if (wp->routine_8 != 0xFF)
             {
-                if (Sce_skip_check() != 0 && !(D_80122B98 & 0x80))
+                if (Sce_skip_check() != 0 && !(st17_event_37_skip & 0x80))
                 {
-                    D_80122B98    = 1;
-                    wp->routine_5 = 0;
+                    st17_event_37_skip = 1;
+                    wp->routine_5      = 0;
                     wp->routine_4++;
                 }
                 wp->tbl_A4[1](wp);

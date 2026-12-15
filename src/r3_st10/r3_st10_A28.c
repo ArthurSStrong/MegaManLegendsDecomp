@@ -13,7 +13,7 @@ void st10_room_list_open_a44(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_80110074);
+        Sce_slot_open_list(st10_room_list_a44);
         wp->routine_4 = 0xFF;
     }
 }
@@ -22,7 +22,7 @@ void st10_room_list_open_a90(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8011007C);
+        Sce_slot_open_list(st10_room_list_a90);
         wp->routine_4 = 0xFF;
     }
 }

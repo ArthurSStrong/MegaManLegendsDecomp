@@ -59,11 +59,11 @@ void st12_event_script_step_5(STAGE_ROOM *wp);
 
 void st12_event_script_step_2(STAGE_ROOM *wp);
 
-extern uint8 D_80108798[];
-extern uint8 D_801087A0[];
-extern uint8 D_801087A8[];
-extern uint8 D_801087B0[];
-extern uint8 D_801087B8[];
+extern uint8 st12_room0_script_2_list[];
+extern uint8 st12_room0_list[];
+extern uint8 st12_room0_script_8_list[];
+extern uint8 st12_room0_script_9_list[];
+extern uint8 st12_room0_script_10_list[];
 extern uint8 st12_first_script_slots[];
 
 void Sce_slot_open_list(uint8 *);
@@ -74,8 +74,8 @@ void st12_room0_script_2(STAGE_ROOM *wp);
 extern STAGE_ROOM_FUNC st12_first_script_tbl[]; // room scripts by room (scene flag 0x1FF clear)
 extern STAGE_ROOM_FUNC *st12_room_script_tbl[]; // room scripts by script set, then room
 void Sce_slot_open_keep(void *entry);
-extern STCOM_SVECTOR D_80108AC0[];
-extern uint32 D_80108AE0[];
+extern STCOM_SVECTOR st12_script_0b60_swap_cells[];
+extern uint32 st12_script_0b60_swap_models[];
 sint32 Scr_map_cell_get(sint32 a0, STCOM_SVECTOR *pos);
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 extern uint8 st12_event_camera[];
@@ -88,8 +88,8 @@ void st12_event_script_step_1(STAGE_ROOM *wp);
 void st12_script_step_0b60(STAGE_ROOM *wp);
 void st12_event_init(STAGE_ROOM *wp);
 
-extern STCOM_SVECTOR D_801087C0[];
-extern uint32 D_801087E0[];
+extern STCOM_SVECTOR st12_room0_swap_cells[];
+extern uint32 st12_room0_swap_models[];
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 void Sce_slot_close(sint32 arg);
 void st12_room0_script_8(STAGE_ROOM_WORK *wp);

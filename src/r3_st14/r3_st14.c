@@ -118,7 +118,7 @@ void st14_room4_script_6(STAGE_ROOM *wp)
             }
             else
             {
-                Sce_slot_open(D_80115074);
+                Sce_slot_open(st14_room4_script_6_slot);
                 wp->routine_4++;
             }
             break;
@@ -130,11 +130,11 @@ void st14_room4_script_6(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            if (st14_pl_in_box(&D_80114FF8))
+            if (st14_pl_in_box(&st14_room4_script_6_box))
             {
                 Sce_flag_on(0x41);
                 Sce_event_start(0x28);
-                Sce_exit_lock_list(st14_exit_lock_ids, D_80115064);
+                Sce_exit_lock_list(st14_exit_lock_ids, st14_room4_script_6_locks_0);
                 wp->routine_4++;
             }
             break;
@@ -142,7 +142,7 @@ void st14_room4_script_6(STAGE_ROOM *wp)
             if (Sce_flag_test(0x50))
             {
                 MojiTaskExec2(4, 0x10);
-                Sce_exit_lock_list(st14_exit_lock_ids, D_8011506C);
+                Sce_exit_lock_list(st14_exit_lock_ids, st14_room4_script_6_locks_1);
                 wp->routine_4 = 0xFF;
             }
             break;

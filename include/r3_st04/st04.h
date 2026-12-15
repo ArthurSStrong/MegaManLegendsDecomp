@@ -184,7 +184,7 @@ extern uint8 st04_em0d_02_box[];
 extern uint8 st04_em13_02_box[];
 // by ctl2.value_1C: three weights (st04_em13_02_pick_move)
 extern uint8 st04_em13_02_move_weight_tbl[][3];
-extern uint8 D_80111D2C[];    // scene command (Sce_slot_open)
+extern uint8 st04_eve16_slot[];    // scene command (Sce_slot_open)
 
 extern uint8 D_800987B5; // Message_event[5]
 extern sint8 D_80111CE0[];

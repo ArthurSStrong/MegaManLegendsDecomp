@@ -718,10 +718,13 @@ extern ST0E_TEST_FUNC st0e_eve13_box_test_tbl[]; // whether each box may talk (s
 extern ST0E_BOX st0e_eve13_box_tbl[];
 extern sint32 st0e_eve13_box_flag_tbl[];
 extern uint8 st0e_eve13_msg_tbl[];
-extern ST0E_UV8 D_80110CF4[][16]; // face coordinates by variant (st0e_w50_08_variant_1_0)
-extern ST0E_UV8 D_80110D74[][16]; // D_80110CF4[1]: by variant - 1 (st0e_w50_08_variant_1_1)
-extern ST0E_UV8 D_80110EF4[16];   // D_80110CF4[4]
-extern uint16 D_80110F42[][25];
+// Face coordinates by variant (st0e_w50_08_variant_1_0); st0e_w50_08_uv_tbl_1 is
+// st0e_w50_08_uv_tbl[1], read by variant - 1 (st0e_w50_08_variant_1_1), and
+// st0e_w50_08_uv_tbl_4 is st0e_w50_08_uv_tbl[4].
+extern ST0E_UV8 st0e_w50_08_uv_tbl[][16];
+extern ST0E_UV8 st0e_w50_08_uv_tbl_1[][16];
+extern ST0E_UV8 st0e_w50_08_uv_tbl_4[16];
+extern uint16 st0e_w50_08_heights[][25];
 extern void *D_8015C008[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];

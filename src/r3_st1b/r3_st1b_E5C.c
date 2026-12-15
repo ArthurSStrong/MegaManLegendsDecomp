@@ -20,7 +20,7 @@ void st1b_room6_script(STAGE_OBJ *wp)
         }
         else
         {
-            Sce_slot_open_list(&D_8010D920);
+            Sce_slot_open_list(&st1b_room6_script_list);
         }
         wp->value_4 = 0xFF;
     }
@@ -30,7 +30,7 @@ void st1b_room_list_open_ee8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D928);
+        Sce_slot_open_list(st1b_room_list_ee8);
         wp->routine_4 = 0xFF;
     }
 }
@@ -43,7 +43,7 @@ void st1b_room_list_open_f3c(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8C8);
+        Sce_slot_open_list(st1b_room_list_f3c);
         wp->routine_4 = 0xFF;
     }
 }
@@ -52,7 +52,7 @@ void st1b_room_list_open_f88(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8E8);
+        Sce_slot_open_list(st1b_room_list_f88);
         wp->routine_4 = 0xFF;
     }
 }
@@ -61,7 +61,7 @@ void st1b_room_list_open_fd4(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D908);
+        Sce_slot_open_list(st1b_room_list_fd4);
         wp->routine_4 = 0xFF;
     }
 }
@@ -70,7 +70,7 @@ void st1b_room_list_open_1020(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8D0);
+        Sce_slot_open_list(st1b_room_list_1020);
         wp->routine_4 = 0xFF;
     }
 }
@@ -79,7 +79,7 @@ void st1b_room_list_open_106c(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8F0);
+        Sce_slot_open_list(st1b_room_list_106c);
         wp->routine_4 = 0xFF;
     }
 }
@@ -88,7 +88,7 @@ void st1b_room_list_open_10b8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D910);
+        Sce_slot_open_list(st1b_room_list_10b8);
         wp->routine_4 = 0xFF;
     }
 }
@@ -105,7 +105,7 @@ void st1b_room_list_open_1120(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D928);
+        Sce_slot_open_list(st1b_room_list_ee8);
         wp->routine_4 = 0xFF;
     }
 }
@@ -114,7 +114,7 @@ void st1b_room_list_open_116c(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8D8);
+        Sce_slot_open_list(st1b_room_list_116c);
         wp->routine_4 = 0xFF;
     }
 }
@@ -123,7 +123,7 @@ void st1b_room_list_open_11b8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D8F8);
+        Sce_slot_open_list(st1b_room_list_11b8);
         wp->routine_4 = 0xFF;
     }
 }
@@ -132,7 +132,7 @@ void st1b_room_list_open_1204(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(D_8010D918);
+        Sce_slot_open_list(st1b_room_list_1204);
         wp->routine_4 = 0xFF;
     }
 }
@@ -152,7 +152,7 @@ sint32 st1b_room0_first_script(ST1B_VIEW *wp)
         {
             if ((Sce_flag_test(0x22C) != 0) && (Sce_flag_test(0x22E) == 0))
             {
-                Sce_slot_open_keep(D_8010D974);
+                Sce_slot_open_keep(st1b_level_slots);
             }
         }
         else if ((Sce_flag_test(0x22C) != 0) && (Sce_flag_test(0x22E) == 0))
@@ -278,17 +278,17 @@ void st1b_level_slots_open(void)
     }
     if (Game_work.value_51 == 8)
     {
-        count = &D_8010DB0C[state];
+        count = &st1b_level_slot_counts_room8[state];
         base  = 0xA;
     }
     else
     {
-        count = &D_8010DB08[state];
+        count = &st1b_level_slot_counts[state];
         base  = 2;
     }
     for (i = 0; i < *count; i++)
     {
-        Sce_slot_open_keep(&D_8010D974[base + i]);
+        Sce_slot_open_keep(&st1b_level_slots[base + i]);
     }
 }
 

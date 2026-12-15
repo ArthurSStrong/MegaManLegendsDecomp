@@ -554,3 +554,7 @@ stcom10_stage14_room3_areas = 0x80114470;
 stcom10_stage14_room4_areas = 0x80114488;
 st14_room_shade_tbl = 0x80114F4C;
 st14_room_shade_idx = 0x80114F7C;
+st14_room4_script_6_locks_0 = 0x80115064;
+st14_room4_script_6_locks_1 = 0x8011506C;
+st14_room4_script_6_slot = 0x80115074;
+st14_room4_script_6_box = 0x80114FF8;

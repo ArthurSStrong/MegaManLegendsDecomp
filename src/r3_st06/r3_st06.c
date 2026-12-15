@@ -3758,17 +3758,17 @@ void st06_event_59_script_step_1(ST06_OBJ *wp)
 {
     if (Fade_busy == 0)
     {
-        Sce_slot_open(&D_80124634[wp->value_6]);
-        STAGE_PL.pos_438.x   = D_801245FC[wp->value_6].x;
-        STAGE_PL.pos_438.y   = D_801245FC[wp->value_6].y;
-        STAGE_PL.pos_438.z   = D_801245FC[wp->value_6].z;
-        STAGE_PL.fixed_428.x = D_801245FC[wp->value_6].x << 16;
-        STAGE_PL.fixed_428.y = D_801245FC[wp->value_6].y << 16;
-        STAGE_PL.fixed_428.z = D_801245FC[wp->value_6].z << 16;
-        STAGE_PL.value_442   = D_801245FC[wp->value_6].angle;
+        Sce_slot_open(&st06_event_59_slots[wp->value_6]);
+        STAGE_PL.pos_438.x   = st06_event_59_pl_starts[wp->value_6].x;
+        STAGE_PL.pos_438.y   = st06_event_59_pl_starts[wp->value_6].y;
+        STAGE_PL.pos_438.z   = st06_event_59_pl_starts[wp->value_6].z;
+        STAGE_PL.fixed_428.x = st06_event_59_pl_starts[wp->value_6].x << 16;
+        STAGE_PL.fixed_428.y = st06_event_59_pl_starts[wp->value_6].y << 16;
+        STAGE_PL.fixed_428.z = st06_event_59_pl_starts[wp->value_6].z << 16;
+        STAGE_PL.value_442   = st06_event_59_pl_starts[wp->value_6].angle;
         wp->value_7          = 1;
         Sce_camera_start(0, 0, 0);
-        Sce_camera_work.cmd_C0 = D_801247D8[wp->value_6];
+        Sce_camera_work.cmd_C0 = st06_event_59_camera_tbl[wp->value_6];
         Fade_start(1);
         Sce_script_next();
     }
@@ -3836,17 +3836,17 @@ void st06_event_59_script_step_6(STAGE_ROOM *wp)
     {
         Close_EM_WORK((&wp->child_24)[wp->routine_6]);
         wp->routine_6 = st06_event_59_flag_index();
-        Sce_slot_open(&D_80124634[wp->routine_6]);
-        STAGE_PL.pos_438.x   = D_801245FC[wp->routine_6].x;
-        STAGE_PL.pos_438.y   = D_801245FC[wp->routine_6].y;
-        STAGE_PL.pos_438.z   = D_801245FC[wp->routine_6].z;
-        STAGE_PL.fixed_428.x = D_801245FC[wp->routine_6].x << 16;
-        STAGE_PL.fixed_428.y = D_801245FC[wp->routine_6].y << 16;
-        STAGE_PL.fixed_428.z = D_801245FC[wp->routine_6].z << 16;
-        STAGE_PL.value_442   = D_801245FC[wp->routine_6].angle;
+        Sce_slot_open(&st06_event_59_slots[wp->routine_6]);
+        STAGE_PL.pos_438.x   = st06_event_59_pl_starts[wp->routine_6].x;
+        STAGE_PL.pos_438.y   = st06_event_59_pl_starts[wp->routine_6].y;
+        STAGE_PL.pos_438.z   = st06_event_59_pl_starts[wp->routine_6].z;
+        STAGE_PL.fixed_428.x = st06_event_59_pl_starts[wp->routine_6].x << 16;
+        STAGE_PL.fixed_428.y = st06_event_59_pl_starts[wp->routine_6].y << 16;
+        STAGE_PL.fixed_428.z = st06_event_59_pl_starts[wp->routine_6].z << 16;
+        STAGE_PL.value_442   = st06_event_59_pl_starts[wp->routine_6].angle;
         Sce_script_timer_clear();
         Sce_camera_start(0, 0, 0);
-        Sce_camera_work.cmd_C0 = D_801247D8[wp->routine_6];
+        Sce_camera_work.cmd_C0 = st06_event_59_camera_tbl[wp->routine_6];
         Fade_start(1);
         wp->routine_4     = 3;
         wp->routine_8     = 1;

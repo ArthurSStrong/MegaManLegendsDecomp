@@ -105,7 +105,8 @@ void st0b_room2_script_6(STAGE_ROOM_WORK *wp)
         case 0:
             if (Sce_flag_test(0x27))
             {
-                Sce_slot_open_list(Sce_flag_test(0x54) ? &st0b_room_list : D_80119898);
+                Sce_slot_open_list(Sce_flag_test(0x54) ? &st0b_room_list
+                                                       : st0b_room2_script_6_list);
                 wp->routine_4 = 0xFF;
             }
             else
@@ -1007,9 +1008,9 @@ void st0b_event_23_dust(STAGE_ROOM *wp)
                 ep->value_4   = 0;
                 ep->value_C   = 0;
                 ep->value_D   = 3;
-                ep->pos_38.x  = D_8011A2D0[wp->frame_10 / 20 - 1].x + (rand() & 0x1F);
-                ep->pos_38.y  = D_8011A2D0[wp->frame_10 / 20 - 1].y + (rand() & 0x1F);
-                ep->pos_38.z  = D_8011A2D0[wp->frame_10 / 20 - 1].z - 0x1F;
+                ep->pos_38.x  = st0b_event_23_dust_pos[wp->frame_10 / 20 - 1].x + (rand() & 0x1F);
+                ep->pos_38.y  = st0b_event_23_dust_pos[wp->frame_10 / 20 - 1].y + (rand() & 0x1F);
+                ep->pos_38.z  = st0b_event_23_dust_pos[wp->frame_10 / 20 - 1].z - 0x1F;
             }
             // fall through
         case 0xA:

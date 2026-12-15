@@ -2061,7 +2061,7 @@ void st17_event_35_script_1_step_10(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
-        Sce_slot_open(D_80121AA8);
+        Sce_slot_open(st17_event_35_slot);
     }
 }
 

@@ -101,13 +101,13 @@ void st08_em13_02_init(STAGE_ACTOR *wp);
 void st08_w50_33_init(STAGE_OBJ *wp);
 
 extern uint8 st08_room_fog_tbl[][0x28]; // by room (Fog_room_set)
-extern uint8 D_80112F70[];
-extern uint8 D_80112F80[];
-extern uint8 D_80112F88[];
-extern uint8 D_80112F90[];
-extern uint8 D_80112F98[];
-extern uint8 D_80112FA0[];
-extern uint8 D_80112FA8[];
+extern uint8 st08_room_list[];
+extern uint8 st08_room0_list[];
+extern uint8 st08_room0_script_6_list[];
+extern uint8 st08_room_list_a48[];
+extern uint8 st08_room0_script_8_list[];
+extern uint8 st08_room0_script_9_list[];
+extern uint8 st08_room0_script_10_list[];
 extern uint8 st08_exit_lock_ids[];
 extern uint8 st08_room1_slots_0[];
 extern uint8 st08_room5_slots_0[];
@@ -140,7 +140,7 @@ void Sce_flag_off(sint32 flag);
 void Moji_amount_set(sint32 arg);
 extern sint32 D_80113220;
 extern uint8 D_80113224;
-extern ST08_PAIR D_80113208[];
+extern ST08_PAIR st08_event_51_prize_tbl[];
 void st08_em08_move(STAGE_OBJ *wp);
 
 void Sce_flag_off(sint32 flag);
@@ -182,7 +182,7 @@ void Sce_flag_off(sint32 flag);
 void st08_shl26_move(STAGE_FX *wp);
 
 extern uint8 st08_room_shade_tbl[][8]; // by st08_room_shade_idx[room]
-extern uint8 D_80112F78[];
+extern uint8 st08_room2_script_list[];
 
 void st08_em1b_01_model_init(STAGE_ACTOR *wp);
 
@@ -230,13 +230,14 @@ extern uint8 D_801184F9[];
 extern uint8 D_80118533[];
 extern uint8 D_8011856D[];
 
-// A room's music by scene flag: the first set flag picks the song (flag 0xFFFF ends the list).
+// An event picked by a scene flag (st08_room3_script, st08_room4_script): the first set flag
+// starts its event; flag 0xFFFF ends the list.
 typedef struct
 {
     uint16 flag;
     uint8 id;
     uint8 reserved03;
-} ST08_MUSIC;
+} ST08_FLAG_EVENT;
 
 // Player_work as the stage's scenes see it: where a scene puts the player (+0x428..+0x448).
 typedef struct
@@ -278,7 +279,7 @@ typedef struct
 
 #define ST08_PL ((ST08_PL_WORK *)&Player_work)
 
-extern ST08_MUSIC D_8011297C[];
+extern ST08_FLAG_EVENT st08_flag_event_tbl[];
 extern uint8 st08_room1_slots_1[];
 void st08_room_map_obj_swap(void);
 void st08_pl_pos_set(sint16 x, sint16 y, sint16 z, sint16 angle);
@@ -299,7 +300,7 @@ extern uint8 st08_event_55_slots[];
 extern uint8 st08_event_55_camera[];
 void Draw_dist_far(void);
 
-extern uint8 D_80118514;
+extern uint8 st08_event_57_skip;
 
 void Sce_flag_select(sint32 a0);
 
@@ -307,7 +308,7 @@ extern void *st08_room_layer_tbl[]; // room models by room
 extern void *st08_room_spawn_tbl[]; // spawn list by room
 extern void *st08_room_exit_tbl[]; // exit list by room
 extern sint32 st08_room_shade_idx[];
-extern STCOM_SVECTOR D_80112974;
+extern STCOM_SVECTOR st08_room_swap_cell;
 
 // A hit block whose word at +8 receives Set_Atari's result.
 typedef struct
@@ -381,7 +382,7 @@ typedef struct
 } ST08_SLOT10C;
 
 extern ST08_SLOT10C Shl_work_tbl[];
-extern ST08_PAIR D_8011422C[]; // by Game_work +0x150
+extern ST08_PAIR st08_w50_33_prize_tbl[]; // by Game_work +0x150
 void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint8 st08_rank_insert_low(ST08_RANK *tbl, uint32 score);
 void st08_prize_set(STAGE_OBJ50 *wp);
@@ -531,7 +532,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner);
 
 // The rock game's script (st08_w50_33_main): its place in the ranking (0xFF: none) and the score
 // calls.
-extern uint8 D_80118598;
+extern uint8 st08_w50_33_rank;
 void Moji_item_set(sint32 arg);
 void Moji_time_set(sint32 score);
 void Moji_weapon_set(sint32 arg);
@@ -541,7 +542,7 @@ void Camera_return_set(void);
 void Camera_move_set(STCOM_FIXED_VECTOR *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 
 // The shooting game's script (st08_event_51_main): its place in the ranking (0xFF: none).
-extern uint8 D_80118510;
+extern uint8 st08_event_51_rank;
 void Moji_num2_set(sint32 hits);
 void Pl_key_type_set(void *pl, sint32 arg);
 

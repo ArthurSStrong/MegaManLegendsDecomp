@@ -112,7 +112,7 @@ void st04_eve16_init(ST04_EV *wp)
 {
     ST04_SLOT *slot;
 
-    slot = Sce_slot_open(D_80111D2C);
+    slot = Sce_slot_open(st04_eve16_slot);
     slot->flags_6 &= ~0x20;
     wp->slot_1C   = slot;
     wp->routine_0 = 1;

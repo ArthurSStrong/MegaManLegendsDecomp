@@ -397,16 +397,16 @@ void st19_event_script_step_8(STAGE_ROOM *wp);
 
 void st19_event_script_step_11(STAGE_ROOM *wp);
 
-extern uint8 D_80117190[];
+extern uint8 st19_room_list_a38[];
 void st19_room_list_open_a38(STAGE_ROOM *wp);
 
-extern uint8 D_801171B8[];
+extern uint8 st19_room_list_a84[];
 void st19_room_list_open_a84(STAGE_ROOM *wp);
 
-extern uint8 D_801171C8[];
+extern uint8 st19_room_list_ddc[];
 void st19_room_list_open_ddc(STAGE_ROOM *wp);
 
-extern uint8 D_801171A0[];
+extern uint8 st19_room_list_e28[];
 void st19_room_list_open_e28(STAGE_ROOM *wp);
 
 void st19_boss_map_hit(STCOM_PL_WORK *arg0);
@@ -435,7 +435,7 @@ void st19_room1_script_0(STAGE_ROOM *wp);
 
 void st19_event_41_script_1_step_16(STAGE_ROOM *wp);
 
-extern uint8 D_80117198[];
+extern uint8 st19_room3_list[];
 void st19_room3_script_8(STAGE_ROOM *wp);
 
 void st19_w5a4_0b_42_action_3(STAGE_OBJ *wp);
@@ -571,7 +571,7 @@ sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed)
 extern uint8 D_8011835C[][2];
 
 void Sce_slot_open_list(uint8 *list);
-extern uint8 D_801171C0[];
+extern uint8 st19_room2_script_9_list[];
 
 extern STAGE_FX_FUNC st19_w48_1f_emitter_tbl[];
 extern STAGE_FX_FUNC st19_w48_1f_particle_tbl[];

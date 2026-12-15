@@ -68,7 +68,7 @@ void st0a_room0_script_1(STAGE_ROOM *wp)
         case 0:
             if (Sce_flag_test(0x26) == 0)
             {
-                Sce_slot_open_list(D_80114EB8);
+                Sce_slot_open_list(st0a_room0_script_1_list);
                 obj = Open_EVE_WORK();
                 if (obj != NULL)
                 {

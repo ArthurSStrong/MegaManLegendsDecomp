@@ -142,7 +142,7 @@ void st0e_w50_08_variant_1_0(ST0E_PANEL *wp)
     {
         for (i = 0; i < 16; i++)
         {
-            uv = D_80110CF4[wp->variant_3][i];
+            uv = st0e_w50_08_uv_tbl[wp->variant_3][i];
             Model_face_uv_set(wp->model_14, i | 0x10000, &uv);
         }
     }
@@ -152,12 +152,12 @@ void st0e_w50_08_variant_1_0(ST0E_PANEL *wp)
     }
     for (i = 0; i < 16; i++)
     {
-        D_80110CF4[wp->variant_3][i] = *Model_face_get(wp->model_14, i | 0x10000);
+        st0e_w50_08_uv_tbl[wp->variant_3][i] = *Model_face_get(wp->model_14, i | 0x10000);
     }
     rec = wp->model_14->parts_70->recs_24;
     for (i = 0; i < 25; i++)
     {
-        D_80110F42[wp->variant_3][i] = rec->value_2;
+        st0e_w50_08_heights[wp->variant_3][i] = rec->value_2;
         rec++;
     }
     wp->value_A            = (wp->variant_3 - 1) * 16;
@@ -248,21 +248,21 @@ void st0e_w50_08_variant_1_1(ST0E_PANEL *wp)
         anim = (uint8)wp->value_A;
         for (i = 0; i < 16; i++)
         {
-            uv      = D_80110EF4[i];
-            uv.b[0] = D_80110D74[wp->variant_3 - 1][i].b[0] + anim;
-            uv.b[2] = D_80110D74[wp->variant_3 - 1][i].b[2] + anim;
-            uv.b[4] = D_80110D74[wp->variant_3 - 1][i].b[4] + anim;
-            uv.b[6] = D_80110D74[wp->variant_3 - 1][i].b[6] + anim;
-            uv.b[1] = D_80110D74[wp->variant_3 - 1][i].b[1] - (wp->variant_3 - 1) * 16;
-            uv.b[3] = D_80110D74[wp->variant_3 - 1][i].b[3] - (wp->variant_3 - 1) * 16;
-            uv.b[5] = D_80110D74[wp->variant_3 - 1][i].b[5] - (wp->variant_3 - 1) * 16;
-            uv.b[7] = D_80110D74[wp->variant_3 - 1][i].b[7] - (wp->variant_3 - 1) * 16;
+            uv      = st0e_w50_08_uv_tbl_4[i];
+            uv.b[0] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[0] + anim;
+            uv.b[2] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[2] + anim;
+            uv.b[4] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[4] + anim;
+            uv.b[6] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[6] + anim;
+            uv.b[1] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[1] - (wp->variant_3 - 1) * 16;
+            uv.b[3] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[3] - (wp->variant_3 - 1) * 16;
+            uv.b[5] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[5] - (wp->variant_3 - 1) * 16;
+            uv.b[7] = st0e_w50_08_uv_tbl_1[wp->variant_3 - 1][i].b[7] - (wp->variant_3 - 1) * 16;
             Model_face_uv_set(wp->model_14, i | 0x10000, &uv);
         }
         rec = wp->model_14->parts_70->recs_24;
         for (i = 0; i < 25; i++)
         {
-            rec->value_2 = D_80110F42[wp->variant_3][i] - ((rand() & 7) - 4);
+            rec->value_2 = st0e_w50_08_heights[wp->variant_3][i] - ((rand() & 7) - 4);
             rec++;
         }
     }
