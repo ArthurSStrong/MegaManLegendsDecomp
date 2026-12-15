@@ -233,8 +233,8 @@ stcom38_room1 = 0x801006F4; // type:func
 stcom38_room2 = 0x80100740; // type:func
 stcom38_room3 = 0x8010078C; // type:func
 stcom38_room1_list = 0x80114EC8;
-stcom38_E_0000 = 0x80114ED0;
-stcom38_E2_0000 = 0x80114ED8;
+stcom38_room2_list = 0x80114ED0;
+stcom38_room3_list = 0x80114ED8;
 // stcom39 (src/stage_common/stcom39.c): this stage's copy, under the shared names.
 stcom39_func_0000 = 0x80100DD0; // type:func
 stcom39_func_0008 = 0x80100DD8; // type:func
@@ -456,3 +456,6 @@ st0a_room0_layers = 0x8011B5BC;
 st0a_room0_layer_0 = 0x8011659C;
 st0a_room_shade_tbl = 0x80114A40;
 st0a_room_shade_idx = 0x80114AD8;
+stcom38_room1_cmds = 0x80114BC0;
+stcom38_room2_cmds = 0x80114C9C;
+stcom38_room3_cmds = 0x80114D50;

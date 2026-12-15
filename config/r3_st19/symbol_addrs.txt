@@ -252,9 +252,9 @@ stcom38_room_none = 0x8010094C; // type:func
 stcom38_room1 = 0x80100954; // type:func
 stcom38_room2 = 0x801009A0; // type:func
 stcom38_room3 = 0x801009EC; // type:func
-stcom38_E_0000 = 0x80117188;
+stcom38_room2_list = 0x80117188;
 stcom38_room1_list = 0x801171A8;
-stcom38_E2_0000 = 0x801171B0;
+stcom38_room3_list = 0x801171B0;
 
 // Named after exact twins (tools/propagate_names.py).
 st19_event_step_call = 0x80112CC0; // type:func
@@ -724,3 +724,6 @@ st19_face_eyes_16060_8 = 0x80119EB4;
 st19_face_eyes_16060_9 = 0x80119EB8;
 st19_face_eyes_16060_10 = 0x80119EBC;
 st19_face_eyes_16060_11 = 0x80119EC0;
+stcom38_room1_cmds = 0x80117048;
+stcom38_room2_cmds = 0x80116C60;
+stcom38_room3_cmds = 0x80117084;

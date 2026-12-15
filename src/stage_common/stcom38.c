@@ -24,7 +24,7 @@ void stcom38_room2(STCOM38_ROOM_WORK *wp)
 {
     if (wp->started_4 == 0)
     {
-        Sce_slot_open_list(stcom38_E_0000);
+        Sce_slot_open_list(stcom38_room2_list);
         wp->started_4 = 0xFF;
     }
 }
@@ -33,7 +33,7 @@ void stcom38_room3(STCOM38_ROOM_WORK *wp)
 {
     if (wp->started_4 == 0)
     {
-        Sce_slot_open_list(stcom38_E2_0000);
+        Sce_slot_open_list(stcom38_room3_list);
         wp->started_4 = 0xFF;
     }
 }
