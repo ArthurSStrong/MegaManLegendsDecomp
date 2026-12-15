@@ -2488,16 +2488,18 @@ sint32 st00_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
 
 void st00_w5a4_05_01_lips_part0_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122460[0] = D_8011C2A8[index];
-    D_80122464[0] = 0;
-    Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(D_80122460[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_01_eyes[0]       = st00_w5a4_05_01_eyes_tbl[index];
+    st00_w5a4_05_01_eyes_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x110010,
+                  Uv_cell_offset(st00_w5a4_05_01_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_01_lips_part1_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122468[0] = D_8011C2E0[index];
-    D_8012246C[0] = 0;
-    Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(D_80122468[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_01_mouth[0]       = st00_w5a4_05_01_mouth_tbl[index];
+    st00_w5a4_05_01_mouth_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x130012,
+                  Uv_cell_offset(st00_w5a4_05_01_mouth[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_01_lips_update(STAGE_OBJ *wp)
@@ -2506,34 +2508,34 @@ void st00_w5a4_05_01_lips_update(STAGE_OBJ *wp)
     sint16 count;
     sint16 *cnt;
 
-    count = D_80122460_S->count;
+    count = st00_w5a4_05_01_eyes_S->count;
     if (count <= 0)
     {
-        D_80122464[0] = 0;
-        D_80122460[0] += count;
+        st00_w5a4_05_01_eyes_timer[0] = 0;
+        st00_w5a4_05_01_eyes[0] += count;
     }
-    cnt = D_80122464;
+    cnt = st00_w5a4_05_01_eyes_timer;
     (*cnt)++;
-    p = D_80122460[0];
+    p = st00_w5a4_05_01_eyes[0];
     if (*cnt == p->count)
     {
-        D_80122460_S = p + 1;
-        *cnt         = 0;
+        st00_w5a4_05_01_eyes_S = p + 1;
+        *cnt                   = 0;
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(p[1].id, 0x2A, 0x33, 6));
     }
-    count = D_80122468_S->count;
+    count = st00_w5a4_05_01_mouth_S->count;
     if (count <= 0)
     {
-        D_8012246C[0] = 0;
-        D_80122468[0] += count;
+        st00_w5a4_05_01_mouth_timer[0] = 0;
+        st00_w5a4_05_01_mouth[0] += count;
     }
-    cnt = D_8012246C;
+    cnt = st00_w5a4_05_01_mouth_timer;
     (*cnt)++;
-    p = D_80122468[0];
+    p = st00_w5a4_05_01_mouth[0];
     if (*cnt == p->count)
     {
-        D_80122468_S = p + 1;
-        *cnt         = 0;
+        st00_w5a4_05_01_mouth_S = p + 1;
+        *cnt                    = 0;
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(p[1].id, 0x2A, 0x33, 6));
     }
 }
@@ -3053,16 +3055,18 @@ void st00_w5a4_05_01_move(STAGE_OBJ *wp)
 
 void st00_w5a4_05_02_lips_part0_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122478[0] = D_8011C5CC[index];
-    D_8012247C[0] = 0;
-    Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(D_80122478[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_02_eyes[0]       = st00_w5a4_05_02_eyes_tbl[index];
+    st00_w5a4_05_02_eyes_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x110010,
+                  Uv_cell_offset(st00_w5a4_05_02_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_02_lips_part1_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122480[0] = D_8011C5F4[index];
-    D_80122484[0] = 0;
-    Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(D_80122480[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_02_mouth[0]       = st00_w5a4_05_02_mouth_tbl[index];
+    st00_w5a4_05_02_mouth_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x130012,
+                  Uv_cell_offset(st00_w5a4_05_02_mouth[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_02_lips_update(STAGE_OBJ *wp)
@@ -3071,31 +3075,31 @@ void st00_w5a4_05_02_lips_update(STAGE_OBJ *wp)
     STAGE_MOUTH *step;
     sint16 *cnt;
 
-    cnt = D_8012247C;
+    cnt = st00_w5a4_05_02_eyes_timer;
     (*cnt)++;
-    p = D_80122478_S;
+    p = st00_w5a4_05_02_eyes_S;
     if (*cnt == p->count)
     {
-        D_80122478_S = p + 1;
-        if (D_80122478_S->count <= 0)
+        st00_w5a4_05_02_eyes_S = p + 1;
+        if (st00_w5a4_05_02_eyes_S->count <= 0)
         {
-            D_80122478_S += D_80122478_S->count;
+            st00_w5a4_05_02_eyes_S += st00_w5a4_05_02_eyes_S->count;
         }
-        step = D_80122478_S;
+        step = st00_w5a4_05_02_eyes_S;
         *cnt = 0;
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(step->id, 0x2A, 0x33, 6));
     }
-    cnt = D_80122484;
+    cnt = st00_w5a4_05_02_mouth_timer;
     (*cnt)++;
-    p = D_80122480_S;
+    p = st00_w5a4_05_02_mouth_S;
     if (*cnt == p->count)
     {
-        D_80122480_S = p + 1;
-        if (D_80122480_S->count <= 0)
+        st00_w5a4_05_02_mouth_S = p + 1;
+        if (st00_w5a4_05_02_mouth_S->count <= 0)
         {
-            D_80122480_S += D_80122480_S->count;
+            st00_w5a4_05_02_mouth_S += st00_w5a4_05_02_mouth_S->count;
         }
-        step = D_80122480_S;
+        step = st00_w5a4_05_02_mouth_S;
         *cnt = 0;
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(step->id, 0x2A, 0x33, 6));
     }
@@ -3426,16 +3430,18 @@ void st00_w5a4_05_02_move(STAGE_OBJ *wp)
 
 void st00_w5a4_05_03_lips_part0_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122490[0] = D_8011C784[index];
-    D_80122494[0] = 0;
-    Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(D_80122490[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_03_eyes[0]       = st00_w5a4_05_03_eyes_tbl[index];
+    st00_w5a4_05_03_eyes_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x110010,
+                  Uv_cell_offset(st00_w5a4_05_03_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_03_lips_part1_show(STAGE_OBJ *wp, sint32 index)
 {
-    D_80122498[0] = D_8011C790[index];
-    D_8012249C[0] = 0;
-    Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(D_80122498[0]->id, 0x2A, 0x33, 6));
+    st00_w5a4_05_03_mouth[0]       = st00_w5a4_05_03_mouth_tbl[index];
+    st00_w5a4_05_03_mouth_timer[0] = 0;
+    Model_uv_copy(wp->model_88, 0x130012,
+                  Uv_cell_offset(st00_w5a4_05_03_mouth[0]->id, 0x2A, 0x33, 6));
 }
 
 void st00_w5a4_05_03_lips_update(STAGE_OBJ *wp)
@@ -3444,31 +3450,31 @@ void st00_w5a4_05_03_lips_update(STAGE_OBJ *wp)
     STAGE_MOUTH *step;
     sint16 *cnt;
 
-    cnt = D_80122494;
+    cnt = st00_w5a4_05_03_eyes_timer;
     (*cnt)++;
-    p = D_80122490_S;
+    p = st00_w5a4_05_03_eyes_S;
     if (*cnt == p->count)
     {
-        D_80122490_S = p + 1;
-        if (D_80122490_S->count <= 0)
+        st00_w5a4_05_03_eyes_S = p + 1;
+        if (st00_w5a4_05_03_eyes_S->count <= 0)
         {
-            D_80122490_S += D_80122490_S->count;
+            st00_w5a4_05_03_eyes_S += st00_w5a4_05_03_eyes_S->count;
         }
-        step = D_80122490_S;
+        step = st00_w5a4_05_03_eyes_S;
         *cnt = 0;
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(step->id, 0x2A, 0x33, 6));
     }
-    cnt = D_8012249C;
+    cnt = st00_w5a4_05_03_mouth_timer;
     (*cnt)++;
-    p = D_80122498_S;
+    p = st00_w5a4_05_03_mouth_S;
     if (*cnt == p->count)
     {
-        D_80122498_S = p + 1;
-        if (D_80122498_S->count <= 0)
+        st00_w5a4_05_03_mouth_S = p + 1;
+        if (st00_w5a4_05_03_mouth_S->count <= 0)
         {
-            D_80122498_S += D_80122498_S->count;
+            st00_w5a4_05_03_mouth_S += st00_w5a4_05_03_mouth_S->count;
         }
-        step = D_80122498_S;
+        step = st00_w5a4_05_03_mouth_S;
         *cnt = 0;
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(step->id, 0x2A, 0x33, 6));
     }

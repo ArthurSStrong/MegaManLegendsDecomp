@@ -928,26 +928,26 @@ STAGE_FX *st00_jet_flame_open(STAGE_OBJ *owner, sint32 x, sint32 y, sint32 z, ui
 extern STAGE_OBJ_FUNC st00_em0a_02_pose_tbl[];
 void st00_em0a_02_main(STAGE_OBJ *wp);
 
-extern STAGE_MOUTH *D_8011C2A8[];
-extern STAGE_MOUTH *D_80122460[];
+extern STAGE_MOUTH *st00_w5a4_05_01_eyes_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_01_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols). The native
 // port's compiler assumes two declarations never overlap, so there the views are the array element.
 #ifdef PORT
-#define D_80122460_S (D_80122460[0])
+#define st00_w5a4_05_01_eyes_S (st00_w5a4_05_01_eyes[0])
 #else
-extern STAGE_MOUTH *D_80122460_S __asm__("D_80122460");
+extern STAGE_MOUTH *st00_w5a4_05_01_eyes_S __asm__("st00_w5a4_05_01_eyes");
 #endif
-extern sint16 D_80122464[];
+extern sint16 st00_w5a4_05_01_eyes_timer[];
 void st00_w5a4_05_01_lips_part0_show(STAGE_OBJ *wp, sint32 index);
 
-extern STAGE_MOUTH *D_8011C2E0[];
-extern STAGE_MOUTH *D_80122468[];
+extern STAGE_MOUTH *st00_w5a4_05_01_mouth_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_01_mouth[];
 #ifdef PORT
-#define D_80122468_S (D_80122468[0])
+#define st00_w5a4_05_01_mouth_S (st00_w5a4_05_01_mouth[0])
 #else
-extern STAGE_MOUTH *D_80122468_S __asm__("D_80122468");
+extern STAGE_MOUTH *st00_w5a4_05_01_mouth_S __asm__("st00_w5a4_05_01_mouth");
 #endif
-extern sint16 D_8012246C[];
+extern sint16 st00_w5a4_05_01_mouth_timer[];
 void st00_w5a4_05_01_lips_part1_show(STAGE_OBJ *wp, sint32 index);
 
 // A one-field struct view of a lip-sync script pointer: its stores then stay ordered against the
@@ -957,48 +957,48 @@ typedef struct
     STAGE_MOUTH *step;
 } ST00_MOUTH_STEP;
 
-extern STAGE_MOUTH *D_8011C5CC[];
-extern STAGE_MOUTH *D_80122478[];
+extern STAGE_MOUTH *st00_w5a4_05_02_eyes_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_02_eyes[];
 #ifdef PORT
-#define D_80122478_S (D_80122478[0])
+#define st00_w5a4_05_02_eyes_S (st00_w5a4_05_02_eyes[0])
 #else
-extern ST00_MOUTH_STEP D_80122478_V __asm__("D_80122478");
-#define D_80122478_S (D_80122478_V.step)
+extern ST00_MOUTH_STEP st00_w5a4_05_02_eyes_V __asm__("st00_w5a4_05_02_eyes");
+#define st00_w5a4_05_02_eyes_S (st00_w5a4_05_02_eyes_V.step)
 #endif
-extern sint16 D_8012247C[];
+extern sint16 st00_w5a4_05_02_eyes_timer[];
 void st00_w5a4_05_02_lips_part0_show(STAGE_OBJ *wp, sint32 index);
 
-extern STAGE_MOUTH *D_8011C5F4[];
-extern STAGE_MOUTH *D_80122480[];
+extern STAGE_MOUTH *st00_w5a4_05_02_mouth_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_02_mouth[];
 #ifdef PORT
-#define D_80122480_S (D_80122480[0])
+#define st00_w5a4_05_02_mouth_S (st00_w5a4_05_02_mouth[0])
 #else
-extern ST00_MOUTH_STEP D_80122480_V __asm__("D_80122480");
-#define D_80122480_S (D_80122480_V.step)
+extern ST00_MOUTH_STEP st00_w5a4_05_02_mouth_V __asm__("st00_w5a4_05_02_mouth");
+#define st00_w5a4_05_02_mouth_S (st00_w5a4_05_02_mouth_V.step)
 #endif
-extern sint16 D_80122484[];
+extern sint16 st00_w5a4_05_02_mouth_timer[];
 void st00_w5a4_05_02_lips_part1_show(STAGE_OBJ *wp, sint32 index);
 
-extern STAGE_MOUTH *D_8011C784[];
-extern STAGE_MOUTH *D_80122490[];
+extern STAGE_MOUTH *st00_w5a4_05_03_eyes_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_03_eyes[];
 #ifdef PORT
-#define D_80122490_S (D_80122490[0])
+#define st00_w5a4_05_03_eyes_S (st00_w5a4_05_03_eyes[0])
 #else
-extern ST00_MOUTH_STEP D_80122490_V __asm__("D_80122490");
-#define D_80122490_S (D_80122490_V.step)
+extern ST00_MOUTH_STEP st00_w5a4_05_03_eyes_V __asm__("st00_w5a4_05_03_eyes");
+#define st00_w5a4_05_03_eyes_S (st00_w5a4_05_03_eyes_V.step)
 #endif
-extern sint16 D_80122494[];
+extern sint16 st00_w5a4_05_03_eyes_timer[];
 void st00_w5a4_05_03_lips_part0_show(STAGE_OBJ *wp, sint32 index);
 
-extern STAGE_MOUTH *D_8011C790[];
-extern STAGE_MOUTH *D_80122498[];
+extern STAGE_MOUTH *st00_w5a4_05_03_mouth_tbl[];
+extern STAGE_MOUTH *st00_w5a4_05_03_mouth[];
 #ifdef PORT
-#define D_80122498_S (D_80122498[0])
+#define st00_w5a4_05_03_mouth_S (st00_w5a4_05_03_mouth[0])
 #else
-extern ST00_MOUTH_STEP D_80122498_V __asm__("D_80122498");
-#define D_80122498_S (D_80122498_V.step)
+extern ST00_MOUTH_STEP st00_w5a4_05_03_mouth_V __asm__("st00_w5a4_05_03_mouth");
+#define st00_w5a4_05_03_mouth_S (st00_w5a4_05_03_mouth_V.step)
 #endif
-extern sint16 D_8012249C[];
+extern sint16 st00_w5a4_05_03_mouth_timer[];
 void st00_w5a4_05_03_lips_part1_show(STAGE_OBJ *wp, sint32 index);
 
 // From r3_st09 (STCOM19_MATRIX).
