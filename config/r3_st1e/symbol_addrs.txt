@@ -200,3 +200,5 @@ stcom02_script_26 = 0x80105A98;
 st1e_room0_layer_0 = 0x80105C48;
 st1e_room_shade_tbl = 0x801043A0;
 st1e_room_shade_idx = 0x801043B8;
+st1e_w5a4_05_lip_cues = 0x801098F8;
+st1e_w5a4_06_lip_cues = 0x80109910;

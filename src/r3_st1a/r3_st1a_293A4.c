@@ -744,22 +744,30 @@ void st1a_smoke_column_spark(ST1A_PUFF *wp)
                 return;
             }
             setPolyFT4(p);
-            p->x0    = wp->x_1C + ((rcos(wp->h_26) * D_801393C0[wp->value_C].w) >> 13);
-            p->y0    = wp->y_1E + ((rsin(wp->h_26) * D_801393C0[wp->value_C].h) >> 13);
-            p->x1    = wp->x_1C + ((rcos(wp->h_26 + 0x400) * D_801393C0[wp->value_C].w) >> 13);
-            p->y1    = wp->y_1E + ((rsin(wp->h_26 + 0x400) * D_801393C0[wp->value_C].h) >> 13);
-            p->x2    = wp->x_1C + ((rcos(wp->h_26 + 0xC00) * D_801393C0[wp->value_C].w) >> 13);
-            p->y2    = wp->y_1E + ((rsin(wp->h_26 + 0xC00) * D_801393C0[wp->value_C].h) >> 13);
-            p->x3    = wp->x_1C + ((rcos(wp->h_26 + 0x800) * D_801393C0[wp->value_C].w) >> 13);
-            p->y3    = wp->y_1E + ((rsin(wp->h_26 + 0x800) * D_801393C0[wp->value_C].h) >> 13);
-            p->u0    = D_801393C0[wp->value_C].u;
-            p->v0    = D_801393C0[wp->value_C].v;
-            p->u1    = p->u0 + D_801393C0[wp->value_C].w;
+            p->x0    = wp->x_1C +
+                       ((rcos(wp->h_26) * st1a_smoke_spark_rect_tbl[wp->value_C].w) >> 13);
+            p->y0    = wp->y_1E +
+                       ((rsin(wp->h_26) * st1a_smoke_spark_rect_tbl[wp->value_C].h) >> 13);
+            p->x1    = wp->x_1C +
+                       ((rcos(wp->h_26 + 0x400) * st1a_smoke_spark_rect_tbl[wp->value_C].w) >> 13);
+            p->y1    = wp->y_1E +
+                       ((rsin(wp->h_26 + 0x400) * st1a_smoke_spark_rect_tbl[wp->value_C].h) >> 13);
+            p->x2    = wp->x_1C +
+                       ((rcos(wp->h_26 + 0xC00) * st1a_smoke_spark_rect_tbl[wp->value_C].w) >> 13);
+            p->y2    = wp->y_1E +
+                       ((rsin(wp->h_26 + 0xC00) * st1a_smoke_spark_rect_tbl[wp->value_C].h) >> 13);
+            p->x3    = wp->x_1C +
+                       ((rcos(wp->h_26 + 0x800) * st1a_smoke_spark_rect_tbl[wp->value_C].w) >> 13);
+            p->y3    = wp->y_1E +
+                       ((rsin(wp->h_26 + 0x800) * st1a_smoke_spark_rect_tbl[wp->value_C].h) >> 13);
+            p->u0    = st1a_smoke_spark_rect_tbl[wp->value_C].u;
+            p->v0    = st1a_smoke_spark_rect_tbl[wp->value_C].v;
+            p->u1    = p->u0 + st1a_smoke_spark_rect_tbl[wp->value_C].w;
             p->v1    = p->v0;
             p->u2    = p->u0;
-            p->v2    = p->v0 + D_801393C0[wp->value_C].h;
-            p->u3    = p->u0 + D_801393C0[wp->value_C].w;
-            p->v3    = p->v0 + D_801393C0[wp->value_C].h;
+            p->v2    = p->v0 + st1a_smoke_spark_rect_tbl[wp->value_C].h;
+            p->u3    = p->u0 + st1a_smoke_spark_rect_tbl[wp->value_C].w;
+            p->v3    = p->v0 + st1a_smoke_spark_rect_tbl[wp->value_C].h;
             p->clut  = 0x3E40;
             p->tpage = 7;
             setRGB0(p, 0x80, 0x80, 0x80);

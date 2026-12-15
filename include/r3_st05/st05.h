@@ -746,8 +746,8 @@ extern sint32 D_80137F6C;
 extern sint32 D_80137F70;
 extern sint32 D_80137F80;
 extern sint32 D_80137F88;
-extern sint16 *D_80137F84;
-extern sint16 *D_80137F8C;
+extern sint16 *st05_w5a4_09_06_mouth_script;
+extern sint16 *st05_w5a4_09_06_mouth_script_prev;
 extern sint32 D_80137F98;
 extern sint32 D_80137F9C;
 // A scale vector whose y and z st05_w50_0f_init writes as their own symbols (st05_w50_0f_scale_y,
@@ -764,7 +764,7 @@ extern sint32 D_80138040;
 extern sint32 D_80138044;
 extern sint32 D_80138048;
 extern sint32 D_8013804C;
-extern sint16 D_8013807C;
+extern sint16 st05_w5a4_09_05_face;
 extern uint8 D_80138084;
 extern STAGE_OBJ *D_80138088[2]; // [1] is st05_em2a_obj, the animal st05_em2a_init sets up
 extern sint32 st05_em2a_push_x;

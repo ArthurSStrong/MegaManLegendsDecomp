@@ -85,8 +85,8 @@ typedef struct
 
 extern ST1E_LINE st1e_text_lines[];
 
-extern STAGE_LIP_CUES D_801098F8;
-extern STAGE_LIP_CUES D_80109910;
+extern STAGE_LIP_CUES st1e_w5a4_05_lip_cues;
+extern STAGE_LIP_CUES st1e_w5a4_06_lip_cues;
 extern STAGE_MOUTH *D_80104C54[];
 extern STAGE_MOUTH *D_80104CA8[];
 extern STAGE_MOUTH *D_80105098[];

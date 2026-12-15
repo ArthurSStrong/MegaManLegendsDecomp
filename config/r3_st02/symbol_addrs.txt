@@ -298,3 +298,5 @@ st02_room0_layer_9 = 0x80109DD4;
 st02_room0_layer_10 = 0x8010A074;
 st02_room_shade_tbl = 0x80106A18;
 st02_room_shade_idx = 0x80106C18;
+st02_w5a4_05_04_lip_cues = 0x8010A608;
+st02_w5a4_06_04_lip_cues = 0x8010A620;

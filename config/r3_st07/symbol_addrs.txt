@@ -245,3 +245,5 @@ st07_room5_layer_2 = 0x8010824C;
 st07_room5_layer_3 = 0x8010862C;
 st07_room_shade_tbl = 0x801058C0;
 st07_room_shade_idx = 0x80105B00;
+st07_w5a4_09_16_lip_cues = 0x80108C20;
+st07_w5a4_0b_16_lip_cues = 0x80108C38;

@@ -46,14 +46,14 @@ extern sint16 D_801078B8[];
 extern STAGE_MOUTH *D_801078BC[];
 extern STAGE_MOUTH *D_801078BC_S __asm__("D_801078BC");
 extern sint16 D_801078C0[];
-extern STAGE_LIP_CUES D_801078C4;
+extern STAGE_LIP_CUES st18_w5a4_05_lip_cues;
 extern STAGE_MOUTH *D_801078CC[];
 extern STAGE_MOUTH *D_801078CC_S __asm__("D_801078CC");
 extern sint16 D_801078D0[];
 extern STAGE_MOUTH *D_801078D4[];
 extern STAGE_MOUTH *D_801078D4_S __asm__("D_801078D4");
 extern sint16 D_801078D8[];
-extern STAGE_LIP_CUES D_801078DC;
+extern STAGE_LIP_CUES st18_w5a4_06_lip_cues;
 
 void st18_room_reset(void);
 void st18_smoke_puff_main(STAGE_EFFECT *wp);

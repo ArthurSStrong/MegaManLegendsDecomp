@@ -96,7 +96,7 @@ extern STAGE_MOUTH *D_8010A618[];
 extern STAGE_MOUTH *D_8010A618_S __asm__("D_8010A618");
 #endif
 extern sint16 D_8010A61C[];
-extern STAGE_LIP_CUES D_8010A608;
+extern STAGE_LIP_CUES st02_w5a4_05_04_lip_cues;
 extern STAGE_MOUTH_CUE D_80107644[];
 extern STAGE_MOUTH_CUE D_80107688[];
 void func_80100204(void);
@@ -250,7 +250,7 @@ typedef struct
     sint8 prev_147;          // 147
 } ST02_FACE_PREV;
 
-extern STAGE_LIP_CUES D_8010A620;
+extern STAGE_LIP_CUES st02_w5a4_06_04_lip_cues;
 extern STAGE_OBJ *D_8010A5D4;
 extern STAGE_MOUTH_CUE D_80107868[];
 extern STAGE_MOUTH_CUE D_801078D0[];

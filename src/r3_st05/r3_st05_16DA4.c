@@ -3559,8 +3559,8 @@ void st05_w5a4_09_05_init(ST05_HOLDER *wp)
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->flags_0 |= 2;
-    wp->rotation.y = wp->u_C.b.byte_C * 16;
-    D_8013807C     = 0;
+    wp->rotation.y       = wp->u_C.b.byte_C * 16;
+    st05_w5a4_09_05_face = 0;
     Model_work_init(wp, NULL);
     wp->scale.words[0]     = 0x2000200;
     wp->scale.words[1]     = 0x200;
@@ -3610,7 +3610,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
                 wp->u_C.b.byte_D = 9;
                 break;
             case 4:
-                D_8013807C = 0;
+                st05_w5a4_09_05_face = 0;
                 wp->u_C.b.byte_D++;
                 EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
@@ -3623,8 +3623,8 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
                 EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
                 break;
             case 8:
-                D_8013807C       = 1;
-                wp->u_C.b.byte_D = 3;
+                st05_w5a4_09_05_face = 1;
+                wp->u_C.b.byte_D     = 3;
                 EM_Char_Set(wp, D_80131A88, 0);
                 break;
             case 6:
@@ -3635,11 +3635,11 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
         }
         wp->u_E.b.byte_E = 0;
     }
-    else if (wp->target_520->routine_0 == 2 && D_8013807C != 1)
+    else if (wp->target_520->routine_0 == 2 && st05_w5a4_09_05_face != 1)
     {
-        D_8013807C       = 1;
-        wp->u_C.b.byte_D = 3;
-        wp->u_E.b.byte_E = 0;
+        st05_w5a4_09_05_face = 1;
+        wp->u_C.b.byte_D     = 3;
+        wp->u_E.b.byte_E     = 0;
         EM_Char_Set(wp, st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1], 0);
     }
     else if (st05_w5a4_09_05_anim_tbl[wp->u_C.b.byte_D * 2 - 1] != -1)
@@ -3647,9 +3647,9 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
         EM_Char_Move(wp);
     }
     Model_uv_copy(wp->model_88, 0x10000F,
-                  Uv_cell_offset(D_80131B00[D_8013807C * 2], 0x33, 0x37, 5));
+                  Uv_cell_offset(D_80131B00[st05_w5a4_09_05_face * 2], 0x33, 0x37, 5));
     Model_uv_copy(wp->model_88, 0x120011,
-                  Uv_cell_offset(D_80131B01[D_8013807C * 2], 0x33, 0x37, 5));
+                  Uv_cell_offset(D_80131B01[st05_w5a4_09_05_face * 2], 0x33, 0x37, 5));
     if (pl->target_184 == wp)
     {
         wp->routine_1    = 1;
@@ -3895,12 +3895,12 @@ void st05_w5a4_09_06_move(ST05_OBJ *wp)
     {
         wp->scale.v.pad = 0x4210;
     }
-    talk->prev_2        = talk->flags_0;
-    talk->random_14     = rand();
-    talk->eyes_prev_E   = talk->eyes_C;
-    talk->mouth_prev_12 = talk->mouth_10;
-    D_80137F88          = D_80137F80;
-    D_80137F8C          = D_80137F84;
+    talk->prev_2                      = talk->flags_0;
+    talk->random_14                   = rand();
+    talk->eyes_prev_E                 = talk->eyes_C;
+    talk->mouth_prev_12               = talk->mouth_10;
+    D_80137F88                        = D_80137F80;
+    st05_w5a4_09_06_mouth_script_prev = st05_w5a4_09_06_mouth_script;
     st05_w5a4_09_06_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -3968,35 +3968,35 @@ void st05_w5a4_09_06_action_0(ST05_OBJ *wp)
             case 0:
                 wp->anim_AC = 1;
                 talk->flags_0 &= ~1;
-                D_80137F84     = D_80131B84_T[3];
-                talk->mouth_10 = 0xC;
-                talk->eyes_C   = 7;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[3];
+                talk->mouth_10               = 0xC;
+                talk->eyes_C                 = 7;
                 break;
             case 1:
                 wp->anim_AC = 1;
                 talk->flags_0 &= ~1;
-                D_80137F84     = D_80131B84_T[0];
-                talk->mouth_10 = 3;
-                talk->eyes_C   = 0;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[0];
+                talk->mouth_10               = 3;
+                talk->eyes_C                 = 0;
                 break;
             case 2:
                 wp->anim_AC = 1;
                 talk->flags_0 &= ~1;
-                D_80137F84     = D_80131B84_T[0];
-                talk->mouth_10 = 3;
-                talk->eyes_C   = 1;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[0];
+                talk->mouth_10               = 3;
+                talk->eyes_C                 = 1;
                 break;
             case 3:
                 talk->flags_0 |= 1;
-                D_80137F84     = D_80131B84_T[1];
-                talk->mouth_10 = 4;
-                talk->eyes_C   = 4;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[1];
+                talk->mouth_10               = 4;
+                talk->eyes_C                 = 4;
                 break;
             case 4:
-                wp->anim_AC    = 2;
-                D_80137F84     = D_80131B84_T[2];
-                talk->mouth_10 = 9;
-                talk->eyes_C   = 6;
+                wp->anim_AC                  = 2;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[2];
+                talk->mouth_10               = 9;
+                talk->eyes_C                 = 6;
                 break;
         }
     }
@@ -4096,10 +4096,10 @@ void st05_w5a4_09_06_action_0(ST05_OBJ *wp)
                 }
                 if (talk->timer_4 == 0x6E)
                 {
-                    wp->anim_AC    = 3;
-                    D_80137F84     = D_80131B84_T[3];
-                    talk->mouth_10 = 0xC;
-                    talk->eyes_C   = 7;
+                    wp->anim_AC                  = 3;
+                    st05_w5a4_09_06_mouth_script = D_80131B84_T[3];
+                    talk->mouth_10               = 0xC;
+                    talk->eyes_C                 = 7;
                 }
                 break;
         }
@@ -4127,34 +4127,34 @@ void st05_w5a4_09_06_action_1(ST05_OBJ *wp)
                 wp->anim_AC  = 4;
                 talk->eyes_C = 7;
                 talk->flags_0 &= ~1;
-                D_80137F84          = D_80131B84_T[3];
-                talk->mouth_10      = 0xC;
-                talk->eyes_prev_E   = 0xFF;
-                talk->mouth_prev_12 = 0xFF;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[3];
+                talk->mouth_10               = 0xC;
+                talk->eyes_prev_E            = 0xFF;
+                talk->mouth_prev_12          = 0xFF;
                 break;
             case 3:
                 wp->anim_AC  = 5;
                 talk->eyes_C = 8;
                 break;
             case 5:
-                wp->anim_AC             = 6;
-                wp->part_100[2].value_0 = 0x13;
-                D_80137F84              = D_80131B84_T[4];
-                talk->mouth_10          = 0xF;
-                talk->eyes_C            = 9;
+                wp->anim_AC                  = 6;
+                wp->part_100[2].value_0      = 0x13;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[4];
+                talk->mouth_10               = 0xF;
+                talk->eyes_C                 = 9;
                 break;
             case 6:
                 wp->anim_AC             = 7;
                 wp->part_100[2].value_0 = 4;
                 break;
             case 8:
-                D_80137F84     = D_80131B84_T[3];
-                talk->mouth_10 = 4;
-                talk->eyes_C   = 0xB;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[3];
+                talk->mouth_10               = 4;
+                talk->eyes_C                 = 0xB;
                 break;
             case 9:
-                talk->eyes_C = 7;
-                D_80137F84   = D_80131B84_T[2];
+                talk->eyes_C                 = 7;
+                st05_w5a4_09_06_mouth_script = D_80131B84_T[2];
                 talk->flags_0 |= 4;
                 break;
         }
@@ -4313,7 +4313,8 @@ void st05_w5a4_09_06_mouth_update(ST05_OBJ *wp)
     ST05_TALK *talk;
 
     talk = &wp->talk_500;
-    if (D_80137F84 != D_80137F8C || ((wp->talk_500.flags_0 ^ wp->talk_500.prev_2) & 4))
+    if (st05_w5a4_09_06_mouth_script != st05_w5a4_09_06_mouth_script_prev ||
+        ((wp->talk_500.flags_0 ^ wp->talk_500.prev_2) & 4))
     {
         wp->talk_500.count_A = 0;
     }
@@ -4321,7 +4322,7 @@ void st05_w5a4_09_06_mouth_update(ST05_OBJ *wp)
     {
         if ((sint16)(talk->count_A % 3) == 0)
         {
-            talk->mouth_10 = D_80137F84[(sint16)(talk->count_A / 3)];
+            talk->mouth_10 = st05_w5a4_09_06_mouth_script[(sint16)(talk->count_A / 3)];
         }
         talk->count_A = (talk->count_A + 1) & 0xF;
     }

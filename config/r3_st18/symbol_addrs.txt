@@ -96,3 +96,5 @@ st18_room1_layers = 0x80107874;
 st18_room0_layer_0 = 0x80102814;
 st18_room_shade_tbl = 0x80102044;
 st18_room_shade_idx = 0x801020C4;
+st18_w5a4_05_lip_cues = 0x801078C4;
+st18_w5a4_06_lip_cues = 0x801078DC;

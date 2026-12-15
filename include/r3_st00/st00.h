@@ -793,7 +793,7 @@ extern uint16 D_8011C940[];
 extern uint16 D_8011C942[];
 extern uint16 D_8011C944[];
 extern uint8 *D_8011C9FC[];
-extern uint8 D_8011CA94[][2]; // by frame: u, v (st00_w50_03_variant_4_1_1)
+extern uint8 st00_w50_03_uv_tbl[][2]; // by frame: u, v (st00_w50_03_variant_4_1_1)
 extern STCOM_FIXED_VECTOR D_8011CB08[];
 extern sint32 D_8011CB0C;
 extern sint32 D_8011CB10;
@@ -822,9 +822,9 @@ extern STAGE_FX *st00_em0a_02_jet_flame_0;
 extern STAGE_FX *st00_em0a_02_jet_flame_1;
 extern sint16 D_8012245A;
 extern sint16 D_8012245C;
-extern STAGE_LIP_CUES D_80122470;
-extern STAGE_LIP_CUES D_80122488;
-extern STAGE_LIP_CUES D_801224A0;
+extern STAGE_LIP_CUES st00_w5a4_05_01_lip_cues;
+extern STAGE_LIP_CUES st00_w5a4_05_02_lip_cues;
+extern STAGE_LIP_CUES st00_w5a4_05_03_lip_cues;
 // The player's position and its 16.16 copy, saved (st00_puncher_arm_fly_off).
 extern STCOM_SVECTOR st00_puncher_arm_pl_pos;
 extern STCOM_FIXED_VECTOR st00_puncher_arm_pl_fixed;
@@ -2173,7 +2173,7 @@ typedef struct
     uint8 reserved4C[4];  // 4C
 } ST00_POOL;
 
-extern ST00_UV8 D_8012256C[16]; // the surface's texture coordinates
+extern ST00_UV8 st00_w50_08_uv_tbl[16]; // the surface's texture coordinates
 extern uint16 D_801225EC[25];   // its vertices' heights
 
 void Model_face_uv_set(void *model, sint32 id, ST00_UV8 *uv);

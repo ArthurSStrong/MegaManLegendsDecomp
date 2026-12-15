@@ -490,3 +490,5 @@ stcom29_move_1_tbl = 0x80113CC4;
 st1b_room0_layer_0 = 0x8010EB50;
 st1b_room_shade_tbl = 0x8010CF08;
 st1b_room_shade_idx = 0x8010D108;
+st1b_w5a4_05_lip_cues = 0x80113EA4;
+st1b_w5a4_06_00_lip_cues = 0x80113EBC;

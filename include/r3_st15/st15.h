@@ -55,8 +55,8 @@ extern sint16 D_80108518[];
 
 extern STAGE_MOUTH_CUE D_80102C54[];
 extern STAGE_MOUTH_CUE D_80102C8C[];
-extern STAGE_LIP_CUES D_80108504;
-extern STAGE_LIP_CUES D_8010851C;
+extern STAGE_LIP_CUES st15_w5a4_09_lip_cues;
+extern STAGE_LIP_CUES st15_w5a4_0b_lip_cues;
 extern STAGE_MOUTH *D_80102BFC[];
 extern STAGE_MOUTH *D_80102C20[];
 extern STAGE_MOUTH *D_80102DD0[];

@@ -124,8 +124,8 @@ void st07_w5a4_0b_0a_face_update(STAGE_OBJ *wp, ST07_FACE *face);
 STAGE_FX *st07_smoke_open(STCOM_SVECTOR *pos);
 void Draw_dist_far(void);
 
-extern STAGE_LIP_CUES D_80108C20;
-extern STAGE_LIP_CUES D_80108C38;
+extern STAGE_LIP_CUES st07_w5a4_09_16_lip_cues;
+extern STAGE_LIP_CUES st07_w5a4_0b_16_lip_cues;
 extern STAGE_MOUTH *D_80106720[];
 extern STAGE_MOUTH *D_801067F4[];
 extern STAGE_MOUTH *D_80106A38[];

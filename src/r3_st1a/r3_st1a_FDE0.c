@@ -6092,13 +6092,16 @@ void st1a_w5a4_13_02_charge_draw(ST1A_OBJ *wp, uint8 side)
     for (i = 0; i < 24; i++)
     {
         t = bp->value_72[side];
-        if (D_80132DFC[i].start_0 < t && t < D_80132DFC[i].start_0 + 16)
+        if (st1a_w5a4_13_02_charge_tbl[i].start_0 < t &&
+            t < st1a_w5a4_13_02_charge_tbl[i].start_0 + 16)
         {
             p     = Billboard_alloc();
-            t     = bp->value_72[side] - D_80132DFC[i].start_0;
-            angle = (D_80132DFC[i].angle_4 + t * 24) & 0xFFF;
-            dy    = D_80132DFC[i].dy_6 - t * (D_80132DFC[i].dy_6 / 16);
-            dist  = D_80132DFC[i].dist_2 - t * (D_80132DFC[i].dist_2 / 16);
+            t     = bp->value_72[side] - st1a_w5a4_13_02_charge_tbl[i].start_0;
+            angle = (st1a_w5a4_13_02_charge_tbl[i].angle_4 + t * 24) & 0xFFF;
+            dy    = st1a_w5a4_13_02_charge_tbl[i].dy_6 -
+                    t * (st1a_w5a4_13_02_charge_tbl[i].dy_6 / 16);
+            dist  = st1a_w5a4_13_02_charge_tbl[i].dist_2 -
+                    t * (st1a_w5a4_13_02_charge_tbl[i].dist_2 / 16);
             if (t < 16)
             {
                 r = (t + 1) * 8;

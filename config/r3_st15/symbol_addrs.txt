@@ -142,3 +142,5 @@ st15_room0_layer_1 = 0x801081B4;
 st15_room0_layer_2 = 0x80108314;
 st15_room_shade_tbl = 0x80102738;
 st15_room_shade_idx = 0x80102760;
+st15_w5a4_09_lip_cues = 0x80108504;
+st15_w5a4_0b_lip_cues = 0x8010851C;

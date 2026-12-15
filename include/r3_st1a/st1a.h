@@ -635,7 +635,7 @@ void st1a_door_move(STAGE_OBJ *wp);
 
 void st1a_w48_1c_variant_4_0(STAGE_OBJ *wp);
 
-extern uint8 D_80139734;
+extern uint8 st1a_event_46_fade_timer;
 void st1a_event_46_script_step_17(STAGE_ROOM *wp);
 
 void st1a_w50_37_init_variant_3(STAGE_OBJ *wp);
@@ -705,7 +705,7 @@ extern STAGE_SCRIPT_ENTRY st1a_event_43_slots_0[];
 extern STAGE_SCRIPT_ENTRY st1a_event_43_slots_1[];
 extern uint8 st1a_event_43_camera[];
 extern STAGE_ROOM2_FUNC st1a_event_43_script[];
-extern STCOM_SVECTOR D_8012F708;
+extern STCOM_SVECTOR st1a_event_43_cell_pos;
 extern uint8 D_8012F710[][7];
 extern STAGE_SCRIPT_ENTRY st1a_event_44_slots_0;
 extern STAGE_SCRIPT_ENTRY st1a_event_44_slots_1;
@@ -798,8 +798,8 @@ extern sint32 D_80138DD8[];
 extern uint8 st1a_blast_color_tbl[][4];
 extern STAGE_OBJ50_FUNC st1a_blast_action_tbl[];
 extern STAGE_OBJ50_FUNC st1a_w50_3b_tbl[];
-extern sint16 D_801396F4;
-extern uint16 D_801396F8;
+extern sint16 st1a_event_43_cell;
+extern uint16 st1a_event_43_cell_y;
 extern sint32 D_8013973C;
 extern sint32 D_80139740;
 extern sint32 D_80139744;
@@ -827,17 +827,17 @@ extern sint8 *D_80132B2C[];
 extern sint8 *D_80132BAC[];
 
 // Two talking faces kept in the stage data.
-extern STAGE_FACE8 D_80139700;
-extern STAGE_FACE8 D_80139714;
-extern STAGE_FACE2 D_80139724;
+extern STAGE_FACE8 st1a_pl_face_2438;
+extern STAGE_FACE8 st1a_pl_face_39dc;
+extern STAGE_FACE2 st1a_pl_face_6fbc;
 
-extern sint8 *D_8012F74C[];
-extern sint8 *D_8012F794[];
-extern sint8 *D_8012FF0C[];
+extern sint8 *st1a_pl_mouth_tbl_2438[];
+extern sint8 *st1a_pl_eyes_tbl_2438[];
+extern sint8 *st1a_pl_mouth_tbl_39dc[];
 
-extern sint8 *D_8012FF50[];
-extern sint8 *D_801314EC[];
-extern sint8 *D_8013154C[];
+extern sint8 *st1a_pl_eyes_tbl_39dc[];
+extern sint8 *st1a_pl_mouth_tbl_6fbc[];
+extern sint8 *st1a_pl_eyes_tbl_6fbc[];
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_0_tbl[];
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_tbl[];
 
@@ -4417,7 +4417,7 @@ typedef struct
     sint16 dy_6;    // 6: height at the start
 } ST1A_CHARGE;
 
-extern ST1A_CHARGE D_80132DFC[];
+extern ST1A_CHARGE st1a_w5a4_13_02_charge_tbl[];
 
 // A lamp's flicker parameters by its value_D (st1a_blast_grow): 8 bytes each.
 typedef struct
@@ -4446,7 +4446,7 @@ typedef struct
     uint8 u, v, w, h;
 } ST1A_UVWH;
 
-extern ST1A_UVWH D_801393C0[];
+extern ST1A_UVWH st1a_smoke_spark_rect_tbl[];
 
 #define ST1A_PL_U16(pl, offset) (*(uint16 *)((uint8 *)(pl) + (offset)))
 

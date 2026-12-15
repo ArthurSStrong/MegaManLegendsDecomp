@@ -699,19 +699,19 @@ void st00_w50_03_variant_4_1_1(ST00_MATRIX_OBJ *wp)
     {
         wp->count_D = 0;
         uv          = Model_face_get(wp->model_14, 0x10001);
-        uv[0] = uv[2] = D_8011CA94[wp->frame_E][0] + 1;
-        uv[4] = uv[6] = D_8011CA94[wp->frame_E][0] + 0x1F;
-        uv[1]         = D_8011CA94[wp->frame_E][1] + 0x2F;
-        uv[3]         = D_8011CA94[wp->frame_E][1] + 0x10;
-        uv[5]         = D_8011CA94[wp->frame_E][1] + 0x3E;
-        uv[7]         = D_8011CA94[wp->frame_E][1] + 1;
+        uv[0] = uv[2] = st00_w50_03_uv_tbl[wp->frame_E][0] + 1;
+        uv[4] = uv[6] = st00_w50_03_uv_tbl[wp->frame_E][0] + 0x1F;
+        uv[1]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x2F;
+        uv[3]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x10;
+        uv[5]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x3E;
+        uv[7]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 1;
         uv            = Model_face_get(wp->model_14, 0x10000);
-        uv[0] = uv[2] = D_8011CA94[wp->frame_E][0] + 0x1F;
-        uv[4] = uv[6] = D_8011CA94[wp->frame_E][0] + 0x3E;
-        uv[1]         = D_8011CA94[wp->frame_E][1] + 0x3E;
-        uv[3]         = D_8011CA94[wp->frame_E][1] + 1;
-        uv[5]         = D_8011CA94[wp->frame_E][1] + 0x2F;
-        uv[7]         = D_8011CA94[wp->frame_E][1] + 0x10;
+        uv[0] = uv[2] = st00_w50_03_uv_tbl[wp->frame_E][0] + 0x1F;
+        uv[4] = uv[6] = st00_w50_03_uv_tbl[wp->frame_E][0] + 0x3E;
+        uv[1]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x3E;
+        uv[3]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 1;
+        uv[5]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x2F;
+        uv[7]         = st00_w50_03_uv_tbl[wp->frame_E][1] + 0x10;
         if (++wp->frame_E == 6)
         {
             wp->count_D = 0;
@@ -1892,7 +1892,8 @@ void st00_w50_08_init(ST00_POOL *wp)
         {
             for (i = 0; i < 16; i++)
             {
-                D_8012256C[i] = *(ST00_UV8 *)Model_face_get((uint32)wp->model_14, i | 0x10000);
+                st00_w50_08_uv_tbl[i] = *(ST00_UV8 *)Model_face_get((uint32)wp->model_14,
+                                                                    i | 0x10000);
             }
             rec = wp->model_14->parts_70->recs_24;
             for (i = 0; i < 25; i++)
@@ -2081,11 +2082,11 @@ void st00_w50_08_state_5(ST00_POOL *wp)
         anim = (uint8)wp->value_A;
         for (i = 0; i < 16; i++)
         {
-            uv      = D_8012256C[i];
-            uv.b[0] = D_8012256C[i].b[0] + anim;
-            uv.b[2] = D_8012256C[i].b[2] + anim;
-            uv.b[4] = D_8012256C[i].b[4] + anim;
-            uv.b[6] = D_8012256C[i].b[6] + anim;
+            uv      = st00_w50_08_uv_tbl[i];
+            uv.b[0] = st00_w50_08_uv_tbl[i].b[0] + anim;
+            uv.b[2] = st00_w50_08_uv_tbl[i].b[2] + anim;
+            uv.b[4] = st00_w50_08_uv_tbl[i].b[4] + anim;
+            uv.b[6] = st00_w50_08_uv_tbl[i].b[6] + anim;
             Model_face_uv_set(wp->model_14, i | 0x10000, &uv);
         }
         rec = wp->model_14->parts_70->recs_24;

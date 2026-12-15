@@ -1142,3 +1142,6 @@ st05_room0_layer_0 = 0x80132418;
 st05_room0_layer_1 = 0x80137438;
 st05_room_shade_tbl = 0x8012E2D0;
 st05_room_shade_idx = 0x8012E438;
+st05_w5a4_09_06_mouth_script = 0x80137F84;
+st05_w5a4_09_06_mouth_script_prev = 0x80137F8C;
+st05_w5a4_09_05_face = 0x8013807C;

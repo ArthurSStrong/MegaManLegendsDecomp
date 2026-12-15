@@ -1388,17 +1388,19 @@ void st02_w5a4_05_04_lips_cue(STAGE_OBJ *wp)
     STAGE_SCENE_WORK *scene;
 
     scene = &Scene_work;
-    if (D_8010A608.cue_0->u.end != 0xFF && D_8010A608.cue_0->u.scene == scene->u_8.value_8 &&
-        D_8010A608.cue_0->line == scene->value_1C)
+    if (st02_w5a4_05_04_lip_cues.cue_0->u.end != 0xFF &&
+        st02_w5a4_05_04_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
+        st02_w5a4_05_04_lip_cues.cue_0->line == scene->value_1C)
     {
-        st02_w5a4_05_04_lips_part0_show(wp, D_8010A608.cue_0->index);
-        D_8010A608.cue_0++;
+        st02_w5a4_05_04_lips_part0_show(wp, st02_w5a4_05_04_lip_cues.cue_0->index);
+        st02_w5a4_05_04_lip_cues.cue_0++;
     }
-    if (D_8010A608.cue_4->u.end != 0xFF && D_8010A608.cue_4->u.scene == scene->u_8.value_8 &&
-        D_8010A608.cue_4->line == scene->value_1C)
+    if (st02_w5a4_05_04_lip_cues.cue_4->u.end != 0xFF &&
+        st02_w5a4_05_04_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
+        st02_w5a4_05_04_lip_cues.cue_4->line == scene->value_1C)
     {
-        st02_w5a4_05_04_lips_part1_show(wp, D_8010A608.cue_4->index);
-        D_8010A608.cue_4++;
+        st02_w5a4_05_04_lips_part1_show(wp, st02_w5a4_05_04_lip_cues.cue_4->index);
+        st02_w5a4_05_04_lip_cues.cue_4++;
     }
     st02_w5a4_05_04_lips_update(wp);
 }
@@ -1407,11 +1409,11 @@ void st02_w5a4_05_04_init(STAGE_OBJ *wp)
 {
     Model_work_init(wp, NULL);
     EM_Char_Set(wp, 0x10, 0);
-    wp->scale.words[0] = 0x2000200;
-    wp->scale.words[1] = 0x42100200;
-    D_8010A608.cue_0   = D_80107644;
-    D_8010A608.cue_4   = D_80107688;
-    wp->rotation.y     = 0x800;
+    wp->scale.words[0]             = 0x2000200;
+    wp->scale.words[1]             = 0x42100200;
+    st02_w5a4_05_04_lip_cues.cue_0 = D_80107644;
+    st02_w5a4_05_04_lip_cues.cue_4 = D_80107688;
+    wp->rotation.y                 = 0x800;
     wp->routine_0++;
 }
 
@@ -1658,17 +1660,19 @@ void st02_w5a4_06_04_lips_cue(STAGE_OBJ *wp)
     STAGE_SCENE_WORK *scene;
 
     scene = &Scene_work;
-    if (D_8010A620.cue_0->u.end != 0xFF && D_8010A620.cue_0->u.scene == scene->u_8.value_8 &&
-        D_8010A620.cue_0->line == scene->value_1C)
+    if (st02_w5a4_06_04_lip_cues.cue_0->u.end != 0xFF &&
+        st02_w5a4_06_04_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
+        st02_w5a4_06_04_lip_cues.cue_0->line == scene->value_1C)
     {
-        st02_w5a4_06_04_lips_part0_show(wp, D_8010A620.cue_0->index);
-        D_8010A620.cue_0++;
+        st02_w5a4_06_04_lips_part0_show(wp, st02_w5a4_06_04_lip_cues.cue_0->index);
+        st02_w5a4_06_04_lip_cues.cue_0++;
     }
-    if (D_8010A620.cue_4->u.end != 0xFF && D_8010A620.cue_4->u.scene == scene->u_8.value_8 &&
-        D_8010A620.cue_4->line == scene->value_1C)
+    if (st02_w5a4_06_04_lip_cues.cue_4->u.end != 0xFF &&
+        st02_w5a4_06_04_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
+        st02_w5a4_06_04_lip_cues.cue_4->line == scene->value_1C)
     {
-        st02_w5a4_06_04_lips_part1_show(wp, D_8010A620.cue_4->index);
-        D_8010A620.cue_4++;
+        st02_w5a4_06_04_lips_part1_show(wp, st02_w5a4_06_04_lip_cues.cue_4->index);
+        st02_w5a4_06_04_lip_cues.cue_4++;
     }
     st02_w5a4_06_04_lips_update(wp);
 }
@@ -1680,8 +1684,8 @@ void st02_w5a4_06_04_init(STAGE_OBJ *wp)
     wp->scale.words[1]               = 0x42100200;
     ((ST02_FACE_PREV *)wp)->prev_147 = -1;
     ((ST02_FACE_PREV *)wp)->prev_143 = -1;
-    D_8010A620.cue_0                 = D_80107868;
-    D_8010A620.cue_4                 = D_801078D0;
+    st02_w5a4_06_04_lip_cues.cue_0 = D_80107868;
+    st02_w5a4_06_04_lip_cues.cue_4 = D_801078D0;
     wp->routine_0++;
 }
 
