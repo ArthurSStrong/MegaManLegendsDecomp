@@ -1028,14 +1028,14 @@ void st1a_event_44_script_step_0(STAGE_ROOM *wp)
     {
         case 0:
             Cd_read_comb(0x13);
-            D_801396FC |= 0x80;
+            st1a_event_44_skip |= 0x80;
             wp->routine_5++;
             wp->routine_6++;
             break;
         case 1:
             if (Cd_read_sync2() == 0)
             {
-                D_801396FC &= ~0x80;
+                st1a_event_44_skip &= ~0x80;
                 wp->routine_5++;
                 wp->routine_6++;
             }
@@ -1044,7 +1044,7 @@ void st1a_event_44_script_step_0(STAGE_ROOM *wp)
             if (wp->frame_10 >= 0xB4)
             {
                 Cd_xa_play_id(0x2001001F);
-                D_801396FC |= 0x80;
+                st1a_event_44_skip |= 0x80;
                 wp->routine_5--;
                 wp->routine_6++;
             }
@@ -1052,7 +1052,7 @@ void st1a_event_44_script_step_0(STAGE_ROOM *wp)
         case 3:
             if (Sce_cd_reading() != 0)
             {
-                D_801396FC &= ~0x80;
+                st1a_event_44_skip &= ~0x80;
                 wp->routine_6 = 0;
                 wp->routine_5++;
                 Sce_script_next();
@@ -1456,10 +1456,10 @@ void st1a_event_44_step_0(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            D_801396FC    = 0;
-            wp->routine_5 = 0;
-            wp->routine_6 = 0;
-            wp->routine_7 = 0;
+            st1a_event_44_skip = 0;
+            wp->routine_5      = 0;
+            wp->routine_6      = 0;
+            wp->routine_7      = 0;
             wp->routine_4++;
             break;
     }
@@ -1475,11 +1475,11 @@ void st1a_event_44_step_1(STAGE_ROOM *wp)
     {
         case 0:
             wp->tbl_A4[1](wp);
-            flags = D_801396FC;
+            flags = st1a_event_44_skip;
             flags &= 0x81;
             if (flags == 1)
             {
-                D_801396FC |= 2;
+                st1a_event_44_skip |= 2;
                 Fade_start(8);
                 wp->routine_5 = 0;
                 wp->routine_4++;
@@ -1499,7 +1499,7 @@ void st1a_event_44_step_1(STAGE_ROOM *wp)
             else
             {
                 wp->tbl_A4[1](wp);
-                if ((D_801396FC & 0x81) == 1)
+                if ((st1a_event_44_skip & 0x81) == 1)
                 {
                     Fade_start(8);
                     wp->routine_5 = 0;
@@ -1511,7 +1511,7 @@ void st1a_event_44_step_1(STAGE_ROOM *wp)
     }
     if (Sce_skip_check() != 0)
     {
-        D_801396FC |= 1;
+        st1a_event_44_skip |= 1;
     }
     Sce_script_update();
 }
@@ -1546,7 +1546,7 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
                 STAGE_PL.mouth_169       = 0;
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
-                if (D_801396FC & 2)
+                if (st1a_event_44_skip & 2)
                 {
                     Obj_work_flag_change(0x17E, 0x80);
                     Cd_read_comb(0x13);
@@ -1555,7 +1555,7 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            if (D_801396FC & 2)
+            if (st1a_event_44_skip & 2)
             {
                 wp->routine_5 = 2;
             }
@@ -1572,14 +1572,14 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
             break;
         case 3:
             pl->flags_0 |= 3;
-            if (!(D_801396FC & 2))
+            if (!(st1a_event_44_skip & 2))
             {
                 Obj_work_flag_change(0x17E, 0x80);
             }
             Draw_dist_far();
             Camera_work.mode_4 = 1;
             Camera_reset();
-            if (D_801396FC != 0)
+            if (st1a_event_44_skip != 0)
             {
                 Fade_start(0);
             }
@@ -1700,7 +1700,7 @@ void st1a_event_45_script_1_step_0(STAGE_ROOM *wp)
     {
         case 1:
             Fade_start(0xF);
-            D_80139710 |= 0x80;
+            st1a_event_45_skip |= 0x80;
             wp->routine_6++;
             break;
         case 2:
@@ -1814,7 +1814,7 @@ void st1a_event_45_script_1_step_1(ST1A_ROOM_FX *wp)
             {
                 st1a_face_eyes_set_39dc(4);
                 wp->routine_5++;
-                D_80139710 &= ~0x80;
+                st1a_event_45_skip &= ~0x80;
                 wp->routine_6++;
             }
             break;
@@ -2166,7 +2166,7 @@ void st1a_event_45_step_0(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            D_80139710 = 0;
+            st1a_event_45_skip = 0;
             Cd_xa_play_id(0x20010021);
             wp->routine_5 = 0;
             wp->routine_6 = 0;
@@ -2190,18 +2190,18 @@ void st1a_event_45_step_1(STAGE_ROOM *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_work.cmd_C0 = st1a_event_45_camera_1;
-                D_80139710 &= ~0x80;
+                st1a_event_45_skip &= ~0x80;
                 wp->tbl_A4 = st1a_event_45_script_1;
                 wp->routine_5++;
             }
             break;
         case 1:
             wp->tbl_A4[1](wp);
-            flags = D_80139710;
+            flags = st1a_event_45_skip;
             flags &= 0x81;
             if (flags == 1)
             {
-                D_80139710 |= 2;
+                st1a_event_45_skip |= 2;
                 Fade_start(8);
                 Obj_work_flag_change(0x17E, 0x80);
                 wp->routine_5 = 0;
@@ -2222,7 +2222,7 @@ void st1a_event_45_step_1(STAGE_ROOM *wp)
             else
             {
                 wp->tbl_A4[1](wp);
-                if ((D_80139710 & 0x81) == 1)
+                if ((st1a_event_45_skip & 0x81) == 1)
                 {
                     Fade_start(8);
                     Obj_work_flag_change(0x17E, 0x80);
@@ -2235,7 +2235,7 @@ void st1a_event_45_step_1(STAGE_ROOM *wp)
     }
     if (Sce_skip_check() != 0)
     {
-        D_80139710 |= 1;
+        st1a_event_45_skip |= 1;
     }
     Sce_script_update();
 }
@@ -2268,7 +2268,7 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
                 pl->flags_0 |= 3;
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
-                if (D_80139710 & 2)
+                if (st1a_event_45_skip & 2)
                 {
                     Cd_read_comb(0xBF);
                 }
@@ -2276,7 +2276,7 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
             }
             break;
         case 1:
-            if (D_80139710 & 2)
+            if (st1a_event_45_skip & 2)
             {
                 wp->routine_5 = 2;
             }
@@ -2292,14 +2292,14 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
             }
             break;
         case 3:
-            if (!(D_80139710 & 2))
+            if (!(st1a_event_45_skip & 2))
             {
                 Obj_work_flag_change(0x17E, 0x80);
             }
             Draw_dist_far();
             Camera_work.mode_4 = 1;
             Camera_reset();
-            if (D_80139710 != 0)
+            if (st1a_event_45_skip != 0)
             {
                 Fade_start(0);
             }

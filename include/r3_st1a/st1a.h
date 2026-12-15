@@ -3877,11 +3877,15 @@ sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 
 void Sce_file_read(sint32 arg0, sint32 arg1, sint32 arg2);
 
-extern sint32 D_80139710;
+// Skipping event 45's scene: 1 = asked (Sce_skip_check), 2 = the skip's fade has started,
+// 0x80 = the CD is busy (no skip until it finishes).
+extern sint32 st1a_event_45_skip;
 
 void Draw_dist_far(void);
 
-extern sint32 D_801396FC;
+// Skipping event 44's scene: 1 = asked (Sce_skip_check), 2 = the skip's fade has started,
+// 0x80 = the CD is busy (no skip until it finishes).
+extern sint32 st1a_event_44_skip;
 void Sce_script_timer_clear(void);
 void st1a_event_45_darken(uint8 shade);
 
