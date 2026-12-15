@@ -164,16 +164,16 @@ void st17_entry_set_19838(void *camera, uint8 mode)
     Room_entry_rot      = STAGE_PL_S16(0x442);
 }
 
-void st17_face_mouth_set_198bc(sint32 index)
+void st17_face_eyes_set_198bc(sint32 index)
 {
     D_80122B88.shape_0 = D_80122B88.prev_1 = D_80122B88.index_2 = 0;
-    D_80122B88.mouth_8                                          = D_801226AC[index];
+    D_80122B88.eyes_8 = D_801226AC[index];
 }
 
-void st17_face_eyes_set_198f4(sint32 index)
+void st17_face_mouth_set_198f4(sint32 index)
 {
     D_80122B88.shape_3 = D_80122B88.prev_4 = D_80122B88.index_5 = 0;
-    D_80122B88.eyes_C                                           = D_801226D0[index];
+    D_80122B88.mouth_C = D_801226D0[index];
 }
 
 void st17_face_update_1992c(void)
@@ -183,9 +183,9 @@ void st17_face_update_1992c(void)
 
     pl   = (ST17_PL_FACE *)&Player_work;
     face = &D_80122B88;
-    if (face->mouth_8[face->index_2 + 1] != 0x7E)
+    if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
-        if (face->mouth_8[face->index_2 + 1] == 0x7F)
+        if (face->eyes_8[face->index_2 + 1] == 0x7F)
         {
             face->index_2 = 0;
         }
@@ -194,10 +194,10 @@ void st17_face_update_1992c(void)
             face->index_2++;
         }
     }
-    face->prev_1 = face->shape_0 = face->mouth_8[face->index_2];
-    if (face->eyes_C[face->index_5 + 1] != 0x7E)
+    face->prev_1 = face->shape_0 = face->eyes_8[face->index_2];
+    if (face->mouth_C[face->index_5 + 1] != 0x7E)
     {
-        if (face->eyes_C[face->index_5 + 1] == 0x7F)
+        if (face->mouth_C[face->index_5 + 1] == 0x7F)
         {
             face->index_5 = 0;
         }
@@ -206,9 +206,9 @@ void st17_face_update_1992c(void)
             face->index_5++;
         }
     }
-    face->prev_4 = face->shape_3 = face->eyes_C[face->index_5];
-    pl->mouth_168                = face->shape_0;
-    pl->eyes_169                 = face->shape_3;
+    face->prev_4 = face->shape_3 = face->mouth_C[face->index_5];
+    pl->eyes_168  = face->shape_0;
+    pl->mouth_169 = face->shape_3;
 }
 
 void st17_entry_set(uint8 value)
@@ -406,8 +406,8 @@ void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
             STAGE_PL.flags_bd |= 0x10;
             STAGE_PL.value_C0    = wp->child_28;
             STAGE_PL_BYTE(0x170) = 0;
-            st17_face_mouth_set_198bc(0);
-            st17_face_eyes_set_198f4(0);
+            st17_face_eyes_set_198bc(0);
+            st17_face_mouth_set_198f4(0);
             fx = Open_EFFECT_WORK();
             if (fx != NULL)
             {
@@ -448,19 +448,19 @@ void st17_event_37_script_1_step_6(STAGE_ROOM *wp)
             wp->child_2C->routine_0++;
             break;
         case 10:
-            st17_face_mouth_set_198bc(3);
+            st17_face_eyes_set_198bc(3);
             break;
         case 30:
             wp->child_2C->routine_0++;
             break;
         case 160:
             STAGE_PL_BYTE(0x448) = 0x83;
-            st17_face_mouth_set_198bc(1);
-            st17_face_eyes_set_198f4(1);
+            st17_face_eyes_set_198bc(1);
+            st17_face_mouth_set_198f4(1);
             break;
         case 210:
-            st17_face_mouth_set_198bc(2);
-            st17_face_eyes_set_198f4(2);
+            st17_face_eyes_set_198bc(2);
+            st17_face_mouth_set_198f4(2);
             break;
     }
     st17_face_update_1992c();

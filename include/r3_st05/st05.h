@@ -703,10 +703,10 @@ typedef struct
 extern ST05_LIMIT st05_w50_32_limit_tbl[];
 extern STAGE_PL_VIEW *st05_event_05_pl;
 extern sint16 st05_event_06_pl_vy;
-extern sint16 D_80137DAC;
-extern uint8 D_80137DB0;
-extern uint16 D_80137DB4;
-extern uint16 D_80137DB8;
+extern sint16 st05_event_06_pl_talk_count;
+extern uint8 st05_event_06_pl_talk;
+extern uint16 st05_event_06_pl_eyes;
+extern uint16 st05_event_06_pl_mouth;
 extern uint8 st05_event_06_dark_on;
 extern uint8 D_80137DC4;
 extern uint8 D_80137DC5;
@@ -793,8 +793,8 @@ extern STAGE_REC st05_event_task_tbl[];
 
 void Work_stage_close(void *wp);
 
-extern sint16 *st05_face_mouth_tbl[];
 extern sint16 *st05_face_eyes_tbl[];
+extern sint16 *st05_face_mouth_tbl[];
 
 extern void *st05_event_task_func_tbl[];
 
@@ -803,8 +803,8 @@ extern STAGE_ROOM2_FUNC st05_event_58_script[];
 void Sce_flag_off(sint32 flag);
 
 extern STAGE_FACE16 st05_pl_face;
-extern sint16 *st05_pl_mouth_tbl[];
 extern sint16 *st05_pl_eyes_tbl[];
+extern sint16 *st05_pl_mouth_tbl[];
 extern STAGE_FX Effect_work_tbl[];
 sint32 Scr_cell_attr(void *arg);
 void st05_obj_end(sint8 index);

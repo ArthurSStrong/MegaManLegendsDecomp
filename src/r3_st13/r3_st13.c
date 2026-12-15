@@ -594,7 +594,7 @@ void st13_spark_thrower_walk(STAGE_OBJ *wp)
     sint32 step;
     wp->rotation.y =
         (wp->rotation.y + Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x40)) & 0xFFF;
-    if (wp->u_4E0.face16.eyes_10 != NULL && (wp->flags_6 & 0x80))
+    if (wp->u_4E0.face16.mouth_10 != NULL && (wp->flags_6 & 0x80))
     {
         if (rand() & 1)
         {

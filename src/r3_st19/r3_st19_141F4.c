@@ -23,8 +23,8 @@ void st19_w5a4_09_42_move(STAGE_OBJ *wp)
         wp->anim_prev_AD   = 0xFF;
         face->value_2      = 0;
         face->timer_0      = 0;
-        st19_face_mouth_set_14668(wp, face, 0);
-        st19_face_eyes_set_14690(wp, face, 0);
+        st19_face_eyes_set_14668(wp, face, 0);
+        st19_face_mouth_set_14690(wp, face, 0);
         wp->routine_0++;
     }
     st19_w5a4_09_42_main(wp);
@@ -33,103 +33,103 @@ void st19_w5a4_09_42_move(STAGE_OBJ *wp)
         case 0:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_14690(wp, face, 0);
-                st19_face_mouth_set_14668(wp, face, 0);
+                st19_face_mouth_set_14690(wp, face, 0);
+                st19_face_eyes_set_14668(wp, face, 0);
             }
             break;
         case 7:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_14668(wp, face, 1);
+                st19_face_eyes_set_14668(wp, face, 1);
             }
             if (scene->value_10 == 0x14)
             {
-                st19_face_eyes_set_14690(wp, face, 1);
-                st19_face_mouth_set_14668(wp, face, 2);
+                st19_face_mouth_set_14690(wp, face, 1);
+                st19_face_eyes_set_14668(wp, face, 2);
             }
             break;
         case 9:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_14668(wp, face, 3);
+                st19_face_eyes_set_14668(wp, face, 3);
             }
             if (scene->value_10 == 0x18)
             {
-                st19_face_mouth_set_14668(wp, face, 4);
+                st19_face_eyes_set_14668(wp, face, 4);
             }
             if (scene->value_10 == 0x20)
             {
-                st19_face_mouth_set_14668(wp, face, 0xC);
+                st19_face_eyes_set_14668(wp, face, 0xC);
             }
             break;
         case 11:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_14690(wp, face, 3);
-                st19_face_mouth_set_14668(wp, face, 5);
+                st19_face_mouth_set_14690(wp, face, 3);
+                st19_face_eyes_set_14668(wp, face, 5);
             }
             if (scene->value_10 == 0x14)
             {
-                st19_face_mouth_set_14668(wp, face, 5);
+                st19_face_eyes_set_14668(wp, face, 5);
             }
             if (scene->value_10 == 0x32)
             {
-                st19_face_mouth_set_14668(wp, face, 5);
+                st19_face_eyes_set_14668(wp, face, 5);
             }
             break;
         case 12:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_14668(wp, face, 5);
-                st19_face_eyes_set_14690(wp, face, 3);
+                st19_face_eyes_set_14668(wp, face, 5);
+                st19_face_mouth_set_14690(wp, face, 3);
             }
             if (scene->value_10 == 0x32)
             {
-                st19_face_mouth_set_14668(wp, face, 5);
+                st19_face_eyes_set_14668(wp, face, 5);
             }
             if (scene->value_10 == 0x8C)
             {
-                st19_face_mouth_set_14668(wp, face, 7);
+                st19_face_eyes_set_14668(wp, face, 7);
             }
             break;
         case 14:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_14668(wp, face, 8);
-                st19_face_eyes_set_14690(wp, face, 4);
+                st19_face_eyes_set_14668(wp, face, 8);
+                st19_face_mouth_set_14690(wp, face, 4);
             }
             if (scene->value_10 == 0xA)
             {
-                st19_face_mouth_set_14668(wp, face, 9);
-                st19_face_eyes_set_14690(wp, face, 5);
+                st19_face_eyes_set_14668(wp, face, 9);
+                st19_face_mouth_set_14690(wp, face, 5);
             }
             break;
         case 16:
             if (scene->value_10 == 0xA)
             {
-                st19_face_mouth_set_14668(wp, face, 0xA);
-                st19_face_eyes_set_14690(wp, face, 2);
+                st19_face_eyes_set_14668(wp, face, 0xA);
+                st19_face_mouth_set_14690(wp, face, 2);
             }
             if (scene->value_10 == 0x29)
             {
-                st19_face_mouth_set_14668(wp, face, 0xA);
-                st19_face_eyes_set_14690(wp, face, 2);
+                st19_face_eyes_set_14668(wp, face, 0xA);
+                st19_face_mouth_set_14690(wp, face, 2);
             }
             if (scene->value_10 == 0x32)
             {
-                st19_face_mouth_set_14668(wp, face, 0xA);
+                st19_face_eyes_set_14668(wp, face, 0xA);
             }
             if (scene->value_10 == 0x46)
             {
-                st19_face_mouth_set_14668(wp, face, 0xA);
-                st19_face_eyes_set_14690(wp, face, 7);
+                st19_face_eyes_set_14668(wp, face, 0xA);
+                st19_face_mouth_set_14690(wp, face, 7);
             }
             break;
         case 17:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_14668(wp, face, 0xB);
-                st19_face_eyes_set_14690(wp, face, 6);
+                st19_face_eyes_set_14668(wp, face, 0xB);
+                st19_face_mouth_set_14690(wp, face, 6);
             }
             break;
     }
@@ -137,27 +137,27 @@ void st19_w5a4_09_42_move(STAGE_OBJ *wp)
     face->timer_0++;
 }
 
-void st19_face_mouth_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st19_face_eyes_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->mouth_4 = D_80119CCC[index];
+    face->eyes_4  = D_80119CCC[index];
 }
 
-void st19_face_eyes_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st19_face_mouth_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->eyes_8   = D_80119D00[index];
+    face->mouth_8  = D_80119D00[index];
 }
 
 void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face)
 {
-    if (face->mouth_4[face->index_E + 1] != 0x7E)
+    if (face->eyes_4[face->index_E + 1] != 0x7E)
     {
-        if (face->mouth_4[face->index_E + 1] == 0x7F)
+        if (face->eyes_4[face->index_E + 1] == 0x7F)
         {
             face->index_E = 0;
         }
@@ -166,15 +166,15 @@ void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_E++;
         }
     }
-    face->shape_C = face->mouth_4[face->index_E];
+    face->shape_C = face->eyes_4[face->index_E];
     if (face->shape_C != face->prev_D)
     {
         Model_uv_copy(wp->model_88, 0x10000F, Uv_cell_offset(face->shape_C, 0x33, 0x37, 5));
     }
     face->prev_D = face->shape_C;
-    if (face->eyes_8[face->index_11 + 1] != 0x7E)
+    if (face->mouth_8[face->index_11 + 1] != 0x7E)
     {
-        if (face->eyes_8[face->index_11 + 1] == 0x7F)
+        if (face->mouth_8[face->index_11 + 1] == 0x7F)
         {
             face->index_11 = 0;
         }
@@ -183,7 +183,7 @@ void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_11++;
         }
     }
-    face->shape_F = face->eyes_8[face->index_11];
+    face->shape_F = face->mouth_8[face->index_11];
     if (face->shape_F != face->prev_10)
     {
         Model_uv_copy(wp->model_88, 0x120011, Uv_cell_offset(face->shape_F, 0x33, 0x37, 5));
@@ -419,15 +419,15 @@ void st19_face_set_14fc4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index)
     face->prev_2 = face->prev_8 = -1;
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
-    face->mouth_C                 = D_80119E68[index];
-    face->eyes_10                 = D_80119E68[index];
+    face->eyes_C   = D_80119E68[index];
+    face->mouth_10 = D_80119E68[index];
 }
 
 void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face)
 {
-    if (face->mouth_C[face->index_4 + 1] != 0x3FFF)
+    if (face->eyes_C[face->index_4 + 1] != 0x3FFF)
     {
-        if (face->mouth_C[face->index_4 + 1] == 0x7FFF)
+        if (face->eyes_C[face->index_4 + 1] == 0x7FFF)
         {
             face->index_4 = 0;
         }
@@ -436,15 +436,15 @@ void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_4++;
         }
     }
-    face->shape_0 = face->mouth_C[face->index_4];
+    face->shape_0 = face->eyes_C[face->index_4];
     if (face->shape_0 != face->prev_2)
     {
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(face->shape_0, 0x2A, 0x40, 6));
     }
     face->prev_2 = face->shape_0;
-    if (face->eyes_10[face->index_A + 1] != 0x3FFF)
+    if (face->mouth_10[face->index_A + 1] != 0x3FFF)
     {
-        if (face->eyes_10[face->index_A + 1] == 0x7FFF)
+        if (face->mouth_10[face->index_A + 1] == 0x7FFF)
         {
             face->index_A = 0;
         }
@@ -453,7 +453,7 @@ void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_A++;
         }
     }
-    face->shape_6 = face->eyes_10[face->index_A];
+    face->shape_6 = face->mouth_10[face->index_A];
     if (face->shape_6 != face->prev_8)
     {
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(face->shape_6, 0x2A, 0x40, 6));
@@ -750,8 +750,8 @@ void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
         wp->anim_prev_AD   = 0xFF;
         face->value_2      = 0;
         face->timer_0      = 0;
-        st19_face_mouth_set_16060(wp, face, 0);
-        st19_face_eyes_set_16038(wp, face, 0x1B);
+        st19_face_eyes_set_16060(wp, face, 0);
+        st19_face_mouth_set_16038(wp, face, 0x1B);
         wp->routine_0++;
     }
     st19_w5a4_0b_42_main(wp);
@@ -760,211 +760,211 @@ void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
         case 0:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_16060(wp, face, 0);
+                st19_face_eyes_set_16060(wp, face, 0);
             }
             if (scene->value_10 == 0x32)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x46)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x5A)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x6E)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x82)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x96)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0xD2)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0xE6)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0xFA)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             break;
         case 1:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0xA)
             {
-                st19_face_eyes_set_16038(wp, face, 0);
+                st19_face_mouth_set_16038(wp, face, 0);
             }
             if (scene->value_10 == 0x1E)
             {
-                st19_face_eyes_set_16038(wp, face, 1);
-                st19_face_mouth_set_16060(wp, face, 2);
+                st19_face_mouth_set_16038(wp, face, 1);
+                st19_face_eyes_set_16060(wp, face, 2);
             }
             break;
         case 3:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_16060(wp, face, 3);
-                st19_face_eyes_set_16038(wp, face, 2);
+                st19_face_eyes_set_16060(wp, face, 3);
+                st19_face_mouth_set_16038(wp, face, 2);
             }
             break;
         case 4:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_16038(wp, face, 2);
-                st19_face_mouth_set_16060(wp, face, 3);
+                st19_face_mouth_set_16038(wp, face, 2);
+                st19_face_eyes_set_16060(wp, face, 3);
             }
             if (scene->value_10 == 0xA)
             {
-                st19_face_eyes_set_16038(wp, face, 3);
+                st19_face_mouth_set_16038(wp, face, 3);
             }
             if (scene->value_10 == 0x14)
             {
-                st19_face_eyes_set_16038(wp, face, 4);
-                st19_face_mouth_set_16060(wp, face, 4);
+                st19_face_mouth_set_16038(wp, face, 4);
+                st19_face_eyes_set_16060(wp, face, 4);
             }
             break;
         case 6:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_16060(wp, face, 5);
+                st19_face_eyes_set_16060(wp, face, 5);
             }
             if (scene->value_10 == 0x14)
             {
-                st19_face_eyes_set_16038(wp, face, 6);
+                st19_face_mouth_set_16038(wp, face, 6);
             }
             if (scene->value_10 == 0x3C)
             {
-                st19_face_eyes_set_16038(wp, face, 0x11);
+                st19_face_mouth_set_16038(wp, face, 0x11);
             }
             if (scene->value_10 == 0x5A)
             {
-                st19_face_eyes_set_16038(wp, face, 0x11);
+                st19_face_mouth_set_16038(wp, face, 0x11);
             }
             if (scene->value_10 == 0xC8)
             {
-                st19_face_eyes_set_16038(wp, face, 0x12);
+                st19_face_mouth_set_16038(wp, face, 0x12);
             }
             if (scene->value_10 == 0x118)
             {
-                st19_face_eyes_set_16038(wp, face, 0x12);
+                st19_face_mouth_set_16038(wp, face, 0x12);
             }
             if (scene->value_10 == 0x145)
             {
-                st19_face_eyes_set_16038(wp, face, 0x13);
+                st19_face_mouth_set_16038(wp, face, 0x13);
             }
             if (scene->value_10 == 0x186)
             {
-                st19_face_eyes_set_16038(wp, face, 0x14);
+                st19_face_mouth_set_16038(wp, face, 0x14);
             }
             break;
         case 7:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_16060(wp, face, 3);
+                st19_face_eyes_set_16060(wp, face, 3);
             }
             if (scene->value_10 == 5)
             {
-                st19_face_eyes_set_16038(wp, face, 2);
+                st19_face_mouth_set_16038(wp, face, 2);
             }
             break;
         case 8:
             if (scene->value_10 == 1)
             {
-                st19_face_mouth_set_16060(wp, face, 6);
+                st19_face_eyes_set_16060(wp, face, 6);
             }
             if (scene->value_10 == 5)
             {
-                st19_face_eyes_set_16038(wp, face, 7);
+                st19_face_mouth_set_16038(wp, face, 7);
             }
             if (scene->value_10 == 0x14)
             {
-                st19_face_eyes_set_16038(wp, face, 8);
+                st19_face_mouth_set_16038(wp, face, 8);
             }
             if (scene->value_10 == 0x46)
             {
-                st19_face_eyes_set_16038(wp, face, 0x15);
+                st19_face_mouth_set_16038(wp, face, 0x15);
             }
             if (scene->value_10 == 0xAA)
             {
-                st19_face_eyes_set_16038(wp, face, 0x16);
+                st19_face_mouth_set_16038(wp, face, 0x16);
             }
             if (scene->value_10 == 0xFA)
             {
-                st19_face_eyes_set_16038(wp, face, 0x17);
+                st19_face_mouth_set_16038(wp, face, 0x17);
             }
             if (scene->value_10 == 0x12C)
             {
-                st19_face_eyes_set_16038(wp, face, 0x17);
+                st19_face_mouth_set_16038(wp, face, 0x17);
             }
             if (scene->value_10 == 0x17C)
             {
-                st19_face_eyes_set_16038(wp, face, 0x18);
+                st19_face_mouth_set_16038(wp, face, 0x18);
             }
             break;
         case 9:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_16038(wp, face, 9);
-                st19_face_mouth_set_16060(wp, face, 7);
+                st19_face_mouth_set_16038(wp, face, 9);
+                st19_face_eyes_set_16060(wp, face, 7);
             }
             if (scene->value_10 == 0xA)
             {
-                st19_face_eyes_set_16038(wp, face, 0xA);
+                st19_face_mouth_set_16038(wp, face, 0xA);
             }
             if (scene->value_10 == 0x20)
             {
-                st19_face_eyes_set_16038(wp, face, 0xC);
-                st19_face_mouth_set_16060(wp, face, 8);
+                st19_face_mouth_set_16038(wp, face, 0xC);
+                st19_face_eyes_set_16060(wp, face, 8);
             }
             if (scene->value_10 == 0x32)
             {
-                st19_face_eyes_set_16038(wp, face, 0xD);
-                st19_face_mouth_set_16060(wp, face, 9);
+                st19_face_mouth_set_16038(wp, face, 0xD);
+                st19_face_eyes_set_16060(wp, face, 9);
             }
             break;
         case 15:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_16038(wp, face, 0xC);
-                st19_face_mouth_set_16060(wp, face, 7);
+                st19_face_mouth_set_16038(wp, face, 0xC);
+                st19_face_eyes_set_16060(wp, face, 7);
             }
             if (scene->value_10 == 0x28)
             {
-                st19_face_eyes_set_16038(wp, face, 0xE);
-                st19_face_mouth_set_16060(wp, face, 0xA);
+                st19_face_mouth_set_16038(wp, face, 0xE);
+                st19_face_eyes_set_16060(wp, face, 0xA);
             }
             if (scene->value_10 == 0x46)
             {
-                st19_face_eyes_set_16038(wp, face, 0xE);
+                st19_face_mouth_set_16038(wp, face, 0xE);
             }
             if (scene->value_10 == 0x6E)
             {
-                st19_face_eyes_set_16038(wp, face, 0x1A);
+                st19_face_mouth_set_16038(wp, face, 0x1A);
             }
             break;
         case 17:
             if (scene->value_10 == 1)
             {
-                st19_face_eyes_set_16038(wp, face, 0xF);
-                st19_face_mouth_set_16060(wp, face, 0xB);
+                st19_face_mouth_set_16038(wp, face, 0xF);
+                st19_face_eyes_set_16060(wp, face, 0xB);
             }
             if (scene->value_10 == 0xE6)
             {
-                st19_face_eyes_set_16038(wp, face, 5);
+                st19_face_mouth_set_16038(wp, face, 5);
             }
             break;
     }
@@ -972,27 +972,27 @@ void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
     face->timer_0++;
 }
 
-void st19_face_eyes_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st19_face_mouth_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->eyes_8   = D_8011A308[index];
+    face->mouth_8  = D_8011A308[index];
 }
 
-void st19_face_mouth_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
+void st19_face_eyes_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
 {
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->mouth_4 = D_8011A378[index];
+    face->eyes_4  = D_8011A378[index];
 }
 
 void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face)
 {
-    if (face->mouth_4[face->index_E + 1] != 0x7E)
+    if (face->eyes_4[face->index_E + 1] != 0x7E)
     {
-        if (face->mouth_4[face->index_E + 1] == 0x7F)
+        if (face->eyes_4[face->index_E + 1] == 0x7F)
         {
             face->index_E = 0;
         }
@@ -1001,15 +1001,15 @@ void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_E++;
         }
     }
-    face->shape_C = face->mouth_4[face->index_E];
+    face->shape_C = face->eyes_4[face->index_E];
     if (face->shape_C != face->prev_D)
     {
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(face->shape_C, 0x2A, 0x40, 6));
     }
     face->prev_D = face->shape_C;
-    if (face->eyes_8[face->index_11 + 1] != 0x7E)
+    if (face->mouth_8[face->index_11 + 1] != 0x7E)
     {
-        if (face->eyes_8[face->index_11 + 1] == 0x7F)
+        if (face->mouth_8[face->index_11 + 1] == 0x7F)
         {
             face->index_11 = 0;
         }
@@ -1018,7 +1018,7 @@ void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_11++;
         }
     }
-    face->shape_F = face->eyes_8[face->index_11];
+    face->shape_F = face->mouth_8[face->index_11];
     if (face->shape_F != face->prev_10)
     {
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(face->shape_F, 0x2A, 0x40, 6));

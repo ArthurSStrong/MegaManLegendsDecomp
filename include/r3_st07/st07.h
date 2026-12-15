@@ -80,8 +80,8 @@ extern ST07_MOVER_FUNC st07_floater_action_tbl[];
 // A talking face (at a work slot's +0x4E0).
 typedef struct
 {
-    sint8 *mouth_0; // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
-    sint8 *eyes_4;  // 4
+    sint8 *eyes_0;  // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
+    sint8 *mouth_4; // 4
     sint8 shape_8;  // 8
     sint8 prev_9;   // 9
     sint8 index_A;  // A
@@ -114,8 +114,8 @@ extern STAGE_FX_FUNC st07_puff_emitter_tbl[];
 extern STAGE_FX_FUNC st07_puff_rise_tbl[];
 extern STAGE_FX_FUNC st07_smoke_emitter_tbl[];
 extern STAGE_FX_FUNC st07_smoke_puff_tbl[];
-extern sint8 *D_80106944[]; // mouth scripts (st07_w5a4_0b_0a_face_start)
-extern sint8 *D_80106950[]; // eye scripts
+extern sint8 *D_80106944[]; // eye scripts (st07_w5a4_0b_0a_face_start)
+extern sint8 *D_80106950[]; // mouth scripts
 void st07_entry_set_0cd4(uint8 mode);
 void st07_entry_set_0d38(uint8 mode);
 void st07_entry_set_1678(uint8 mode);

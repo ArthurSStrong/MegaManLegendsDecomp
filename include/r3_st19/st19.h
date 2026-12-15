@@ -520,15 +520,15 @@ extern sint8 *D_8011A308[];
 extern sint8 *D_8011A378[];
 
 extern STAGE_FACE8 st19_pl_face;
-extern sint8 *st19_pl_mouth_tbl[];
 extern sint8 *st19_pl_eyes_tbl[];
+extern sint8 *st19_pl_mouth_tbl[];
 void st19_pl_face_set(sint32 index);
 // A talking face kept in the stage data, not in a work slot.
 extern STAGE_FACE st19_pl_face2;
-extern sint8 *st19_pl_face2_mouth_tbl[];
 extern sint8 *st19_pl_face2_eyes_tbl[];
-void st19_pl_face2_mouth_set(sint32 index);
+extern sint8 *st19_pl_face2_mouth_tbl[];
 void st19_pl_face2_eyes_set(sint32 index);
+void st19_pl_face2_mouth_set(sint32 index);
 
 void st19_boss_walk_end(ST19_OBJ *wp);
 
@@ -1650,9 +1650,9 @@ sint32 Muku_elevation(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sin
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
 
-void st19_face_mouth_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_eyes_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_eyes_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_mouth_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face);
 
@@ -1677,9 +1677,9 @@ extern ST19_TURRET_FUNC st19_boss_gun_tbl[]; // by ctl.count_7D
 
 extern uint16 st19_em63_sound_tbl[][2]; // sound scripts: (id, frames) pairs
 
-void st19_face_eyes_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_mouth_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_mouth_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_face_eyes_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face);
 

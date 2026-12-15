@@ -1071,15 +1071,15 @@ void st14_face_set(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->mouth_C               = D_80115D54[index];
-    face->eyes_10               = D_80115D78[index];
+    face->eyes_C   = D_80115D54[index];
+    face->mouth_10 = D_80115D78[index];
 }
 
 void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
 {
-    if (face->mouth_C[face->index_4 + 1] != 0x3FFF)
+    if (face->eyes_C[face->index_4 + 1] != 0x3FFF)
     {
-        if (face->mouth_C[face->index_4 + 1] == 0x7FFF)
+        if (face->eyes_C[face->index_4 + 1] == 0x7FFF)
         {
             face->index_4 = 0;
         }
@@ -1088,15 +1088,15 @@ void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_4++;
         }
     }
-    face->shape_0 = face->mouth_C[face->index_4];
+    face->shape_0 = face->eyes_C[face->index_4];
     if (face->shape_0 != face->prev_2)
     {
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(face->shape_0, 0x2A, 0x33, 6));
     }
     face->prev_2 = face->shape_0;
-    if (face->eyes_10[face->index_A + 1] != 0x3FFF)
+    if (face->mouth_10[face->index_A + 1] != 0x3FFF)
     {
-        if (face->eyes_10[face->index_A + 1] == 0x7FFF)
+        if (face->mouth_10[face->index_A + 1] == 0x7FFF)
         {
             face->index_A = 0;
         }
@@ -1105,7 +1105,7 @@ void st14_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_A++;
         }
     }
-    face->shape_6 = face->eyes_10[face->index_A];
+    face->shape_6 = face->mouth_10[face->index_A];
     if (face->shape_6 != face->prev_8)
     {
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(face->shape_6, 0x2A, 0x33, 6));
@@ -1734,7 +1734,7 @@ sint32 st14_w5a4_17_damage_react(ST14_VILLAGER *wp)
 void st14_w5a4_17_target_turn(STAGE_OBJ *wp)
 {
     wp->rotation.y = ((uint16)wp->rotation.y +
-                      Muku(&wp->position, (STCOM_SVECTOR *)&wp->u_4E0.face.mouth_4,
+                      Muku(&wp->position, (STCOM_SVECTOR *)&wp->u_4E0.face.eyes_4,
                                     (sint32)wp->rotation.y, 0x80)) &
                      0xFFF;
 }

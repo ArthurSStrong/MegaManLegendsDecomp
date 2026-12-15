@@ -298,21 +298,21 @@ void st0a_face_set(ST0A_VIEW *wp, STAGE_FACE *face, sint32 index)
     face->prev_D = face->prev_10 = -1;
     if (wp->variant_3 == 0)
     {
-        face->mouth_4 = D_80116334[index];
-        face->eyes_8  = D_80116360[index];
+        face->eyes_4  = D_80116334[index];
+        face->mouth_8 = D_80116360[index];
     }
     else
     {
-        face->mouth_4 = D_8011638C[index];
-        face->eyes_8  = D_80116398[index];
+        face->eyes_4  = D_8011638C[index];
+        face->mouth_8 = D_80116398[index];
     }
 }
 
 void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face)
 {
-    if (face->mouth_4[face->index_E + 1] != 0x7E)
+    if (face->eyes_4[face->index_E + 1] != 0x7E)
     {
-        if (face->mouth_4[face->index_E + 1] == 0x7F)
+        if (face->eyes_4[face->index_E + 1] == 0x7F)
         {
             face->index_E = 0;
         }
@@ -321,15 +321,15 @@ void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_E++;
         }
     }
-    face->shape_C = face->mouth_4[face->index_E];
+    face->shape_C = face->eyes_4[face->index_E];
     if (face->shape_C != face->prev_D)
     {
         Model_uv_copy(wp->model_88, 0x110010, Uv_cell_offset(face->shape_C, 0x2A, 0x40, 6));
     }
     face->prev_D = face->shape_C;
-    if (face->eyes_8[face->index_11 + 1] != 0x7E)
+    if (face->mouth_8[face->index_11 + 1] != 0x7E)
     {
-        if (face->eyes_8[face->index_11 + 1] == 0x7F)
+        if (face->mouth_8[face->index_11 + 1] == 0x7F)
         {
             face->index_11 = 0;
         }
@@ -338,7 +338,7 @@ void st0a_face_update(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_11++;
         }
     }
-    face->shape_F = face->eyes_8[face->index_11];
+    face->shape_F = face->mouth_8[face->index_11];
     if (face->shape_F != face->prev_10)
     {
         Model_uv_copy(wp->model_88, 0x130012, Uv_cell_offset(face->shape_F, 0x2A, 0x40, 6));

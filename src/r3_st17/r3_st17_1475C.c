@@ -1603,9 +1603,9 @@ void st17_entry_set_17a40(sint32 unused, uint8 mode)
 void st17_face_set_17aa4(sint32 index)
 {
     D_80122B68.shape_0 = D_80122B68.prev_1 = D_80122B68.index_2 = 0;
-    D_80122B68.mouth_8                                          = D_801219B0[index];
+    D_80122B68.eyes_8 = D_801219B0[index];
     D_80122B68.shape_3 = D_80122B68.prev_4 = D_80122B68.index_5 = 0;
-    D_80122B68.eyes_C                                           = D_801219BC[index];
+    D_80122B68.mouth_C = D_801219BC[index];
 }
 
 // Same code as st19_pl_face_update.
@@ -1614,9 +1614,9 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
     ST17_FACE2 *face;
 
     face = &D_80122B68;
-    if (face->mouth_8[face->index_2 + 1] != 0x7E)
+    if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
-        if (face->mouth_8[face->index_2 + 1] == 0x7F)
+        if (face->eyes_8[face->index_2 + 1] == 0x7F)
         {
             face->index_2 = 0;
         }
@@ -1625,10 +1625,10 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
             face->index_2++;
         }
     }
-    face->prev_1 = face->shape_0 = face->mouth_8[face->index_2];
-    if (face->eyes_C[face->index_5 + 1] != 0x7E)
+    face->prev_1 = face->shape_0 = face->eyes_8[face->index_2];
+    if (face->mouth_C[face->index_5 + 1] != 0x7E)
     {
-        if (face->eyes_C[face->index_5 + 1] == 0x7F)
+        if (face->mouth_C[face->index_5 + 1] == 0x7F)
         {
             face->index_5 = 0;
         }
@@ -1637,9 +1637,9 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
             face->index_5++;
         }
     }
-    face->prev_4 = face->shape_3 = face->eyes_C[face->index_5];
-    pl->mouth_168                = face->shape_0;
-    pl->eyes_169                 = face->shape_3;
+    face->prev_4 = face->shape_3 = face->mouth_C[face->index_5];
+    pl->eyes_168  = face->shape_0;
+    pl->mouth_169 = face->shape_3;
 }
 
 void st17_layer_pos_set(sint8 index, sint8 model)
@@ -1893,8 +1893,8 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
         STAGE_PL.value_440         = 0;
         STAGE_PL.value_448         = 0x81;
         STAGE_PL.flags_bd |= 0x10;
-        st17_face_mouth_set_18b44(0);
-        st17_face_eyes_set_18b7c(0);
+        st17_face_eyes_set_18b44(0);
+        st17_face_mouth_set_18b7c(0);
         obj_24                     = wp->child_24;
         obj_24->position.x         = -0x1000;
         obj_24->position.y         = -0x1400;
@@ -1911,8 +1911,8 @@ void st17_event_35_script_1_step_1(STAGE_ROOM *wp)
     }
     else if (wp->frame_10 == 30)
     {
-        st17_face_mouth_set_18b44(2);
-        st17_face_eyes_set_18b7c(2);
+        st17_face_eyes_set_18b44(2);
+        st17_face_mouth_set_18b7c(2);
     }
     st17_event_35_fade(wp);
     st17_face_update_18bb4((ST17_PL_FACE *)&Player_work);
@@ -1924,17 +1924,17 @@ void st17_event_35_script_1_step_2(STAGE_ROOM *wp)
     {
         case 25:
             Player_work.value_448 = 0x82;
-            st17_face_eyes_set_18b7c(3);
+            st17_face_mouth_set_18b7c(3);
             break;
         case 35:
-            st17_face_mouth_set_18b44(2);
-            st17_face_eyes_set_18b7c(1);
+            st17_face_eyes_set_18b44(2);
+            st17_face_mouth_set_18b7c(1);
             break;
         case 45:
-            st17_face_eyes_set_18b7c(3);
+            st17_face_mouth_set_18b7c(3);
             break;
         case 65:
-            st17_face_eyes_set_18b7c(1);
+            st17_face_mouth_set_18b7c(1);
             break;
     }
     st17_event_35_fade(wp);
@@ -2127,16 +2127,16 @@ void st17_event_35_fade(STAGE_ROOM *wp)
     addPrim(&Disp_env_ptr->ot_74, mode);
 }
 
-void st17_face_mouth_set_18b44(sint32 index)
+void st17_face_eyes_set_18b44(sint32 index)
 {
     D_80122B78.shape_8 = D_80122B78.prev_9 = D_80122B78.index_A = 0;
-    D_80122B78.mouth_0                                          = D_80121FBC[index];
+    D_80122B78.eyes_0 = D_80121FBC[index];
 }
 
-void st17_face_eyes_set_18b7c(sint32 index)
+void st17_face_mouth_set_18b7c(sint32 index)
 {
     D_80122B78.shape_B = D_80122B78.prev_C = D_80122B78.index_D = 0;
-    D_80122B78.eyes_4                                           = D_80121FCC[index];
+    D_80122B78.mouth_4 = D_80121FCC[index];
 }
 
 void st17_face_update_18bb4(ST17_PL_FACE *pl)
@@ -2144,9 +2144,9 @@ void st17_face_update_18bb4(ST17_PL_FACE *pl)
     ST17_FACE *face;
 
     face = &D_80122B78;
-    if (face->mouth_0[face->index_A + 1] != 0x7E)
+    if (face->eyes_0[face->index_A + 1] != 0x7E)
     {
-        if (face->mouth_0[face->index_A + 1] == 0x7F)
+        if (face->eyes_0[face->index_A + 1] == 0x7F)
         {
             face->index_A = 0;
         }
@@ -2155,10 +2155,10 @@ void st17_face_update_18bb4(ST17_PL_FACE *pl)
             face->index_A++;
         }
     }
-    face->prev_9 = face->shape_8 = face->mouth_0[face->index_A];
-    if (face->eyes_4[face->index_D + 1] != 0x7E)
+    face->prev_9 = face->shape_8 = face->eyes_0[face->index_A];
+    if (face->mouth_4[face->index_D + 1] != 0x7E)
     {
-        if (face->eyes_4[face->index_D + 1] == 0x7F)
+        if (face->mouth_4[face->index_D + 1] == 0x7F)
         {
             face->index_D = 0;
         }
@@ -2167,9 +2167,9 @@ void st17_face_update_18bb4(ST17_PL_FACE *pl)
             face->index_D++;
         }
     }
-    face->prev_C = face->shape_B = face->eyes_4[face->index_D];
-    pl->mouth_168                = face->shape_8;
-    pl->eyes_169                 = face->shape_B;
+    face->prev_C = face->shape_B = face->mouth_4[face->index_D];
+    pl->eyes_168  = face->shape_8;
+    pl->mouth_169 = face->shape_B;
 }
 
 void st17_event_36_run(STAGE_ROOM *wp)

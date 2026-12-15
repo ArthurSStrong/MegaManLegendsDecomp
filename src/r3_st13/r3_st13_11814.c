@@ -1001,20 +1001,20 @@ sint32 st13_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-void st13_pl_mouth_set(sint32 index)
+void st13_pl_eyes_set(sint32 index)
 {
     st13_pl_face.index_E = 0;
     st13_pl_face.shape_C = 0;
     st13_pl_face.prev_D  = -1;
-    st13_pl_face.mouth_4 = st13_pl_mouth_tbl[index];
+    st13_pl_face.eyes_4  = st13_pl_eyes_tbl[index];
 }
 
-void st13_pl_eyes_set(sint32 index)
+void st13_pl_mouth_set(sint32 index)
 {
     st13_pl_face.index_11 = 0;
     st13_pl_face.shape_F  = 0;
     st13_pl_face.prev_10  = -1;
-    st13_pl_face.eyes_8   = st13_pl_eyes_tbl[index];
+    st13_pl_face.mouth_8  = st13_pl_mouth_tbl[index];
 }
 
 void st13_pl_face_update(void)
@@ -1024,7 +1024,7 @@ void st13_pl_face_update(void)
 
     pl   = &STAGE_PL;
     face = &st13_pl_face;
-    switch (face->mouth_4[face->index_E + 1])
+    switch (face->eyes_4[face->index_E + 1])
     {
         case 0x7E:
             break;
@@ -1035,8 +1035,8 @@ void st13_pl_face_update(void)
             face->index_E++;
             break;
     }
-    face->prev_D = face->shape_C = face->mouth_4[face->index_E];
-    switch (face->eyes_8[face->index_11 + 1])
+    face->prev_D = face->shape_C = face->eyes_4[face->index_E];
+    switch (face->mouth_8[face->index_11 + 1])
     {
         case 0x7E:
             break;
@@ -1047,7 +1047,7 @@ void st13_pl_face_update(void)
             face->index_11++;
             break;
     }
-    face->prev_10 = face->shape_F = face->eyes_8[face->index_11];
+    face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
     pl->value_168                 = face->shape_C;
     pl->value_169                 = face->shape_F;
 }
@@ -1078,8 +1078,8 @@ void st13_event_script_step_1(STAGE_ROOM *wp)
     if (wp->frame_10 == 1)
     {
         STAGE_PL.value_448 = 0x82;
-        st13_pl_mouth_set(0);
         st13_pl_eyes_set(0);
+        st13_pl_mouth_set(0);
     }
     st13_pl_face_update();
 }

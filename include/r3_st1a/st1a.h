@@ -31,8 +31,8 @@ typedef struct
 {
     sint16 timer_0;  // 0
     sint16 value_2;  // 2: animation speed
-    sint8 *mouth_4;  // 4: shape, then a byte 0x7E (hold) or 0x7F (loop)
-    sint8 *eyes_8;   // 8
+    sint8 *eyes_4;   // 4: shape, then a byte 0x7E (hold) or 0x7F (loop)
+    sint8 *mouth_8;  // 8
     sint8 shape_C;   // C
     sint8 prev_D;    // D
     sint8 index_E;   // E
@@ -831,13 +831,13 @@ extern STAGE_FACE8 st1a_pl_face_2438;
 extern STAGE_FACE8 st1a_pl_face_39dc;
 extern STAGE_FACE2 st1a_pl_face_6fbc;
 
-extern sint8 *st1a_pl_mouth_tbl_2438[];
 extern sint8 *st1a_pl_eyes_tbl_2438[];
-extern sint8 *st1a_pl_mouth_tbl_39dc[];
-
+extern sint8 *st1a_pl_mouth_tbl_2438[];
 extern sint8 *st1a_pl_eyes_tbl_39dc[];
-extern sint8 *st1a_pl_mouth_tbl_6fbc[];
+
+extern sint8 *st1a_pl_mouth_tbl_39dc[];
 extern sint8 *st1a_pl_eyes_tbl_6fbc[];
+extern sint8 *st1a_pl_mouth_tbl_6fbc[];
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_0_tbl[];
 extern STAGE_PART_FUNC st1a_w5a4_13_00_variant_tbl[];
 
@@ -846,8 +846,8 @@ extern STAGE_PART_FUNC st1a_w50_3b_main_tbl[];
 void st1a_spark_thrower_chase_reset(ST1A_OBJ *wp);
 
 void st1a_entry_set_6f38(sint32 index);
-void st1a_face_mouth_set_6fbc(sint32 index);
-void st1a_face_eyes_set_6ff4(sint32 index);
+void st1a_face_eyes_set_6fbc(sint32 index);
+void st1a_face_mouth_set_6ff4(sint32 index);
 
 extern ST1A_SCENE_FUNC *st1a_w5a4_05_07_variant_tbl[];
 
@@ -871,12 +871,12 @@ void st1a_face_update_165fc(STAGE_OBJ *wp, STAGE_FACE *face);
 void st1a_spark_thrower_chase_start(STAGE_OBJ *wp);
 void st1a_spark_thrower_knock_land(STAGE_OBJ *wp);
 
-// Player_work's face shapes (mouth and eyes) at +0x168.
+// Player_work's face shapes (eyes and mouth) at +0x168.
 typedef struct
 {
     uint8 reserved00[0x168]; // 000
-    sint8 mouth_168;         // 168
-    sint8 eyes_169;          // 169
+    sint8 eyes_168;          // 168
+    sint8 mouth_169;         // 169
 } ST1A_PL_FACE;
 
 typedef struct
@@ -888,8 +888,8 @@ typedef struct
     sint8 prev_4;        // 4
     sint8 index_5;       // 5
     uint8 reserved06[2]; // 6
-    sint8 *mouth_8;      // 8
-    sint8 *eyes_C;       // C
+    sint8 *eyes_8;       // 8
+    sint8 *mouth_C;      // C
 } ST1A_FACE2;
 
 void st1a_face_update_24a8(void);
@@ -955,8 +955,8 @@ typedef union
 
 void st1a_w5a4_0b_0b_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST1A_TALK *talk);
 
-void st1a_face_mouth_set_157d8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st1a_face_eyes_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_eyes_set_157d8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_mouth_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 // ---- ported declarations
 // A view of the work slots r3_st1d's remaining routines take, with the fields named by offset
@@ -1584,13 +1584,13 @@ void st1a_face_update_17950(STAGE_OBJ *wp, STAGE_FACE2 *face);
 
 void st1a_w50_37_open_1(ST1A_50 *wp);
 
-// Sets a face's mouth and eye scripts as one statement (the do-while changes
+// Sets a face's eye and mouth scripts as one statement (the do-while changes
 // st1a_w5a4_13_00_variant_1_init's register allocation; found by the permuter).
-#define ST1A_FACE_SCRIPTS(face, mouth, eyes)                                                       \
+#define ST1A_FACE_SCRIPTS(face, eyes, mouth)                                                       \
     do                                                                                             \
     {                                                                                              \
-        st1a_face_mouth_set_17910(face, mouth);                                                    \
-        st1a_face_eyes_set_17930(face, eyes);                                                      \
+        st1a_face_eyes_set_17910(face, eyes);                                                      \
+        st1a_face_mouth_set_17930(face, mouth);                                                    \
     } while (0)
 
 // A 0x3C0-byte slot with a talking face's scripts at +0x348 (st1a_em5b_move).
@@ -2490,8 +2490,8 @@ void st1a_w48_1c_open(ST1A_50 *wp);
 void st1a_w50_26_variant_2_draw(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
 void st1a_w48_1c_open(ST1A_50 *wp);
 
-void st1a_face_mouth_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st1a_face_eyes_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_eyes_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st1a_face_mouth_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void st1a_shl30_aim(ST1A_PIECES *wp);
 void st1a_shl30_atari_set(ST1A_PIECES *wp);

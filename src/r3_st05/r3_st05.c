@@ -978,10 +978,10 @@ void st05_event_06_script_1_step_14(STAGE_ROOM *wp)
     }
     else if (wp->frame_10 == 1)
     {
-        D_80137DAC = 0;
-        D_80137DB0 = 0;
-        D_80137DB4 = 0;
-        D_80137DB8 = 0;
+        st05_event_06_pl_talk_count = 0;
+        st05_event_06_pl_talk       = 0;
+        st05_event_06_pl_eyes       = 0;
+        st05_event_06_pl_mouth      = 0;
     }
     if (wp->reserved09[0] == 2)
     {
@@ -989,49 +989,49 @@ void st05_event_06_script_1_step_14(STAGE_ROOM *wp)
         {
             pl->value_448 = 0x81;
         }
-        D_80137DB4 = 6;
+        st05_event_06_pl_eyes = 6;
         if (wp->frame_10 == 0xF || wp->frame_10 == 0x2D)
         {
-            D_80137DB0 = 1;
+            st05_event_06_pl_talk = 1;
         }
         else if (wp->frame_10 == 0x19)
         {
-            D_80137DB0 = 0;
-            D_80137DAC = 0;
-            D_80137DB8 = 0;
+            st05_event_06_pl_talk       = 0;
+            st05_event_06_pl_talk_count = 0;
+            st05_event_06_pl_mouth      = 0;
         }
         else if (wp->frame_10 == 0x7D)
         {
-            D_80137DB0 = 0;
-            D_80137DAC = 0;
-            D_80137DB8 = 6;
+            st05_event_06_pl_talk       = 0;
+            st05_event_06_pl_talk_count = 0;
+            st05_event_06_pl_mouth      = 6;
         }
-        if (D_80137DB0 != 0)
+        if (st05_event_06_pl_talk != 0)
         {
-            switch ((D_80137DAC / 3) & 7)
+            switch ((st05_event_06_pl_talk_count / 3) & 7)
             {
                 case 2:
                 case 5:
-                    D_80137DB8 = 6;
+                    st05_event_06_pl_mouth = 6;
                     break;
                 case 0:
                 case 4:
                 case 6:
-                    D_80137DB8 = 0xA;
+                    st05_event_06_pl_mouth = 0xA;
                     break;
                 case 1:
                 case 3:
                 case 7:
-                    D_80137DB8 = 0;
+                    st05_event_06_pl_mouth = 0;
                     break;
             }
-            D_80137DAC++;
+            st05_event_06_pl_talk_count++;
         }
     }
     else if (wp->reserved09[0] == 4)
     {
-        D_80137DB4 = 6;
-        D_80137DB8 = 6;
+        st05_event_06_pl_eyes  = 6;
+        st05_event_06_pl_mouth = 6;
     }
     else if (wp->reserved09[0] == 7)
     {
@@ -1039,41 +1039,41 @@ void st05_event_06_script_1_step_14(STAGE_ROOM *wp)
         {
             pl->value_448 = 0x82;
         }
-        D_80137DB4 = 4;
+        st05_event_06_pl_eyes = 4;
         if (wp->frame_10 == 0xA)
         {
-            D_80137DB0 = 1;
+            st05_event_06_pl_talk = 1;
         }
         if (wp->frame_10 == 0x3C)
         {
-            D_80137DB0 = 0;
-            D_80137DAC = 0;
-            D_80137DB8 = 0;
+            st05_event_06_pl_talk       = 0;
+            st05_event_06_pl_talk_count = 0;
+            st05_event_06_pl_mouth      = 0;
         }
-        if (D_80137DB0 != 0)
+        if (st05_event_06_pl_talk != 0)
         {
-            switch ((D_80137DAC / 3) & 7)
+            switch ((st05_event_06_pl_talk_count / 3) & 7)
             {
                 case 0:
                 case 4:
                 case 6:
-                    D_80137DB8 = 0x16;
+                    st05_event_06_pl_mouth = 0x16;
                     break;
                 case 2:
                 case 5:
-                    D_80137DB8 = 0xA;
+                    st05_event_06_pl_mouth = 0xA;
                     break;
                 case 1:
                 case 3:
                 case 7:
-                    D_80137DB8 = 0;
+                    st05_event_06_pl_mouth = 0;
                     break;
             }
-            D_80137DAC++;
+            st05_event_06_pl_talk_count++;
         }
     }
-    STAGE_PL.value_168 = D_80137DB4;
-    STAGE_PL.value_169 = D_80137DB8;
+    STAGE_PL.value_168 = st05_event_06_pl_eyes;
+    STAGE_PL.value_169 = st05_event_06_pl_mouth;
 }
 
 void st05_event_06_script_1_step_22(STAGE_ROOM *wp)
@@ -1592,8 +1592,8 @@ void st05_pl_face_set(sint32 index)
 {
     st05_pl_face.shape_0 = st05_pl_face.prev_2 = st05_pl_face.index_4 = 0;
     st05_pl_face.shape_6 = st05_pl_face.prev_8 = st05_pl_face.index_A = 0;
-    st05_pl_face.mouth_C                                          = st05_pl_mouth_tbl[index];
-    st05_pl_face.eyes_10                                          = st05_pl_eyes_tbl[index];
+    st05_pl_face.eyes_C   = st05_pl_eyes_tbl[index];
+    st05_pl_face.mouth_10 = st05_pl_mouth_tbl[index];
 }
 
 void st05_pl_face_update(STAGE_PL_VIEW *pl)
@@ -1613,11 +1613,11 @@ void st05_pl_face_update(STAGE_PL_VIEW *pl)
             D_80137E04++;
         }
     }
-    face->shape_0 = face->mouth_C[face->index_4];
+    face->shape_0 = face->eyes_C[face->index_4];
     face->prev_8  = face->shape_6;
-    if (face->eyes_10[face->index_A + 1] != 0x3FFF)
+    if (face->mouth_10[face->index_A + 1] != 0x3FFF)
     {
-        if (face->eyes_10[face->index_A + 1] == 0x7FFF)
+        if (face->mouth_10[face->index_A + 1] == 0x7FFF)
         {
             face->index_A = 0;
         }
@@ -1626,7 +1626,7 @@ void st05_pl_face_update(STAGE_PL_VIEW *pl)
             face->index_A++;
         }
     }
-    face->shape_6 = face->eyes_10[face->index_A];
+    face->shape_6 = face->mouth_10[face->index_A];
     pl->value_168 = face->shape_0;
     pl->value_169 = face->shape_6;
 }

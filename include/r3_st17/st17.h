@@ -121,8 +121,8 @@ void st17_event_35_script_1_step_7(STAGE_ROOM *wp);
 void st17_burst_ball_fade(STAGE_FX *wp);
 void st17_w5a4_0b_01_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 void st17_w5a4_0b_01_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
-void st17_face_mouth_set_919c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_91c4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_919c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_91c4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0b_04_pose_2(STAGE_OBJ *wp);
 void st17_event_36_script_1_step_3(STAGE_ROOM *wp);
 void st17_w5a4_0f_00_action_2_start(STAGE_OBJ *wp);
@@ -230,8 +230,8 @@ void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp);
 // A talking face's two lip-sync scripts (ST07_FACE's layout; D_80122B78).
 typedef struct
 {
-    sint8 *mouth_0; // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
-    sint8 *eyes_4;  // 4
+    sint8 *eyes_0;  // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
+    sint8 *mouth_4; // 4
     sint8 shape_8;  // 8
     sint8 prev_9;   // 9
     sint8 index_A;  // A
@@ -250,16 +250,16 @@ typedef struct
     sint8 prev_4;        // 4
     sint8 index_5;       // 5
     uint8 reserved06[2]; // 6
-    sint8 *mouth_8;      // 8
-    sint8 *eyes_C;       // C
+    sint8 *eyes_8;       // 8
+    sint8 *mouth_C;      // C
 } ST17_FACE2;
 
-// Player_work's face shapes (mouth and eyes) at +0x168.
+// Player_work's face shapes (eyes and mouth) at +0x168.
 typedef struct
 {
     uint8 reserved00[0x168]; // 000
-    sint8 mouth_168;         // 168
-    sint8 eyes_169;          // 169
+    sint8 eyes_168;          // 168
+    sint8 mouth_169;         // 169
 } ST17_PL_FACE;
 
 extern ST17_FACE2 D_80122B68;
@@ -653,8 +653,8 @@ extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0
 void st17_w5a4_0f_00_damage(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);
 void st17_event_35_fade(STAGE_ROOM *wp);
-void st17_face_mouth_set_18b44(sint32 index);
-void st17_face_eyes_set_18b7c(sint32 index);
+void st17_face_eyes_set_18b44(sint32 index);
+void st17_face_mouth_set_18b7c(sint32 index);
 void st17_face_update_18bb4(ST17_PL_FACE *pl);
 void st17_face_set_17aa4(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);
@@ -1336,16 +1336,16 @@ void st17_homing_shot_fly(ST17_10C_B *wp);
 void st17_homing_shot_init(ST17_10C_B *wp);
 
 // Called before their definitions.
-void st17_face_mouth_set_6e94(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_6ebc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_72e0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_7308(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_7ea8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_7ed0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_832c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_8354(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_971c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_9744(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_6e94(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_6ebc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_72e0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_7308(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_7ea8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_7ed0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_832c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_8354(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_eyes_set_971c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_face_mouth_set_9744(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0f_00_side_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_shell_fire(STAGE_OBJ *wp);
 extern uint8 st17_event_37_camera_1[];

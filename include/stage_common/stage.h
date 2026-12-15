@@ -362,8 +362,8 @@ typedef struct
 {
     sint16 timer_0; // 0
     sint16 value_2; // 2
-    sint8 *mouth_4; // 4: shape, then a byte 0x7E (hold) or 0x7F (loop)
-    sint8 *eyes_8;  // 8
+    sint8 *eyes_4;  // 4: shape, then a byte 0x7E (hold) or 0x7F (loop)
+    sint8 *mouth_8; // 8
     sint8 shape_C;  // C
     sint8 prev_D;   // D
     sint8 index_E;  // E
@@ -446,14 +446,14 @@ typedef union
 // A talking face kept in halfwords (at a work slot's +0x4E0).
 typedef struct
 {
-    sint16 shape_0;  // 00
-    sint16 prev_2;   // 02
-    sint16 index_4;  // 04
-    sint16 shape_6;  // 06
-    sint16 prev_8;   // 08
-    sint16 index_A;  // 0A
-    sint16 *mouth_C; // 0C: shape, then 0x3FFF (hold) or 0x7FFF (loop)
-    sint16 *eyes_10; // 10
+    sint16 shape_0;   // 00
+    sint16 prev_2;    // 02
+    sint16 index_4;   // 04
+    sint16 shape_6;   // 06
+    sint16 prev_8;    // 08
+    sint16 index_A;   // 0A
+    sint16 *eyes_C;   // 0C: shape, then 0x3FFF (hold) or 0x7FFF (loop)
+    sint16 *mouth_10; // 10
 } STAGE_FACE16;
 
 // Two lip-sync script positions and their scripts (at a work slot's +0x4E0; st17's func_80107478 and the like reset them).
@@ -464,8 +464,8 @@ typedef struct
     sint8 count_5;       // 5
     sint8 index_6;       // 6
     sint8 count_7;       // 7
-    sint8 *mouth_8;      // 8
-    sint8 *eyes_C;       // C
+    sint8 *eyes_8;       // 8
+    sint8 *mouth_C;      // C
 } STAGE_LIPS;
 
 // The halfwords some objects keep at a work slot's +0x4E0 instead of a face.
@@ -1110,8 +1110,8 @@ typedef struct
 // A talking face's two lip-sync scripts, pointers first (r3_st07's ST07_FACE, r3_st17's ST17_FACE).
 typedef struct
 {
-    sint8 *mouth_0; // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
-    sint8 *eyes_4;  // 4
+    sint8 *eyes_0;  // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
+    sint8 *mouth_4; // 4
     sint8 shape_8;  // 8
     sint8 prev_9;   // 9
     sint8 index_A;  // A
@@ -1130,8 +1130,8 @@ typedef struct
     sint8 prev_4;        // 4
     sint8 index_5;       // 5
     uint8 reserved06[2]; // 6
-    sint8 *mouth_8;      // 8
-    sint8 *eyes_C;       // C
+    sint8 *eyes_8;       // 8
+    sint8 *mouth_C;      // C
 } STAGE_FACE8;
 
 // A scene task: one of eight records an event scene runs each frame, calling data_4 while

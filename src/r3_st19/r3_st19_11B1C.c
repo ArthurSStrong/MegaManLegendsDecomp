@@ -22,13 +22,13 @@ void st19_entry_set(sint32 index, uint8 arg1)
     ST19_ENTRY_REQ_PTR->rot      = pos[index].pad;
 }
 
-// Starts the player's mouth and eye scripts number `index` (st19_pl_mouth_tbl, st19_pl_eyes_tbl).
+// Starts the player's mouth and eye scripts number `index` (st19_pl_eyes_tbl, st19_pl_mouth_tbl).
 void st19_pl_face_set(sint32 index)
 {
     st19_pl_face.shape_0 = st19_pl_face.prev_1 = st19_pl_face.index_2 = 0;
-    st19_pl_face.mouth_8                                              = st19_pl_mouth_tbl[index];
+    st19_pl_face.eyes_8 = st19_pl_eyes_tbl[index];
     st19_pl_face.shape_3 = st19_pl_face.prev_4 = st19_pl_face.index_5 = 0;
-    st19_pl_face.eyes_C                                               = st19_pl_eyes_tbl[index];
+    st19_pl_face.mouth_C = st19_pl_mouth_tbl[index];
 }
 
 // Steps the stage face's mouth and eye scripts and shows the shapes on the player.
@@ -37,7 +37,7 @@ void st19_pl_face_update(STAGE_PL_VIEW *pl)
     STAGE_FACE8 *face;
 
     face = &st19_pl_face;
-    switch (face->mouth_8[face->index_2 + 1])
+    switch (face->eyes_8[face->index_2 + 1])
     {
         case 0x7E:
             break;
@@ -48,8 +48,8 @@ void st19_pl_face_update(STAGE_PL_VIEW *pl)
             face->index_2++;
             break;
     }
-    face->prev_1 = face->shape_0 = face->mouth_8[face->index_2];
-    switch (face->eyes_C[face->index_5 + 1])
+    face->prev_1 = face->shape_0 = face->eyes_8[face->index_2];
+    switch (face->mouth_C[face->index_5 + 1])
     {
         case 0x7E:
             break;
@@ -60,7 +60,7 @@ void st19_pl_face_update(STAGE_PL_VIEW *pl)
             face->index_5++;
             break;
     }
-    face->prev_4 = face->shape_3 = face->eyes_C[face->index_5];
+    face->prev_4 = face->shape_3 = face->mouth_C[face->index_5];
     pl->value_168                = face->shape_0;
     pl->value_169                = face->shape_3;
 }
@@ -116,20 +116,20 @@ void st19_w48_1f_emitters_open(sint32 variant)
     }
 }
 
-void st19_pl_face2_mouth_set(sint32 index)
+void st19_pl_face2_eyes_set(sint32 index)
 {
     st19_pl_face2.index_E = 0;
     st19_pl_face2.shape_C = 0;
     st19_pl_face2.prev_D  = -1;
-    st19_pl_face2.mouth_4 = st19_pl_face2_mouth_tbl[index];
+    st19_pl_face2.eyes_4  = st19_pl_face2_eyes_tbl[index];
 }
 
-void st19_pl_face2_eyes_set(sint32 index)
+void st19_pl_face2_mouth_set(sint32 index)
 {
     st19_pl_face2.index_11 = 0;
     st19_pl_face2.shape_F  = 0;
     st19_pl_face2.prev_10  = -1;
-    st19_pl_face2.eyes_8   = st19_pl_face2_eyes_tbl[index];
+    st19_pl_face2.mouth_8  = st19_pl_face2_mouth_tbl[index];
 }
 
 // Steps the stage face's mouth and eye scripts and shows the shapes on the player.
@@ -140,7 +140,7 @@ void st19_pl_face2_update(void)
 
     pl   = &STAGE_PL;
     face = &st19_pl_face2;
-    switch (face->mouth_4[face->index_E + 1])
+    switch (face->eyes_4[face->index_E + 1])
     {
         case 0x7E:
             break;
@@ -151,8 +151,8 @@ void st19_pl_face2_update(void)
             face->index_E++;
             break;
     }
-    face->prev_D = face->shape_C = face->mouth_4[face->index_E];
-    switch (face->eyes_8[face->index_11 + 1])
+    face->prev_D = face->shape_C = face->eyes_4[face->index_E];
+    switch (face->mouth_8[face->index_11 + 1])
     {
         case 0x7E:
             break;
@@ -163,7 +163,7 @@ void st19_pl_face2_update(void)
             face->index_11++;
             break;
     }
-    face->prev_10 = face->shape_F = face->eyes_8[face->index_11];
+    face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
     pl->value_168                 = face->shape_C;
     pl->value_169                 = face->shape_F;
 }
@@ -357,13 +357,13 @@ void st19_event_script_step_2(STAGE_OBJ *wp)
 {
     if (wp->value_10 == 0)
     {
-        st19_pl_face2_mouth_set(0);
         st19_pl_face2_eyes_set(0);
+        st19_pl_face2_mouth_set(0);
     }
     if (wp->value_10 == 0x1E)
     {
-        st19_pl_face2_mouth_set(0);
         st19_pl_face2_eyes_set(0);
+        st19_pl_face2_mouth_set(0);
     }
     st19_pl_face2_update();
 }
@@ -388,7 +388,7 @@ void st19_event_script_step_3(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 12)
     {
-        st19_pl_face2_mouth_set(1);
+        st19_pl_face2_eyes_set(1);
         STAGE_PL.value_448 = 0x82;
     }
     st19_pl_face2_update();
@@ -410,11 +410,11 @@ void st19_event_script_step_5(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 10)
     {
-        st19_pl_face2_mouth_set(2);
+        st19_pl_face2_eyes_set(2);
     }
     if (wp->frame_10 == 25)
     {
-        st19_pl_face2_eyes_set(2);
+        st19_pl_face2_mouth_set(2);
         STAGE_PL.value_448 = 0x83;
     }
     st19_pl_face2_update();
@@ -426,8 +426,8 @@ void st19_event_script_step_6(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 10)
     {
-        st19_pl_face2_mouth_set(1);
-        st19_pl_face2_eyes_set(0);
+        st19_pl_face2_eyes_set(1);
+        st19_pl_face2_mouth_set(0);
     }
     if (wp->frame_10 == 0x19)
     {
@@ -587,16 +587,16 @@ void st19_event_script_step_10(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 1)
     {
-        st19_pl_face2_mouth_set(3);
-        st19_pl_face2_eyes_set(0);
+        st19_pl_face2_eyes_set(3);
+        st19_pl_face2_mouth_set(0);
     }
     if (wp->frame_10 == 10)
     {
-        st19_pl_face2_mouth_set(4);
+        st19_pl_face2_eyes_set(4);
     }
     if (wp->frame_10 == 0x28)
     {
-        st19_pl_face2_eyes_set(4);
+        st19_pl_face2_mouth_set(4);
         STAGE_PL.value_448 = 0x84;
     }
     if (wp->frame_10 == 0x190)
@@ -1216,15 +1216,15 @@ void st19_face_set_139e4(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->mouth_C               = D_80119AE0[index];
-    face->eyes_10               = D_80119B60[index];
+    face->eyes_C   = D_80119AE0[index];
+    face->mouth_10 = D_80119B60[index];
 }
 
 void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face)
 {
-    if (face->mouth_C[face->index_4 + 1] != 0x3FFF)
+    if (face->eyes_C[face->index_4 + 1] != 0x3FFF)
     {
-        if (face->mouth_C[face->index_4 + 1] == 0x7FFF)
+        if (face->eyes_C[face->index_4 + 1] == 0x7FFF)
         {
             face->index_4 = 0;
         }
@@ -1233,15 +1233,15 @@ void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_4++;
         }
     }
-    face->shape_0 = face->mouth_C[face->index_4];
+    face->shape_0 = face->eyes_C[face->index_4];
     if (face->shape_0 != face->prev_2)
     {
         Model_uv_copy(wp->model_88, 0x10000F, Uv_cell_offset(face->shape_0, 0x33, 0x37, 5));
     }
     face->prev_2 = face->shape_0;
-    if (face->eyes_10[face->index_A + 1] != 0x3FFF)
+    if (face->mouth_10[face->index_A + 1] != 0x3FFF)
     {
-        if (face->eyes_10[face->index_A + 1] == 0x7FFF)
+        if (face->mouth_10[face->index_A + 1] == 0x7FFF)
         {
             face->index_A = 0;
         }
@@ -1250,7 +1250,7 @@ void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face)
             face->index_A++;
         }
     }
-    face->shape_6 = face->eyes_10[face->index_A];
+    face->shape_6 = face->mouth_10[face->index_A];
     if (face->shape_6 != face->prev_8)
     {
         Model_uv_copy(wp->model_88, 0x120011, Uv_cell_offset(face->shape_6, 0x33, 0x37, 5));
