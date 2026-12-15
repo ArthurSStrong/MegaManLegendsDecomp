@@ -599,7 +599,7 @@ void st05_em00_06_action_3(ST05_GUARD *wp)
         case 4:
             if (!(ctl->hit_14 & 0x20000000))
             {
-                if (ctl->timer_4 == D_80130B6C[wp->routine_3] && ctl->sparks_34 < 3)
+                if (ctl->timer_4 == st05_em00_06_spark_time[wp->routine_3] && ctl->sparks_34 < 3)
                 {
                     for (i = 0; i < 4; i++)
                     {
@@ -831,9 +831,9 @@ sint32 st05_em00_06_damage(ST05_GUARD *wp)
                     fx->flags_0         = 1;
                     fx->kind_2          = 0x83;
                     fx->variant_3       = 3;
-                    fx->sprite.pos_8[0] = wp->joint_180[D_80130B88[i]].x;
-                    fx->sprite.pos_8[1] = wp->joint_180[D_80130B88[i]].y - i * 12;
-                    fx->sprite.pos_8[2] = wp->joint_180[D_80130B88[i]].z;
+                    fx->sprite.pos_8[0] = wp->joint_180[st05_em00_06_damage_joints[i]].x;
+                    fx->sprite.pos_8[1] = wp->joint_180[st05_em00_06_damage_joints[i]].y - i * 12;
+                    fx->sprite.pos_8[2] = wp->joint_180[st05_em00_06_damage_joints[i]].z;
                 }
                 wp->routine_1             = 3;
                 *(uint16 *)&wp->routine_2 = 0;

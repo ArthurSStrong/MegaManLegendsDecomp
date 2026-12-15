@@ -599,10 +599,10 @@ extern uint8 st05_bomber_walk_odds_tbl[];
 extern uint8 st05_em00_05_box[];
 // Where each variant of st05_em00_05_action_2's actor walks to (x, z) and its turn speed (pad).
 extern STCOM_SVECTOR st05_em00_05_target_tbl[];
-extern uint8 D_80130B6C[];
-// Joints that spark, by the step in D_80130B6C (st05_em00_06_action_3).
+extern uint8 st05_em00_06_spark_time[];
+// Joints that spark, by the step in st05_em00_06_spark_time (st05_em00_06_action_3).
 extern uint8 D_80130B70[][4];
-extern uint8 D_80130B88[];
+extern uint8 st05_em00_06_damage_joints[];
 extern uint8 st05_em1a_box[];
 extern sint32 D_801313C8[];
 extern uint8 st05_em1a_action_3_timer_tbl[];
@@ -665,11 +665,11 @@ extern sint16 *D_80131B8C;
 extern sint16 *D_80131B90;
 extern sint16 *D_80131B94;
 extern uint8 st05_w5a4_09_07_anim_tbl[];
-extern uint8 D_80131C9C[];
-extern uint8 D_80131CA4[];
-extern uint8 D_80131CAC[];
-extern uint8 D_80131CB4[];
-extern uint8 D_80131CBC[];
+extern uint8 st05_w48_0b_open_20268_dx_tbl[];
+extern uint8 st05_w48_0b_open_20268_dz_tbl[];
+extern uint8 st05_w48_0b_open_20348_dx_tbl[];
+extern uint8 st05_w48_0b_open_20348_dy_tbl[];
+extern uint8 st05_w48_0b_open_20348_dz_tbl[];
 extern uint8 st05_pickup_box[];
 extern uint8 st05_shl22_point_tbl[][2]; // points (x, z) in 256-unit steps
 extern uint8 D_801322CD[];
@@ -690,7 +690,7 @@ extern STCOM_SVECTOR st05_w50_1e_cell_pos_tbl[];    // by value_E (st05_w50_1e_c
 // Camera angles by variant and value_E (st05_w50_1e_close).
 extern STCOM_SVECTOR st05_w50_1e_cam_rot_tbl[][4];
 extern uint8 st05_w50_23_model[];
-extern uint8 D_801378BC[];
+extern uint8 st05_w50_32_msg_tbl[];
 extern uint8 D_801378BD[];
 // The shop counters' time limits by kind: st05_w50_32_prize_tbl's 0x34-byte records seen from
 // 0xC bytes earlier.
@@ -708,17 +708,17 @@ extern uint8 st05_event_06_pl_talk;
 extern uint16 st05_event_06_pl_eyes;
 extern uint16 st05_event_06_pl_mouth;
 extern uint8 st05_event_06_dark_on;
-extern uint8 D_80137DC4;
-extern uint8 D_80137DC5;
-extern uint8 D_80137DC6;
+extern uint8 st05_event_06_dark_r_0;
+extern uint8 st05_event_06_dark_g_0;
+extern uint8 st05_event_06_dark_b_0;
 extern uint8 D_80137DC7;
 extern sint16 D_80137DC8;
 extern sint16 D_80137DCA;
 extern sint16 D_80137DCC;
 extern sint16 D_80137DCE;
-extern uint8 D_80137DD4;
-extern uint8 D_80137DD5;
-extern uint8 D_80137DD6;
+extern uint8 st05_event_06_dark_r_1;
+extern uint8 st05_event_06_dark_g_1;
+extern uint8 st05_event_06_dark_b_1;
 extern uint8 D_80137DD7;
 extern sint16 D_80137DD8;
 extern sint16 D_80137DDA;
@@ -766,7 +766,7 @@ extern sint32 D_80138048;
 extern sint32 D_8013804C;
 extern sint16 st05_w5a4_09_05_face;
 extern uint8 D_80138084;
-extern STAGE_OBJ *D_80138088[2]; // [1] is st05_em2a_obj, the animal st05_em2a_init sets up
+extern STAGE_OBJ *st05_event_05_actors[2]; // [1] is st05_em2a_obj (st05_em2a_init)
 extern sint32 st05_em2a_push_x;
 extern sint32 D_801380A8;
 extern sint32 st05_em2a_push_z;
@@ -815,7 +815,7 @@ extern void *st05_room_spawn_tbl[];
 extern void *st05_room_exit_tbl[];
 extern uint8 st05_room_fog_tbl[][0x28];
 extern uint8 st05_room_shade_tbl[][8];
-extern STCOM_SVECTOR D_8012E44C[];
+extern STCOM_SVECTOR st05_room_swap_cells[];
 uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 sint32 Scr_cell_get(STCOM_SVECTOR *pos);
 
@@ -901,7 +901,7 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST05_ACTOR;
 
-extern ST05_ACTOR *st05_em2a_obj; // the animal st05_em2a_init sets up (D_80138088[1])
+extern ST05_ACTOR *st05_em2a_obj; // the animal st05_em2a_init sets up (st05_event_05_actors[1])
 
 typedef void (*ST05_ACTOR_FUNC)(ST05_ACTOR *wp);
 
@@ -2388,7 +2388,7 @@ void SetTile(ST05_TILE *p);
 
 // A full-screen tile and its draw mode per display buffer (st05_event_06_step_4 sets them up,
 // st05_event_06_dark_draw draws them; the tiles' fields are also reached as their own symbols,
-// D_80137DC4..D_80137DDE).
+// st05_event_06_dark_r_0..D_80137DDE).
 extern ST05_TILE st05_event_06_dark_tiles[2];
 extern DR_MODE st05_event_06_dark_modes[2];
 

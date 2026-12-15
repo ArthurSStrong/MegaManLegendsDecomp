@@ -56,7 +56,7 @@ void st05_room_init(void)
             }
             if (Sce_flag_test(0x214) && !Sce_flag_test(0x24A))
             {
-                pos = D_8012E44C;
+                pos = st05_room_swap_cells;
                 Map_obj_model_swap(Scr_cell_get(&pos[0]), 0xF0000);
                 Map_obj_model_swap(Scr_cell_get(&pos[1]), 0xF0100);
             }
@@ -281,8 +281,8 @@ void st05_event_05_step_0(STAGE_ROOM *wp)
         Sce_camera_work.cmd_C0 = st05_event_05_camera_1;
         wp->tbl_A4             = st05_event_05_script_1;
     }
-    wp->child_24      = D_80138088[0];
-    wp->child_28      = D_80138088[1];
+    wp->child_24      = st05_event_05_actors[0];
+    wp->child_28      = st05_event_05_actors[1];
     wp->reserved09[2] = 0;
     wp->reserved09[1] = 0;
     wp->timer_C       = 0;
@@ -672,12 +672,12 @@ void st05_event_06_script_1_step_0(STAGE_ROOM *wp)
         *(uint16 *)&b->routine_2 = 0;
         *(uint16 *)&c->routine_2 = 0;
         st05_event_06_dark_on    = 1;
-        D_80137DC4               = 0x40;
-        D_80137DC5               = 0x40;
-        D_80137DC6               = 0x10;
-        D_80137DD4               = 0x48;
-        D_80137DD5               = 0x48;
-        D_80137DD6               = 0x12;
+        st05_event_06_dark_r_0   = 0x40;
+        st05_event_06_dark_g_0   = 0x40;
+        st05_event_06_dark_b_0   = 0x10;
+        st05_event_06_dark_r_1   = 0x48;
+        st05_event_06_dark_g_1   = 0x48;
+        st05_event_06_dark_b_1   = 0x12;
     }
     if (wp->frame_10 == 0x64)
     {
@@ -720,12 +720,12 @@ void st05_event_06_script_1_step_2(STAGE_ROOM *wp)
         *(uint16 *)&b->routine_2 = 2;
         *(uint16 *)&c->routine_2 = 2;
         st05_event_06_dark_on    = 1;
-        D_80137DC4               = 0x40;
-        D_80137DC5               = 0x40;
-        D_80137DC6               = 0x10;
-        D_80137DD4               = 0x48;
-        D_80137DD5               = 0x48;
-        D_80137DD6               = 0x12;
+        st05_event_06_dark_r_0   = 0x40;
+        st05_event_06_dark_g_0   = 0x40;
+        st05_event_06_dark_b_0   = 0x10;
+        st05_event_06_dark_r_1   = 0x48;
+        st05_event_06_dark_g_1   = 0x48;
+        st05_event_06_dark_b_1   = 0x12;
     }
 }
 
@@ -833,16 +833,16 @@ void st05_event_06_script_1_step_9(STAGE_ROOM *wp)
         STAGE_PL.value_440    = 0;
         STAGE_PL.value_444    = 0;
         st05_event_06_dark_on = 1;
-        D_80137DC4 = D_80137DD4 = 8;
-        D_80137DC5 = D_80137DD5 = 8;
-        D_80137DC6 = D_80137DD6 = 8;
+        st05_event_06_dark_r_0 = st05_event_06_dark_r_1 = 8;
+        st05_event_06_dark_g_0 = st05_event_06_dark_g_1 = 8;
+        st05_event_06_dark_b_0 = st05_event_06_dark_b_1 = 8;
         pl->flags_0 |= 2;
     }
     else if (wp->frame_10 < 0x1A)
     {
-        D_80137DC4 = D_80137DD4 += 3;
-        D_80137DC5 = D_80137DD5 += 3;
-        D_80137DC6 = D_80137DD6 += 3;
+        st05_event_06_dark_r_0 = st05_event_06_dark_r_1 += 3;
+        st05_event_06_dark_g_0 = st05_event_06_dark_g_1 += 3;
+        st05_event_06_dark_b_0 = st05_event_06_dark_b_1 += 3;
     }
     if (wp->frame_10 <= 0x40)
     {

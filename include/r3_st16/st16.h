@@ -28,12 +28,12 @@ extern STAGE_FUNC st16_em0a_31_pose_tbl[];
 extern STAGE_OBJ_FUNC st16_w5a4_06_31_pose_tbl[];
 extern STAGE_FUNC st16_em27_31_tbl[];
 extern sint16 D_8010E050;
-extern sint8 *D_80103B8C[]; // eye scripts (st16_face_eyes_set_14a4)
-extern sint8 *D_80103B9C[]; // mouth scripts (st16_face_mouth_set_14cc)
-extern sint8 *D_80103C3C[];
-extern sint8 *D_80103C44[];
-extern sint8 *D_80103C4C[];
-extern sint8 *D_80103C54[];
+extern sint8 *st16_face_eyes_tbl_14a4[]; // eye scripts (st16_face_eyes_set_14a4)
+extern sint8 *st16_face_mouth_tbl_14cc[]; // mouth scripts (st16_face_mouth_set_14cc)
+extern sint8 *st16_face_eyes_tbl_1f34[];
+extern sint8 *st16_face_eyes_tbl_1f84[];
+extern sint8 *st16_face_mouth_tbl_1f5c[];
+extern sint8 *st16_face_mouth_tbl_1fac[];
 extern STAGE_OBJ_FUNC st16_w5a4_06_32_pose_tbl[];
 extern STAGE_FUNC st16_em27_32_tbl[];
 extern STAGE_FX_FUNC st16_jet_flame_tbl[];

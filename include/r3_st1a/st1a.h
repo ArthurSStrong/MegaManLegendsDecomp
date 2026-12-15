@@ -660,18 +660,18 @@ extern STAGE_SLOT_FUNC st1a_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st1a_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st1a_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st1a_room_script_tbl[];
-extern sint8 *D_801320F0[];
-extern sint8 *D_80132100[];
-extern sint8 *D_8013258C[];
-extern sint8 *D_801325DC[];
-extern sint8 *D_801326B4[];
-extern sint8 *D_801326C8[];
-extern sint8 *D_801327F8[];
-extern sint8 *D_8013282C[];
-extern sint8 *D_80132A58[];
-extern sint8 *D_80132A98[];
-extern sint8 *D_80132D38[];
-extern sint8 *D_80132D64[];
+extern sint8 *st1a_face_eyes_tbl_11bf0[];
+extern sint8 *st1a_face_mouth_tbl_11c18[];
+extern sint8 *st1a_face_eyes_tbl_14478[];
+extern sint8 *st1a_face_mouth_tbl_144a0[];
+extern sint8 *st1a_face_eyes_tbl_14b20[];
+extern sint8 *st1a_face_mouth_tbl_14b48[];
+extern sint8 *st1a_face_eyes_tbl_157d8[];
+extern sint8 *st1a_face_mouth_tbl_15800[];
+extern sint8 *st1a_face_eyes_tbl_165ac[];
+extern sint8 *st1a_face_mouth_tbl_165d4[];
+extern sint8 *st1a_face_eyes_tbl_190c4[];
+extern sint8 *st1a_face_mouth_tbl_190ec[];
 
 // Used by functions still in assembly (types from their accesses).
 // A record of ROCK_NEO's table at Work_5A4_param_tbl, by kind.
@@ -751,7 +751,7 @@ extern uint16 st1a_shooter_fire_angle_tbl[];
 extern uint8 st1a_shooter_box[];
 // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
 extern STCOM_SVECTOR st1a_em58_fx_offset_tbl[];
-extern sint8 *D_80132164[];
+extern sint8 *st1a_face_eyes_tbl_11f40[];
 extern uint8 st1a_spark_thrower_box[];
 extern uint8 st1a_w5a4_13_02_select_weight0_tbl[];
 extern uint8 st1a_w5a4_13_02_select_weight1_tbl[];
@@ -780,7 +780,7 @@ extern uint8 st1a_shl34_box[];
 extern STCOM_FIXED_VECTOR st1a_shl35_scale;
 extern uint16 D_80133264[];
 extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]
-extern STCOM_SVECTOR D_801336A8[];         // the gate's two cells
+extern STCOM_SVECTOR st1a_w50_37_gate_cells[];         // the gate's two cells
 extern uint8 D_80138CDD[];
 extern uint8 D_80138CEC[];
 extern uint16 D_80138D24[];
@@ -819,12 +819,12 @@ void st1a_shl34_move(ST1A_OBJ *wp);
 
 void st1a_event_43_flicker(void *wp, sint32 arg);
 
-extern sint8 *D_8013231C[];
+extern sint8 *st1a_face_eyes_tbl_130a8[];
 void Close_WORK_50(void *wp);
 
-extern sint8 *D_801321B8[];
-extern sint8 *D_80132B2C[];
-extern sint8 *D_80132BAC[];
+extern sint8 *st1a_face_mouth_tbl_11f60[];
+extern sint8 *st1a_face_eyes_tbl_17910[];
+extern sint8 *st1a_face_mouth_tbl_17930[];
 
 // Two talking faces kept in the stage data.
 extern STAGE_FACE8 st1a_pl_face_2438;
@@ -4250,8 +4250,8 @@ typedef struct
     uint16 pad_6;    // 6
 } ST1A_FLAME;
 
-extern ST1A_UV D_80138D6C[];
-extern ST1A_FLAME D_80138DE8[];
+extern ST1A_UV st1a_w48_1c_flame_uv_tbl[];
+extern ST1A_FLAME st1a_w48_1c_flame_tbl[];
 
 // A flying shard of a breaking wall (st1a_wall_shards_move): a quad from two corners, each moving.
 typedef struct

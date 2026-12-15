@@ -3579,9 +3579,9 @@ void st05_w5a4_09_05_init(ST05_HOLDER *wp)
             wp->target_520 = &Em_work_tbl[i];
         }
     }
-    wp->routine_1 = 0;
-    wp->value_524 = 0;
-    D_80138088[0] = (STAGE_OBJ *)wp;
+    wp->routine_1           = 0;
+    wp->value_524           = 0;
+    st05_event_05_actors[0] = (STAGE_OBJ *)wp;
     wp->routine_0++;
 }
 
@@ -4695,9 +4695,9 @@ void st05_w48_0b_open_20268(ST05_OBJ *wp)
             fx->variant_3       = 1;
             fx->value_C         = 0;
             fx->value_D         = 0;
-            fx->sprite.pos_8[0] = wp->position.x + (sint8)D_80131C9C[i];
+            fx->sprite.pos_8[0] = wp->position.x + (sint8)st05_w48_0b_open_20268_dx_tbl[i];
             fx->sprite.pos_8[1] = wp->position.y + (rand() & 0x3F) - 0x20;
-            fx->sprite.pos_8[2] = wp->position.z + (sint8)D_80131CA4[i];
+            fx->sprite.pos_8[2] = wp->position.z + (sint8)st05_w48_0b_open_20268_dz_tbl[i];
             fx->routine_1       = rand() & 0xF;
         }
     }
@@ -4718,9 +4718,9 @@ void st05_w48_0b_open_20348(ST05_OBJ *wp)
             fx->variant_3       = 1;
             fx->value_C         = 0;
             fx->value_D         = 0;
-            fx->sprite.pos_8[0] = wp->position.x + (sint8)D_80131CAC[i];
-            fx->sprite.pos_8[1] = wp->position.y + (sint8)D_80131CB4[i] - 0x78;
-            fx->sprite.pos_8[2] = wp->position.z + (sint8)D_80131CBC[i];
+            fx->sprite.pos_8[0] = wp->position.x + (sint8)st05_w48_0b_open_20348_dx_tbl[i];
+            fx->sprite.pos_8[1] = wp->position.y + (sint8)st05_w48_0b_open_20348_dy_tbl[i] - 0x78;
+            fx->sprite.pos_8[2] = wp->position.z + (sint8)st05_w48_0b_open_20348_dz_tbl[i];
             fx->routine_1       = rand() & 0xF;
         }
     }

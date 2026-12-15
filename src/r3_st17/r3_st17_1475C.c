@@ -2130,13 +2130,13 @@ void st17_event_35_fade(STAGE_ROOM *wp)
 void st17_face_eyes_set_18b44(sint32 index)
 {
     D_80122B78.shape_8 = D_80122B78.prev_9 = D_80122B78.index_A = 0;
-    D_80122B78.eyes_0 = D_80121FBC[index];
+    D_80122B78.eyes_0 = st17_face_eyes_tbl_18b44[index];
 }
 
 void st17_face_mouth_set_18b7c(sint32 index)
 {
     D_80122B78.shape_B = D_80122B78.prev_C = D_80122B78.index_D = 0;
-    D_80122B78.mouth_4 = D_80121FCC[index];
+    D_80122B78.mouth_4 = st17_face_mouth_tbl_18b7c[index];
 }
 
 void st17_face_update_18bb4(ST17_PL_FACE *pl)

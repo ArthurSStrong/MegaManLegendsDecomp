@@ -176,7 +176,7 @@ void st16_face_eyes_set_14a4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_80103B8C[index];
+    face->eyes_4  = st16_face_eyes_tbl_14a4[index];
 }
 
 void st16_face_mouth_set_14cc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -184,7 +184,7 @@ void st16_face_mouth_set_14cc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80103B9C[index];
+    face->mouth_8  = st16_face_mouth_tbl_14cc[index];
 }
 
 void st16_face_update_14f4(STAGE_OBJ *wp, STAGE_FACE *face)
@@ -500,7 +500,7 @@ void st16_face_eyes_set_1f34(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_80103C3C[index];
+    face->eyes_4  = st16_face_eyes_tbl_1f34[index];
 }
 
 void st16_face_mouth_set_1f5c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -508,7 +508,7 @@ void st16_face_mouth_set_1f5c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80103C4C[index];
+    face->mouth_8  = st16_face_mouth_tbl_1f5c[index];
 }
 
 void st16_face_eyes_set_1f84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -516,7 +516,7 @@ void st16_face_eyes_set_1f84(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_80103C44[index];
+    face->eyes_4  = st16_face_eyes_tbl_1f84[index];
 }
 
 void st16_face_mouth_set_1fac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -524,7 +524,7 @@ void st16_face_mouth_set_1fac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80103C54[index];
+    face->mouth_8  = st16_face_mouth_tbl_1fac[index];
 }
 
 void st16_face_update_1fd4(STAGE_OBJ *wp, STAGE_FACE *face)

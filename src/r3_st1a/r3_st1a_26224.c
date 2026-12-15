@@ -759,8 +759,8 @@ void st1a_w50_37_main_variant_0(STAGE_EV *wp)
             if (--wp->value_E == 0)
             {
                 Sound_call(0x185, 0, 0);
-                Map_obj_model_swap(Scr_cell_get(&D_801336A8[0]), 0x10060400);
-                Map_obj_model_swap(Scr_cell_get(&D_801336A8[1]), 0x10060500);
+                Map_obj_model_swap(Scr_cell_get(&st1a_w50_37_gate_cells[0]), 0x10060400);
+                Map_obj_model_swap(Scr_cell_get(&st1a_w50_37_gate_cells[1]), 0x10060500);
                 wp->value_F = 0;
                 if (pl->rotation.y < 0x800)
                 {
@@ -827,8 +827,8 @@ void st1a_w50_37_main_variant_0(STAGE_EV *wp)
             if (++wp->value_F == 0xF)
             {
                 wp->value_E = 0x20;
-                Map_obj_model_swap(Scr_cell_get(&D_801336A8[0]), 0x60400);
-                Map_obj_model_swap(Scr_cell_get(&D_801336A8[1]), 0x60500);
+                Map_obj_model_swap(Scr_cell_get(&st1a_w50_37_gate_cells[0]), 0x60400);
+                Map_obj_model_swap(Scr_cell_get(&st1a_w50_37_gate_cells[1]), 0x60500);
                 wp->routine_1++;
             }
             break;

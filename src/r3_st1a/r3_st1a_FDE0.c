@@ -1024,7 +1024,7 @@ void st1a_face_eyes_set_11bf0(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_801320F0[index];
+    face->eyes_4  = st1a_face_eyes_tbl_11bf0[index];
 }
 
 void st1a_face_mouth_set_11c18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
@@ -1032,7 +1032,7 @@ void st1a_face_mouth_set_11c18(ST1A_TALKER3 *wp, ST1A_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80132100[index];
+    face->mouth_8  = st1a_face_mouth_tbl_11c18[index];
 }
 
 void st1a_face_update_11c40(ST1A_TALKER3 *wp, ST1A_FACE *face)
@@ -1123,14 +1123,14 @@ void st1a_em5a_move(ST1A_OBJ *wp)
 void st1a_face_eyes_set_11f40(STAGE_FACE2 *face, sint32 index)
 {
     face->shape_8 = 0;
-    face->eyes_0  = D_80132164[index];
+    face->eyes_0  = st1a_face_eyes_tbl_11f40[index];
     face->prev_9  = 0;
 }
 
 void st1a_face_mouth_set_11f60(STAGE_FACE2 *face, sint32 index)
 {
     face->index_A = 0;
-    face->mouth_4 = D_801321B8[index];
+    face->mouth_4 = st1a_face_mouth_tbl_11f60[index];
     face->shape_B = 0;
 }
 
@@ -1617,7 +1617,7 @@ void st1a_face_eyes_set_130a8(void *wp, ST1A_EYES *face, sint32 index)
     face->index_A = 0;
     face->shape_8 = 0;
     face->prev_9  = -1;
-    face->eyes_4  = D_8013231C[index];
+    face->eyes_4  = st1a_face_eyes_tbl_130a8[index];
 }
 
 void st1a_face_update_130d0(ST1A_WATCHER *wp, ST1A_EYES *face)
@@ -2271,7 +2271,7 @@ void st1a_face_eyes_set_14478(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_8013258C[index];
+    face->eyes_4  = st1a_face_eyes_tbl_14478[index];
 }
 
 void st1a_face_mouth_set_144a0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -2279,7 +2279,7 @@ void st1a_face_mouth_set_144a0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_801325DC[index];
+    face->mouth_8  = st1a_face_mouth_tbl_144a0[index];
 }
 
 void st1a_face_update_144c8(STAGE_OBJ *wp, STAGE_FACE *face)
@@ -2494,7 +2494,7 @@ void st1a_face_eyes_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_801326B4[index];
+    face->eyes_4  = st1a_face_eyes_tbl_14b20[index];
 }
 
 void st1a_face_mouth_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -2502,7 +2502,7 @@ void st1a_face_mouth_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_801326C8[index];
+    face->mouth_8  = st1a_face_mouth_tbl_14b48[index];
 }
 
 void st1a_face_update_14b70(STAGE_OBJ *wp, STAGE_FACE *face)
@@ -2927,7 +2927,7 @@ void st1a_face_eyes_set_157d8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_801327F8[index];
+    face->eyes_4  = st1a_face_eyes_tbl_157d8[index];
 }
 
 void st1a_face_mouth_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -2935,7 +2935,7 @@ void st1a_face_mouth_set_15800(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_8013282C[index];
+    face->mouth_8  = st1a_face_mouth_tbl_15800[index];
 }
 
 void st1a_face_update_15828(STAGE_OBJ *wp, STAGE_FACE *face)
@@ -3378,7 +3378,7 @@ void st1a_face_eyes_set_165ac(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_80132A58[index];
+    face->eyes_4  = st1a_face_eyes_tbl_165ac[index];
 }
 
 void st1a_face_mouth_set_165d4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
@@ -3386,7 +3386,7 @@ void st1a_face_mouth_set_165d4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80132A98[index];
+    face->mouth_8  = st1a_face_mouth_tbl_165d4[index];
 }
 
 void st1a_face_update_165fc(STAGE_OBJ *wp, STAGE_FACE *face)
@@ -4052,14 +4052,14 @@ void st1a_spark_thrower_close(STAGE_OBJ *wp)
 void st1a_face_eyes_set_17910(STAGE_FACE2 *face, sint32 index)
 {
     face->shape_8 = 0;
-    face->eyes_0  = D_80132B2C[index];
+    face->eyes_0  = st1a_face_eyes_tbl_17910[index];
     face->prev_9  = 0;
 }
 
 void st1a_face_mouth_set_17930(STAGE_FACE2 *face, sint32 index)
 {
     face->index_A = 0;
-    face->mouth_4 = D_80132BAC[index];
+    face->mouth_4 = st1a_face_mouth_tbl_17930[index];
     face->shape_B = 0;
 }
 
@@ -4837,7 +4837,7 @@ void st1a_face_eyes_set_190c4(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
     face->index_E = 0;
     face->shape_C = 0;
     face->prev_D  = -1;
-    face->eyes_4  = D_80132D38[index];
+    face->eyes_4  = st1a_face_eyes_tbl_190c4[index];
 }
 
 void st1a_face_mouth_set_190ec(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
@@ -4845,7 +4845,7 @@ void st1a_face_mouth_set_190ec(ST1A_OBJ *wp, ST1A_FACE *face, sint32 index)
     face->index_11 = 0;
     face->shape_F  = 0;
     face->prev_10  = -1;
-    face->mouth_8  = D_80132D64[index];
+    face->mouth_8  = st1a_face_mouth_tbl_190ec[index];
 }
 
 void st1a_face_update_19114(ST1A_OBJ *wp, ST1A_FACE *face)

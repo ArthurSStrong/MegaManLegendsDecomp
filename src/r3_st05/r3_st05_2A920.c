@@ -665,7 +665,7 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
     switch (wp->routine_2)
     {
         case 0:
-            MojiTaskExec2(0, D_801378BC[wp->value_E * 5]);
+            MojiTaskExec2(0, st05_w50_32_msg_tbl[wp->value_E * 5]);
             wp->routine_2++;
             break;
         case 1:

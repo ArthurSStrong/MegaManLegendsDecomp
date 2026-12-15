@@ -585,11 +585,11 @@ extern uint8 st0d_exit_lock_tbl[][8];
 extern STAGE_ROOM2_FUNC *st0d_room_script_tbl[];
 extern STAGE_ROOM2_FUNC st0d_event_20_tbl[];
 extern STAGE_ROOM2_FUNC st0d_event_22_tbl[];
-extern sint8 *D_8010D570[]; // eye scripts (st0d_face_eyes_set_283c)
-extern sint8 *D_8010D5A8[]; // mouth scripts (st0d_face_mouth_set_2864)
-extern sint8 *D_8010D714[]; // eye scripts (st0d_face_eyes_set_3690)
-extern sint8 *D_8010D748[]; // mouth scripts (st0d_face_mouth_set_36b8)
-extern sint8 *D_8010D7B8[]; // eye scripts (st0d_face_eyes_set_3c90)
+extern sint8 *st0d_face_eyes_tbl_283c[]; // eye scripts (st0d_face_eyes_set_283c)
+extern sint8 *st0d_face_mouth_tbl_2864[]; // mouth scripts (st0d_face_mouth_set_2864)
+extern sint8 *st0d_face_eyes_tbl_3690[]; // eye scripts (st0d_face_eyes_set_3690)
+extern sint8 *st0d_face_mouth_tbl_36b8[]; // mouth scripts (st0d_face_mouth_set_36b8)
+extern sint8 *st0d_face_eyes_tbl_3c90[]; // eye scripts (st0d_face_eyes_set_3c90)
 extern STAGE_PART_FUNC st0d_smoke_variant_tbl[];
 extern uint8 st0d_smoke_u_tbl[];
 extern STAGE_OBJ_FUNC st0d_em55_tbl[];

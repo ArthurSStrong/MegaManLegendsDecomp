@@ -990,35 +990,35 @@ void st00_event_03_script_step_1(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0xE6)
     {
-        pos.x      = x - 0x40;
-        pos.y      = y - 0x174;
-        pos.z      = z + 0x58;
-        D_8012243C = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
-        pos.x      = -0x15E;
-        pos.y      = -0x226;
-        pos.z      = -0x384;
-        D_8012244C = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
+        pos.x                 = x - 0x40;
+        pos.y                 = y - 0x174;
+        pos.z                 = z + 0x58;
+        st00_event_03_smoke_0 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
+        pos.x                 = -0x15E;
+        pos.y                 = -0x226;
+        pos.z                 = -0x384;
+        st00_event_03_smoke_4 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0xF0)
     {
-        pos.x      = x + 0x7E;
-        pos.y      = y - 0x180;
-        pos.z      = z + 0x28;
-        D_80122440 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
+        pos.x                 = x + 0x7E;
+        pos.y                 = y - 0x180;
+        pos.z                 = z + 0x28;
+        st00_event_03_smoke_1 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0xF5)
     {
-        pos.x      = x + 0x38;
-        pos.y      = y - 0xE8;
-        pos.z      = z + 0x78;
-        D_80122444 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
+        pos.x                 = x + 0x38;
+        pos.y                 = y - 0xE8;
+        pos.z                 = z + 0x78;
+        st00_event_03_smoke_2 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
     if (wp->frame_10 == 0x104)
     {
-        pos.x      = x - 0x28;
-        pos.y      = y - 0x128;
-        pos.z      = z + 0xC4;
-        D_80122448 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
+        pos.x                 = x - 0x28;
+        pos.y                 = y - 0x128;
+        pos.z                 = z + 0xC4;
+        st00_event_03_smoke_3 = st00_smoke_column_open(&pos, 1, 1, 0, -2, 0);
     }
 }
 
@@ -1057,11 +1057,11 @@ void st00_event_03_script_step_7(STAGE_ROOM *wp)
         wp->child_28->routine_2 = 0;
         wp->child_24->routine_1 = 0;
         wp->child_24->routine_2 = 0;
-        Close_EFFECT_WORK(D_8012243C);
-        Close_EFFECT_WORK(D_80122440);
-        Close_EFFECT_WORK(D_80122444);
-        Close_EFFECT_WORK(D_80122448);
-        Close_EFFECT_WORK(D_8012244C);
+        Close_EFFECT_WORK(st00_event_03_smoke_0);
+        Close_EFFECT_WORK(st00_event_03_smoke_1);
+        Close_EFFECT_WORK(st00_event_03_smoke_2);
+        Close_EFFECT_WORK(st00_event_03_smoke_3);
+        Close_EFFECT_WORK(st00_event_03_smoke_4);
     }
     if (wp->frame_10 == 0x3C)
     {

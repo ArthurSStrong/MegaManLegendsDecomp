@@ -513,11 +513,11 @@ extern STAGE_SLOT_FUNC st19_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st19_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st19_room_script_tbl[];
 
-extern sint8 *D_80119CCC[];
-extern sint8 *D_80119D00[];
+extern sint8 *st19_face_eyes_tbl_14668[];
+extern sint8 *st19_face_mouth_tbl_14690[];
 extern sint16 *D_80119E68[];
-extern sint8 *D_8011A308[];
-extern sint8 *D_8011A378[];
+extern sint8 *st19_face_mouth_tbl_16038[];
+extern sint8 *st19_face_eyes_tbl_16060[];
 
 extern STAGE_FACE8 st19_pl_face;
 extern sint8 *st19_pl_eyes_tbl[];

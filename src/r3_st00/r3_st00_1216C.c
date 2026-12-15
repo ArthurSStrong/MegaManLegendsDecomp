@@ -2438,7 +2438,7 @@ void st00_w48_03_variant_0(STAGE_FX *wp)
         fx->z_20     = wp->z_20 + (rand() & 7) - 3;
         fx->mode_14  = 0x3D080026;
         fx->color_18 = 0x2C804040;
-        fx->u_22     = D_8011CDA8[0];
+        fx->u_22     = st00_w48_03_u_tbl[0];
         fx->v_23     = 0;
         if (wp->type_F == 0)
         {
@@ -2470,9 +2470,9 @@ void st00_obj_nop_174c4(void)
 void st00_w48_03_init(STAGE_FX *wp)
 {
     wp->y_1E += 6;
-    wp->u_22 = D_8011CDA8[wp->routine_2];
+    wp->u_22 = st00_w48_03_u_tbl[wp->routine_2];
     wp->routine_2++;
-    if (D_8011CDA8[wp->routine_2] == -1)
+    if (st00_w48_03_u_tbl[wp->routine_2] == -1)
     {
         wp->routine_0++;
     }

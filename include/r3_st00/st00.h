@@ -805,7 +805,7 @@ extern sint32 D_8011CD0C[];
 extern uint8 D_8011CD14[];
 extern uint8 D_8011CD20[];
 extern sint32 D_8011CD74[];
-extern sint16 D_8011CDA8[];
+extern sint16 st00_w48_03_u_tbl[];
 extern uint8 D_8011CDCC[];
 extern uint8 D_8011CDCD[];
 extern uint8 D_8011CDCE[];
@@ -1909,11 +1909,11 @@ void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp);
 void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp);
 
 // The sparks st00_event_03_script_step_1 starts and st00_event_03_script_step_7 ends.
-extern ST00_SPARK *D_8012243C;
-extern ST00_SPARK *D_80122440;
-extern ST00_SPARK *D_80122444;
-extern ST00_SPARK *D_80122448;
-extern ST00_SPARK *D_8012244C;
+extern ST00_SPARK *st00_event_03_smoke_0;
+extern ST00_SPARK *st00_event_03_smoke_1;
+extern ST00_SPARK *st00_event_03_smoke_2;
+extern ST00_SPARK *st00_event_03_smoke_3;
+extern ST00_SPARK *st00_event_03_smoke_4;
 
 ST00_SPARK *st00_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type, sint32 count,
                                    sint32 rise, uint8 hide);
