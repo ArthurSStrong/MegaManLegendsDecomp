@@ -21,37 +21,37 @@ extern STAGE_ROOM2_FUNC *st07_room_script_tbl[];
 extern STAGE_OBJ_FUNC st07_em00_16_tbl[];
 extern STAGE_OBJ_FUNC st07_em0b_16_tbl[];
 extern STAGE_OBJ_FUNC st07_em2b_16_tbl[];
-extern STAGE_MOUTH *D_80108C10[];
+extern STAGE_MOUTH *st07_w5a4_09_16_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
 #ifdef PORT
-#define D_80108C10_S (D_80108C10[0]) // native: one object (see st00.h)
+#define st07_w5a4_09_16_eyes_S (st07_w5a4_09_16_eyes[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_80108C10_S __asm__("D_80108C10");
+extern STAGE_MOUTH *st07_w5a4_09_16_eyes_S __asm__("st07_w5a4_09_16_eyes");
 #endif
-extern sint16 D_80108C14[];
-extern STAGE_MOUTH *D_80108C18[];
+extern sint16 st07_w5a4_09_16_eyes_timer[];
+extern STAGE_MOUTH *st07_w5a4_09_16_mouth[];
 #ifdef PORT
-#define D_80108C18_S (D_80108C18[0]) // native: one object (see st00.h)
+#define st07_w5a4_09_16_mouth_S (st07_w5a4_09_16_mouth[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_80108C18_S __asm__("D_80108C18");
+extern STAGE_MOUTH *st07_w5a4_09_16_mouth_S __asm__("st07_w5a4_09_16_mouth");
 #endif
-extern sint16 D_80108C1C[];
+extern sint16 st07_w5a4_09_16_mouth_timer[];
 extern STAGE_OBJ_FUNC st07_w5a4_09_16_tbl[];
-extern STAGE_MOUTH *D_80108C28[];
+extern STAGE_MOUTH *st07_w5a4_0b_16_eyes[];
 #ifdef PORT
-#define D_80108C28_S (D_80108C28[0]) // native: one object (see st00.h)
+#define st07_w5a4_0b_16_eyes_S (st07_w5a4_0b_16_eyes[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_80108C28_S __asm__("D_80108C28");
+extern STAGE_MOUTH *st07_w5a4_0b_16_eyes_S __asm__("st07_w5a4_0b_16_eyes");
 #endif
-extern sint16 D_80108C2C[];
-extern STAGE_MOUTH *D_80108C30[];
+extern sint16 st07_w5a4_0b_16_eyes_timer[];
+extern STAGE_MOUTH *st07_w5a4_0b_16_mouth[];
 #ifdef PORT
-#define D_80108C30_S (D_80108C30[0]) // native: one object (see st00.h)
+#define st07_w5a4_0b_16_mouth_S (st07_w5a4_0b_16_mouth[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_80108C30_S __asm__("D_80108C30");
+extern STAGE_MOUTH *st07_w5a4_0b_16_mouth_S __asm__("st07_w5a4_0b_16_mouth");
 #endif
-extern sint16 D_80108C34[];
+extern sint16 st07_w5a4_0b_16_mouth_timer[];
 extern STAGE_OBJ_FUNC st07_w5a4_0b_16_tbl[];
 
 // The floater (WORK_50 kind 0x14, st07_floater_move); child_48 of st07_event_16_script_step_6.
@@ -126,10 +126,10 @@ void Draw_dist_far(void);
 
 extern STAGE_LIP_CUES st07_w5a4_09_16_lip_cues;
 extern STAGE_LIP_CUES st07_w5a4_0b_16_lip_cues;
-extern STAGE_MOUTH *D_80106720[];
-extern STAGE_MOUTH *D_801067F4[];
-extern STAGE_MOUTH *D_80106A38[];
-extern STAGE_MOUTH *D_80106AC8[];
+extern STAGE_MOUTH *st07_w5a4_09_16_eyes_tbl[];
+extern STAGE_MOUTH *st07_w5a4_09_16_mouth_tbl[];
+extern STAGE_MOUTH *st07_w5a4_0b_16_eyes_tbl[];
+extern STAGE_MOUTH *st07_w5a4_0b_16_mouth_tbl[];
 extern STAGE_MOUTH_CUE D_8010682C[];
 extern STAGE_MOUTH_CUE D_80106844[];
 extern STAGE_MOUTH_CUE D_8010687C[];

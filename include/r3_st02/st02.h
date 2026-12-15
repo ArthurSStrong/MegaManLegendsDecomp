@@ -62,40 +62,40 @@ extern STAGE_OBJ_FUNC st02_w5a4_06_04_pose_tbl[];
 extern STAGE_OBJ_FUNC st02_w5a4_07_04_pose_tbl[];
 extern STAGE_FX_FUNC st02_puff_variant_tbl[];
 extern ST02_EV_FUNC st02_uv_anim_tbl[];
-extern STAGE_MOUTH *D_801075F0[];
-extern STAGE_MOUTH *D_80107614[];
-extern STAGE_MOUTH *D_8010781C[];
-extern STAGE_MOUTH *D_80107844[];
-extern STAGE_MOUTH *D_8010A5F8[];
+extern STAGE_MOUTH *st02_w5a4_05_04_eyes_tbl[];
+extern STAGE_MOUTH *st02_w5a4_05_04_mouth_tbl[];
+extern STAGE_MOUTH *st02_w5a4_06_04_eyes_tbl[];
+extern STAGE_MOUTH *st02_w5a4_06_04_mouth_tbl[];
+extern STAGE_MOUTH *st02_w5a4_05_04_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
 #ifdef PORT
-#define D_8010A5F8_S (D_8010A5F8[0]) // native: one object (see st00.h)
+#define st02_w5a4_05_04_eyes_S (st02_w5a4_05_04_eyes[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_8010A5F8_S __asm__("D_8010A5F8");
+extern STAGE_MOUTH *st02_w5a4_05_04_eyes_S __asm__("st02_w5a4_05_04_eyes");
 #endif
-extern sint16 D_8010A5FC[];
-extern STAGE_MOUTH *D_8010A600[];
+extern sint16 st02_w5a4_05_04_eyes_timer[];
+extern STAGE_MOUTH *st02_w5a4_05_04_mouth[];
 #ifdef PORT
-#define D_8010A600_S (D_8010A600[0]) // native: one object (see st00.h)
+#define st02_w5a4_05_04_mouth_S (st02_w5a4_05_04_mouth[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_8010A600_S __asm__("D_8010A600");
+extern STAGE_MOUTH *st02_w5a4_05_04_mouth_S __asm__("st02_w5a4_05_04_mouth");
 #endif
-extern sint16 D_8010A604[];
-extern STAGE_MOUTH *D_8010A610[];
+extern sint16 st02_w5a4_05_04_mouth_timer[];
+extern STAGE_MOUTH *st02_w5a4_06_04_eyes[];
 #ifdef PORT
-#define D_8010A610_S (D_8010A610[0]) // native: one object (see st00.h)
+#define st02_w5a4_06_04_eyes_S (st02_w5a4_06_04_eyes[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_8010A610_S __asm__("D_8010A610");
+extern STAGE_MOUTH *st02_w5a4_06_04_eyes_S __asm__("st02_w5a4_06_04_eyes");
 #endif
-extern sint16 D_8010A614[];
-extern STAGE_MOUTH *D_8010A618[];
+extern sint16 st02_w5a4_06_04_eyes_timer[];
+extern STAGE_MOUTH *st02_w5a4_06_04_mouth[];
 #ifdef PORT
-#define D_8010A618_S (D_8010A618[0]) // native: one object (see st00.h)
+#define st02_w5a4_06_04_mouth_S (st02_w5a4_06_04_mouth[0]) // native: one object (see st00.h)
 #else
-extern STAGE_MOUTH *D_8010A618_S __asm__("D_8010A618");
+extern STAGE_MOUTH *st02_w5a4_06_04_mouth_S __asm__("st02_w5a4_06_04_mouth");
 #endif
-extern sint16 D_8010A61C[];
+extern sint16 st02_w5a4_06_04_mouth_timer[];
 extern STAGE_LIP_CUES st02_w5a4_05_04_lip_cues;
 extern STAGE_MOUTH_CUE D_80107644[];
 extern STAGE_MOUTH_CUE D_80107688[];
