@@ -1963,18 +1963,18 @@ void Draw_list_clear(void)
 }
 
 // Scales the quotient and remainder in place (q *= 51, r *= 42) before packing them.
-void Pl_face_set(sint32 unused, uint32 x, uint32 y)
+void Pl_face_set(sint32 unused, uint32 eyes, uint32 mouth)
 {
     uint32 q;
     uint32 r;
 
-    q = x / 6;
-    r = x % 6;
+    q = eyes / 6;
+    r = eyes % 6;
     q *= 51;
     r *= 42;
     face_part_uv_shift((void *)0x800F7820, q << 8 | r);
-    q = y / 6;
-    r = y % 6;
+    q = mouth / 6;
+    r = mouth % 6;
     q *= 51;
     r *= 42;
     face_part_uv_shift((void *)0x800F7830, q << 8 | r);

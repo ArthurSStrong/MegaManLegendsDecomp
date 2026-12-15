@@ -61,8 +61,8 @@ void st19_pl_face_update(STAGE_PL_VIEW *pl)
             break;
     }
     face->prev_4 = face->shape_3 = face->mouth_C[face->index_5];
-    pl->value_168                = face->shape_0;
-    pl->value_169                = face->shape_3;
+    pl->eyes_168  = face->shape_0;
+    pl->mouth_169 = face->shape_3;
 }
 
 // Spawns object kind 0x41.
@@ -164,8 +164,8 @@ void st19_pl_face2_update(void)
             break;
     }
     face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
-    pl->value_168                 = face->shape_C;
-    pl->value_169                 = face->shape_F;
+    pl->eyes_168  = face->shape_C;
+    pl->mouth_169 = face->shape_F;
 }
 
 // Not referenced.

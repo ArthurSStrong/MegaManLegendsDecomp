@@ -2335,7 +2335,7 @@ void st1a_face_update_14610(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_E++;
         }
     }
-    pl->value_168 = face->prev_D = face->shape_C = face->eyes_4[face->index_E];
+    pl->eyes_168 = face->prev_D = face->shape_C = face->eyes_4[face->index_E];
     if (face->mouth_8[face->index_11 + 1] != 0x7E)
     {
         if (face->mouth_8[face->index_11 + 1] == 0x7F)
@@ -2347,7 +2347,7 @@ void st1a_face_update_14610(STAGE_OBJ *wp, STAGE_FACE *face)
             face->index_11++;
         }
     }
-    pl->value_169 = face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
+    pl->mouth_169 = face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
 }
 
 #ifdef __wasm32__

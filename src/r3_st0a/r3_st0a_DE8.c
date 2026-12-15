@@ -390,8 +390,8 @@ void st0a_event_15_script_1_step_3(STAGE_ROOM *wp)
         Close_WORK_50(wp->child_3C);
         wp->routine_6      = 0;
         STAGE_PL.value_448 = 0x80;
-        STAGE_PL.value_168 = 0;
-        STAGE_PL.value_169 = 6;
+        STAGE_PL.eyes_168  = 0;
+        STAGE_PL.mouth_169 = 6;
         STAGE_PL.flags_0 |= 2;
     }
     switch (wp->routine_6)
@@ -440,8 +440,8 @@ void st0a_event_15_script_1_step_5(STAGE_ROOM *wp)
             if (wp->frame_10 == 0x32)
             {
                 pl->value_448 = 0x81;
-                pl->value_168 = 0;
-                pl->value_169 = 0;
+                pl->eyes_168  = 0;
+                pl->mouth_169 = 0;
                 wp->routine_6++;
             }
             break;

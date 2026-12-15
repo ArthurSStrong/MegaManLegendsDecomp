@@ -1048,8 +1048,8 @@ void st13_pl_face_update(void)
             break;
     }
     face->prev_10 = face->shape_F = face->mouth_8[face->index_11];
-    pl->value_168                 = face->shape_C;
-    pl->value_169                 = face->shape_F;
+    pl->eyes_168  = face->shape_C;
+    pl->mouth_169 = face->shape_F;
 }
 
 void st13_nop(void)

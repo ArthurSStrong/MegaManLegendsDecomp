@@ -253,8 +253,8 @@ void pl_world_update(PL_WORK *pl)
                 pl->routine_1             = 7;
                 *(uint16 *)&pl->routine_2 = 4;
                 pl->value46               = 0;
-                pl->value168              = 0;
-                pl->value169              = 0;
+                pl->eyes_168              = 0;
+                pl->mouth_169             = 0;
                 pl->value110              = 1;
                 pl->value111              = 0;
             }
@@ -282,7 +282,7 @@ void pl_world_update(PL_WORK *pl)
             pl->position_fixed.y = pl->position_fixed_prev.y;
         }
     }
-    Pl_face_set(pl, pl->value168, pl->value169);
+    Pl_face_set(pl, pl->eyes_168, pl->mouth_169);
 #ifdef __wasm32__
     Pl_key_unpack(pl, 0);
 #else
@@ -314,8 +314,8 @@ void Pl_move_init(PL_WORK *pl)
     pl->value18c                  = 0;
     pl->value190                  = 0;
     pl->value194                  = 0;
-    pl->value168                  = 0;
-    pl->value169                  = 0;
+    pl->eyes_168                  = 0;
+    pl->mouth_169                 = 0;
     pl->value104                  = 0;
     pl->value_ac                  = 0;
     pl->value105                  = 0;
@@ -1560,11 +1560,11 @@ void Pl_r1_damage(PL_WORK *pl)
                 pl_anim_set(pl, 0x21, 0, 1);
                 pl->value44 = 0x200;
             }
-            pl->value46  = 0;
-            pl->value48  = 0;
-            pl->value168 = 1;
-            pl->value169 = 1;
-            pl->value44a = 0;
+            pl->value46   = 0;
+            pl->value48   = 0;
+            pl->eyes_168  = 1;
+            pl->mouth_169 = 1;
+            pl->value44a  = 0;
             Pl00_shot_enable_off(pl);
             Pl_move(pl, pl->value44, pl->value46, pl->value48);
             Sound_key_off_voice(0x16);
@@ -1602,8 +1602,8 @@ void Pl_r1_damage(PL_WORK *pl)
                 pl->routine_1 = 8;
                 pl->routine_2 = 6;
                 pl->value71   = 0;
-                pl->value168  = 0;
-                pl->value169  = 0;
+                pl->eyes_168  = 0;
+                pl->mouth_169 = 0;
             }
             return;
     }
@@ -1618,13 +1618,13 @@ void Pl_r1_down(PL_WORK *pl)
             pl_anim_set(pl, 0x22, pl->routine_2 != 0 ? 6 : 0, 1);
             pl->value44 = -0x200;
             Pl00_shot_enable_off(pl);
-            pl->value46  = -0x160;
-            pl->value48  = 0;
-            pl->value74  = 1;
-            pl->value110 = -1;
-            pl->value168 = 1;
-            pl->value169 = 1;
-            pl->value44a = 0;
+            pl->value46   = -0x160;
+            pl->value48   = 0;
+            pl->value74   = 1;
+            pl->value110  = -1;
+            pl->eyes_168  = 1;
+            pl->mouth_169 = 1;
+            pl->value44a  = 0;
             Pl_move(pl, pl->value44, pl->value46, pl->value48);
             Sound_key_off_voice(0x16);
             Sound_call(0x98, 0, 0);
@@ -1664,8 +1664,8 @@ void Pl_r1_down(PL_WORK *pl)
                 pl->routine_2 = 6;
                 pl->value110  = 1;
                 pl->value71   = 0;
-                pl->value168  = 0;
-                pl->value169  = 0;
+                pl->eyes_168  = 0;
+                pl->mouth_169 = 0;
                 pl->value111  = 0x30;
             }
             else
@@ -1709,8 +1709,8 @@ void Pl_r1_down(PL_WORK *pl)
                 pl->routine_2 = 6;
                 pl->value110  = 1;
                 pl->value71   = 0;
-                pl->value168  = 0;
-                pl->value169  = 0;
+                pl->eyes_168  = 0;
+                pl->mouth_169 = 0;
                 pl->value111  = 0x30;
             }
             else
@@ -2861,8 +2861,8 @@ sint32 pl_recover_jump_start(PL_WORK *pl)
             pl->routine_1             = 9;
             *(uint16 *)&pl->routine_2 = 0x100;
         }
-        pl->value168 = 0;
-        pl->value169 = 0;
+        pl->eyes_168  = 0;
+        pl->mouth_169 = 0;
         return 1;
     }
     return 0;
@@ -3791,16 +3791,16 @@ reset:
 void Player_control_on(PL_WORK *pl)
 {
     Pl_face_set(pl, 0, 0);
-    pl->value449 = 0;
-    pl->value111 = 0;
-    pl->value71  = 0;
-    pl->value73  = 0;
-    pl->value188 = 0;
-    pl->value18c = 0;
-    pl->value190 = 0;
-    pl->value194 = 0;
-    pl->value168 = 0;
-    pl->value169 = 0;
+    pl->value449  = 0;
+    pl->value111  = 0;
+    pl->value71   = 0;
+    pl->value73   = 0;
+    pl->value188  = 0;
+    pl->value18c  = 0;
+    pl->value190  = 0;
+    pl->value194  = 0;
+    pl->eyes_168  = 0;
+    pl->mouth_169 = 0;
     if (pl->routine_0 & 1)
     {
         pl->routine_0 = 3;

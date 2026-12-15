@@ -846,13 +846,13 @@ void st05_event_06_script_1_step_9(STAGE_ROOM *wp)
     }
     if (wp->frame_10 <= 0x40)
     {
-        STAGE_PL.value_168 = 0;
-        STAGE_PL.value_169 = 0;
+        STAGE_PL.eyes_168  = 0;
+        STAGE_PL.mouth_169 = 0;
     }
     else
     {
-        STAGE_PL.value_168 = 0xC;
-        STAGE_PL.value_169 = 0xC;
+        STAGE_PL.eyes_168  = 0xC;
+        STAGE_PL.mouth_169 = 0xC;
     }
 }
 
@@ -868,8 +868,8 @@ void st05_event_06_script_1_step_10(STAGE_ROOM *wp)
     }
     else
     {
-        STAGE_PL.value_168 = 0;
-        STAGE_PL.value_169 = 0;
+        STAGE_PL.eyes_168  = 0;
+        STAGE_PL.mouth_169 = 0;
     }
 }
 
@@ -1072,8 +1072,8 @@ void st05_event_06_script_1_step_14(STAGE_ROOM *wp)
             st05_event_06_pl_talk_count++;
         }
     }
-    STAGE_PL.value_168 = st05_event_06_pl_eyes;
-    STAGE_PL.value_169 = st05_event_06_pl_mouth;
+    STAGE_PL.eyes_168  = st05_event_06_pl_eyes;
+    STAGE_PL.mouth_169 = st05_event_06_pl_mouth;
 }
 
 void st05_event_06_script_1_step_22(STAGE_ROOM *wp)
@@ -1097,8 +1097,8 @@ void st05_event_06_script_1_step_22(STAGE_ROOM *wp)
 
 void st05_event_06_script_1_step_23(void)
 {
-    STAGE_PL.value_168 = 0;
-    STAGE_PL.value_169 = 0;
+    STAGE_PL.eyes_168  = 0;
+    STAGE_PL.mouth_169 = 0;
 }
 
 void st05_entry_set(uint8 arg0)
@@ -1535,8 +1535,8 @@ void st05_event_07_script_1_step_2(STAGE_ROOM *wp)
     if (wp->frame_10 == 0)
     {
         pl                 = &Player_work;
-        STAGE_PL.value_168 = 0;
-        STAGE_PL.value_169 = 0;
+        STAGE_PL.eyes_168  = 0;
+        STAGE_PL.mouth_169 = 0;
         pl->flags_0 &= ~2;
         st05_event_07_child_next(wp);
     }
@@ -1627,8 +1627,8 @@ void st05_pl_face_update(STAGE_PL_VIEW *pl)
         }
     }
     face->shape_6 = face->mouth_10[face->index_A];
-    pl->value_168 = face->shape_0;
-    pl->value_169 = face->shape_6;
+    pl->eyes_168  = face->shape_0;
+    pl->mouth_169 = face->shape_6;
 }
 
 void st05_event_0e_step_2(STAGE_ROOM *wp)

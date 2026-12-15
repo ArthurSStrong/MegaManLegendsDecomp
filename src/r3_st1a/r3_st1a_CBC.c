@@ -174,8 +174,8 @@ void st1a_event_43_step_2(STAGE_ROOM *wp)
                 STAGE_PL.value_440   = 0;
                 STAGE_PL.value_442   = 0x800;
                 STAGE_PL.value_448   = 0;
-                STAGE_PL.value_168   = 0;
-                STAGE_PL.value_169   = 0;
+                STAGE_PL.eyes_168    = 0;
+                STAGE_PL.mouth_169   = 0;
                 pl->flags_0 |= 2;
                 STAGE_PL.flags_bd |= 0x10;
                 Draw_dist_far();
@@ -1542,8 +1542,8 @@ void st1a_event_44_step_2(STAGE_ROOM *wp)
                 STAGE_PL.value_440       = 0;
                 STAGE_PL.value_442       = 0x800;
                 STAGE_PL.value_448       = 0;
-                STAGE_PL.value_168       = 0;
-                STAGE_PL.value_169       = 0;
+                STAGE_PL.eyes_168        = 0;
+                STAGE_PL.mouth_169       = 0;
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
                 if (D_801396FC & 2)
@@ -2263,8 +2263,8 @@ void st1a_event_45_step_2(ST1A_ROOM_A0 *wp)
                 STAGE_PL.value_440   = 0;
                 STAGE_PL.value_442   = 0x800;
                 STAGE_PL.value_448   = 0;
-                STAGE_PL.value_168   = 0;
-                STAGE_PL.value_169   = 0;
+                STAGE_PL.eyes_168    = 0;
+                STAGE_PL.mouth_169   = 0;
                 pl->flags_0 |= 3;
                 STAGE_PL.flags_bd |= 0x10;
                 Cd_subcmd(0, 1, 0);
@@ -2461,8 +2461,8 @@ void st1a_event_46_step_2(STAGE_ROOM *wp)
                 Obj_work_flag_change(0x156, 0x80);
                 Player_control_on(&Player_work);
                 STAGE_PL.value_AC  = 0;
-                STAGE_PL.value_168 = 0;
-                STAGE_PL.value_169 = 0;
+                STAGE_PL.eyes_168  = 0;
+                STAGE_PL.mouth_169 = 0;
                 Draw_dist_far();
                 Camera_work.mode_4 = 1;
                 Camera_reset();
@@ -3334,8 +3334,8 @@ void st1a_face_update_702c(void)
         }
     }
     face->shape_B = face->prev_C = face->mouth_4[face->index_D];
-    STAGE_PL.value_168           = face->shape_8;
-    STAGE_PL.value_169           = face->shape_B;
+    STAGE_PL.eyes_168  = face->shape_8;
+    STAGE_PL.mouth_169 = face->shape_B;
 }
 
 sint32 st1a_event_46_fade(sint32 arg)

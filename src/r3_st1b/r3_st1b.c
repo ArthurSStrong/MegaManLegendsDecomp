@@ -101,8 +101,8 @@ void st1b_event_56_step_1(STAGE_ROOM *wp)
                 pl->routine_0 = 3;
                 pl->routine_1 = 1;
                 pl->value_448 = 0x30;
-                pl->value_168 = 0xC;
-                pl->value_169 = 0xC;
+                pl->eyes_168  = 0xC;
+                pl->mouth_169 = 0xC;
                 pl->flags_bd |= 0x10;
                 wp->frame_10 = 8;
                 wp->routine_5++;
@@ -153,8 +153,8 @@ void st1b_event_56_step_1(STAGE_ROOM *wp)
             {
                 MojiTaskExec2(0, 0x2D);
                 pl->value_448 = 0;
-                pl->value_168 = 0;
-                pl->value_169 = 0;
+                pl->eyes_168  = 0;
+                pl->mouth_169 = 0;
                 wp->routine_5++;
             }
             break;

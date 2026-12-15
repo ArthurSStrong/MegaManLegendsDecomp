@@ -983,8 +983,8 @@ typedef struct
     uint8 reservedCC[0x58];            // CC
     uint16 value_124;                  // 124
     uint8 reserved126[0x42];           // 126
-    uint8 value_168;                   // 168
-    uint8 value_169;                   // 169
+    uint8 eyes_168;                    // 168: face cells (Pl_face_set)
+    uint8 mouth_169;                   // 169
     uint8 reserved16A[0x6];            // 16A
     uint8 value_170;                   // 170
     sint8 value_171;                   // 171

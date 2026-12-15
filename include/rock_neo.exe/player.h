@@ -153,7 +153,7 @@ typedef struct PL_WORK
     PL_PAD_ENTRY pad_tbl[4];
     sint16 value164;
     uint8 reserved166[0x2];
-    sint8 value168, value169;
+    sint8 eyes_168, mouth_169; // face cells: eyes, mouth (Pl_face_set)
     uint8 reserved16a;
     uint8 flags16b;
     uint8 reserved16c[4];
@@ -222,7 +222,7 @@ sint32 pl_hang_start(PL_WORK *pl);
 sint32 pl_side_jump_start(PL_WORK *pl);
 sint32 pl_run_back_start(PL_WORK *pl, sint32 arg);
 sint32 pl_side_step_start(PL_WORK *pl, sint32 arg);
-void Pl_face_set(PL_WORK *pl, sint32 a1, sint32 a2);
+void Pl_face_set(PL_WORK *pl, sint32 eyes, sint32 mouth);
 sint32 pl_super_dash_start(PL_WORK *pl);
 sint32 pl_shot_no_move(PL_WORK *pl);
 sint32 pl_shot_no_turn(PL_WORK *pl);
