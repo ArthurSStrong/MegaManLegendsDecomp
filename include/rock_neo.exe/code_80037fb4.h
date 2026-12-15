@@ -83,7 +83,7 @@ extern CAM_SAVE D_8009A478;
 sint32 camera_cmd_push(uint32 *cmd);
 void Camera_cmd_set(void *data);
 void func_800397E8(void);
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 void Camera_return_set(void);
 void camera_behind_player(void);
 void camera_cmd_exec(void);

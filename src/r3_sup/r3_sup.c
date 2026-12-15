@@ -3,8 +3,8 @@
 
 void sup_init(void)
 {
-    func_800177CC((void *)0x801EF000, (void *)0x801EFFFC);
-    func_800177CC(&D_801DC208, &D_801DC208.value_a0);
+    Mem_clear((void *)0x801EF000, (void *)0x801EFFFC);
+    Mem_clear(&D_801DC208, &D_801DC208.value_a0);
 }
 
 sint16 sup_run(void)

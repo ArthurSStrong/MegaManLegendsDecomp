@@ -1953,7 +1953,7 @@ void shadow_draw(C80027678_SHADOW *rec, sint32 r, uint32 da, uint32 ang, sint32 
 
 void Draw_list_clear(void)
 {
-    func_800177CC((void *)0x8015BC00, (void *)0x8015BFFC);
+    Mem_clear((void *)0x8015BC00, (void *)0x8015BFFC);
     Shadow_count         = 0;
     C80027678_SCRATCH_75 = 0;
     C80027678_SCRATCH_04 = 0;

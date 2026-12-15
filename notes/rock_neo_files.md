@@ -172,7 +172,7 @@ address.
   `Sce_stage_file_tbl`); `10C0` row 10; `1294` row 13; `1330` row 15; `136C` row 18; `14D0` row 19;
   `1514` row 21; `1530` row 22; `156C` rows 23, 25, 26, 27; `1BD8` rows 29 and 30.
 - **Padding is not a boundary marker here.** Functions are packed back to back; the only extra `nop`s
-  after a function are three hand-written routines (`func_800175D8`, `_800175FC`, `_80017668`, which pad to
+  after a function are three hand-written routines (`Stack_scratch_set`, `_800175FC`, `_80017668`, which pad to
   8 bytes). Those mark one *assembly* file (row 5, `asm_fastmem`), not Capcom C-file ends. There are 40 eight-byte
   empty functions (`jr ra; nop`); only `Sce_stage_init_none` and `func_8003BE38` sit right before a candidate
   boundary, the rest are mid-file, so they are not a reliable end-of-file marker.

@@ -1,0 +1,2 @@
+# OLD               NEW                 [splat attributes]   # why
+D_80098B44     Stack_scratch_save   # the sp Stack_scratch_set saves; linker_syms_rock_neo.exe.ld names D_80098B44 (LUI_80098B44), so it needs that file updated too

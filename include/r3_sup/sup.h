@@ -260,7 +260,7 @@ void Model_work_init3(void *obj, void *arg);
 void Player_weapon_refill(void);
 void Model_work_init(void *obj, void *arg);
 
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 void Map_draw_near_cam(void *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 void Obj_parts_draw2(void *rec);
 void EM_Char_Set(void *obj, sint32 anim, sint32 arg);

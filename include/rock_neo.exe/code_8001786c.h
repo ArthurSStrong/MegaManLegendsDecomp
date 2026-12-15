@@ -101,7 +101,7 @@ void Thread_exit(void);
 void fade_thread(void);
 void screen_grid_rotate(sint16 x, sint16 y, sint16 angle, sint16 scale);
 
-void func_800176A4(void *src, void *dst, sint32 count);
+void Mem_copy_blocks16(void *src, void *dst, sint32 count);
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
 #endif

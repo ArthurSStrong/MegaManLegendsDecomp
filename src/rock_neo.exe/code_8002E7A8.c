@@ -40,14 +40,14 @@ void Work_init_all(sint32 mode)
     if (mode != 0)
     {
         id = 0;
-        func_800177CC(&Player_work, (uint8 *)&Player_work + 0xBE4);
+        Mem_clear(&Player_work, (uint8 *)&Player_work + 0xBE4);
         for (i = 0; i < 2; i++)
         {
             Player_slots[i].id_1 = id | i;
         }
     }
     id = 0x10;
-    func_800177CC(Pl_shl_work_tbl, (uint8 *)Pl_shl_work_tbl + 0x10BC);
+    Mem_clear(Pl_shl_work_tbl, (uint8 *)Pl_shl_work_tbl + 0x10BC);
     Pl_shl_work_used = 0;
     Pl_shl_work_closing = 0;
     for (i = 0; i < 16; i++)
@@ -55,7 +55,7 @@ void Work_init_all(sint32 mode)
         Pl_shl_work_tbl[i].reserved01 = id | i;
     }
     id = 0x20;
-    func_800177CC(Em_work_tbl, (uint8 *)Em_work_tbl + 0x3BFC);
+    Mem_clear(Em_work_tbl, (uint8 *)Em_work_tbl + 0x3BFC);
     Em_work_used = 0;
     Em_work_closing = 0;
     for (i = 0; i < 16; i++)
@@ -63,7 +63,7 @@ void Work_init_all(sint32 mode)
         Em_work_tbl[i].reserved01 = id | i;
     }
     id = 0x40;
-    func_800177CC(Work_5A4_tbl, (uint8 *)Work_5A4_tbl + 0x168C);
+    Mem_clear(Work_5A4_tbl, (uint8 *)Work_5A4_tbl + 0x168C);
     Work_5A4_used    = 0;
     Work_5A4_closing = 0;
     for (i = 0; i < 4; i++)
@@ -71,7 +71,7 @@ void Work_init_all(sint32 mode)
         Work_5A4_tbl[i].reserved01 = id | i;
     }
     id = 0x60;
-    func_800177CC(Shl_work_tbl, (uint8 *)Shl_work_tbl + 0x217C);
+    Mem_clear(Shl_work_tbl, (uint8 *)Shl_work_tbl + 0x217C);
     Shl_work_used = 0;
     Shl_work_closing = 0;
     for (i = 0; i < 32; i++)
@@ -79,7 +79,7 @@ void Work_init_all(sint32 mode)
         Shl_work_tbl[i].reserved01 = id | i;
     }
     id = 0x80;
-    func_800177CC(Effect_work_tbl, (uint8 *)Effect_work_tbl + 0x11FC);
+    Mem_clear(Effect_work_tbl, (uint8 *)Effect_work_tbl + 0x11FC);
     Effect_work_used = 0;
     D_8009883C = 0;
     Effect_work_closing = 0;
@@ -89,7 +89,7 @@ void Work_init_all(sint32 mode)
         Effect_work_tbl[i].reserved01 = id | i;
     }
     id = 0xC0;
-    func_800177CC(Eve_work_tbl, (uint8 *)Eve_work_tbl + 0x23C);
+    Mem_clear(Eve_work_tbl, (uint8 *)Eve_work_tbl + 0x23C);
     Eve_work_used = 0;
     Eve_work_closing = 0;
     for (i = 0; i < 16; i++)
@@ -97,15 +97,15 @@ void Work_init_all(sint32 mode)
         Eve_work_tbl[i].reserved01 = id | i;
     }
     id = 0xE0;
-    func_800177CC(Work_50_tbl, (uint8 *)Work_50_tbl + 0x9FC);
+    Mem_clear(Work_50_tbl, (uint8 *)Work_50_tbl + 0x9FC);
     Work_50_used    = 0;
     Work_50_closing = 0;
     for (i = 0; i < 32; i++)
     {
         Work_50_tbl[i].reserved01 = id | i;
     }
-    func_800177CC(Map_layer_tbl, Map_layer_tbl + 0x264);
-    func_800177CC((void *)0x8015BC00, (void *)0x8015BFFC);
+    Mem_clear(Map_layer_tbl, Map_layer_tbl + 0x264);
+    Mem_clear((void *)0x8015BC00, (void *)0x8015BFFC);
 }
 
 void Obj_spawn_list(SPAWN_ENTRY *e, sint32 spawn_player)
@@ -728,7 +728,7 @@ sint32 model_dir_search(RES_OWNER *wp, sint32 *dir, uint8 *key)
             {
                 case 0x20:
                 case 0x40:
-                    func_80017684(e->data_4 + 0x10, wp->head_f8, 0x18);
+                    Mem_copy_words(e->data_4 + 0x10, wp->head_f8, 0x18);
                     wp->word_9c = *e->tbl_8;
                     wp->tbl_a0  = e->tbl_8 + 1;
                     wp->data_88 = e->data_4;
@@ -2305,8 +2305,8 @@ void Pl_key_unpack(void *arg, sint32 unused)
             id2 -= 0x80;
             break;
     }
-    func_80017684(bank[(sint8)id][wp->cur_98->w0.b.id_0], (void *)0x1F800164, 0x12);
-    func_80017684(bank2[(sint8)id2][wp->cur_fc->w0.b.id_0], (void *)0x1F8001D0, 0xC);
+    Mem_copy_words(bank[(sint8)id][wp->cur_98->w0.b.id_0], (void *)0x1F800164, 0x12);
+    Mem_copy_words(bank2[(sint8)id2][wp->cur_fc->w0.b.id_0], (void *)0x1F8001D0, 0xC);
     dst = (uint16 *)0x1F800120;
     src = (uint32 *)0x1F800164;
     // Lower body: 18 words at 0x1F800164 unpacked into 16 vectors at 0x1F800120
@@ -2664,7 +2664,7 @@ void Model_key_unpack(void *arg)
     uint16 *dst;
     sint32 i;
 
-    func_80017684((void *)wp->tbl_a0[wp->id_ac][wp->cur_98->w0.b.id_0], (void *)0x1F800180, 0x20);
+    Mem_copy_words((void *)wp->tbl_a0[wp->id_ac][wp->cur_98->w0.b.id_0], (void *)0x1F800180, 0x20);
     dst = (uint16 *)0x1F800120;
     src = (uint32 *)0x1F800180;
     for (i = 3; i != 0; i--)

@@ -913,7 +913,7 @@ sint32 Sce_stage_load(void)
     if (cur != id)
     {
         SCENE_GAME_FIXED.value_68 = id;
-        func_800177CC((void *)0x8015C000, (void *)0x80161FFC);
+        Mem_clear((void *)0x8015C000, (void *)0x80161FFC);
         Cd_read_comb(id);
         next                      = Sce_stage_file_tbl[routine][sub + 1];
         SCENE_GAME_FIXED.value_6A = next;

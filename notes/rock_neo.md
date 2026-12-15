@@ -195,7 +195,7 @@ Constants, types and variables: `include/cd.h` (shared with the shim). This sect
   the `CDDATA/DAT/*.BIN` archives** ([disc.md](disc.md), "Overlay chunk format"). 2, 4, 6, 7 never appear
 - **CLUT buffer.** Images with x < 0x140 (type 1 CLUTs) or < `CLUT_BUF_COLS` (types 4, 9, 10) go to
   `Clut_buf`, a RAM copy of VRAM rows 0xF0-0xFF and 0x1F0-0x1FF, setting the row's bit in
-  `Clut_buf_dirty`. `func_80017734` (asm_fastmem) copies the dirty rows to a second copy
+  `Clut_buf_dirty`. `Clut_buf_copy_dirty` (asm_fastmem) copies the dirty rows to a second copy
   0x4000 bytes on, in RAM (double buffering?); the upload to VRAM is elsewhere.
 - **Errors:** `Cd_error_flags` bits are `CD_ERR_*` in `cd.h` (ring full, command timeout, ready,
   sync, stream timeout, bad data, wrong sector).

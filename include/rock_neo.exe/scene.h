@@ -212,7 +212,7 @@ extern SCENE_FUNC D_80089714[];
 extern SCENE_FUNC D_80089790[];
 void sce_stage_init(void);
 void Sound_reverb_set(uint16 arg);
-void func_800177CC(void *a, void *b);
+void Mem_clear(void *a, void *b);
 void sce_work_reset(sint32 arg);
 void Light_stage_init(void);
 void Map_obj_state_load(void);

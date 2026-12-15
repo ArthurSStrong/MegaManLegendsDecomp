@@ -809,7 +809,7 @@ void stcom17_gun(STCOM17_GUN_WORK *wp)
     wp->rotation_prev       = wp->ctl.rot_18.v;
     wp->scale.v.pad         = 0x4210;
     stcom17_gun_tbl[wp->routine_0](wp);
-    func_80017684(&wp->ctl.vec_8, (void *)0x1F800120, 8);
+    Mem_copy_words(&wp->ctl.vec_8, (void *)0x1F800120, 8);
     EM_World_Pos_Calc(wp);
     if (wp->flags_0 & 2)
     {

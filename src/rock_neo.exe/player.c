@@ -68,8 +68,8 @@ void pl_init(PL_WORK *pl, sint32 arg)
         pl->reserved44C[0]       = 0;
         pl->reserved44E[0]       = 0;
         PL_AT(pl, 0x450, uint32) = 0;
-        func_800177CC((uint8 *)pl + 0x454, (uint8 *)pl + 0x458);
-        func_800177CC((uint8 *)pl + 0x474, (uint8 *)pl + 0x4B0);
+        Mem_clear((uint8 *)pl + 0x454, (uint8 *)pl + 0x458);
+        Mem_clear((uint8 *)pl + 0x474, (uint8 *)pl + 0x4B0);
         Player_weapon_init(pl);
     }
     else

@@ -9,7 +9,7 @@ void clut_dirty_copy(void)
     {
         if (D_80098868 & 1)
         {
-            func_800176A4(&D_800AD168[i * 0x100], &D_800AD168[0x2000 + i * 0x100], 0x20);
+            Mem_copy_blocks16(&D_800AD168[i * 0x100], &D_800AD168[0x2000 + i * 0x100], 0x20);
         }
         D_80098868 >>= 1;
     }

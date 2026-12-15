@@ -139,7 +139,7 @@ void Camera_init(void)
     sint32 i;
 
     cw = (CAM_SAVE *)&Camera_work;
-    func_800177CC(cw, &cw->w[0x38]);
+    Mem_clear(cw, &cw->w[0x38]);
     *(uint8 *)cw = 1;
     x            = Player_work.position.x;
     y            = Player_work.position.y;

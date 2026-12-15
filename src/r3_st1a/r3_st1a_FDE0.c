@@ -6311,7 +6311,7 @@ void st1a_w5a4_16_00_init(ST1A_OBJ *wp)
     Model_work_init(wp, NULL);
     func_80033500(wp);
     bp = (ST1A_BLOCK *)&wp->hit_440;
-    func_800177CC(bp, &wp->value_520);
+    Mem_clear(bp, &wp->value_520);
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
     wp->value_51C      = 0;

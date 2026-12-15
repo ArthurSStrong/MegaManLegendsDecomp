@@ -23,7 +23,7 @@ sint32 D_80098B18;
 
 void Gauge_init(void)
 {
-    func_800177CC(Gauge_work, (uint8 *)Gauge_work + 0xD4);
+    Mem_clear(Gauge_work, (uint8 *)Gauge_work + 0xD4);
     Gauge_work[0].active_00 = 3;
     D_800BBD9C              = 3;
     Gauge_count             = 0;

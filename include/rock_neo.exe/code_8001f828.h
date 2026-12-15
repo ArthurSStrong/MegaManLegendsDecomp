@@ -291,7 +291,7 @@ uint32 *quad_split(void);
 extern sint32 D_80097C78[];
 extern sint32 D_80097C84[];
 sint32 rcos(sint32 angle);
-void func_8001782C(uint32 a, uint32 b);
+void Mem_mask_clear(uint32 a, uint32 b);
 void map_tile_window(void);
 void map_tile_near_draw(void);
 void map_tile_lod_draw(sint32 x, sint32 y, uint16 id);

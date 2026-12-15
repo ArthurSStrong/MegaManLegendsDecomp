@@ -900,7 +900,7 @@ void map_tile_all_scan(void)
             }
         }
     }
-    func_8001782C(0x8015BC00, 0x8015BD00);
+    Mem_mask_clear(0x8015BC00, 0x8015BD00);
     map_tile_near_draw();
 }
 
@@ -1042,7 +1042,7 @@ void map_tile_window(void)
             }
         }
     }
-    func_8001782C(0x8015BC00, 0x8015BD00);
+    Mem_mask_clear(0x8015BC00, 0x8015BD00);
     map_tile_near_draw();
 }
 

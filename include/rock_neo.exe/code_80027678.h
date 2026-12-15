@@ -195,7 +195,7 @@ void billboard_list_draw(void);
 void Work_draw_all(void);
 void Em_work_draw(void);
 void Model_uv_copy(C80027678_MODEL *m, uint32 idx, sint32 delta);
-void func_800177CC(void *, void *);
+void Mem_clear(void *, void *);
 
 // Mesh header: triangle and quad counts, then their double-buffered primitive blocks.
 // Each triangle record is two 0x20-byte primitives and a packed vertex-index word;

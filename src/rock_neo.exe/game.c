@@ -290,7 +290,7 @@ void game_update(void)
     sint32 index;
     CODE800133D8_LINK *link;
 
-    func_800175D8();
+    Stack_scratch_set();
     Play_time_label_set();
     eve_work_move();
     Player_move();
@@ -312,7 +312,7 @@ void game_update(void)
     Map_draw();
     Map_layer_draw();
     Work_draw_all();
-    func_800175FC();
+    Stack_scratch_restore();
     Em_work_draw();
     index = CODE800133D8_DISPLAY_INDEX;
     link  = Disp_env_ptr;

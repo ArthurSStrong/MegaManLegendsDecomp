@@ -341,8 +341,8 @@ void cd_cmd_read_comb(void)
                                 {
                                     if (rec->arg[0] < 0x140)
                                     {
-                                        func_800176A4(((CD_ASSET_REC *)buf)->data,
-                                                      &D_800AD168[rec->arg[0] +
+                                        Mem_copy_blocks16(((CD_ASSET_REC *)buf)->data,
+                                                          &D_800AD168[rec->arg[0] +
                                                                   (SHADOW_ROW(rec->arg[1]) << 8)],
                                                       ((uint32)(rec->arg[3] * rec->arg[2]) >> 4) *
                                                           2);
@@ -377,7 +377,7 @@ void cd_cmd_read_comb(void)
                             case 10:
                                 if (rec->arg[0] < 0x100)
                                 {
-                                    func_800176A4(
+                                    Mem_copy_blocks16(
                                         ((CD_ASSET_REC *)buf)->data,
                                         &D_800AD168[rec->arg[0] + (SHADOW_ROW(rec->arg[1]) << 8)],
                                         ((uint32)(rec->arg[3] * rec->arg[2]) >> 4) * 2);
@@ -525,8 +525,8 @@ void cd_cmd_read_comb(void)
                         }
                         else if (D_800C5604.u.vab.size != 0)
                         {
-                            func_80017684(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.vab.head,
-                                          D_800C5604.u.vab.size / 4);
+                            Mem_copy_words(CD_SECTOR_BUF(Cd_ring_read), D_800C5604.u.vab.head,
+                                           D_800C5604.u.vab.size / 4);
                             D_800C5604.u.vab.size                          = 0;
                             Game_work.sound_1b8[D_800C5604.u.vab.slot].vab = SsVabOpenHeadSticky(
                                 (uint8 *)(D_800C5604.u.vab.slot * 0x1820 + 0x8014B000),

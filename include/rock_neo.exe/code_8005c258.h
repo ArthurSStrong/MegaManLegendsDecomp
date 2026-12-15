@@ -229,7 +229,7 @@ extern sint32 Automap_visited[0x280];
 sint32 Player_weapon_bullet_calc(PL_WORK *wp, sint32 index);
 // Hand-written 32-byte block copy in asm_fastmem.s.
 void Mem_copy_blocks(void *src, void *dst, sint32 blocks);
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 void hud_sprite_draw(CODE5C_SPRITE *spr, sint16 x, sint16 y, uint16 size);
 void hud_sprite_draw_color(CODE5C_SPRITE *spr, sint16 x, sint16 y, uint16 size, sint32 color);
 void gauge_life_exec(CODE5C_WORK *wp);

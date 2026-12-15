@@ -621,7 +621,7 @@ void save_image_make(void)
     Mem_copy_blocks(Sce_flag, save->sce_flag, 8);
     Mem_copy_blocks(Map_obj_state, save->block_480, 0x70);
     Mem_copy_blocks(Automap_visited, save->block_1280, 0x50);
-    func_800176A4(gw->records_84, save->records, 15);
+    Mem_copy_blocks16(gw->records_84, save->records, 15);
 }
 
 void save_image_sum_set(void)
@@ -1647,6 +1647,6 @@ void Records_init(sint32 load)
     }
     else
     {
-        func_800176A4(D_800B7AF0, Game_work.records_84, 15);
+        Mem_copy_blocks16(D_800B7AF0, Game_work.records_84, 15);
     }
 }

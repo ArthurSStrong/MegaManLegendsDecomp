@@ -544,7 +544,7 @@ typedef struct
 
 extern PLAYER_TAG_SLOT Player_slots[2] __asm__("Player_work");
 extern uint8 Map_layer_tbl[];
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 
 // Player as the target-seek helper sees it: heading at +0x56 and +0x116, position at +0x14.
 typedef struct
@@ -957,7 +957,7 @@ sint32 model_dir_search(RES_OWNER *wp, sint32 *dir, uint8 *key);
 
 // Hand-written copies inside asm_fastmem.s (0x80017684 words, 0x800176DC 32-byte blocks; not
 // in the registry yet)
-void func_80017684(void *src, void *dst, sint32 count);
+void Mem_copy_words(void *src, void *dst, sint32 count);
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 extern uint32 Map_shade_tbl[];
 extern uint8 Fog_clut_tbl[];

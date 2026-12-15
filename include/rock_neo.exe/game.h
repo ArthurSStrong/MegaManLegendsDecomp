@@ -269,7 +269,7 @@ void Sub_screen_open(void);
 sint32 Sub_screen_main(void);
 void Sce_pl_parts_load(void);
 
-void func_800175D8(void);
+void Stack_scratch_set(void);
 void Play_time_label_set(void);
 void eve_work_move(void);
 void Player_move(void);
@@ -291,7 +291,7 @@ void Automap_update(void);
 void Map_draw(void);
 void Map_layer_draw(void);
 void Work_draw_all(void);
-void func_800175FC(void);
+void Stack_scratch_restore(void);
 void Em_work_draw(void);
 void Map_screen_init(void);
 sint32 Map_screen_task(void);

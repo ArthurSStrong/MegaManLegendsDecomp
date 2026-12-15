@@ -235,7 +235,7 @@ sint16 Calc_arc_angle(STCOM_SVECTOR *from, STCOM_SVECTOR *to, sint32 speed, sint
 void Obj_arc_vel_set(void *shot, void *target, sint32 speed, sint32 arg3, sint32 arg4);
 sint32 SquareRoot0(sint32 v);
 // Hand-written: copies `count` words.
-void func_80017684(void *src, void *dst, sint32 count);
+void Mem_copy_words(void *src, void *dst, sint32 count);
 
 void stcom17_tank_wait(STCOM17_WORK *wp);
 void stcom17_tank_track(STCOM17_WORK *wp);

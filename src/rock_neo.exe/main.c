@@ -40,7 +40,7 @@ void main(void)
             PutDispEnv(&CURRENT_DISP_ENV->disp);
             PutDrawEnv(&CURRENT_DISP_ENV->draw);
         }
-        func_80017734();
+        Clut_buf_copy_dirty();
         if (D_80098810 == 0)
         {
             DrawOTag(&CURRENT_DISP_ENV->ot[OT_LEN - 1]);
@@ -83,9 +83,9 @@ void System_init(void)
     InitGeom();
     func_8007B118(0xA0, 0x78);
     func_8007B138(0x180);
-    func_800177CC(&Joy1, (uint8 *)&Joy1 + 0x4C8);
-    func_800177CC(&Joy2, (uint8 *)&Joy2 + 0x4C8);
-    func_800177CC(D_800C0FC0, D_800C0FC0 + 0x4C8);
+    Mem_clear(&Joy1, (uint8 *)&Joy1 + 0x4C8);
+    Mem_clear(&Joy2, (uint8 *)&Joy2 + 0x4C8);
+    Mem_clear(D_800C0FC0, D_800C0FC0 + 0x4C8);
     InitPAD(&Joy1.status, 8, &Joy2.status, 8);
     *(uint32 *)Joy1.unk34 = 0x4001;
     *(uint32 *)Joy2.unk34 = 0x4001;

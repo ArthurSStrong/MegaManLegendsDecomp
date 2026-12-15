@@ -604,7 +604,7 @@ void Sound_key_off_voice(sint32 voice);
 void st1d_w50_35_panels_open(void);
 extern STCOM16_KIND **Work_5A4_param_tbl; // a second record per kind
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
-void func_80017684(void *src, void *dst, sint32 count);
+void Mem_copy_words(void *src, void *dst, sint32 count);
 void st1d_shooter_fire(ST1D_VIEW *wp, uint8 kind);
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 void Obj_arc_vel_set(void *shot, void *target, sint32 speed, sint32 arg3, sint32 arg4);

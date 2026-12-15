@@ -436,7 +436,7 @@ extern sint32 D_80098148[3];
 extern MEM_RECORD_INIT D_8008D07C[6];
 extern MEM_RECORD D_800B7AF0[15];
 // Hand-written 16-byte block copy in asm_fastmem.s.
-void func_800176A4(void *src, void *dst, sint32 count);
+void Mem_copy_blocks16(void *src, void *dst, sint32 count);
 // Entry tables chosen by stage (CODE456_ENTRY * in code_800456d8.h, which this file
 // can't include: its Game_work type differs).
 extern void **Em_param_tbl;

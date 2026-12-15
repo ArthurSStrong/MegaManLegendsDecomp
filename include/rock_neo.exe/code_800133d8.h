@@ -72,10 +72,10 @@ void title_logo_draw(void);
 void title_logo_text_draw(void);
 void title_fade_wait_next(CODE800133D8_STATE *wp);
 void title_fade_wait_routine(CODE800133D8_STATE *wp);
-void func_800175D8(void);
+void Stack_scratch_set(void);
 void Em_work_move(void);
 void Camera_look_at(uint32 *arg0, uint32 *arg1);
-void func_800175FC(void);
+void Stack_scratch_restore(void);
 void Em_work_draw(void);
 
 void Gauge_init(void);

@@ -388,7 +388,7 @@ typedef void (*ST1A_SCENE_FUNC)(STAGE_OBJ *wp, void *scene, void *face);
 typedef void (*ST1A_OBJ_FUNC)(ST1A_OBJ *wp);
 void st1a_w5a4_16_00_atari_set(ST1A_OBJ *wp, sint32 arg);
 void func_80033500(void *wp);
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 void st1a_w5a4_16_00_damage(ST1A_OBJ *wp);
 extern ST1A_OBJ_FUNC st1a_w5a4_16_00_action_tbl[];
 

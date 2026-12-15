@@ -287,7 +287,7 @@ sint32 Pl_anim_special(PL_WORK *pl);
 void Pl_key_type_set(); // signature differs between callers
 void Player_weapon_init(PL_WORK *wp);
 void Player_weapon_refill(void);
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 extern uint32 Player_work_used;
 extern PL_HEIGHT_INFO D_80097D90;
 extern uint8 Cd_ring_buf[]; // same as cd_local.h

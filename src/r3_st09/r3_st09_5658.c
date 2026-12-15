@@ -792,7 +792,7 @@ void st09_gunner_base_move(ST09_VIEW_B *wp)
     wp->u_15C.h[1]          = 0x4210;
     wp->ext.u_2.h           = rand();
     st09_gunner_base_tbl[wp->routine_0](wp);
-    func_80017684(&wp->ext.u_34, (void *)0x1F800120, 6);
+    Mem_copy_words(&wp->ext.u_34, (void *)0x1F800120, 6);
     EM_World_Pos_Calc(wp);
     if (wp->flags_0 & 2)
     {

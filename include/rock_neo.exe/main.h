@@ -90,7 +90,7 @@ void main_task(void);
 void thread_init(void);
 void thread_exec(void);
 void Disp_env_set(void);
-void func_80017734(void);
+void Clut_buf_copy_dirty(void);
 void Clut_buf_upload(void);
 void Fade_draw(void);
 void Sound_update(void);
@@ -105,7 +105,7 @@ void func_8007B138(sint32 h);
 void Card_init(void);
 void Sound_init(void);
 void Print_clear(void);
-void func_800177CC(void *start, void *end);
+void Mem_clear(void *start, void *end);
 sint32 rcos(sint32 angle);
 sint32 rsin(sint32 angle);
 
