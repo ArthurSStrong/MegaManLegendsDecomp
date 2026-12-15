@@ -60,12 +60,12 @@ void st00_room_init(void)
     Automap_room_set(st00_room_automap_tbl[Game_work.value_51]);
 }
 
-// Starts the event of the first set flag in D_8011ADF8. Not referenced.
+// Starts the event of the first set flag in st00_flag_event_tbl. Not referenced.
 void st00_flag_event_start(void)
 {
     ST00_FLAG_MUSIC *p;
 
-    for (p = D_8011ADF8; p->flag_0 != 0xFFFF; p++)
+    for (p = st00_flag_event_tbl; p->flag_0 != 0xFFFF; p++)
     {
         if (Sce_flag_test(p->flag_0))
         {

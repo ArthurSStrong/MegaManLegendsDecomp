@@ -138,7 +138,7 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
     ST09_STCOM36_OBJ *obj;
 
     pl  = &STAGE_PL;
-    obj = D_8011EA60[0];
+    obj = st09_objs[0];
     switch (wp->routine_6)
     {
         case 0:
@@ -246,16 +246,16 @@ void st09_room0_objs_open(sint8 skip)
     sint16 i;
     sint32 index;
 
-    D_8011DD60 = 0;
+    st09_obj_bits = 0;
     if (skip == 0)
     {
         for (i = 0; i < 1; i++)
         {
-            index = D_8011DD68[i].index_0;
-            Sce_slot_open(&D_8011DD68[i]);
-            D_8011EA60[index] = STAGE_SCENE_OBJ(index);
-            D_8011EA60[index]->flags_6 &= ~0x20;
-            D_8011DD60 |= 0x80000000 >> index;
+            index = st09_room0_obj_list[i].index_0;
+            Sce_slot_open(&st09_room0_obj_list[i]);
+            st09_objs[index] = STAGE_SCENE_OBJ(index);
+            st09_objs[index]->flags_6 &= ~0x20;
+            st09_obj_bits |= 0x80000000 >> index;
         }
     }
 }
@@ -267,11 +267,11 @@ void st09_objs_end(void)
     sint32 i;
 
     i = 0;
-    while (D_8011DD60 != 0)
+    while (st09_obj_bits != 0)
     {
-        if (D_8011DD60 & (0x80000000 >> i))
+        if (st09_obj_bits & (0x80000000 >> i))
         {
-            obj  = D_8011EA60[i];
+            obj  = st09_objs[i];
             kind = Obj_id_class(obj->index_1);
             switch (kind)
             {
@@ -284,7 +284,7 @@ void st09_objs_end(void)
                     ST09_STCOM36_TABLE_10C[obj->kind_2](obj);
                     break;
             }
-            D_8011DD60 &= ~(0x80000000 >> i);
+            st09_obj_bits &= ~(0x80000000 >> i);
         }
         i++;
     }
@@ -295,16 +295,16 @@ void st09_obj_end(sint8 index)
 {
     ST09_STCOM36_OBJ *obj;
     sint32 kind;
-    if (D_8011DD60 & (0x80000000 >> index))
+    if (st09_obj_bits & (0x80000000 >> index))
     {
-        obj  = D_8011EA60[index];
+        obj  = st09_objs[index];
         kind = Obj_id_class(obj->index_1);
         if (kind == 0x20 || kind == 0x60)
         {
             obj->routine_0 = 2;
             ST09_STCOM36_TABLE_3C0[obj->kind_2][obj->handler_4](obj);
         }
-        D_8011DD60 &= ~(0x80000000 >> index);
+        st09_obj_bits &= ~(0x80000000 >> index);
     }
 }
 

@@ -471,7 +471,7 @@ void st0b_w50_15_variant_2(STAGE_OBJ *wp);
 
 void st0b_entry_set_186e8(uint8 arg0);
 
-extern uint8 D_80119890;
+extern uint8 st0b_room_list;
 void st0b_room_list_open(STAGE_ROOM *wp);
 
 void st0b_actor_anim_2(STAGE_OBJ *wp);
@@ -500,7 +500,7 @@ void st0b_event_21_script_1_step_2(STAGE_ROOM *wp);
 
 void st0b_w5a4_0c_02_pose_0(STAGE_OBJ *wp);
 
-extern uint8 D_80119D04;
+extern uint8 st0b_event_21_dark;
 void st0b_event_21_script_1_step_0(STAGE_ROOM *wp);
 
 void st0b_w5a4_0b_06_pose_3(STAGE_OBJ *wp);
@@ -602,10 +602,10 @@ extern uint8 D_8011BE78[];
 extern uint8 D_8011BE79[];
 extern uint8 D_8011BE84[];
 extern uint8 D_8011BE8C[];
-extern sint16 D_8012034C;
+extern sint16 st0b_event_26_dist;
 extern STCOM_FIXED_VECTOR D_80120350;
 extern STAGE_OBJ *D_80120364; // the slot st0b_shl12_open spawns
-extern STAGE_OBJ *D_80120368;
+extern STAGE_OBJ *st0b_w5a4_0c_obj;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -1722,7 +1722,7 @@ STAGE_OBJ *Open_WORK_5A4(void);
 
 void st0b_sub_damage(ST0B_OBJ *wp, ST0B_BOB *bob);
 
-// The slot st0b_eve09_action_4 runs (a timed event with D_80120368's object), with its frame
+// The slot st0b_eve09_action_4 runs (a timed event with st0b_w5a4_0c_obj's object), with its frame
 // counter.
 typedef struct
 {
@@ -2567,17 +2567,17 @@ typedef struct
     uint8 value_4[4];
 } ST0B_SETUP_2C;
 
-// Kind 0x32's setup per index (D_8011C314): the bytes at +0xC..+0xE.
+// Kind 0x32's setup per index (st0b_eve09_em32_setup_tbl): the bytes at +0xC..+0xE.
 typedef struct
 {
     uint8 value_0[3];
     uint8 reserved03;
 } ST0B_SETUP_32;
 
-extern ST0B_SETUP_32 D_8011C314[];
+extern ST0B_SETUP_32 st0b_eve09_em32_setup_tbl[];
 extern ST0B_SETUP_2C st0b_eve09_em_setup_tbl[];
 extern STAGE_OBJ *st0b_eve09_em_tbl[]; // the kind 0x2C objects by index
-extern STAGE_OBJ *D_801203D4[]; // the kind 0x32 objects by index
+extern STAGE_OBJ *st0b_eve09_em32_objs[]; // the kind 0x32 objects by index
 
 void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE *place);
 

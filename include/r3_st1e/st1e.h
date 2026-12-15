@@ -14,23 +14,23 @@ extern STAGE_ROOM2_FUNC *st1e_room_script_tbl[];
 extern STAGE_OBJ_FUNC st1e_em0a_pose_tbl[];
 void st1e_em0a_init(STAGE_OBJ *wp);
 void st1e_em0a_main(STAGE_OBJ *wp);
-extern STAGE_MOUTH *D_801098E8[];
-extern STAGE_MOUTH *D_801098E8_S __asm__("D_801098E8");
-extern sint16 D_801098EC[];
-extern STAGE_MOUTH *D_801098F0[];
-extern STAGE_MOUTH *D_801098F0_S __asm__("D_801098F0");
-extern sint16 D_801098F4[];
+extern STAGE_MOUTH *st1e_w5a4_05_eyes[];
+extern STAGE_MOUTH *st1e_w5a4_05_eyes_S __asm__("st1e_w5a4_05_eyes");
+extern sint16 st1e_w5a4_05_eyes_timer[];
+extern STAGE_MOUTH *st1e_w5a4_05_mouth[];
+extern STAGE_MOUTH *st1e_w5a4_05_mouth_S __asm__("st1e_w5a4_05_mouth");
+extern sint16 st1e_w5a4_05_mouth_timer[];
 extern STAGE_OBJ_FUNC st1e_w5a4_05_pose_tbl[];
 void st1e_w5a4_05_lips_update(STAGE_OBJ *wp);
 void st1e_w5a4_05_lips_cue(STAGE_OBJ *wp);
-extern STAGE_MOUTH *D_80109900[];
+extern STAGE_MOUTH *st1e_w5a4_06_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
-extern STAGE_MOUTH *D_80109900_S __asm__("D_80109900");
-extern sint16 D_80109904[];
-extern STAGE_MOUTH *D_80109908[];
-extern STAGE_MOUTH *D_80109908_S __asm__("D_80109908");
-extern sint16 D_8010990C[];
+extern STAGE_MOUTH *st1e_w5a4_06_eyes_S __asm__("st1e_w5a4_06_eyes");
+extern sint16 st1e_w5a4_06_eyes_timer[];
+extern STAGE_MOUTH *st1e_w5a4_06_mouth[];
+extern STAGE_MOUTH *st1e_w5a4_06_mouth_S __asm__("st1e_w5a4_06_mouth");
+extern sint16 st1e_w5a4_06_mouth_timer[];
 extern STAGE_OBJ_FUNC st1e_w5a4_06_pose_tbl[];
 void st1e_w5a4_06_lips_update(STAGE_OBJ *wp);
 void st1e_w5a4_06_lips_cue(STAGE_OBJ *wp);
@@ -87,14 +87,14 @@ extern ST1E_LINE st1e_text_lines[];
 
 extern STAGE_LIP_CUES st1e_w5a4_05_lip_cues;
 extern STAGE_LIP_CUES st1e_w5a4_06_lip_cues;
-extern STAGE_MOUTH *D_80104C54[];
-extern STAGE_MOUTH *D_80104CA8[];
-extern STAGE_MOUTH *D_80105098[];
-extern STAGE_MOUTH *D_801050EC[];
-extern STAGE_MOUTH_CUE D_80104CFC[];
-extern STAGE_MOUTH_CUE D_80104D8C[];
-extern STAGE_MOUTH_CUE D_80105164[];
-extern STAGE_MOUTH_CUE D_801051E8[];
+extern STAGE_MOUTH *st1e_w5a4_05_eyes_tbl[];
+extern STAGE_MOUTH *st1e_w5a4_05_mouth_tbl[];
+extern STAGE_MOUTH *st1e_w5a4_06_eyes_tbl[];
+extern STAGE_MOUTH *st1e_w5a4_06_mouth_tbl[];
+extern STAGE_MOUTH_CUE st1e_w5a4_05_eyes_cues[];
+extern STAGE_MOUTH_CUE st1e_w5a4_05_mouth_cues[];
+extern STAGE_MOUTH_CUE st1e_w5a4_06_eyes_cues[];
+extern STAGE_MOUTH_CUE st1e_w5a4_06_mouth_cues[];
 extern STAGE_OBJ_FUNC st1e_em27_pose_tbl[]; // routine_1 handlers (st1e_em27_main)
 extern STAGE_OBJ_FUNC st1e_em27_tbl[]; // routine_0 handlers (st1e_em27_move)
 extern uint8 st1e_event_camera[];

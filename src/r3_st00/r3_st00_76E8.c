@@ -2573,8 +2573,8 @@ void st00_w5a4_05_01_init(STAGE_OBJ *wp)
     wp->value_78   = 0;
     wp->rotation.y = 0x8A5;
     EM_Char_Set(wp, wp->anim_AC, 0);
-    st00_w5a4_05_01_lip_cues.cue_0 = D_8011C338;
-    st00_w5a4_05_01_lip_cues.cue_4 = D_8011C3A4;
+    st00_w5a4_05_01_lip_cues.cue_0 = st00_w5a4_05_01_eyes_cues;
+    st00_w5a4_05_01_lip_cues.cue_4 = st00_w5a4_05_01_mouth_cues;
     wp->routine_0++;
 }
 
@@ -3136,8 +3136,8 @@ void st00_w5a4_05_02_init(STAGE_OBJ *wp)
     wp->scale.v.z                  = 0x200;
     wp->scale.v.y                  = 0x200;
     wp->scale.v.x                  = 0x200;
-    st00_w5a4_05_02_lip_cues.cue_0 = D_8011C630;
-    st00_w5a4_05_02_lip_cues.cue_4 = D_8011C684;
+    st00_w5a4_05_02_lip_cues.cue_0 = st00_w5a4_05_02_eyes_cues;
+    st00_w5a4_05_02_lip_cues.cue_4 = st00_w5a4_05_02_mouth_cues;
     wp->scale.v.pad                = 0x2108;
     wp->value_78                   = 0;
     wp->routine_0++;
@@ -3510,8 +3510,8 @@ void st00_w5a4_05_03_init(STAGE_OBJ *wp)
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x42100200;
     EM_Char_Set(wp, 0, 0);
-    st00_w5a4_05_03_lip_cues.cue_0 = D_8011C798;
-    st00_w5a4_05_03_lip_cues.cue_4 = D_8011C7B0;
+    st00_w5a4_05_03_lip_cues.cue_0 = st00_w5a4_05_03_eyes_cues;
+    st00_w5a4_05_03_lip_cues.cue_4 = st00_w5a4_05_03_mouth_cues;
     wp->routine_0++;
 }
 

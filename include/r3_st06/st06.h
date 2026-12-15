@@ -392,7 +392,7 @@ void st06_em2e_close(STAGE_OBJ *wp);
 void st06_event_59_script_step_2(STAGE_OBJ *wp);
 
 // The two objects st06_em_pair_open spawns ([1] is also reached as D_8012BECC).
-extern STAGE_OBJ *D_8012BEC8[];
+extern STAGE_OBJ *st06_em_pair[];
 extern sint32 D_8012BECC;
 void st06_em_pair_close(void);
 
@@ -494,7 +494,7 @@ void st06_actor_anim_d(STAGE_OBJ *wp);
 
 void st06_actor_anim_f(STAGE_OBJ *wp);
 
-extern uint32 D_801228A4;
+extern uint32 st06_obj_bits;
 void st06_objs_end(void);
 
 void st06_event_12_script_1_step_5(STAGE_ROOM *wp);
@@ -771,13 +771,13 @@ extern sint32 D_8012BA80;
 extern sint16 st06_em26_04_talk_angle;
 extern sint16 D_8012BA98;
 extern uint16 st06_crab_alive;
-extern uint8 D_8012BAA4;
+extern uint8 st06_crab_kills;
 extern uint8 D_8012BAA8;
-extern STCOM_EFFECT *D_8012BB20[]; // six effect slots
+extern STCOM_EFFECT *st06_eve08_effects[]; // six effect slots
 extern sint32 st06_eve08_life[];
 // Sixteen particle positions per column (st06_smoke_plume_init).
 extern STCOM_SVECTOR st06_smoke_plume_puffs[][16];
-extern STAGE_OBJ *D_8012BE94; // D_8012BE88[3]
+extern STAGE_OBJ *D_8012BE94; // st06_objs[3]
 extern STAGE_OBJ *D_8012BE98;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -1020,7 +1020,7 @@ extern STAGE_PL_SCRIPT_FUNC st06_event_1a_pl_pose_tbl[];
 extern STAGE_PL_SCRIPT_FUNC st06_event_62_pl_pose_tbl[];
 void st06_event_62_pl_update(STAGE_PL_SCRIPT *wp);
 
-extern STAGE_SPAWNED *D_8012BE88[];
+extern STAGE_SPAWNED *st06_objs[];
 void st06_obj_end(sint8 index);
 
 void st06_em23_explosion_open(STCOM_SVECTOR *pos);

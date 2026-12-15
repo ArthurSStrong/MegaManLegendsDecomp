@@ -447,3 +447,5 @@ stcom10_stage0e_room1_areas = 0x8010F498;
 stcom10_stage0e_room2_areas = 0x8010F4B0;
 st0e_room_shade_tbl = 0x8010FE9C;
 st0e_room_shade_idx = 0x8010FED4;
+st0e_em3e_count = 0x80110504;
+st0e_shl1e_spark_ofs_tbl = 0x80110524;

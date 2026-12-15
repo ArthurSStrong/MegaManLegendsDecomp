@@ -25,34 +25,34 @@ extern STAGE_EFFECT_FUNC st18_smoke_emitter_tbl[]; // routine_0 (st18_smoke_move
 extern STAGE_EFFECT_FUNC st18_smoke_puff_tbl[]; // routine_0 handlers (st18_smoke_move, value_C 1)
 extern uint16 D_8010219E[];
 extern uint16 D_801021C8[];
-extern STAGE_MOUTH *D_80102348[];
-extern STAGE_MOUTH *D_80102378[];
-extern STAGE_MOUTH_CUE D_801023C8[];
-extern STAGE_MOUTH_CUE D_80102418[];
+extern STAGE_MOUTH *st18_w5a4_05_eyes_tbl[];
+extern STAGE_MOUTH *st18_w5a4_05_mouth_tbl[];
+extern STAGE_MOUTH_CUE st18_w5a4_05_eyes_cues[];
+extern STAGE_MOUTH_CUE st18_w5a4_05_mouth_cues[];
 extern STAGE_FUNC st18_w5a4_05_pose_tbl[]; // routine_1 handlers (st18_w5a4_05_main)
-extern STAGE_MOUTH *D_80102618[];
-extern STAGE_MOUTH *D_8010264C[];
-extern STAGE_MOUTH_CUE D_80102688[];
-extern STAGE_MOUTH_CUE D_801026DC[];
+extern STAGE_MOUTH *st18_w5a4_06_eyes_tbl[];
+extern STAGE_MOUTH *st18_w5a4_06_mouth_tbl[];
+extern STAGE_MOUTH_CUE st18_w5a4_06_eyes_cues[];
+extern STAGE_MOUTH_CUE st18_w5a4_06_mouth_cues[];
 extern STAGE_FUNC st18_w5a4_06_pose_tbl[]; // routine_1 handlers (st18_w5a4_06_main)
 extern STAGE_FUNC st18_em0a_pose_tbl[]; // routine_1 handlers (st18_em0a_main)
 extern sint32 st18_eve0b_uv_tbl[][2];
 // Lip-sync state: arrays, as GCC keeps their addresses in registers for a read-modify-write.
-extern STAGE_MOUTH *D_801078B4[];
+extern STAGE_MOUTH *st18_w5a4_05_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
-extern STAGE_MOUTH *D_801078B4_S __asm__("D_801078B4");
-extern sint16 D_801078B8[];
-extern STAGE_MOUTH *D_801078BC[];
-extern STAGE_MOUTH *D_801078BC_S __asm__("D_801078BC");
-extern sint16 D_801078C0[];
+extern STAGE_MOUTH *st18_w5a4_05_eyes_S __asm__("st18_w5a4_05_eyes");
+extern sint16 st18_w5a4_05_eyes_timer[];
+extern STAGE_MOUTH *st18_w5a4_05_mouth[];
+extern STAGE_MOUTH *st18_w5a4_05_mouth_S __asm__("st18_w5a4_05_mouth");
+extern sint16 st18_w5a4_05_mouth_timer[];
 extern STAGE_LIP_CUES st18_w5a4_05_lip_cues;
-extern STAGE_MOUTH *D_801078CC[];
-extern STAGE_MOUTH *D_801078CC_S __asm__("D_801078CC");
-extern sint16 D_801078D0[];
-extern STAGE_MOUTH *D_801078D4[];
-extern STAGE_MOUTH *D_801078D4_S __asm__("D_801078D4");
-extern sint16 D_801078D8[];
+extern STAGE_MOUTH *st18_w5a4_06_eyes[];
+extern STAGE_MOUTH *st18_w5a4_06_eyes_S __asm__("st18_w5a4_06_eyes");
+extern sint16 st18_w5a4_06_eyes_timer[];
+extern STAGE_MOUTH *st18_w5a4_06_mouth[];
+extern STAGE_MOUTH *st18_w5a4_06_mouth_S __asm__("st18_w5a4_06_mouth");
+extern sint16 st18_w5a4_06_mouth_timer[];
 extern STAGE_LIP_CUES st18_w5a4_06_lip_cues;
 
 void st18_room_reset(void);

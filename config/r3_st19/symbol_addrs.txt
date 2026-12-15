@@ -727,3 +727,5 @@ st19_face_eyes_16060_11 = 0x80119EC0;
 stcom38_room1_cmds = 0x80117048;
 stcom38_room2_cmds = 0x80116C60;
 stcom38_room3_cmds = 0x80117084;
+st19_w48_1f_emitters = 0x8011F4A8;
+st19_w48_1f_spawns = 0x801184B0;

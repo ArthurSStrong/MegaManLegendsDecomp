@@ -108,16 +108,16 @@ void st06_eve08_init(ST06_EVENT *wp)
         fx = Open_EFFECT_WORK();
         if (fx != NULL)
         {
-            D_8012BB20[i] = fx;
-            fx->flags_0   = 1;
-            fx->kind_2    = 0xC;
-            fx->variant_3 = 0;
-            fx->value_C   = 0;
-            fx->value_D   = 0;
-            fx->timer_E   = i;
-            fx->value_F   = 0;
-            fx->routine_1 = 6 - i * 2;
-            fx->routine_2 = 0;
+            st06_eve08_effects[i] = fx;
+            fx->flags_0           = 1;
+            fx->kind_2            = 0xC;
+            fx->variant_3         = 0;
+            fx->value_C           = 0;
+            fx->value_D           = 0;
+            fx->timer_E           = i;
+            fx->value_F           = 0;
+            fx->routine_1         = 6 - i * 2;
+            fx->routine_2         = 0;
         }
     }
     for (i = 0; i < 7; i++)
@@ -194,7 +194,7 @@ void st06_eve08_close(STAGE_EVENT *wp)
 
     for (i = 0; i < 6; i++)
     {
-        Close_EFFECT_WORK(D_8012BB20[i]);
+        Close_EFFECT_WORK(st06_eve08_effects[i]);
     }
     Close_EVE_WORK(wp);
 }
@@ -225,30 +225,30 @@ void st06_eve08_effects_set(sint32 level)
 
     if (level < 0x9C)
     {
-        D_8012BB20[0]->value_F = 1;
+        st06_eve08_effects[0]->value_F = 1;
     }
     if (level < 0x7D)
     {
-        D_8012BB20[1]->value_F = 1;
+        st06_eve08_effects[1]->value_F = 1;
     }
     if (level < 0x5E)
     {
-        D_8012BB20[2]->value_F = 1;
+        st06_eve08_effects[2]->value_F = 1;
     }
     if (level < 0x3E)
     {
-        D_8012BB20[3]->value_F = 1;
+        st06_eve08_effects[3]->value_F = 1;
     }
     if (level < 0x1F)
     {
-        D_8012BB20[4]->value_F = 1;
+        st06_eve08_effects[4]->value_F = 1;
     }
     if (level == 0)
     {
-        D_8012BB20[5]->value_F = 1;
+        st06_eve08_effects[5]->value_F = 1;
         for (i = 0; i < 6; i++)
         {
-            D_8012BB20[i]->sprite.value_12 = 1;
+            st06_eve08_effects[i]->sprite.value_12 = 1;
         }
     }
 }

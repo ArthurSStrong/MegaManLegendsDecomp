@@ -310,8 +310,9 @@ void st0a_w5a4_01_01_main(ST0A_EM *wp)
                 ext->fpos_70.y   = ext->hit_C.pos_0.y << 16;
                 ext->fpos_70.z   = ext->hit_C.pos_0.z << 16;
                 Obj_pos_move(&ext->hit_C.pos_0, &ext->fpos_70,
-                             (wp->rotation.y + ext->angle_42) & 0xFFF, D_80116260[i].x << 4,
-                             D_80116260[i].y << 4, D_80116260[i].z << 4);
+                             (wp->rotation.y + ext->angle_42) & 0xFFF,
+                             st0a_w5a4_01_01_hit_ofs[i].x << 4, st0a_w5a4_01_01_hit_ofs[i].y << 4,
+                             st0a_w5a4_01_01_hit_ofs[i].z << 4);
                 Set_Atari(&ext->hit_C.pos_0, 0x40, 0, 0x8000, wp->value_1,
                           &ext->hit_88[i].hit_8,
                           Work_5A4_param_tbl[wp->kind_2]->value_D | 0x4080000, 0, 0x80);

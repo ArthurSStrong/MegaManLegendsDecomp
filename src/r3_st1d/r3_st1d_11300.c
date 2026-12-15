@@ -301,11 +301,11 @@ void st1d_w50_35_state_6(STAGE_OBJ50 *wp)
     {
         STAGE_ENTRY_REQ_PTR->mode     = 1;
         STAGE_ENTRY_REQ_PTR->stage    = 0x1D;
-        STAGE_ENTRY_REQ_PTR->dest_x   = D_80115258[Game_work.value_51].x_0;
-        STAGE_ENTRY_REQ_PTR->dest_y   = D_80115258[Game_work.value_51].y_2;
-        STAGE_ENTRY_REQ_PTR->dest_z   = D_80115258[Game_work.value_51].z_4;
-        STAGE_ENTRY_REQ_PTR->rot      = D_80115258[Game_work.value_51].rot_6;
-        STAGE_ENTRY_REQ_PTR->room     = D_80115258[Game_work.value_51].room_8;
+        STAGE_ENTRY_REQ_PTR->dest_x   = st1d_w50_35_room_dest_tbl[Game_work.value_51].x_0;
+        STAGE_ENTRY_REQ_PTR->dest_y   = st1d_w50_35_room_dest_tbl[Game_work.value_51].y_2;
+        STAGE_ENTRY_REQ_PTR->dest_z   = st1d_w50_35_room_dest_tbl[Game_work.value_51].z_4;
+        STAGE_ENTRY_REQ_PTR->rot      = st1d_w50_35_room_dest_tbl[Game_work.value_51].rot_6;
+        STAGE_ENTRY_REQ_PTR->room     = st1d_w50_35_room_dest_tbl[Game_work.value_51].room_8;
         STAGE_ENTRY_REQ_PTR->fade_out = 0xFF;
         STAGE_ENTRY_REQ_PTR->flags15  = 0;
         STAGE_ENTRY_REQ_PTR->fade_in  = 2;

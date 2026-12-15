@@ -88,8 +88,8 @@ typedef struct
 // The view's control block at +0x348.
 #define ST1D_CTL_OF(wp) ((ST1D_CTL *)((uint8 *)&(wp)->ext + 0x20))
 
-// A room-entry destination per room (D_80115258, st1d_w50_35_state_6): copied to Room_entry
-// from +8.
+// A room-entry destination per room (st1d_w50_35_room_dest_tbl, st1d_w50_35_state_6): copied to
+// Room_entry from +8.
 typedef struct
 {
     sint16 x_0;   // 0
@@ -476,7 +476,7 @@ extern STAGE_PANEL_ROOM st1d_stcom19_spawn_tbl[];
 extern STAGE_PANEL_OFFSET st1d_stcom19_spawn_offset_tbl[];
 extern STAGE_SLOT_FUNC st1d_w50_35_tbl[];
 extern ST1D_PANEL_ROOM D_80115220[];
-extern ST1D_ENTRY_DEST D_80115258[];
+extern ST1D_ENTRY_DEST st1d_w50_35_room_dest_tbl[];
 extern uint8 D_80115294[];
 extern sint16 st1d_eve1a_z_tbl[];
 extern sint32 st1d_eve1a_flag_tbl[]; // a scene flag per room

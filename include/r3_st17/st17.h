@@ -227,7 +227,7 @@ extern sint8 st17_w5a4_0f_00_bob_tbl[];
 void st17_w5a4_0f_00_spread_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp);
 
-// A talking face's two lip-sync scripts (ST07_FACE's layout; D_80122B78).
+// A talking face's two lip-sync scripts (ST07_FACE's layout; st17_face_18b44).
 typedef struct
 {
     sint8 *eyes_0;  // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
@@ -240,7 +240,7 @@ typedef struct
     sint8 index_D;  // D
 } ST17_FACE;
 
-// The same with the script positions first (D_80122B68, D_80122B88).
+// The same with the script positions first (st17_pl_face, st17_face_198bc).
 typedef struct
 {
     sint8 shape_0;       // 0
@@ -262,9 +262,9 @@ typedef struct
     sint8 mouth_169;         // 169
 } ST17_PL_FACE;
 
-extern ST17_FACE2 D_80122B68;
-extern ST17_FACE D_80122B78;
-extern ST17_FACE2 D_80122B88;
+extern ST17_FACE2 st17_pl_face;
+extern ST17_FACE st17_face_18b44;
+extern ST17_FACE2 st17_face_198bc;
 extern sint8 *D_801219B0[];
 extern sint8 *D_801219BC[];
 extern sint8 *st17_face_eyes_tbl_18b44[];
@@ -502,10 +502,10 @@ extern ST17_10C_FUNC st17_boss_shot_variant_tbl[];
 void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part);
 // The position some 0x10C-byte objects home in on, kept in the slot's count_CC word.
 #define ST17_TARGET_CC(wp) (*(STCOM_SVECTOR **)&(wp)->count_CC)
-extern uint8 D_8011C210[]; // sprite u, v pairs
-extern uint8 D_8011C211[];
-extern uint8 D_8011C21C[]; // sprite u, v pairs
-extern uint8 D_8011C21D[];
+extern uint8 st17_boss_shot_u_tbl[]; // sprite u, v pairs
+extern uint8 st17_boss_shot_v_tbl[];
+extern uint8 st17_boss_shot_chase_u_tbl[]; // sprite u, v pairs
+extern uint8 st17_boss_shot_chase_v_tbl[];
 extern sint16 *D_8011B700[];
 extern sint16 *D_8011B71C[];
 void st17_face_set_7aa4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
@@ -618,7 +618,7 @@ extern sint16 st17_em0a_07_roll_tbl[4]; // roll steps by frame (st17_em0a_07_pos
 void st17_burst_balls_open(STAGE_OBJ *wp);
 void Ride_carry(STAGE_OBJ *target, STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st17_w5a4_12_03_pose_tbl[];
-extern STAGE_OBJ *D_80122B48;
+extern STAGE_OBJ *st17_eve0a_em0a;
 void st17_eve0a_cast_open(STAGE_OBJ *wp);
 extern STAGE_SCRIPT_ENTRY st17_event_35_slots_1[];
 extern STAGE_SCRIPT_ENTRY st17_event_36_slots_2[];
@@ -678,14 +678,14 @@ extern STAGE_SCRIPT_ENTRY st17_event_37_slots_3[];
 extern STCOM_SVECTOR D_80122A2C[];
 extern STCOM_SVECTOR D_801219C8[];
 extern uint16 D_8011AF58[];
-extern STAGE_EV *D_80122B50;
+extern STAGE_EV *st17_eve0a_w5a4;
 void Moji_task_kill(sint32 arg);
 void Gauge_boss_clear(void);
 void Gauge_close(void *wp);
 void st17_eve0a_life_check(STAGE_OBJ *wp);
 void Game_logo_kill(sint32 index);
 sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp);
-extern STAGE_OBJ *D_80122B4C;
+extern STAGE_OBJ *st17_eve0a_em66;
 extern sint16 Pl_demo_pad[]; // an array: its stores stay ordered against struct accesses
 
 // Player_work's halfwords at +0x126, +0x13E and +0x140, read through a pointer

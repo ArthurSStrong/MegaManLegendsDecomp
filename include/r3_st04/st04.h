@@ -561,8 +561,8 @@ extern ST04_ACTOR_FUNC st04_em13_02_tbl[];
 
 // The talk camera (st04_em13_02_action_1): ROCK_NEO's camera settings it saves, overrides and
 // restores.
-extern uint8 D_80111D60;              // the saved Camera_work.flag_2
-extern uint8 D_80111D64;              // the saved Camera_work.flag_3
+extern uint8 st04_em13_02_cam_flag_2;              // the saved Camera_work.flag_2
+extern uint8 st04_em13_02_cam_flag_3;              // the saved Camera_work.flag_3
 
 void st04_em13_02_action_1(ST04_ACTOR *wp);
 

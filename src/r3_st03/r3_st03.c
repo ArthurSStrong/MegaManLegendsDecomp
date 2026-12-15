@@ -718,44 +718,44 @@ void st03_smoke_columns_open(sint32 set)
     {
         case 0:
             emit = D_80115148;
-            D_8011CA70[0] =
+            st03_smoke_sparks[0] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[0][0].width_8,
                                        ST03_EMIT_TBL[0][0].growth_9, ST03_EMIT_TBL[0][0].count_A,
                                        ST03_EMIT_TBL[0][0].rise_C, 0);
             emit++;
-            D_8011CA70[1] =
+            st03_smoke_sparks[1] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[0][1].width_8,
                                        ST03_EMIT_TBL[0][1].growth_9, ST03_EMIT_TBL[0][1].count_A,
                                        ST03_EMIT_TBL[0][1].rise_C, 0);
             emit++;
-            D_8011CA70[2] =
+            st03_smoke_sparks[2] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[0][2].width_8,
                                        ST03_EMIT_TBL[0][2].growth_9, ST03_EMIT_TBL[0][2].count_A,
                                        ST03_EMIT_TBL[0][2].rise_C, 0);
             emit++;
-            D_8011CA70[3] =
+            st03_smoke_sparks[3] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[0][3].width_8,
                                        ST03_EMIT_TBL[0][3].growth_9, ST03_EMIT_TBL[0][3].count_A,
                                        ST03_EMIT_TBL[0][3].rise_C, 0);
             break;
         case 1:
             emit = D_80115188;
-            D_8011CA70[0] =
+            st03_smoke_sparks[0] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[1][0].width_8,
                                        ST03_EMIT_TBL[1][0].growth_9, ST03_EMIT_TBL[1][0].count_A,
                                        ST03_EMIT_TBL[1][0].rise_C, 0);
             emit++;
-            D_8011CA70[1] =
+            st03_smoke_sparks[1] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[1][1].width_8,
                                        ST03_EMIT_TBL[1][1].growth_9, ST03_EMIT_TBL[1][1].count_A,
                                        ST03_EMIT_TBL[1][1].rise_C, 0);
             emit++;
-            D_8011CA70[2] =
+            st03_smoke_sparks[2] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[1][2].width_8,
                                        ST03_EMIT_TBL[1][2].growth_9, ST03_EMIT_TBL[1][2].count_A,
                                        ST03_EMIT_TBL[1][2].rise_C, 0);
             emit++;
-            D_8011CA70[3] =
+            st03_smoke_sparks[3] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[1][3].width_8,
                                        ST03_EMIT_TBL[1][3].growth_9, ST03_EMIT_TBL[1][3].count_A,
                                        ST03_EMIT_TBL[1][3].rise_C, 0);
@@ -768,7 +768,7 @@ void st03_smoke_columns_close(void)
     sint16 i;
     for (i = 0; i < 4; i++)
     {
-        D_8011CA70[i]->routine_0 = 2;
+        st03_smoke_sparks[i]->routine_0 = 2;
     }
 }
 
@@ -865,7 +865,7 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
             obj->value_4    = 2;
             obj->routine_0  = 0;
             obj->rotation.y = 0xE77;
-            obj             = D_8011CB34[0];
+            obj             = st03_event_actors[0];
             obj->value_4    = 1;
             obj->routine_0  = 0;
             obj->rotation.y = 0xECE;
@@ -900,7 +900,7 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
             {
                 MojiTaskExec2(0, 1);
                 wp->routine_6++;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -913,7 +913,7 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
                 obj                        = ST03_SPAWNED_0;
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 0;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -927,7 +927,7 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
                 obj                        = ST03_SPAWNED_0;
                 obj->routine_1             = 0;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -937,7 +937,7 @@ void st03_event_08_step_0(STAGE_ROOM_WORK *wp)
             {
                 Sce_script_next();
                 wp->routine_6++;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 4;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -1051,11 +1051,11 @@ void st03_event_08_step_1(STAGE_ROOM_WORK *wp)
                 pl->fixed_428.y        = 0xFFFF0000;
                 pl->fixed_428.z        = 0x13C90000;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-                pl->rot_440.y                        = 0x8C0;
-                D_8011CB34[2]->routine_1             = 1;
-                *(uint16 *)&D_8011CB34[2]->routine_2 = 0;
-                D_8011CB34[2]->rotation.y            = 0x600;
-                wp->routine_7                        = 0xA;
+                pl->rot_440.y                               = 0x8C0;
+                st03_event_actors[2]->routine_1             = 1;
+                *(uint16 *)&st03_event_actors[2]->routine_2 = 0;
+                st03_event_actors[2]->rotation.y            = 0x600;
+                wp->routine_7                               = 0xA;
                 wp->routine_6++;
             }
             break;
@@ -1137,7 +1137,7 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
     switch (wp->routine_6)
     {
         case 0:
-            obj   = D_8011CB34[0];
+            obj   = st03_event_actors[0];
             pos   = obj->position;
             vec.x = obj->position.x;
             vec.y = obj->position.y - 0x50;
@@ -1181,13 +1181,13 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
                 stcom36_objs_open(1);
                 Sce_flag_off(0x606);
                 Sce_flag_off(0x607);
-                obj            = D_8011CB34[2];
+                obj            = st03_event_actors[2];
                 obj->value_4   = 1;
                 obj->routine_0 = 0;
-                obj            = D_8011CB34[3];
+                obj            = st03_event_actors[3];
                 obj->value_4   = 1;
                 obj->routine_0 = 0;
-                obj            = D_8011CB34[0];
+                obj            = st03_event_actors[0];
                 obj->value_4   = 1;
                 obj->routine_0 = 0;
             }
@@ -1198,13 +1198,13 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
                 wp->routine_6++;
                 pl->flags_0 |= 2;
                 Sce_script_next();
-                obj                        = D_8011CB34[2];
+                obj                        = st03_event_actors[2];
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[2]->value_1;
+                obj->timer_C               = st03_event_actors[2]->value_1;
             }
             break;
         case 4:
@@ -1213,10 +1213,10 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
                 Sce_flag_off(0x606);
                 wp->routine_6++;
                 MojiTaskExec2(0, 0x2F);
-                obj                        = D_8011CB34[2];
+                obj                        = st03_event_actors[2];
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 0;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -1226,10 +1226,10 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
             {
                 wp->routine_6++;
                 MojiTaskExec2(0, 0x31);
-                obj                        = D_8011CB34[2];
+                obj                        = st03_event_actors[2];
                 obj->routine_1             = 0;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[3];
+                obj                        = st03_event_actors[3];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -1239,10 +1239,10 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
             {
                 wp->routine_6++;
                 MojiTaskExec2(0, 0x33);
-                obj                        = D_8011CB34[2];
+                obj                        = st03_event_actors[2];
                 obj->routine_1             = 3;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj                        = D_8011CB34[3];
+                obj                        = st03_event_actors[3];
                 obj->routine_1             = 0;
                 *(uint16 *)&obj->routine_2 = 0;
             }
@@ -1251,29 +1251,29 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 wp->routine_6++;
-                obj                        = D_8011CB34[2];
+                obj                        = st03_event_actors[2];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[3]->value_1;
-                obj->value_D               = D_8011CB34[4]->value_1;
+                obj->timer_C               = st03_event_actors[3]->value_1;
+                obj->value_D               = st03_event_actors[4]->value_1;
                 wp->timer_C                = 0xC8;
             }
             break;
         case 8:
             if (--wp->timer_C == 0x8C)
             {
-                obj                        = D_8011CB34[0];
+                obj                        = st03_event_actors[0];
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[4]->value_1;
+                obj->timer_C               = st03_event_actors[4]->value_1;
             }
             if (wp->timer_C == 0x50)
             {
                 wp->routine_6++;
-                obj                        = D_8011CB34[3];
+                obj                        = st03_event_actors[3];
                 obj->routine_1             = 1;
                 *(uint16 *)&obj->routine_2 = 0;
-                obj->timer_C               = D_8011CB34[4]->value_1;
+                obj->timer_C               = st03_event_actors[4]->value_1;
             }
             break;
         case 9:
@@ -1291,11 +1291,11 @@ void st03_event_08_step_2(STAGE_ROOM_WORK *wp)
                 st03_obj_end(1);
                 wp->timer_C = 0xB4;
                 Sound_call(0x10F, 0, 0);
-                D_8011CB34[4]->rotation.y = 0x800;
-                D_8011CB34[4]->value_F |= 0x40;
-                D_8011CB34[4]->routine_1 = 1;
-                D_8011CB34[4]->routine_2 = 0;
-                D_8011CB34[4]->routine_3 = 0;
+                st03_event_actors[4]->rotation.y = 0x800;
+                st03_event_actors[4]->value_F |= 0x40;
+                st03_event_actors[4]->routine_1 = 1;
+                st03_event_actors[4]->routine_2 = 0;
+                st03_event_actors[4]->routine_3 = 0;
             }
             break;
         case 10:
@@ -1415,7 +1415,7 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
             }
             break;
         case 3:
-            obj                        = D_8011CB34[0];
+            obj                        = st03_event_actors[0];
             obj->routine_1             = 2;
             *(uint16 *)&obj->routine_2 = 0;
             Sound_call(0x150, 0, 0);
@@ -1433,7 +1433,7 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
         case 5:
             if (--wp->timer_C < 0)
             {
-                obj                        = D_8011CB34[1];
+                obj                        = st03_event_actors[1];
                 obj->routine_1             = 2;
                 *(uint16 *)&obj->routine_2 = 0;
                 Sce_flag_on(0x609);
@@ -1466,13 +1466,13 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
             }
             break;
         case 8:
-            obj                        = D_8011CB34[0];
+            obj                        = st03_event_actors[0];
             obj->routine_1             = 2;
             *(uint16 *)&obj->routine_2 = 0;
-            obj                        = D_8011CB34[1];
+            obj                        = st03_event_actors[1];
             obj->routine_1             = 2;
             *(uint16 *)&obj->routine_2 = 0;
-            obj                        = D_8011CB34[2];
+            obj                        = st03_event_actors[2];
             obj->routine_1             = 2;
             *(uint16 *)&obj->routine_2 = 0;
             wp->timer_C                = 0x14;
@@ -1484,16 +1484,16 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
                 Sce_flag_on(0x609);
                 wp->timer_C = 0x168;
                 wp->routine_6++;
-                D_8011CA80 = D_801164E4;
+                st03_event_08_se = st03_event_08_se_tbl;
             }
             break;
         case 10:
             if (wp->timer_C != 0)
             {
-                if (--wp->timer_C != 0 && wp->timer_C == D_8011CA80->time_0)
+                if (--wp->timer_C != 0 && wp->timer_C == st03_event_08_se->time_0)
                 {
-                    Sound_call2(D_8011CA80->se_2, &pl->position);
-                    D_8011CA80++;
+                    Sound_call2(st03_event_08_se->se_2, &pl->position);
+                    st03_event_08_se++;
                 }
             }
             if (wp->timer_C == 0x96)
@@ -1717,7 +1717,7 @@ void st03_event_08_step_3(STAGE_ROOM_WORK *wp)
                 {
                     obj->rotation.y = 0x767;
                 }
-                obj = D_8011CB34[0];
+                obj = st03_event_actors[0];
                 if (Sce_flag_test(0x16))
                 {
                     obj->rotation.y = 0x800;
@@ -1808,7 +1808,7 @@ void st03_event_08_step_3(STAGE_ROOM_WORK *wp)
             {
                 obj->rotation.y = 0x767;
             }
-            obj = D_8011CB34[0];
+            obj = st03_event_actors[0];
             if (Sce_flag_test(0x16))
             {
                 obj->rotation.y = 0x800;

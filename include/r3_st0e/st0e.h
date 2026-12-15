@@ -677,7 +677,7 @@ extern STAGE_OBJ_FUNC st0e_w50_08_variant_0_tbl[];
 extern STAGE_OBJ_FUNC st0e_w50_08_variant_1_tbl[];
 extern STAGE_OBJ_FUNC st0e_eve13_tbl[];
 extern STAGE_OBJ_FUNC st0e_eve13_action_tbl[];
-extern uint16 D_80110504;
+extern uint16 st0e_em3e_count;
 extern STAGE_OBJ_FUNC st0e_shl1c_variant_4_action_tbl[];
 extern ST0E_TALKER_FUNC st0e_w5a4_05_06_pose_tbl[];
 extern STCOM_FIXED_VECTOR st0e_spark_spinner_scale;
@@ -708,7 +708,7 @@ extern STAGE_SLOT_FUNC st0e_shl1b_tbl[];
 extern ST0E_10C_FUNC st0e_shl1c_variant_tbl[];
 extern STAGE_SLOT_FUNC st0e_shl1c_variant_3_action_tbl[];
 extern uint16 D_80110514[];
-extern uint8 D_80110524[];
+extern uint8 st0e_shl1e_spark_ofs_tbl[];
 extern uint32 D_80110698[]; // the panel model key (st0e_w50_08_variant_1_0)
 extern ST0E_LEVER_FUNC st0e_w50_08_variant_0_1_action_tbl[];
 extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];

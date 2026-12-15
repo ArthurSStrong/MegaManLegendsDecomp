@@ -102,16 +102,16 @@ void st19_w48_1f_emitters_open(sint32 variant)
         fx = (STAGE_FX *)Open_EFFECT_WORK();
         if (fx != NULL)
         {
-            D_8011F4A8[i] = fx;
-            fx->flags_0   = 1;
-            fx->kind_2    = 0x1F;
-            fx->variant_3 = variant;
-            fx->value_C   = i;
-            fx->timer_D   = 0;
-            fx->frame_E   = 0;
-            fx->type_F    = 1;
-            fx->routine_1 = i;
-            fx->routine_2 = 0;
+            st19_w48_1f_emitters[i] = fx;
+            fx->flags_0             = 1;
+            fx->kind_2              = 0x1F;
+            fx->variant_3           = variant;
+            fx->value_C             = i;
+            fx->timer_D             = 0;
+            fx->frame_E             = 0;
+            fx->type_F              = 1;
+            fx->routine_1           = i;
+            fx->routine_2           = 0;
         }
     }
 }

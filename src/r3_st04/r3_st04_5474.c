@@ -1012,18 +1012,18 @@ void st04_em13_02_action_1(ST04_ACTOR *wp)
                 dir = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800);
             }
             wp->turn_64 = dir >> 3;
-            ctl[1].value_1E = 0;
-            D_80111D60      = Camera_work.flag_2;
+            ctl[1].value_1E         = 0;
+            st04_em13_02_cam_flag_2 = Camera_work.flag_2;
             pl->flags_0 &= ~2;
-            D_80111D64           = Camera_work.flag_3;
-            Camera_work.flag_2   = 0x10;
-            Camera_work.flag_3   = 0xF0;
-            Camera_work.vec_78.x = wp->value_180.x;
-            Camera_work.vec_78.y = wp->value_180.y;
-            Camera_work.vec_78.z = wp->value_180.z;
-            Camera_work.value_30 = 0x100;
-            Camera_work.value_34 = Calc_degree2(&pl->position, &wp->position) + 0x800;
-            Camera_work.value_38 = Camera_work.height_14;
+            st04_em13_02_cam_flag_3 = Camera_work.flag_3;
+            Camera_work.flag_2      = 0x10;
+            Camera_work.flag_3      = 0xF0;
+            Camera_work.vec_78.x    = wp->value_180.x;
+            Camera_work.vec_78.y    = wp->value_180.y;
+            Camera_work.vec_78.z    = wp->value_180.z;
+            Camera_work.value_30    = 0x100;
+            Camera_work.value_34    = Calc_degree2(&pl->position, &wp->position) + 0x800;
+            Camera_work.value_38    = Camera_work.height_14;
             break;
         case 1:
             if (Camera_work.flag_2 != 0)
@@ -1055,8 +1055,8 @@ void st04_em13_02_action_1(ST04_ACTOR *wp)
             if (Camera_work.flag_2 >= 0x10)
             {
                 Player_work.target_184 = NULL;
-                Camera_work.flag_2     = D_80111D60;
-                Camera_work.flag_3     = D_80111D64;
+                Camera_work.flag_2     = st04_em13_02_cam_flag_2;
+                Camera_work.flag_3     = st04_em13_02_cam_flag_3;
                 Camera_work.value_30   = Camera_work.dist_0C;
                 Player_work.flags_bd &= 0x7F;
                 pl->flags_0 |= 2;

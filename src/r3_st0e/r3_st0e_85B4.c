@@ -92,10 +92,10 @@ void st0e_shl1e_damage(ST0E_VIEW *wp)
 #else
             Obj_item_drop(wp, &wp->position, fx);
 #endif
-            while (D_80110504 < 8)
+            while (st0e_em3e_count < 8)
             {
                 st0e_em3e_open(wp);
-                D_80110504++;
+                st0e_em3e_count++;
             }
             st0e_shl1e_sparks_open(wp);
             st0e_shl1e_sparks_open(wp);
@@ -111,7 +111,7 @@ void st0e_shl1e_spawn(ST0E_VIEW *wp)
 {
     uint16 temp_v0;
 
-    if (((uint32)wp->value_80 <= 0x22550FU) && ((uint16)D_80110504 < 8))
+    if (((uint32)wp->value_80 <= 0x22550FU) && ((uint16)st0e_em3e_count < 8))
     {
         temp_v0 = wp->value_F0;
         if (temp_v0 == 0)
@@ -120,7 +120,7 @@ void st0e_shl1e_spawn(ST0E_VIEW *wp)
             Sound_call2(0x157, &wp->position);
             st0e_em3e_open(wp);
             st0e_shl1e_sparks_open(wp);
-            D_80110504++;
+            st0e_em3e_count++;
             return;
         }
         wp->value_F0 = temp_v0 - 1;
@@ -156,14 +156,14 @@ void st0e_shl1e_sparks_open(ST0E_VIEW *wp)
     for (i = 0; i < 3; i++)
     {
         pos = wp->position;
-        pos.x += (sint8)D_80110524[rand() & 7];
-        pos.y += (sint8)D_80110524[rand() & 7];
-        pos.z += (sint8)D_80110524[rand() & 7];
+        pos.x += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
+        pos.y += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
+        pos.z += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
         func_8010D9F8(0, i + 7, 1, &pos);
         pos = wp->position;
-        pos.x += (sint8)D_80110524[rand() & 7];
-        pos.y += (sint8)D_80110524[rand() & 7];
-        pos.z += (sint8)D_80110524[rand() & 7];
+        pos.x += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
+        pos.y += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
+        pos.z += (sint8)st0e_shl1e_spark_ofs_tbl[rand() & 7];
         func_8010D9F8(0, i + 7, 1, &pos);
     }
 }

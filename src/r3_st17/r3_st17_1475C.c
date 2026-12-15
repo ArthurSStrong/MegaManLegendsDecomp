@@ -283,7 +283,7 @@ void st17_eve0a_init_0(STAGE_OBJ *wp)
             STAGE_PL_OBJ->rotation_prev       = STAGE_PL_OBJ->rotation;
             Player_work.value_76              = 1;
             STAGE_PL_BYTE(0x74)               = 0;
-            Player_work.value_C0              = D_80122B48;
+            Player_work.value_C0              = st17_eve0a_em0a;
             wp->routine_2++;
             break;
         case 1:
@@ -327,7 +327,7 @@ void st17_eve0a_init_1(STAGE_OBJ *wp)
     STAGE_PL_OBJ->rotation_prev       = STAGE_PL_OBJ->rotation;
     Player_work.value_76              = 1;
     STAGE_PL_BYTE(0x74)               = 0;
-    Player_work.value_C0              = D_80122B48;
+    Player_work.value_C0              = st17_eve0a_em0a;
     wp->routine_0                     = 1;
     wp->routine_1                     = 0;
     wp->routine_2                     = 0;
@@ -352,7 +352,7 @@ void st17_eve0a_init_2(STAGE_OBJ *wp)
     STAGE_PL_OBJ->rotation_prev       = STAGE_PL_OBJ->rotation;
     Player_work.value_76              = 1;
     STAGE_PL_BYTE(0x74)               = 0;
-    Player_work.value_C0              = D_80122B48;
+    Player_work.value_C0              = st17_eve0a_em0a;
     wp->routine_0                     = 1;
     wp->routine_1                     = 0;
     wp->routine_2                     = 0;
@@ -475,7 +475,7 @@ void st17_eve0a_main_1(STAGE_OBJ *wp)
             break;
         case 2:
             st17_eve0a_life_check(wp);
-            if (D_80122B50->timer_C == 1)
+            if (st17_eve0a_w5a4->timer_C == 1)
             {
                 if (st17_eve0a_gauge_check() == 0)
                 {
@@ -526,7 +526,7 @@ void st17_eve0a_main_1(STAGE_OBJ *wp)
                 Cd_subcmd(0, 1, 0);
             }
             Gauge_boss_clear();
-            Gauge_close(D_80122B50);
+            Gauge_close(st17_eve0a_w5a4);
             pl->value_76 = 0;
             pl->flags_0 &= ~1;
             Sce_flag_on(0x606);
@@ -562,7 +562,7 @@ void st17_eve0a_main_2(STAGE_OBJ *wp)
             break;
         case 2:
             st17_eve0a_life_check(wp);
-            if (D_80122B50->timer_C == 1)
+            if (st17_eve0a_w5a4->timer_C == 1)
             {
                 if (st17_eve0a_gauge_check() != 0)
                 {
@@ -597,7 +597,7 @@ void st17_eve0a_main_2(STAGE_OBJ *wp)
                 Cd_subcmd(0, 1, 0);
             }
             Gauge_boss_clear();
-            Gauge_close(D_80122B50);
+            Gauge_close(st17_eve0a_w5a4);
             pl->value_76 = 0;
             pl->flags_0 &= ~1;
             Sce_flag_on(0x607);
@@ -667,7 +667,7 @@ void st17_eve0a_cast_open(STAGE_OBJ *wp)
             op_48->anim_prev_AD = 0xFF;
             op_48->value_C      = 0x2E;
         }
-        D_80122B48 = (STAGE_OBJ *)op_48;
+        st17_eve0a_em0a = (STAGE_OBJ *)op_48;
     }
     Gauge_boss_set(0, 0, Em_param_tbl[10]->value_A);
     if (wp->variant_3 == 0)
@@ -683,14 +683,14 @@ void st17_eve0a_cast_open(STAGE_OBJ *wp)
             op_4C->variant_3  = 0;
             op_4C->rotation.x = op_4C->rotation.y = op_4C->rotation.z = 0;
             op_4C->value_44 = op_4C->value_46 = op_4C->value_48 = 0;
-            op_4C->position_fixed.x                             = op_4C->position.x << 16;
-            op_4C->position_fixed.y                             = op_4C->position.y << 16;
-            op_4C->position_fixed.z                             = op_4C->position.z << 16;
-            op_4C->position_prev                                = op_4C->position;
-            op_4C->position_fixed_prev                          = op_4C->position_fixed;
-            op_4C->rotation_prev                                = op_4C->rotation;
-            op_4C->value_C                                      = 5;
-            D_80122B4C                                          = (STAGE_OBJ *)op_4C;
+            op_4C->position_fixed.x    = op_4C->position.x << 16;
+            op_4C->position_fixed.y    = op_4C->position.y << 16;
+            op_4C->position_fixed.z    = op_4C->position.z << 16;
+            op_4C->position_prev       = op_4C->position;
+            op_4C->position_fixed_prev = op_4C->position_fixed;
+            op_4C->rotation_prev       = op_4C->rotation;
+            op_4C->value_C             = 5;
+            st17_eve0a_em66            = (STAGE_OBJ *)op_4C;
         }
     }
     else
@@ -736,7 +736,7 @@ void st17_eve0a_cast_open(STAGE_OBJ *wp)
             {
                 op_50->owner_3C0 = wp;
             }
-            D_80122B50 = (STAGE_EV *)op_50;
+            st17_eve0a_w5a4 = (STAGE_EV *)op_50;
         }
     }
 }
@@ -810,9 +810,9 @@ void st17_eve0a_intro_demo(STAGE_OBJ *wp)
             Cd_subcmd(0, 1, 0);
         }
         Sound_key_off_voice(0x11);
-        D_80122B48->anim_AC      = 1;
-        D_80122B48->anim_prev_AD = 0xFF;
-        D_80122B48->u_C.b.byte_C = 0x2E;
+        st17_eve0a_em0a->anim_AC      = 1;
+        st17_eve0a_em0a->anim_prev_AD = 0xFF;
+        st17_eve0a_em0a->u_C.b.byte_C = 0x2E;
         Fade_start(9);
         wp->u_E.b.byte_E = 1;
         wp->routine_2    = 3;
@@ -849,9 +849,9 @@ void st17_eve0a_intro_demo(STAGE_OBJ *wp)
             }
             else if (wp->position_fixed.v.x == 180)
             {
-                D_80122B48->anim_AC      = 1;
-                D_80122B48->anim_prev_AD = 0xFF;
-                D_80122B48->u_C.b.byte_C = 0;
+                st17_eve0a_em0a->anim_AC      = 1;
+                st17_eve0a_em0a->anim_prev_AD = 0xFF;
+                st17_eve0a_em0a->u_C.b.byte_C = 0;
             }
             else if (wp->position_fixed.v.x == 320)
             {
@@ -992,7 +992,7 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
     {
         case 0:
             Sound_call(0x183, 0, 0);
-            D_80122B4C->u_C.b.byte_C = 0;
+            st17_eve0a_em66->u_C.b.byte_C = 0;
             return 1;
         case 1:
             for (i = 0; i < 5; i++)
@@ -1031,7 +1031,7 @@ sint32 st17_eve0a_flyers_check(STAGE_OBJ *wp)
             }
             break;
     }
-    D_80122B4C->u_C.b.byte_C = count;
+    st17_eve0a_em66->u_C.b.byte_C = count;
     return 0;
 }
 
@@ -1602,10 +1602,10 @@ void st17_entry_set_17a40(sint32 unused, uint8 mode)
 
 void st17_face_set_17aa4(sint32 index)
 {
-    D_80122B68.shape_0 = D_80122B68.prev_1 = D_80122B68.index_2 = 0;
-    D_80122B68.eyes_8 = D_801219B0[index];
-    D_80122B68.shape_3 = D_80122B68.prev_4 = D_80122B68.index_5 = 0;
-    D_80122B68.mouth_C = D_801219BC[index];
+    st17_pl_face.shape_0 = st17_pl_face.prev_1 = st17_pl_face.index_2 = 0;
+    st17_pl_face.eyes_8 = D_801219B0[index];
+    st17_pl_face.shape_3 = st17_pl_face.prev_4 = st17_pl_face.index_5 = 0;
+    st17_pl_face.mouth_C = D_801219BC[index];
 }
 
 // Same code as st19_pl_face_update.
@@ -1613,7 +1613,7 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
 {
     ST17_FACE2 *face;
 
-    face = &D_80122B68;
+    face = &st17_pl_face;
     if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
         if (face->eyes_8[face->index_2 + 1] == 0x7F)
@@ -2129,21 +2129,21 @@ void st17_event_35_fade(STAGE_ROOM *wp)
 
 void st17_face_eyes_set_18b44(sint32 index)
 {
-    D_80122B78.shape_8 = D_80122B78.prev_9 = D_80122B78.index_A = 0;
-    D_80122B78.eyes_0 = st17_face_eyes_tbl_18b44[index];
+    st17_face_18b44.shape_8 = st17_face_18b44.prev_9 = st17_face_18b44.index_A = 0;
+    st17_face_18b44.eyes_0 = st17_face_eyes_tbl_18b44[index];
 }
 
 void st17_face_mouth_set_18b7c(sint32 index)
 {
-    D_80122B78.shape_B = D_80122B78.prev_C = D_80122B78.index_D = 0;
-    D_80122B78.mouth_4 = st17_face_mouth_tbl_18b7c[index];
+    st17_face_18b44.shape_B = st17_face_18b44.prev_C = st17_face_18b44.index_D = 0;
+    st17_face_18b44.mouth_4 = st17_face_mouth_tbl_18b7c[index];
 }
 
 void st17_face_update_18bb4(ST17_PL_FACE *pl)
 {
     ST17_FACE *face;
 
-    face = &D_80122B78;
+    face = &st17_face_18b44;
     if (face->eyes_0[face->index_A + 1] != 0x7E)
     {
         if (face->eyes_0[face->index_A + 1] == 0x7F)

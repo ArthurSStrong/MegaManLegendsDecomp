@@ -555,8 +555,8 @@ extern STAGE_FX_FUNC st09_crate_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_tbl[];
 extern ST09_PART_FUNC st09_puncher_arm_action_tbl[];
 extern ST09_STCOM13_FUNC st09_em13_01_tbl[]; // routine_0 handlers (st09_em13_01_move)
-extern uint32 D_8011DD60;              // the objects still to be ended, one bit per slot
-extern ST09_STCOM36_OBJ *D_8011EA60[]; // the spawned objects, by slot
+extern uint32 st09_obj_bits;              // the objects still to be ended, one bit per slot
+extern ST09_STCOM36_OBJ *st09_objs[]; // the spawned objects, by slot
 extern sint32 st09_room_automap_tbl[];
 extern ST09_SPAWN_REC D_8011C9A0[];
 extern void *st09_room_spawn_tbl[];
@@ -640,8 +640,8 @@ extern STAGE_PANEL_OFFSET st09_stcom19_spawn_offset_tbl[][2]; // by direction an
 extern STAGE_SLOT_FUNC st09_stcom19_move_tbl[];
 extern STCOM_SVECTOR D_8011E930[1];
 extern STCOM_FIXED_VECTOR D_8011E938;
-extern uint8 D_8011E948[];
-extern uint8 D_8011E949[];
+extern uint8 st09_em04_wait_frame[];
+extern uint8 st09_em04_wait[];
 extern STCOM_SVECTOR D_8011E950[1];
 extern STCOM_FIXED_VECTOR D_8011E958[1];
 extern STCOM_SVECTOR D_8011E968[];
@@ -839,7 +839,7 @@ typedef struct
     uint8 reserved01[0x13];
 } ST09_SPAWN;
 
-extern ST09_SPAWN D_8011DD68[];
+extern ST09_SPAWN st09_room0_obj_list[];
 
 void st09_room0_script_0(STAGE_ROOM *wp);
 void st09_room0_objs_open(sint8 skip);

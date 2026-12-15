@@ -91,13 +91,13 @@ typedef struct
 } ST07_FACE;
 
 extern STAGE_ROOM2_FUNC st07_event_0a_tbl[]; // routine_4 handlers (st07_event_0a_run)
-extern STAGE_SCRIPT_ENTRY D_80105BA0[];
-extern STAGE_SCRIPT_ENTRY D_80105C18[];
-extern STAGE_SCRIPT_ENTRY D_80105C7C[];
-extern STAGE_SCRIPT_ENTRY D_80105BDC[];
-extern STAGE_SCRIPT_ENTRY D_80105CB8[];
-extern STAGE_SCRIPT_ENTRY D_80106164[];
-extern STAGE_SCRIPT_ENTRY D_80106394[];
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots_3[];
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots_5[];
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots_6[];
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots_4[];
+extern STAGE_SCRIPT_ENTRY st07_event_0a_slots_7[];
+extern STAGE_SCRIPT_ENTRY st07_event_16_slots[];
+extern STAGE_SCRIPT_ENTRY st07_event_24_slots[];
 extern uint8 st07_event_16_camera[];
 extern uint8 st07_event_24_camera[];
 extern STAGE_ROOM2_FUNC st07_event_16_script[];
@@ -114,8 +114,8 @@ extern STAGE_FX_FUNC st07_puff_emitter_tbl[];
 extern STAGE_FX_FUNC st07_puff_rise_tbl[];
 extern STAGE_FX_FUNC st07_smoke_emitter_tbl[];
 extern STAGE_FX_FUNC st07_smoke_puff_tbl[];
-extern sint8 *D_80106944[]; // eye scripts (st07_w5a4_0b_0a_face_start)
-extern sint8 *D_80106950[]; // mouth scripts
+extern sint8 *st07_w5a4_0b_0a_eyes_tbl[]; // read by st07_w5a4_0b_0a_face_start
+extern sint8 *st07_w5a4_0b_0a_mouth_tbl[];
 void st07_entry_set_0cd4(uint8 mode);
 void st07_entry_set_0d38(uint8 mode);
 void st07_entry_set_1678(uint8 mode);
@@ -130,12 +130,12 @@ extern STAGE_MOUTH *st07_w5a4_09_16_eyes_tbl[];
 extern STAGE_MOUTH *st07_w5a4_09_16_mouth_tbl[];
 extern STAGE_MOUTH *st07_w5a4_0b_16_eyes_tbl[];
 extern STAGE_MOUTH *st07_w5a4_0b_16_mouth_tbl[];
-extern STAGE_MOUTH_CUE D_8010682C[];
-extern STAGE_MOUTH_CUE D_80106844[];
-extern STAGE_MOUTH_CUE D_8010687C[];
-extern STAGE_MOUTH_CUE D_801068AC[];
-extern STAGE_MOUTH_CUE D_80106B0C[];
-extern STAGE_MOUTH_CUE D_80106B20[];
+extern STAGE_MOUTH_CUE st07_w5a4_09_16_eyes_cues[];
+extern STAGE_MOUTH_CUE st07_w5a4_09_16_mouth_cues[];
+extern STAGE_MOUTH_CUE st07_w5a4_09_16_eyes_cues_6[];
+extern STAGE_MOUTH_CUE st07_w5a4_09_16_mouth_cues_6[];
+extern STAGE_MOUTH_CUE st07_w5a4_0b_16_eyes_cues[];
+extern STAGE_MOUTH_CUE st07_w5a4_0b_16_mouth_cues[];
 extern STAGE_MOUTH_CUE D_80106B7C[];
 void st07_w5a4_09_16_lips_part0_show(STAGE_OBJ *wp);
 void st07_w5a4_09_16_lips_part1_show(STAGE_OBJ *wp);
@@ -216,7 +216,7 @@ void st07_event_0a_step_0(STAGE_ROOM *wp);
 void st07_event_24_run(STAGE_ROOM *wp);
 void st07_event_16_run(STAGE_ROOM *wp);
 
-extern sint32 D_80108C0C;
+extern sint32 st07_event_0a_timer;
 // Room models' fields through their own symbols (every access repeats its lui; Map_layer_tbl
 // would share one base register).
 extern uint8 D_800BBAC8;
@@ -242,7 +242,7 @@ typedef struct
     sint16 value_6;      // 6: to the model's value_22
 } ST07_MODEL_INIT;
 
-extern ST07_MODEL_INIT D_80106124[];
+extern ST07_MODEL_INIT st07_event_0a_layer_tbl[];
 extern STAGE_SCRIPT_ENTRY st07_event_0a_slots;
 extern uint8 st07_event_0a_camera_0[];
 extern uint8 st07_event_0a_camera_1[];

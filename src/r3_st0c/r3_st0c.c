@@ -25,7 +25,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
             if (Player_control_off(pl) != 0)
             {
                 owner                   = (ST0C_VIEW *)Open_SHL_WORK();
-                D_801129A0              = owner;
+                st0c_event_1e_owner     = owner;
                 owner->kind_2           = 0x11;
                 owner->position.x       = -0x1AFF;
                 i                       = 3;
@@ -48,19 +48,19 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
                     obj = (ST0C_VIEW *)Open_EM_WORK();
                     if (obj != NULL)
                     {
-                        obj->flags_0          = D_8010BEDC[i].flags_0;
-                        obj->kind_2           = D_8010BEDC[i].kind_2;
-                        obj->variant_3        = D_8010BEDC[i].variant_3;
-                        obj->value_4          = D_8010BEDC[i].value_4;
-                        obj->value_5          = D_8010BEDC[i].value_5;
-                        obj->rotation.y       = D_8010BEDC[i].dir_7 * 16;
-                        obj->u_C.b[0]         = D_8010BEDC[i].value_8[0];
-                        obj->u_C.b[1]         = D_8010BEDC[i].value_8[1];
-                        obj->u_C.b[2]         = D_8010BEDC[i].value_8[2];
-                        obj->u_C.b[3]         = D_8010BEDC[i].value_8[3];
-                        obj->position.x       = D_8010BEDC[i].x_C;
-                        obj->position.y       = D_8010BEDC[i].y_E;
-                        obj->position.z       = D_8010BEDC[i].z_10;
+                        obj->flags_0          = st0c_event_1e_spawns_0[i].flags_0;
+                        obj->kind_2           = st0c_event_1e_spawns_0[i].kind_2;
+                        obj->variant_3        = st0c_event_1e_spawns_0[i].variant_3;
+                        obj->value_4          = st0c_event_1e_spawns_0[i].value_4;
+                        obj->value_5          = st0c_event_1e_spawns_0[i].value_5;
+                        obj->rotation.y       = st0c_event_1e_spawns_0[i].dir_7 * 16;
+                        obj->u_C.b[0]         = st0c_event_1e_spawns_0[i].value_8[0];
+                        obj->u_C.b[1]         = st0c_event_1e_spawns_0[i].value_8[1];
+                        obj->u_C.b[2]         = st0c_event_1e_spawns_0[i].value_8[2];
+                        obj->u_C.b[3]         = st0c_event_1e_spawns_0[i].value_8[3];
+                        obj->position.x       = st0c_event_1e_spawns_0[i].x_C;
+                        obj->position.y       = st0c_event_1e_spawns_0[i].y_E;
+                        obj->position.z       = st0c_event_1e_spawns_0[i].z_10;
                         obj->position_fixed.x = obj->position.x << 16;
                         obj->position_fixed.y = obj->position.y << 16;
                         obj->position_fixed.z = obj->position.z << 16;
@@ -74,19 +74,19 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
                     obj = (ST0C_VIEW *)Open_EM_WORK();
                     if (obj != NULL)
                     {
-                        obj->flags_0          = D_8010BE8C[i].flags_0;
-                        obj->kind_2           = D_8010BE8C[i].kind_2;
-                        obj->variant_3        = D_8010BE8C[i].variant_3;
-                        obj->value_4          = D_8010BE8C[i].value_4;
-                        obj->value_5          = D_8010BE8C[i].value_5;
-                        obj->rotation.y       = D_8010BE8C[i].dir_7 * 16;
-                        obj->u_C.b[0]         = D_8010BE8C[i].value_8[0];
-                        obj->u_C.b[1]         = D_8010BE8C[i].value_8[1];
-                        obj->u_C.b[2]         = D_8010BE8C[i].value_8[2];
-                        obj->u_C.b[3]         = D_8010BE8C[i].value_8[3];
-                        obj->position.x       = D_8010BE8C[i].x_C;
-                        obj->position.y       = D_8010BE8C[i].y_E;
-                        obj->position.z       = D_8010BE8C[i].z_10;
+                        obj->flags_0          = st0c_event_1e_spawns_1[i].flags_0;
+                        obj->kind_2           = st0c_event_1e_spawns_1[i].kind_2;
+                        obj->variant_3        = st0c_event_1e_spawns_1[i].variant_3;
+                        obj->value_4          = st0c_event_1e_spawns_1[i].value_4;
+                        obj->value_5          = st0c_event_1e_spawns_1[i].value_5;
+                        obj->rotation.y       = st0c_event_1e_spawns_1[i].dir_7 * 16;
+                        obj->u_C.b[0]         = st0c_event_1e_spawns_1[i].value_8[0];
+                        obj->u_C.b[1]         = st0c_event_1e_spawns_1[i].value_8[1];
+                        obj->u_C.b[2]         = st0c_event_1e_spawns_1[i].value_8[2];
+                        obj->u_C.b[3]         = st0c_event_1e_spawns_1[i].value_8[3];
+                        obj->position.x       = st0c_event_1e_spawns_1[i].x_C;
+                        obj->position.y       = st0c_event_1e_spawns_1[i].y_E;
+                        obj->position.z       = st0c_event_1e_spawns_1[i].z_10;
                         obj->position_fixed.x = obj->position.x << 16;
                         obj->position_fixed.y = obj->position.y << 16;
                         obj->position_fixed.z = obj->position.z << 16;
@@ -155,7 +155,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
             if (pl->position.z < 0x1C20)
             {
                 Pl_demo_pad = 0;
-                D_801129A0->flags_0 |= 6;
+                st0c_event_1e_owner->flags_0 |= 6;
                 Sce_camera_start(0, 0, 0);
                 Sce_camera_work.cmd_C0 = st0c_event_1e_camera_1;
                 wp->tbl_A4             = (STAGE_ROOM2_FUNC *)st0c_event_1e_script_1;
@@ -186,8 +186,8 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
         case 9:
             if (!(Moji_flag & 0x8000000))
             {
-                D_801129A0->u_C.b[0] = 0;
-                Sound_call2(0x17B, &D_801129A0->position);
+                st0c_event_1e_owner->u_C.b[0] = 0;
+                Sound_call2(0x17B, &st0c_event_1e_owner->position);
                 wp->routine_5++;
                 Sce_script_next();
             }
@@ -203,7 +203,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
             }
             break;
         case 11:
-            Sound_call2(0x17D, &D_801129A0->position);
+            Sound_call2(0x17D, &st0c_event_1e_owner->position);
             Player_control_on(&Player_work);
             Obj_work_flag_change(8, 2);
             Camera_work.mode_4 = 1;
@@ -215,7 +215,7 @@ void st0c_event_1e_step_0(STAGE_ROOM *wp)
     Sce_script_update();
     if (Sce_skip_check() != 0 && wp->routine_5 >= 2)
     {
-        Sound_call2(0x188, &D_801129A0->position);
+        Sound_call2(0x188, &st0c_event_1e_owner->position);
         Moji_task_kill(0);
         Camera_work.mode_4 = 1;
         Camera_reset();
@@ -263,7 +263,7 @@ void st0c_event_1e_step_1(STAGE_ROOM *wp)
 void st0c_event_1e_step_2(STAGE_ROOM *wp)
 {
     ST0C_VIEW *obj;
-    obj                       = D_801129A0;
+    obj                       = st0c_event_1e_owner;
     STAGE_PL.position.x       = -0x188C;
     STAGE_PL.position.y       = -1;
     STAGE_PL.pos_438.y        = -1;
@@ -280,19 +280,19 @@ void st0c_event_1e_step_2(STAGE_ROOM *wp)
     STAGE_PL.value_442        = 0;
     STAGE_PL.value_444        = 0;
     obj->flags_0 |= 6;
-    D_801129A0->routine_1        = 3;
-    D_801129A0->u_C.b[0]         = 0;
-    D_801129A0->position.x       = -0x1ADA;
-    D_801129A0->position.y       = -1;
-    D_801129A0->position.z       = 0x149B;
-    D_801129A0->rotation.x       = 0;
-    D_801129A0->position_fixed.x = D_801129A0->position.x << 16;
-    D_801129A0->position_fixed.y = D_801129A0->position.y << 16;
-    D_801129A0->position_fixed.z = D_801129A0->position.z << 16;
-    D_801129A0->rotation.y       = 0x5B;
-    D_801129A0->rotation.z       = 0;
-    obj->value_EC                = 2;
-    D_801129A0->value_44         = 0x140;
+    st0c_event_1e_owner->routine_1        = 3;
+    st0c_event_1e_owner->u_C.b[0]         = 0;
+    st0c_event_1e_owner->position.x       = -0x1ADA;
+    st0c_event_1e_owner->position.y       = -1;
+    st0c_event_1e_owner->position.z       = 0x149B;
+    st0c_event_1e_owner->rotation.x       = 0;
+    st0c_event_1e_owner->position_fixed.x = st0c_event_1e_owner->position.x << 16;
+    st0c_event_1e_owner->position_fixed.y = st0c_event_1e_owner->position.y << 16;
+    st0c_event_1e_owner->position_fixed.z = st0c_event_1e_owner->position.z << 16;
+    st0c_event_1e_owner->rotation.y       = 0x5B;
+    st0c_event_1e_owner->rotation.z       = 0;
+    obj->value_EC                         = 2;
+    st0c_event_1e_owner->value_44         = 0x140;
     Player_control_on(&Player_work);
     Obj_work_flag_change(8, 2);
     wp->flags_0 = 0;

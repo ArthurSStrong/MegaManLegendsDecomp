@@ -876,7 +876,7 @@ extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];
 // it as small data and fold its address into the copies.
 extern STCOM_SVECTOR D_80116248[];
 extern STCOM_FIXED_VECTOR D_80116250; // the same point in 16.16
-extern STCOM_SVECTOR D_80116260[6];   // the six hit points' offsets, in 16ths
+extern STCOM_SVECTOR st0a_w5a4_01_01_hit_ofs[6];   // the six hit points' offsets, in 16ths
 extern sint16 D_80116290[];
 extern sint16 D_80116292[];
 extern ST0A_TALK_FUNC st0a_w5a4_0b_variant_tbl[];
@@ -894,7 +894,7 @@ extern sint16 D_80116426[];
 extern sint16 st0a_drone_box[]; // the pieces' hit box
 extern ST0A_PIECE_FUNC st0a_drone_tbl[];
 extern uint8 st0a_shl02_box[];
-extern uint8 D_8011B604;
+extern uint8 st0a_event_15_fade_timer;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -1007,8 +1007,8 @@ void Draw_dist_far(void);
 void Moji_task_kill(sint32 arg);
 void Game_logo_kill(sint32 index);
 void Camera_return_set2(void);
-extern sint16 D_8011B5FC; // the gate's height (st0a_event_15_lift_move)
-extern sint16 D_8011B600; // its step
+extern sint16 st0a_event_15_gate_y; // the gate's height (st0a_event_15_lift_move)
+extern sint16 st0a_event_15_gate_step; // its step
 
 extern uint16 Pl_demo_pad[]; // the pad bits the player sees this frame
 

@@ -203,14 +203,14 @@ void st19_w48_1f_emitter(ST19_FX *wp)
                 ep->timer_D   = 1;
                 ep->frame_E   = 0x40;
                 ep->type_F    = wp->type_F;
-                ep->x_1C      = D_801184B0[index].x - (rand() & 0x7F);
-                ep->z_20      = D_801184B0[index].z - (rand() & 0x7F);
-                ep->y_1E      = D_801184B0[index].y;
+                ep->x_1C      = st19_w48_1f_spawns[index].x - (rand() & 0x7F);
+                ep->z_20      = st19_w48_1f_spawns[index].z - (rand() & 0x7F);
+                ep->y_1E      = st19_w48_1f_spawns[index].y;
                 ep->mode_14   = 0x3D48000E;
                 ep->color_18  = 0x2E808080;
                 ep->u_22      = 0x40;
                 ep->v_23      = 0;
-                ep->w_24      = D_801184B0[index].w_8;
+                ep->w_24      = st19_w48_1f_spawns[index].w_8;
             }
         }
         wp->routine_1++;
@@ -229,10 +229,10 @@ void st19_w48_1f_particle(ST19_FX *wp)
     if (wp->frame_E > 0)
     {
         index = wp->value_C + wp->variant_3 * 2;
-        wp->x_1C += D_801184B0[index].dx_9 + (D_801184B0[index].mask_x_D & rand());
-        wp->y_1E -= D_801184B0[index].dy_A + (D_801184B0[index].mask_y_E & rand());
-        wp->z_20 += D_801184B0[index].dz_B + (D_801184B0[index].mask_z_F & rand());
-        wp->w_24 += D_801184B0[index].dw_C;
+        wp->x_1C += st19_w48_1f_spawns[index].dx_9 + (st19_w48_1f_spawns[index].mask_x_D & rand());
+        wp->y_1E -= st19_w48_1f_spawns[index].dy_A + (st19_w48_1f_spawns[index].mask_y_E & rand());
+        wp->z_20 += st19_w48_1f_spawns[index].dz_B + (st19_w48_1f_spawns[index].mask_z_F & rand());
+        wp->w_24 += st19_w48_1f_spawns[index].dw_C;
         wp->color_18 += 0xFFFEFEFF;
         wp->frame_E--;
     }

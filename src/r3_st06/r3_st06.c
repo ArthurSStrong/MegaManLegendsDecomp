@@ -433,11 +433,11 @@ void st06_em_pair_open(ST06_SPAWN *rec)
         obj = Open_EM_WORK();
         if (obj != NULL)
         {
-            D_8012BEC8[i]               = obj;
-            obj->flags_0                = 1;
-            obj->kind_2                 = rec->kind_1;
-            obj->value_4                = rec->handler_2;
-            obj->variant_3              = 1;
+            st06_em_pair[i] = obj;
+            obj->flags_0    = 1;
+            obj->kind_2     = rec->kind_1;
+            obj->value_4    = rec->handler_2;
+            obj->variant_3  = 1;
             *(sint32 *)&obj->position.x = *(sint32 *)&rec->pos_C.x; // x and y
             *(sint32 *)&obj->u_C        = rec->value_8;
             obj->position.z             = rec->pos_C.z;
@@ -473,7 +473,7 @@ void st06_em_open(ST06_SPAWN *rec)
 // Closes the two objects st06_em_pair_open spawns. Not referenced.
 void st06_em_pair_close(void)
 {
-    Close_EM_WORK(D_8012BEC8[0]);
+    Close_EM_WORK(st06_em_pair[0]);
     Close_EM_WORK(D_8012BECC);
 }
 
@@ -500,8 +500,8 @@ void st06_event_0b_init(STAGE_ROOM *wp)
             wp->tbl_A4             = st06_event_0b_script_0;
             Sce_slot_open(&D_8012271C[0]);
             Sce_slot_open(&D_8012271C[1]);
-            D_8012BEC8[0]     = wp->child_24;
-            D_8012BEC8[1]     = wp->child_28;
+            st06_em_pair[0]   = wp->child_24;
+            st06_em_pair[1]   = wp->child_28;
             wp->reserved09[1] = 0;
             wp->reserved09[2] = 0;
             wp->timer_C       = 0;
@@ -987,9 +987,9 @@ void st06_objs_open(sint8 index)
     {
         slot = group->list_4[i][0];
         Sce_slot_open(group->list_4[i]);
-        D_8012BE88[slot] = STAGE_SCENE_OBJ(slot);
-        D_8012BE88[slot]->flags_6 &= ~0x20;
-        D_801228A4 |= 0x80000000 >> slot;
+        st06_objs[slot] = STAGE_SCENE_OBJ(slot);
+        st06_objs[slot]->flags_6 &= ~0x20;
+        st06_obj_bits |= 0x80000000 >> slot;
     }
 }
 
@@ -998,13 +998,13 @@ void st06_objs_end(void)
     sint8 var_s0;
 
     var_s0 = 0;
-    if (D_801228A4 != 0)
+    if (st06_obj_bits != 0)
     {
         do
         {
             st06_obj_end(var_s0);
             var_s0++;
-        } while (D_801228A4 != 0);
+        } while (st06_obj_bits != 0);
     }
 }
 
@@ -1012,9 +1012,9 @@ void st06_obj_end(sint8 index)
 {
     STAGE_SPAWNED *obj;
 
-    if (D_801228A4 & (0x80000000 >> index))
+    if (st06_obj_bits & (0x80000000 >> index))
     {
-        obj = D_8012BE88[index];
+        obj = st06_objs[index];
         switch (Obj_id_class(obj->index_1))
         {
             case 0x20:
@@ -1026,7 +1026,7 @@ void st06_obj_end(sint8 index)
                 STAGE_SPAWNED_TABLE_10C[obj->kind_2](obj);
                 break;
         }
-        D_801228A4 &= ~(0x80000000 >> index);
+        st06_obj_bits &= ~(0x80000000 >> index);
     }
 }
 

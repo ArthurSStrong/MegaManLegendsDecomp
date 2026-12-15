@@ -459,3 +459,7 @@ st0a_room_shade_idx = 0x80114AD8;
 stcom38_room1_cmds = 0x80114BC0;
 stcom38_room2_cmds = 0x80114C9C;
 stcom38_room3_cmds = 0x80114D50;
+st0a_event_15_gate_y = 0x8011B5FC;
+st0a_event_15_gate_step = 0x8011B600;
+st0a_event_15_fade_timer = 0x8011B604;
+st0a_w5a4_01_01_hit_ofs = 0x80116260;

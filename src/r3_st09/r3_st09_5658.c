@@ -67,8 +67,8 @@ void st09_em04_init(STAGE_STCOM15_WORK_348 *wp)
     wp->rotation.z          = 0;
     *(uint32 *)&wp->turn_64 = 0;
     wp->flags_0 |= 2;
-    D_8011E948[wp->param_D * 2] = *(uint8 *)0x1F800000;
-    D_8011E949[wp->param_D * 2] = 0;
+    st09_em04_wait_frame[wp->param_D * 2] = *(uint8 *)0x1F800000;
+    st09_em04_wait[wp->param_D * 2]       = 0;
     Model_work_init(wp, NULL);
     wp->scale.words[0]           = 0x02000200;
     wp->scale.words[1]           = 0x200;
@@ -123,10 +123,10 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
             wp->routine_1             = 5;
             *(uint16 *)&wp->routine_2 = 0;
             ctl->flags_0 &= ~0xC0;
-            D_8011E949[wp->param_D * 2] = 0x96;
+            st09_em04_wait[wp->param_D * 2] = 0x96;
         }
     }
-    if ((ctl->flags_0 & 0x80) && D_8011E949[wp->param_D * 2] != 0)
+    if ((ctl->flags_0 & 0x80) && st09_em04_wait[wp->param_D * 2] != 0)
     {
         if (wp->routine_1 >= 2)
         {
@@ -168,7 +168,7 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
             default:
-                if (D_8011E949[wp->param_D * 2] != 0 || (ctl->flags_0 & 0x10))
+                if (st09_em04_wait[wp->param_D * 2] != 0 || (ctl->flags_0 & 0x10))
                 {
                     wp->routine_1 = 7;
                 }
@@ -187,11 +187,11 @@ void st09_em04_main(STAGE_STCOM15_WORK_348 *wp)
     }
     frame = *(uint8 *)0x1F800000;
     i     = wp->param_D * 2;
-    if (D_8011E948[i] != frame && D_8011E949[i] != 0)
+    if (st09_em04_wait_frame[i] != frame && st09_em04_wait[i] != 0)
     {
-        D_8011E948[i] = frame;
-        i             = wp->param_D * 2;
-        D_8011E949[i] = D_8011E949[i] - 1;
+        st09_em04_wait_frame[i] = frame;
+        i                       = wp->param_D * 2;
+        st09_em04_wait[i]       = st09_em04_wait[i] - 1;
     }
     if (ctl->flags_0 & 0x200)
     {
@@ -284,7 +284,7 @@ void st09_em04_action_1(STAGE_STCOM15_WORK_348 *wp)
         case 0:
             ctl->value_8 = 0;
             ctl->flags_0 = (ctl->flags_0 & ~8) | 0x400;
-            if (D_8011E949[wp->param_D * 2] == 0 && wp->value_80 > 0x20000)
+            if (st09_em04_wait[wp->param_D * 2] == 0 && wp->value_80 > 0x20000)
             {
                 break;
             }

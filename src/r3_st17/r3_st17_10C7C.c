@@ -354,8 +354,8 @@ void st17_boss_shot_init(ST17_10C *wp, ST17_PART_D0 *part)
             wp->value_48.words.fraction = 0;
             wp->sprite.mode_0           = 0x3D08000E;
             wp->sprite.color_4.word     = 0x2C808080;
-            wp->sprite.value_E          = D_8011C210[0];
-            wp->sprite.value_F          = D_8011C211[0];
+            wp->sprite.value_E          = st17_boss_shot_u_tbl[0];
+            wp->sprite.value_F          = st17_boss_shot_v_tbl[0];
             break;
         case 2:
             switch (wp->byte_C)
@@ -390,8 +390,8 @@ void st17_boss_shot_init(ST17_10C *wp, ST17_PART_D0 *part)
             part->value_E           = (r16 >> 6) & 0xF;
             wp->sprite.mode_0       = 0x3C48000E;
             wp->sprite.color_4.word = 0x2C808080;
-            wp->sprite.value_E      = D_8011C21C[0];
-            wp->sprite.value_F      = D_8011C21D[0];
+            wp->sprite.value_E      = st17_boss_shot_chase_u_tbl[0];
+            wp->sprite.value_F      = st17_boss_shot_chase_v_tbl[0];
             break;
     }
     part->value_C       = wp->byte_F + wp->byte_D * 2;
@@ -467,8 +467,8 @@ void st17_boss_shot_straight(ST17_10C *wp, ST17_PART_D0 *part)
     wp->position.y += wp->value_44.half[1];
     wp->position.z += wp->value_48.half[0];
     frame              = (part->value_1 >> 1) % 6;
-    wp->sprite.value_E = D_8011C210[frame * 2];
-    wp->sprite.value_F = D_8011C211[frame * 2];
+    wp->sprite.value_E = st17_boss_shot_u_tbl[frame * 2];
+    wp->sprite.value_F = st17_boss_shot_v_tbl[frame * 2];
     part->value_1++;
 }
 
@@ -524,8 +524,8 @@ void st17_boss_shot_drop(ST17_10C *wp, ST17_PART_D0 *part)
     wp->position.y += wp->value_44.half[1];
     wp->position.z += wp->value_48.half[0];
     frame              = (part->value_1 >> 1) % 6;
-    wp->sprite.value_E = D_8011C210[frame * 2];
-    wp->sprite.value_F = D_8011C211[frame * 2];
+    wp->sprite.value_E = st17_boss_shot_u_tbl[frame * 2];
+    wp->sprite.value_F = st17_boss_shot_v_tbl[frame * 2];
     part->value_1++;
 }
 
@@ -711,14 +711,14 @@ void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
     wp->position.z += wp->value_48.half[0];
     if (wp->routine_1 == 0)
     {
-        wp->sprite.value_E = D_8011C21C[0];
-        wp->sprite.value_F = D_8011C21D[0];
+        wp->sprite.value_E = st17_boss_shot_chase_u_tbl[0];
+        wp->sprite.value_F = st17_boss_shot_chase_v_tbl[0];
     }
     else
     {
         index              = part->value_1 & 0x1E;
-        wp->sprite.value_E = D_8011C21C[index];
-        wp->sprite.value_F = D_8011C21D[index];
+        wp->sprite.value_E = st17_boss_shot_chase_u_tbl[index];
+        wp->sprite.value_F = st17_boss_shot_chase_v_tbl[index];
         part->value_1++;
     }
 }

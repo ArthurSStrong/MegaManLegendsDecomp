@@ -534,8 +534,11 @@ void st05_w50_32_main_2_0(STAGE_OBJ *wp);
 
 void st05_w50_32_main_2_1(STAGE_OBJ *wp);
 
-extern sint8 D_8012E45C[]; // mouth shapes, every second byte (eyes in D_8012E45D)
-extern sint8 D_8012E45D[];
+// The face cells of event 05 in (eyes, mouth) pairs: the eyes every second byte from
+// st05_event_05_eyes, the mouth from st05_event_05_mouth (pairs 1 and 5 have their own
+// symbols too).
+extern sint8 st05_event_05_eyes[];
+extern sint8 st05_event_05_mouth[];
 void st05_event_05_script_0_step_2(STAGE_ROOM *wp);
 
 extern STAGE_SLOT_FUNC *st05_em_kind_tbl[];
@@ -556,11 +559,11 @@ extern uint16 Pl_demo_pad[];
 extern sint16 Pl_demo_pressed;
 extern uint8 D_80100384[];
 extern sint32 st05_room_shade_idx[];
-extern sint8 D_8012E45E;
-extern sint8 D_8012E45F;
-extern sint8 D_8012E466;
-extern sint8 D_8012E467;
-extern sint16 D_8012E468[];
+extern sint8 st05_event_05_eyes_1;
+extern sint8 st05_event_05_mouth_1;
+extern sint8 st05_event_05_eyes_5;
+extern sint8 st05_event_05_mouth_5;
+extern sint16 st05_event_05_mouth_script[];
 extern uint8 st05_event_05_camera_0[];
 extern uint8 st05_event_05_camera_1[];
 extern STAGE_ROOM2_FUNC st05_event_05_script_0[];
@@ -725,12 +728,13 @@ extern sint16 D_80137DDA;
 extern sint16 D_80137DDC;
 extern sint16 D_80137DDE;
 extern uint8 st05_event_06_shake_on;
-extern sint16 D_80137E02;
-extern sint16 D_80137E04;
+// Fields of st05_pl_face (STAGE_FACE16) that st05_pl_face_update reaches as their own symbols.
+extern sint16 st05_pl_face_prev_2;
+extern sint16 st05_pl_face_index_4;
 extern sint16 D_80137E06;
 extern sint16 D_80137E08;
 extern sint16 D_80137E0A;
-extern sint16 *D_80137E0C;
+extern sint16 *st05_pl_face_eyes_C;
 extern sint32 D_80137E10;
 extern uint8 D_80137E78;
 extern STCOM_MATRIX st05_em1a_base_mat;

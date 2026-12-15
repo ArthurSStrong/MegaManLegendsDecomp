@@ -360,7 +360,7 @@ void st0e_em3e_bottom_limit(STAGE_OBJ *wp)
 
 void st0e_em3e_close(STAGE_OBJ *wp)
 {
-    D_80110504--;
+    st0e_em3e_count--;
     Close_EM_WORK(wp);
 }
 

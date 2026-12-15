@@ -658,3 +658,7 @@ stcom29_move_1_tbl = 0x8011C8D8;
 st03_room0_layer_0 = 0x80117494;
 st03_room_shade_tbl = 0x80114D08;
 st03_room_shade_idx = 0x80114F08;
+st03_event_actors = 0x8011CB34;
+st03_smoke_sparks = 0x8011CA70;
+st03_event_08_se = 0x8011CA80;
+st03_event_08_se_tbl = 0x801164E4;

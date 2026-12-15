@@ -690,7 +690,7 @@ extern STAGE_SLOT_FUNC st03_shl15_tbl[];
 extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
 extern uint8 st03_shl15_box2[];
 extern uint8 st03_shl15_box[];
-extern ST03_SPARK *D_8011CA70[4]; // the four spark emitters (st03_smoke_columns_open)
+extern ST03_SPARK *st03_smoke_sparks[4]; // the four spark emitters (st03_smoke_columns_open)
 extern sint16 D_8011CA84;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
 extern uint8 D_8011CA88;
@@ -702,7 +702,7 @@ extern STCOM_FIXED_VECTOR D_8011CA98;
 extern STCOM_FIXED_VECTOR D_8011CAB8;
 extern STCOM_FIXED_VECTOR D_8011CAC8;
 extern STCOM_FIXED_VECTOR D_8011CAD8;
-extern ST03_ACTOR *D_8011CB34[5]; // the cutscenes' actors
+extern ST03_ACTOR *st03_event_actors[5]; // the cutscenes' actors
 extern ST03_ACTOR *D_80138094;    // the actor a bomber lifts and tosses (st03_bomber_pop_pass)
 extern ST03_ACTOR *D_801380A0[];
 extern uint8 D_80164004[];
@@ -846,8 +846,8 @@ typedef struct
     sint16 se_2;
 } ST03_TIMED_SE;
 
-extern ST03_TIMED_SE D_801164E4[];
-extern ST03_TIMED_SE *D_8011CA80; // the next timed sound
+extern ST03_TIMED_SE st03_event_08_se_tbl[];
+extern ST03_TIMED_SE *st03_event_08_se; // the next timed sound
 
 // Scene_work seen through its object table (stcom36's STCOM36_SCENE_WORK).
 typedef struct

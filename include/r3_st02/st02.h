@@ -31,7 +31,7 @@ void st02_jet_flame_blast_init(STAGE_FX *wp);
 void st02_jet_flame_blast_main(STAGE_FX *wp);
 extern STAGE_FX_FUNC st02_jet_flame_tbl[];
 
-// A song picked by a scene flag (st02_flag_event_start); flag 0xFFFF ends the list.
+// An event picked by a scene flag (st02_flag_event_start); flag 0xFFFF ends the list.
 typedef struct
 {
     uint16 flag;
@@ -41,14 +41,14 @@ typedef struct
 
 typedef void (*ST02_EV_FUNC)(STAGE_EV *wp);
 
-extern ST02_MUSIC D_80106C28[];
+extern ST02_MUSIC st02_flag_event_tbl[];
 extern uint8 D_800989FC[]; // the room work's routine_4 (Room_work + 4)
-extern uint8 D_8010A5E0; // the screen shake: 0 off, 1 vertical, 2 horizontal
-extern uint8 D_8010A5E4; // nonzero: st02_screen_tile_draw tints the screen
-extern uint8 D_8010A5E8;
-extern uint8 D_8010A5EC;
-extern uint8 D_8010A5F0;
-extern uint8 D_8010A5F4;
+extern uint8 st02_event_shake; // the screen shake: 0 off, 1 vertical, 2 horizontal
+extern uint8 st02_event_tint_on; // nonzero: st02_screen_tile_draw tints the screen
+extern uint8 st02_event_tint_r;
+extern uint8 st02_event_tint_g;
+extern uint8 st02_event_tint_b;
+extern uint8 st02_event_tint_abr;
 extern STAGE_OBJ_FUNC st02_em0a_04_pose_1_tbl[];
 extern STAGE_OBJ_FUNC st02_em0a_04_pose_2_tbl[];
 extern STAGE_OBJ_FUNC st02_em0a_04_pose_3_tbl[];
@@ -97,8 +97,8 @@ extern STAGE_MOUTH *st02_w5a4_06_04_mouth_S __asm__("st02_w5a4_06_04_mouth");
 #endif
 extern sint16 st02_w5a4_06_04_mouth_timer[];
 extern STAGE_LIP_CUES st02_w5a4_05_04_lip_cues;
-extern STAGE_MOUTH_CUE D_80107644[];
-extern STAGE_MOUTH_CUE D_80107688[];
+extern STAGE_MOUTH_CUE st02_w5a4_05_04_eyes_cues[];
+extern STAGE_MOUTH_CUE st02_w5a4_05_04_mouth_cues[];
 void func_80100204(void);
 void st02_entry_set(uint8 mode);
 void func_80100204(void);
@@ -251,8 +251,8 @@ typedef struct
 } ST02_FACE_PREV;
 
 extern STAGE_LIP_CUES st02_w5a4_06_04_lip_cues;
-extern STAGE_OBJ *D_8010A5D4;
-extern STAGE_MOUTH_CUE D_80107868[];
+extern STAGE_OBJ *st02_event_fx;
+extern STAGE_MOUTH_CUE st02_w5a4_06_04_eyes_cues[];
 extern STAGE_MOUTH_CUE D_801078D0[];
 
 // The smoke column and its puffs (variant_3 0 and 1): the emitter (st02_smoke_column_open)
@@ -374,15 +374,15 @@ void st02_spinner_move(ST02_SPINNER *wp);
 // Scene_work's word at +0x34 (past STAGE_SCENE_WORK's fields): a work slot the scene drives.
 #define ST02_SCENE_OBJ (*(STAGE_OBJ **)((uint8 *)&Scene_work + 0x34))
 
-extern sint16 D_801079E4[];
-extern sint16 D_80107A26[];
-extern sint16 D_80107A6C[];
+extern sint16 st02_w5a4_06_04_tilt_tbl[];
+extern sint16 st02_w5a4_06_04_tilt_tbl_4[];
+extern sint16 st02_w5a4_06_04_tilt_tbl_7[];
 
 // Model_work_init as st02_w5a4_06_04_init and st02_w5a4_07_04_init call it: with a third
 // argument (0).
 typedef void (*ST02_INIT3_FUNC)(void *wp, uint8 *variant, sint32 arg);
-extern sint16 D_801074B4[]; // the vertical shake, by frame & 3
-extern sint16 D_801074BC[]; // the horizontal shake, by frame & 1
+extern sint16 st02_event_shake_y_tbl[]; // the vertical shake, by frame & 3
+extern sint16 st02_event_shake_x_tbl[]; // the horizontal shake, by frame & 1
 void st02_event_init(STAGE_ROOM *wp);
 void st02_event_step_call(STAGE_ROOM *wp);
 // ROCK_NEO's Cd_subcmd as st02_event_run called it: with two arguments (stage.h has three; retail

@@ -166,14 +166,14 @@ void st17_entry_set_19838(void *camera, uint8 mode)
 
 void st17_face_eyes_set_198bc(sint32 index)
 {
-    D_80122B88.shape_0 = D_80122B88.prev_1 = D_80122B88.index_2 = 0;
-    D_80122B88.eyes_8 = st17_face_eyes_tbl_198bc[index];
+    st17_face_198bc.shape_0 = st17_face_198bc.prev_1 = st17_face_198bc.index_2 = 0;
+    st17_face_198bc.eyes_8 = st17_face_eyes_tbl_198bc[index];
 }
 
 void st17_face_mouth_set_198f4(sint32 index)
 {
-    D_80122B88.shape_3 = D_80122B88.prev_4 = D_80122B88.index_5 = 0;
-    D_80122B88.mouth_C = st17_face_mouth_tbl_198f4[index];
+    st17_face_198bc.shape_3 = st17_face_198bc.prev_4 = st17_face_198bc.index_5 = 0;
+    st17_face_198bc.mouth_C = st17_face_mouth_tbl_198f4[index];
 }
 
 void st17_face_update_1992c(void)
@@ -182,7 +182,7 @@ void st17_face_update_1992c(void)
     ST17_FACE2 *face;
 
     pl   = (ST17_PL_FACE *)&Player_work;
-    face = &D_80122B88;
+    face = &st17_face_198bc;
     if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
         if (face->eyes_8[face->index_2 + 1] == 0x7F)

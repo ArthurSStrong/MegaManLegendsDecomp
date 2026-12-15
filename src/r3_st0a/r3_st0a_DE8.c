@@ -141,14 +141,14 @@ void st0a_event_15_step_0(STAGE_ROOM *wp)
         case 0:
             Obj_work_flag_change(0x5E, 0x80);
             Sce_camera_start(0, 0, 0);
-            Sce_camera_work.cmd_C0 = st0a_event_15_camera_0;
-            wp->tbl_A4             = st0a_event_15_script_0;
-            wp->timer_C            = 0;
-            Sound_work.volume_6    = 0x7F;
-            D_8011B5FC             = -0x259;
-            D_8011B600             = 8;
-            wp->reserved09[1]      = 0x80;
-            wp->reserved09[2]      = 0;
+            Sce_camera_work.cmd_C0  = st0a_event_15_camera_0;
+            wp->tbl_A4              = st0a_event_15_script_0;
+            wp->timer_C             = 0;
+            Sound_work.volume_6     = 0x7F;
+            st0a_event_15_gate_y    = -0x259;
+            st0a_event_15_gate_step = 8;
+            wp->reserved09[1]       = 0x80;
+            wp->reserved09[2]       = 0;
             wp->routine_5++;
             // fall through
         case 1:
@@ -299,7 +299,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
         case 0:
             if (wp->frame_10 == 0x14)
             {
-                D_8011B604 = 0;
+                st0a_event_15_fade_timer = 0;
                 wp->routine_6++;
             }
             break;
@@ -315,7 +315,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             {
                 wp->routine_6++;
             }
-            low                       = (uint16)D_8011B5FC - 0x54;
+            low                       = (uint16)st0a_event_15_gate_y - 0x54;
             child                     = wp->child_28;
             child->position.y         = low;
             child->position_fixed.v.y = low << 16;
@@ -343,7 +343,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             {
                 wp->routine_6++;
             }
-            y                         = (uint16)D_8011B5FC;
+            y                         = (uint16)st0a_event_15_gate_y;
             child                     = wp->child_24;
             child->position.y         = y;
             child->position_fixed.v.y = y << 16;
@@ -359,7 +359,7 @@ void st0a_event_15_script_1_step_1(STAGE_ROOM *wp)
             st0a_event_15_fade(1);
             break;
     }
-    ((STAGE_OBJ50 *)wp->child_34)->pos_38.y = D_8011B5FC;
+    ((STAGE_OBJ50 *)wp->child_34)->pos_38.y = st0a_event_15_gate_y;
 }
 
 void st0a_event_15_script_1_step_2(STAGE_ROOM *wp)
@@ -397,7 +397,7 @@ void st0a_event_15_script_1_step_3(STAGE_ROOM *wp)
     switch (wp->routine_6)
     {
         case 0:
-            D_8011B604 = 0;
+            st0a_event_15_fade_timer = 0;
             wp->routine_6++;
             // fall through
         case 1:
@@ -463,51 +463,51 @@ sint32 st0a_event_15_lift_move(sint32 down)
     done = 0;
     if (down == 0)
     {
-        if (D_8011B5FC >= -1)
+        if (st0a_event_15_gate_y >= -1)
         {
-            D_8011B600 = 0;
+            st0a_event_15_gate_step = 0;
         }
-        else if (D_8011B5FC >= -0x3C)
+        else if (st0a_event_15_gate_y >= -0x3C)
         {
-            D_8011B600 = 2;
+            st0a_event_15_gate_step = 2;
         }
-        else if (D_8011B5FC >= -0xB4)
+        else if (st0a_event_15_gate_y >= -0xB4)
         {
-            D_8011B600 = 4;
+            st0a_event_15_gate_step = 4;
         }
-        else if (D_8011B5FC >= -0x168)
+        else if (st0a_event_15_gate_y >= -0x168)
         {
-            D_8011B600 = 6;
+            st0a_event_15_gate_step = 6;
         }
-        if (D_8011B600 > 0)
+        if (st0a_event_15_gate_step > 0)
         {
-            D_8011B5FC += D_8011B600;
+            st0a_event_15_gate_y += st0a_event_15_gate_step;
             goto finish;
         }
-        D_8011B5FC = -1;
-        done       = 1;
+        st0a_event_15_gate_y = -1;
+        done                 = 1;
     }
     else
     {
-        if (D_8011B5FC < -0x169)
+        if (st0a_event_15_gate_y < -0x169)
         {
-            D_8011B600 = 6;
+            st0a_event_15_gate_step = 6;
         }
-        else if (D_8011B5FC < -0xB5)
+        else if (st0a_event_15_gate_y < -0xB5)
         {
-            D_8011B600 = 6;
+            st0a_event_15_gate_step = 6;
         }
-        else if (D_8011B5FC < -0x3D)
+        else if (st0a_event_15_gate_y < -0x3D)
         {
-            D_8011B600 = 4;
+            st0a_event_15_gate_step = 4;
         }
-        else if (D_8011B5FC < 0)
+        else if (st0a_event_15_gate_y < 0)
         {
-            D_8011B600 = 2;
+            st0a_event_15_gate_step = 2;
         }
-        if (D_8011B5FC >= -0x258)
+        if (st0a_event_15_gate_y >= -0x258)
         {
-            D_8011B5FC -= D_8011B600;
+            st0a_event_15_gate_y -= st0a_event_15_gate_step;
             goto finish;
         }
         done = 1;
@@ -537,9 +537,9 @@ sint32 st0a_event_15_fade(sint32 mode)
     switch (mode)
     {
         case 0:
-            if (D_8011B604 < 0x19)
+            if (st0a_event_15_fade_timer < 0x19)
             {
-                shade = D_8011B604 * 2;
+                shade = st0a_event_15_fade_timer * 2;
             }
             else
             {
@@ -547,27 +547,27 @@ sint32 st0a_event_15_fade(sint32 mode)
                 shade = 0x32;
             }
             tile->r0 = tile->g0 = tile->b0 = shade;
-            if (D_8011B604 < 0xFF)
+            if (st0a_event_15_fade_timer < 0xFF)
             {
-                D_8011B604++;
+                st0a_event_15_fade_timer++;
             }
             break;
         case 1:
             tile->r0 = tile->g0 = tile->b0 = 0x32;
             break;
         case 2:
-            if (D_8011B604 < 0x19)
+            if (st0a_event_15_fade_timer < 0x19)
             {
-                tile->r0 = tile->g0 = tile->b0 = 0x32 - D_8011B604 * 2;
+                tile->r0 = tile->g0 = tile->b0 = 0x32 - st0a_event_15_fade_timer * 2;
             }
             else
             {
                 done     = 1;
                 tile->r0 = tile->g0 = tile->b0 = 0;
             }
-            if (D_8011B604 < 0xFF)
+            if (st0a_event_15_fade_timer < 0xFF)
             {
-                D_8011B604++;
+                st0a_event_15_fade_timer++;
             }
             break;
     }

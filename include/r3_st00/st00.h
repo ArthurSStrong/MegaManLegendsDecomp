@@ -781,12 +781,12 @@ extern sint16 D_8011C1C2;
 extern sint16 D_8011C1C4;
 extern sint16 D_8011C1C6;
 extern uint8 st00_bomb_thrower_move_rate_tbl[];
-extern STAGE_MOUTH_CUE D_8011C338[];
-extern STAGE_MOUTH_CUE D_8011C3A4[];
-extern STAGE_MOUTH_CUE D_8011C630[];
-extern STAGE_MOUTH_CUE D_8011C684[];
-extern STAGE_MOUTH_CUE D_8011C798[];
-extern STAGE_MOUTH_CUE D_8011C7B0[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_01_eyes_cues[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_01_mouth_cues[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_02_eyes_cues[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_02_mouth_cues[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_03_eyes_cues[];
+extern STAGE_MOUTH_CUE st00_w5a4_05_03_mouth_cues[];
 extern uint8 st00_puncher_arm_box[];
 extern uint8 st00_stcom19_blink_color_tbl[];
 extern uint16 D_8011C940[];
@@ -1266,14 +1266,15 @@ STCOM_MATRIX *RotMatrixY(sint32 r, STCOM_MATRIX *m);
 
 void st00_stcom19_close(STAGE_PANEL_WORK *wp);
 
-// A scene flag and the music to play while it is set; a flag of 0xFFFF ends the list (D_8011ADF8).
+// A scene flag and the event st00_flag_event_start starts while it is set; a flag of 0xFFFF ends
+// the list (st00_flag_event_tbl).
 typedef struct
 {
     uint16 flag_0; // 0
     uint8 id_2;    // 2
 } ST00_FLAG_MUSIC;
 
-extern ST00_FLAG_MUSIC D_8011ADF8[];
+extern ST00_FLAG_MUSIC st00_flag_event_tbl[];
 
 // A 0x3C0-byte slot whose rotation is copied as two words (st00_em0a_02_pose_1).
 typedef struct

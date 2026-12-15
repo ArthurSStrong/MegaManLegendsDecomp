@@ -78,7 +78,7 @@ void st06_crab_mgr_reset(STAGE_OBJ *wp)
     sint32 i;
 
     D_8012BAA8      = 0;
-    D_8012BAA4      = 0;
+    st06_crab_kills = 0;
     st06_crab_alive = 0;
     for (i = 0; i < 7; i++)
     {
@@ -180,7 +180,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
                 other->ctl.owner_0 = NULL;
                 if (crab->kind_2 == 0x20)
                 {
-                    D_8012BAA4++;
+                    st06_crab_kills++;
                 }
                 if (i >= 3)
                 {
@@ -190,7 +190,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
             }
         }
     }
-    if (D_8012BAA4 == 3 && D_8012BAA8 < 3)
+    if (st06_crab_kills == 3 && D_8012BAA8 < 3)
     {
         Sce_flag_on(0x627);
     }
@@ -329,5 +329,5 @@ sint32 st06_crab_mgr_pick(STAGE_OBJ *wp)
     {
         Gauge_life_auto_hide();
     }
-    return D_8012BAA4 >= 0x12;
+    return st06_crab_kills >= 0x12;
 }

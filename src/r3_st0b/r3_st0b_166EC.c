@@ -214,7 +214,7 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
             {
                 for (i = 0; i < 4; i++)
                 {
-                    obj = D_801203D4[i];
+                    obj = st0b_eve09_em32_objs[i];
                     if (obj->flags_0 != 0 && obj->kind_2 == 0x32)
                     {
                         Close_EM_WORK(obj);
@@ -330,9 +330,10 @@ void st0b_eve09_action_0(ST0B_EVENT *wp)
                 st0b_eve09_em_open((STAGE_OBJ *)wp, 0x2C, 25, &st0b_eve09_em2c_place_tbl[25]);
                 for (i = 4; i < 8; i++)
                 {
-                    if (D_801203D4[i]->flags_0 != 0 && D_801203D4[i]->kind_2 == 0x32)
+                    if (st0b_eve09_em32_objs[i]->flags_0 != 0 &&
+                        st0b_eve09_em32_objs[i]->kind_2 == 0x32)
                     {
-                        D_801203D4[i]->u_E.b.byte_F = 1;
+                        st0b_eve09_em32_objs[i]->u_E.b.byte_F = 1;
                     }
                 }
                 wp->timer_1C = 0;
@@ -575,17 +576,17 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
                     Cd_subcmd(0, 1, 0);
                 }
                 MojiTaskExec2(4, 9);
-                Gauge_open(D_80120368, 0, 0, 0x50, 0x2C400040);
-                D_80120368->u_E.b.byte_E = 1;
-                wp->timer_1C             = 0;
-                wp->routine_3            = 0;
+                Gauge_open(st0b_w5a4_0c_obj, 0, 0, 0x50, 0x2C400040);
+                st0b_w5a4_0c_obj->u_E.b.byte_E = 1;
+                wp->timer_1C                   = 0;
+                wp->routine_3                  = 0;
                 wp->value_C++;
                 wp->routine_2++;
             }
             break;
         case 3:
             st0b_eve09_bgm_switch(wp);
-            if (D_80120368->life_6E <= 0)
+            if (st0b_w5a4_0c_obj->life_6E <= 0)
             {
                 if (st0b_eve09_gauge_check() != 0)
                 {
@@ -623,9 +624,9 @@ void st0b_eve09_action_4(ST0B_EVENT *wp)
         case 6:
             if (Fade_busy == 0 && Sound_fade_flags == 0)
             {
-                D_80120368->routine_0 = 2;
+                st0b_w5a4_0c_obj->routine_0 = 2;
                 Gauge_boss_clear();
-                Gauge_close(D_80120368);
+                Gauge_close(st0b_w5a4_0c_obj);
                 wp->routine_2++;
             }
             break;
@@ -741,7 +742,7 @@ void st0b_w5a4_0c_open(ST0B_EVENT *wp)
         obj->rotation.y         = 0xC00;
         obj->u_C.b.byte_C       = D_80120364->value_1;
         obj->u_E.b.byte_F       = 1;
-        D_80120368              = obj;
+        st0b_w5a4_0c_obj        = obj;
     }
 }
 
@@ -851,13 +852,13 @@ void st0b_eve09_em_open(STAGE_OBJ *owner, sint32 kind, sint32 index, ST0B_PLACE 
         }
         else
         {
-            D_801203D4[index] = obj;
-            obj->kind_2       = 0x32;
-            obj->variant_3    = 0;
-            obj->value_4      = 2;
-            obj->u_C.b.byte_C = D_8011C314[index].value_0[0];
-            obj->u_C.b.byte_D = D_8011C314[index].value_0[1];
-            obj->u_E.b.byte_E = D_8011C314[index].value_0[2];
+            st0b_eve09_em32_objs[index] = obj;
+            obj->kind_2                 = 0x32;
+            obj->variant_3              = 0;
+            obj->value_4                = 2;
+            obj->u_C.b.byte_C           = st0b_eve09_em32_setup_tbl[index].value_0[0];
+            obj->u_C.b.byte_D           = st0b_eve09_em32_setup_tbl[index].value_0[1];
+            obj->u_E.b.byte_E           = st0b_eve09_em32_setup_tbl[index].value_0[2];
         }
         obj->owner_308 = owner;
     }

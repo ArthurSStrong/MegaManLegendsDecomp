@@ -584,7 +584,7 @@ extern sint16 D_80118E88[];
 STAGE_OBJ *Open_EM_WORK(void);
 
 void st19_w48_1f_emitters_open(sint32 variant);
-extern STAGE_FX *D_8011F4A8[];
+extern STAGE_FX *st19_w48_1f_emitters[];
 
 extern uint8 st19_event_41_slots_0[];
 
@@ -1116,7 +1116,7 @@ typedef struct
 
 extern sint16 st19_boss_cell_pos_tbl[][2]; // points on the floor (x, z)
 
-// A 16-byte spawn point of the falling-debris effect (D_801184B0, st19_w48_1f_emitter).
+// A 16-byte spawn point of the falling-debris effect (st19_w48_1f_spawns, st19_w48_1f_emitter).
 typedef struct
 {
     sint16 x, y, z;     // 0
@@ -1131,7 +1131,7 @@ typedef struct
     sint8 mask_z_F;     // F
 } ST19_DEBRIS_REC;
 
-extern ST19_DEBRIS_REC D_801184B0[];
+extern ST19_DEBRIS_REC st19_w48_1f_spawns[];
 
 // The block at +0x2C8 of ST19_WHEELS: the twin gun's two guns' sparks, hit points, hit records and
 // life (the fields' "wheel" is the gun: shells fire from it, and it breaks off on its own).

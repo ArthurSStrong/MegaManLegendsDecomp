@@ -429,3 +429,4 @@ stcom10_stage1d_room1_areas = 0x80114020;
 stcom10_stage1d_room2_areas = 0x80114044;
 st1d_room_shade_tbl = 0x80114960;
 st1d_room_shade_idx = 0x801149E0;
+st1d_w50_35_room_dest_tbl = 0x80115258;

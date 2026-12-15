@@ -38,28 +38,28 @@ extern STAGE_FUNC st15_em5f_pose_tbl[];
 extern STAGE_FUNC st15_em60_pose_tbl[];
 
 // Lip-sync state.
-extern STAGE_MOUTH *D_801084F4[];
+extern STAGE_MOUTH *st15_w5a4_09_eyes[];
 // The lip-sync script pointers also read and written as scalars (the same symbols): retail
 // reaches them by lui/%lo there, and through their address only for the jump back (+=).
-extern STAGE_MOUTH *D_801084F4_S __asm__("D_801084F4");
-extern sint16 D_801084F8[];
-extern STAGE_MOUTH *D_801084FC[];
-extern STAGE_MOUTH *D_801084FC_S __asm__("D_801084FC");
-extern sint16 D_80108500[];
-extern STAGE_MOUTH *D_8010850C[];
-extern STAGE_MOUTH *D_8010850C_S __asm__("D_8010850C");
-extern sint16 D_80108510[];
-extern STAGE_MOUTH *D_80108514[];
-extern STAGE_MOUTH *D_80108514_S __asm__("D_80108514");
-extern sint16 D_80108518[];
+extern STAGE_MOUTH *st15_w5a4_09_eyes_S __asm__("st15_w5a4_09_eyes");
+extern sint16 st15_w5a4_09_eyes_timer[];
+extern STAGE_MOUTH *st15_w5a4_09_mouth[];
+extern STAGE_MOUTH *st15_w5a4_09_mouth_S __asm__("st15_w5a4_09_mouth");
+extern sint16 st15_w5a4_09_mouth_timer[];
+extern STAGE_MOUTH *st15_w5a4_0b_eyes[];
+extern STAGE_MOUTH *st15_w5a4_0b_eyes_S __asm__("st15_w5a4_0b_eyes");
+extern sint16 st15_w5a4_0b_eyes_timer[];
+extern STAGE_MOUTH *st15_w5a4_0b_mouth[];
+extern STAGE_MOUTH *st15_w5a4_0b_mouth_S __asm__("st15_w5a4_0b_mouth");
+extern sint16 st15_w5a4_0b_mouth_timer[];
 
-extern STAGE_MOUTH_CUE D_80102C54[];
-extern STAGE_MOUTH_CUE D_80102C8C[];
+extern STAGE_MOUTH_CUE st15_w5a4_09_eyes_cues[];
+extern STAGE_MOUTH_CUE st15_w5a4_09_mouth_cues[];
 extern STAGE_LIP_CUES st15_w5a4_09_lip_cues;
 extern STAGE_LIP_CUES st15_w5a4_0b_lip_cues;
-extern STAGE_MOUTH *D_80102BFC[];
-extern STAGE_MOUTH *D_80102C20[];
-extern STAGE_MOUTH *D_80102DD0[];
+extern STAGE_MOUTH *st15_w5a4_09_eyes_tbl[];
+extern STAGE_MOUTH *st15_w5a4_09_mouth_tbl[];
+extern STAGE_MOUTH *st15_w5a4_0b_eyes_tbl[];
 extern STAGE_MOUTH_CUE D_80102E04[];
 
 void st15_room_reset(void);

@@ -105,12 +105,12 @@ void st0b_room2_script_6(STAGE_ROOM_WORK *wp)
         case 0:
             if (Sce_flag_test(0x27))
             {
-                Sce_slot_open_list(Sce_flag_test(0x54) ? &D_80119890 : D_80119898);
+                Sce_slot_open_list(Sce_flag_test(0x54) ? &st0b_room_list : D_80119898);
                 wp->routine_4 = 0xFF;
             }
             else
             {
-                Sce_slot_open_list(&D_80119890);
+                Sce_slot_open_list(&st0b_room_list);
                 if (Sce_flag_test(0x29))
                 {
                     wp->routine_4 = 0xFF;
@@ -137,7 +137,7 @@ void st0b_room_list_open(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(&D_80119890);
+        Sce_slot_open_list(&st0b_room_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -208,7 +208,7 @@ void st0b_event_21_step_0(STAGE_ROOM *wp)
             }
             break;
     }
-    st0b_screen_tile_draw_1110(D_80119D04, D_80119D04, D_80119D04, 2);
+    st0b_screen_tile_draw_1110(st0b_event_21_dark, st0b_event_21_dark, st0b_event_21_dark, 2);
     if (Sce_skip_check() != 0)
     {
         wp->reserved09[1] |= 1;
@@ -285,10 +285,10 @@ void st0b_event_21_step_2(STAGE_ROOM *wp)
 void st0b_event_21_script_1_step_0(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
-    if (D_80119D04 != 0)
+    if (st0b_event_21_dark != 0)
     {
-        st0b_screen_tile_draw_1110(D_80119D04, D_80119D04, D_80119D04, 2);
-        D_80119D04--;
+        st0b_screen_tile_draw_1110(st0b_event_21_dark, st0b_event_21_dark, st0b_event_21_dark, 2);
+        st0b_event_21_dark--;
     }
     if (wp->frame_10 == 0x64)
     {
@@ -1055,7 +1055,7 @@ void st0b_event_26_step_0(STAGE_ROOM *wp)
                 Player_work.routine_1 = 0;
                 pl->flags_0 &= ~2;
                 wp->routine_5++;
-                D_8012034C = 0x190;
+                st0b_event_26_dist = 0x190;
             }
             break;
         case 1:
@@ -1186,9 +1186,9 @@ void st0b_event_26_script_0_step_1(STAGE_ROOM *wp)
     switch (wp->routine_6)
     {
         case 0:
-            if (D_8012034C > 0xC8)
+            if (st0b_event_26_dist > 0xC8)
             {
-                D_8012034C -= 8;
+                st0b_event_26_dist -= 8;
             }
             else if (wp->frame_10 >= 0x74)
             {
@@ -1196,13 +1196,13 @@ void st0b_event_26_script_0_step_1(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            if (D_8012034C < 0x3C0)
+            if (st0b_event_26_dist < 0x3C0)
             {
-                D_8012034C += 0x10;
+                st0b_event_26_dist += 0x10;
             }
             break;
     }
-    Calc_local_vec(&fixed, obj->rotation.y, D_8012034C, 0, 0);
+    Calc_local_vec(&fixed, obj->rotation.y, st0b_event_26_dist, 0, 0);
     Obj_pos_adj_round(&fixed, &move);
     obj->position.x += move.x;
     obj->position.z += move.z;
@@ -1232,7 +1232,7 @@ void st0b_event_26_script_0_step_4(STAGE_ROOM *wp)
             }
             break;
     }
-    Calc_local_vec(&fixed, obj->rotation.y, D_8012034C, 0, 0);
+    Calc_local_vec(&fixed, obj->rotation.y, st0b_event_26_dist, 0, 0);
     Obj_pos_adj_round(&fixed, &move);
     obj->position.x += move.x;
     obj->position.z += move.z;
