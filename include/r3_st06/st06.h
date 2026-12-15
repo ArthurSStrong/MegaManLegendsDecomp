@@ -580,7 +580,6 @@ extern sint32 Moji_amount_input;
 extern uint8 D_800989FC;
 extern uint8 D_800989FD;
 extern sint16 Sin_tbl[];
-extern sint16 D_800BBD38[];
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100474[];
 extern sint32 st06_room_shade_idx[];

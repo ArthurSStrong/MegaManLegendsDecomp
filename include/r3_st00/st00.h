@@ -2085,7 +2085,7 @@ void Cd_read_sync(void);
 
 void st00_w48_04_particles_open(STAGE_FX *wp);
 
-// A palette range of r3_st00's blend (st00_eve03_clut_blend): D_800AD168[offset], 16 colors;
+// A palette range of r3_st00's blend (st00_eve03_clut_blend): Clut_buf[offset], 16 colors;
 // blend 0 copies whole steps instead.
 typedef struct
 {

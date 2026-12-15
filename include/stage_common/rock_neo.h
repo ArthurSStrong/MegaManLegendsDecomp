@@ -220,7 +220,7 @@ extern uint8 Room_entry_fade_out;
 extern sint16 Fade_busy;
 extern sint8 Message_event[]; // [0]: nonzero while the screen is fading
 extern uint32 Moji_flag;
-extern uint16 D_800AD168[]; // shadow copy of the texture pages (palettes live here)
+extern uint16 Clut_buf[]; // CLUT rows the CD loads; the palettes overlays fade
 
 sint32 rand(void);
 void MojiTaskKill(void);

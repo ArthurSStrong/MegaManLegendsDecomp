@@ -7,11 +7,11 @@ void clut_dirty_copy(void)
 
     for (i = 0; i < 32; i++)
     {
-        if (D_80098868 & 1)
+        if (Clut_buf_dirty & 1)
         {
-            Mem_copy_blocks16(&D_800AD168[i * 0x100], &D_800AD168[0x2000 + i * 0x100], 0x20);
+            Mem_copy_blocks16(&Clut_buf[i * 0x100], &Clut_buf[0x2000 + i * 0x100], 0x20);
         }
-        D_80098868 >>= 1;
+        Clut_buf_dirty >>= 1;
     }
 }
 
@@ -19,8 +19,8 @@ void clut_dirty_copy(void)
 // once per frame from the main loop.
 void Clut_buf_upload(void)
 {
-    LoadImage(&D_80097A28, (u_long *)D_800B1168);
-    LoadImage(&D_80097A30, (u_long *)&D_800B1168[0x1000]);
+    LoadImage(&D_80097A28, (u_long *)Clut_buf_work);
+    LoadImage(&D_80097A30, (u_long *)&Clut_buf_work[0x1000]);
 }
 
 // Sets the semi-transparency bit on every non-zero colour of the CLUT buffer, and makes
@@ -34,7 +34,7 @@ void Clut_buf_stp_set(void)
 
     i           = 0x2000;
     transparent = 0x8000;
-    pixel       = D_800B1168;
+    pixel       = Clut_buf_work;
     for (; i < 0x4000; i++, pixel++)
     {
         color = *pixel;
@@ -54,9 +54,9 @@ void Clut_buf_stp_set(void)
 
 void func_80017994(void)
 {
-    Mem_copy_blocks(D_800AD168, D_80098B70, 8);
-    Mem_copy_blocks(D_800AD168 + 0x80, D_80098B70 + 0x100, 8);
-    Mem_copy_blocks(D_800AD168 + 0x980, D_80098B70 + 0x200, 8);
+    Mem_copy_blocks(Clut_buf, D_80098B70, 8);
+    Mem_copy_blocks(Clut_buf + 0x80, D_80098B70 + 0x100, 8);
+    Mem_copy_blocks(Clut_buf + 0x980, D_80098B70 + 0x200, 8);
 }
 
 void Clut_light_apply(void)

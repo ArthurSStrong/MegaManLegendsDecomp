@@ -134,8 +134,8 @@ typedef struct PL_WORK
     uint8 reserved11A[0x2];
     uint16 pad_cur; // buttons held
     uint16 pad_trg; // buttons pressed this frame
-    uint16 value120;
-    uint16 value122;
+    uint16 pad_rel; // buttons released this frame
+    uint16 pad_rep; // buttons with auto-repeat this frame
     // Button masks per action, copied from the control layout Pl_key_type_tbl[Game_work.flags_54] by
     // Pl_key_type_set (layout A: Up, Down, L1, R1, Left, Right, Left, Right, Circle, Circle, Cross,
     // Square, Triangle, L2, R2).
@@ -257,7 +257,7 @@ void Camera_view_default(void);
 void Pl00_shot_enable_off(PL_WORK *pl);
 void Solid_mover_set(PL_WORK *pl);
 extern uint16 Pl_demo_pad[];
-extern uint16 D_800C0F9A, D_800C0F9C, D_800C0F9E;
+extern uint16 Pl_demo_pressed, Pl_demo_released, Pl_demo_repeat;
 extern uint16 D_800C0FE6, D_800C0FEA, D_800C0FEC, D_800C0FEE;
 void pl_move_exec(PL_WORK *pl);
 extern PL_FUNC Pl_r1_check_tbl[];

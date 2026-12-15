@@ -553,7 +553,7 @@ extern sint16 Sin_tbl[];
 extern STAGE_50 Work_50_tbl[];
 extern uint32 Work_50_used;
 extern uint16 Pl_demo_pad[];
-extern sint16 D_800C0F9A;
+extern sint16 Pl_demo_pressed;
 extern uint8 D_80100384[];
 extern sint32 st05_room_shade_idx[];
 extern sint8 D_8012E45E;

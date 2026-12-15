@@ -599,9 +599,9 @@ void st05_shl22_demo_1(STAGE_OBJ *wp)
     STCOM_SVECTOR size;
     STCOM_FIXED_VECTOR out;
 
-    pl             = &ST05_PL;
-    D_800C0F9A     = 0;
-    Pl_demo_pad[0] = 0;
+    pl              = &ST05_PL;
+    Pl_demo_pressed = 0;
+    Pl_demo_pad[0]  = 0;
     switch (ST05_PL.step_C)
     {
         case 0:
@@ -619,20 +619,20 @@ void st05_shl22_demo_1(STAGE_OBJ *wp)
             if (View_check(wp, pl, &size, &out) & 1)
             {
                 pl->step_C    = 10;
-                Pl_demo_pad[0] = D_800C0F9A = pl->pad_128 | pl->pad_138;
+                Pl_demo_pad[0] = Pl_demo_pressed = pl->pad_128 | pl->pad_138;
             }
             else
             {
                 pl->step_C    = 20;
-                Pl_demo_pad[0] = D_800C0F9A = pl->pad_12A | pl->pad_138;
+                Pl_demo_pad[0] = Pl_demo_pressed = pl->pad_12A | pl->pad_138;
             }
             break;
         case 10:
-            Pl_demo_pad[0] = D_800C0F9A = pl->pad_128 | pl->pad_138;
+            Pl_demo_pad[0] = Pl_demo_pressed = pl->pad_128 | pl->pad_138;
             pl->step_C++;
             goto count;
         case 20:
-            Pl_demo_pad[0] = D_800C0F9A = pl->pad_12A | pl->pad_138;
+            Pl_demo_pad[0] = Pl_demo_pressed = pl->pad_12A | pl->pad_138;
             pl->step_C++;
             // fall through
         case 11:

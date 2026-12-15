@@ -342,11 +342,11 @@ void cd_cmd_read_comb(void)
                                     if (rec->arg[0] < 0x140)
                                     {
                                         Mem_copy_blocks16(((CD_ASSET_REC *)buf)->data,
-                                                          &D_800AD168[rec->arg[0] +
+                                                          &Clut_buf[rec->arg[0] +
                                                                   (SHADOW_ROW(rec->arg[1]) << 8)],
                                                       ((uint32)(rec->arg[3] * rec->arg[2]) >> 4) *
                                                           2);
-                                        D_80098868 |= 1 << SHADOW_ROW(rec->arg[1]);
+                                        Clut_buf_dirty |= 1 << SHADOW_ROW(rec->arg[1]);
                                     }
                                     else
                                     {
@@ -379,9 +379,9 @@ void cd_cmd_read_comb(void)
                                 {
                                     Mem_copy_blocks16(
                                         ((CD_ASSET_REC *)buf)->data,
-                                        &D_800AD168[rec->arg[0] + (SHADOW_ROW(rec->arg[1]) << 8)],
+                                        &Clut_buf[rec->arg[0] + (SHADOW_ROW(rec->arg[1]) << 8)],
                                         ((uint32)(rec->arg[3] * rec->arg[2]) >> 4) * 2);
-                                    D_80098868 |= 1 << SHADOW_ROW(rec->arg[1]);
+                                    Clut_buf_dirty |= 1 << SHADOW_ROW(rec->arg[1]);
                                 }
                                 else
                                 {

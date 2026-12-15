@@ -17,7 +17,7 @@ void stcom02_move_init(STCOM02_WORK *wp)
     wp->script_1C = wp->step_20 = stcom02_script_tbl[wp->index_3];
     wp->count_C                 = wp->step_20->count;
     wp->frame_D                 = 0;
-    wp->dst_18                  = &D_800AD168[wp->script_1C->lo + (wp->script_1C->hi << 8)];
+    wp->dst_18                  = &Clut_buf[wp->script_1C->lo + (wp->script_1C->hi << 8)];
     if (stcom02_step_next(wp))
     {
         Close_EVE_WORK(wp);
@@ -65,12 +65,12 @@ void stcom02_clut_blend(STCOM02_WORK *wp)
             r += dr;
             g += dg;
             b += db;
-            D_800AD168[offset + i] = r | ((g << 5) | 0x8000) | (b << 10);
+            Clut_buf[offset + i] = r | ((g << 5) | 0x8000) | (b << 10);
         }
     }
     else if (wp->frame_D == 0)
     {
-        Mem_copy_blocks(wp->src_14, &D_800AD168[offset], count / 16);
+        Mem_copy_blocks(wp->src_14, &Clut_buf[offset], count / 16);
     }
 }
 
@@ -104,6 +104,6 @@ sint32 stcom02_step_next(STCOM02_WORK *wp)
     step        = wp->step_20;
     wp->count_C = step->count;
     wp->frame_D = 0;
-    wp->dst_18  = &D_800AD168[step->lo + (step->hi << 8)];
+    wp->dst_18  = &Clut_buf[step->lo + (step->hi << 8)];
     return 0;
 }

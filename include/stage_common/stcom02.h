@@ -4,7 +4,7 @@
 #include "common.h"
 #include "stage_common/rock_neo.h"
 
-// One step of a palette fade script: the target palette at D_800AD168[lo | hi << 8], reached in
+// One step of a palette fade script: the target palette at Clut_buf[lo | hi << 8], reached in
 // `count` frames, then `next`: >= 0 goes on to the next step, -1 holds, -0x80 | n loops to step n.
 typedef struct
 {
@@ -14,7 +14,7 @@ typedef struct
     sint8 next;
 } STCOM02_STEP;
 
-// A palette range: D_800AD168[offset], `count` colors; `blend` 0 copies whole steps instead of
+// A palette range: Clut_buf[offset], `count` colors; `blend` 0 copies whole steps instead of
 // blending between them.
 typedef struct
 {

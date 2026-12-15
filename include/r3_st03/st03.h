@@ -696,7 +696,7 @@ extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
 extern uint8 D_8011CA88;
 extern ST03_KIND **Em_param_tbl;
 extern uint16 Pl_demo_pad[]; // an array: GCC keeps its address in a register (st03_event_1c_step_1)
-extern sint16 D_800C0F9A;
+extern sint16 Pl_demo_pressed;
 extern uint8 D_8011CA90;
 extern STCOM_FIXED_VECTOR D_8011CA98;
 extern STCOM_FIXED_VECTOR D_8011CAB8;

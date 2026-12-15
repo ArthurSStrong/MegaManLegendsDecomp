@@ -143,8 +143,8 @@ extern CD_ASSET_WORK D_800C5604;
 
 #define CD_SECTOR_BUF(i) (&Cd_ring_buf[(i) << 11]) // sector buffer i (0x800 bytes)
 extern RECT D_8009BE48[];
-extern uint16 D_800AD168[]; // shadow copy of the texture pages
-extern uint32 D_80098868;   // shadow rows touched
+extern uint16 Clut_buf[];     // CLUT rows the CD loads (VRAM rows 0xF0-0xFF, 0x1F0-0x1FF)
+extern uint32 Clut_buf_dirty; // Clut_buf rows the CD wrote, one bit per row
 
 void Sound_seq_stop_all(void);
 void Mem_copy_words(void *src, void *dst, sint32 count);

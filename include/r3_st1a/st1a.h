@@ -692,7 +692,6 @@ extern ST1A_KIND **Work_5A4_param_tbl;
 extern sint32 D_800989FC;
 extern sint16 Cos_tbl[];
 extern sint16 Sin_tbl[];
-extern sint16 D_800BBD38[];
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100004[];
 extern uint8 D_8010069C[];

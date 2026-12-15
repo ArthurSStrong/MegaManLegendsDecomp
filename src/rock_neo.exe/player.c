@@ -105,17 +105,17 @@ void Player_move(void)
         {
             if (!(flags & 0x20))
             {
-                Player_work.pad_cur  = Joy1.held;
-                Player_work.pad_trg  = Joy1.pressed;
-                Player_work.value120 = Joy1.released;
-                Player_work.value122 = Joy1.repeat;
+                Player_work.pad_cur = Joy1.held;
+                Player_work.pad_trg = Joy1.pressed;
+                Player_work.pad_rel = Joy1.released;
+                Player_work.pad_rep = Joy1.repeat;
             }
             else
             {
-                Player_work.pad_cur  = Pl_demo_pad[0];
-                Player_work.pad_trg  = D_800C0F9A;
-                Player_work.value120 = D_800C0F9C;
-                Player_work.value122 = D_800C0F9E;
+                Player_work.pad_cur = Pl_demo_pad[0];
+                Player_work.pad_trg = Pl_demo_pressed;
+                Player_work.pad_rel = Pl_demo_released;
+                Player_work.pad_rep = Pl_demo_repeat;
                 if (flags & 0x10)
                 {
                     Player_work.position       = Player_work.position_saved;
@@ -127,8 +127,8 @@ void Player_move(void)
         }
         else
         {
-            *(uint32 *)&Player_work.pad_cur  = 0;
-            *(uint32 *)&Player_work.value120 = 0;
+            *(uint32 *)&Player_work.pad_cur = 0;
+            *(uint32 *)&Player_work.pad_rel = 0;
             if (flags & 0x10)
             {
                 Player_work.position       = Player_work.position_saved;
@@ -143,15 +143,15 @@ void Player_move(void)
     {
         if (!(Player_work2.flags_bd & 0x40))
         {
-            Player_work2.pad_cur  = D_800C0FE6;
-            Player_work2.pad_trg  = D_800C0FEA;
-            Player_work2.value120 = D_800C0FEC;
-            Player_work2.value122 = D_800C0FEE;
+            Player_work2.pad_cur = D_800C0FE6;
+            Player_work2.pad_trg = D_800C0FEA;
+            Player_work2.pad_rel = D_800C0FEC;
+            Player_work2.pad_rep = D_800C0FEE;
         }
         else
         {
-            *(uint32 *)&Player_work2.pad_cur  = 0;
-            *(uint32 *)&Player_work2.value120 = 0;
+            *(uint32 *)&Player_work2.pad_cur = 0;
+            *(uint32 *)&Player_work2.pad_rel = 0;
         }
         pl_move_exec(&Player_work2);
     }

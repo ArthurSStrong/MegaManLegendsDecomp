@@ -46,7 +46,7 @@ void st03_event_1c_step_0(STAGE_ROOM_WORK *wp)
             obj->position_fixed.v.z = obj->position.z << 16;
             wp->child_24            = (STAGE_WORK *)obj;
         }
-        D_800C0F9A          = 0;
+        Pl_demo_pressed     = 0;
         Pl_demo_pad[0]      = 0;
         D_8011CA88          = 0;
         STAGE_PL_BYTE(0xBD) = (STAGE_PL_BYTE(0xBD) | 0x20) & ~0x40;
@@ -179,7 +179,7 @@ void st03_event_1c_step_2(ST03_ROOM_WORK *wp)
             wp->child_24->value_D   = 0;
             wp->child_24->routine_0 = 0;
             wp->child_24->value_4   = 0;
-            D_800C0F9A              = 0;
+            Pl_demo_pressed         = 0;
             Pl_demo_pad[0]          = 0;
             wp->routine_5++;
             break;

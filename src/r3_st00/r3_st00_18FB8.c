@@ -111,7 +111,7 @@ void st00_eve03_init(STCOM02_WORK *wp)
     wp->script_1C = wp->step_20 = st00_eve03_script_tbl[wp->index_3];
     wp->count_C                 = wp->step_20->count;
     wp->frame_D                 = 0;
-    wp->dst_18                  = &D_800AD168[wp->script_1C->lo + (wp->script_1C->hi << 8)];
+    wp->dst_18                  = &Clut_buf[wp->script_1C->lo + (wp->script_1C->hi << 8)];
     if (st00_stcom02_step_next(wp))
     {
         Close_EFFECT_WORK(wp);
@@ -172,12 +172,12 @@ void st00_eve03_clut_blend(STCOM02_WORK *wp)
                 b  = (src & 0x7C00) >> 10;
                 db = (((dst & 0x7C00) >> 10) - b) * wp->frame_D / wp->count_C;
             } while (0);
-            D_800AD168[offset + i] = (r + dr) | (((g + dg) << 5) | 0x8000) | ((b + db) << 10);
+            Clut_buf[offset + i] = (r + dr) | (((g + dg) << 5) | 0x8000) | ((b + db) << 10);
         }
     }
     else if (wp->frame_D == 0)
     {
-        Mem_copy_blocks(wp->src_14, &D_800AD168[offset], 1);
+        Mem_copy_blocks(wp->src_14, &Clut_buf[offset], 1);
     }
 }
 
@@ -211,6 +211,6 @@ sint32 st00_stcom02_step_next(STCOM02_WORK *wp)
     step        = wp->step_20;
     wp->count_C = step->count;
     wp->frame_D = 0;
-    wp->dst_18  = &D_800AD168[step->lo + (step->hi << 8)];
+    wp->dst_18  = &Clut_buf[step->lo + (step->hi << 8)];
     return 0;
 }

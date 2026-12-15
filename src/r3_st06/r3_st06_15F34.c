@@ -830,7 +830,7 @@ void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
                                                                    wp->rotation.y, 0x20)) &
                                    0xFFF;
             wp->value_4C.half[1] = (sint16)(wp->position.y + 0x400) - Scr_height_check(wp);
-            Obj_pos_set(wp, 0, (D_800BBD38[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
+            Obj_pos_set(wp, 0, (Sin_tbl[body->u_4.h.timer_4 + 32] * wp->value_4C.half[1]) >> 12, 0);
             if (--body->u_4.h.timer_4 < 0)
             {
                 wp->u_C.b.byte_D = 6;
@@ -1061,7 +1061,7 @@ void st06_w5a4_0d_01_action_5(ST06_CRAB *wp)
                               Muku(&wp->position, &pl->position, wp->rotation.y, 0x20)) &
                              0xFFF;
             wp->value_4C.half[1] = (sint16)(wp->position.y + 0x400) - Scr_height_check(wp);
-            Obj_pos_set(wp, 0, (D_800BBD38[body->u_4.h.timer_4] * wp->value_4C.half[1]) >> 12, 0);
+            Obj_pos_set(wp, 0, (Sin_tbl[body->u_4.h.timer_4 + 32] * wp->value_4C.half[1]) >> 12, 0);
             if (--body->u_4.h.timer_4 < 0)
             {
                 wp->routine_2++;

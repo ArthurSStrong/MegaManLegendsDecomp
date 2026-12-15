@@ -5224,8 +5224,8 @@ void st1a_w5a4_13_02_action_1(ST1A_OBJ *wp)
                                                              wp->rotation.y, 0x100)) &
                              0xFFF;
             wp->value_4C.words.integer = wp->position.y - (bp->value_50 + Scr_height_check(wp));
-            Obj_pos_set(wp, 0, (D_800BBD38[bp->hit_0.value_4] * wp->value_4C.words.integer) >> 12,
-                          0);
+            Obj_pos_set(wp, 0, (Sin_tbl[bp->hit_0.value_4 + 32] * wp->value_4C.words.integer) >> 12,
+                        0);
             if (--bp->hit_0.value_4 < 0)
             {
                 wp->anim_AC = 0xF;
@@ -5269,8 +5269,8 @@ void st1a_w5a4_13_02_action_1(ST1A_OBJ *wp)
             break;
         case 4:
             wp->value_4C.words.integer = wp->position.y - (bp->value_50 + Scr_height_check(wp));
-            Obj_pos_set(wp, 0, (D_800BBD38[bp->hit_0.value_4] * wp->value_4C.words.integer) >> 12,
-                          0);
+            Obj_pos_set(wp, 0, (Sin_tbl[bp->hit_0.value_4 + 32] * wp->value_4C.words.integer) >> 12,
+                        0);
             if (--bp->hit_0.value_4 < 0)
             {
                 bp->hit_0.flags_0.half = (bp->hit_0.flags_0.half | 1) & ~0x400;
@@ -5473,8 +5473,8 @@ void st1a_w5a4_13_02_action_3(ST1A_OBJ *wp)
             break;
         case 4:
             wp->value_4C.words.integer = wp->position.y - (bp->value_50 + Scr_height_check(wp));
-            Obj_pos_set(wp, 0, (D_800BBD38[bp->hit_0.value_4] * wp->value_4C.words.integer) >> 12,
-                          0);
+            Obj_pos_set(wp, 0, (Sin_tbl[bp->hit_0.value_4 + 32] * wp->value_4C.words.integer) >> 12,
+                        0);
             if (--bp->hit_0.value_4 < 0)
             {
                 bp->hit_0.flags_0.half |= 1;
@@ -5506,8 +5506,8 @@ void st1a_w5a4_13_02_action_4(ST1A_OBJ *wp)
             break;
         case 1:
             wp->value_4C.words.integer = wp->position.y - (bp->value_50 + Scr_height_check(wp));
-            Obj_pos_set(wp, 0, (D_800BBD38[bp->hit_0.value_4] * wp->value_4C.words.integer) >> 12,
-                          0);
+            Obj_pos_set(wp, 0, (Sin_tbl[bp->hit_0.value_4 + 32] * wp->value_4C.words.integer) >> 12,
+                        0);
             if (--bp->hit_0.value_4 < 0)
             {
                 wp->anim_AC = 0xD;

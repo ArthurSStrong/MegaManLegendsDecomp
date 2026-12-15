@@ -19,5 +19,5 @@ EXE_TEXT_SIZE = tail_ROM_END - main_ROM_START;
    ld warns that these HI16 relocations have no matching LO16; that is intended. */
 LUI_80098B44 = Stack_scratch_save - 0x8000;
 LUI_80098B68 = D_80098B68 - 0x8000;
-LUI_80098868 = D_80098868 - 0x8000;
-LUI_800AD168 = D_800AD168 - 0x8000;
+LUI_80098868 = Clut_buf_dirty - 0x8000;
+LUI_800AD168 = Clut_buf - 0x8000;
