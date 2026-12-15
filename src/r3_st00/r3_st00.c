@@ -63,7 +63,7 @@ void st00_room_init(void)
 // Starts the event of the first set flag in st00_flag_event_tbl. Not referenced.
 void st00_flag_event_start(void)
 {
-    ST00_FLAG_MUSIC *p;
+    ST00_FLAG_EVENT *p;
 
     for (p = st00_flag_event_tbl; p->flag_0 != 0xFFFF; p++)
     {

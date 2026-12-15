@@ -1272,9 +1272,9 @@ typedef struct
 {
     uint16 flag_0; // 0
     uint8 id_2;    // 2
-} ST00_FLAG_MUSIC;
+} ST00_FLAG_EVENT;
 
-extern ST00_FLAG_MUSIC st00_flag_event_tbl[];
+extern ST00_FLAG_EVENT st00_flag_event_tbl[];
 
 // A 0x3C0-byte slot whose rotation is copied as two words (st00_em0a_02_pose_1).
 typedef struct

@@ -37,11 +37,11 @@ typedef struct
     uint16 flag;
     uint8 id;
     uint8 reserved03;
-} ST02_MUSIC;
+} ST02_FLAG_EVENT;
 
 typedef void (*ST02_EV_FUNC)(STAGE_EV *wp);
 
-extern ST02_MUSIC st02_flag_event_tbl[];
+extern ST02_FLAG_EVENT st02_flag_event_tbl[];
 extern uint8 D_800989FC[]; // the room work's routine_4 (Room_work + 4)
 extern uint8 st02_event_shake; // the screen shake: 0 off, 1 vertical, 2 horizontal
 extern uint8 st02_event_tint_on; // nonzero: st02_screen_tile_draw tints the screen

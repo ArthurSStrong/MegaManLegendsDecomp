@@ -45,7 +45,7 @@ void func_80100204(void)
 // Starts the event of the first set flag in st02_flag_event_tbl. Not referenced.
 void st02_flag_event_start(void)
 {
-    ST02_MUSIC *p;
+    ST02_FLAG_EVENT *p;
 
     if (D_800989FC[0] == 0)
     {
