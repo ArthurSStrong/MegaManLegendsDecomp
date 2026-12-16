@@ -783,18 +783,22 @@ extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and
 extern STCOM_SVECTOR st1a_w50_37_gate_cells[];         // the gate's two cells
 extern uint8 D_80138CDD[];
 extern uint8 D_80138CEC[];
-extern uint16 D_80138D24[];
-extern uint16 D_80138D26[];
-extern uint16 D_80138D28[];
-extern uint16 D_80138D48[];
-extern uint16 D_80138D4A[];
-extern uint16 D_80138D4C[];
-extern uint16 D_80138D54[];
-extern uint8 D_80138D56[];
-extern uint8 D_80138D5C[];
-extern uint8 D_80138D5D[];
-extern sint32 D_80138DC8[];
-extern sint32 D_80138DD8[];
+// The sprite offsets from the owner, by timer_D: x, y, z halfwords, each label one field.
+extern uint16 st1a_w48_1c_variant_0_ofs_tbl[];
+extern uint16 st1a_w48_1c_variant_0_ofs_tbl_y[];
+extern uint16 st1a_w48_1c_variant_0_ofs_tbl_z[];
+extern uint16 st1a_w48_1c_variant_2_ofs_tbl[];
+extern uint16 st1a_w48_1c_variant_2_ofs_tbl_y[];
+extern uint16 st1a_w48_1c_variant_2_ofs_tbl_z[];
+// Variant 2's width and first frame, by timer_D (records of four bytes).
+extern uint16 st1a_w48_1c_variant_2_w_tbl[];
+extern uint8 st1a_w48_1c_variant_2_w_tbl_frame[];
+// The u, v of each frame (type_F) of variants 0, 2 and 3.
+extern uint8 st1a_w48_1c_uv_tbl[];
+extern uint8 st1a_w48_1c_uv_tbl_v[];
+// The flame's height by timer_D; the second table in scenes 0x1B00 and 0x1C00.
+extern sint32 st1a_w48_1c_flame_h_tbl[];
+extern sint32 st1a_w48_1c_flame_scene_h_tbl[];
 extern uint8 st1a_blast_color_tbl[][4];
 extern STAGE_OBJ50_FUNC st1a_blast_action_tbl[];
 extern STAGE_OBJ50_FUNC st1a_w50_3b_tbl[];
@@ -804,7 +808,7 @@ extern sint32 D_8013973C;
 extern sint32 D_80139740;
 extern sint32 D_80139744;
 extern sint32 D_80139748;
-extern uint8 D_801397DC[];
+extern uint8 st1a_blast_hits[];
 extern uint16 D_8015C002[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
@@ -4042,7 +4046,7 @@ extern ST1A_COPY_FUNC st1a_shl34_action_tbl[]; // routine_1 (st1a_shl34_main)
 
 void st1a_shl34_main(ST1A_COPY *wp);
 
-// A 0x50-byte slot (STAGE_OBJ50's layout) with two halfwords at +0x44 from D_80138E10
+// A 0x50-byte slot (STAGE_OBJ50's layout) with two halfwords at +0x44 from st1a_blast_speed_tbl
 // (st1a_blast_init).
 typedef struct
 {
@@ -4077,7 +4081,7 @@ typedef struct
     uint16 value_2;
 } ST1A_PAIR16;
 
-extern ST1A_PAIR16 D_80138E10[][4];
+extern ST1A_PAIR16 st1a_blast_speed_tbl[][4];
 
 // A 0x10C-byte slot (Open_SHL_WORK) that flies along a halfword velocity until it drops below
 // the floor (st1a_shl32_fly).

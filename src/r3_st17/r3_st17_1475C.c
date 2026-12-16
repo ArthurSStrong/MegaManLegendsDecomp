@@ -1447,7 +1447,7 @@ void st17_event_34_script_1_step_8(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        Sce_camera_work.off_A4 = D_80121978[ST17_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = st17_event_34_shake_tbl[ST17_FRAME & 3] << 16;
     }
 }
 
@@ -1603,9 +1603,9 @@ void st17_entry_set_17a40(sint32 unused, uint8 mode)
 void st17_face_set_17aa4(sint32 index)
 {
     st17_pl_face.shape_0 = st17_pl_face.prev_1 = st17_pl_face.index_2 = 0;
-    st17_pl_face.eyes_8 = D_801219B0[index];
+    st17_pl_face.eyes_8 = st17_pl_face_eyes_tbl[index];
     st17_pl_face.shape_3 = st17_pl_face.prev_4 = st17_pl_face.index_5 = 0;
-    st17_pl_face.mouth_C = D_801219BC[index];
+    st17_pl_face.mouth_C = st17_pl_face_mouth_tbl[index];
 }
 
 // Same code as st19_pl_face_update.
@@ -1644,12 +1644,12 @@ void st17_pl_face_update(ST17_PL_FACE *pl)
 
 void st17_layer_pos_set(sint8 index, sint8 model)
 {
-    Map_layer_tbl[model].pos_C.x      = D_801219C8[index].x;
+    Map_layer_tbl[model].pos_C.x      = st17_layer_pos_tbl[index].x;
     Map_layer_tbl[model].fpos_4.x     = Map_layer_tbl[model].pos_C.x << 16;
     Map_layer_tbl[model].pos_prev_18  = Map_layer_tbl[model].pos_C;
     Map_layer_tbl[model].fpos_prev_10 = Map_layer_tbl[model].fpos_4;
-    Map_layer_tbl[model].value_20     = D_801219C8[index].y;
-    Map_layer_tbl[model].value_22     = D_801219C8[index].z;
+    Map_layer_tbl[model].value_20     = st17_layer_pos_tbl[index].y;
+    Map_layer_tbl[model].value_22     = st17_layer_pos_tbl[index].z;
 }
 
 void st17_event_35_run(STAGE_ROOM *wp)

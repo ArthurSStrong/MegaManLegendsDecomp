@@ -3683,8 +3683,8 @@ void st17_face_set_7aa4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011B700[index];
-    face->mouth_10 = D_8011B71C[index];
+    face->eyes_C   = st17_face_7aa4_eyes_tbl[index];
+    face->mouth_10 = st17_face_7aa4_mouth_tbl[index];
 }
 
 void st17_face_update_7aec(STAGE_OBJ *wp, STAGE_FACE16 *face)
@@ -4958,8 +4958,8 @@ void st17_face_set_a364(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index)
     face->prev_2 = face->prev_8 = -1;
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
-    face->eyes_C   = D_8011BC88[index];
-    face->mouth_10 = D_8011BC88[index];
+    face->eyes_C   = st17_face_a364_tbl[index];
+    face->mouth_10 = st17_face_a364_tbl[index];
 }
 
 void st17_face_update_a3a8(STAGE_OBJ *wp, STAGE_FACE16 *face)

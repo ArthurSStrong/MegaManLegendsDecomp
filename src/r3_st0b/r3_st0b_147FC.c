@@ -42,12 +42,12 @@ void st0b_splash_init(ST0B_SPLASH *wp)
         return;
     }
     wp->matrix.s.size[2] = 0;
-    wp->matrix.s.size[0] = D_8011BCD0[wp->variant_3][wp->value_C];
-    wp->matrix.s.size[1] = D_8011BCE8[wp->variant_3][wp->value_C];
+    wp->matrix.s.size[0] = st0b_splash_size_tbl[wp->variant_3][wp->value_C];
+    wp->matrix.s.size[1] = st0b_splash_growth_tbl[wp->variant_3][wp->value_C];
     if (wp->variant_3 == 0)
     {
-        wp->matrix.s.size[3] = D_8011BD00[wp->value_C];
-        wp->matrix.s.size[4] = D_8011BD18[wp->variant_3][wp->value_C];
+        wp->matrix.s.size[3] = st0b_splash_size_tbl_2[wp->value_C];
+        wp->matrix.s.size[4] = st0b_splash_growth_tbl_2[wp->variant_3][wp->value_C];
         wp->matrix.s.size[5] = 0;
         Sound_call2(0x14F, &wp->pos_38);
     }

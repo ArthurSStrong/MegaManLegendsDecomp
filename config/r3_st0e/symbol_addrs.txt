@@ -453,3 +453,7 @@ st0e_w50_08_uv_tbl = 0x80110CF4;
 st0e_w50_08_uv_tbl_1 = 0x80110D74;
 st0e_w50_08_uv_tbl_4 = 0x80110EF4;
 st0e_w50_08_heights = 0x80110F42;
+st0e_w50_08_key_tbl = 0x80110698;
+st0e_face_eyes_tbl = 0x8011024C;
+st0e_face_mouth_tbl = 0x80110270;
+st0e_shl1e_spawn_wait_tbl = 0x80110514;

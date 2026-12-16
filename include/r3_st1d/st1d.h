@@ -454,7 +454,7 @@ extern ST1D_SPARK_POINT st1d_w5a4_14_spark_joint_tbl[];
 extern STAGE_SLOT_FUNC st1d_gunner_action_tbl[];
 extern uint8 st1d_gunner_box[];
 extern uint8 st1d_gunner_attack_rate_tbl[];
-extern STCOM_SVECTOR D_80114C00;
+extern STCOM_SVECTOR st1d_gunner_damage_origin;
 extern STAGE_SLOT_FUNC st1d_gunner_base_tbl[];
 extern STAGE_SLOT_FUNC st1d_gunner_base_action_tbl[];
 extern uint8 st1d_gunner_base_box[];
@@ -482,8 +482,8 @@ extern sint16 st1d_eve1a_z_tbl[];
 extern sint32 st1d_eve1a_flag_tbl[]; // a scene flag per room
 extern sint32 D_801155AC[]; // three scene flags
 extern sint32 D_801155B8[];
-extern STCOM_SVECTOR D_8011A6B0[1];
-extern STCOM_FIXED_VECTOR D_8011A6B8[1];
+extern STCOM_SVECTOR st1d_gunner_base_save_pos[1];
+extern STCOM_FIXED_VECTOR st1d_gunner_base_save_fixed[1];
 extern uint32 D_8011A758; // the attribute of the cell st1d_w50_35_panels_open spawns panels on
 extern uint16 D_8015C000[];
 extern uint16 D_8015C002[];
@@ -574,8 +574,8 @@ typedef struct
 STAGE_OBJ *Obj_id_work(sint32 id);
 
 extern STAGE_SLOT_FUNC st1d_gunner_tbl[];
-extern STCOM_SVECTOR D_8011A698[1];
-extern STCOM_FIXED_VECTOR D_8011A6A0;
+extern STCOM_SVECTOR st1d_gunner_save_pos[1];
+extern STCOM_FIXED_VECTOR st1d_gunner_save_fixed;
 extern sint16 st1d_gunner_fx_ofs_tbl[];
 void st1d_gunner_move(ST1D_VIEW *wp);
 

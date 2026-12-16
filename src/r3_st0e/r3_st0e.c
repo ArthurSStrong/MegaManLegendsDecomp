@@ -529,8 +529,8 @@ void st0e_face_set(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011024C[index];
-    face->mouth_10 = D_80110270[index];
+    face->eyes_C   = st0e_face_eyes_tbl[index];
+    face->mouth_10 = st0e_face_mouth_tbl[index];
 }
 
 void st0e_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)

@@ -583,20 +583,22 @@ extern uint8 D_80117654[];
 extern STAGE_STCOM15_FUNC_4E0 st13_bomb_thrower_tbl[];
 extern STAGE_SLOT_FUNC st13_bomb_thrower_action_tbl[];
 extern uint8 st13_bomb_thrower_box[];
-extern sint16 D_80118618;
-extern sint16 D_8011861A;
-extern sint16 D_8011861C;
-extern sint16 D_8011861E;
+// The bomb thrower's zone (x, z, width, depth): outside it, it walks back home.
+extern sint16 st13_bomb_thrower_zone;
+extern sint16 st13_bomb_thrower_zone_z;
+extern sint16 st13_bomb_thrower_zone_w;
+extern sint16 st13_bomb_thrower_zone_d;
 extern uint8 st13_bomb_thrower_move_rate_tbl[];
 extern ST13_XZ st13_eve18_pos_tbl[]; // where st13_eve18_init puts its three slots
-extern sint32 D_80118C74;
-extern sint32 D_80118C78;
-extern sint32 D_80118C7C;
+extern sint32 st13_eve18_gauge_color_0;
+extern sint32 st13_eve18_gauge_color_1;
+extern sint32 st13_eve18_gauge_color_2;
 extern sint32 st13_eve1c_flag_tbl[];
-extern STCOM_SVECTOR D_80118D2C; // where the walker heads (y and z by their own symbols)
+// Where st13_bomb_thrower_return walks to: the middle of the home area.
+extern STCOM_SVECTOR st13_bomb_thrower_goal;
 extern sint16 D_80118D2E;
-extern ST13_XZ D_80118620; // a map area's corner
-extern ST13_XZ D_80118624; // and its size
+extern ST13_XZ st13_bomb_thrower_home;    // the home area's corner
+extern ST13_XZ st13_bomb_thrower_home_wh; // and its size
 extern sint16 D_80118D30;
 // Three work slots ([1] and [2] are also D_80118D54, D_80118D58).
 extern STAGE_OBJ *st13_eve18_obj[];

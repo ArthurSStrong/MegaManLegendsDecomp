@@ -541,13 +541,13 @@ void st0a_w5a4_01_01_action_2(ST0A_EM *wp)
     STCOM_SVECTOR *center;
     uint16 angle;
 
-    center = D_80116248;
+    center = st0a_w5a4_01_01_center;
     // One loop level around the two copies (a macro body?): it keeps GCC from reusing the
     // copy's destination address for the call after Calc_degree2.
     do
     {
         wp->ext.pos_68  = *center;
-        wp->ext.fpos_70 = D_80116250;
+        wp->ext.fpos_70 = st0a_w5a4_01_01_center_fixed;
     } while (0);
     angle = wp->value_64 + Calc_degree2(center, &wp->position);
     Obj_pos_move(&wp->ext.pos_68, &wp->ext.fpos_70, angle & 0xFFF, 0x5000, 0, 0);
@@ -948,11 +948,11 @@ void st0a_w5a4_01_01_action_6(ST0A_EM *wp)
             Obj_pos_move(pos, fpos, (wp->rotation.y + ext->angle_42) & 0xFFF, 0x800, 0, 0);
             self           = &wp->position;
             step           = Muku(self, pos, wp->rotation.y, 0x20);
-            center         = D_80116248;
+            center         = st0a_w5a4_01_01_center;
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             ext->angle_42  = (ext->angle_42 - step) & 0xFFF;
             ext->pos_68    = *center;
-            ext->fpos_70   = D_80116250;
+            ext->fpos_70   = st0a_w5a4_01_01_center_fixed;
             angle          = wp->value_64 + Calc_degree2(center, self);
             Obj_pos_move(pos, fpos, angle & 0xFFF, 0x5000, 0, 0);
             ext->flags_F2 |= 1;

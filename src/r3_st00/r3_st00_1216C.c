@@ -224,9 +224,9 @@ void st00_w50_02_init(ST00_STCOM19_WORK *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->value_3);
-    wp->pos_38.x = D_8011C940[wp->value_3 * 3];
-    wp->pos_38.y = D_8011C942[wp->value_3 * 3];
-    wp->pos_38.z = D_8011C944[wp->value_3 * 3];
+    wp->pos_38.x = st00_w50_02_pos_tbl[wp->value_3 * 3];
+    wp->pos_38.y = st00_w50_02_pos_tbl_y[wp->value_3 * 3];
+    wp->pos_38.z = st00_w50_02_pos_tbl_z[wp->value_3 * 3];
     wp->color_40 = 0x2C808080;
     wp->value_D  = 100;
     wp->routine_0++;
@@ -1001,8 +1001,8 @@ void st00_crate_break(ST00_BOX_B *wp)
                 break;
             }
             wp->color_40 -= 0x202020;
-            D_8011CB0C = D_8011CB10 = D_8011CB08[0].x += wp->timer_C * 20;
-            ScaleMatrix(&wp->matrix.m, D_8011CB08);
+            st00_crate_scale_y = st00_crate_scale_z = st00_crate_scale[0].x += wp->timer_C * 20;
+            ScaleMatrix(&wp->matrix.m, st00_crate_scale);
             break;
     }
 }
@@ -1908,7 +1908,7 @@ void st00_w50_08_init(ST00_POOL *wp)
         {
             wp->cell_44            = Scr_cell_get(&wp->pos_38);
             wp->cell_C             = ST00_SLOTS[wp->cell_44].value_0;
-            wp->matrix_18.f.key_14 = Stage_hed_model_get(D_8011CD0C[wp->variant_3 & 0xF]);
+            wp->matrix_18.f.key_14 = Stage_hed_model_get(st00_w50_08_key_tbl[wp->variant_3 & 0xF]);
         }
     }
     else
@@ -2511,13 +2511,13 @@ void st00_w48_04_variant_0(STAGE_OBJ *wp)
 
 void st00_w48_04_init(STAGE_FX *wp)
 {
-    wp->y_1E += (sint8)D_8011CDCD[wp->routine_2 * 4];
+    wp->y_1E += (sint8)st00_w48_04_frame_tbl_dy[wp->routine_2 * 4];
     wp->z_20 += wp->frame_E;
     wp->u_22 = st00_w48_04_frame_tbl[wp->routine_2 * 4];
-    wp->w_24 += (sint8)D_8011CDCF[wp->routine_2 * 4];
+    wp->w_24 += (sint8)st00_w48_04_frame_tbl_dw[wp->routine_2 * 4];
     if (--wp->routine_1 == 0)
     {
-        wp->routine_1 = D_8011CDCE[++wp->routine_2 * 4];
+        wp->routine_1 = st00_w48_04_frame_tbl_time[++wp->routine_2 * 4];
         if (wp->routine_1 == 0)
         {
             wp->routine_0++;

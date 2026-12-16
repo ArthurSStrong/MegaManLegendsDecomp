@@ -874,16 +874,16 @@ extern ST0A_EM_FUNC st0a_w5a4_01_01_tbl[];
 extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];
 // The center the enemy circles. An incomplete array: as a complete 8-byte object GCC would treat
 // it as small data and fold its address into the copies.
-extern STCOM_SVECTOR D_80116248[];
-extern STCOM_FIXED_VECTOR D_80116250; // the same point in 16.16
+extern STCOM_SVECTOR st0a_w5a4_01_01_center[];
+extern STCOM_FIXED_VECTOR st0a_w5a4_01_01_center_fixed; // the same point in 16.16
 extern STCOM_SVECTOR st0a_w5a4_01_01_hit_ofs[6];   // the six hit points' offsets, in 16ths
 extern sint16 D_80116290[];
 extern sint16 D_80116292[];
 extern ST0A_TALK_FUNC st0a_w5a4_0b_variant_tbl[];
-extern void *D_80116334[];
-extern void *D_80116360[];
-extern void *D_8011638C[];
-extern void *D_80116398[];
+extern void *st0a_face_eyes_tbl_0[];
+extern void *st0a_face_mouth_tbl_0[];
+extern void *st0a_face_eyes_tbl_1[];
+extern void *st0a_face_mouth_tbl_1[];
 // the six grid origins' offsets (st0a_w5a4_0b_smoke_open)
 extern STCOM_SVECTOR st0a_w5a4_0b_smoke_offset_tbl[];
 extern uint32 st0a_homing_shot_atari_tbl[];  // hit kinds, by byte_D

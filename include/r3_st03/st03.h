@@ -621,14 +621,16 @@ extern void *st03_room_exit_tbl[];
 extern uint8 st03_room_fog_tbl[][0x28];
 extern uint8 st03_room_shade_tbl[][8];
 extern sint32 st03_room_shade_idx[];
-extern sint8 D_80114F2C;
-extern sint8 D_80114F2D;
-extern uint8 D_80114F2E;
-extern uint8 D_80114F2F;
-extern sint8 D_80114F30;
-extern sint8 D_80114F31;
-extern uint8 D_80114F32;
-extern uint8 D_80114F33;
+// The areas that start events 08 (room 1, cells of 0x200) and 1C (room 2, cells of 0x100):
+// x, z, width and depth.
+extern sint8 st03_event_08_area;
+extern sint8 st03_event_08_area_z;
+extern uint8 st03_event_08_area_w;
+extern uint8 st03_event_08_area_d;
+extern sint8 st03_event_1c_area;
+extern sint8 st03_event_1c_area_z;
+extern uint8 st03_event_1c_area_w;
+extern uint8 st03_event_1c_area_d;
 extern ST03_EMIT D_80115148[4];
 extern ST03_EMIT D_80115188[4];
 // D_80115148 and D_80115188 at their literal address: st03_smoke_columns_open reads the fields this

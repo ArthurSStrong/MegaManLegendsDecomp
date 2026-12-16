@@ -17,15 +17,15 @@ void st14_w48_17_init(ST14_SPLASH *wp)
     wp->u_18.s.grow.size_4 = 0;
     if (wp->value_C & 1)
     {
-        wp->u_18.s.grow.speed_0 = D_801159F4[wp->variant_3][1];
+        wp->u_18.s.grow.speed_0 = st14_w48_17_spread_speed_tbl[wp->variant_3][1];
     }
     else
     {
-        wp->u_18.s.grow.speed_0 = D_801159F4[wp->variant_3][0];
+        wp->u_18.s.grow.speed_0 = st14_w48_17_spread_speed_tbl[wp->variant_3][0];
     }
-    grow->accel_2 = D_80115A0C[wp->variant_3][0];
-    grow->speed_6 = D_80115A24[wp->variant_3][0];
-    grow->accel_8 = D_80115A3C[wp->variant_3][0];
+    grow->accel_2 = st14_w48_17_spread_accel_tbl[wp->variant_3][0];
+    grow->speed_6 = st14_w48_17_rise_speed_tbl[wp->variant_3][0];
+    grow->accel_8 = st14_w48_17_rise_accel_tbl[wp->variant_3][0];
     grow->size_A  = 0;
     Model_work_init(wp, &wp->variant_3);
     rot.x = 0;
@@ -38,7 +38,7 @@ void st14_w48_17_init(ST14_SPLASH *wp)
     wp->alpha_A   = 0x80;
     wp->routine_1 = 0;
     wp->routine_0++;
-    wp->timer_B = D_80115A54[wp->variant_3];
+    wp->timer_B = st14_w48_17_fade_tbl[wp->variant_3];
 }
 
 void st14_w48_17_main(ST14_SPLASH *wp)

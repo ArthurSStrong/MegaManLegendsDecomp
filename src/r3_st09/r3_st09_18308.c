@@ -349,8 +349,8 @@ void st09_crate_break(ST09_BOX *wp)
                 break;
             }
             wp->color_40 -= 0x202020;
-            D_8011E500 = D_8011E504 = D_8011E4FC[0].x += wp->timer_C * 20;
-            ScaleMatrix(&wp->matrix.m, D_8011E4FC);
+            st09_crate_scale_y = st09_crate_scale_z = st09_crate_scale[0].x += wp->timer_C * 20;
+            ScaleMatrix(&wp->matrix.m, st09_crate_scale);
             break;
     }
 }

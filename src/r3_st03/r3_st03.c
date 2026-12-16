@@ -211,9 +211,9 @@ void st03_room1_script_0(STAGE_ROOM *wp)
                 }
                 else if (!Sce_flag_test(0x605))
                 {
-                    dx = (Player_work.position.x >> 9) - D_80114F2C;
-                    dz = (Player_work.position.z >> 9) - D_80114F2D;
-                    if ((uint32)dx < D_80114F2E && (uint32)dz < D_80114F2F)
+                    dx = (Player_work.position.x >> 9) - st03_event_08_area;
+                    dz = (Player_work.position.z >> 9) - st03_event_08_area_z;
+                    if ((uint32)dx < st03_event_08_area_w && (uint32)dz < st03_event_08_area_d)
                     {
                         Sce_event_start(8);
                         Scene_work.reserved00[4] = 1;
@@ -378,9 +378,9 @@ void st03_room2_script_1(STAGE_ROOM *wp)
             if (Sce_flag_test(0x2C) && !Sce_flag_test(0x2D) && !Sce_flag_test(0x26) &&
                 !Sce_flag_test(0x2E))
             {
-                dx = (Player_work.position.x >> 8) - D_80114F30;
-                dz = (Player_work.position.z >> 8) - D_80114F31;
-                if ((uint32)dx < D_80114F32 && (uint32)dz < D_80114F33)
+                dx = (Player_work.position.x >> 8) - st03_event_1c_area;
+                dz = (Player_work.position.z >> 8) - st03_event_1c_area_z;
+                if ((uint32)dx < st03_event_1c_area_w && (uint32)dz < st03_event_1c_area_d)
                 {
                     Sce_event_start(0x1C);
                     Sce_flag_on(0x2E);

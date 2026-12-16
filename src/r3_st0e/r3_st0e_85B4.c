@@ -116,7 +116,7 @@ void st0e_shl1e_spawn(ST0E_VIEW *wp)
         temp_v0 = wp->value_F0;
         if (temp_v0 == 0)
         {
-            wp->value_F0 = D_80110514[rand() & 7];
+            wp->value_F0 = st0e_shl1e_spawn_wait_tbl[rand() & 7];
             Sound_call2(0x157, &wp->position);
             st0e_em3e_open(wp);
             st0e_shl1e_sparks_open(wp);

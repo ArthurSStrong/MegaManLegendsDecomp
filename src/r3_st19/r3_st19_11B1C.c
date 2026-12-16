@@ -1216,8 +1216,8 @@ void st19_face_set_139e4(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_80119AE0[index];
-    face->mouth_10 = D_80119B60[index];
+    face->eyes_C   = st19_face_139e4_eyes_tbl[index];
+    face->mouth_10 = st19_face_139e4_mouth_tbl[index];
 }
 
 void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face)

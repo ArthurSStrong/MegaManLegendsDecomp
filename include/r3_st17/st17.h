@@ -265,8 +265,8 @@ typedef struct
 extern ST17_FACE2 st17_pl_face;
 extern ST17_FACE st17_face_18b44;
 extern ST17_FACE2 st17_face_198bc;
-extern sint8 *D_801219B0[];
-extern sint8 *D_801219BC[];
+extern sint8 *st17_pl_face_eyes_tbl[];
+extern sint8 *st17_pl_face_mouth_tbl[];
 extern sint8 *st17_face_eyes_tbl_18b44[];
 extern sint8 *st17_face_mouth_tbl_18b7c[];
 extern sint8 *st17_face_eyes_tbl_198bc[];
@@ -335,7 +335,7 @@ typedef void (*ST17_PART_FUNC)(STAGE_OBJ *wp, void *part);
 extern ST17_PART_FUNC st17_smoke_variant_tbl[];
 extern ST17_PART_FUNC st17_w5a4_03_variant_tbl[];
 
-extern sint16 *D_8011BC88[];
+extern sint16 *st17_face_a364_tbl[];
 void st17_face_set_a364(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
 extern STAGE_OBJ_FUNC st17_w5a4_06_05_pose_tbl[];
@@ -506,8 +506,8 @@ extern uint8 st17_boss_shot_u_tbl[]; // sprite u, v pairs
 extern uint8 st17_boss_shot_v_tbl[];
 extern uint8 st17_boss_shot_chase_u_tbl[]; // sprite u, v pairs
 extern uint8 st17_boss_shot_chase_v_tbl[];
-extern sint16 *D_8011B700[];
-extern sint16 *D_8011B71C[];
+extern sint16 *st17_face_7aa4_eyes_tbl[];
+extern sint16 *st17_face_7aa4_mouth_tbl[];
 void st17_face_set_7aa4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 void st17_screen_glow_draw(uint8 level);
 // The smoke column and its puffs (variant_3 0 and 1): the emitter (st17_smoke_column_open)
@@ -676,7 +676,7 @@ extern STCOM_SVECTOR st17_event_37_smoke_pos_2[];
 void st17_event_37_flash(void);
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_3[];
 extern STCOM_SVECTOR st17_event_37_smoke_pos_3[];
-extern STCOM_SVECTOR D_801219C8[];
+extern STCOM_SVECTOR st17_layer_pos_tbl[];
 extern uint16 D_8011AF58[];
 extern STAGE_EV *st17_eve0a_w5a4;
 void Moji_task_kill(sint32 arg);
@@ -1353,7 +1353,7 @@ extern STAGE_ROOM2_FUNC st17_event_37_script_1[];
 extern sint32 st17_event_37_skip;
 void Sce_script_timer_clear(void);
 extern STAGE_SCRIPT_ENTRY st17_event_34_slots_4[];
-extern sint16 D_80121978[]; // shake offsets
+extern sint16 st17_event_34_shake_tbl[]; // shake offsets
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_0[];
 extern uint8 st17_event_37_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_37_script_0[];

@@ -84,9 +84,9 @@ void st13_eve18_action_1(STAGE_OBJ *wp)
         st13_eve18_obj[0]->u_C.b.byte_D = 1;
         st13_eve18_obj[1]->u_C.b.byte_D = 1;
         st13_eve18_obj[2]->u_C.b.byte_D = 1;
-        Gauge_open(st13_eve18_obj[0], 0, 0, 0x51, D_80118C74);
-        Gauge_open(st13_eve18_obj[1], 0, 0x14, 0x51, D_80118C78);
-        Gauge_open(st13_eve18_obj[2], 0, 0x28, 0x51, D_80118C7C);
+        Gauge_open(st13_eve18_obj[0], 0, 0, 0x51, st13_eve18_gauge_color_0);
+        Gauge_open(st13_eve18_obj[1], 0, 0x14, 0x51, st13_eve18_gauge_color_1);
+        Gauge_open(st13_eve18_obj[2], 0, 0x28, 0x51, st13_eve18_gauge_color_2);
         wp->routine_1++;
     }
 }

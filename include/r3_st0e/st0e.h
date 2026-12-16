@@ -666,8 +666,8 @@ extern STAGE_SLOT_FUNC st0e_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st0e_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st0e_room_script_tbl[];
 extern STAGE_ROOM2_FUNC st0e_event_19_tbl[];
-extern sint16 *D_8011024C[];
-extern sint16 *D_80110270[];
+extern sint16 *st0e_face_eyes_tbl[];
+extern sint16 *st0e_face_mouth_tbl[];
 extern STAGE_OBJ_FUNC st0e_em3e_tbl[];
 extern STAGE_OBJ_FUNC st0e_shl1c_variant_3_tbl[];
 extern STAGE_OBJ_FUNC st0e_shl1e_tbl[];
@@ -707,9 +707,9 @@ extern sint16 st0e_pickup_box[];
 extern STAGE_SLOT_FUNC st0e_shl1b_tbl[];
 extern ST0E_10C_FUNC st0e_shl1c_variant_tbl[];
 extern STAGE_SLOT_FUNC st0e_shl1c_variant_3_action_tbl[];
-extern uint16 D_80110514[];
+extern uint16 st0e_shl1e_spawn_wait_tbl[];
 extern uint8 st0e_shl1e_spark_ofs_tbl[];
-extern uint32 D_80110698[]; // the panel model key (st0e_w50_08_variant_1_0)
+extern uint32 st0e_w50_08_key_tbl[]; // the panel model key (st0e_w50_08_variant_1_0)
 extern ST0E_LEVER_FUNC st0e_w50_08_variant_0_1_action_tbl[];
 extern ST0E_SPARK_FLAT st0e_drop_flat_tbl[];
 extern ST0E_SPARK_TEX st0e_drop_tex_tbl[];

@@ -551,9 +551,10 @@ void st06_event_13_script_0_step_20_5b8c(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_2(STAGE_ROOM *wp);
 
-extern sint16 D_8012462C;
-extern sint16 D_8012462E;
-extern sint16 D_80124630;
+// The lights st06_event_59_step_4 adds, one for each of flags 0x243, 0x244 and 0x245.
+extern sint16 st06_event_59_light_0;
+extern sint16 st06_event_59_light_1;
+extern sint16 st06_event_59_light_2;
 void st06_event_59_step_4(STAGE_ROOM *wp);
 
 void st06_event_13_script_0_step_12(STAGE_ROOM *wp);
@@ -769,7 +770,7 @@ extern sint16 st06_em25_04_talk_angle;
 extern sint32 D_8012BA7C;
 extern sint32 D_8012BA80;
 extern sint16 st06_em26_04_talk_angle;
-extern sint16 D_8012BA98;
+extern sint16 st06_w5a4_0b_circle_angle;
 extern uint16 st06_crab_alive;
 extern uint8 st06_crab_kills;
 extern uint8 D_8012BAA8;
@@ -808,8 +809,8 @@ void st06_em2f_move(ST06_OBJ *wp);
 
 void st06_event_12_step_2(ST06_OBJ *wp);
 
-extern sint16 *D_801257A4[];
-extern sint16 *D_80125810[];
+extern sint16 *st06_face_eyes_tbl[];
+extern sint16 *st06_face_mouth_tbl[];
 
 void st06_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 

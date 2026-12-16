@@ -43,18 +43,18 @@ void st1d_gunner_base_move(ST1D_VIEW *wp)
             }
             wp->value_F &= ~1;
         }
-        for (i = 0, save = D_8011A6B0; i < 2; i++)
+        for (i = 0, save = st1d_gunner_base_save_pos; i < 2; i++)
         {
-            *save          = wp->position;
-            *D_8011A6B8    = wp->position_fixed;
-            rot            = wp->rotation.y;
-            wp->rotation.y = (ext->u_44.h[1] + rot) & 0xFFF;
+            *save                        = wp->position;
+            *st1d_gunner_base_save_fixed = wp->position_fixed;
+            rot                          = wp->rotation.y;
+            wp->rotation.y               = (ext->u_44.h[1] + rot) & 0xFFF;
             Obj_pos_set(wp, st1d_gunner_base_fx_ofs_tbl[i], -0x8A0, 0);
             ((STAGE_FX **)&ext->effect_50)[i]->x_1C = wp->position.x;
             ((STAGE_FX **)&ext->effect_50)[i]->y_1E = wp->position.y;
             ((STAGE_FX **)&ext->effect_50)[i]->z_20 = wp->position.z;
             wp->position                            = *save;
-            wp->position_fixed                      = *D_8011A6B8;
+            wp->position_fixed                      = *st1d_gunner_base_save_fixed;
             wp->rotation.y                          = rot;
         }
     }

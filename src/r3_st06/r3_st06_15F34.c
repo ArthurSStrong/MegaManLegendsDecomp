@@ -231,8 +231,8 @@ void st06_w5a4_0b_pose_12(STAGE_OBJ *wp)
     {
         EM_Char_Set(wp, 0xA, 0);
         st06_face_set(wp, face, 6);
-        D_8012BA98     = 0x400;
-        wp->rotation.y = 0x400;
+        st06_w5a4_0b_circle_angle = 0x400;
+        wp->rotation.y            = 0x400;
         wp->routine_2++;
     }
     switch (STAGE_SCENE_PTR->value_10)
@@ -252,16 +252,16 @@ void st06_w5a4_0b_pose_12(STAGE_OBJ *wp)
     {
         wp->rotation.y -= 0x10;
     }
-    if (D_8012BA98 == 0x1000)
+    if (st06_w5a4_0b_circle_angle == 0x1000)
     {
-        D_8012BA98 = 0;
+        st06_w5a4_0b_circle_angle = 0;
     }
     else
     {
-        D_8012BA98 += 0x10;
+        st06_w5a4_0b_circle_angle += 0x10;
     }
-    wp->position.x = ((rcos(D_8012BA98) << 7) >> 12) + 0x32;
-    wp->position.z = ((rsin(D_8012BA98) << 7) >> 12) - 0xFA;
+    wp->position.x = ((rcos(st06_w5a4_0b_circle_angle) << 7) >> 12) + 0x32;
+    wp->position.z = ((rsin(st06_w5a4_0b_circle_angle) << 7) >> 12) - 0xFA;
 }
 
 void st06_w5a4_0b_pose_13(STAGE_OBJ *wp)
@@ -370,8 +370,8 @@ void st06_face_set(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_801257A4[index];
-    face->mouth_10 = D_80125810[index];
+    face->eyes_C   = st06_face_eyes_tbl[index];
+    face->mouth_10 = st06_face_mouth_tbl[index];
 }
 
 void st06_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face)

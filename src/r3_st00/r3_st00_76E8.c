@@ -1598,9 +1598,10 @@ void st00_bomb_thrower_main(STAGE_STCOM15_WORK_4E0 *wp)
     }
     if (Game_work.value_50 == 0)
     {
-        dx = wp->position.x - D_8011C1C0;
-        dz = wp->position.z - D_8011C1C2;
-        if (!(ctl->flags_0 & 0x40) && wp->life_6E > 0 && (dx >= D_8011C1C4 || dz >= D_8011C1C6))
+        dx = wp->position.x - st00_bomb_thrower_zone;
+        dz = wp->position.z - st00_bomb_thrower_zone_z;
+        if (!(ctl->flags_0 & 0x40) && wp->life_6E > 0 &&
+            (dx >= st00_bomb_thrower_zone_w || dz >= st00_bomb_thrower_zone_d))
         {
             wp->routine_1             = 0xB;
             *(uint16 *)&wp->routine_2 = 0;
@@ -2322,20 +2323,23 @@ void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->routine_2   = 1;
-            wp->anim_AC     = 4;
-            D_80122458.y    = 0;
-            D_80122458.x    = D_8011C1C8.x + (D_8011C1CC.x >> 1);
-            D_80122458.z    = D_8011C1C8.z + (D_8011C1CC.z >> 1);
-            wp->ctl.timer_4 = 0x10;
-            wp->ctl.value_8 = 0;
+            wp->routine_2            = 1;
+            wp->anim_AC              = 4;
+            st00_bomb_thrower_goal.y = 0;
+            st00_bomb_thrower_goal.x =
+                st00_bomb_thrower_home.x + (st00_bomb_thrower_home_wh.x >> 1);
+            st00_bomb_thrower_goal.z =
+                st00_bomb_thrower_home.z + (st00_bomb_thrower_home_wh.z >> 1);
+            wp->ctl.timer_4          = 0x10;
+            wp->ctl.value_8          = 0;
             wp->ctl.flags_0 &= ~4;
             // fall through
         case 1:
             if (--ctl->timer_4 >= 0)
             {
                 wp->rotation.y =
-                    (wp->rotation.y + Muku(&wp->position, &D_80122458, wp->rotation.y, 0x80)) &
+                    (wp->rotation.y +
+                     Muku(&wp->position, &st00_bomb_thrower_goal, wp->rotation.y, 0x80)) &
                     0xFFF;
                 break;
             }
@@ -2346,16 +2350,19 @@ void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp)
             // fall through
         case 2:
             wp->rotation.y =
-                (wp->rotation.y + Muku(&wp->position, &D_80122458, wp->rotation.y, 0x20)) & 0xFFF;
+                (wp->rotation.y +
+                 Muku(&wp->position, &st00_bomb_thrower_goal, wp->rotation.y, 0x20)) &
+                0xFFF;
             Obj_pos_set(wp, 0x70, 0, 0);
             Scr_collision_check(wp);
             if (wp->value_A6 != 0)
             {
                 Sound_call2(0xD5, &wp->position);
             }
-            dx = wp->position.x - D_8011C1C8.x;
-            dz = wp->position.z - D_8011C1C8.z;
-            if (--ctl->timer_4 < 0 || ((uint32)dx < D_8011C1CC.x && (uint32)dz < D_8011C1CC.z))
+            dx = wp->position.x - st00_bomb_thrower_home.x;
+            dz = wp->position.z - st00_bomb_thrower_home.z;
+            if (--ctl->timer_4 < 0 || ((uint32)dx < st00_bomb_thrower_home_wh.x &&
+                                       (uint32)dz < st00_bomb_thrower_home_wh.z))
             {
                 ctl->flags_0 = (ctl->flags_0 | 5) & ~0x40;
             }

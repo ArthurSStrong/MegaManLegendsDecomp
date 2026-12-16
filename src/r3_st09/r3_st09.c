@@ -341,23 +341,23 @@ void st09_gunner_move(ST09_VIEW *wp)
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
     }
     ext->u_4C.i = 0;
-    save        = D_8011E930;
+    save        = st09_gunner_save_pos;
     do
     {
-        *save                = wp->position;
-        D_8011E938           = wp->position_fixed;
-        wp->u_64.h[0]        = wp->rotation.y;
-        wp->position         = wp->vec_190;
-        wp->position_fixed.x = wp->position.x << 16;
-        wp->position_fixed.y = wp->position.y << 16;
-        wp->position_fixed.z = wp->position.z << 16;
-        wp->rotation.y       = (ext->u_3C.h[0] + wp->rotation.y) & 0xFFF;
+        *save                  = wp->position;
+        st09_gunner_save_fixed = wp->position_fixed;
+        wp->u_64.h[0]          = wp->rotation.y;
+        wp->position           = wp->vec_190;
+        wp->position_fixed.x   = wp->position.x << 16;
+        wp->position_fixed.y   = wp->position.y << 16;
+        wp->position_fixed.z   = wp->position.z << 16;
+        wp->rotation.y         = (ext->u_3C.h[0] + wp->rotation.y) & 0xFFF;
         Obj_pos_set(wp, 0, -0x200, st09_gunner_fx_ofs_tbl[ext->u_4C.i]);
         ext->u_44.fx[ext->u_4C.i]->x_1C = wp->position.x;
         ext->u_44.fx[ext->u_4C.i]->y_1E = wp->position.y;
         ext->u_44.fx[ext->u_4C.i]->z_20 = wp->position.z;
         wp->position                    = *save;
-        wp->position_fixed              = D_8011E938;
+        wp->position_fixed              = st09_gunner_save_fixed;
         wp->rotation.y                  = wp->u_64.h[0];
         ext->u_4C.i++;
     } while (ext->u_4C.i < 2);
@@ -1487,7 +1487,7 @@ sint32 st09_gunner_damage(ST09_VIEW *wp)
                     }
                     else
                     {
-                        wp->u_64.h[0] = Calc_degree2(&D_8011DE34, &wp->ext.from_1C);
+                        wp->u_64.h[0] = Calc_degree2(&st09_gunner_damage_origin, &wp->ext.from_1C);
                         if (((wp->u_64.h[0] - wp->rotation.y + 0x400) & 0xFFF) < 0x800)
                         {
                             wp->routine_1  = 7;

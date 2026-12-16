@@ -681,7 +681,7 @@ void st0b_event_23_script_1_step_0(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        Sce_camera_work.off_A4 = D_8011A2C0[STAGE_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = st0b_event_23_step_0_shake_tbl[STAGE_FRAME & 3] << 16;
     }
     if (wp->routine_7 != 0)
     {
@@ -713,7 +713,7 @@ void st0b_event_23_script_1_step_1(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        Sce_camera_work.off_A4 = D_8011A2C8[STAGE_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = st0b_event_23_step_1_shake_tbl[STAGE_FRAME & 3] << 16;
     }
 }
 
@@ -1384,8 +1384,8 @@ void st0b_face_set_2d90(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011A520[index];
-    face->mouth_10 = D_8011A548[index];
+    face->eyes_C   = st0b_face_2d90_eyes_tbl[index];
+    face->mouth_10 = st0b_face_2d90_mouth_tbl[index];
 }
 
 void st0b_face_update_2dd8(STAGE_OBJ *wp, STAGE_FACE16 *face)
@@ -1565,8 +1565,8 @@ void st0b_face_set_33c8(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011A6E4[index];
-    face->mouth_10 = D_8011A720[index];
+    face->eyes_C   = st0b_face_33c8_eyes_tbl[index];
+    face->mouth_10 = st0b_face_33c8_mouth_tbl[index];
 }
 
 void st0b_face_update_3410(STAGE_OBJ *wp, STAGE_FACE16 *face)
@@ -1808,8 +1808,8 @@ void st0b_face_set_3bc8(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011A8D0[index];
-    face->mouth_10 = D_8011A904[index];
+    face->eyes_C   = st0b_face_3bc8_eyes_tbl[index];
+    face->mouth_10 = st0b_face_3bc8_mouth_tbl[index];
 }
 
 void st0b_face_update_3c10(STAGE_OBJ *wp, STAGE_FACE16 *face)
@@ -2061,8 +2061,8 @@ void st0b_face_set_4404(void *wp, STAGE_FACE16 *face, sint32 index)
     face->shape_0 = face->index_4 = 0;
     face->shape_6 = face->index_A = 0;
     face->prev_2 = face->prev_8 = -1;
-    face->eyes_C   = D_8011AA90[index];
-    face->mouth_10 = D_8011AAC0[index];
+    face->eyes_C   = st0b_face_4404_eyes_tbl[index];
+    face->mouth_10 = st0b_face_4404_mouth_tbl[index];
 }
 
 void st0b_face_update_444c(STAGE_OBJ *wp, STAGE_FACE16 *face)

@@ -141,15 +141,15 @@ void st00_puncher_arm_fly_off(ST00_PART *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->routine_2          = 1;
-            st00_puncher_arm_pl_pos             = pl->position;
-            st00_puncher_arm_pl_fixed             = Player_work.position_fixed;
-            rot                    = Player_work.rotation.y;
-            wp->rotation.x         = 0;
-            wp->rotation.z         = 0xC00;
-            pl_pos                 = &pl->position;
-            wp_pos                 = &wp->position;
-            Player_work.rotation.y = Calc_degree2(pl_pos, wp_pos);
+            wp->routine_2             = 1;
+            st00_puncher_arm_pl_pos   = pl->position;
+            st00_puncher_arm_pl_fixed = Player_work.position_fixed;
+            rot                       = Player_work.rotation.y;
+            wp->rotation.x            = 0;
+            wp->rotation.z            = 0xC00;
+            pl_pos                    = &pl->position;
+            wp_pos                    = &wp->position;
+            Player_work.rotation.y    = Calc_degree2(pl_pos, wp_pos);
             // A one-pass block (likely a macro body) weights wp_pos's references so it takes s1.
             do
             {

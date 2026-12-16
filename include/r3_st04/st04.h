@@ -550,7 +550,8 @@ typedef struct
     sint16 d;
 } ST04_AREA;
 
-extern ST04_AREA D_8010CA7C[];
+// The four areas em13_02 walks to in turn (value_1C), heading for each one's middle.
+extern ST04_AREA st04_em13_02_route[];
 
 void st04_em13_02_action_4(ST04_ACTOR *wp);
 

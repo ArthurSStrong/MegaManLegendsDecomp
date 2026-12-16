@@ -140,15 +140,15 @@ void st09_puncher_arm_fly_off(ST09_PART *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->routine_2          = 1;
-            D_8011E9A0             = pl->position;
-            D_8011E9A8             = Player_work.position_fixed;
-            rot                    = Player_work.rotation.y;
-            wp->rotation.x         = 0;
-            wp->rotation.z         = 0xC00;
-            pl_pos                 = &pl->position;
-            wp_pos                 = &wp->position;
-            Player_work.rotation.y = Calc_degree2(pl_pos, wp_pos);
+            wp->routine_2             = 1;
+            st09_puncher_arm_pl_pos   = pl->position;
+            st09_puncher_arm_pl_fixed = Player_work.position_fixed;
+            rot                       = Player_work.rotation.y;
+            wp->rotation.x            = 0;
+            wp->rotation.z            = 0xC00;
+            pl_pos                    = &pl->position;
+            wp_pos                    = &wp->position;
+            Player_work.rotation.y    = Calc_degree2(pl_pos, wp_pos);
             // A one-pass block (likely a macro body) weights wp_pos's references so it takes s1.
             do
             {
@@ -164,8 +164,8 @@ void st09_puncher_arm_fly_off(ST09_PART *wp)
             } while (0);
             wp->velocity.x     = (pl->position.x - wp->position.x) / 32;
             wp->velocity.z     = (pl->position.z - wp->position.z) / 32;
-            pl->position       = D_8011E9A0;
-            pl->position_fixed = D_8011E9A8;
+            pl->position       = st09_puncher_arm_pl_pos;
+            pl->position_fixed = st09_puncher_arm_pl_fixed;
             pl->rotation.y     = rot;
             ctl->timer_4       = 0x15;
             ctl->value_8       = 0;

@@ -3993,15 +3993,15 @@ void st06_event_59_step_4(STAGE_ROOM *wp)
 {
     if (wp->routine_5 & 1)
     {
-        Sce_light_add((sint32)D_8012462C);
+        Sce_light_add((sint32)st06_event_59_light_0);
     }
     if (wp->routine_5 & 2)
     {
-        Sce_light_add((sint32)D_8012462E);
+        Sce_light_add((sint32)st06_event_59_light_1);
     }
     if (wp->routine_5 & 4)
     {
-        Sce_light_add((sint32)D_80124630);
+        Sce_light_add((sint32)st06_event_59_light_2);
     }
 }
 

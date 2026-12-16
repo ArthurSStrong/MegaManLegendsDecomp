@@ -547,8 +547,8 @@ extern uint8 st0b_event_23_camera_0[];
 extern uint8 st0b_event_23_camera_1[];
 extern STAGE_ROOM2_FUNC st0b_event_23_script_0[];
 extern STAGE_ROOM2_FUNC st0b_event_23_script_1[];
-extern sint16 D_8011A2C0[];
-extern sint16 D_8011A2C8[];
+extern sint16 st0b_event_23_step_0_shake_tbl[];
+extern sint16 st0b_event_23_step_1_shake_tbl[];
 extern STAGE_SCRIPT_ENTRY st0b_event_26_slots[];
 extern uint8 st0b_event_26_camera_0[];
 extern STAGE_ROOM2_FUNC st0b_event_26_script_0[];
@@ -590,10 +590,10 @@ extern sint32 st0b_sign_msg_tbl[];
 extern sint32 st0b_sign_flag_on_tbl[];
 extern sint32 st0b_sign_flag_tbl[];
 extern uint8 st0b_torpedo_box[];     // ST0B_TRAIL5 data_78
-extern sint16 D_8011BCD0[][4]; // ST0B_SPLASH sizes by variant and value_C
-extern sint16 D_8011BCE8[][4]; // and their growth
-extern sint16 D_8011BD00[];    // variant 0's second size by value_C
-extern sint16 D_8011BD18[][4]; // and its growth
+extern sint16 st0b_splash_size_tbl[][4]; // ST0B_SPLASH sizes by variant and value_C
+extern sint16 st0b_splash_growth_tbl[][4]; // and their growth
+extern sint16 st0b_splash_size_tbl_2[];    // variant 0's second size by value_C
+extern sint16 st0b_splash_growth_tbl_2[][4]; // and its growth
 extern uint8 st0b_splash_scale_tbl[];
 extern sint32 st0b_wake_dist_tbl[];
 extern sint32 st0b_wake_size_tbl[];
@@ -634,14 +634,14 @@ void st0b_smoke_column_move(STAGE_OBJ *wp);
 
 void st0b_event_27_pl_pose_1(ST0B_OBJ *wp);
 
-extern sint16 *D_8011A520[];
-extern sint16 *D_8011A548[];
-extern sint16 *D_8011A6E4[];
-extern sint16 *D_8011A720[];
-extern sint16 *D_8011A8D0[];
-extern sint16 *D_8011A904[];
-extern sint16 *D_8011AA90[];
-extern sint16 *D_8011AAC0[];
+extern sint16 *st0b_face_2d90_eyes_tbl[];
+extern sint16 *st0b_face_2d90_mouth_tbl[];
+extern sint16 *st0b_face_33c8_eyes_tbl[];
+extern sint16 *st0b_face_33c8_mouth_tbl[];
+extern sint16 *st0b_face_3bc8_eyes_tbl[];
+extern sint16 *st0b_face_3bc8_mouth_tbl[];
+extern sint16 *st0b_face_4404_eyes_tbl[];
+extern sint16 *st0b_face_4404_mouth_tbl[];
 
 void st0b_face_set_2d90(void *wp, STAGE_FACE16 *face, sint32 index);
 

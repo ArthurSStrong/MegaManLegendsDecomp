@@ -298,13 +298,13 @@ void st0a_face_set(ST0A_VIEW *wp, STAGE_FACE *face, sint32 index)
     face->prev_D = face->prev_10 = -1;
     if (wp->variant_3 == 0)
     {
-        face->eyes_4  = D_80116334[index];
-        face->mouth_8 = D_80116360[index];
+        face->eyes_4  = st0a_face_eyes_tbl_0[index];
+        face->mouth_8 = st0a_face_mouth_tbl_0[index];
     }
     else
     {
-        face->eyes_4  = D_8011638C[index];
-        face->mouth_8 = D_80116398[index];
+        face->eyes_4  = st0a_face_eyes_tbl_1[index];
+        face->mouth_8 = st0a_face_mouth_tbl_1[index];
     }
 }
 

@@ -28,10 +28,10 @@ void st19_w48_1b_variant_0_0(ST19_TRAIL *wp)
     wp->type_F    = 0;
     wp->frame_E   = wp->value_C * 4;
     i             = 0;
-    wp->x_1C      = D_80118388[wp->value_C].x;
+    wp->x_1C      = st19_w48_1b_trail_pos_tbl[wp->value_C].x;
     trail         = wp->trail_28[0];
-    wp->y_1E      = D_80118388[wp->value_C].y;
-    wp->z_20      = D_80118388[wp->value_C].z;
+    wp->y_1E      = st19_w48_1b_trail_pos_tbl[wp->value_C].y;
+    wp->z_20      = st19_w48_1b_trail_pos_tbl[wp->value_C].z;
     wp->w_24      = 8;
     do
     {
@@ -47,7 +47,7 @@ void st19_w48_1b_variant_0_1(ST19_TRAIL *wp)
     {
         wp->frame_E++;
     }
-    if (D_8011835C[wp->value_C][0] <= STAGE_SCENE_BYTE(8))
+    if (st19_w48_1b_trail_line_tbl[wp->value_C][0] <= STAGE_SCENE_BYTE(8))
     {
         wp->routine_0 = 2;
     }
@@ -60,7 +60,7 @@ void st19_w48_1b_variant_0_2(ST19_TRAIL *wp)
         wp->frame_E++;
     }
     st19_w48_1b_trail_draw(wp);
-    if (STAGE_SCENE_BYTE(8) == D_8011835C[wp->value_C][1])
+    if (STAGE_SCENE_BYTE(8) == st19_w48_1b_trail_line_tbl[wp->value_C][1])
     {
         Close_EFFECT_WORK(wp);
     }
@@ -133,7 +133,7 @@ void st19_w48_1b_variant_1_0(ST19_PROP *wp)
     wp->value_D   = 0;
     wp->value_E   = 0;
     wp->value_F   = 0;
-    rec           = &D_801183C0[wp->index_C];
+    rec           = &st19_w48_1b_prop_tbl[wp->index_C];
     rot.x         = rec->rot_x;
     rot.y         = rec->rot_y;
     rot.z         = rec->rot_z;
@@ -155,7 +155,7 @@ void st19_w48_1b_variant_1_0(ST19_PROP *wp)
 // Starts the effect once the scene reaches its first line.
 void st19_w48_1b_variant_1_1(STAGE_FX *wp)
 {
-    if (D_80118370[wp->value_C][0] <= STAGE_SCENE_BYTE(8))
+    if (st19_w48_1b_prop_line_tbl[wp->value_C][0] <= STAGE_SCENE_BYTE(8))
     {
         wp->routine_0 = 2;
         wp->flags_0 |= 6;
@@ -165,7 +165,7 @@ void st19_w48_1b_variant_1_1(STAGE_FX *wp)
 // Frees the effect at its last line.
 void st19_w48_1b_variant_1_2(STAGE_FX *wp)
 {
-    if (STAGE_SCENE_BYTE(8) == D_80118370[wp->value_C][1])
+    if (STAGE_SCENE_BYTE(8) == st19_w48_1b_prop_line_tbl[wp->value_C][1])
     {
         Close_EFFECT_WORK(wp);
     }
@@ -775,7 +775,7 @@ void st19_event_41_script_1_step_19(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 16;
+        Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 16;
     }
 }
 
@@ -787,7 +787,7 @@ void st19_event_41_script_1_step_20(STAGE_ROOM *wp)
         wp->child_30->flags_0 &= ~2;
         st19_entry_set(0, 0);
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 17;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 17;
 }
 
 void st19_event_41_script_1_step_21(STAGE_ROOM *wp)
@@ -809,7 +809,7 @@ void st19_event_41_script_1_step_21(STAGE_ROOM *wp)
             STAGE_PL.value_448 = 0x88;
             break;
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 16;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 16;
     if (wp->frame_10 >= 0x33)
     {
         pl->pos_438.z += 3;
@@ -834,7 +834,7 @@ void st19_event_41_script_1_step_22(STAGE_ROOM *wp)
         wp->child_2C->routine_1 = 3;
         wp->child_2C->routine_2 = 0;
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 17;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 17;
 }
 
 void st19_event_41_script_1_step_23(STAGE_ROOM *wp)
@@ -859,7 +859,7 @@ void st19_event_41_script_1_step_23(STAGE_ROOM *wp)
             Fade_start(0xE);
             break;
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 17;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 17;
     if (wp->frame_10 >= 0x51 && !(rand() & 7))
     {
         Sound_call(0xA1, 0, 0);
@@ -931,7 +931,7 @@ void st19_event_41_script_1_step_24(STAGE_ROOM_WORK *wp)
             }
             break;
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 16;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 16;
     if (Sce_skip_check() != 0)
     {
         wp->reserved09[1] |= 1;
@@ -948,7 +948,7 @@ void st19_event_41_script_1_step_25(STAGE_ROOM *wp)
         wp->child_30->routine_1 = 5;
         wp->child_30->routine_2 = 0;
     }
-    Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 17;
+    Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 17;
 }
 
 void st19_event_41_script_1_step_26(STAGE_ROOM *wp)
@@ -965,6 +965,6 @@ void st19_event_41_script_1_step_26(STAGE_ROOM *wp)
     }
     if (wp->routine_6 != 0)
     {
-        Sce_camera_work.off_A4 = D_80118E88[STAGE_FRAME & 3] << 15;
+        Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 15;
     }
 }

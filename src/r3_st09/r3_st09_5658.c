@@ -238,10 +238,10 @@ void st09_em04_action_0(STAGE_STCOM15_WORK_348 *wp)
         case 2:
             if (--ctl->timer_4 >= 0)
             {
-                wp->position.y += D_8011DEF8[ctl->timer_4];
+                wp->position.y += st09_em04_sink_bob_tbl[ctl->timer_4];
                 wp->position_fixed.y = wp->position.y << 16;
-                ctl->turn_44 -= D_8011DEF8[ctl->timer_4];
-                ST09_STCOM15_SCALE(ctl).y = D_8011DEF0[ctl->timer_4];
+                ctl->turn_44 -= st09_em04_sink_bob_tbl[ctl->timer_4];
+                ST09_STCOM15_SCALE(ctl).y = st09_em04_sink_scale_tbl[ctl->timer_4];
                 break;
             }
             wp->routine_2 = 3;
@@ -312,10 +312,10 @@ void st09_em04_action_1(STAGE_STCOM15_WORK_348 *wp)
         case 2:
             if (--ctl->timer_4 >= 0)
             {
-                wp->position.y += D_8011DF04[ctl->timer_4];
+                wp->position.y += st09_em04_rise_bob_tbl[ctl->timer_4];
                 wp->position_fixed.y = wp->position.y << 16;
-                ctl->turn_44 -= D_8011DF04[ctl->timer_4];
-                ST09_STCOM15_SCALE(ctl).y = D_8011DEFC[ctl->timer_4];
+                ctl->turn_44 -= st09_em04_rise_bob_tbl[ctl->timer_4];
+                ST09_STCOM15_SCALE(ctl).y = st09_em04_rise_scale_tbl[ctl->timer_4];
                 break;
             }
             wp->routine_2 = 3;
@@ -819,18 +819,18 @@ void st09_gunner_base_move(ST09_VIEW_B *wp)
             }
             wp->value_F &= ~1;
         }
-        for (i = 0, save = D_8011E950; i < 2; i++)
+        for (i = 0, save = st09_gunner_base_save_pos; i < 2; i++)
         {
-            *save          = wp->position;
-            *D_8011E958    = wp->position_fixed;
-            rot            = wp->rotation.y;
-            wp->rotation.y = (ext->u_44.h[1] + rot) & 0xFFF;
+            *save                        = wp->position;
+            *st09_gunner_base_save_fixed = wp->position_fixed;
+            rot                          = wp->rotation.y;
+            wp->rotation.y               = (ext->u_44.h[1] + rot) & 0xFFF;
             Obj_pos_set(wp, st09_gunner_base_fx_ofs_tbl[i], -0x8A0, 0);
             ((STAGE_FX **)&ext->effect_50)[i]->x_1C = wp->position.x;
             ((STAGE_FX **)&ext->effect_50)[i]->y_1E = wp->position.y;
             ((STAGE_FX **)&ext->effect_50)[i]->z_20 = wp->position.z;
             wp->position                            = *save;
-            wp->position_fixed                      = *D_8011E958;
+            wp->position_fixed                      = *st09_gunner_base_save_fixed;
             wp->rotation.y                          = rot;
         }
     }
@@ -1430,17 +1430,19 @@ void st09_em13_01_action_2(ST09_ACTOR *wp)
                 fx = Open_EFFECT_WORK();
                 if (fx != NULL)
                 {
-                    fx->flags_0   = 3;
-                    fx->kind_2    = 0x83;
-                    fx->variant_3 = 0;
-                    D_8011E968[0] = wp->position;
-                    D_8011E970[0] = wp->position_fixed;
-                    Obj_pos_move(D_8011E968, D_8011E970, (wp->rotation.y + 0x800) & 0xFFF,
-                                 D_8011DF68[(ctl->value_2 & 3) * 4], -((rand() & 0x1F) * 16),
-                                 D_8011DF6C[(ctl->value_2 & 3) * 4]);
-                    fx->sprite.pos_8[0] = D_8011E968[0].x;
-                    fx->sprite.pos_8[1] = D_8011E968[0].y;
-                    fx->sprite.pos_8[2] = D_8011E968[0].z;
+                    fx->flags_0              = 3;
+                    fx->kind_2               = 0x83;
+                    fx->variant_3            = 0;
+                    st09_em13_01_fx_pos[0]   = wp->position;
+                    st09_em13_01_fx_fixed[0] = wp->position_fixed;
+                    Obj_pos_move(st09_em13_01_fx_pos, st09_em13_01_fx_fixed,
+                                 (wp->rotation.y + 0x800) & 0xFFF,
+                                 st09_em13_01_fx_ofs_tbl[(ctl->value_2 & 3) * 4],
+                                 -((rand() & 0x1F) * 16),
+                                 st09_em13_01_fx_ofs_tbl_z[(ctl->value_2 & 3) * 4]);
+                    fx->sprite.pos_8[0] = st09_em13_01_fx_pos[0].x;
+                    fx->sprite.pos_8[1] = st09_em13_01_fx_pos[0].y;
+                    fx->sprite.pos_8[2] = st09_em13_01_fx_pos[0].z;
                 }
             }
             if (dx * dx + dz * dz < 0x800)

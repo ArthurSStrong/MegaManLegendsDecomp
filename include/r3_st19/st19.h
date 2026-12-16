@@ -515,7 +515,8 @@ extern STAGE_ROOM2_FUNC *st19_room_script_tbl[];
 
 extern sint8 *st19_face_eyes_tbl_14668[];
 extern sint8 *st19_face_mouth_tbl_14690[];
-extern sint16 *D_80119E68[];
+// One script table for both the eyes and the mouth (st19_face_set_14fc4).
+extern sint16 *st19_face_14fc4_tbl[];
 extern sint8 *st19_face_mouth_tbl_16038[];
 extern sint8 *st19_face_eyes_tbl_16060[];
 
@@ -550,12 +551,12 @@ void st19_boss_wreck_slide(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_fall(ST19_OBJ *wp);
 
-extern sint16 *D_80119AE0[];
-extern sint16 *D_80119B60[];
+extern sint16 *st19_face_139e4_eyes_tbl[];
+extern sint16 *st19_face_139e4_mouth_tbl[];
 void st19_face_set_139e4(void *wp, STAGE_FACE16 *face, sint32 index);
 void st19_face_set_14fc4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
-extern uint8 D_80118370[][2];
+extern uint8 st19_w48_1b_prop_line_tbl[][2];
 
 void st19_pl_face_update(STAGE_PL_VIEW *pl);
 
@@ -568,7 +569,8 @@ sint32 Scr_height_check(void *wp);
 uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
-extern uint8 D_8011835C[][2];
+// The scene lines at which each trail starts and ends (value_C).
+extern uint8 st19_w48_1b_trail_line_tbl[][2];
 
 void Sce_slot_open_list(uint8 *list);
 extern uint8 st19_room2_script_9_list[];
@@ -580,7 +582,7 @@ extern uint8 st19_event_41_slots_1[];
 void Close_WORK_5A4(void *wp);
 
 // ROCK_NEO scalar declared as an array: GCC then keeps later struct loads after the stores.
-extern sint16 D_80118E88[];
+extern sint16 st19_event_41_shake_tbl[];
 STAGE_OBJ *Open_EM_WORK(void);
 
 void st19_w48_1f_emitters_open(sint32 variant);
@@ -603,7 +605,7 @@ void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 void Sound_call(sint32 id, sint32 a1, sint32 a2);
 
-extern STAGE_XYZ D_80118388[];
+extern STAGE_XYZ st19_w48_1b_trail_pos_tbl[];
 
 extern STAGE_OBJ_FUNC st19_em41_01_pose_tbl[];
 
@@ -856,7 +858,7 @@ typedef struct
     uint32 color_40;        // 40
 } ST19_PROP;
 
-// A 16-byte prop placement record (D_801183C0, st19_w48_1b_variant_1_0).
+// A 16-byte prop placement record (st19_w48_1b_prop_tbl, st19_w48_1b_variant_1_0).
 typedef struct
 {
     sint16 x, y, z;             // 0
@@ -865,7 +867,7 @@ typedef struct
     uint8 variant_E[2];         // E
 } ST19_PROP_REC;
 
-extern ST19_PROP_REC D_801183C0[];
+extern ST19_PROP_REC st19_w48_1b_prop_tbl[];
 
 // The block at +0x2E8 of an ST19_OBJ (st19_boss_move reaches it through a pointer).
 // A hit record: damage in the low 24 bits (ST19_WHEEL_CTL, ST19_CTL).

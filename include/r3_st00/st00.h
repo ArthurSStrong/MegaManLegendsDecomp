@@ -776,10 +776,11 @@ extern sint16 st00_puncher_slam_dust_offset_tbl[];
 // The three dust puffs' offsets (st00_puncher_route_slam).
 extern sint16 st00_puncher_route_slam_dust_offset_tbl[];
 extern uint8 st00_bomb_thrower_box[];
-extern sint16 D_8011C1C0;
-extern sint16 D_8011C1C2;
-extern sint16 D_8011C1C4;
-extern sint16 D_8011C1C6;
+// The bomb thrower's zone (x, z, width, depth): outside it, it walks back home.
+extern sint16 st00_bomb_thrower_zone;
+extern sint16 st00_bomb_thrower_zone_z;
+extern sint16 st00_bomb_thrower_zone_w;
+extern sint16 st00_bomb_thrower_zone_d;
 extern uint8 st00_bomb_thrower_move_rate_tbl[];
 extern STAGE_MOUTH_CUE st00_w5a4_05_01_eyes_cues[];
 extern STAGE_MOUTH_CUE st00_w5a4_05_01_mouth_cues[];
@@ -789,27 +790,29 @@ extern STAGE_MOUTH_CUE st00_w5a4_05_03_eyes_cues[];
 extern STAGE_MOUTH_CUE st00_w5a4_05_03_mouth_cues[];
 extern uint8 st00_puncher_arm_box[];
 extern uint8 st00_stcom19_blink_color_tbl[];
-extern uint16 D_8011C940[];
-extern uint16 D_8011C942[];
-extern uint16 D_8011C944[];
+// Each model's position (value_3): x, y, z halfwords, each label one field.
+extern uint16 st00_w50_02_pos_tbl[];
+extern uint16 st00_w50_02_pos_tbl_y[];
+extern uint16 st00_w50_02_pos_tbl_z[];
 extern uint8 *D_8011C9FC[];
 extern uint8 st00_w50_03_uv_tbl[][2]; // by frame: u, v (st00_w50_03_variant_4_1_1)
-extern STCOM_FIXED_VECTOR D_8011CB08[];
-extern sint32 D_8011CB0C;
-extern sint32 D_8011CB10;
+extern STCOM_FIXED_VECTOR st00_crate_scale[];
+extern sint32 st00_crate_scale_y;
+extern sint32 st00_crate_scale_z;
 extern ST00_BOX_FUNC st00_trigger_kind_tbl[];
 extern ST00_BOX *st00_trigger_room_tbl[];
 extern sint32 st00_trigger_comb_tbl[];
 extern uint32 st00_trigger_17_wait;
-extern sint32 D_8011CD0C[];
+extern sint32 st00_w50_08_key_tbl[];
 extern uint8 D_8011CD14[];
 extern uint8 D_8011CD20[];
 extern sint32 st00_w48_02_color_tbl[];
 extern sint16 st00_w48_03_u_tbl[];
 extern uint8 st00_w48_04_frame_tbl[];
-extern uint8 D_8011CDCD[];
-extern uint8 D_8011CDCE[];
-extern uint8 D_8011CDCF[];
+// The other bytes of each frame: y step, the frame's length, width step.
+extern uint8 st00_w48_04_frame_tbl_dy[];
+extern uint8 st00_w48_04_frame_tbl_time[];
+extern uint8 st00_w48_04_frame_tbl_dw[];
 extern uint8 D_8011CE11[];
 extern uint8 D_8011CE21[];
 extern uint16 D_8011CE22[];
@@ -1902,9 +1905,10 @@ typedef struct
     sint16 x, z;
 } ST00_XZ;
 
-extern ST00_XZ D_8011C1CC;
-extern ST00_XZ D_8011C1C8;
-extern STCOM_SVECTOR D_80122458;
+// The area st00_bomb_thrower_return walks back into (corner and size), and its middle.
+extern ST00_XZ st00_bomb_thrower_home_wh;
+extern ST00_XZ st00_bomb_thrower_home;
+extern STCOM_SVECTOR st00_bomb_thrower_goal;
 void st00_bomb_thrower_return(STAGE_STCOM15_WORK_4E0 *wp);
 
 void st00_pouncer_init(STAGE_STCOM15_WORK_348 *wp);

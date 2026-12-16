@@ -792,11 +792,11 @@ void st04_em13_02_action_2(ST04_ACTOR *wp)
             wp->routine_2    = 1;
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x31;
-            ctl[1].at_14.goal.x =
-                D_8010CA7C[wp->ctl2.value_1C].x + (D_8010CA7C[wp->ctl2.value_1C].w >> 1);
+            ctl[1].at_14.goal.x = st04_em13_02_route[wp->ctl2.value_1C].x +
+                                  (st04_em13_02_route[wp->ctl2.value_1C].w >> 1);
             ctl[1].at_14.goal.y = 0;
-            ctl[1].at_14.goal.z =
-                D_8010CA7C[wp->ctl2.value_1C].z + (D_8010CA7C[wp->ctl2.value_1C].d >> 1);
+            ctl[1].at_14.goal.z = st04_em13_02_route[wp->ctl2.value_1C].z +
+                                  (st04_em13_02_route[wp->ctl2.value_1C].d >> 1);
             ctl->value_8 = 0;
             // fall through
         case 1:
@@ -819,9 +819,10 @@ void st04_em13_02_action_2(ST04_ACTOR *wp)
                 wp->rotation.y = (wp->rotation.y + 0x800) & 0xFFF;
             }
             idx = ctl[1].value_1C;
-            dx  = wp->position.x - D_8010CA7C[idx].x;
-            dz  = wp->position.z - D_8010CA7C[idx].z;
-            if ((uint32)dx < (uint32)D_8010CA7C[idx].w && (uint32)dz < (uint32)D_8010CA7C[idx].d)
+            dx  = wp->position.x - st04_em13_02_route[idx].x;
+            dz  = wp->position.z - st04_em13_02_route[idx].z;
+            if ((uint32)dx < (uint32)st04_em13_02_route[idx].w &&
+                (uint32)dz < (uint32)st04_em13_02_route[idx].d)
             {
                 if (++ctl[1].value_1C >= 4)
                 {
@@ -1082,11 +1083,11 @@ void st04_em13_02_action_4(ST04_ACTOR *wp)
             wp->anim_AC   = 1;
             if (wp->variant_3 == 0)
             {
-                ctl[1].at_14.goal.x =
-                    D_8010CA7C[wp->ctl2.value_1C].x + (D_8010CA7C[wp->ctl2.value_1C].w >> 1);
+                ctl[1].at_14.goal.x = st04_em13_02_route[wp->ctl2.value_1C].x +
+                                      (st04_em13_02_route[wp->ctl2.value_1C].w >> 1);
                 ctl[1].at_14.goal.y = 0;
-                ctl[1].at_14.goal.z =
-                    D_8010CA7C[wp->ctl2.value_1C].z + (D_8010CA7C[wp->ctl2.value_1C].d >> 1);
+                ctl[1].at_14.goal.z = st04_em13_02_route[wp->ctl2.value_1C].z +
+                                      (st04_em13_02_route[wp->ctl2.value_1C].d >> 1);
             }
             else
             {
