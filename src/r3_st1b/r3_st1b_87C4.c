@@ -162,7 +162,7 @@ void st1b_w5a4_06_01_move(STAGE_OBJ *wp)
 void st1b_w5a4_06_01_init(ST1B_VIEW *wp)
 {
     wp->value_4E0  = 2;
-    wp->value_10   = (sint32)D_8010E8F0;
+    wp->value_10   = (sint32)st1b_w5a4_06_01_box;
     wp->rotation.x = 0;
     wp->rotation.z = 0;
     wp->value_44   = 0;

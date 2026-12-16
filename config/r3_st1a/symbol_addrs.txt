@@ -1410,3 +1410,7 @@ st1a_w5a4_16_00_action_2_dy_tbl = 0x80132F10;
 st1a_w5a4_16_00_action_3_dy_tbl = 0x80132F20;
 st1a_w5a4_16_00_action_4_dy_tbl = 0x80132F3C;
 st1a_w5a4_16_00_action_6_dy_tbl = 0x80132F58;
+st1a_event_43_flicker_tbl = 0x8012F710;
+st1a_event_46_bob_tbl = 0x801315A0;
+st1a_w50_26_rot_z_tbl = 0x80133264;
+st1a_shl32_speed_scale = 0x801330F4;

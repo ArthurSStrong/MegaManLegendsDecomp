@@ -1416,7 +1416,7 @@ void st0b_sub_dive(ST0B_OBJ *wp, ST0B_BOB *bob)
         for (i = 0; i < 4; i++)
         {
             wp->pal[i].color = 0x4210;
-            if (ST0B_OBJ_JOINT(wp)[i].y > D_8011B424[i])
+            if (ST0B_OBJ_JOINT(wp)[i].y > st0b_sub_dive_tint_y_tbl[i])
             {
                 red = 0x1F - (ST0B_OBJ_JOINT(wp)[i].y - 0x6A) / 16;
                 if (red < 0)
@@ -1550,9 +1550,9 @@ void st0b_em31_init(ST0B_OBJ *wp)
     wp->scale.v.pad    = 0x4210;
     wp->value_348      = 0;
     wp->value_34C      = 0;
-    D_80120350         = wp->position_fixed.v;
+    st0b_em31_origin   = wp->position_fixed.v;
     wp->pos_354        = wp->position;
-    Obj_pos_move(&wp->pos_354, &D_80120350, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&wp->pos_354, &st0b_em31_origin, wp->rotation.y, 0x100, 0, 0);
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->value_44.value        = 0;

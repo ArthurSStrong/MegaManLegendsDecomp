@@ -672,7 +672,7 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
             if (!(Moji_flag & 0x08000000))
             {
                 choice = Moji_flag & 0xFF;
-                row    = &D_801378BD[wp->value_E * 5];
+                row    = &st05_w50_32_choice_tbl[wp->value_E * 5];
                 next   = row[choice];
                 if (next == 0xFF)
                 {

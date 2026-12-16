@@ -774,9 +774,10 @@ sint32 st09_em04_damage(STAGE_STCOM15_WORK_348 *wp)
 }
 
 // The gunner's base (also in ST1D, st1d_gunner_base_move): opens the gunner (Open_EM_WORK, from
-// D_8011C9A0[value_C]) and four effects (two lights on its head), runs st09_gunner_move for it
-// and flashes the lights when it fires. On its own (value_F & 0x40, no gunner) it spins and
-// fires two shells (st09_gunner_base_fire); when it dies the gunner goes to st09_gunner_spin_main.
+// st09_gunner_base_spawn_tbl[value_C]) and four effects (two lights on its head), runs
+// st09_gunner_move for it and flashes the lights when it fires. On its own (value_F & 0x40, no
+// gunner) it spins and fires two shells (st09_gunner_base_fire); when it dies the gunner goes to
+// st09_gunner_spin_main.
 void st09_gunner_base_move(ST09_VIEW_B *wp)
 {
     STAGE_ACTOR_EXT *ext;
@@ -879,7 +880,7 @@ void st09_gunner_base_init(ST09_VIEW_B *wp)
         ext->u_4C.p = obj;
         if (obj != NULL)
         {
-            rec                                         = &D_8011C9A0[wp->value_C];
+            rec                                         = &st09_gunner_base_spawn_tbl[wp->value_C];
             ((STAGE_OBJ *)ext->u_4C.p)->flags_0         = rec->flags_0;
             ((STAGE_OBJ *)ext->u_4C.p)->kind_2          = rec->kind_2;
             ((STAGE_OBJ *)ext->u_4C.p)->variant_3       = rec->variant_3;

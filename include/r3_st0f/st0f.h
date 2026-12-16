@@ -95,7 +95,7 @@ extern uint8 st0f_exit_lock_ids[];
 extern uint8 st0f_em13_03_box[];
 extern uint8 st0f_room0_slots[];
 extern uint8 st0f_room1_slots_0[];
-extern uint8 D_80106138[];
+extern uint8 st0f_em26_02_box[];
 
 void Sce_slot_open_list(uint8 *);
 void st0f_room_list_open_35c(STAGE_ROOM *wp);

@@ -773,3 +773,4 @@ st17_pl_face_mouth_tbl = 0x801219BC;
 st17_layer_pos_tbl = 0x801219C8;
 st17_boss_part_fx_0_uv_tbl_v = 0x8011C265;
 st17_burst_flash_uv_tbl_v = 0x8011C271;
+st17_em27_02_roll_tbl = 0x8011AF58;

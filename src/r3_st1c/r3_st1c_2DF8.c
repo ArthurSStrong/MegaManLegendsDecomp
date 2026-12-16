@@ -258,7 +258,7 @@ void st1c_exhibit_move(ST1C_OBJ50 *wp)
             wp->pos_38.x = st1c_exhibit_pos_tbl[wp->index_C].x;
             wp->pos_38.y = st1c_exhibit_pos_tbl[wp->index_C].y;
             wp->pos_38.z = st1c_exhibit_pos_tbl[wp->index_C].z;
-            wp->model_10 = D_801044CC;
+            wp->model_10 = st1c_exhibit_model;
             wp->routine_0++;
             // fall through
         case 1:

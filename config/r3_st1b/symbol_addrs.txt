@@ -560,3 +560,5 @@ st1b_level_slot_counts = 0x8010DB08;
 st1b_level_slot_counts_room8 = 0x8010DB0C;
 st1b_room_list_ee8 = 0x8010D928;
 st1b_room_cmds_ee8 = 0x8010D8AC;
+st1b_em39_01_box = 0x8010E7B4;
+st1b_w5a4_06_01_box = 0x8010E8F0;

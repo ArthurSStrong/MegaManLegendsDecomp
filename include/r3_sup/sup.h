@@ -222,7 +222,7 @@ extern SUP_COMBO sup_develop_tbl[];
 
 extern sint16 Sin_tbl[];         // sine table
 extern uint8 Weapon_bar_tbl[][5][4]; // part values: [kind][part][level]
-extern uint8 D_801DC158[][2];    // texture u, v by kind
+extern uint8 sup_weapon_uv_tbl[][2]; // texture u, v by slot
 
 // Camera offsets for sup_cam_set.
 typedef struct
@@ -232,13 +232,13 @@ typedef struct
 
 extern SUP_CAM sup_cam_tbl[];
 extern SVECTOR sup_pl_pos_tbl[];
-extern SVECTOR D_801DBF48[]; // sprite positions; pad holds value_3
-extern uint16 D_801DC0A4[];  // value_60 by Player_work.value_172
-extern uint16 sup_weapon_tbl[];       // weapon of each slot (flag 0x4C0 + id: available)
-extern uint8 sup_weapon_msg_tbl[][2]; // message by slot
-extern uint8 D_801DC1E4[];    // message by kind
-extern uint8 D_801DC1F4[];    // message by kind // player start position and direction
-extern sint8 D_801DC138[];    // sup_pl_pos_set argument by Game_work.value_50
+extern SVECTOR sup_sprite_pos_tbl[];         // sprite positions; pad holds value_3
+extern uint16 sup_weapon_slot_tbl[];          // the slot of the equipped weapon (value_172)
+extern uint16 sup_weapon_tbl[];               // weapon of each slot (flag 0x4C0 + id: available)
+extern uint8 sup_weapon_msg_tbl[][2];         // message by slot
+extern uint8 sup_weapon_stat_1_msg_tbl[];     // message of upgrade row 1, by slot
+extern uint8 sup_weapon_stat_4_msg_tbl[];     // message of upgrade row 4, by slot
+extern sint8 sup_pl_pos_index_tbl[];          // sup_pl_pos_tbl entry by Game_work.value_50
 
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
 void MojiTaskKill(void);

@@ -694,7 +694,7 @@ extern STCOM_SVECTOR st05_w50_1e_cell_pos_tbl[];    // by value_E (st05_w50_1e_c
 extern STCOM_SVECTOR st05_w50_1e_cam_rot_tbl[][4];
 extern uint8 st05_w50_23_model[];
 extern uint8 st05_w50_32_msg_tbl[];
-extern uint8 D_801378BD[];
+extern uint8 st05_w50_32_choice_tbl[];
 // The shop counters' time limits by kind: st05_w50_32_prize_tbl's 0x34-byte records seen from
 // 0xC bytes earlier.
 typedef struct

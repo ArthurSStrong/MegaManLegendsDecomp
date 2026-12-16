@@ -1263,7 +1263,7 @@ void st14_w5a4_17_main(ST14_VILLAGER *wp)
     wp->ext.value_8C = 0;
     for (i = 0; i < 6; i++)
     {
-        if (wp->value_80 >= D_80115DE4[i])
+        if (wp->value_80 >= st14_w5a4_17_speed_step_tbl[i])
         {
             ext->value_8C++;
         }
@@ -1350,11 +1350,11 @@ void st14_w5a4_17_atari_set(ST14_VILLAGER *wp)
     ext = &wp->ext;
     if (wp->ext.value_6C[5] == 0)
     {
-        D_80115E0E = 0x48;
+        st14_w5a4_17_atari_size_5 = 0x48;
     }
     else
     {
-        D_80115E0E = 0xC0;
+        st14_w5a4_17_atari_size_5 = 0xC0;
     }
     for (i = 0; i < 6; i++)
     {

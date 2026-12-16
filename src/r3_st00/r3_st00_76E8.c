@@ -551,11 +551,11 @@ void st00_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
             wp->ctl.flags_0 &= ~4;
             if (wp->rotation.y > 0x800)
             {
-                ((ST00_ROUTE_CTL *)&wp->ctl)->route_40 = D_8011C0C8;
+                ((ST00_ROUTE_CTL *)&wp->ctl)->route_40 = st00_puncher_route_0;
             }
             else
             {
-                ((ST00_ROUTE_CTL *)&wp->ctl)->route_40 = D_8011C0F8;
+                ((ST00_ROUTE_CTL *)&wp->ctl)->route_40 = st00_puncher_route_1;
             }
             // fall through
         case 1:
@@ -699,15 +699,19 @@ void st00_puncher_route_turn(STAGE_STCOM15_WORK_4E0 *wp)
                 if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed,
                              STAGE_PL.rotation.y, 0x800) == 0)
                 {
-                    target.x = D_8011C0F0 + ((sint16)D_8011C0F4 >> 1);
+                    target.x = st00_puncher_route_0_area_3 +
+                               ((sint16)st00_puncher_route_0_area_3_w >> 1);
                     target.y = 0;
-                    target.z = D_8011C0F2 + ((sint16)D_8011C0F6 >> 1);
+                    target.z = st00_puncher_route_0_area_3_z +
+                               ((sint16)st00_puncher_route_0_area_3_d >> 1);
                 }
                 else
                 {
-                    target.x = D_8011C0CC + ((sint16)D_8011C0D0 >> 1);
+                    target.x = st00_puncher_route_0_area_0 +
+                               ((sint16)st00_puncher_route_0_area_0_w >> 1);
                     target.y = 0;
-                    target.z = D_8011C0CE + ((sint16)D_8011C0D2 >> 1);
+                    target.z = st00_puncher_route_0_area_0_z +
+                               ((sint16)st00_puncher_route_0_area_0_d >> 1);
                 }
             }
             else
@@ -715,15 +719,19 @@ void st00_puncher_route_turn(STAGE_STCOM15_WORK_4E0 *wp)
                 if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed,
                              STAGE_PL.rotation.y, 0x800) != 0)
                 {
-                    target.x = D_8011C0F0 + ((sint16)D_8011C0F4 >> 1);
+                    target.x = st00_puncher_route_0_area_3 +
+                               ((sint16)st00_puncher_route_0_area_3_w >> 1);
                     target.y = 0;
-                    target.z = D_8011C0F2 + ((sint16)D_8011C0F6 >> 1);
+                    target.z = st00_puncher_route_0_area_3_z +
+                               ((sint16)st00_puncher_route_0_area_3_d >> 1);
                 }
                 else
                 {
-                    target.x = D_8011C0CC + ((sint16)D_8011C0D0 >> 1);
+                    target.x = st00_puncher_route_0_area_0 +
+                               ((sint16)st00_puncher_route_0_area_0_w >> 1);
                     target.y = 0;
-                    target.z = D_8011C0CE + ((sint16)D_8011C0D2 >> 1);
+                    target.z = st00_puncher_route_0_area_0_z +
+                               ((sint16)st00_puncher_route_0_area_0_d >> 1);
                 }
             }
             wp->turn_66  = Muku(&wp->position, &target, wp->rotation.y, 0x800) / 12;

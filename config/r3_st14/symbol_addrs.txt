@@ -565,3 +565,5 @@ st14_w48_17_spread_accel_tbl = 0x80115A0C;
 st14_w48_17_rise_speed_tbl = 0x80115A24;
 st14_w48_17_rise_accel_tbl = 0x80115A3C;
 st14_w48_17_fade_tbl = 0x80115A54;
+st14_w5a4_17_speed_step_tbl = 0x80115DE4;
+st14_w5a4_17_atari_size_5 = 0x80115E0E;

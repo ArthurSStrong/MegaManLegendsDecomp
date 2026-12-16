@@ -18,18 +18,18 @@ void st03_em00_02_init(ST03_ACTOR *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 0;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_8011CA98               = wp->position_fixed;
+    st03_em00_02_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_8011CA98, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st03_em00_02_origin, wp->rotation.y, 0x100, 0, 0);
     wp->value_6E          = 0x80;
     wp->value_B0          = 0x80;
     wp->value_B2          = 0x80;
-    wp->value_78          = (sint32)D_80117084;
+    wp->value_78          = (sint32)st03_em00_02_box2;
     wp->rotation.x        = 0;
     wp->rotation.z        = 0;
     wp->velocity.words[0] = 0;
     wp->velocity.words[1] = 0;
-    wp->data_10           = D_80117090;
+    wp->data_10           = st03_em00_02_box;
     switch (wp->variant_3)
     {
         case 0:

@@ -498,7 +498,7 @@ void st1b_em39_01_init(ST1B_VIEW *wp)
     wp->value_6E         = 0;
     wp->vec_AC.z         = 0;
     wp->vec_AC.pad       = 0;
-    wp->value_10         = (sint32)D_8010E7B4;
+    wp->value_10         = (sint32)st1b_em39_01_box;
     EM_Char_Set(wp, 3, 0);
     wp->routine_2 = 0;
 }

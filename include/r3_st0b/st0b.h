@@ -554,15 +554,15 @@ extern uint8 st0b_event_26_camera_0[];
 extern STAGE_ROOM2_FUNC st0b_event_26_script_0[];
 extern uint8 st0b_event_26_camera_1[];
 extern STAGE_ROOM2_FUNC st0b_event_26_script_1[];
-extern uint8 D_8011AAF0[];
+extern uint8 st0b_w5a4_0c_01_volley_phase_tbl[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4]; // four points per room, from room 2
 extern uint8 st0b_w5a4_0c_01_box[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_child_ofs;
 extern sint16 D_8011AB56;
 extern sint16 D_8011AB58;
-extern uint16 D_8011ABA4[][4];
-extern uint8 D_8011ABA6[][8];
-extern uint8 D_8011ABC4[];
+extern uint16 st0b_w5a4_0c_01_sink_time_tbl[][4];
+extern uint8 st0b_w5a4_0c_01_sink_parts_tbl[][8];
+extern uint8 st0b_w5a4_0c_01_gun_step_tbl[];
 extern sint16 st0b_w5a4_0c_01_shot_ofs;
 extern sint16 st0b_w5a4_0c_01_shot_ofs_y;
 extern sint16 st0b_w5a4_0c_01_shot_ofs_z;
@@ -572,7 +572,7 @@ extern sint16 st0b_w5a4_0c_01_volley_ofs_y;
 extern sint16 st0b_w5a4_0c_01_volley_ofs_z;
 extern uint8 D_8011ABFC[];
 extern uint8 st0b_smoke_u_tbl[];
-extern sint16 D_8011B424[]; // st0b_sub_dive: the glow level per palette slot
+extern sint16 st0b_sub_dive_tint_y_tbl[]; // st0b_sub_dive: the glow level per palette slot
 extern uint8 st0b_plane_box[];
 extern sint16 st0b_plane_wobble_tbl[];
 extern sint32 st0b_homing_shot_atari_tbl[];
@@ -583,7 +583,7 @@ extern sint16 D_8011B66E[];
 extern uint8 st0b_shl10_scale[];
 extern uint8 st0b_ferry_path1[];
 extern uint8 st0b_ferry_path0[];
-extern uint16 D_8011BB50;
+extern uint16 st0b_ferry_steps_frames;
 extern STCOM_SVECTOR st0b_ferry_switch_pos;
 extern uint8 st0b_sign_box[];
 extern sint32 st0b_sign_msg_tbl[];
@@ -605,7 +605,7 @@ extern uint8 st0b_w48_19_uv_tbl_v[];
 extern uint8 st0b_w48_19_time_tbl[];
 extern uint8 st0b_w48_19_w_tbl[];
 extern sint16 st0b_event_26_dist;
-extern STCOM_FIXED_VECTOR D_80120350;
+extern STCOM_FIXED_VECTOR st0b_em31_origin;
 extern STAGE_OBJ *st0b_shl12_obj; // the slot st0b_shl12_open spawns
 extern STAGE_OBJ *st0b_w5a4_0c_obj;
 extern uint8 D_80164004[];

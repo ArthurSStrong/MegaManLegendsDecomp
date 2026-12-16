@@ -115,7 +115,7 @@ extern uint8 st08_event_55_script[];
 extern uint8 st08_em4a_01_box[];
 extern uint8 st08_shl2f_box[];
 extern uint8 st08_shl26_box_tbl[][0xC];
-extern uint8 D_801143A8[];
+extern uint8 st08_w50_39_model[];
 
 void Sce_slot_open_list(uint8 *);
 void st08_room_list_open_b48(STAGE_ROOM *wp);
@@ -503,14 +503,14 @@ typedef struct
     sint8 value_5; // 5
 } ST08_DROP;
 
-// A set of falling rocks per Game_work +0x150 (D_80114374).
+// A set of falling rocks per Game_work +0x150 (st08_w50_33_drop_set_tbl).
 typedef struct
 {
     ST08_DROP *drops; // 0
     uint8 count_4;    // 4
 } ST08_DROP_SET;
 
-extern ST08_DROP_SET D_80114374[];
+extern ST08_DROP_SET st08_w50_33_drop_set_tbl[];
 
 void st08_w50_33_drops_open(STAGE_OBJ *wp);
 

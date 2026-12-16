@@ -2158,7 +2158,7 @@ void st0b_w5a4_0c_01_init(ST0B_OBJ *wp)
     ctl->hit_90.value_C        = 0;
     ctl->hit_90.size_10 = ctl->hit_90.size_12 = wp->value_B0;
     ctl->count_DC                             = 0;
-    ctl->data_E0                              = D_8011AAF0;
+    ctl->data_E0                              = st0b_w5a4_0c_01_volley_phase_tbl;
     for (i = 0; i < 2; i++)
     {
         ctl->hit_10[i].hit_8   = 0;
@@ -2725,7 +2725,7 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
                     ctl->path_D4 += 1;
                     wp->routine_3 = 0;
                     wp->routine_2++;
-                    ctl->index_4 = D_8011ABA4[0][0];
+                    ctl->index_4 = st0b_w5a4_0c_01_sink_time_tbl[0][0];
                 }
             }
             else if (ctl->index_4 == 2)
@@ -2767,13 +2767,13 @@ void st0b_w5a4_0c_01_action_3(ST0B_OBJ *wp)
                 if (wp->routine_3 != 4 && --ctl->index_4 == 0)
                 {
                     // dx doubles as the index (retail reuses its register)
-                    for (dx = 0; D_8011ABA6[wp->routine_3][dx] != 0xFF; dx++)
+                    for (dx = 0; st0b_w5a4_0c_01_sink_parts_tbl[wp->routine_3][dx] != 0xFF; dx++)
                     {
-                        wp->part_F8[D_8011ABA6[wp->routine_3][dx]].value_3 = 0;
+                        wp->part_F8[st0b_w5a4_0c_01_sink_parts_tbl[wp->routine_3][dx]].value_3 = 0;
                     }
                     if (++wp->routine_3 < 4)
                     {
-                        ctl->index_4 = D_8011ABA4[wp->routine_3][0];
+                        ctl->index_4 = st0b_w5a4_0c_01_sink_time_tbl[wp->routine_3][0];
                     }
                 }
             }
@@ -2815,7 +2815,7 @@ void st0b_w5a4_0c_01_gun_fire(ST0B_OBJ *wp)
     {
         case 0:
             act->state_1++;
-            act->step_6  = (sint8)D_8011ABC4[ctl->rand_2 & 7];
+            act->step_6  = (sint8)st0b_w5a4_0c_01_gun_step_tbl[ctl->rand_2 & 7];
             act->timer_2 = 0;
             act->count_3 = (rand() & 0x1F) + 0x10;
             // fall through

@@ -32,9 +32,9 @@ void st03_em24_01_init(ST03_ACTOR *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 0;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_8011CAB8               = wp->position_fixed;
+    st03_em24_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_8011CAB8, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st03_em24_01_origin, wp->rotation.y, 0x100, 0, 0);
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
@@ -376,9 +376,9 @@ void st03_em25_01_init(ST03_ACTOR *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 0;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_8011CAC8               = wp->position_fixed;
+    st03_em25_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_8011CAC8, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st03_em25_01_origin, wp->rotation.y, 0x100, 0, 0);
     wp->value_6E          = 0x80;
     wp->value_B0          = 0x80;
     wp->value_B2          = 0x80;
@@ -654,9 +654,9 @@ void st03_em26_01_init(ST03_ACTOR *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 0;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_8011CAD8               = wp->position_fixed;
+    st03_em26_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_8011CAD8, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st03_em26_01_origin, wp->rotation.y, 0x100, 0, 0);
     wp->value_6E              = 0x80;
     wp->value_B0              = 0x80;
     wp->value_B2              = 0x80;
@@ -958,7 +958,7 @@ void st03_em39_01_model_init(ST03_VIEW *wp)
     wp->value_6E         = 0;
     wp->vec_AC.z         = 0;
     wp->vec_AC.pad       = 0;
-    wp->value_10         = (sint32)D_8011716C;
+    wp->value_10         = (sint32)st03_em39_01_box;
     EM_Char_Set(wp, 3, 0);
     wp->routine_2 = 0;
 }

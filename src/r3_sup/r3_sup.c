@@ -32,7 +32,7 @@ void sup_open(void)
             *(uint32 *)&SUP_OBJ_1->routine_0 = 0;
             SUP_OBJ_1->value_0               = 0x52003;
             SUP_OBJ_1->value_4               = 0x30000;
-            sup_pl_pos_set(D_801DC138[Game_work.area_50.b.stage]);
+            sup_pl_pos_set(sup_pl_pos_index_tbl[Game_work.area_50.b.stage]);
             Sound_se_stop_all();
             break;
         case 1:
@@ -503,7 +503,7 @@ void sup_weapon_list_open(void)
         sp->value_0 = 7;
         sp->value_1 = 0xE0;
         sp->value_2 = 0x11;
-        sp->value_3 = D_801DBF48[i].pad;
+        sp->value_3 = sup_sprite_pos_tbl[i].pad;
         if (i >= 13 && i < 26)
         {
             if (!Sce_flag_test(sup_weapon_tbl[i - 13] + 0x4C0))
@@ -512,19 +512,19 @@ void sup_weapon_list_open(void)
             }
             else
             {
-                sp->value_3 = D_801DBF48[i].pad;
+                sp->value_3 = sup_sprite_pos_tbl[i].pad;
             }
         }
         else if (i >= 26)
         {
-            sp->value_3 = D_801DBF48[i].pad;
+            sp->value_3 = sup_sprite_pos_tbl[i].pad;
         }
         else
         {
-            sp->value_3 = D_801DBF48[i].pad;
+            sp->value_3 = sup_sprite_pos_tbl[i].pad;
         }
         sp->routine.w = 0;
-        sp->pos       = D_801DBF48[i];
+        sp->pos       = sup_sprite_pos_tbl[i];
         sp->color_40  = 0x808080;
         sp->mtx.w[0]  = 0x200;
         sp->mtx.w[1]  = 0;
@@ -534,7 +534,7 @@ void sup_weapon_list_open(void)
         Model_work_init3(sp, &sp->value_3);
         sp->routine.b[0]++;
     }
-    sup_work.value_60 = D_801DC0A4[Player_work.value_172];
+    sup_work.value_60 = sup_weapon_slot_tbl[Player_work.value_172];
     sup_work.value_0a = 0;
     sup_work.value_92 = 0;
 }
@@ -724,7 +724,7 @@ void sup_weapon_upgrade_stat(void)
                 msg = 0x99;
                 break;
             case 1:
-                msg = D_801DC1E4[sup_work.value_60];
+                msg = sup_weapon_stat_1_msg_tbl[sup_work.value_60];
                 break;
             case 2:
                 msg = 0x9C;
@@ -733,7 +733,7 @@ void sup_weapon_upgrade_stat(void)
                 msg = 0x9D;
                 break;
             case 4:
-                msg = D_801DC1F4[sup_work.value_60];
+                msg = sup_weapon_stat_4_msg_tbl[sup_work.value_60];
                 break;
         }
         Moji_amount_set(price);
@@ -838,10 +838,10 @@ void sup_weapon_list_draw(void)
         p->x1 = p->x3 = sup_work.value_64 + 0x62;
         p->y0 = p->y1 = sup_work.value_66 + 0x51;
         p->y2 = p->y3 = sup_work.value_66 + 0x58;
-        p->u0 = p->u2 = D_801DC158[sup_work.value_60][0];
-        p->u1 = p->u3 = D_801DC158[sup_work.value_60][0] + 0x48;
-        p->v0 = p->v1 = D_801DC158[sup_work.value_60][1];
-        p->v2 = p->v3 = D_801DC158[sup_work.value_60][1] + 7;
+        p->u0 = p->u2 = sup_weapon_uv_tbl[sup_work.value_60][0];
+        p->u1 = p->u3 = sup_weapon_uv_tbl[sup_work.value_60][0] + 0x48;
+        p->v0 = p->v1 = sup_weapon_uv_tbl[sup_work.value_60][1];
+        p->v2 = p->v3 = sup_weapon_uv_tbl[sup_work.value_60][1] + 7;
         p->clut       = 0x3D08;
         p->tpage      = 0xC;
         addPrim(&Disp_env_ptr->ot_78, p);
@@ -1394,7 +1394,7 @@ void sup_move(void)
             Sce_flag_on(0x318);
             Sce_flag_on(0x319);
             Sce_flag_on(0x31A);
-            Sce_flag_off(D_801DC138[Game_work.area_50.b.stage] + 0x318);
+            Sce_flag_off(sup_pl_pos_index_tbl[Game_work.area_50.b.stage] + 0x318);
             MojiTaskExec(0, SUP_SCRIPT, 0x19);
             sup_work.anim_94 = 8;
             sup_work.routine_2++;
@@ -1402,7 +1402,7 @@ void sup_move(void)
         case 1:
             if (Moji_flag >= 0)
             {
-                Sce_flag_on(D_801DC138[Game_work.area_50.b.stage] + 0x318);
+                Sce_flag_on(sup_pl_pos_index_tbl[Game_work.area_50.b.stage] + 0x318);
                 sup_work.value_60 = (uint8)Moji_flag;
                 if (sup_work.value_60 == 8)
                 {
@@ -1487,7 +1487,7 @@ void sup_move_load(void)
             Sound_bgm_change_check();
             Sce_stage_load();
             Sce_room_load();
-            sup_pl_pos_set(D_801DC138[Game_work.area_50.b.stage]);
+            sup_pl_pos_set(sup_pl_pos_index_tbl[Game_work.area_50.b.stage]);
             sup_work.value_08 = -1;
             break;
     }

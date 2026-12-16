@@ -2208,7 +2208,7 @@ void st0d_ferry_main(ST0D_FERRY *wp, ST0D_PATH *path)
         path->step_2C = st0d_ferry_steps;
         if (st0d_ferry_steps[0].flag_0 != 0)
         {
-            path->timer_4 = D_8010DB98;
+            path->timer_4 = st0d_ferry_steps_frames;
         }
         else
         {

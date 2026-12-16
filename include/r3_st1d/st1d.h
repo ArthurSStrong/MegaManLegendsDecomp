@@ -241,8 +241,8 @@ typedef struct
     uint8 reserved2C[0xE0];            // 2C
 } ST1D_SHOT_OBJ;
 
-// The gunner st1d_gunner_base_init spawns: copied into a new 0x3C0 slot (D_80113FC0, by the
-// base's value_C).
+// The gunner st1d_gunner_base_init spawns: copied into a new 0x3C0 slot
+// (st1d_gunner_base_spawn_tbl, by the base's value_C).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -436,7 +436,7 @@ extern STCOM16_FUNC st1d_stcom16_charge_tbl[]; // routine_2 handlers (st1d_stcom
 extern STCOM16_KIND **Em_param_tbl;
 extern STCOM16_FUNC st1d_stcom16_jump_tbl[]; // routine_2 handlers (st1d_stcom16_jump)
 extern STCOM16_FUNC st1d_stcom16_vanish_tbl[]; // routine_2 handlers (st1d_stcom16_vanish)
-extern ST1D_SPAWN_REC D_80113FC0[];
+extern ST1D_SPAWN_REC st1d_gunner_base_spawn_tbl[];
 extern void *st1d_room_layer_tbl[];
 extern void *st1d_room_spawn_tbl[];
 extern void *st1d_room_exit_tbl[];
@@ -477,7 +477,7 @@ extern STAGE_PANEL_OFFSET st1d_stcom19_spawn_offset_tbl[];
 extern STAGE_SLOT_FUNC st1d_w50_35_tbl[];
 extern ST1D_PANEL_ROOM st1d_w50_35_room_tbl[];
 extern ST1D_ENTRY_DEST st1d_w50_35_room_dest_tbl[];
-extern uint8 D_80115294[];
+extern uint8 st1d_w50_35_model[];
 extern sint16 st1d_eve1a_z_tbl[];
 extern sint32 st1d_eve1a_flag_tbl[]; // a scene flag per room
 extern sint32 st1d_eve1a_count_flag_tbl[]; // three scene flags

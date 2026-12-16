@@ -13,7 +13,8 @@ void st04_eve15_init(STAGE_OBJ *wp)
 
 void st04_eve15_main(STAGE_OBJ50 *wp)
 {
-    if (Message_event[0] != 0 && D_800987B5 < 0x10 && (wp->u_C.b.lo = D_80111CE0[D_800987B5]) != 0)
+    if (Message_event[0] != 0 && D_800987B5 < 0x10 &&
+        (wp->u_C.b.lo = st04_eve15_msg_event_tbl[D_800987B5]) != 0)
     {
         wp->routine_0 = 2;
         wp->routine_1 = 0;

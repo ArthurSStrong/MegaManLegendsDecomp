@@ -677,7 +677,7 @@ void st17_event_37_flash(void);
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_3[];
 extern STCOM_SVECTOR st17_event_37_smoke_pos_3[];
 extern STCOM_SVECTOR st17_layer_pos_tbl[];
-extern uint16 D_8011AF58[];
+extern uint16 st17_em27_02_roll_tbl[];
 extern STAGE_EV *st17_eve0a_w5a4;
 void Moji_task_kill(sint32 arg);
 void Gauge_boss_clear(void);

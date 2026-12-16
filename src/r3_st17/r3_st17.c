@@ -1208,7 +1208,7 @@ void st17_em27_02_move(STAGE_OBJ *wp)
             wp->routine_0++;
             // fall through
         case 1:
-            wp->rotation.z = D_8011AF58[wp->u_E.b.byte_E] - 0x222;
+            wp->rotation.z = st17_em27_02_roll_tbl[wp->u_E.b.byte_E] - 0x222;
             wp->u_E.b.byte_E++;
             if (wp->u_E.b.byte_F < 2)
             {

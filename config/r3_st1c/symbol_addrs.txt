@@ -136,3 +136,4 @@ st1c_room_shade_tbl = 0x80103998;
 st1c_room_shade_idx = 0x80103A18;
 st1c_room0_script_list = 0x80103C3C;
 st1c_room1_script_list = 0x80103C5C;
+st1c_exhibit_model = 0x801044CC;

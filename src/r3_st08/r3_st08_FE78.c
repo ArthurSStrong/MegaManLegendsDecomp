@@ -112,7 +112,7 @@ void st08_w50_33_drops_open(STAGE_OBJ *wp)
     sint32 i;
     sint32 angle;
 
-    set   = &D_80114374[ST08_GAME_WORD(0x150)];
+    set   = &st08_w50_33_drop_set_tbl[ST08_GAME_WORD(0x150)];
     drops = set->drops;
     for (i = 0; i < set->count_4; i++, drops++)
     {
@@ -465,7 +465,7 @@ void st08_w50_39_init(STAGE_OBJ50 *wp)
     wp->matrix.words[7] = 0;
     RotMatrixY(wp->value_F << 10, &wp->matrix.m);
     wp->color_40 = 0x808080;
-    wp->model_10 = D_801143A8;
+    wp->model_10 = st08_w50_39_model;
     wp->value_48 = 0;
     wp->value_4C = 0;
     wp->routine_0++;

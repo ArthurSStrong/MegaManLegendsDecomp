@@ -205,7 +205,7 @@ void st04_em09_02_init(ST04_ACTOR *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_8010C98C;
+    wp->data_10          = st04_em09_02_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
 }

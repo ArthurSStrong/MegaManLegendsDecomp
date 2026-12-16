@@ -274,7 +274,7 @@ void st06_em25_02_init(ST06_ACTOR *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_801253C4;
+    wp->data_10          = st06_em25_02_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
 }

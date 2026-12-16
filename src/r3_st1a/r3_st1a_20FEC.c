@@ -272,9 +272,9 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
     }
     else
     {
-        wp->velocity.x          = (wp->velocity.x * D_801330F4[0]) >> 8;
+        wp->velocity.x          = (wp->velocity.x * st1a_shl32_speed_scale[0]) >> 8;
         wp->velocity.y          = 0;
-        wp->velocity.z          = (wp->velocity.z * D_801330F4[0]) >> 8;
+        wp->velocity.z          = (wp->velocity.z * st1a_shl32_speed_scale[0]) >> 8;
         wp->data_78             = st1a_shl32_box;
         wp->accel.x             = 0;
         wp->accel.y             = 0;

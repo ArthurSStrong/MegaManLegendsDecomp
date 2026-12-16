@@ -391,9 +391,9 @@ void st06_em2e_close(STAGE_OBJ *wp);
 
 void st06_event_59_script_step_2(STAGE_OBJ *wp);
 
-// The two objects st06_em_pair_open spawns ([1] is also reached as D_8012BECC).
+// The two objects st06_em_pair_open spawns ([1] is also reached as st06_em_pair_1).
 extern STAGE_OBJ *st06_em_pair[];
-extern sint32 D_8012BECC;
+extern sint32 st06_em_pair_1;
 void st06_em_pair_close(void);
 
 void st06_em2e_state_2(STAGE_OBJ *wp);
@@ -603,7 +603,9 @@ typedef struct
     STCOM_SVECTOR pos_C; // 0C
 } ST06_SPAWN;
 
-extern ST06_SPAWN D_8012271C[];
+// em25 and em14, the pair st06_em_pair_open spawns (handlers 0x0B; after flag 0x2C, the
+// _2c set).
+extern ST06_SPAWN st06_em_pair_spawn[];
 extern STAGE_ROOM2_FUNC st06_event_0b_script_0[];
 extern STAGE_ROOM2_FUNC st06_event_0b_script_1[];
 extern STAGE_ROOM2_FUNC st06_event_0d_script[];
@@ -653,7 +655,7 @@ typedef struct
 
 extern ST06_MODEL_INIT D_80123EF6[];
 extern ST06_SPAWN st06_event_13_slots[];
-extern ST06_SPAWN D_80123F4C[];
+extern ST06_SPAWN st06_em_pair_spawn_2c[];
 extern uint8 st06_event_13_camera_0[];
 extern uint8 st06_event_13_camera_1[];
 extern STAGE_ROOM2_FUNC st06_event_13_script_0[];
@@ -690,7 +692,7 @@ extern uint8 st06_em24_03_box[];
 extern STCOM_SVECTOR st06_em24_03_target_tbl[];
 extern STCOM_SVECTOR st06_em24_03_look_pos;
 extern uint32 st06_em24_03_range_tbl[]; // squared arrival distances by value_D
-extern uint8 D_801253C4[];
+extern uint8 st06_em25_02_box[];
 extern uint8 st06_em25_04_box[];
 extern uint8 st06_em25_0b_box[];
 extern uint8 st06_em26_04_box[];
@@ -755,7 +757,7 @@ extern ST06_LEG st06_shl29_path_tbl[];
 // Where each of st06_smoke_plume_init's particle columns starts.
 extern STCOM_SVECTOR st06_smoke_plume_src_tbl[];
 extern uint16 D_8012B984[];
-extern uint8 D_8012BA00;
+extern uint8 st06_event_1b_cam_moved;
 extern sint16 st06_em05_05_talk_angle;
 extern sint32 D_8012BA24;
 extern sint32 D_8012BA28;

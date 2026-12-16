@@ -491,3 +491,4 @@ st0d_room0_list_6 = 0x8010C798;
 st0d_room0_cmds_6 = 0x8010C568;
 st0d_room1_list_6 = 0x8010C7A0;
 st0d_room1_cmds_6 = 0x8010C6D0;
+st0d_ferry_steps_frames = 0x8010DB98;

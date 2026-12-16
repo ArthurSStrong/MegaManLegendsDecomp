@@ -1856,7 +1856,7 @@ void st00_w50_08_init(ST00_POOL *wp)
         i = 1;
         Model_work_init(wp, (uint8 *)&i);
         wp->color_40 = 0x02808080;
-        wp->data_10  = D_8011CD20;
+        wp->data_10  = st00_w50_08_box_1;
     }
     else
     {
@@ -1869,7 +1869,7 @@ void st00_w50_08_init(ST00_POOL *wp)
         wp->routine_1 = 0;
         Model_work_init(wp, (uint8 *)&i);
         wp->color_40 = 0x808080;
-        wp->data_10  = D_8011CD14;
+        wp->data_10  = st00_w50_08_box;
     }
     wp->matrix_18.words[0] = 0x1000;
     wp->matrix_18.words[1] = 0;

@@ -178,7 +178,7 @@ sint32 st04_room0_first_script(void);
 
 extern uint8 st04_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 st04_exit_lock_ids[];
-extern uint8 D_8010C98C[];
+extern uint8 st04_em09_02_box[];
 extern uint8 st04_talker_box[];
 extern uint8 st04_em0d_02_box[];
 extern uint8 st04_em13_02_box[];
@@ -187,7 +187,7 @@ extern uint8 st04_em13_02_move_weight_tbl[][3];
 extern uint8 st04_eve16_slot[];    // scene command (Sce_slot_open)
 
 extern uint8 D_800987B5; // Message_event[5]
-extern sint8 D_80111CE0[];
+extern sint8 st04_eve15_msg_event_tbl[];
 void Close_WORK_50(void *wp);
 
 sint32 st04_em13_02_talk_check(ST04_ACTOR *wp);

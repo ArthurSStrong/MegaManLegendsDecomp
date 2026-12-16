@@ -306,7 +306,7 @@ void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
         path->step_2C = st0b_ferry_steps;
         if (st0b_ferry_steps[0].flag_0 != 0)
         {
-            path->timer_4 = D_8011BB50;
+            path->timer_4 = st0b_ferry_steps_frames;
         }
         else
         {

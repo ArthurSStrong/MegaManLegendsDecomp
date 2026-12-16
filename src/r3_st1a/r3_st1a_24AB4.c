@@ -15,7 +15,7 @@ void st1a_w50_26_init(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVECTOR *rot)
     rot->x        = 0;
     rot->y        = 0x1000;
     rot->z        = 0;
-    rot->pad      = D_80133264[wp->variant_3];
+    rot->pad      = st1a_w50_26_rot_z_tbl[wp->variant_3];
     wp->routine_1 = 0;
     wp->routine_0++;
 }

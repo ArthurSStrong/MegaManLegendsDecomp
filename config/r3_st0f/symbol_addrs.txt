@@ -247,3 +247,4 @@ st0f_room_list_93c = 0x80105898;
 st0f_room_cmds_93c = 0x801052F8;
 st0f_room3_list_6 = 0x80105880;
 st0f_room3_cmds_6 = 0x80105618;
+st0f_em26_02_box = 0x80106138;

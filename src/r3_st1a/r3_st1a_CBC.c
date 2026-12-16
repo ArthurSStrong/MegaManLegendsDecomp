@@ -890,7 +890,7 @@ void st1a_event_43_flicker(void *wp, sint32 arg)
     DR_MODE *mode;
     uint32 v;
 
-    v = D_8012F710[arg][rand() & 7];
+    v = st1a_event_43_flicker_tbl[arg][rand() & 7];
     if (v != 0)
     {
         tile = (ST1A_TILE *)*STAGE_PACKET_PTR;
@@ -3272,7 +3272,7 @@ void st1a_event_46_script_step_34(STAGE_ROOM *wp)
     }
     pl->pos_438.z -= 0x10;
     pl->fixed_428.z         = pl->pos_438.z << 16;
-    obj->position.y         = D_801315A0[(wp->frame_10 - 2) & 0xF] - 0xC1;
+    obj->position.y         = st1a_event_46_bob_tbl[(wp->frame_10 - 2) & 0xF] - 0xC1;
     obj->position_fixed.v.y = obj->position.y << 16;
     obj->position.z -= 0x10;
     obj->position_fixed.v.z = obj->position.z << 16;

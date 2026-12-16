@@ -103,7 +103,7 @@ void st1d_gunner_base_init(ST1D_VIEW *wp)
         ext->u_4C.p = obj;
         if (obj != NULL)
         {
-            rec                                         = &D_80113FC0[wp->value_C];
+            rec                                         = &st1d_gunner_base_spawn_tbl[wp->value_C];
             ((STAGE_OBJ *)ext->u_4C.p)->flags_0         = rec->flags_0;
             ((STAGE_OBJ *)ext->u_4C.p)->kind_2          = rec->kind_2;
             ((STAGE_OBJ *)ext->u_4C.p)->variant_3       = rec->variant_3;

@@ -101,7 +101,7 @@ void Sce_light_add(sint32 arg);
 extern STCOM_SVECTOR
     st1c_exhibit_pos_tbl[];            // position and y rotation by value_C (st1c_exhibit_move)
 extern uint8 st1c_exhibit_model_tbl[]; // variant by value_C
-extern uint8 D_801044CC[];
+extern uint8 st1c_exhibit_model[];
 void st1c_exhibit_move(ST1C_OBJ50 *wp);
 
 #endif // ST1C_H

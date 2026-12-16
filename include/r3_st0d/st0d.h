@@ -655,7 +655,7 @@ extern ST0D_PATH_STEP st0d_ferry_steps[];
 extern ST0D_PATH_STEP st0d_ferry_path1[];
 extern ST0D_PATH_STEP st0d_ferry_path0[];
 extern STCOM_SVECTOR st0d_ferry_switch_pos;
-extern uint16 D_8010DB98;
+extern uint16 st0d_ferry_steps_frames;
 extern ST0D_BOB_FUNC st0d_scene_boat_tbl[];
 extern ST0D_FERRY_FUNC st0d_ferry_tbl[];
 extern ST0D_BOB_FUNC st0d_sign_tbl[];

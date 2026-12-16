@@ -525,8 +525,8 @@ struct ST09_VIEW_B
     uint8 reserved43D[0x167]; // 43D
 };
 
-// The gunner st09_gunner_base_init spawns: copied into a new 0x3C0 slot (D_8011C9A0, by the
-// base's value_C).
+// The gunner st09_gunner_base_init spawns: copied into a new 0x3C0 slot
+// (st09_gunner_base_spawn_tbl, by the base's value_C).
 typedef struct
 {
     uint8 flags_0;          // 00
@@ -558,7 +558,7 @@ extern ST09_STCOM13_FUNC st09_em13_01_tbl[]; // routine_0 handlers (st09_em13_01
 extern uint32 st09_obj_bits;              // the objects still to be ended, one bit per slot
 extern ST09_STCOM36_OBJ *st09_objs[]; // the spawned objects, by slot
 extern sint32 st09_room_automap_tbl[];
-extern ST09_SPAWN_REC D_8011C9A0[];
+extern ST09_SPAWN_REC st09_gunner_base_spawn_tbl[];
 extern void *st09_room_spawn_tbl[];
 extern uint8 D_8011D4B2;
 extern uint8 D_8011D542;
@@ -599,19 +599,19 @@ extern uint8 st09_pouncer_move_rate_tbl[4];
 extern STAGE_STCOM15_FUNC_4E0 st09_puncher_tbl[];
 extern STAGE_STCOM15_FUNC_4E0 st09_puncher_action_tbl[];
 extern uint8 st09_puncher_box[];
-extern ST09_AREA D_8011E1B4;
-extern ST09_AREA D_8011E1C0;
-extern ST09_ROUTE D_8011E1C8[];
-extern uint16 D_8011E1CC;
-extern uint16 D_8011E1CE;
-extern uint16 D_8011E1D0;
-extern uint16 D_8011E1D2;
-extern uint16 D_8011E1F0;
-extern uint16 D_8011E1F2;
-extern uint16 D_8011E1F4;
-extern uint16 D_8011E1F6;
-extern ST09_ROUTE D_8011E1F8[];
-extern ST09_AREA D_8011E22C;
+extern ST09_AREA st09_puncher_route_area;
+extern ST09_AREA st09_puncher_walk_area;
+extern ST09_ROUTE st09_puncher_route_0[];
+extern uint16 st09_puncher_route_0_area_0;
+extern uint16 st09_puncher_route_0_area_0_z;
+extern uint16 st09_puncher_route_0_area_0_w;
+extern uint16 st09_puncher_route_0_area_0_d;
+extern uint16 st09_puncher_route_0_area_3;
+extern uint16 st09_puncher_route_0_area_3_z;
+extern uint16 st09_puncher_route_0_area_3_w;
+extern uint16 st09_puncher_route_0_area_3_d;
+extern ST09_ROUTE st09_puncher_route_1[];
+extern ST09_AREA st09_puncher_room_area;
 extern uint8 D_8011E238[];
 extern sint16 D_8011E23A;
 extern sint16 D_8011E23C;
@@ -1049,18 +1049,19 @@ void Gauge_close(void *wp);
 
 void Swing_Camera2(sint32 a0, sint32 a1, sint32 a2, STCOM_SVECTOR *pos);
 
-// The patrol data at D_8011E1C8 (st09_puncher_lurk): two routes, then the areas that start them.
+// The patrol data at st09_puncher_route_0 (st09_puncher_lurk): two routes, then the areas
+// that start them.
 typedef struct
 {
-    ST09_ROUTE route_0[4];  // 00: D_8011E1C8
-    ST09_ROUTE route_30[4]; // 30: D_8011E1F8
+    ST09_ROUTE route_0[4];  // 00: st09_puncher_route_0
+    ST09_ROUTE route_30[4]; // 30: st09_puncher_route_1
     uint8 reserved60[0x10]; // 60
     sint16 area_70[4];      // 70: D_8011E238 (x, z, w, d)
     uint8 reserved78[4];    // 78
     sint16 area_7C[4];      // 7C: D_8011E244
 } ST09_PATROL;
 
-#define ST09_PATROL_DATA (*(ST09_PATROL *)D_8011E1C8)
+#define ST09_PATROL_DATA (*(ST09_PATROL *)st09_puncher_route_0)
 
 // ROCK_NEO's sprite list (Billboard_alloc fills it the same way).
 extern uint32 Billboard_count;

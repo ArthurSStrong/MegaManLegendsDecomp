@@ -157,7 +157,7 @@ void st1d_w50_35_init(STAGE_OBJ50 *wp)
     sint32 flag;
     flag          = 0;
     wp->routine_0 = 7;
-    wp->model_10  = D_80115294;
+    wp->model_10  = st1d_w50_35_model;
     wp->flags_0 |= 2;
     if (wp->variant_3 == 0)
     {

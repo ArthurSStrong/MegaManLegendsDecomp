@@ -73,7 +73,7 @@ void st03_em00_02_action_3(ST03_ACTOR *wp)
             }
             break;
         case 5:
-            turn           = Muku(&wp->position, &D_8011709C, wp->rotation.y, 0x40);
+            turn           = Muku(&wp->position, &st03_em00_02_look_pos, wp->rotation.y, 0x40);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if ((sint16)turn == 0)
             {
@@ -108,14 +108,14 @@ void st03_em00_02_action_4(ST03_ACTOR *wp)
             }
             break;
         case 2:
-            target = &D_801170A4;
+            target = &st03_em00_02_goal;
             wp->rotation.y =
                 (wp->rotation.y + Muku(&wp->position, target, wp->rotation.y, 0x50)) &
                 0xFFF;
             Obj_pos_set(wp, 0x140, 0, 0);
             Scr_collision_check(wp);
             dx = wp->position.x - target->x;
-            dz = wp->position.z - D_801170A8;
+            dz = wp->position.z - st03_em00_02_goal_z;
             if (dx * dx + dz * dz < 0x800)
             {
                 Sce_flag_on(0x607);
@@ -364,7 +364,7 @@ void st03_em00_06_init(ST03_ACTOR *wp)
     wp->value_6E         = 0;
     wp->value_B0         = 0;
     wp->value_B2         = 0;
-    wp->data_10          = D_801170AC;
+    wp->data_10          = st03_em00_06_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
     wp->routine_2 = 0;
