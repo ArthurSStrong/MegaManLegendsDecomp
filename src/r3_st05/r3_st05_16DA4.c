@@ -3647,9 +3647,11 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
         EM_Char_Move(wp);
     }
     Model_uv_copy(wp->model_88, 0x10000F,
-                  Uv_cell_offset(D_80131B00[st05_w5a4_09_05_face * 2], 0x33, 0x37, 5));
+                  Uv_cell_offset(st05_w5a4_09_05_face_cell_tbl[st05_w5a4_09_05_face * 2], 0x33,
+                                 0x37, 5));
     Model_uv_copy(wp->model_88, 0x120011,
-                  Uv_cell_offset(D_80131B01[st05_w5a4_09_05_face * 2], 0x33, 0x37, 5));
+                  Uv_cell_offset(st05_w5a4_09_05_face_cell_tbl_1[st05_w5a4_09_05_face * 2], 0x33,
+                                 0x37, 5));
     if (pl->target_184 == wp)
     {
         wp->routine_1    = 1;

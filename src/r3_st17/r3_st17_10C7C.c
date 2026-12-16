@@ -978,7 +978,7 @@ void st17_boss_part_fx_0(STAGE_FX *wp)
         wp->mode_14  = 0x3D48000E;
         wp->color_18 = 0x2E808080;
         wp->u_22     = st17_boss_part_fx_0_uv_tbl[0];
-        wp->v_23     = D_8011C265[0];
+        wp->v_23     = st17_boss_part_fx_0_uv_tbl_v[0];
         wp->w_24     = 0x60;
         wp->value_C  = 0;
         wp->timer_D  = 0;
@@ -988,7 +988,7 @@ void st17_boss_part_fx_0(STAGE_FX *wp)
     {
         wp->timer_D = (wp->value_C >> 1) % 6;
         wp->u_22    = st17_boss_part_fx_0_uv_tbl[wp->timer_D * 2];
-        wp->v_23    = D_8011C265[wp->timer_D * 2];
+        wp->v_23    = st17_boss_part_fx_0_uv_tbl_v[wp->timer_D * 2];
         wp->y_1E -= 6 + (rand() & 7);
         wp->z_20 += 12 + (rand() & 7);
         wp->value_C++;
@@ -1225,7 +1225,7 @@ void st17_burst_flash_init(STAGE_FX *wp)
     wp->mode_14  = 0x3D080029;
     wp->frame_E  = 2;
     wp->u_22     = st17_burst_flash_uv_tbl[wp->type_F * 2];
-    wp->v_23     = D_8011C271[wp->type_F * 2];
+    wp->v_23     = st17_burst_flash_uv_tbl_v[wp->type_F * 2];
     wp->w_24     = 0x30;
     owner        = Obj_id_work(wp->value_C);
     m            = owner->matrix_1E8[wp->timer_D];
@@ -1269,7 +1269,7 @@ void st17_burst_flash_anim(STAGE_FX *wp)
         wp->frame_E = 2;
         wp->type_F++;
         wp->u_22 = st17_burst_flash_uv_tbl[wp->type_F * 2];
-        wp->v_23 = D_8011C271[wp->type_F * 2];
+        wp->v_23 = st17_burst_flash_uv_tbl_v[wp->type_F * 2];
         if (wp->type_F == 2)
         {
             wp->color_18 = 0x2E808080;

@@ -736,8 +736,8 @@ extern uint16 D_801315A0[];
 extern sint32 st1a_em30_kind_tbl[];
 extern uint16 st1a_em30_anim_tbl[];
 extern uint8 st1a_em49_kind_tbl[];
-extern uint8 D_80131EFD[];
-extern uint8 D_80131EFE[];
+extern uint8 st1a_em49_kind_tbl_variant[];
+extern uint8 st1a_em49_kind_tbl_shadow[];
 // A spark of a stunned object (st1a_shooter_die_tbl): the joint and the look.
 typedef struct
 {
@@ -758,10 +758,10 @@ extern uint8 st1a_w5a4_13_02_select_weight1_tbl[];
 extern uint8 st1a_w5a4_13_02_select_weight2_tbl[];
 extern uint8 st1a_w5a4_13_02_select_weight_work[];
 extern uint8 st1a_w5a4_13_02_select_action_tbl[];
-extern uint8 D_80132F10[];
-extern uint8 D_80132F20[];
-extern uint8 D_80132F3C[];
-extern uint8 D_80132F58[];
+extern uint8 st1a_w5a4_16_00_action_2_dy_tbl[];
+extern uint8 st1a_w5a4_16_00_action_3_dy_tbl[];
+extern uint8 st1a_w5a4_16_00_action_4_dy_tbl[];
+extern uint8 st1a_w5a4_16_00_action_6_dy_tbl[];
 extern uint8 st1a_shl30_box[];
 extern uint8 st1a_shl32_box[];
 extern uint16 st1a_shl32_speed_tbl[];
@@ -770,11 +770,11 @@ extern uint16 st1a_shl32_accel_tbl[];
 extern sint16 st1a_shl32_max_speed_tbl[];
 extern uint8 D_80133108[];
 extern uint8 st1a_shl33_box[];
-extern uint16 D_80133128;
-extern sint16 D_8013312C;
-// An array view of D_8013312C: its load stays after struct stores (st1a_shl33_charge).
-extern sint16 D_8013312C_A[] __asm__("D_8013312C");
-extern sint16 D_80133130;
+extern uint16 st1a_shl33_speed;
+extern sint16 st1a_shl33_accel;
+// An array view of st1a_shl33_accel: its load stays after struct stores (st1a_shl33_charge).
+extern sint16 D_8013312C_A[] __asm__("st1a_shl33_accel");
+extern sint16 st1a_shl33_max_speed;
 extern sint16 st1a_shl33_burst_angle_tbl[];
 extern uint8 st1a_shl34_box[];
 extern STCOM_FIXED_VECTOR st1a_shl35_scale;

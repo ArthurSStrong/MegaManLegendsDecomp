@@ -1175,3 +1175,5 @@ st05_event_05_mouth_script = 0x8012E468;
 st05_pl_face_prev_2 = 0x80137E02;
 st05_pl_face_index_4 = 0x80137E04;
 st05_pl_face_eyes_C = 0x80137E0C;
+st05_w5a4_09_05_face_cell_tbl = 0x80131B00;
+st05_w5a4_09_05_face_cell_tbl_1 = 0x80131B01;

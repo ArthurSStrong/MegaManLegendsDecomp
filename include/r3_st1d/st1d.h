@@ -475,16 +475,17 @@ extern STAGE_SLOT_FUNC st1d_stcom16_state_tbl[];
 extern STAGE_PANEL_ROOM st1d_stcom19_spawn_tbl[];
 extern STAGE_PANEL_OFFSET st1d_stcom19_spawn_offset_tbl[];
 extern STAGE_SLOT_FUNC st1d_w50_35_tbl[];
-extern ST1D_PANEL_ROOM D_80115220[];
+extern ST1D_PANEL_ROOM st1d_w50_35_room_tbl[];
 extern ST1D_ENTRY_DEST st1d_w50_35_room_dest_tbl[];
 extern uint8 D_80115294[];
 extern sint16 st1d_eve1a_z_tbl[];
 extern sint32 st1d_eve1a_flag_tbl[]; // a scene flag per room
-extern sint32 D_801155AC[]; // three scene flags
-extern sint32 D_801155B8[];
+extern sint32 st1d_eve1a_count_flag_tbl[]; // three scene flags
+extern sint32 st1d_eve1a_fade_flag_tbl[];
 extern STCOM_SVECTOR st1d_gunner_base_save_pos[1];
 extern STCOM_FIXED_VECTOR st1d_gunner_base_save_fixed[1];
-extern uint32 D_8011A758; // the attribute of the cell st1d_w50_35_panels_open spawns panels on
+// The attribute of the cell st1d_w50_35_panels_open spawns panels on.
+extern uint32 st1d_w50_35_cell_attr;
 extern uint16 D_8015C000[];
 extern uint16 D_8015C002[];
 extern uint16 D_8015C004[];

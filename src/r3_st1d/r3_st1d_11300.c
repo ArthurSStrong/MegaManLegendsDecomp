@@ -363,11 +363,12 @@ void st1d_w50_35_panels_open(void)
     found = 0;
     done0 = 0;
     done1 = 0;
-    for (i = 0; D_80115220[i].stage != 0xFF; i++)
+    for (i = 0; st1d_w50_35_room_tbl[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == D_80115220[i].stage && Game_work.value_51 == D_80115220[i].room)
+        if (Game_work.value_50 == st1d_w50_35_room_tbl[i].stage &&
+            Game_work.value_51 == st1d_w50_35_room_tbl[i].room)
         {
-            list  = D_80115220[i].list;
+            list  = st1d_w50_35_room_tbl[i].list;
             found = 1;
             break;
         }
@@ -388,17 +389,18 @@ void st1d_w50_35_panels_open(void)
             cell = *(STAGE_MAP_CELLS + (x - x0) + (z - z0) * STAGE_MAP_W);
             if (cell > 0)
             {
-                D_8011A758 = *STAGE_CELL_TBL[cell].info;
-                if (done0 == 0 && (list[0].key_0 == D_8011A758 || list[0].type_4 == D_8011A758))
+                st1d_w50_35_cell_attr = *STAGE_CELL_TBL[cell].info;
+                if (done0 == 0 && (list[0].key_0 == st1d_w50_35_cell_attr ||
+                                   list[0].type_4 == st1d_w50_35_cell_attr))
                 {
                     k     = 0;
-                    match = list[0].key_0 == D_8011A758;
+                    match = list[0].key_0 == st1d_w50_35_cell_attr;
                     for (; k < 4; k += 2)
                     {
                         rec = &list[k];
                         if (match)
                         {
-                            D_8011A758                = rec->key_0;
+                            st1d_w50_35_cell_attr     = rec->key_0;
                             STAGE_CELL_TBL[cell].info = (uint32 *)Stage_hed_model_get(rec->type_4);
                         }
                         wp = Open_WORK_50();
@@ -436,18 +438,19 @@ void st1d_w50_35_panels_open(void)
                 if (done1 == 0)
                 {
                     j = 1;
-                    if (list[1].key_0 == D_8011A758 || list[1].type_4 == D_8011A758)
+                    if (list[1].key_0 == st1d_w50_35_cell_attr ||
+                        list[1].type_4 == st1d_w50_35_cell_attr)
                     {
                         do
                         {
-                            match = list[1].key_0 == D_8011A758;
+                            match = list[1].key_0 == st1d_w50_35_cell_attr;
                         } while (0);
                         for (j = 1; j < 4; j += 2)
                         {
                             rec = &list[j];
                             if (match)
                             {
-                                D_8011A758 = rec->key_0;
+                                st1d_w50_35_cell_attr = rec->key_0;
                                 STAGE_CELL_TBL[cell].info =
                                     (uint32 *)Stage_hed_model_get(rec->type_4);
                             }

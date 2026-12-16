@@ -688,7 +688,7 @@ extern uint8 st06_em24_03_box2[];
 extern uint8 st06_em24_03_box[];
 // Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
 extern STCOM_SVECTOR st06_em24_03_target_tbl[];
-extern STCOM_SVECTOR D_801253AC;
+extern STCOM_SVECTOR st06_em24_03_look_pos;
 extern uint32 st06_em24_03_range_tbl[]; // squared arrival distances by value_D
 extern uint8 D_801253C4[];
 extern uint8 st06_em25_04_box[];
@@ -705,7 +705,7 @@ typedef struct
     uint8 reserved3; // 3
 } ST06_ANIM;
 
-extern ST06_ANIM D_801254A4[];
+extern ST06_ANIM st06_em2d_anim_tbl[];
 // When st06_em2d_cue_update's object starts and stops blinking: a scene (0xFF ends the list)
 // and its frame.
 typedef struct
@@ -719,11 +719,11 @@ extern ST06_CUE st06_em2d_cue_tbl[];
 extern uint8 st06_w5a4_0d_01_box[];
 // the point the crab family heads for (st06_w5a4_0d_01_action_6)
 extern STCOM_SVECTOR st06_w5a4_0d_01_target_pos;
-extern sint16 D_801258C0;
-extern sint16 D_801258C2;
-extern sint16 D_801258C4;
-extern sint16 D_801258C6;
-extern uint16 D_801258C8[];
+extern sint16 st06_w5a4_0d_01_area;
+extern sint16 st06_w5a4_0d_01_area_z;
+extern sint16 st06_w5a4_0d_01_area_w;
+extern sint16 st06_w5a4_0d_01_area_d;
+extern uint16 st06_w5a4_0d_01_pitch_tbl[];
 extern uint8 st06_w5a4_0d_01_homing_fire_joint_tbl[];
 // Where each of the seven crabs starts (st06_crab_mgr_reset): a word for +0xC and the position,
 // with the angle in pad.

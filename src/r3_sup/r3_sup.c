@@ -4,29 +4,29 @@
 void sup_init(void)
 {
     Mem_clear((void *)0x801EF000, (void *)0x801EFFFC);
-    Mem_clear(&D_801DC208, &D_801DC208.value_a0);
+    Mem_clear(&sup_work, &sup_work.value_a0);
 }
 
 sint16 sup_run(void)
 {
-    sup_tbl[D_801DC208.routine_0]();
-    return D_801DC208.value_08;
+    sup_tbl[sup_work.routine_0]();
+    return sup_work.value_08;
 }
 
 void sup_open(void)
 {
-    switch (D_801DC208.routine_1)
+    switch (sup_work.routine_1)
     {
         case 0:
         default:
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             SUP_OBJ_0->value_0               = 0x112003;
-            D_801DC208.value_1c              = 0x180;
-            D_801DC208.value_24              = 0x80;
-            D_801DC208.vec_0c.vx             = 0x40;
-            D_801DC208.vec_0c.vy             = -0x96;
-            D_801DC208.value_20              = 0;
-            D_801DC208.vec_0c.vz             = 0;
+            sup_work.value_1c                = 0x180;
+            sup_work.value_24                = 0x80;
+            sup_work.vec_0c.vx               = 0x40;
+            sup_work.vec_0c.vy               = -0x96;
+            sup_work.value_20                = 0;
+            sup_work.vec_0c.vz               = 0;
             *(uint32 *)&SUP_OBJ_0->routine_0 = 0;
             SUP_OBJ_0->value_4               = 0x30000;
             *(uint32 *)&SUP_OBJ_1->routine_0 = 0;
@@ -38,8 +38,8 @@ void sup_open(void)
         case 1:
             if (Sound_fade_flags == 0)
             {
-                D_801DC208.routine_1 = 0;
-                D_801DC208.routine_0++;
+                sup_work.routine_1 = 0;
+                sup_work.routine_0++;
                 Sound_call(0x2B, 1, 0);
             }
             break;
@@ -48,41 +48,41 @@ void sup_open(void)
 
 void sup_menu(void)
 {
-    if (D_801DC208.routine_1 == 0)
+    if (sup_work.routine_1 == 0)
     {
         if (Sce_flag_test(0x24))
         {
-            *(uint32 *)&D_801DC208.routine_0 = 5;
+            *(uint32 *)&sup_work.routine_0 = 5;
             Sce_flag_off(0x24);
             sup_draw();
             return;
         }
-        D_801DC208.routine_1++;
+        sup_work.routine_1++;
         MojiTaskExec(0, SUP_SCRIPT, 1);
     }
     if (Moji_flag >= 0)
     {
-        *(uint32 *)&D_801DC208.routine_0 = sup_menu_tbl[Moji_flag & 0xFF];
+        *(uint32 *)&sup_work.routine_0 = sup_menu_tbl[Moji_flag & 0xFF];
     }
     sup_draw();
 }
 
 void sup_leave(void)
 {
-    switch (D_801DC208.routine_1)
+    switch (sup_work.routine_1)
     {
         case 0:
             MojiTaskExec(0, SUP_SCRIPT, 0x1C);
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_1++;
+                sup_work.routine_1++;
             }
             break;
         case 2:
-            D_801DC208.value_08 = 1;
+            sup_work.value_08 = 1;
             break;
     }
     sup_draw();
@@ -94,7 +94,7 @@ void sup_message_wait(void)
 {
     if (Moji_flag >= 0)
     {
-        D_801DC208.value_08 = (sint8)D_801DC208.value_a0;
+        sup_work.value_08 = (sint8)sup_work.value_a0;
     }
     sup_draw();
 }
@@ -116,8 +116,8 @@ void sup_draw(void)
 
 void sup_map_draw(void)
 {
-    Map_draw_near_cam(&D_801DC208.vec_0c, D_801DC208.value_1c, D_801DC208.value_20,
-                      D_801DC208.value_24);
+    Map_draw_near_cam(&sup_work.vec_0c, sup_work.value_1c, sup_work.value_20,
+                      sup_work.value_24);
 }
 
 void sup_objs_draw(void)
@@ -179,15 +179,15 @@ void sup_obj1_init(SUP_OBJ *op)
     op->value_15c = 0x42100200;
     EM_Char_Set(op, 0, 0);
     op->routine_0++;
-    D_801DC208.anim_94 = 0;
+    sup_work.anim_94 = 0;
 }
 
 void sup_obj1_main(SUP_OBJ *op)
 {
-    if (D_801DC208.anim_94)
+    if (sup_work.anim_94)
     {
-        EM_Char_Set(op, D_801DC208.anim_94, 0);
-        D_801DC208.anim_94 = 0;
+        EM_Char_Set(op, sup_work.anim_94, 0);
+        sup_work.anim_94 = 0;
     }
     else
     {
@@ -201,31 +201,31 @@ void sup_obj_nop_81c(SUP_OBJ *op)
 
 void sup_talk(void)
 {
-    switch (D_801DC208.routine_1)
+    switch (sup_work.routine_1)
     {
         case 0:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_1->pos.vx;
-            D_801DC208.value_48 = SUP_OBJ_1->pos.vy - 0x76;
-            D_801DC208.value_4c = SUP_OBJ_1->pos.vz;
-            D_801DC208.value_54 = 0x100;
-            D_801DC208.value_58 = D_801DC208.value_20;
-            D_801DC208.value_5c = D_801DC208.value_24;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_1++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_1->pos.vx;
+            sup_work.value_48 = SUP_OBJ_1->pos.vy - 0x76;
+            sup_work.value_4c = SUP_OBJ_1->pos.vz;
+            sup_work.value_54 = 0x100;
+            sup_work.value_58 = sup_work.value_20;
+            sup_work.value_5c = sup_work.value_24;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_1++;
             break;
         case 2:
             MojiTaskExec(0, SUP_SCRIPT, 5);
-            D_801DC208.anim_94 = 8;
-            D_801DC208.routine_1++;
+            sup_work.anim_94 = 8;
+            sup_work.routine_1++;
             break;
         case 3:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_1 = Moji_flag + 4;
+                sup_work.routine_1 = Moji_flag + 4;
             }
             break;
         case 4:
@@ -240,7 +240,7 @@ void sup_talk(void)
         case 7:
             if (Game_work.area_50.h == 0xB13)
             {
-                D_801DC208.routine_1 += 2;
+                sup_work.routine_1 += 2;
             }
             else
             {
@@ -249,35 +249,35 @@ void sup_talk(void)
             break;
         case 8:
         default:
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             break;
         case 9:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = 0x40;
-            D_801DC208.value_48 = -0x96;
-            D_801DC208.value_4c = 0;
-            D_801DC208.value_54 = 0x180;
-            D_801DC208.value_58 = 0;
-            D_801DC208.value_5c = 0x80;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_1++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = 0x40;
+            sup_work.value_48 = -0x96;
+            sup_work.value_4c = 0;
+            sup_work.value_54 = 0x180;
+            sup_work.value_58 = 0;
+            sup_work.value_5c = 0x80;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_1++;
             break;
         case 1:
         case 10:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_1++;
+                sup_work.routine_1++;
             }
             sup_cam_move();
             break;
         case 11:
-            *(uint32 *)&D_801DC208.routine_0 = 1;
+            *(uint32 *)&sup_work.routine_0 = 1;
             break;
     }
-    if (D_801DC208.value_08 >= 0)
+    if (sup_work.value_08 >= 0)
     {
         sup_draw();
     }
@@ -285,79 +285,79 @@ void sup_talk(void)
 
 void sup_cam_move(void)
 {
-    D_801DC208.vec_0c.vx = (D_801DC208.vec_28.vx * D_801DC208.value_0a +
-                            D_801DC208.value_44 * (16 - D_801DC208.value_0a)) >>
+    sup_work.vec_0c.vx = (sup_work.vec_28.vx * sup_work.value_0a +
+                            sup_work.value_44 * (16 - sup_work.value_0a)) >>
                            4;
-    D_801DC208.vec_0c.vy = (D_801DC208.vec_28.vy * D_801DC208.value_0a +
-                            D_801DC208.value_48 * (16 - D_801DC208.value_0a)) >>
+    sup_work.vec_0c.vy = (sup_work.vec_28.vy * sup_work.value_0a +
+                            sup_work.value_48 * (16 - sup_work.value_0a)) >>
                            4;
-    D_801DC208.vec_0c.vz = (D_801DC208.vec_28.vz * D_801DC208.value_0a +
-                            D_801DC208.value_4c * (16 - D_801DC208.value_0a)) >>
+    sup_work.vec_0c.vz = (sup_work.vec_28.vz * sup_work.value_0a +
+                            sup_work.value_4c * (16 - sup_work.value_0a)) >>
                            4;
-    D_801DC208.value_1c  = (D_801DC208.value_38 * D_801DC208.value_0a +
-                            D_801DC208.value_54 * (16 - D_801DC208.value_0a)) >>
+    sup_work.value_1c  = (sup_work.value_38 * sup_work.value_0a +
+                            sup_work.value_54 * (16 - sup_work.value_0a)) >>
                            4;
-    D_801DC208.value_20  = (D_801DC208.value_3c * D_801DC208.value_0a +
-                            D_801DC208.value_58 * (16 - D_801DC208.value_0a)) >>
+    sup_work.value_20  = (sup_work.value_3c * sup_work.value_0a +
+                            sup_work.value_58 * (16 - sup_work.value_0a)) >>
                            4;
-    D_801DC208.value_24  = (D_801DC208.value_40 * D_801DC208.value_0a +
-                            D_801DC208.value_5c * (16 - D_801DC208.value_0a)) >>
+    sup_work.value_24  = (sup_work.value_40 * sup_work.value_0a +
+                            sup_work.value_5c * (16 - sup_work.value_0a)) >>
                            4;
 }
 
 void sup_cam_set(sint32 i)
 {
-    D_801DC208.vec_28   = D_801DC208.vec_0c;
-    D_801DC208.value_38 = D_801DC208.value_1c;
-    D_801DC208.value_3c = D_801DC208.value_20;
-    D_801DC208.value_40 = D_801DC208.value_24;
-    D_801DC208.value_44 = sup_cam_tbl[i].value_0;
-    D_801DC208.value_48 = sup_cam_tbl[i].value_2;
-    D_801DC208.value_4c = sup_cam_tbl[i].value_4;
-    D_801DC208.value_54 = sup_cam_tbl[i].value_6;
-    D_801DC208.value_58 = sup_cam_tbl[i].value_8;
-    D_801DC208.value_5c = sup_cam_tbl[i].value_a;
-    D_801DC208.value_0a = 0x10;
+    sup_work.vec_28   = sup_work.vec_0c;
+    sup_work.value_38 = sup_work.value_1c;
+    sup_work.value_3c = sup_work.value_20;
+    sup_work.value_40 = sup_work.value_24;
+    sup_work.value_44 = sup_cam_tbl[i].value_0;
+    sup_work.value_48 = sup_cam_tbl[i].value_2;
+    sup_work.value_4c = sup_cam_tbl[i].value_4;
+    sup_work.value_54 = sup_cam_tbl[i].value_6;
+    sup_work.value_58 = sup_cam_tbl[i].value_8;
+    sup_work.value_5c = sup_cam_tbl[i].value_a;
+    sup_work.value_0a = 0x10;
 }
 
 void sup_talk_chat(void)
 {
-    switch (D_801DC208.routine_2)
+    switch (sup_work.routine_2)
     {
         case 0:
             MojiTaskExec(0, SUP_SCRIPT, 0xA);
-            D_801DC208.anim_94 = 8;
-            D_801DC208.routine_2++;
+            sup_work.anim_94 = 8;
+            sup_work.routine_2++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_2++;
+                sup_work.routine_2++;
             }
             break;
         case 2:
-            D_801DC208.routine_2++;
+            sup_work.routine_2++;
             break;
         case 3:
-            *(uint32 *)&D_801DC208.routine_0 = 0x203;
+            *(uint32 *)&sup_work.routine_0 = 0x203;
             break;
     }
 }
 
 void sup_weapon(void)
 {
-    switch (D_801DC208.routine_2)
+    switch (sup_work.routine_2)
     {
         case 0:
             MojiTaskExec(0, SUP_SCRIPT, 0xF);
             MojiTaskExec(1, SUP_SCRIPT, 0x10);
-            D_801DC208.anim_94 = 8;
-            D_801DC208.routine_2++;
+            sup_work.anim_94 = 8;
+            sup_work.routine_2++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_2 = Moji_flag + 2;
+                sup_work.routine_2 = Moji_flag + 2;
             }
             break;
         case 2:
@@ -367,7 +367,7 @@ void sup_weapon(void)
             sup_weapon_upgrade();
             break;
         case 4:
-            *(uint32 *)&D_801DC208.routine_0 = 0x203;
+            *(uint32 *)&sup_work.routine_0 = 0x203;
             break;
     }
 }
@@ -377,73 +377,73 @@ void sup_weapon_equip(void)
     SUP_OBJ *op;
 
     op = SUP_OBJ_1;
-    switch (D_801DC208.routine_3)
+    switch (sup_work.routine_3)
     {
         case 0:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_1->pos.vx - 0x40;
-            D_801DC208.value_48 = SUP_OBJ_1->pos.vy - 0x76;
-            D_801DC208.value_4c = SUP_OBJ_1->pos.vz;
-            D_801DC208.value_54 = 0xE0;
-            D_801DC208.value_58 = D_801DC208.value_20;
-            D_801DC208.value_5c = D_801DC208.value_24;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_1->pos.vx - 0x40;
+            sup_work.value_48 = SUP_OBJ_1->pos.vy - 0x76;
+            sup_work.value_4c = SUP_OBJ_1->pos.vz;
+            sup_work.value_54 = 0xE0;
+            sup_work.value_58 = sup_work.value_20;
+            sup_work.value_5c = sup_work.value_24;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 1:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             sup_cam_move();
             op->rot.vy += 0x24;
             break;
         case 2:
-            D_801DC208.value_64    = -0xD0;
-            D_801DC208.value_66    = 8;
-            D_801DC208.scale_68.vy = 0x1000;
-            D_801DC208.scale_68.vx = 0;
-            D_801DC208.scale_68.vz = 0;
-            D_801DC208.scale_78.vx = 0x100;
-            D_801DC208.scale_78.vy = 0x100;
-            D_801DC208.scale_78.vz = 0x100;
-            D_801DC208.rot_88.vz   = 0;
-            D_801DC208.rot_88.vy   = 0;
-            D_801DC208.rot_88.vx   = 0;
+            sup_work.value_64    = -0xD0;
+            sup_work.value_66    = 8;
+            sup_work.scale_68.vy = 0x1000;
+            sup_work.scale_68.vx = 0;
+            sup_work.scale_68.vz = 0;
+            sup_work.scale_78.vx = 0x100;
+            sup_work.scale_78.vy = 0x100;
+            sup_work.scale_78.vz = 0x100;
+            sup_work.rot_88.vz   = 0;
+            sup_work.rot_88.vy   = 0;
+            sup_work.rot_88.vx   = 0;
             sup_weapon_list_open();
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 3:
-            D_801DC208.scale_68.vx += 0x100;
-            D_801DC208.scale_68.vz += 0x100;
-            D_801DC208.value_64 += 0xD;
-            if (D_801DC208.value_64 >= 0)
+            sup_work.scale_68.vx += 0x100;
+            sup_work.scale_68.vz += 0x100;
+            sup_work.value_64 += 0xD;
+            if (sup_work.value_64 >= 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
                 MojiTaskExec(0, SUP_SCRIPT, 0x64);
-                D_801DC208.anim_94  = 8;
-                D_801DC208.value_90 = 0;
+                sup_work.anim_94  = 8;
+                sup_work.value_90 = 0;
             }
             sup_weapon_equip_draw();
             break;
         case 4:
             if (Cd_read_sync2() == 0)
             {
-                switch (D_801DC208.value_90)
+                switch (sup_work.value_90)
                 {
                     case 0:
                     default:
                         sup_weapon_equip_select();
                         break;
                     case 1:
-                        D_801DC208.routine_3 = 6;
+                        sup_work.routine_3 = 6;
                         break;
                     case 2:
-                        D_801DC208.routine_3 = 7;
+                        sup_work.routine_3 = 7;
                         break;
                 }
             }
@@ -457,37 +457,37 @@ void sup_weapon_equip(void)
             }
             // fall through
         case 5:
-            D_801DC208.routine_3++;
+            sup_work.routine_3++;
             break;
         case 7:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_1->pos.vx;
-            D_801DC208.value_48 = SUP_OBJ_1->pos.vy - 0x76;
-            D_801DC208.value_4c = SUP_OBJ_1->pos.vz;
-            D_801DC208.value_54 = 0x100;
-            D_801DC208.value_58 = D_801DC208.value_20;
-            D_801DC208.value_5c = D_801DC208.value_24;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_1->pos.vx;
+            sup_work.value_48 = SUP_OBJ_1->pos.vy - 0x76;
+            sup_work.value_4c = SUP_OBJ_1->pos.vz;
+            sup_work.value_54 = 0x100;
+            sup_work.value_58 = sup_work.value_20;
+            sup_work.value_5c = sup_work.value_24;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 8:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             sup_cam_move();
             op->rot.vy -= 0x24;
             break;
         case 9:
-            *(uint32 *)&D_801DC208.routine_0 = 0x503;
+            *(uint32 *)&sup_work.routine_0 = 0x503;
             break;
     }
 }
 
-// Three groups of 13 sprites. The middle group's flag test reads D_801DC0C8[i - 13]; the
+// Three groups of 13 sprites. The middle group's flag test reads sup_weapon_tbl[i - 13]; the
 // separate arms for the other two groups (merged later by cross-jumping) keep the loop large
 // enough that loop.c doesn't strength-reduce that read into its own pointer.
 void sup_weapon_list_open(void)
@@ -506,7 +506,7 @@ void sup_weapon_list_open(void)
         sp->value_3 = D_801DBF48[i].pad;
         if (i >= 13 && i < 26)
         {
-            if (!Sce_flag_test(D_801DC0C8[i - 13] + 0x4C0))
+            if (!Sce_flag_test(sup_weapon_tbl[i - 13] + 0x4C0))
             {
                 sp->value_3 = 5;
             }
@@ -534,9 +534,9 @@ void sup_weapon_list_open(void)
         Model_work_init3(sp, &sp->value_3);
         sp->routine.b[0]++;
     }
-    D_801DC208.value_60 = D_801DC0A4[Player_work.value_172];
-    D_801DC208.value_0a = 0;
-    D_801DC208.value_92 = 0;
+    sup_work.value_60 = D_801DC0A4[Player_work.value_172];
+    sup_work.value_0a = 0;
+    sup_work.value_92 = 0;
 }
 
 void sup_weapon_equip_draw(void)
@@ -550,45 +550,45 @@ void sup_nop(void)
 
 void sup_weapon_equip_select(void)
 {
-    if (D_801DC208.value_0a != 0)
+    if (sup_work.value_0a != 0)
     {
         return;
     }
     if (Joy1.held & 0x10)
     {
-        D_801DC208.value_92 = -1;
+        sup_work.value_92 = -1;
     }
     if (Joy1.held & 0x40)
     {
-        D_801DC208.value_92 = 1;
+        sup_work.value_92 = 1;
     }
-    D_801DC268 += D_801DC208.value_92;
-    if (D_801DC268 >= 13)
+    sup_weapon_cursor += sup_work.value_92;
+    if (sup_weapon_cursor >= 13)
     {
-        D_801DC268 = 0;
+        sup_weapon_cursor = 0;
     }
-    if (D_801DC268 < 0)
+    if (sup_weapon_cursor < 0)
     {
-        D_801DC268 = 12;
+        sup_weapon_cursor = 12;
     }
-    if (!Sce_flag_test(D_801DC0C8[D_801DC268] + 0x4C0))
+    if (!Sce_flag_test(sup_weapon_tbl[sup_weapon_cursor] + 0x4C0))
     {
-        D_801DC208.value_0a = D_801DC208.value_92 * 16;
+        sup_work.value_0a = sup_work.value_92 * 16;
         return;
     }
-    if (D_801DC208.value_92 != 0)
+    if (sup_work.value_92 != 0)
     {
-        D_801DC208.value_0a = D_801DC208.value_92 * 16;
-        D_801DC208.value_92 = 0;
+        sup_work.value_0a = sup_work.value_92 * 16;
+        sup_work.value_92 = 0;
         Moji_task_kill(0);
-        MojiTaskExec(0, SUP_SCRIPT, D_801DC088[D_801DC268][0]);
-        D_801DC208.rot_88.vz = 0;
-        D_801DC208.rot_88.vy = 0;
-        D_801DC208.rot_88.vx = 0;
+        MojiTaskExec(0, SUP_SCRIPT, sup_weapon_msg_tbl[sup_weapon_cursor][0]);
+        sup_work.rot_88.vz = 0;
+        sup_work.rot_88.vy = 0;
+        sup_work.rot_88.vx = 0;
     }
     if (Joy1.pressed & 0x1000)
     {
-        D_801DC208.value_90 = 2;
+        sup_work.value_90 = 2;
         Moji_task_kill(0);
     }
     if (Joy1.pressed & 0x4008)
@@ -596,9 +596,9 @@ void sup_weapon_equip_select(void)
         Moji_task_kill(0);
         MojiTaskExec(0, SUP_SCRIPT, 0x65);
         Sound_call(0x88, 0, 0);
-        D_801DC208.anim_94    = 8;
-        D_801DC208.value_90   = 1;
-        Player_work.value_172 = D_801DC0C8[D_801DC268];
+        sup_work.anim_94      = 8;
+        sup_work.value_90     = 1;
+        Player_work.value_172 = sup_weapon_tbl[sup_weapon_cursor];
         Player_weapon_refill();
         if (Player_work.value_44e > 0)
         {
@@ -621,47 +621,47 @@ void sup_weapon_equip_select(void)
 // with `kind * 20 + level` folds into (kind * 20 + level) * 2 instead of retail's row + level * 2.
 void sup_weapon_upgrade_select(void)
 {
-    if (D_801DC208.value_0a != 0)
+    if (sup_work.value_0a != 0)
     {
         return;
     }
     if (Joy1.held & 0x10)
     {
-        D_801DC208.value_92 = -1;
+        sup_work.value_92 = -1;
     }
     if (Joy1.held & 0x40)
     {
-        D_801DC208.value_92 = 1;
+        sup_work.value_92 = 1;
     }
-    D_801DC208.value_60 += D_801DC208.value_92;
-    if (D_801DC208.value_60 >= 13)
+    sup_work.value_60 += sup_work.value_92;
+    if (sup_work.value_60 >= 13)
     {
-        D_801DC208.value_60 = 0;
+        sup_work.value_60 = 0;
     }
-    if (D_801DC208.value_60 < 0)
+    if (sup_work.value_60 < 0)
     {
-        D_801DC208.value_60 = 12;
+        sup_work.value_60 = 12;
     }
-    if (!Sce_flag_test(D_801DC0C8[D_801DC208.value_60] + 0x4C0))
+    if (!Sce_flag_test(sup_weapon_tbl[sup_work.value_60] + 0x4C0))
     {
-        D_801DC208.value_0a = D_801DC208.value_92 * 16;
+        sup_work.value_0a = sup_work.value_92 * 16;
         return;
     }
-    if (D_801DC208.value_92 != 0)
+    if (sup_work.value_92 != 0)
     {
-        D_801DC208.value_0a = D_801DC208.value_92 * 16;
-        D_801DC208.value_92 = 0;
+        sup_work.value_0a = sup_work.value_92 * 16;
+        sup_work.value_92 = 0;
         Moji_task_kill(0);
-        Moji_weapon_set(D_801DC208.value_60);
+        Moji_weapon_set(sup_work.value_60);
         MojiTaskExec(0, SUP_SCRIPT, 0x83);
-        D_801DC208.rot_88.vz = 0;
-        D_801DC208.rot_88.vy = 0;
-        D_801DC208.rot_88.vx = 0;
+        sup_work.rot_88.vz = 0;
+        sup_work.rot_88.vy = 0;
+        sup_work.rot_88.vx = 0;
     }
     if (Joy1.pressed & 0x1000)
     {
-        D_801DC208.value_90 = 2;
-        D_801DC208.routine_3++;
+        sup_work.value_90 = 2;
+        sup_work.routine_3++;
         Moji_task_kill(0);
         Moji_task_kill(1);
     }
@@ -670,11 +670,11 @@ void sup_weapon_upgrade_select(void)
         Moji_task_kill(0);
         Moji_amount_set(
             (Weapon_price_tbl +
-             D_801DC208.value_60 * 20)[Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]][0]] *
+             sup_work.value_60 * 20)[Player_work.level_4f4[sup_weapon_tbl[sup_work.value_60]][0]] *
             10);
         MojiTaskExec(0, SUP_SCRIPT, 0x99);
-        D_801DC208.anim_94  = 8;
-        D_801DC208.value_90 = 1;
+        sup_work.anim_94  = 8;
+        sup_work.value_90 = 1;
     }
 }
 
@@ -686,7 +686,7 @@ void sup_weapon_upgrade_stat(void)
     uint8 level;
 
     redraw = 0;
-    if (D_801DC208.value_9c)
+    if (sup_work.value_9c)
     {
         redraw = 1;
     }
@@ -694,37 +694,37 @@ void sup_weapon_upgrade_stat(void)
     {
         if (Joy1.pressed & 0x10)
         {
-            D_801DC208.value_96--;
+            sup_work.value_96--;
             redraw = 1;
         }
         if (Joy1.pressed & 0x40)
         {
-            D_801DC208.value_96++;
+            sup_work.value_96++;
             redraw = 1;
         }
-        if (D_801DC208.value_96 < 0)
+        if (sup_work.value_96 < 0)
         {
-            D_801DC208.value_96 = 4;
+            sup_work.value_96 = 4;
         }
-        if (D_801DC208.value_96 >= 5)
+        if (sup_work.value_96 >= 5)
         {
-            D_801DC208.value_96 = 0;
+            sup_work.value_96 = 0;
         }
     }
-    level = *(Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]] + D_801DC208.value_96);
+    level = *(Player_work.level_4f4[sup_weapon_tbl[sup_work.value_60]] + sup_work.value_96);
     price =
-        ((uint16(*)[5][4])Weapon_price_tbl)[D_801DC208.value_60][D_801DC208.value_96][level] * 10;
+        ((uint16(*)[5][4])Weapon_price_tbl)[sup_work.value_60][sup_work.value_96][level] * 10;
     if (redraw)
     {
         Moji_task_kill(0);
-        switch (D_801DC208.value_96)
+        switch (sup_work.value_96)
         {
             case 0:
             default:
                 msg = 0x99;
                 break;
             case 1:
-                msg = D_801DC1E4[D_801DC208.value_60];
+                msg = D_801DC1E4[sup_work.value_60];
                 break;
             case 2:
                 msg = 0x9C;
@@ -733,7 +733,7 @@ void sup_weapon_upgrade_stat(void)
                 msg = 0x9D;
                 break;
             case 4:
-                msg = D_801DC1F4[D_801DC208.value_60];
+                msg = D_801DC1F4[sup_work.value_60];
                 break;
         }
         Moji_amount_set(price);
@@ -741,8 +741,8 @@ void sup_weapon_upgrade_stat(void)
     }
     if (Joy1.pressed & 0x1000)
     {
-        D_801DC208.routine_3++;
-        D_801DC208.value_90 = 2;
+        sup_work.routine_3++;
+        sup_work.value_90 = 2;
         Moji_task_kill(0);
     }
     if ((Moji_flag & 0x20000) && (Joy1.pressed & 0x4008))
@@ -751,15 +751,15 @@ void sup_weapon_upgrade_stat(void)
         if (Money_check(-price))
         {
             MojiTaskExec(0, SUP_SCRIPT, 0x85);
-            D_801DC208.value_90 = 1;
+            sup_work.value_90 = 1;
         }
         else
         {
-            D_801DC208.value_98 = price;
+            sup_work.value_98 = price;
             MojiTaskExec(0, SUP_SCRIPT, 0x86);
-            D_801DC208.value_90 = 3;
+            sup_work.value_90 = 3;
         }
-        D_801DC208.anim_94 = 8;
+        sup_work.anim_94 = 8;
     }
 }
 
@@ -777,32 +777,32 @@ void sup_weapon_list_draw(void)
     sint32 k;
 
     tbl = SUP_SPR_TBL;
-    i   = D_801DC208.value_60;
-    if (D_801DC208.value_0a != 0)
+    i   = sup_work.value_60;
+    if (sup_work.value_0a != 0)
     {
-        if (D_801DC208.value_0a > 0)
+        if (sup_work.value_0a > 0)
         {
-            D_801DC208.value_0a--;
+            sup_work.value_0a--;
         }
         else
         {
-            D_801DC208.value_0a++;
+            sup_work.value_0a++;
         }
-        if (D_801DC208.value_0a == 0)
+        if (sup_work.value_0a == 0)
         {
             Sound_call(0x87, 0, 0);
         }
     }
-    if (D_801DC208.routine_2 == 3 && D_801DC208.routine_3 >= 5 && D_801DC208.routine_3 < 10)
+    if (sup_work.routine_2 == 3 && sup_work.routine_3 >= 5 && sup_work.routine_3 < 10)
     {
         p                 = (*SUP_PACKET_PTR)++;
         *(u_long *)p      = 0x09000000;
         j                 = Sin_tbl[(SUP_SCRATCH_02 & 0xF) * 2] >> 5;
         *(u_long *)&p->r0 = 0x2E000000 | (j << 16) | (j << 8) | j;
-        p->x0 = p->x2 = D_801DC208.value_64 + 0x11;
-        p->x1 = p->x3 = D_801DC208.value_64 + 0x31;
-        p->y0 = p->y1 = D_801DC208.value_66 + (D_801DC208.value_96 * 12 + 0x60U);
-        p->y2 = p->y3 = D_801DC208.value_66 + (D_801DC208.value_96 * 12 + 0x68U);
+        p->x0 = p->x2 = sup_work.value_64 + 0x11;
+        p->x1 = p->x3 = sup_work.value_64 + 0x31;
+        p->y0 = p->y1 = sup_work.value_66 + (sup_work.value_96 * 12 + 0x60U);
+        p->y2 = p->y3 = sup_work.value_66 + (sup_work.value_96 * 12 + 0x68U);
         p->u1 = p->u3 = 8;
         p->v0 = p->v1 = 0xF8;
         p->v2 = p->v3 = 0xFF;
@@ -811,58 +811,58 @@ void sup_weapon_list_draw(void)
         p->tpage      = 0xC;
         addPrim(&Disp_env_ptr->ot_78, p);
     }
-    if (Sce_flag_test(D_801DC0C8[D_801DC208.value_60] + 0x4C0))
+    if (Sce_flag_test(sup_weapon_tbl[sup_work.value_60] + 0x4C0))
     {
-        sup_weapon_bar_draw(Weapon_bar_tbl[i][0][(sint8)Player_work.level_4f4[D_801DC0C8[i]][0]],
-                            0, 0);
-        sup_weapon_bar_draw(Weapon_bar_tbl[i][1][(sint8)Player_work.level_4f4[D_801DC0C8[i]][1]],
-                            12, 0);
-        sup_weapon_bar_draw(Weapon_bar_tbl[i][2][(sint8)Player_work.level_4f4[D_801DC0C8[i]][2]],
-                            24, 0);
-        sup_weapon_bar_draw(Weapon_bar_tbl[i][3][(sint8)Player_work.level_4f4[D_801DC0C8[i]][3]],
-                            36, 0);
-        sup_weapon_bar_draw(Weapon_bar_tbl[i][4][(sint8)Player_work.level_4f4[D_801DC0C8[i]][4]],
-                            48, 0);
+        sup_weapon_bar_draw(
+            Weapon_bar_tbl[i][0][(sint8)Player_work.level_4f4[sup_weapon_tbl[i]][0]], 0, 0);
+        sup_weapon_bar_draw(
+            Weapon_bar_tbl[i][1][(sint8)Player_work.level_4f4[sup_weapon_tbl[i]][1]], 12, 0);
+        sup_weapon_bar_draw(
+            Weapon_bar_tbl[i][2][(sint8)Player_work.level_4f4[sup_weapon_tbl[i]][2]], 24, 0);
+        sup_weapon_bar_draw(
+            Weapon_bar_tbl[i][3][(sint8)Player_work.level_4f4[sup_weapon_tbl[i]][3]], 36, 0);
+        sup_weapon_bar_draw(
+            Weapon_bar_tbl[i][4][(sint8)Player_work.level_4f4[sup_weapon_tbl[i]][4]], 48, 0);
         p            = (*SUP_PACKET_PTR)++;
         *(u_long *)p = 0x09000000;
-        if (D_801DC208.value_0a < 0)
+        if (sup_work.value_0a < 0)
         {
-            j = (D_801DC208.value_0a + 16) * 8;
+            j = (sup_work.value_0a + 16) * 8;
         }
         else
         {
-            j = (16 - D_801DC208.value_0a) * 8;
+            j = (16 - sup_work.value_0a) * 8;
         }
         *(u_long *)&p->r0 = 0x2C000000 | (j << 16) | (j << 8) | j;
-        p->x0 = p->x2 = D_801DC208.value_64 + 0x1A;
-        p->x1 = p->x3 = D_801DC208.value_64 + 0x62;
-        p->y0 = p->y1 = D_801DC208.value_66 + 0x51;
-        p->y2 = p->y3 = D_801DC208.value_66 + 0x58;
-        p->u0 = p->u2 = D_801DC158[D_801DC208.value_60][0];
-        p->u1 = p->u3 = D_801DC158[D_801DC208.value_60][0] + 0x48;
-        p->v0 = p->v1 = D_801DC158[D_801DC208.value_60][1];
-        p->v2 = p->v3 = D_801DC158[D_801DC208.value_60][1] + 7;
+        p->x0 = p->x2 = sup_work.value_64 + 0x1A;
+        p->x1 = p->x3 = sup_work.value_64 + 0x62;
+        p->y0 = p->y1 = sup_work.value_66 + 0x51;
+        p->y2 = p->y3 = sup_work.value_66 + 0x58;
+        p->u0 = p->u2 = D_801DC158[sup_work.value_60][0];
+        p->u1 = p->u3 = D_801DC158[sup_work.value_60][0] + 0x48;
+        p->v0 = p->v1 = D_801DC158[sup_work.value_60][1];
+        p->v2 = p->v3 = D_801DC158[sup_work.value_60][1] + 7;
         p->clut       = 0x3D08;
         p->tpage      = 0xC;
         addPrim(&Disp_env_ptr->ot_78, p);
     }
-    if (D_801DC208.routine_2 == 3 && D_801DC208.routine_3 >= 5 && D_801DC208.routine_3 < 8)
+    if (sup_work.routine_2 == 3 && sup_work.routine_3 >= 5 && sup_work.routine_3 < 8)
     {
-        j = (Weapon_bar_tbl[i][D_801DC208.value_96] +
-             1)[*(Player_work.level_4f4[D_801DC0C8[i]] + D_801DC208.value_96)];
+        j = (Weapon_bar_tbl[i][sup_work.value_96] +
+             1)[*(Player_work.level_4f4[sup_weapon_tbl[i]] + sup_work.value_96)];
         if (j != 0)
         {
-            sup_weapon_bar_draw(j, D_801DC208.value_96 * 12, 1);
+            sup_weapon_bar_draw(j, sup_work.value_96 * 12, 1);
         }
     }
 
     p                 = (*SUP_PACKET_PTR)++;
     *(u_long *)p      = 0x09000000;
     *(u_long *)&p->r0 = 0x2C808080;
-    p->x0 = p->x2 = D_801DC208.value_64;
-    p->x1 = p->x3 = D_801DC208.value_64 + 0x80;
-    p->y0 = p->y1 = D_801DC208.value_66;
-    p->y2 = p->y3 = D_801DC208.value_66 + 0x5D;
+    p->x0 = p->x2 = sup_work.value_64;
+    p->x1 = p->x3 = sup_work.value_64 + 0x80;
+    p->y0 = p->y1 = sup_work.value_66;
+    p->y2 = p->y3 = sup_work.value_66 + 0x5D;
     p->u0 = p->u2 = 0;
     p->u1 = p->u3 = 0x80;
     p->v0 = p->v1 = 0;
@@ -874,10 +874,10 @@ void sup_weapon_list_draw(void)
     p                 = (*SUP_PACKET_PTR)++;
     *(u_long *)p      = 0x09000000;
     *(u_long *)&p->r0 = 0x2C808080;
-    p->x0 = p->x2 = D_801DC208.value_64 + 0x80;
-    p->x1 = p->x3 = D_801DC208.value_64 + 0xC8;
-    p->y0 = p->y1 = D_801DC208.value_66 + 0x18;
-    p->y2 = p->y3 = D_801DC208.value_66 + 0x50;
+    p->x0 = p->x2 = sup_work.value_64 + 0x80;
+    p->x1 = p->x3 = sup_work.value_64 + 0xC8;
+    p->y0 = p->y1 = sup_work.value_66 + 0x18;
+    p->y2 = p->y3 = sup_work.value_66 + 0x50;
     p->u1 = p->u3 = 0xC8;
     p->v0 = p->v1 = 0x18;
     p->u0 = p->u2 = 0x80;
@@ -889,10 +889,10 @@ void sup_weapon_list_draw(void)
     p                 = (*SUP_PACKET_PTR)++;
     *(u_long *)p      = 0x09000000;
     *(u_long *)&p->r0 = 0x2C808080;
-    p->x0 = p->x2 = D_801DC208.value_64 + 8;
-    p->x1 = p->x3 = D_801DC208.value_64 + 0x3A;
-    p->y0 = p->y1 = D_801DC208.value_66 + 0x5D;
-    p->y2 = p->y3 = D_801DC208.value_66 + 0x9C;
+    p->x0 = p->x2 = sup_work.value_64 + 8;
+    p->x1 = p->x3 = sup_work.value_64 + 0x3A;
+    p->y0 = p->y1 = sup_work.value_66 + 0x5D;
+    p->y2 = p->y3 = sup_work.value_66 + 0x9C;
     p->u0 = p->u2 = 8;
     p->u1 = p->u3 = 0x3A;
     p->v0 = p->v1 = 0x5D;
@@ -904,19 +904,19 @@ void sup_weapon_list_draw(void)
     for (j = 0; j < 13; j++)
     {
         sp = &tbl[j];
-        if (j == i && D_801DC208.value_64 >= 0)
+        if (j == i && sup_work.value_64 >= 0)
         {
-            if (Sce_flag_test(D_801DC0C8[D_801DC208.value_60] + 0x4C0))
+            if (Sce_flag_test(sup_weapon_tbl[sup_work.value_60] + 0x4C0))
             {
-                if (D_801DC208.value_0a != 0)
+                if (sup_work.value_0a != 0)
                 {
-                    if (D_801DC208.value_0a > 0)
+                    if (sup_work.value_0a > 0)
                     {
-                        k = D_801DC208.value_0a;
+                        k = sup_work.value_0a;
                     }
                     else
                     {
-                        k = -D_801DC208.value_0a;
+                        k = -sup_work.value_0a;
                     }
                     k               = (16 - k) * 8;
                     sp[26].color_40 = (k << 16) | (k << 8) | k;
@@ -926,9 +926,9 @@ void sup_weapon_list_draw(void)
                     sp[26].color_40 = 0x808080;
                 }
                 sp[26].value_0 = 7;
-                RotMatrix(&D_801DC208.rot_88, &sp[26].mtx.m);
-                ScaleMatrix(&sp[26].mtx.m, &D_801DC208.scale_78);
-                D_801DC208.rot_88.vy += 0x30;
+                RotMatrix(&sup_work.rot_88, &sp[26].mtx.m);
+                ScaleMatrix(&sp[26].mtx.m, &sup_work.scale_78);
+                sup_work.rot_88.vy += 0x30;
             }
         }
         else
@@ -949,20 +949,20 @@ void sup_weapon_list_draw(void)
         {
             k = j + 13;
         }
-        sp->pos.vy = sp[13].pos.vy = (sint16)(D_801DC208.value_0a * 2 - 0x97) - (i - k) * 32;
+        sp->pos.vy = sp[13].pos.vy = (sint16)(sup_work.value_0a * 2 - 0x97) - (i - k) * 32;
         sp->mtx.w[0]               = 0x200;
         sp->mtx.w[1]               = 0;
         sp->mtx.w[2]               = 0x200;
         sp->mtx.w[3]               = 0;
         sp->mtx.w[4]               = 0x200;
-        RotMatrixY(D_801DC208.value_0a << 8, &sp->mtx.m);
+        RotMatrixY(sup_work.value_0a << 8, &sp->mtx.m);
         sp[13].mtx.w[0] = 0x200;
         sp[13].mtx.w[1] = 0;
         sp[13].mtx.w[2] = 0x200;
         sp[13].mtx.w[3] = 0;
         sp[13].mtx.w[4] = 0x200;
-        RotMatrixY(D_801DC208.value_0a << 8, &sp[13].mtx.m);
-        if (j == i && D_801DC208.value_0a == 0)
+        RotMatrixY(sup_work.value_0a << 8, &sp[13].mtx.m);
+        if (j == i && sup_work.value_0a == 0)
         {
             sp[13].color_40 = 0x808080;
         }
@@ -980,7 +980,7 @@ void sup_weapon_list_draw(void)
     for (j = 0; j < 40; j++)
     {
         sp = &tbl[j];
-        ScaleMatrix(&sp->mtx.m, &D_801DC208.scale_68);
+        ScaleMatrix(&sp->mtx.m, &sup_work.scale_68);
         if (sp->value_0 & 2)
         {
             Obj_model_draw(&sp->model_14, (sint8)sp->value_0);
@@ -990,10 +990,10 @@ void sup_weapon_list_draw(void)
     p                 = (*SUP_PACKET_PTR)++;
     *(u_long *)p      = 0x09000000;
     *(u_long *)&p->r0 = 0x2C010101;
-    p->x0 = p->x2 = D_801DC208.value_64 + 0x10;
-    p->x1 = p->x3 = D_801DC208.value_64 + 0x70;
-    p->y0 = p->y1 = D_801DC208.value_66 + 0x10;
-    p->y2 = p->y3 = D_801DC208.value_66 + 0x50;
+    p->x0 = p->x2 = sup_work.value_64 + 0x10;
+    p->x1 = p->x3 = sup_work.value_64 + 0x70;
+    p->y0 = p->y1 = sup_work.value_66 + 0x10;
+    p->y2 = p->y3 = sup_work.value_66 + 0x50;
     p->u0 = p->u2 = 0x88;
     p->u1 = p->u3 = 0x90;
     p->v2 = p->v3 = 7;
@@ -1013,16 +1013,16 @@ void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v)
 
     if (w == 0xFF)
     {
-        if (D_801DC208.value_0a == 0 && v == 0)
+        if (sup_work.value_0a == 0 && v == 0)
         {
             top               = y + 0x60;
             p                 = (*SUP_PACKET_PTR)++;
             *(u_long *)p      = 0x09000000;
             *(u_long *)&p->r0 = 0x2C808080;
-            p->x0 = p->x2 = D_801DC208.value_64 + 0x4E;
-            p->x1 = p->x3 = D_801DC208.value_64 + 0x76;
-            p->y0 = p->y1 = D_801DC208.value_66 + top;
-            p->y2 = p->y3 = D_801DC208.value_66 + top + 8;
+            p->x0 = p->x2 = sup_work.value_64 + 0x4E;
+            p->x1 = p->x3 = sup_work.value_64 + 0x76;
+            p->y0 = p->y1 = sup_work.value_66 + top;
+            p->y2 = p->y3 = sup_work.value_66 + top + 8;
             p->u1 = p->u3 = 0x28;
             p->v0 = p->v1 = 0xE8;
             p->v2 = p->v3 = 0xF0;
@@ -1033,13 +1033,13 @@ void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v)
         }
         w = 0x58;
     }
-    if (D_801DC208.value_0a < 0)
+    if (sup_work.value_0a < 0)
     {
-        n = D_801DC208.value_0a + 16;
+        n = sup_work.value_0a + 16;
     }
     else
     {
-        n = 16 - D_801DC208.value_0a;
+        n = 16 - sup_work.value_0a;
     }
     w = w * n / 16;
     if (w >= 4)
@@ -1049,10 +1049,10 @@ void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v)
         p                 = (*SUP_PACKET_PTR)++;
         *(u_long *)p      = 0x09000000;
         *(u_long *)&p->r0 = 0x2C808080;
-        p->x0 = p->x2 = D_801DC208.value_64 + 0x36;
-        p->x1 = p->x3 = D_801DC208.value_64 + x - 2;
-        p->y0 = p->y1 = D_801DC208.value_66 + py;
-        p->y2 = p->y3 = D_801DC208.value_66 + py + 8;
+        p->x0 = p->x2 = sup_work.value_64 + 0x36;
+        p->x1 = p->x3 = sup_work.value_64 + x - 2;
+        p->y0 = p->y1 = sup_work.value_66 + py;
+        p->y2 = p->y3 = sup_work.value_66 + py + 8;
         p->u0 = p->u2 = 0x88;
         p->u1 = p->u3 = 0xB8;
         p->v0 = p->v1 = v * 8;
@@ -1064,10 +1064,10 @@ void sup_weapon_bar_draw(sint32 w, sint32 y, sint32 v)
         p                 = (*SUP_PACKET_PTR)++;
         *(u_long *)p      = 0x09000000;
         *(u_long *)&p->r0 = 0x2C808080;
-        p->x0 = p->x2 = D_801DC208.value_64 + x - 2;
-        p->x1 = p->x3 = D_801DC208.value_64 + x;
-        p->y0 = p->y1 = D_801DC208.value_66 + py;
-        p->y2 = p->y3 = D_801DC208.value_66 + py + 8;
+        p->x0 = p->x2 = sup_work.value_64 + x - 2;
+        p->x1 = p->x3 = sup_work.value_64 + x;
+        p->y0 = p->y1 = sup_work.value_66 + py;
+        p->y2 = p->y3 = sup_work.value_66 + py + 8;
         p->u0 = p->u2 = 0xB8;
         p->u1 = p->u3 = 0xBA;
         p->v0 = p->v1 = v * 8;
@@ -1083,58 +1083,58 @@ void sup_weapon_upgrade(void)
     SUP_OBJ *op;
 
     op = SUP_OBJ_1;
-    switch (D_801DC208.routine_3)
+    switch (sup_work.routine_3)
     {
         case 0:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_1->pos.vx - 0x40;
-            D_801DC208.value_48 = SUP_OBJ_1->pos.vy - 0x76;
-            D_801DC208.value_4c = SUP_OBJ_1->pos.vz;
-            D_801DC208.value_54 = 0xE0;
-            D_801DC208.value_58 = D_801DC208.value_20;
-            D_801DC208.value_5c = D_801DC208.value_24;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_1->pos.vx - 0x40;
+            sup_work.value_48 = SUP_OBJ_1->pos.vy - 0x76;
+            sup_work.value_4c = SUP_OBJ_1->pos.vz;
+            sup_work.value_54 = 0xE0;
+            sup_work.value_58 = sup_work.value_20;
+            sup_work.value_5c = sup_work.value_24;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 1:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             sup_cam_move();
             op->rot.vy += 0x24;
             break;
         case 2:
-            D_801DC208.value_64    = -0xD0;
-            D_801DC208.value_66    = 8;
-            D_801DC208.scale_68.vy = 0x1000;
-            D_801DC208.scale_68.vx = 0;
-            D_801DC208.scale_68.vz = 0;
-            D_801DC208.scale_78.vx = 0x100;
-            D_801DC208.scale_78.vy = 0x100;
-            D_801DC208.scale_78.vz = 0x100;
-            D_801DC208.rot_88.vz   = 0;
-            D_801DC208.rot_88.vy   = 0;
-            D_801DC208.rot_88.vx   = 0;
+            sup_work.value_64    = -0xD0;
+            sup_work.value_66    = 8;
+            sup_work.scale_68.vy = 0x1000;
+            sup_work.scale_68.vx = 0;
+            sup_work.scale_68.vz = 0;
+            sup_work.scale_78.vx = 0x100;
+            sup_work.scale_78.vy = 0x100;
+            sup_work.scale_78.vz = 0x100;
+            sup_work.rot_88.vz   = 0;
+            sup_work.rot_88.vy   = 0;
+            sup_work.rot_88.vx   = 0;
             sup_weapon_list_open();
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 3:
-            D_801DC208.scale_68.vx += 0x100;
-            D_801DC208.scale_68.vz += 0x100;
-            D_801DC208.value_64 += 0xD;
-            if (D_801DC208.value_64 >= 0)
+            sup_work.scale_68.vx += 0x100;
+            sup_work.scale_68.vz += 0x100;
+            sup_work.value_64 += 0xD;
+            if (sup_work.value_64 >= 0)
             {
-                D_801DC208.routine_3++;
-                Moji_weapon_set(D_801DC208.value_60);
+                sup_work.routine_3++;
+                Moji_weapon_set(sup_work.value_60);
                 MojiTaskExec(0, SUP_SCRIPT, 0x83);
                 MojiTaskExec(1, SUP_SCRIPT, 0x82);
-                D_801DC208.anim_94  = 8;
-                D_801DC208.value_90 = 0;
+                sup_work.anim_94  = 8;
+                sup_work.value_90 = 0;
             }
             sup_weapon_equip_draw();
             break;
@@ -1142,47 +1142,47 @@ void sup_weapon_upgrade(void)
             MojiTaskExec(3, SUP_SCRIPT, 2);
             sup_weapon_upgrade_select();
             sup_weapon_upgrade_draw();
-            switch (D_801DC208.value_90)
+            switch (sup_work.value_90)
             {
                 case 0:
                     break;
                 case 1:
                     MojiTaskExec(1, SUP_SCRIPT, 0x84);
-                    D_801DC208.routine_3 = 5;
-                    D_801DC208.value_90  = 0;
-                    D_801DC208.value_96  = 0;
-                    D_801DC208.value_9c  = 1;
+                    sup_work.routine_3 = 5;
+                    sup_work.value_90  = 0;
+                    sup_work.value_96  = 0;
+                    sup_work.value_9c  = 1;
                     break;
                 case 2:
-                    D_801DC208.routine_3 = 10;
-                    D_801DC208.value_90  = 0;
+                    sup_work.routine_3 = 10;
+                    sup_work.value_90  = 0;
                     break;
             }
             break;
         case 5:
             sup_weapon_upgrade_stat();
-            D_801DC208.value_9c = 0;
+            sup_work.value_9c = 0;
             sup_weapon_upgrade_draw();
-            switch (D_801DC208.value_90)
+            switch (sup_work.value_90)
             {
                 case 0:
                     break;
                 case 1:
-                    D_801DC208.value_90  = 0;
-                    D_801DC208.routine_3 = 6;
+                    sup_work.value_90  = 0;
+                    sup_work.routine_3 = 6;
                     Moji_task_kill(1);
                     break;
                 case 2:
-                    Moji_weapon_set(D_801DC208.value_60);
+                    Moji_weapon_set(sup_work.value_60);
                     MojiTaskExec(0, SUP_SCRIPT, 0x83);
                     MojiTaskExec(1, SUP_SCRIPT, 0x82);
-                    D_801DC208.anim_94   = 8;
-                    D_801DC208.value_90  = 0;
-                    D_801DC208.routine_3 = 4;
+                    sup_work.anim_94   = 8;
+                    sup_work.value_90  = 0;
+                    sup_work.routine_3 = 4;
                     break;
                 case 3:
-                    D_801DC208.value_90  = 0;
-                    D_801DC208.routine_3 = 7;
+                    sup_work.value_90  = 0;
+                    sup_work.routine_3 = 7;
                     Moji_task_kill(1);
                     break;
             }
@@ -1194,23 +1194,23 @@ void sup_weapon_upgrade(void)
                 if (Moji_flag & 0xFF)
                 {
                     MojiTaskExec(1, SUP_SCRIPT, 0x84);
-                    D_801DC208.routine_3 = 5;
-                    D_801DC208.value_9c  = 1;
+                    sup_work.routine_3 = 5;
+                    sup_work.value_9c  = 1;
                 }
                 else
                 {
-                    D_801DC208.routine_3 = 8;
+                    sup_work.routine_3 = 8;
                 }
             }
             break;
         case 8:
-            (*(Player_work.level_4f4[D_801DC0C8[D_801DC208.value_60]] + D_801DC208.value_96))++;
-            Money_add(-D_801DC208.value_98, 0, 0);
+            (*(Player_work.level_4f4[sup_weapon_tbl[sup_work.value_60]] + sup_work.value_96))++;
+            Money_add(-sup_work.value_98, 0, 0);
             sup_weapon_upgrade_draw();
             Player_weapon_refill();
             MojiTaskExec(0, SUP_SCRIPT, 0x87);
             Sound_call(0x89, 0, 0);
-            D_801DC208.routine_3++;
+            sup_work.routine_3++;
             break;
         case 6:
         case 9:
@@ -1218,35 +1218,35 @@ void sup_weapon_upgrade(void)
             if (!(Moji_flag & 0x8000000))
             {
                 MojiTaskExec(1, SUP_SCRIPT, 0x84);
-                D_801DC208.routine_3 = 5;
-                D_801DC208.value_9c  = 1;
+                sup_work.routine_3 = 5;
+                sup_work.value_9c  = 1;
             }
             break;
         case 10:
             Moji_task_kill(3);
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_1->pos.vx;
-            D_801DC208.value_48 = SUP_OBJ_1->pos.vy - 0x76;
-            D_801DC208.value_4c = SUP_OBJ_1->pos.vz;
-            D_801DC208.value_54 = 0x100;
-            D_801DC208.value_58 = D_801DC208.value_20;
-            D_801DC208.value_5c = D_801DC208.value_24;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_3++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_1->pos.vx;
+            sup_work.value_48 = SUP_OBJ_1->pos.vy - 0x76;
+            sup_work.value_4c = SUP_OBJ_1->pos.vz;
+            sup_work.value_54 = 0x100;
+            sup_work.value_58 = sup_work.value_20;
+            sup_work.value_5c = sup_work.value_24;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_3++;
             break;
         case 11:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             sup_cam_move();
             op->rot.vy -= 0x24;
             break;
         case 12:
-            *(uint32 *)&D_801DC208.routine_0 = 0x503;
+            *(uint32 *)&sup_work.routine_0 = 0x503;
             break;
     }
 }
@@ -1258,62 +1258,62 @@ void sup_weapon_upgrade_draw(void)
 
 void sup_develop(void)
 {
-    switch (D_801DC208.routine_2)
+    switch (sup_work.routine_2)
     {
         case 0:
             MojiTaskExec(0, SUP_SCRIPT, 0x14);
-            D_801DC208.anim_94 = 8;
-            D_801DC208.routine_2++;
+            sup_work.anim_94 = 8;
+            sup_work.routine_2++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_2 = Moji_flag + 2;
+                sup_work.routine_2 = Moji_flag + 2;
             }
             break;
         case 2:
             sup_develop_run();
             break;
         case 3:
-            *(uint32 *)&D_801DC208.routine_0 = 0x203;
+            *(uint32 *)&sup_work.routine_0 = 0x203;
             break;
     }
 }
 
 void sup_develop_run(void)
 {
-    switch (D_801DC208.routine_3)
+    switch (sup_work.routine_3)
     {
         case 0:
             Fade_start(9);
-            D_801DC208.routine_3++;
+            sup_work.routine_3++;
             break;
         case 1:
             if (Fade_busy == 0)
             {
-                D_801DC208.routine_3++;
-                D_801DC208.count_a1 = 0x3C;
+                sup_work.routine_3++;
+                sup_work.count_a1 = 0x3C;
             }
             break;
         case 2:
-            if (--D_801DC208.count_a1 == 0)
+            if (--sup_work.count_a1 == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             break;
         case 3:
-            D_801DC208.found_a2 = sup_develop_check();
+            sup_work.found_a2 = sup_develop_check();
             Fade_start(1);
-            D_801DC208.routine_3++;
+            sup_work.routine_3++;
             break;
         case 4:
             if (Fade_busy == 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             break;
         case 5:
-            if (D_801DC208.found_a2)
+            if (sup_work.found_a2)
             {
                 MojiTaskExec(0, SUP_SCRIPT, 0x15);
             }
@@ -1325,17 +1325,17 @@ void sup_develop_run(void)
             // The one-pass loop keeps the increment after the store, so it merges with case 6's.
             do
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             } while (0);
             break;
         case 6:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_3++;
+                sup_work.routine_3++;
             }
             break;
         case 7:
-            *(uint32 *)&D_801DC208.routine_0 = 0x203;
+            *(uint32 *)&sup_work.routine_0 = 0x203;
             break;
     }
 }
@@ -1388,7 +1388,7 @@ sint32 sup_develop_check(void)
 
 void sup_move(void)
 {
-    switch (D_801DC208.routine_2)
+    switch (sup_work.routine_2)
     {
         case 0:
             Sce_flag_on(0x318);
@@ -1396,27 +1396,27 @@ void sup_move(void)
             Sce_flag_on(0x31A);
             Sce_flag_off(D_801DC138[Game_work.area_50.b.stage] + 0x318);
             MojiTaskExec(0, SUP_SCRIPT, 0x19);
-            D_801DC208.anim_94 = 8;
-            D_801DC208.routine_2++;
+            sup_work.anim_94 = 8;
+            sup_work.routine_2++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
                 Sce_flag_on(D_801DC138[Game_work.area_50.b.stage] + 0x318);
-                D_801DC208.value_60 = (uint8)Moji_flag;
-                if (D_801DC208.value_60 == 8)
+                sup_work.value_60 = (uint8)Moji_flag;
+                if (sup_work.value_60 == 8)
                 {
-                    D_801DC208.routine_2 = 3;
+                    sup_work.routine_2 = 3;
                 }
                 else
                 {
                     Map_obj_state_save();
-                    D_801DC208.routine_2++;
+                    sup_work.routine_2++;
                 }
             }
             break;
         case 2:
-            switch (D_801DC208.value_60)
+            switch (sup_work.value_60)
             {
                 case 0:
                     if (Sce_flag_test(0x55))
@@ -1463,19 +1463,19 @@ void sup_move(void)
             sup_move_load();
             break;
         case 3:
-            *(uint32 *)&D_801DC208.routine_0 = 0x203;
+            *(uint32 *)&sup_work.routine_0 = 0x203;
             break;
     }
 }
 
 void sup_move_load(void)
 {
-    switch (D_801DC208.routine_3)
+    switch (sup_work.routine_3)
     {
         case 0:
             Fade_start(0x17);
             Sound_fade_start(0x10);
-            D_801DC208.routine_3++;
+            sup_work.routine_3++;
             break;
         case 1:
             Sound_fade_wait();
@@ -1488,32 +1488,32 @@ void sup_move_load(void)
             Sce_stage_load();
             Sce_room_load();
             sup_pl_pos_set(D_801DC138[Game_work.area_50.b.stage]);
-            D_801DC208.value_08 = -1;
+            sup_work.value_08 = -1;
             break;
     }
 }
 
 void sup_save(void)
 {
-    switch (D_801DC208.routine_1)
+    switch (sup_work.routine_1)
     {
         case 0:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = SUP_OBJ_0->pos.vx;
-            D_801DC208.value_48 = -0x96;
-            D_801DC208.value_4c = SUP_OBJ_0->pos.vz;
-            D_801DC208.value_54 = 0x100;
-            D_801DC208.value_58 = -0x150;
-            D_801DC208.value_5c = -0x20;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_1++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = SUP_OBJ_0->pos.vx;
+            sup_work.value_48 = -0x96;
+            sup_work.value_4c = SUP_OBJ_0->pos.vz;
+            sup_work.value_54 = 0x100;
+            sup_work.value_58 = -0x150;
+            sup_work.value_5c = -0x20;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_1++;
             break;
         case 2:
             MojiTaskExec(0, SUP_SCRIPT, 0x8F);
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             break;
         case 3:
             if (Moji_flag >= 0)
@@ -1521,13 +1521,13 @@ void sup_save(void)
                 switch (Moji_flag & 0xFF)
                 {
                     case 1:
-                        D_801DC208.routine_1 = 4;
+                        sup_work.routine_1 = 4;
                         break;
                     case 3:
-                        D_801DC208.routine_1 = 9;
+                        sup_work.routine_1 = 9;
                         break;
                     default:
-                        D_801DC208.routine_1 = 2;
+                        sup_work.routine_1 = 2;
                         break;
                 }
             }
@@ -1536,29 +1536,29 @@ void sup_save(void)
             sup_save_card();
             break;
         case 9:
-            D_801DC208.vec_28   = D_801DC208.vec_0c;
-            D_801DC208.value_38 = D_801DC208.value_1c;
-            D_801DC208.value_3c = D_801DC208.value_20;
-            D_801DC208.value_40 = D_801DC208.value_24;
-            D_801DC208.value_44 = 0x40;
-            D_801DC208.value_48 = -0x96;
-            D_801DC208.value_4c = 0;
-            D_801DC208.value_54 = 0x180;
-            D_801DC208.value_58 = 0;
-            D_801DC208.value_5c = 0x80;
-            D_801DC208.value_0a = 0x10;
-            D_801DC208.routine_1++;
+            sup_work.vec_28   = sup_work.vec_0c;
+            sup_work.value_38 = sup_work.value_1c;
+            sup_work.value_3c = sup_work.value_20;
+            sup_work.value_40 = sup_work.value_24;
+            sup_work.value_44 = 0x40;
+            sup_work.value_48 = -0x96;
+            sup_work.value_4c = 0;
+            sup_work.value_54 = 0x180;
+            sup_work.value_58 = 0;
+            sup_work.value_5c = 0x80;
+            sup_work.value_0a = 0x10;
+            sup_work.routine_1++;
             break;
         case 1:
         case 10:
-            if (--D_801DC208.value_0a == 0)
+            if (--sup_work.value_0a == 0)
             {
-                D_801DC208.routine_1++;
+                sup_work.routine_1++;
             }
             sup_cam_move();
             break;
         case 11:
-            *(uint32 *)&D_801DC208.routine_0 = 1;
+            *(uint32 *)&sup_work.routine_0 = 1;
             break;
     }
     sup_draw();
@@ -1566,15 +1566,15 @@ void sup_save(void)
 
 void sup_save_card(void)
 {
-    switch (D_801DC208.routine_2)
+    switch (sup_work.routine_2)
     {
         case 0:
-            D_801DC208.routine_2 += Card_screen_exec(1);
+            sup_work.routine_2 += Card_screen_exec(1);
             break;
         case 1:
             MojiTaskKill();
-            D_801DC208.routine_1 = 2;
-            D_801DC208.routine_2 = 0;
+            sup_work.routine_1 = 2;
+            sup_work.routine_2 = 0;
             break;
     }
 }
@@ -1606,20 +1606,20 @@ void sup_pl_pos_set(sint32 i)
 // weapon 0xB, reloads the player's parts and refills the weapon, then leaves (state 2).
 void sup_weapon_give(void)
 {
-    switch (D_801DC208.routine_1)
+    switch (sup_work.routine_1)
     {
         case 0:
             MojiTaskExec(0, SUP_SCRIPT, 0x1E);
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             break;
         case 1:
             if (Moji_flag >= 0)
             {
-                D_801DC208.routine_1++;
+                sup_work.routine_1++;
             }
             break;
         case 2:
-            D_801DC208.routine_1++;
+            sup_work.routine_1++;
             break;
         case 3:
             sup_pl_pos_set(8);
@@ -1629,7 +1629,7 @@ void sup_weapon_give(void)
             Player_work.value_44f                         = 1;
             Sce_pl_parts_load();
             Player_weapon_refill();
-            *(uint32 *)&D_801DC208.routine_0 = 2;
+            *(uint32 *)&sup_work.routine_0 = 2;
             break;
     }
     sup_draw();

@@ -2326,7 +2326,8 @@ void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
             ctl->child_D0->position_fixed = wp->position_fixed;
             ctl->child_D0->rotation.y     = wp->rotation.y;
             Obj_pos_move(&ctl->child_D0->position, &ctl->child_D0->position_fixed.v, wp->rotation.y,
-                         D_8011AB54.x * 16, D_8011AB54.y * 16, D_8011AB54.z * 16);
+                         st0b_w5a4_0c_01_child_ofs.x * 16, st0b_w5a4_0c_01_child_ofs.y * 16,
+                         st0b_w5a4_0c_01_child_ofs.z * 16);
             ctl->hit_90.pos_0   = ctl->child_D0->position;
             ctl->hit_90.pos_0.y = ctl->child_D0->position.y - 0x40;
             Set_Atari(&ctl->hit_90, 0x60, 0, 0x8000, wp->value_1, &ctl->hit_90.hit_8, 0x04080000, 0,
@@ -2845,7 +2846,9 @@ void st0b_w5a4_0c_01_gun_fire(ST0B_OBJ *wp)
                             shell->position_fixed.z = shell->position.z << 16;
                             shell->angle_64 = (wp->rotation.y + act->angle_4 + 0x800) & 0xFFF;
                             Obj_pos_move(&shell->position, &shell->position_fixed, shell->angle_64,
-                                         D_8011ABCC.x * 16, D_8011ABCC.y * 16, D_8011ABCC.z * 16);
+                                         st0b_w5a4_0c_01_gun_ofs.x * 16,
+                                         st0b_w5a4_0c_01_gun_ofs.y * 16,
+                                         st0b_w5a4_0c_01_gun_ofs.z * 16);
                             shell->dist_9C =
                                 Calc_distance_xz(&pl->position.x, &wp->position.x) / 24;
                             shell->height_A0 = (pl->position.y - wp->position.y >= 0
@@ -2962,7 +2965,8 @@ void st0b_w5a4_0c_01_shoot_run(ST0B_OBJ *wp)
                     shot->position       = wp->position;
                     shot->position_fixed = wp->position_fixed;
                     Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y,
-                                 D_8011ABD4 << 4, D_8011ABD6 << 4, D_8011ABD8 << 4);
+                                 st0b_w5a4_0c_01_shot_ofs << 4, st0b_w5a4_0c_01_shot_ofs_y << 4,
+                                 st0b_w5a4_0c_01_shot_ofs_z << 4);
                     ctl->flags_0 |= 0x800;
                     st->step_1++;
                 }
@@ -2982,7 +2986,8 @@ void st0b_w5a4_0c_01_shoot_run(ST0B_OBJ *wp)
                 shot->position       = wp->position;
                 shot->position_fixed = wp->position_fixed;
                 Obj_pos_move(&shot->position, &shot->position_fixed.v, wp->rotation.y,
-                             D_8011ABD4 << 4, D_8011ABD6 << 4, D_8011ABD8 << 4);
+                             st0b_w5a4_0c_01_shot_ofs << 4, st0b_w5a4_0c_01_shot_ofs_y << 4,
+                             st0b_w5a4_0c_01_shot_ofs_z << 4);
             }
             else
             {
@@ -3193,13 +3198,15 @@ sint32 st0b_w5a4_0c_01_volley_shot_open(ST0B_OBJ *wp, sint32 side)
         fx->position_fixed.v.z = fx->position.z << 16;
         if (side != 0)
         {
-            Obj_pos_move(&fx->position, &fx->position_fixed.v, wp->rotation.y, D_8011ABE4 << 4,
-                         D_8011ABE6 << 4, D_8011ABE8 << 4);
+            Obj_pos_move(&fx->position, &fx->position_fixed.v, wp->rotation.y,
+                         st0b_w5a4_0c_01_volley_ofs << 4, st0b_w5a4_0c_01_volley_ofs_y << 4,
+                         st0b_w5a4_0c_01_volley_ofs_z << 4);
         }
         else
         {
-            Obj_pos_move(&fx->position, &fx->position_fixed.v, wp->rotation.y, D_8011ABE4 << 4,
-                         D_8011ABE6 << 4, -D_8011ABE8 << 4);
+            Obj_pos_move(&fx->position, &fx->position_fixed.v, wp->rotation.y,
+                         st0b_w5a4_0c_01_volley_ofs << 4, st0b_w5a4_0c_01_volley_ofs_y << 4,
+                         -st0b_w5a4_0c_01_volley_ofs_z << 4);
         }
         ctl->rot_48.words[0] = 0;
         ctl->rot_48.words[1] = 0;

@@ -13,8 +13,8 @@ void st06_em24_03_action_2(ST06_ACTOR *wp)
             wp->turn_64 = 0x20;
             // fall through
         case 1:
-            turn = Muku(&wp->position, &D_801253AC,
-                                 (wp->rotation.y + wp->ctl.timer_A) & 0xFFF, wp->turn_64);
+            turn = Muku(&wp->position, &st06_em24_03_look_pos,
+                        (wp->rotation.y + wp->ctl.timer_A) & 0xFFF, wp->turn_64);
             wp->ctl.timer_A = (wp->ctl.timer_A + turn) & 0xFFF;
             if (turn == 0)
             {
@@ -1083,7 +1083,7 @@ void st06_em2d_variant_0_init(ST06_OBJ *wp)
         wp->data_78        = NULL;
         wp->position.y += Scr_height_check(wp);
         wp->position_fixed.v.y = wp->position.y << 16;
-        anim                   = &D_801254A4[wp->routine_0];
+        anim                   = &st06_em2d_anim_tbl[wp->routine_0];
         EM_Char_Set(wp, anim->anim_0, anim->arg_1);
         wp->u_C.b.byte_D = 0;
         wp->u_E.b.byte_E = 1;
@@ -1111,7 +1111,7 @@ void st06_em2d_variant_0_state_1(ST06_OBJ *wp)
 
     if (wp->routine_1 == 0)
     {
-        anim = &D_801254A4[wp->routine_0];
+        anim = &st06_em2d_anim_tbl[wp->routine_0];
         EM_Char_Set(wp, anim->anim_0, anim->arg_1);
         wp->u_C.b.byte_C = anim->loops_2;
         wp->routine_1++;
@@ -1148,7 +1148,7 @@ void st06_em2d_variant_0_state_8(STAGE_OBJ *wp)
 
     if (wp->routine_1 == 0)
     {
-        anim = &D_801254A4[wp->routine_0];
+        anim = &st06_em2d_anim_tbl[wp->routine_0];
         EM_Char_Set(wp, anim->anim_0, anim->arg_1);
         wp->routine_1++;
     }

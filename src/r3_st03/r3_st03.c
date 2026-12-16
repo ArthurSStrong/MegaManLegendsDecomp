@@ -717,7 +717,7 @@ void st03_smoke_columns_open(sint32 set)
     switch (set)
     {
         case 0:
-            emit = D_80115148;
+            emit = st03_smoke_column_set_0;
             st03_smoke_sparks[0] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[0][0].width_8,
                                        ST03_EMIT_TBL[0][0].growth_9, ST03_EMIT_TBL[0][0].count_A,
@@ -739,7 +739,7 @@ void st03_smoke_columns_open(sint32 set)
                                        ST03_EMIT_TBL[0][3].rise_C, 0);
             break;
         case 1:
-            emit = D_80115188;
+            emit = st03_smoke_column_set_1;
             st03_smoke_sparks[0] =
                 st03_smoke_column_open(&emit->pos, ST03_EMIT_TBL[1][0].width_8,
                                        ST03_EMIT_TBL[1][0].growth_9, ST03_EMIT_TBL[1][0].count_A,
@@ -1026,7 +1026,7 @@ void st03_event_08_step_1(STAGE_ROOM_WORK *wp)
             {
                 break;
             }
-            turn = Muku(&pl->position, &D_801164DC, pl->rotation.y, 0x20);
+            turn = Muku(&pl->position, &st03_event_08_pl_goal, pl->rotation.y, 0x20);
             if ((sint16)turn == 0)
             {
                 pl->anim_448 = 0x30;
@@ -1544,9 +1544,9 @@ void st03_event_08_step_4(STAGE_ROOM_WORK *wp)
             }
             break;
         case 15:
-            spawned       = ST03_SPAWNED_0;
-            D_8011CA84    = Muku(&pl->pos_438, &spawned->position, pl->rot_440.y, 0x50);
-            pl->rot_440.y = (pl->rot_440.y + D_8011CA84) & 0xFFF;
+            spawned               = ST03_SPAWNED_0;
+            st03_event_08_pl_turn = Muku(&pl->pos_438, &spawned->position, pl->rot_440.y, 0x50);
+            pl->rot_440.y         = (pl->rot_440.y + st03_event_08_pl_turn) & 0xFFF;
             Pl_pos_set(pl, 0x200, 0, 0);
             if (--wp->timer_C < 0)
             {

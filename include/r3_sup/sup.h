@@ -105,22 +105,22 @@ typedef struct
     uint8 reserveda3;
 } SUP_WORK;
 
-// D_801DC208.value_60 as a scalar of its own: sup_weapon_equip_select reaches it by symbol each
+// sup_work.value_60 as a scalar of its own: sup_weapon_equip_select reaches it by symbol each
 // time.
-extern sint32 D_801DC268;
-// D_801DC208.anim_94 as a scalar of its own: sup_develop_run's case 5 stores it by symbol, which
+extern sint32 sup_weapon_cursor;
+// sup_work.anim_94 as a scalar of its own: sup_develop_run's case 5 stores it by symbol, which
 // lets the following routine_3 increment keep its address register.
 #ifdef PORT
-#define D_801DC29C (D_801DC208.anim_94)
+#define D_801DC29C (sup_work.anim_94)
 #else
 extern sint16 D_801DC29C;
 #endif
 
 // The module's own globals (its .data).
-extern SUP_FUNC sup_tbl[];        // D_801DC208.routine_0 handlers
+extern SUP_FUNC sup_tbl[];        // sup_work.routine_0 handlers
 extern SUP_OBJ_FUNC sup_obj0_tbl[]; // SUP_OBJ_0 routine_0 handlers
 extern SUP_OBJ_FUNC sup_obj1_tbl[]; // SUP_OBJ_1 routine_0 handlers
-extern SUP_WORK D_801DC208;
+extern SUP_WORK sup_work;
 
 // ROCK_NEO.EXE.
 // The current drawing buffer, as far as its ordering-table link.
@@ -234,8 +234,8 @@ extern SUP_CAM sup_cam_tbl[];
 extern SVECTOR sup_pl_pos_tbl[];
 extern SVECTOR D_801DBF48[]; // sprite positions; pad holds value_3
 extern uint16 D_801DC0A4[];  // value_60 by Player_work.value_172
-extern uint16 D_801DC0C8[];  // per kind: scenario flags (minus 0x4C0) of sprites 13 to 25, part row
-extern uint8 D_801DC088[][2]; // message by kind
+extern uint16 sup_weapon_tbl[];       // weapon of each slot (flag 0x4C0 + id: available)
+extern uint8 sup_weapon_msg_tbl[][2]; // message by slot
 extern uint8 D_801DC1E4[];    // message by kind
 extern uint8 D_801DC1F4[];    // message by kind // player start position and direction
 extern sint8 D_801DC138[];    // sup_pl_pos_set argument by Game_work.value_50

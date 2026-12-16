@@ -1069,8 +1069,9 @@ void st0a_w5a4_01_01_action_8(ST0A_EM *wp)
                 wp->ext.fpos_70 = wp->position_fixed.v;
                 fpos            = &wp->ext.fpos_70;
                 Obj_pos_move(pos, fpos, wp->rotation.y, 0xD00, -(wp->ext.value_6 << 9), 0);
-                Obj_pos_move(pos, fpos, wp->ext.value_6 << 9, D_80116290[wp->routine_3 * 4],
-                             D_80116292[wp->routine_3 * 4], 0);
+                Obj_pos_move(pos, fpos, wp->ext.value_6 << 9,
+                             st0a_w5a4_01_01_fx_ofs_tbl[wp->routine_3 * 4],
+                             st0a_w5a4_01_01_fx_ofs_tbl_y[wp->routine_3 * 4], 0);
                 fx = Open_EFFECT_WORK();
                 if (fx != NULL)
                 {

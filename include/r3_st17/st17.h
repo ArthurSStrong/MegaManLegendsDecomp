@@ -218,9 +218,9 @@ void st17_event_35_script_1_step_12(STAGE_OBJ *wp);
 void st17_entry_set(uint8 value);
 
 extern uint8 st17_boss_part_fx_0_uv_tbl[]; // sprite u, v pairs
-extern uint8 D_8011C265[];
+extern uint8 st17_boss_part_fx_0_uv_tbl_v[];
 extern uint8 st17_burst_flash_uv_tbl[];
-extern uint8 D_8011C271[];
+extern uint8 st17_burst_flash_uv_tbl_v[];
 void st17_burst_flash_anim(STAGE_FX *wp);
 
 extern sint8 st17_w5a4_0f_00_bob_tbl[];

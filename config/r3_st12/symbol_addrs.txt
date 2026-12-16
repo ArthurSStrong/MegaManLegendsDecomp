@@ -286,3 +286,4 @@ st12_room0_swap_cells = 0x801087C0;
 st12_room0_swap_models = 0x801087E0;
 st12_script_0b60_swap_cells = 0x80108AC0;
 st12_script_0b60_swap_models = 0x80108AE0;
+st12_w50_20_rot_y_tbl = 0x80108BA0;

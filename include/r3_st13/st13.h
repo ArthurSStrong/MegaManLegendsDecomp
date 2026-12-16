@@ -566,7 +566,7 @@ extern uint8 D_80118D48;
 extern uint8 D_80118D4C;
 extern uint8 st13_event_camera[];
 extern STAGE_ROOM2_FUNC st13_event_script[];
-extern ST13_REC10 *D_801177FC[];
+extern ST13_REC10 *st13_w50_2b_room_tbl[];
 extern ST13_REC_FUNC st13_w50_2b_main_tbl[];
 extern sint32 st13_room_automap_tbl[];
 extern void *st13_room_spawn_tbl[];

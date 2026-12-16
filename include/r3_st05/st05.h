@@ -652,8 +652,8 @@ extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
 extern sint32 st05_w5a4_09_05_anim_tbl[];
 extern sint32 D_80131A88;
 extern sint32 D_80131AC0;
-extern sint8 D_80131B00[];
-extern sint8 D_80131B01[];
+extern sint8 st05_w5a4_09_05_face_cell_tbl[];
+extern sint8 st05_w5a4_09_05_face_cell_tbl_1[];
 extern uint8 st05_w5a4_09_05_box[];
 extern sint16 *D_80131B84;
 // The five lip-sync scripts D_80131B84..D_80131B94 read as one table (st05_w5a4_09_06_action_0):

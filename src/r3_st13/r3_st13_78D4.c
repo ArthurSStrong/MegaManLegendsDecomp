@@ -12,7 +12,7 @@ void st13_w50_2b_init(STAGE_OBJ *wp)
     uint8 i;
     sint16 dx;
     sint16 dz;
-    rec = D_801177FC[Game_work.value_51];
+    rec = st13_w50_2b_room_tbl[Game_work.value_51];
     pl  = &STAGE_PL;
     switch (wp->routine_1)
     {
@@ -153,7 +153,8 @@ void st13_w50_2b_main_3(STAGE_OBJ *wp)
 
 void st13_w50_2b_main(STAGE_OBJ *wp)
 {
-    st13_w50_2b_main_tbl[wp->routine_1](wp, &D_801177FC[Game_work.value_51][wp->u_C.b.byte_C]);
+    st13_w50_2b_main_tbl[wp->routine_1](
+        wp, &st13_w50_2b_room_tbl[Game_work.value_51][wp->u_C.b.byte_C]);
 }
 
 void st13_w50_2b_move(STAGE_OBJ *wp)

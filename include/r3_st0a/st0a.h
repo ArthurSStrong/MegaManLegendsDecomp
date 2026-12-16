@@ -877,8 +877,8 @@ extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];
 extern STCOM_SVECTOR st0a_w5a4_01_01_center[];
 extern STCOM_FIXED_VECTOR st0a_w5a4_01_01_center_fixed; // the same point in 16.16
 extern STCOM_SVECTOR st0a_w5a4_01_01_hit_ofs[6];   // the six hit points' offsets, in 16ths
-extern sint16 D_80116290[];
-extern sint16 D_80116292[];
+extern sint16 st0a_w5a4_01_01_fx_ofs_tbl[];
+extern sint16 st0a_w5a4_01_01_fx_ofs_tbl_y[];
 extern ST0A_TALK_FUNC st0a_w5a4_0b_variant_tbl[];
 extern void *st0a_face_eyes_tbl_0[];
 extern void *st0a_face_mouth_tbl_0[];

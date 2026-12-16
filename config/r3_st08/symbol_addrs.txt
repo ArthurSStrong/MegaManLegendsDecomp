@@ -565,3 +565,6 @@ st08_room0_list = 0x80112F80;
 st08_room0_cmds = 0x80112980;
 st08_room0_script_6_list = 0x80112F88;
 st08_room0_script_6_cmds = 0x80112A70;
+st08_em4a_01_anim_tbl = 0x80113B1C;
+st08_event_51_prize_base = 0x80113220;
+st08_event_51_prize_ofs = 0x80113224;

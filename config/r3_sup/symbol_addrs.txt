@@ -49,3 +49,7 @@ sup_weapon_upgrade_stat = 0x801D99CC; // type:func
 sup_weapon_bar_draw = 0x801DA7DC; // type:func
 sup_weapon_give = 0x801DBD78; // type:func
 sup_message_wait = 0x801D8448; // type:func
+sup_work = 0x801DC208;
+sup_weapon_cursor = 0x801DC268;
+sup_weapon_tbl = 0x801DC0C8;
+sup_weapon_msg_tbl = 0x801DC088;

@@ -1247,9 +1247,9 @@ sint32 st06_w5a4_0d_01_area_check(ST06_CRAB *wp)
     sint32 dx;
     sint32 dz;
 
-    dx = (wp->position.x >> 9) - D_801258C0;
-    dz = (wp->position.z >> 9) - D_801258C2;
-    if ((uint32)dx < D_801258C4 && (uint32)dz < D_801258C6)
+    dx = (wp->position.x >> 9) - st06_w5a4_0d_01_area;
+    dz = (wp->position.z >> 9) - st06_w5a4_0d_01_area_z;
+    if ((uint32)dx < st06_w5a4_0d_01_area_w && (uint32)dz < st06_w5a4_0d_01_area_d)
     {
         return 0;
     }
@@ -1303,7 +1303,7 @@ sint32 st06_w5a4_0d_01_homing_fire(ST06_CRAB *wp)
             shot->position.z        = wp->joint_180[st06_w5a4_0d_01_homing_fire_joint_tbl[i]].z;
             body->probe_38.words[0] = 0;
             body->probe_38.words[1] = 0;
-            body->probe_38.v.x      = (wp->rotation.x + D_801258C8[i]) & 0xFFF;
+            body->probe_38.v.x      = (wp->rotation.x + st06_w5a4_0d_01_pitch_tbl[i]) & 0xFFF;
             if (i < 3)
             {
                 body->probe_38.v.y = (wp->rotation.y + 0x400) & 0xFFF;

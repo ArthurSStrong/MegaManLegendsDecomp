@@ -676,3 +676,7 @@ st03_event_1c_area = 0x80114F30;
 st03_event_1c_area_z = 0x80114F31;
 st03_event_1c_area_w = 0x80114F32;
 st03_event_1c_area_d = 0x80114F33;
+st03_smoke_column_set_0 = 0x80115148;
+st03_smoke_column_set_1 = 0x80115188;
+st03_event_08_pl_goal = 0x801164DC;
+st03_event_08_pl_turn = 0x8011CA84;

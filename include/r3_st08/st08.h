@@ -138,8 +138,8 @@ void Sce_exit_lock_list(void *a, void *b);
 void Sce_exit_lock(sint32 a0, sint32 a1, sint32 a2);
 void Sce_flag_off(sint32 flag);
 void Moji_amount_set(sint32 arg);
-extern sint32 D_80113220;
-extern uint8 D_80113224;
+extern sint32 st08_event_51_prize_base;
+extern uint8 st08_event_51_prize_ofs;
 extern ST08_PAIR st08_event_51_prize_tbl[];
 void st08_em08_move(STAGE_OBJ *wp);
 
@@ -455,7 +455,7 @@ typedef struct
     uint8 hold;
 } ST08_ANIM;
 
-extern ST08_ANIM D_80113B1C[];
+extern ST08_ANIM st08_em4a_01_anim_tbl[];
 
 // Scene_work's object slots from +0x24 (the actors a scene drives).
 #define ST08_SCENE_OBJ(i) (*(void **)((uint8 *)&Scene_work + 0x24 + (i) * 4))

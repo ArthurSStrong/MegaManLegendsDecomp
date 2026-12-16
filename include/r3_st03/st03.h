@@ -631,9 +631,10 @@ extern sint8 st03_event_1c_area;
 extern sint8 st03_event_1c_area_z;
 extern uint8 st03_event_1c_area_w;
 extern uint8 st03_event_1c_area_d;
-extern ST03_EMIT D_80115148[4];
-extern ST03_EMIT D_80115188[4];
-// D_80115148 and D_80115188 at their literal address: st03_smoke_columns_open reads the fields this
+// The two sets of four smoke columns st03_smoke_columns_open opens.
+extern ST03_EMIT st03_smoke_column_set_0[4];
+extern ST03_EMIT st03_smoke_column_set_1[4];
+// The same two sets at their literal address: st03_smoke_columns_open reads the fields this
 // way, so GCC doesn't relate them to the walking pointer.
 #define ST03_EMIT_TBL ((ST03_EMIT(*)[4])0x80115148)
 extern STAGE_SCRIPT_ENTRY st03_level_slots[];
@@ -656,7 +657,7 @@ extern uint8 st03_event_08_camera_4[];
 extern uint8 st03_event_08_camera_5[];
 extern uint8 st03_event_08_script_5[];
 extern uint8 st03_event_08_camera_6[];
-extern STCOM_SVECTOR D_801164DC;
+extern STCOM_SVECTOR st03_event_08_pl_goal;
 extern uint8 st03_event_60_camera[];
 extern uint8 st03_room2_slots[];
 extern STAGE_ROOM2_FUNC st03_event_60_script[];
@@ -693,7 +694,7 @@ extern STAGE_SLOT_FUNC st03_shl15_action_tbl[];
 extern uint8 st03_shl15_box2[];
 extern uint8 st03_shl15_box[];
 extern ST03_SPARK *st03_smoke_sparks[4]; // the four spark emitters (st03_smoke_columns_open)
-extern sint16 D_8011CA84;
+extern sint16 st03_event_08_pl_turn;
 extern ST03_ACTOR Em_work_tbl[]; // ROCK_NEO: the 0x3C0-byte work slots
 extern uint8 st03_event_1c_skip;
 extern ST03_KIND **Em_param_tbl;

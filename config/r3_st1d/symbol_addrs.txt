@@ -435,3 +435,7 @@ st1d_gunner_save_fixed = 0x8011A6A0;
 st1d_gunner_base_save_pos = 0x8011A6B0;
 st1d_gunner_base_save_fixed = 0x8011A6B8;
 st1d_gunner_damage_origin = 0x80114C00;
+st1d_eve1a_count_flag_tbl = 0x801155AC;
+st1d_eve1a_fade_flag_tbl = 0x801155B8;
+st1d_w50_35_room_tbl = 0x80115220;
+st1d_w50_35_cell_attr = 0x8011A758;

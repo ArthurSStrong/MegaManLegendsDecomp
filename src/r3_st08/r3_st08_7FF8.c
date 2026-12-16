@@ -40,8 +40,8 @@ void st08_em4a_01_init(ST08_ACTOR *wp)
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
-    wp->anim_358                                     = D_80113B1C[0].anim;
-    wp->hold_359                                     = D_80113B1C[wp->index_35A].hold;
+    wp->anim_358                                     = st08_em4a_01_anim_tbl[0].anim;
+    wp->hold_359                                     = st08_em4a_01_anim_tbl[wp->index_35A].hold;
     EM_Char_Set(wp, wp->anim_358, 0);
     wp->data_78                 = NULL;
     wp->data_10                 = st08_em4a_01_box;
@@ -73,12 +73,12 @@ void st08_em4a_01_action_0(ST08_ACTOR *wp)
     }
     if (wp->hold_359 == 0)
     {
-        if (D_80113B1C[++wp->index_35A].anim == 0xFF)
+        if (st08_em4a_01_anim_tbl[++wp->index_35A].anim == 0xFF)
         {
             wp->index_35A = 0;
         }
-        wp->anim_358 = D_80113B1C[wp->index_35A].anim;
-        wp->hold_359 = D_80113B1C[wp->index_35A].hold;
+        wp->anim_358 = st08_em4a_01_anim_tbl[wp->index_35A].anim;
+        wp->hold_359 = st08_em4a_01_anim_tbl[wp->index_35A].hold;
         EM_Char_Set(wp, wp->anim_358, 0);
     }
     else
@@ -129,8 +129,8 @@ void st08_em4a_01_action_1(ST08_ACTOR *wp)
             {
                 pl->flags_bd &= ~0x40;
                 wp->index_35A = 0;
-                wp->anim_358  = D_80113B1C[0].anim;
-                wp->hold_359  = D_80113B1C[wp->index_35A].hold;
+                wp->anim_358  = st08_em4a_01_anim_tbl[0].anim;
+                wp->hold_359  = st08_em4a_01_anim_tbl[wp->index_35A].hold;
                 EM_Char_Set(wp, wp->anim_358, 0);
                 wp->routine_2 = 0;
                 wp->routine_1--;

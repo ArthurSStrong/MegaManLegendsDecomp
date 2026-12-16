@@ -101,7 +101,7 @@ void st1d_eve1a_init_1(STAGE_OBJ *wp)
         case 3:
             for (i = 0, count = 0; i < 3; i++)
             {
-                if (Sce_flag_test(D_801155AC[i]) != 0)
+                if (Sce_flag_test(st1d_eve1a_count_flag_tbl[i]) != 0)
                 {
                     count++;
                 }
@@ -127,7 +127,7 @@ void st1d_eve1a_init_2(ST1D_VIEW *wp)
 {
     if (wp->routine_1 == 0)
     {
-        if (Sce_flag_test(D_801155B8[Game_work.value_51]))
+        if (Sce_flag_test(st1d_eve1a_fade_flag_tbl[Game_work.value_51]))
         {
             Sound_fade_start(0x10);
             wp->routine_1++;

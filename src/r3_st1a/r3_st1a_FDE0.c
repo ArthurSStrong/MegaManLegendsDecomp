@@ -7,7 +7,7 @@ void st1a_em49_move(ST1A_VIEW *wp)
     {
         case 0:
             wp->flags_0 |= 2;
-            wp->variant_3 = D_80131EFD[wp->value_C * 3];
+            wp->variant_3 = st1a_em49_kind_tbl_variant[wp->value_C * 3];
             wp->kind_2    = st1a_em49_kind_tbl[wp->value_C * 3];
             Model_work_init(wp, &wp->variant_3);
             wp->kind_2           = 0x49;
@@ -39,7 +39,7 @@ void st1a_em49_move(ST1A_VIEW *wp)
             wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
             wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
             EM_Char_Move(wp);
-            Model_Shadow_Trans(wp, D_80131EFE[wp->value_C * 3], 0x200, 0);
+            Model_Shadow_Trans(wp, st1a_em49_kind_tbl_shadow[wp->value_C * 3], 0x200, 0);
             break;
         case 2:
             wp->value_D--;
@@ -49,7 +49,7 @@ void st1a_em49_move(ST1A_VIEW *wp)
                 wp->routine_0 = 1;
             }
             EM_Char_Move(wp);
-            Model_Shadow_Trans(wp, D_80131EFE[wp->value_C * 3], 0x200, 0);
+            Model_Shadow_Trans(wp, st1a_em49_kind_tbl_shadow[wp->value_C * 3], 0x200, 0);
             break;
     }
 }
@@ -6679,7 +6679,7 @@ void st1a_w5a4_16_00_action_2(ST1A_OBJ *wp)
         case 2:
             wp->rotation.y +=
                 Muku(&wp->position, &Player_work.position, wp->rotation.y & 0xFFF, 0x80);
-            wp->position.y += (sint8)D_80132F10[wp->value_A4];
+            wp->position.y += (sint8)st1a_w5a4_16_00_action_2_dy_tbl[wp->value_A4];
             wp->position_fixed.v.y = wp->position.y << 16;
             if (wp->value_A7 < 0)
             {
@@ -6889,7 +6889,7 @@ void st1a_w5a4_16_00_action_3(ST1A_OBJ *wp)
                 aim->target_0.y = Player_work.position.y + ((vec.y * 25) >> 10);
                 aim->target_0.z = Player_work.position.z + ((vec.z * 25) >> 10);
             }
-            wp->position.y += (sint8)D_80132F20[wp->value_A4];
+            wp->position.y += (sint8)st1a_w5a4_16_00_action_3_dy_tbl[wp->value_A4];
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->rotation.y +=
                 Muku(&wp->position, &aim->target_0, wp->rotation.y & 0xFFF, 0x80);
@@ -7007,7 +7007,7 @@ void st1a_w5a4_16_00_action_4(ST1A_OBJ *wp)
         case 2:
             wp->rotation.y +=
                 Muku(&wp->position, &Player_work.position, wp->rotation.y & 0xFFF, 0x80);
-            wp->position.y += (sint8)D_80132F3C[wp->value_A4];
+            wp->position.y += (sint8)st1a_w5a4_16_00_action_4_dy_tbl[wp->value_A4];
             wp->position_fixed.v.y = wp->position.y << 16;
             if (wp->value_A7 < 0)
             {
@@ -7279,7 +7279,7 @@ void st1a_w5a4_16_00_action_6(ST1A_OBJ *wp)
             }
             wp->rotation.y +=
                 Muku(&wp->position, &Player_work.position, wp->rotation.y & 0xFFF, 0x80);
-            wp->position.y += (sint8)D_80132F58[wp->value_A4];
+            wp->position.y += (sint8)st1a_w5a4_16_00_action_6_dy_tbl[wp->value_A4];
             wp->position_fixed.v.y = wp->position.y << 16;
             if (wp->value_A7 < 0 && aim->count_CC >= 0x5B)
             {

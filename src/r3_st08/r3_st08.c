@@ -671,8 +671,9 @@ void st08_event_51_prize_set(STAGE_ROOM *wp)
 {
     if (ST08_GAME_WORD(0x120) == 3)
     {
-        Moji_amount_set(D_80113220 +
-                      (Scene_work.value_A - D_80113224) * (Scene_work.value_A - D_80113224) * 2);
+        Moji_amount_set(st08_event_51_prize_base +
+                        (Scene_work.value_A - st08_event_51_prize_ofs) *
+                            (Scene_work.value_A - st08_event_51_prize_ofs) * 2);
     }
     else
     {

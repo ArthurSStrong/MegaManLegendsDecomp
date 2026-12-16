@@ -73,7 +73,7 @@ void st12_w50_20_move(ST12_OBJ50 *wp)
         case 1:
             ST12_IDENTITY(&wp->matrix);
             rot.x      = wp->value_C;
-            rot.y      = D_80108BA0[wp->variant_3];
+            rot.y      = st12_w50_20_rot_y_tbl[wp->variant_3];
             m.words[0] = 0x1000;
             rot.z      = 0;
             m.words[1] = 0;

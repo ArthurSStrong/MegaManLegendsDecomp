@@ -596,8 +596,8 @@ void st1a_shl33_charge(ST1A_DART *wp)
         VectorNormalS(&v, &wp->velocity);
         wp->dir_CC     = wp->velocity;
         dir            = wp->dir_CC;
-        wp->life_6E    = D_80133128;
-        speed          = (sint16)D_80133128;
+        wp->life_6E    = st1a_shl33_speed;
+        speed          = (sint16)st1a_shl33_speed;
         wp->velocity.x = (dir.x * speed) >> 4;
         wp->velocity.y = (dir.y * speed) >> 4;
         wp->velocity.z = (dir.z * speed) >> 4;
@@ -682,10 +682,10 @@ void st1a_shl33_fly(ST1A_DART *wp)
             wp->velocity.z = (out.z * speed) >> 4;
             speed          = wp->life_6E;
         } while (0);
-        speed += D_8013312C;
-        if (speed >= D_80133130)
+        speed += st1a_shl33_accel;
+        if (speed >= st1a_shl33_max_speed)
         {
-            wp->life_6E = D_80133130;
+            wp->life_6E = st1a_shl33_max_speed;
         }
         else
         {

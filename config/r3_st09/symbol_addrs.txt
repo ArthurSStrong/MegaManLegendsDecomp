@@ -567,3 +567,6 @@ st09_gunner_damage_origin = 0x8011DE34;
 st09_crate_scale = 0x8011E4FC;
 st09_crate_scale_y = 0x8011E500;
 st09_crate_scale_z = 0x8011E504;
+st09_shl0b_scale = 0x8011E9B8;
+st09_shl0b_scale_y = 0x8011E9BC;
+st09_shl0b_scale_z = 0x8011E9C0;

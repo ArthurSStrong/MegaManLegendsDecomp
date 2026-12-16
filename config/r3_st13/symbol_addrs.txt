@@ -709,3 +709,4 @@ st13_bomb_thrower_goal = 0x80118D2C;
 st13_eve18_gauge_color_0 = 0x80118C74;
 st13_eve18_gauge_color_1 = 0x80118C78;
 st13_eve18_gauge_color_2 = 0x80118C7C;
+st13_w50_2b_room_tbl = 0x801177FC;

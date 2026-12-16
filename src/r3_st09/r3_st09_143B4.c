@@ -593,10 +593,10 @@ void st09_shl0b_main(ST09_SLIDER *wp)
     st09_shl0b_action_tbl[wp->routine_1](wp);
     wp->pos_AC = wp->position;
     RotMatrix(&wp->rotation, &wp->matrix_8C.m);
-    D_8011E9B8[0].x = 0x200;
-    D_8011E9BC      = 0x200;
-    D_8011E9C0      = 0x200;
-    ScaleMatrix(&wp->matrix_8C.m, D_8011E9B8);
+    st09_shl0b_scale[0].x = 0x200;
+    st09_shl0b_scale_y    = 0x200;
+    st09_shl0b_scale_z    = 0x200;
+    ScaleMatrix(&wp->matrix_8C.m, st09_shl0b_scale);
     if (wp->flags_0 & 2)
     {
         Model_Shadow_Trans(wp, 0x50, 0x200, 0);

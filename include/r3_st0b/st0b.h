@@ -557,19 +557,19 @@ extern STAGE_ROOM2_FUNC st0b_event_26_script_1[];
 extern uint8 D_8011AAF0[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4]; // four points per room, from room 2
 extern uint8 st0b_w5a4_0c_01_box[];
-extern STCOM_SVECTOR D_8011AB54;
+extern STCOM_SVECTOR st0b_w5a4_0c_01_child_ofs;
 extern sint16 D_8011AB56;
 extern sint16 D_8011AB58;
 extern uint16 D_8011ABA4[][4];
 extern uint8 D_8011ABA6[][8];
 extern uint8 D_8011ABC4[];
-extern sint16 D_8011ABD4;
-extern sint16 D_8011ABD6;
-extern sint16 D_8011ABD8;
+extern sint16 st0b_w5a4_0c_01_shot_ofs;
+extern sint16 st0b_w5a4_0c_01_shot_ofs_y;
+extern sint16 st0b_w5a4_0c_01_shot_ofs_z;
 extern uint8 st0b_w5a4_0c_01_damage_pal_tbl[];
-extern sint16 D_8011ABE4;
-extern sint16 D_8011ABE6;
-extern sint16 D_8011ABE8;
+extern sint16 st0b_w5a4_0c_01_volley_ofs;
+extern sint16 st0b_w5a4_0c_01_volley_ofs_y;
+extern sint16 st0b_w5a4_0c_01_volley_ofs_z;
 extern uint8 D_8011ABFC[];
 extern uint8 st0b_smoke_u_tbl[];
 extern sint16 D_8011B424[]; // st0b_sub_dive: the glow level per palette slot
@@ -2688,7 +2688,7 @@ typedef struct
     uint8 reservedA4[0x68];            // A4
 } ST0B_SHELL;
 
-extern STCOM_SVECTOR D_8011ABCC;
+extern STCOM_SVECTOR st0b_w5a4_0c_01_gun_ofs;
 
 extern ST0B_OBJ_FUNC st0b_w5a4_0c_01_break_tbl[];
 

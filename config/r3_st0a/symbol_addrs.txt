@@ -472,3 +472,5 @@ st0a_face_eyes_tbl_1 = 0x8011638C;
 st0a_face_mouth_tbl_1 = 0x80116398;
 st0a_w5a4_01_01_center = 0x80116248;
 st0a_w5a4_01_01_center_fixed = 0x80116250;
+st0a_w5a4_01_01_fx_ofs_tbl = 0x80116290;
+st0a_w5a4_01_01_fx_ofs_tbl_y = 0x80116292;
