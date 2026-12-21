@@ -97,7 +97,7 @@ void st0d_wake_end(STAGE_OBJ *wp)
 // len is a sint16: as a sint32 it swaps s1/s2 with frame's extension. The position words are
 // read through casts: scalar stack loads may move above the packet's struct stores, as in retail.
 // The local copy of frame orders the spill slots (rot at 0x18, frame at 0x20), and the (sint16)
-// casts stop fold-const reassociating the constants. The same code as st0b's func_80115780.
+// casts stop fold-const reassociating the constants. The same code as st0b_wake_stern_draw.
 void st0d_wake_stern_draw(ST0D_FLAMES *wp, sint16 angle, sint8 arg)
 {
     STCOM_SVECTOR pos;

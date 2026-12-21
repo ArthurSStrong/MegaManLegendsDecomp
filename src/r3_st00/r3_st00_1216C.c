@@ -472,7 +472,7 @@ void st00_w50_03_variant_2_1_1(STAGE_MATRIX_OBJ *wp)
 
     pl     = ST00_SCENE.slot_24[0];
     top    = pl->pal[6].value_4;
-    height = D_8011C9FC[pl->u_E.b.byte_E][*pl->anim_98];
+    height = st00_w50_03_height_tbl[pl->u_E.b.byte_E][*pl->anim_98];
     if (wp->pos_38.y >= top - height)
     {
         wp->pos_38.y = top - height;

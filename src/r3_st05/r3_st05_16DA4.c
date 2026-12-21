@@ -3625,7 +3625,7 @@ void st05_w5a4_09_05_main(ST05_HOLDER *wp)
             case 8:
                 st05_w5a4_09_05_face = 1;
                 wp->u_C.b.byte_D     = 3;
-                EM_Char_Set(wp, D_80131A88, 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_3, 0);
                 break;
             case 6:
             case 9:
@@ -3675,7 +3675,7 @@ void st05_w5a4_09_05_state_2(ST05_HOLDER *wp)
         {
             case 9:
                 wp->u_C.b.byte_D = 0xA;
-                EM_Char_Set(wp, D_80131AC0, 0);
+                EM_Char_Set(wp, st05_w5a4_09_05_anim_10, 0);
                 break;
             case 10:
             case 11:

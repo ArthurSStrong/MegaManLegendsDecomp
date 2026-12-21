@@ -795,7 +795,8 @@ extern uint8 st00_stcom19_blink_color_tbl[];
 extern uint16 st00_w50_02_pos_tbl[];
 extern uint16 st00_w50_02_pos_tbl_y[];
 extern uint16 st00_w50_02_pos_tbl_z[];
-extern uint8 *D_8011C9FC[];
+// By slot_24[0]'s byte_E, then its animation frame: how far below its top variant 2 stays.
+extern uint8 *st00_w50_03_height_tbl[];
 extern uint8 st00_w50_03_uv_tbl[][2]; // by frame: u, v (st00_w50_03_variant_4_1_1)
 extern STCOM_FIXED_VECTOR st00_crate_scale[];
 extern sint32 st00_crate_scale_y;

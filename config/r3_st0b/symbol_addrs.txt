@@ -740,3 +740,4 @@ st0b_w5a4_0c_01_gun_step_tbl = 0x8011ABC4;
 st0b_w5a4_0c_01_volley_phase_tbl = 0x8011AAF0;
 st0b_sub_dive_tint_y_tbl = 0x8011B424;
 st0b_ferry_steps_frames = 0x8011BB50;
+st0b_w5a4_0c_02_smoke_origin = 0x8011ABFC;

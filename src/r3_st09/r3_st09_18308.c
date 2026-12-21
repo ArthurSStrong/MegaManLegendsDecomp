@@ -98,7 +98,7 @@ void st09_stcom19_move_init_1864c(STAGE_PANEL_WORK *wp)
 }
 
 // Starts the panel turning when the player stands on it; panel 4 also draws a sprite.
-// The unused locals are retail's frame size (as in st00 func_80112568).
+// The unused locals are retail's frame size (as in st00_stcom19_wait_open).
 void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR_W pos;

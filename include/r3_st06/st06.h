@@ -584,9 +584,10 @@ extern sint16 Sin_tbl[];
 extern sint16 Pl_demo_pad[];
 extern uint8 D_80100474[];
 extern sint32 st06_room_shade_idx[];
-extern uint8 D_80122668[];
-extern uint8 D_80122678[];
-extern uint8 D_80122680[];
+// Map cells the room-0 scripts test with Scr_cell_attr (0x4B) to pick which objects to end.
+extern uint8 st06_room0_cell_pos_0[];
+extern uint8 st06_room0_cell_pos_1[];
+extern uint8 st06_room0_cell_pos_2[];
 extern uint8 st06_exit_lock_ids[];
 extern uint8 st06_exit_lock_tbl[][8];
 // A record st06_em_open spawns an object from: kind, handler, variant, a word for +0xC, and the

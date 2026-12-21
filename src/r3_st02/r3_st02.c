@@ -2577,9 +2577,9 @@ void st02_jet_flame_puffs(STAGE_FX *wp)
 }
 
 // The jet flame (effect kind 6, also in ST00 and ST16): an engine flame attached to its parent
-// at an offset (st02_jet_flame_open), as the ship that takes off in ST00 (func_80104544) uses
-// two. Variants: 0 charges (sparks spiral in, st02_jet_flame_spark), 1 burns, 2 blasts (two
-// puffs, st02_jet_flame_puff), 3 only runs puffs.
+// at an offset (st02_jet_flame_open), as the ship that takes off in ST00
+// (st00_em0a_02_pose_1_1) uses two. Variants: 0 charges (sparks spiral in,
+// st02_jet_flame_spark), 1 burns, 2 blasts (two puffs, st02_jet_flame_puff), 3 only runs puffs.
 void st02_jet_flame_move(STAGE_FX *wp)
 {
     if (wp->routine_0 == 2)

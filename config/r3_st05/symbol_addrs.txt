@@ -1180,3 +1180,5 @@ st05_w5a4_09_05_face_cell_tbl_1 = 0x80131B01;
 st05_w50_32_choice_tbl = 0x801378BD;
 st05_w5a4_09_06_mouth_script_tbl = 0x80131B84;
 st05_em1a_action_6_range_tbl = 0x801313C8;
+st05_w5a4_09_05_anim_3 = 0x80131A88;
+st05_w5a4_09_05_anim_10 = 0x80131AC0;

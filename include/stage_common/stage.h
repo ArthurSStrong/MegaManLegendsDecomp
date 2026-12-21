@@ -456,7 +456,8 @@ typedef struct
     sint16 *mouth_10; // 10
 } STAGE_FACE16;
 
-// Two lip-sync script positions and their scripts (at a work slot's +0x4E0; st17's func_80107478 and the like reset them).
+// Two lip-sync script positions and their scripts (at a work slot's +0x4E0;
+// st17_lips_eyes_set_7478 and the like reset them).
 typedef struct
 {
     uint8 reserved00[4]; // 0
@@ -1458,7 +1459,7 @@ typedef struct
 // A scratchpad halfword the r3_st09 and r3_st1d actors set before EM_World_Pos_Calc.
 #define STAGE_SP_13A (*(uint16 *)0x1F80013A)
 
-// A 0x10C-byte slot (Open_SHL_WORK) of a prop that turns and talks: r3_st03's func_80112098 and its
+// A 0x10C-byte slot (Open_SHL_WORK) of a prop that turns and talks: st03_shl15_init and its
 // copies in r3_st05 and r3_st0e.
 typedef struct
 {
@@ -1505,8 +1506,8 @@ typedef struct
 } STAGE_PROP;
 
 // Scene_work at its fixed address: GCC rebuilds the address at each access instead of keeping
-// &Scene_work.value_10 in a register across calls (r3_st0b's func_801038C0, r3_st06's
-// func_80116570).
+// &Scene_work.value_10 in a register across calls (st0b_w5a4_0b_05_pose_4,
+// st06_w5a4_0b_pose_11).
 #define STAGE_SCENE_PTR ((STAGE_SCENE_WORK *)0x800C4C48)
 
 // stcom15's block (STCOM15_CTL), in the copies r3_st09 and r3_st13 keep at +0x348 or +0x4E0.
@@ -1530,7 +1531,7 @@ typedef struct
     union
     {
         uint8 *steps;        // frames per hop (stcom15_hop_tbl, stcom15_fall_hop_tbl)
-        uint16 flag;         // a scene flag (r3_st13's func_80111E90)
+        uint16 flag;         // a scene flag (st13_bomb_thrower_hide)
     } u_3C;                  // 3C
     STCOM_EFFECT *effect_40; // 40
     sint16 turn_44;          // 44
@@ -1540,7 +1541,7 @@ typedef struct
 } STAGE_STCOM15_CTL;
 
 // stcom15's work slot (STCOM15_WORK) with the block at +0x4E0: r3_st09's st09_puncher_move and
-// r3_st13's func_80111814.
+// st13_bomb_thrower_move.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1591,7 +1592,7 @@ typedef struct
 typedef void (*STAGE_STCOM15_FUNC_4E0)(STAGE_STCOM15_WORK_4E0 *wp);
 
 // stcom15's work slot (STCOM15_WORK) with the block at +0x348: r3_st03's st03_bomber_move and
-// r3_st09's func_8010870C.
+// st09_pouncer_move.
 typedef struct
 {
     uint8 flags_0;                          // 00
@@ -1721,7 +1722,7 @@ typedef struct
 } STAGE_PART_S;
 
 // The scratchpad as a wheeled walker writes it: the wheel angles its model's draw reads
-// (r3_st05's func_80111898 area, r3_st19's st19_twin_gun_wreck_main).
+// (st05_em1a_move area, r3_st19's st19_twin_gun_wreck_main).
 typedef struct
 {
     uint8 reserved000[0x138]; // 000
@@ -1779,7 +1780,8 @@ typedef struct
 
 extern STAGE_CAM Sce_camera_work;
 
-// A STAGE_REC as its handlers see it: a signed step and a timer (r3_st05 D_80130638, r3_st06).
+// A STAGE_REC as its handlers see it: a signed step and a timer (st05_event_task_func_tbl,
+// r3_st06).
 typedef struct
 {
     uint8 active_0;     // 0

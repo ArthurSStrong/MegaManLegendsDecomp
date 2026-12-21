@@ -1802,11 +1802,11 @@ void st19_em63_init(ST19_OBJ *wp)
     wp->value_38C      = 0;
     wp->value_37C      = 0x04800000;
     wp->data_358       = D_80117BF6;
-    wp->data_354       = D_80117C94[wp->variant_3];
+    wp->data_354       = st19_em63_script_tbl[wp->variant_3];
     g                  = (ST19_GAME_78 *)&STAGE_GAME.value_78;
     if (g->value_0 != 0 && g->value_1 == 0x19 && g->value_2 == 3)
     {
-        D_8011F494 = 1;
+        st19_em63_block_check = 1;
     }
     home->pos_0          = wp->position;
     home->rot_8          = wp->rotation.y;
@@ -1975,7 +1975,7 @@ void st19_em63_main(ST19_OBJ *wp)
         }
         home->hit_40   = 0;
         home->value_18 = Scr_collision_check(wp);
-        if (D_8011F494 != 0)
+        if (st19_em63_block_check != 0)
         {
             home->value_18 |= st19_em63_box_block(wp);
         }
@@ -2236,7 +2236,7 @@ void st19_em63_action_8(ST19_OBJ *wp)
     {
         wp->data_358  = D_80117C64;
         wp->routine_0 = 1;
-        wp->data_354  = D_80117C94[wp->variant_3];
+        wp->data_354  = st19_em63_script_tbl[wp->variant_3];
     }
 }
 
@@ -2250,7 +2250,7 @@ void st19_em63_alert_check(ST19_OBJ *wp)
         home->data_10 = D_80117C74;
         if (home->hit_15 < 2)
         {
-            home->data_C = &D_80117C94[wp->variant_3][0x20];
+            home->data_C = &st19_em63_script_tbl[wp->variant_3][0x20];
         }
         wp->routine_0 = 1;
         return;
@@ -2276,8 +2276,8 @@ void st19_em63_alert_check(ST19_OBJ *wp)
             home->flags_14 |= 1;
             if (home->hit_15 != 0)
             {
-                home->data_C  = &D_80117C94[wp->variant_3][0x10];
-                home->data_10 = D_80117C54;
+                home->data_C  = &st19_em63_script_tbl[wp->variant_3][0x10];
+                home->data_10 = st19_em63_alert_script;
                 wp->routine_0 = 1;
             }
         }
@@ -2287,7 +2287,7 @@ void st19_em63_alert_check(ST19_OBJ *wp)
                                 st19_em63_range_tbl[wp->variant_3][1]))
     {
         home->flags_14 &= ~1;
-        home->data_C = D_80117C94[wp->variant_3];
+        home->data_C = st19_em63_script_tbl[wp->variant_3];
     }
 }
 

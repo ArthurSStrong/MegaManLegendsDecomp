@@ -8,7 +8,7 @@
 
 // From r3_st0a (ST0A_CELL).
 // From r3_st17 (ST17_CELL).
-// A grid of 9 rows of 8 cells kept at a work slot's +0x88 (func_80105D04's objects).
+// A grid of 9 rows of 8 cells kept at a work slot's +0x88 (st17_w5a4_03_move's objects).
 typedef struct
 {
     STAGE_XYZ *origin_0; // 00

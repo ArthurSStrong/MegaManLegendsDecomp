@@ -151,7 +151,7 @@ void st14_room4_script_6(STAGE_ROOM *wp)
     }
 }
 
-// The same test as st1a func_8012C1C0: the player's cell fits in a sint8.
+// The same test as st1a check_block: the player's cell fits in a sint8.
 sint32 st14_pl_in_box(ST14_BOX *box)
 {
     sint8 x;
@@ -435,7 +435,7 @@ void st14_event_28_step_0(STAGE_ROOM *wp)
 
 #ifdef NON_MATCHING
 // Only the table call differs: retail sets a0 from s0 in the jalr delay slot (as in r3_st17's
-// func_80116D94).
+// st17_event_34_step_1).
 void st14_event_28_step_1(STAGE_ROOM *wp)
 {
     if (wp->routine_8 == 0xFF || (wp->tbl_A4[1](wp), Sce_skip_check() != 0) ||

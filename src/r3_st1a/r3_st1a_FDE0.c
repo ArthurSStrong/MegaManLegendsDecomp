@@ -639,7 +639,7 @@ void st1a_shooter_recover(ST1A_VIEW *wp)
     }
 }
 
-// ported from r3_st1d func_8010C84C
+// ported from r3_st1d st1d_shooter_die
 void st1a_shooter_die(ST1A_VIEW_K *wp)
 {
     STCOM16_STUN *stun;
@@ -3433,7 +3433,7 @@ void st1a_spark_thrower_move(STAGE_OBJ *wp)
     st1a_spark_thrower_tbl[wp->routine_0](wp);
 }
 
-// ported from r3_st13 func_80100BAC
+// ported from r3_st13 st13_spark_thrower_init
 void st1a_spark_thrower_init(ST1A_STCOM27_WORK_C *wp)
 {
     wp->scale.v.x   = 0x200;
@@ -3499,7 +3499,7 @@ void st1a_spark_thrower_main(ST1A_STCOM27_WORK_B *wp)
     }
 }
 
-// ported from r3_st13 func_80100DDC
+// ported from r3_st13 st13_spark_thrower_damage
 void st1a_spark_thrower_damage(ST1A_STCOM27_WORK_D *wp)
 {
     ST1A_STCOM27_CTL_D *ctl;
@@ -3675,7 +3675,7 @@ void st1a_spark_thrower_chase_start(STAGE_OBJ *wp)
                   (sint16)wp->value_48.words.fraction);
 }
 
-// ported from r3_st13 func_801012E8
+// ported from r3_st13 st13_spark_thrower_chase_main
 #ifdef __wasm32__
 void st1a_spark_thrower_walk_set(ST1A_OBJ *wp);
 void st1a_spark_thrower_lunge_set(ST1A_OBJ *wp);

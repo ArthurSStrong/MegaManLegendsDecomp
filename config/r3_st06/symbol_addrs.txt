@@ -985,3 +985,6 @@ st06_em23_path_tbl = 0x80125278;
 st06_em24_03_origin = 0x8012BA50;
 st06_objs_3 = 0x8012BE94;
 st06_objs_4 = 0x8012BE98;
+st06_room0_cell_pos_0 = 0x80122668;
+st06_room0_cell_pos_1 = 0x80122678;
+st06_room0_cell_pos_2 = 0x80122680;

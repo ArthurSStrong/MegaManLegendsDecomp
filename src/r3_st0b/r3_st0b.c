@@ -3379,7 +3379,7 @@ void st0b_w5a4_0c_02_pose_2(STAGE_OBJ *wp, ST0B_GRID_OBJ **out)
     wp->routine_1 = 3;
     wp->routine_2 = 0;
     wp->u_C.b.byte_D++;
-    origin[0]                  = (STCOM_SVECTOR *)D_8011ABFC;
+    origin[0]                  = (STCOM_SVECTOR *)st0b_w5a4_0c_02_smoke_origin;
     *out                       = st0b_smoke_open(wp, 3, origin[0]);
     *(uint8 *)&(*out)->value_C = 7;
 }

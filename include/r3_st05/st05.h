@@ -650,8 +650,9 @@ extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
 // D_80131A70, read from the first frame count: step i's frames at [i * 2], its animation at
 // [i * 2 - 1].
 extern sint32 st05_w5a4_09_05_anim_tbl[];
-extern sint32 D_80131A88;
-extern sint32 D_80131AC0;
+// Their own labels for st05_w5a4_09_05_anim_tbl[5] and [19]: the animations of steps 3 and 10.
+extern sint32 st05_w5a4_09_05_anim_3;
+extern sint32 st05_w5a4_09_05_anim_10;
 extern sint8 st05_w5a4_09_05_face_cell_tbl[];
 extern sint8 st05_w5a4_09_05_face_cell_tbl_1[];
 extern uint8 st05_w5a4_09_05_box[];

@@ -1461,9 +1461,13 @@ extern uint8 st19_twin_gun_box[];
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
 extern uint8 D_80117BF6[];
-extern uint8 D_80117C94[][0x38];
+// em63's record per variant: three groups of four action scripts (data_C picks one at random;
+// calm at 0, alert at 0x10, after value_388 bit 27 at 0x20), then st19_em63_range_tbl.
+extern uint8 st19_em63_script_tbl[][0x38];
 extern uint8 st19_em63_box[];
-extern uint8 D_8011F494;
+// Set by em63 opened in stage 0x19 room 3: it then also collides with the box at
+// st19_em63_block_pos.
+extern uint8 st19_em63_block_check;
 void st19_em63_main(ST19_OBJ *wp);
 
 // The smoke a broken gun gives off (st19_twin_gun_damage): st19_smoke_column_open's width,
@@ -1588,7 +1592,7 @@ uint32 View_check_ang(void *wp, void *other, STCOM_SVECTOR *range, STCOM_FIXED_V
 extern uint8 st19_boss_cell_tbl[][4];
 
 extern uint8 D_80117C64[];
-// In D_80117C94's records: the range st19_em63_in_rect checks.
+// In st19_em63_script_tbl's records: the range st19_em63_in_rect checks.
 extern sint16 st19_em63_range_tbl[][0x1C];
 
 extern ST19_OBJ_FUNC st19_em63_action_tbl[];
@@ -1599,7 +1603,7 @@ uint8 st19_em63_box_block(ST19_OBJ *wp);
 
 void Solid_set(void *wp, sint32 a1, sint32 a2, sint32 a3);
 
-extern uint8 D_80117C54[];
+extern uint8 st19_em63_alert_script[]; // the script it runs on spotting the player
 extern uint8 D_80117C74[];
 
 // Where the boss's smoke comes from: a joint and an offset (st19_boss_spark_tbl, by random number).

@@ -570,7 +570,7 @@ extern uint8 st0b_w5a4_0c_01_damage_pal_tbl[];
 extern sint16 st0b_w5a4_0c_01_volley_ofs;
 extern sint16 st0b_w5a4_0c_01_volley_ofs_y;
 extern sint16 st0b_w5a4_0c_01_volley_ofs_z;
-extern uint8 D_8011ABFC[];
+extern uint8 st0b_w5a4_0c_02_smoke_origin[]; // fixed origin of its smoke grid
 extern uint8 st0b_smoke_u_tbl[];
 extern sint16 st0b_sub_dive_tint_y_tbl[]; // st0b_sub_dive: the glow level per palette slot
 extern uint8 st0b_plane_box[];
