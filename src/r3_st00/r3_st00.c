@@ -456,7 +456,7 @@ void st00_event_01_step_5(ST00_ROOM_FX *wp)
         obj = Sce_slot_open(&st00_event_01_slots[i]);
         if (i != 0)
         {
-            Model_work_init(obj, &D_8011B377[i]);
+            Model_work_init(obj, &st00_event_01_variant_tbl[i]);
             obj->position_fixed_prev.pad = 0x808080;
         }
     }

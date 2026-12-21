@@ -1357,7 +1357,7 @@ extern sint16 st17_event_34_shake_tbl[]; // shake offsets
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_0[];
 extern uint8 st17_event_37_camera_0[];
 extern STAGE_ROOM2_FUNC st17_event_37_script_0[];
-extern uint8 D_80122B9C;
+extern uint8 st17_event_37_weapon_save;
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_1[];
 extern STCOM_SVECTOR st17_event_37_smoke_pos_1[];
 extern STAGE_SCRIPT_ENTRY st17_event_37_slots_4[];

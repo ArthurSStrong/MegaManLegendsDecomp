@@ -2328,7 +2328,7 @@ uint8 st19_em63_box_block(ST19_OBJ *wp)
     hit   = 0;
     pos.x = wp->position.x;
     pos.z = wp->position_prev.z;
-    if (st19_em63_in_rect_box(D_80117EF0_S, pos, 0xAA, 0xFA))
+    if (st19_em63_in_rect_box(st19_em63_block_pos_S, pos, 0xAA, 0xFA))
     {
         hit                    = 1;
         wp->position.x         = wp->position_prev.x;
@@ -2336,7 +2336,7 @@ uint8 st19_em63_box_block(ST19_OBJ *wp)
     }
     pos.x = wp->position_prev.x;
     pos.z = wp->position.z;
-    if (st19_em63_in_rect_box(D_80117EF0_S, pos, 0xAA, 0xFA))
+    if (st19_em63_in_rect_box(st19_em63_block_pos_S, pos, 0xAA, 0xFA))
     {
         wp->position.z         = wp->position_prev.z;
         wp->position_fixed.v.z = wp->position_fixed_prev.z;

@@ -607,7 +607,7 @@ extern uint8 st05_em00_06_spark_time[];
 extern uint8 D_80130B70[][4];
 extern uint8 st05_em00_06_damage_joints[];
 extern uint8 st05_em1a_box[];
-extern sint32 D_801313C8[];
+extern sint32 st05_em1a_action_6_range_tbl[];
 extern uint8 st05_em1a_action_3_timer_tbl[];
 extern uint8 st05_em1a_action_6_timer_tbl[];
 extern uint8 em1c_adjust_size[];
@@ -655,13 +655,15 @@ extern sint32 D_80131AC0;
 extern sint8 st05_w5a4_09_05_face_cell_tbl[];
 extern sint8 st05_w5a4_09_05_face_cell_tbl_1[];
 extern uint8 st05_w5a4_09_05_box[];
-extern sint16 *D_80131B84;
-// The five lip-sync scripts D_80131B84..D_80131B94 read as one table (st05_w5a4_09_06_action_0):
+extern sint16 *st05_w5a4_09_06_mouth_script_tbl;
+// The five mouth scripts st05_w5a4_09_06_mouth_script_tbl..D_80131B94 read as one table
+// (st05_w5a4_09_06_action_0):
 // an array element may alias the talk-block stores, so GCC 2.7 keeps the loads in source order.
 #ifdef PORT
-#define D_80131B84_T (&D_80131B84) // native: overlay data keeps the retail layout
+// native: overlay data keeps the retail layout
+#define st05_w5a4_09_06_mouth_script_tbl_T (&st05_w5a4_09_06_mouth_script_tbl)
 #else
-extern sint16 *D_80131B84_T[] __asm__("D_80131B84");
+extern sint16 *st05_w5a4_09_06_mouth_script_tbl_T[] __asm__("st05_w5a4_09_06_mouth_script_tbl");
 #endif
 extern sint16 *D_80131B88;
 extern sint16 *D_80131B8C;

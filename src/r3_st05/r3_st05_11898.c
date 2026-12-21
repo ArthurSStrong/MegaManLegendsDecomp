@@ -536,7 +536,7 @@ void st05_em1a_action_6(ST05_WAGON *wp)
             pitch = Muku_elevation(&wp->joint_180[wp->ctl.side_3A], &wp->ctl.pl_54->joint_3A8[8],
                                   *wp->ctl.value_3C, 0x10);
             *wp->ctl.value_3C = (*wp->ctl.value_3C + pitch) & 0xFFF;
-            if (wp->ctl.timer_38 == 0 && wp->value_80 < D_801313C8[wp->variant_3])
+            if (wp->ctl.timer_38 == 0 && wp->value_80 < st05_em1a_action_6_range_tbl[wp->variant_3])
             {
                 wp->ctl.obj_50 = (ST05_PROP_B *)Open_SHL_WORK();
                 if (wp->ctl.obj_50 != NULL)

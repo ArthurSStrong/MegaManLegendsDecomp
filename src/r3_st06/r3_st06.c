@@ -105,12 +105,12 @@ void st06_room0_script_0(STAGE_ROOM_WORK *wp)
             }
             break;
         case 1:
-            obj                        = D_8012BE94;
+            obj                        = st06_objs_3;
             obj->variant_3             = 1;
             obj->value_4               = 3;
             *(uint32 *)&obj->routine_0 = 0;
             *(uint32 *)&obj->u_C       = 0;
-            obj                        = D_8012BE98;
+            obj                        = st06_objs_4;
             obj->value_4               = 3;
             obj->variant_3             = 0;
             *(uint32 *)&obj->routine_0 = 0;
@@ -411,7 +411,7 @@ sint32 st06_room1_first_script(void)
 {
     if (STAGE_GAME_VALUE_52 >= 2)
     {
-        st06_em_open(D_80122688);
+        st06_em_open(st06_em14_02_spawn);
     }
     Sce_flag_on(0x1FF);
     return 0;
@@ -891,7 +891,7 @@ void st06_event_task_1(STAGE_REC_S *rec)
 {
     STAGE_OBJ *obj;
 
-    obj = D_8012BE94;
+    obj = st06_objs_3;
     switch (rec->step_2)
     {
         case 0:
@@ -945,7 +945,7 @@ void st06_event_task_2(STAGE_REC_S *rec)
 {
     STAGE_OBJ *obj;
 
-    obj = D_8012BE98;
+    obj = st06_objs_4;
     switch (rec->step_2)
     {
         case 0:
@@ -982,7 +982,7 @@ void st06_objs_open(sint8 index)
     sint16 i;
     uint32 slot;
 
-    group = &D_80123194[index];
+    group = &st06_obj_group_tbl[index];
     for (i = 0; i < group->count_0; i++)
     {
         slot = group->list_4[i][0];
@@ -1306,7 +1306,7 @@ void st06_event_10_step_1(STAGE_ROOM *wp)
     switch (wp->routine_5)
     {
         case 0:
-            Cd_xa_play_id(D_801238F4[wp->reserved09[2]]);
+            Cd_xa_play_id(st06_event_10_xa_tbl[wp->reserved09[2]]);
             wp->routine_5++;
             break;
         case 1:
@@ -1721,9 +1721,9 @@ void st06_event_12_step_0(STAGE_ROOM *wp)
             Sce_camera_work.cmd_C0  = st06_event_12_camera_0;
             wp->tbl_A4              = st06_event_12_script_0;
             Sce_slot_open(st06_event_12_slots_0);
-            Map_layer_tbl[0].flags_0  = D_80123EF0;
-            Map_layer_tbl[0].value_20 = D_80123EF2;
-            Map_layer_tbl[0].value_22 = D_80123EF4;
+            Map_layer_tbl[0].flags_0  = st06_event_12_layer_0;
+            Map_layer_tbl[0].value_20 = st06_event_12_layer_0_20;
+            Map_layer_tbl[0].value_22 = st06_event_12_layer_0_22;
             wp->routine_5++;
             break;
         case 1:
@@ -1921,9 +1921,9 @@ void st06_event_12_script_1_step_6(STAGE_ROOM *wp)
         child->routine_2 = 0;
         for (i = 1; i < 5; i++)
         {
-            Map_layer_tbl[i].flags_0  = D_80123EF6[0].flags_0;
-            Map_layer_tbl[i].value_20 = D_80123EF6[0].value_2;
-            Map_layer_tbl[i].value_22 = D_80123EF6[0].value_4;
+            Map_layer_tbl[i].flags_0  = st06_event_12_layer_1[0].flags_0;
+            Map_layer_tbl[i].value_20 = st06_event_12_layer_1[0].value_2;
+            Map_layer_tbl[i].value_22 = st06_event_12_layer_1[0].value_4;
         }
     }
 }

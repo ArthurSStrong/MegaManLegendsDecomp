@@ -1481,7 +1481,7 @@ sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp)
                     ext->flags_0 |= 0x8000;
                     ext->flags_0 &= ~0x1000;
                     wp->value_64 >>= 1;
-                    args = D_801161F8;
+                    args = st0a_w5a4_01_01_smoke_args;
                     for (i = 0; i < 2; i++)
                     {
                         ext->spark_E8[i] =

@@ -2087,7 +2087,7 @@ void st06_em23_init(ST06_CRAB *wp)
     wp->ctl.value_2C            = 0;
     wp->ctl.u_3C.b.value_8      = 0;
     wp->ctl.u_3C.b.value_7      = 0;
-    wp->ctl.u_3C.b.rec_0        = D_80125278[wp->variant_3];
+    wp->ctl.u_3C.b.rec_0        = st06_em23_path_tbl[wp->variant_3];
     wp->ctl.u_3C.b.flag_6       = wp->ctl.random_6 & 1;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 * 16;
     wp->data_78                                      = st06_em23_box;
@@ -2672,9 +2672,9 @@ void st06_em24_03_init(ST06_ACTOR *wp)
     wp->scale.v.pad          = 0x4210;
     ctl->flags_0             = 2;
     *(uint32 *)&ctl->timer_4 = 0;
-    D_8012BA50               = wp->position_fixed;
+    st06_em24_03_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
-    Obj_pos_move(&ctl->target_C, &D_8012BA50, wp->rotation.y, 0x100, 0, 0);
+    Obj_pos_move(&ctl->target_C, &st06_em24_03_origin, wp->rotation.y, 0x100, 0, 0);
     wp->value_6E          = 0x80;
     wp->value_B0          = 0x80;
     wp->value_B2          = 0x80;

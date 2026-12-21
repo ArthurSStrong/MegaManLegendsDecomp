@@ -1870,7 +1870,7 @@ void st03_bomber_pop_pass(ST03_ACTOR *wp)
     ST03_ACTOR *held;
     ST03_ACTOR_CTL *ctl;
 
-    held = D_80138094;
+    held = st03_bomber_held;
     ctl  = &wp->ctl;
     switch (wp->routine_2)
     {

@@ -474,3 +474,4 @@ st0a_w5a4_01_01_center = 0x80116248;
 st0a_w5a4_01_01_center_fixed = 0x80116250;
 st0a_w5a4_01_01_fx_ofs_tbl = 0x80116290;
 st0a_w5a4_01_01_fx_ofs_tbl_y = 0x80116292;
+st0a_w5a4_01_01_smoke_args = 0x801161F8;

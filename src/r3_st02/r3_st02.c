@@ -147,7 +147,7 @@ void st02_event_script_step_1(STAGE_ROOM *wp)
         Map_layer_tbl[0].fpos_4.y   = 0xF00000;
         Map_layer_tbl[1].fpos_4.y   = 0xF00000;
         D_8010A5D8                  = 0x500000;
-        D_8010A5DC                  = 0xFF060000;
+        st02_event_fx_fixed_x       = 0xFF060000;
         child                       = wp->child_30;
         child->routine_1            = 6;
         child->position_fixed.v.x   = 0;
@@ -164,8 +164,8 @@ void st02_event_script_step_1(STAGE_ROOM *wp)
         // fixed address (ordered before the store through st02_event_fx).
         Map_layer_tbl[0].fpos_4.y -= 0x15555;
         ST02_MODEL_TBL[1].value_8 -= 0x15555;
-        D_8010A5DC += 0x15555;
-        st02_event_fx->position_fixed.f.x.words.integer = D_8010A5DC >> 16;
+        st02_event_fx_fixed_x += 0x15555;
+        st02_event_fx->position_fixed.f.x.words.integer = st02_event_fx_fixed_x >> 16;
         st02_event_tint_on                              = 1;
         st02_event_tint_abr                             = 1;
         level                                           = wp->frame_10 * 0x60 / 180;

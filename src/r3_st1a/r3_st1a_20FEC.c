@@ -228,7 +228,7 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
         wp->value_C8 = 0;
         wp->kind_2   = 0x30;
         wp->flags_0 |= 6;
-        Model_work_init(wp, D_80133108);
+        Model_work_init(wp, st1a_shl32_variant);
         wp->scale_6E            = 0;
         wp->kind_2              = 0x32;
         wp->velocity.x          = 0;
@@ -601,7 +601,7 @@ void st1a_shl33_charge(ST1A_DART *wp)
         wp->velocity.x = (dir.x * speed) >> 4;
         wp->velocity.y = (dir.y * speed) >> 4;
         wp->velocity.z = (dir.z * speed) >> 4;
-        speed          = D_8013312C_A[0];
+        speed          = st1a_shl33_accel_A[0];
         wp->accel.x    = (dir.x * speed) >> 4;
         wp->accel.y    = (dir.y * speed) >> 4;
         wp->accel.z    = (dir.z * speed) >> 4;

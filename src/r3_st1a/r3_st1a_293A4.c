@@ -469,7 +469,7 @@ void st1a_blast_grow(ST1A_LAMP *wp)
                 wp->pos_38.pad = 0;
                 return;
             }
-            low = D_80138EA0[wp->value_D].low_0;
+            low = st1a_lamp_flicker_tbl[wp->value_D].low_0;
             if (wp->value_44 <= 0 && low >= wp->pos_38.pad)
             {
                 c = 0x60 - ((low - wp->pos_38.pad) << 7) / low;

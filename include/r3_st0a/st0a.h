@@ -508,7 +508,8 @@ typedef struct
 #define ST0A_ABS(x) ((x) < 0 ? -(x) : (x))
 
 // An enemy slot (st0a_w5a4_01_01_tbl's routines): STAGE_OBJ's layout, then its own state at +0x440.
-// st0a_smoke_column_open's arguments for the enemy's two spark emitters (D_801161F8).
+// st0a_smoke_column_open's arguments for the enemy's two spark emitters
+// (st0a_w5a4_01_01_smoke_args).
 typedef struct
 {
     uint8 width_0;  // 0
@@ -869,7 +870,7 @@ extern ST0A_SCENE_HIT_FUNC st0a_em00_02_variant_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_tbl[];
 extern ST0A_EN_FUNC st0a_em00_06_action_tbl[];
 extern sint16 st0a_em00_06_box[]; // the enemy's hit box
-extern ST0A_SPARK_ARGS D_801161F8[];
+extern ST0A_SPARK_ARGS st0a_w5a4_01_01_smoke_args[];
 extern ST0A_EM_FUNC st0a_w5a4_01_01_tbl[];
 extern ST0A_EM_FUNC st0a_w5a4_01_01_action_tbl[];
 // The center the enemy circles. An incomplete array: as a complete 8-byte object GCC would treat

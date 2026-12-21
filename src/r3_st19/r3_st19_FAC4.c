@@ -266,7 +266,7 @@ void st19_event_41_step_0(STAGE_ROOM *wp)
             wp->reserved09[1]      = 0x80;
             wp->timer_C            = 0;
             wp->reserved09[2]      = 0;
-            Sce_camera_work.cmd_C0 = D_8011856C;
+            Sce_camera_work.cmd_C0 = st19_event_41_camera_0;
             wp->tbl_A4             = st19_event_41_script_0;
             Sce_slot_open(&st19_event_41_slots_2[0]);
             Sce_slot_open(&st19_event_41_slots_2[1]);

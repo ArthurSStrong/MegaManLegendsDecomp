@@ -618,7 +618,7 @@ typedef struct
     uint8 (*list_4)[0x14];
 } ST06_SPAWN_GROUP;
 
-extern ST06_SPAWN_GROUP D_80123194[];
+extern ST06_SPAWN_GROUP st06_obj_group_tbl[];
 extern ST06_SPAWN st06_event_0f_slots[];
 extern uint8 st06_event_0f_camera_0[];
 extern STAGE_ROOM2_FUNC st06_event_0f_script_0[];
@@ -628,7 +628,7 @@ extern uint8 st06_event_10_slots[];
 // Per room variant (st06_event_10_step_1): the room data, its script table and the file to load.
 extern uint8 *st06_event_10_camera[];
 extern STAGE_ROOM2_FUNC *st06_event_10_script[];
-extern uint32 D_801238F4[];
+extern uint32 st06_event_10_xa_tbl[];
 extern ST06_SPAWN st06_event_11_slots_0[];
 extern ST06_SPAWN st06_event_11_slots_1[];
 extern uint8 st06_event_11_camera[];
@@ -640,9 +640,9 @@ extern uint8 st06_event_12_camera_0[];
 extern uint8 st06_event_12_camera_1[];
 extern STAGE_ROOM2_FUNC st06_event_12_script_0[];
 extern STAGE_ROOM2_FUNC st06_event_12_script_1[];
-extern uint8 D_80123EF0;
-extern uint16 D_80123EF2;
-extern uint16 D_80123EF4;
+extern uint8 st06_event_12_layer_0;
+extern uint16 st06_event_12_layer_0_20;
+extern uint16 st06_event_12_layer_0_22;
 // A room model's flags and two values, as st06_event_12_script_1_step_6 copies them into models 1
 // to 4.
 typedef struct
@@ -653,7 +653,7 @@ typedef struct
     sint16 value_4;  // 4
 } ST06_MODEL_INIT;
 
-extern ST06_MODEL_INIT D_80123EF6[];
+extern ST06_MODEL_INIT st06_event_12_layer_1[];
 extern ST06_SPAWN st06_event_13_slots[];
 extern ST06_SPAWN st06_em_pair_spawn_2c[];
 extern uint8 st06_event_13_camera_0[];
@@ -685,7 +685,7 @@ extern uint8 st06_em14_02_box[];
 extern uint8 st06_em14_0b_box[];
 extern uint8 st06_em20_box[];
 extern uint8 st06_em23_box[];
-extern STCOM_SVECTOR D_80125278[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
+extern STCOM_SVECTOR st06_em23_path_tbl[][10]; // each variant's path points (ST06_CRAB_CTL's rec_0)
 extern uint8 st06_em24_03_box2[];
 extern uint8 st06_em24_03_box[];
 // Walk targets by value_D, the turn speed in pad (st06_em24_03_action_3).
@@ -765,7 +765,7 @@ extern sint16 st06_em14_01_talk_angle;
 extern sint16 st06_em14_02_talk_angle;
 extern sint32 D_8012BA44;
 extern sint32 D_8012BA48;
-extern STCOM_FIXED_VECTOR D_8012BA50;
+extern STCOM_FIXED_VECTOR st06_em24_03_origin;
 extern sint32 D_8012BA64;
 extern sint32 D_8012BA68;
 extern sint16 st06_em25_04_talk_angle;
@@ -780,8 +780,9 @@ extern STCOM_EFFECT *st06_eve08_effects[]; // six effect slots
 extern sint32 st06_eve08_life[];
 // Sixteen particle positions per column (st06_smoke_plume_init).
 extern STCOM_SVECTOR st06_smoke_plume_puffs[][16];
-extern STAGE_OBJ *D_8012BE94; // st06_objs[3]
-extern STAGE_OBJ *D_8012BE98;
+// st06_objs[3] and [4] at their own labels.
+extern STAGE_OBJ *st06_objs_3;
+extern STAGE_OBJ *st06_objs_4;
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];
 extern uint8 D_80164006[];
@@ -819,7 +820,7 @@ void st06_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 void Close_WORK_50(void *wp);
 
 void st06_em_open(ST06_SPAWN *rec);
-extern ST06_SPAWN D_80122688[];
+extern ST06_SPAWN st06_em14_02_spawn[];
 extern void *st06_event_task_func_tbl[];
 
 extern void *st06_room_layer_tbl[];
@@ -1155,7 +1156,7 @@ typedef struct
         } a;
         struct
         {
-            STCOM_SVECTOR *rec_0; // 364: D_80125278[variant]
+            STCOM_SVECTOR *rec_0; // 364: st06_em23_path_tbl[variant]
             uint8 reserved4[2];   // 368
             uint8 flag_6;         // 36A
             uint8 value_7;        // 36B

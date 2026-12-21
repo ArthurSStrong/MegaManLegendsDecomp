@@ -893,3 +893,4 @@ st00_puncher_route_0_area_3_w = 0x8011C0F4;
 st00_puncher_route_0_area_3_d = 0x8011C0F6;
 st00_w50_08_box = 0x8011CD14;
 st00_w50_08_box_1 = 0x8011CD20;
+st00_event_01_variant_tbl = 0x8011B377;

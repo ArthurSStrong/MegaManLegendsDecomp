@@ -196,11 +196,12 @@ void st08_w50_39_init(STAGE_OBJ50 *wp);
 
 uint32 Stage_hed_model_get(uint32 key);
 void Close_EVE_WORK(void *wp);
-extern uint8 D_80118345;
-extern uint8 D_8011837F[];
-extern uint8 D_801183B9[];
-extern uint8 D_801183F3[];
-extern uint8 D_8011842D[];
+// The first frame count of each row of st08_eve0f_anim_tbl (st08_eve0f_init).
+extern uint8 st08_eve0f_timer_0;
+extern uint8 st08_eve0f_timer_1[];
+extern uint8 st08_eve0f_timer_2[];
+extern uint8 st08_eve0f_timer_3[];
+extern uint8 st08_eve0f_timer_4[];
 void st08_eve0f_init(ST08_EV *wp);
 
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x1C.
@@ -224,8 +225,10 @@ typedef struct
 
 extern STAGE_ROOM_FUNC st08_first_script_tbl[];
 extern STAGE_ROOM_FUNC *st08_room_script_tbl[];
-extern uint8 D_80118485;
-extern uint8 D_801184BF[];
+// The first frame count of each row of st08_eve12_anim_tbl. st08_eve12_init, a copy of
+// st08_eve0f_init, reads five rows; the last three fall past the table.
+extern uint8 st08_eve12_timer_0;
+extern uint8 st08_eve12_timer_1[];
 extern uint8 D_801184F9[];
 extern uint8 D_80118533[];
 extern uint8 D_8011856D[];

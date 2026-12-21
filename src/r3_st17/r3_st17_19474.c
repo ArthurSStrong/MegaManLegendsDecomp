@@ -479,8 +479,8 @@ void st17_event_37_step_0(STAGE_ROOM *wp)
     {
         case 0:
             pl->flags_0 &= ~2;
-            D_80122B9C           = STAGE_PL_BYTE(0x170);
-            STAGE_PL_BYTE(0x170) = 0;
+            st17_event_37_weapon_save = STAGE_PL_BYTE(0x170);
+            STAGE_PL_BYTE(0x170)      = 0;
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
             Sce_camera_work.cmd_C0 = st17_event_37_camera_0;
@@ -581,7 +581,7 @@ void st17_event_37_step_2(STAGE_ROOM *wp)
                 STAGE_PL_BYTE(0x169) = 0;
                 Camera_work.mode_4   = 1;
                 pl->flags_0 |= 3;
-                STAGE_PL_BYTE(0x170) = D_80122B9C;
+                STAGE_PL_BYTE(0x170) = st17_event_37_weapon_save;
                 Camera_reset();
                 Room_entry_mode_A[0]++;
                 Sce_no_advance();

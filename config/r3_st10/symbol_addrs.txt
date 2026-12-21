@@ -492,3 +492,6 @@ st10_room0_script_cmds = 0x8010FB4C;
 st10_room_cmds_a44 = 0x8010FDCC;
 st10_room_cmds_a90 = 0x8010FEBC;
 st10_room_swap_cell = 0x8010F90C;
+st10_room0_spawn_3 = 0x8010F5D4;
+st10_room0_spawn_3_218 = 0x8010F5EC;
+st10_room0_spawn_3_21b = 0x8010F604;

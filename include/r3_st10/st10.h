@@ -392,9 +392,11 @@ extern STAGE_ROOM2_FUNC st10_event_script[];
 extern ST10_PL_FUNC st10_event_pl_pose_tbl[];
 extern void *st10_room_layer_tbl[];
 extern void *st10_room_spawn_tbl[];
-extern ST10_SPAWN D_8010F5D4;
-extern ST10_SPAWN D_8010F5EC;
-extern ST10_SPAWN D_8010F604;
+// Object 3's record in room 0's spawn list, and the two versions st10_room_init copies over it
+// (after flag 0x218 or 0x21B, with the map model swap).
+extern ST10_SPAWN st10_room0_spawn_3;
+extern ST10_SPAWN st10_room0_spawn_3_218;
+extern ST10_SPAWN st10_room0_spawn_3_21b;
 extern void *st10_room_exit_tbl[];
 extern uint8 st10_room_fog_tbl[][0x28];
 extern uint8 st10_room_shade_tbl[][8];

@@ -691,3 +691,4 @@ st03_em00_02_box2 = 0x80117084;
 st03_em00_02_box = 0x80117090;
 st03_em00_06_box = 0x801170AC;
 st03_em39_01_box = 0x8011716C;
+st03_bomber_held = 0x80138094;

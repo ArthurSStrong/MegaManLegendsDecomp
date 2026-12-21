@@ -1414,3 +1414,6 @@ st1a_event_43_flicker_tbl = 0x8012F710;
 st1a_event_46_bob_tbl = 0x801315A0;
 st1a_w50_26_rot_z_tbl = 0x80133264;
 st1a_shl32_speed_scale = 0x801330F4;
+st1a_spark_box = 0x80138CEC;
+st1a_lamp_flicker_tbl = 0x80138EA0;
+st1a_shl32_variant = 0x80133108;

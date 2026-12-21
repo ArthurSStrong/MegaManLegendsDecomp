@@ -44,12 +44,12 @@ void st10_room_init(void)
     {
         if (Sce_flag_test(0x21B))
         {
-            D_8010F5D4 = D_8010F604;
+            st10_room0_spawn_3 = st10_room0_spawn_3_21b;
             Map_obj_model_swap(Scr_cell_get(&st10_room_swap_cell), 0x180300);
         }
         else if (Sce_flag_test(0x218))
         {
-            D_8010F5D4 = D_8010F5EC;
+            st10_room0_spawn_3 = st10_room0_spawn_3_218;
             Map_obj_model_swap(Scr_cell_get(&st10_room_swap_cell), 0x180200);
         }
         pl->value_44E = 1;

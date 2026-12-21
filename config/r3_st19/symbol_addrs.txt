@@ -749,3 +749,6 @@ st19_w48_1b_prop_line_tbl = 0x80118370;
 st19_w48_1b_trail_pos_tbl = 0x80118388;
 st19_w48_1b_prop_tbl = 0x801183C0;
 st19_event_41_shake_tbl = 0x80118E88;
+st19_event_weapon_save = 0x8011F4DC;
+st19_event_41_camera_0 = 0x8011856C;
+st19_em63_block_pos = 0x80117EF0;

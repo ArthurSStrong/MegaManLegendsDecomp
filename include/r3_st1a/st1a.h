@@ -768,12 +768,13 @@ extern uint16 st1a_shl32_speed_tbl[];
 extern sint16 st1a_shl32_speed_scale[];
 extern uint16 st1a_shl32_accel_tbl[];
 extern sint16 st1a_shl32_max_speed_tbl[];
-extern uint8 D_80133108[];
+// The model variant Model_work_init reads for st1a_shl32.
+extern uint8 st1a_shl32_variant[];
 extern uint8 st1a_shl33_box[];
 extern uint16 st1a_shl33_speed;
 extern sint16 st1a_shl33_accel;
 // An array view of st1a_shl33_accel: its load stays after struct stores (st1a_shl33_charge).
-extern sint16 D_8013312C_A[] __asm__("st1a_shl33_accel");
+extern sint16 st1a_shl33_accel_A[] __asm__("st1a_shl33_accel");
 extern sint16 st1a_shl33_max_speed;
 extern sint16 st1a_shl33_burst_angle_tbl[];
 extern uint8 st1a_shl34_box[];
@@ -782,7 +783,7 @@ extern uint16 st1a_w50_26_rot_z_tbl[];
 extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]
 extern STCOM_SVECTOR st1a_w50_37_gate_cells[];         // the gate's two cells
 extern uint8 D_80138CDD[];
-extern uint8 D_80138CEC[];
+extern uint8 st1a_spark_box[];
 // The sprite offsets from the owner, by timer_D: x, y, z halfwords, each label one field.
 extern uint16 st1a_w48_1c_variant_0_ofs_tbl[];
 extern uint16 st1a_w48_1c_variant_0_ofs_tbl_y[];
@@ -4445,7 +4446,7 @@ typedef struct
 } ST1A_FADE;
 
 extern ST1A_FLICKER st1a_blast_flicker_tbl[];
-extern ST1A_FLICKER D_80138EA0[];
+extern ST1A_FLICKER st1a_lamp_flicker_tbl[];
 extern ST1A_FADE st1a_blast_fade_tbl[];
 
 // A spark's texture rectangle by its value_C (st1a_smoke_column_spark).

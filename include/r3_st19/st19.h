@@ -1239,18 +1239,19 @@ typedef void (*ST19_WHEELS_FUNC)(ST19_WHEELS *wp);
 extern ST19_WHEELS_FUNC st19_twin_gun_wreck_tbl[];
 void st19_twin_gun_damage(ST19_WHEELS *wp);
 
-extern STCOM_SVECTOR D_80117EF0[]; // a box center for st19_em63_in_rect
+// The center of the box em63 may not enter (st19_em63_box_block).
+extern STCOM_SVECTOR st19_em63_block_pos[];
 
-// D_80117EF0 as st19_em63_box_block passes it: a plain object (not an array element) whose type was
-// still incomplete when it was declared, so GCC does not take the 8-byte struct for small data.
-// Each word of the by-value argument then gets its own address register, and CSE keeps them
-// relative to one saved register (halves at 0 and 4 through s3, 2 and 6 absolute). The calls
-// go through a view of st19_em63_in_rect that takes this type.
+// st19_em63_block_pos as st19_em63_box_block passes it: a plain object (not an array element)
+// whose type was still incomplete when it was declared, so GCC does not take the 8-byte struct
+// for small data. Each word of the by-value argument then gets its own address register, and CSE
+// keeps them relative to one saved register (halves at 0 and 4 through s3, 2 and 6 absolute). The
+// calls go through a view of st19_em63_in_rect that takes this type.
 typedef struct ST19_BOX ST19_BOX;
 #ifdef PORT
-#define D_80117EF0_S (*(ST19_BOX *)D_80117EF0) // native: the same object
+#define st19_em63_block_pos_S (*(ST19_BOX *)st19_em63_block_pos) // native: the same object
 #else
-extern ST19_BOX D_80117EF0_S __asm__("D_80117EF0");
+extern ST19_BOX st19_em63_block_pos_S __asm__("st19_em63_block_pos");
 #endif
 struct ST19_BOX
 {
@@ -1553,7 +1554,7 @@ typedef struct
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);
 
 extern STAGE_SCRIPT_ENTRY st19_event_41_slots_2[];
-extern uint8 D_8011856C[];
+extern uint8 st19_event_41_camera_0[];
 extern STAGE_ROOM2_FUNC st19_event_41_script_0[];
 extern uint8 st19_event_41_camera[];
 extern STAGE_ROOM2_FUNC st19_event_41_script_1[];
@@ -1638,7 +1639,7 @@ void st19_w48_1b_trail_draw(ST19_TRAIL *wp);
 
 void st19_boss_damage(ST19_TURRET *wp);
 
-extern uint8 D_8011F4DC; // the player's value_170 while the scene runs (st19_event_run)
+extern uint8 st19_event_weapon_save; // the player's value_170 while the scene runs (st19_event_run)
 
 extern uint8 D_8011F4E0; // and value_171
 

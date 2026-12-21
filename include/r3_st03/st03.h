@@ -706,7 +706,8 @@ extern STCOM_FIXED_VECTOR st03_em24_01_origin;
 extern STCOM_FIXED_VECTOR st03_em25_01_origin;
 extern STCOM_FIXED_VECTOR st03_em26_01_origin;
 extern ST03_ACTOR *st03_event_actors[5]; // the cutscenes' actors
-extern ST03_ACTOR *D_80138094;    // the actor a bomber lifts and tosses (st03_bomber_pop_pass)
+// The actor a bomber lifts and tosses (st03_bomber_pop_pass).
+extern ST03_ACTOR *st03_bomber_held;
 extern ST03_ACTOR *D_801380A0[];
 extern uint8 D_80164004[];
 extern uint8 D_80164005[];

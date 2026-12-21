@@ -562,7 +562,7 @@ extern uint8 st13_room12_script_0_list;
 extern uint8 st13_exit_lock_ids[];
 extern uint8 st13_exit_lock_tbl[][8];
 extern STAGE_SCRIPT_ENTRY st13_level_slots[];
-extern uint8 D_80118D48;
+extern uint8 st13_event_weapon_save;
 extern uint8 D_80118D4C;
 extern uint8 st13_event_camera[];
 extern STAGE_ROOM2_FUNC st13_event_script[];
@@ -579,7 +579,7 @@ extern uint8 st13_level_slot_counts_room13[];
 extern uint8 st13_spark_thrower_box[];
 extern STAGE_SLOT_FUNC st13_spark_thrower_action_tbl[];
 extern ST13_UV st13_spark_uv_tbl[]; // a spark's texture u, v by frame
-extern uint8 D_80117654[];
+extern uint8 st13_spark_box[];
 extern STAGE_STCOM15_FUNC_4E0 st13_bomb_thrower_tbl[];
 extern STAGE_SLOT_FUNC st13_bomb_thrower_action_tbl[];
 extern uint8 st13_bomb_thrower_box[];

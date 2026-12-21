@@ -732,7 +732,8 @@ extern sint32 st00_room_shade_idx[];
 extern STAGE_SCRIPT_ENTRY st00_event_01_slots[];
 extern uint8 st00_event_01_camera[];
 extern STAGE_ROOM2_FUNC st00_event_01_script[];
-extern uint8 D_8011B377[];
+// The model variant of st00_event_01_slots[i], read from [1] (st00_event_01_step_5).
+extern uint8 st00_event_01_variant_tbl[];
 extern STAGE_SCRIPT_ENTRY st00_event_02_slots[];
 extern uint8 st00_event_02_camera[];
 extern STAGE_ROOM2_FUNC st00_event_02_script[];

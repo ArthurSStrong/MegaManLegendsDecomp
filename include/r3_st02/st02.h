@@ -350,7 +350,7 @@ extern uint8 st02_event_camera[];
 extern STAGE_SCRIPT_ENTRY st02_event_slot_tbl[];
 extern STAGE_ROOM2_FUNC st02_event_script[];
 extern sint32 D_8010A5D8;
-extern uint32 D_8010A5DC;
+extern uint32 st02_event_fx_fixed_x;
 // A spinning model that falls and drifts (st02_spinner_move): its matrix and position.
 typedef struct
 {

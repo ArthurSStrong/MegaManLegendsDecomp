@@ -1070,13 +1070,13 @@ void st13_event_script_step_0(STAGE_ROOM *wp)
 
     if (wp->frame_10 == 1)
     {
-        a                  = STAGE_PL.value_170;
-        b                  = STAGE_PL.value_171;
-        STAGE_PL.value_448 = 0x81;
-        STAGE_PL.value_171 = 0;
-        STAGE_PL.value_170 = 0;
-        D_80118D48         = a;
-        D_80118D4C         = b;
+        a                      = STAGE_PL.value_170;
+        b                      = STAGE_PL.value_171;
+        STAGE_PL.value_448     = 0x81;
+        STAGE_PL.value_171     = 0;
+        STAGE_PL.value_170     = 0;
+        st13_event_weapon_save = a;
+        D_80118D4C             = b;
     }
 }
 
@@ -1176,7 +1176,7 @@ void st13_event_run(STAGE_ROOM *wp)
                 wp->flags_0         = 0;
                 Room_entry_fade_out = 0xFF;
                 Room_entry_fade_in  = 0xFF;
-                pl->value_170       = D_80118D48;
+                pl->value_170       = st13_event_weapon_save;
                 pl->value_171       = D_80118D4C;
                 Cd_subcmd(0, 1, 0);
                 Player_control_on(&Player_work);
