@@ -242,16 +242,16 @@ void st05_event_52_run(STAGE_ROOM *wp)
     }
 }
 
-void st05_event_58_script_step_0(STAGE_OBJ *wp)
+void st05_event_58_script_step_0(STAGE_ROOM *wp)
 {
-    if (wp->value_10 == 0)
+    if (wp->frame_10 == 0)
     {
         MojiTaskExec2(0, 0x78);
     }
     if (!(Moji_flag & 0x08000000))
     {
         Fade_start(9);
-        wp->routine_2 = 0;
+        wp->work_A = 0;
         Sce_script_next();
     }
 }
@@ -276,11 +276,11 @@ void st05_event_58_script_step_1(STAGE_ROOM *wp)
     }
 }
 
-void st05_event_58_script_step_2(STAGE_OBJ *wp)
+void st05_event_58_script_step_2(STAGE_ROOM *wp)
 {
     if (Fade_busy == 0)
     {
-        wp->routine_2 = 1;
+        wp->work_A = 1;
         Sce_script_next();
     }
 }
@@ -302,12 +302,12 @@ void st05_event_58_script_step_3(STAGE_ROOM *wp)
     }
 }
 
-void st05_event_58_script_step_4(STAGE_OBJ *wp)
+void st05_event_58_script_step_4(STAGE_ROOM *wp)
 {
-    if (!(Moji_flag & 0x08000000) && (wp->value_10 >= 0xB6))
+    if (!(Moji_flag & 0x08000000) && (wp->frame_10 >= 0xB6))
     {
         Fade_start(9);
-        wp->routine_2 = 0;
+        wp->work_A = 0;
         Sce_script_next();
     }
 }

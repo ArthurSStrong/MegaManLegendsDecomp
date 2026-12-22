@@ -266,16 +266,16 @@ void st0a_event_15_step_2(STAGE_ROOM *wp)
     }
 }
 
-void st0a_event_15_script_1_step_0(STAGE_OBJ *wp)
+void st0a_event_15_script_1_step_0(STAGE_ROOM *wp)
 {
-    if (wp->value_10 == 0)
+    if (wp->frame_10 == 0)
     {
-        wp->flags_6 = 0;
+        wp->routine_6 = 0;
     }
-    if ((wp->flags_6 == 0) && (Fade_busy == 0))
+    if ((wp->routine_6 == 0) && (Fade_busy == 0))
     {
-        wp->routine_2 &= 0x7F;
-        wp->flags_6++;
+        wp->work_A &= 0x7F;
+        wp->routine_6++;
     }
 }
 

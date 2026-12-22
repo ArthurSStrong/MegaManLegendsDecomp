@@ -213,7 +213,7 @@ void st17_w5a4_12_02_idle(STAGE_OBJ *wp);
 
 void st17_w5a4_12_03_pose_4(STAGE_OBJ *wp);
 
-void st17_event_35_script_1_step_12(STAGE_OBJ *wp);
+void st17_event_35_script_1_step_12(STAGE_ROOM *wp);
 
 void st17_entry_set(uint8 value);
 

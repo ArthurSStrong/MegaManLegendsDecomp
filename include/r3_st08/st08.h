@@ -73,7 +73,7 @@ void st08_em4a_01_close(STAGE_FX *wp);
 void st08_em4a_01_move(STAGE_OBJ *wp);
 void st08_shl2f_close(STAGE_FX *wp);
 void st08_slot_tbl_set(void);
-void st08_event_51_run(STAGE_FX *wp);
+void st08_event_51_run(STAGE_ROOM *wp);
 void st08_event_55_run(STAGE_ROOM *wp);
 void st08_event_57_run(STAGE_ROOM *wp);
 void st08_w50_1f_move(STAGE_FX *wp);
@@ -93,7 +93,7 @@ void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint1
 void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void Sce_script_next(void);
-void st08_event_55_script_step_2(STAGE_FX *wp);
+void st08_event_55_script_step_2(STAGE_ROOM *wp);
 
 void st08_em13_02_model_init(STAGE_ACTOR *wp);
 void st08_em13_02_init(STAGE_ACTOR *wp);

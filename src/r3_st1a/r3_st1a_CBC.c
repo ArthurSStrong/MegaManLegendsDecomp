@@ -875,12 +875,12 @@ void st1a_script_nop_2288(void)
 {
 }
 
-void st1a_event_43_script_step_47(STAGE_OBJ *wp)
+void st1a_event_43_script_step_47(STAGE_ROOM *wp)
 {
-    if (wp->value_10 == 0xDC)
+    if (wp->frame_10 == 0xDC)
     {
         Fade_start(0xA);
-        wp->routine_2 |= 0x80;
+        wp->work_A |= 0x80;
     }
 }
 

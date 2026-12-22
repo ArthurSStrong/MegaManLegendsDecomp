@@ -171,11 +171,11 @@ void st1b_event_56_step_1(STAGE_ROOM *wp)
     }
 }
 
-void st1b_event_56_step_2(sint8 *arg0)
+void st1b_event_56_step_2(STAGE_ROOM *wp)
 {
     Player_control_on((STCOM_PL_WORK *)&Player_work);
     Cd_subcmd(0, 1, 0);
-    *arg0 = 0;
+    wp->flags_0 = 0;
 }
 
 void st1b_event_56_run(STAGE_ROOM *wp)
@@ -313,9 +313,9 @@ void st1b_room1_script_4(STAGE_ROOM *wp)
     }
 }
 
-void st1b_room2_script_4(STAGE_OBJ *wp)
+void st1b_room2_script_4(STAGE_ROOM_WORK *wp)
 {
-    if (wp->value_4 == 0)
+    if (wp->routine_4 == 0)
     {
         Sce_slot_open_list(&st1b_room2_script_4_list);
         if (Sce_flag_test(0x6F) == 0)
@@ -324,7 +324,7 @@ void st1b_room2_script_4(STAGE_OBJ *wp)
             Sce_slot_close(1);
             Sce_slot_close(2);
         }
-        wp->value_4++;
+        wp->routine_4++;
     }
 }
 
@@ -340,16 +340,16 @@ void st1b_script_nop_cf4(void)
 {
 }
 
-void st1b_room6_script_4(STAGE_OBJ *wp)
+void st1b_room6_script_4(STAGE_ROOM_WORK *wp)
 {
-    if (wp->value_4 == 0)
+    if (wp->routine_4 == 0)
     {
         if ((Sce_flag_test(0x33) == 0) && (Sce_flag_test(0x21) != 0))
         {
             Sce_event_start(0x56);
             Sce_flag_on(0x33);
         }
-        wp->value_4 = 0xFF;
+        wp->routine_4 = 0xFF;
     }
 }
 

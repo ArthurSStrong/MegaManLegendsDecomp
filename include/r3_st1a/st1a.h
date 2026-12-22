@@ -591,7 +591,7 @@ void st1a_spark_thrower_shoot_set(STAGE_OBJ *wp);
 void st1a_door_setup(STAGE_FX *wp);
 void st1a_scene_door_init(STAGE_OBJ *wp);
 
-void st1a_event_43_script_step_47(STAGE_OBJ *wp);
+void st1a_event_43_script_step_47(STAGE_ROOM *wp);
 
 void st1a_event_44_script_step_2(STAGE_ROOM *wp);
 

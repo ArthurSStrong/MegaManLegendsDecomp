@@ -2073,11 +2073,11 @@ void st17_event_35_script_1_step_11(STAGE_ROOM *wp)
     }
 }
 
-void st17_event_35_script_1_step_12(STAGE_OBJ *wp)
+void st17_event_35_script_1_step_12(STAGE_ROOM *wp)
 {
-    if (wp->value_10 == 0x154)
+    if (wp->frame_10 == 0x154)
     {
-        wp->routine_2 |= 0x80;
+        wp->work_A |= 0x80;
         Fade_start(0xA);
     }
 }

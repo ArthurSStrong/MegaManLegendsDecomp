@@ -385,7 +385,7 @@ void st05_w50_23_matrix_set(STAGE_OBJ50 *wp)
     ScaleMatrix(&wp->matrix.m, &scale);
 }
 
-void st05_shl1f_open(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 flag, uint8 value)
+void st05_shl1f_open(ST05_RACE *wp, sint32 x, sint32 z, uint8 variant, uint8 flag, uint8 value)
 {
     ST05_PROP *obj;
 
@@ -412,13 +412,13 @@ void st05_shl1f_open(STAGE_OBJ50 *wp, sint32 x, sint32 z, uint8 variant, uint8 f
     }
 }
 
-void st05_w50_32_props_open(STAGE_OBJ50 *wp)
+void st05_w50_32_props_open(ST05_RACE *wp)
 {
     ST05_ITEM *item;
     ST05_SPOT_POS *pos;
     sint32 i;
 
-    item = st05_w50_32_course_tbl[wp->value_F].items_0;
+    item = st05_w50_32_course_tbl[wp->course_no_F].items_0;
     for (i = 0; item->x_0 != 0; i++, item++)
     {
         if (item->flag_5 == 0)
@@ -430,7 +430,7 @@ void st05_w50_32_props_open(STAGE_OBJ50 *wp)
             st05_shl1f_open(wp, item->x_0, item->z_2, item->variant_4, item->flag_5, i);
         }
     }
-    pos = st05_w50_32_course_tbl[wp->value_F].spots_4;
+    pos = st05_w50_32_course_tbl[wp->course_no_F].spots_4;
     while (pos->x_0 != 0)
     {
         st05_shl1f_open(wp, pos->x_0, pos->z_2, 4, 0, 0);
@@ -438,7 +438,7 @@ void st05_w50_32_props_open(STAGE_OBJ50 *wp)
     }
 }
 
-void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
+void st05_w50_32_pl_set(ST05_RACE *wp)
 {
     sint16 x;
     sint16 z;
@@ -446,16 +446,16 @@ void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
     Player_work.routine_0 = 3;
     Player_work.routine_1 = 1;
     Player_work.flags_bd |= 0x10;
-    x                    = st05_w50_32_prize_tbl[wp->value_F].x_18;
+    x                    = st05_w50_32_prize_tbl[wp->course_no_F].x_18;
     STAGE_PL.pos_438.y   = -1;
     STAGE_PL.pos_438.x   = x;
-    z                    = st05_w50_32_prize_tbl[wp->value_F].z_1A;
+    z                    = st05_w50_32_prize_tbl[wp->course_no_F].z_1A;
     STAGE_PL.fixed_428.x = x << 16;
     STAGE_PL.fixed_428.y = 0xFFFF0000;
     STAGE_PL.rot_saved_x = 0;
     STAGE_PL.pos_438.z   = z;
     STAGE_PL.fixed_428.z = z << 16;
-    STAGE_PL.rot_saved_y = st05_w50_32_prize_tbl[wp->value_F].angle_1C;
+    STAGE_PL.rot_saved_y = st05_w50_32_prize_tbl[wp->course_no_F].angle_1C;
     STAGE_PL.rot_saved_z = 0;
     STAGE_PL.demo_seq_no = 0;
 }
@@ -538,34 +538,34 @@ sint32 st05_w50_32_gate_check(ST05_RACE *wp)
     return 3;
 }
 
-void st05_w50_32_main_2_next(STAGE_OBJ *wp)
+void st05_w50_32_main_2_next(ST05_RACE *wp)
 {
     Sound_call(0x1D, 1, 0);
-    wp->routine_1    = 0;
-    wp->routine_2    = 0;
-    wp->routine_3    = 0;
-    wp->u_E.b.byte_E = (uint8)wp->u_E.b.byte_F + 1;
+    wp->routine_1 = 0;
+    wp->routine_2 = 0;
+    wp->routine_3 = 0;
+    wp->menu_no_E = (uint8)wp->course_no_F + 1;
 }
 
-void st05_prize_set(STAGE_OBJ50 *wp)
+void st05_prize_set(ST05_RACE *wp)
 {
     sint32 kind;
     uint32 d;
     STCOM_SVECTOR unused; // unused: retail's frame has room for it
 
-    kind = Game_work_90[wp->value_F].kind_0;
+    kind = Game_work_90[wp->course_no_F].kind_0;
     if (kind == 3)
     {
-        d = (uint32)(st05_w50_32_prize_tbl[wp->value_F].value_0 - (wp->value_48 & ~3)) / 15;
-        Moji_amount_set(st05_w50_32_prize_tbl[wp->value_F].value_10 + d * d);
+        d = (uint32)(st05_w50_32_prize_tbl[wp->course_no_F].limit_0 - (wp->time_48 & ~3)) / 15;
+        Moji_amount_set(st05_w50_32_prize_tbl[wp->course_no_F].prize_10 + d * d);
     }
     else
     {
-        Moji_amount_set(st05_w50_32_prize_tbl[wp->value_F].value_4[kind]);
+        Moji_amount_set(st05_w50_32_prize_tbl[wp->course_no_F].prize_4[kind]);
     }
 }
 
-uint8 st05_rank_insert_low(STAGE_OBJ50 *wp)
+uint8 st05_rank_insert_low(ST05_RACE *wp)
 {
     sint32 i;
     sint32 j;
@@ -573,19 +573,19 @@ uint8 st05_rank_insert_low(STAGE_OBJ50 *wp)
 
     for (i = 0; i < 3; i++)
     {
-        if (wp->value_48 <= Game_work_84[wp->value_F * 3 + i].score_0)
+        if (wp->time_48 <= Game_work_84[wp->course_no_F * 3 + i].score_0)
         {
             for (j = 2; i < j; j--)
             {
-                Game_work_84[wp->value_F * 3 + j].score_0 =
-                    Game_work_84[wp->value_F * 3 + j - 1].score_0;
+                Game_work_84[wp->course_no_F * 3 + j].score_0 =
+                    Game_work_84[wp->course_no_F * 3 + j - 1].score_0;
                 for (k = 0; k < 4; k++)
                 {
-                    Game_work_84[wp->value_F * 3 + j].name_4[k] =
-                        Game_work_84[wp->value_F * 3 + j - 1].name_4[k];
+                    Game_work_84[wp->course_no_F * 3 + j].name_4[k] =
+                        Game_work_84[wp->course_no_F * 3 + j - 1].name_4[k];
                 }
             }
-            Game_work_84[wp->value_F * 3 + i].score_0 = wp->value_48;
+            Game_work_84[wp->course_no_F * 3 + i].score_0 = wp->time_48;
             return i;
         }
     }
@@ -618,7 +618,7 @@ void st05_w50_32_rides_close(void)
     }
 }
 
-void st05_w50_32_init(STAGE_OBJ50 *wp)
+void st05_w50_32_init(ST05_RACE *wp)
 {
     switch (wp->routine_1)
     {
@@ -646,7 +646,7 @@ void st05_w50_32_init(STAGE_OBJ50 *wp)
         case 3:
             if (!(Moji_flag & 0x08000000))
             {
-                wp->value_E   = 0;
+                wp->menu_no_E = 0;
                 wp->routine_1 = 0;
                 wp->routine_0++;
             }
@@ -654,7 +654,7 @@ void st05_w50_32_init(STAGE_OBJ50 *wp)
     }
 }
 
-void st05_w50_32_main_0(STAGE_OBJ50 *wp)
+void st05_w50_32_main_0(ST05_RACE *wp)
 {
     uint8 next;
     uint8 *row;
@@ -665,14 +665,14 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
     switch (wp->routine_2)
     {
         case 0:
-            MojiTaskExec2(0, st05_w50_32_msg_tbl[wp->value_E * 5]);
+            MojiTaskExec2(0, st05_w50_32_msg_tbl[wp->menu_no_E * 5]);
             wp->routine_2++;
             break;
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
                 choice = Moji_flag & 0xFF;
-                row    = &st05_w50_32_choice_tbl[wp->value_E * 5];
+                row    = &st05_w50_32_choice_tbl[wp->menu_no_E * 5];
                 next   = row[choice];
                 if (next == 0xFF)
                 {
@@ -681,7 +681,7 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
                     wp->routine_0++;
                     break;
                 }
-                wp->value_F = next;
+                wp->course_no_F = next;
                 Fade_start(9);
                 wp->routine_2++;
             }
@@ -697,16 +697,16 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
         case 3:
             Fade_start(1);
             st05_w50_32_props_open(wp);
-            wp->u_C.b.lo = 0;
-            wp->value_48 = 0;
-            wp->u_C.b.hi = 0;
+            wp->gate_C       = 0;
+            wp->time_48      = 0;
+            wp->stop_timer_D = 0;
             wp->routine_2++;
             break;
         case 4:
             if (Fade_busy == 0 && Sound_fade_flags == 0)
             {
-                msg = Game_work_90[wp->value_F].kind_0 + 0x4E;
-                MojiTaskExec2(0, wp->value_F * 4 + msg);
+                msg = Game_work_90[wp->course_no_F].kind_0 + 0x4E;
+                MojiTaskExec2(0, wp->course_no_F * 4 + msg);
                 Sound_fade_start(0x10);
                 wp->routine_2++;
             }
@@ -716,8 +716,8 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
             {
                 Player_control_on(&Player_work);
                 MojiTaskExec2(2, 0x39);
-                msg2 = Game_work_90[wp->value_F].kind_0 + 0x64;
-                MojiTaskExec2(3, wp->value_F * 4 + msg2);
+                msg2 = Game_work_90[wp->course_no_F].kind_0 + 0x64;
+                MojiTaskExec2(3, wp->course_no_F * 4 + msg2);
                 Cd_xa_play_id(0x2001000D);
                 wp->routine_2 = 0;
                 wp->routine_1++;
@@ -728,17 +728,17 @@ void st05_w50_32_main_0(STAGE_OBJ50 *wp)
 
 void st05_w50_32_main_1(ST05_RACE *wp)
 {
-    if (wp->value_D == 0)
+    if (wp->stop_timer_D == 0)
     {
         wp->time_48++;
     }
     else
     {
-        if ((sint8)(wp->value_D % 7) == 0)
+        if ((sint8)(wp->stop_timer_D % 7) == 0)
         {
             Sound_call2(0x169, &Player_work.position);
         }
-        wp->value_D--;
+        wp->stop_timer_D--;
     }
     switch (st05_w50_32_gate_check(wp) & 0xFF)
     {
@@ -748,7 +748,7 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             break;
         case 2:
             Sound_call2(0x16A, &Player_work.position);
-            st05_w50_32_rank = st05_rank_insert_low((STAGE_OBJ50 *)wp);
+            st05_w50_32_rank = st05_rank_insert_low(wp);
             wp->routine_1++;
             if (st05_w50_32_rank != 0)
             {
@@ -796,7 +796,7 @@ void st05_w50_32_main_1(ST05_RACE *wp)
     }
 }
 
-void st05_w50_32_main_2_0(STAGE_OBJ *wp)
+void st05_w50_32_main_2_0(ST05_RACE *wp)
 {
     uint8 temp_v1;
 
@@ -820,7 +820,7 @@ void st05_w50_32_main_2_0(STAGE_OBJ *wp)
     }
 }
 
-void st05_w50_32_main_2_1(STAGE_OBJ *wp)
+void st05_w50_32_main_2_1(ST05_RACE *wp)
 {
     uint8 temp_v1;
 
@@ -844,7 +844,7 @@ void st05_w50_32_main_2_1(STAGE_OBJ *wp)
     }
 }
 
-void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
+void st05_w50_32_main_2_2(ST05_RACE *wp)
 {
     switch (wp->routine_3)
     {
@@ -854,9 +854,9 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
                 st05_prize_set(wp);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x35);
-                if (Game_work_90[wp->value_F].kind_0 < 3)
+                if (Game_work_90[wp->course_no_F].kind_0 < 3)
                 {
-                    Game_work_90[wp->value_F].kind_0++;
+                    Game_work_90[wp->course_no_F].kind_0++;
                 }
                 wp->routine_3++;
             }
@@ -866,7 +866,7 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
             {
                 if (!(Moji_flag & 0x08000000))
                 {
-                    Moji_weapon_set(wp->value_F * 3 + st05_w50_32_rank);
+                    Moji_weapon_set(wp->course_no_F * 3 + st05_w50_32_rank);
                     MojiTaskExec2(0, 2);
                     wp->routine_3++;
                 }
@@ -879,28 +879,28 @@ void st05_w50_32_main_2_2(STAGE_OBJ50 *wp)
         case 2:
             if (!(Moji_flag & 0x08000000))
             {
-                MojiTaskExec2(0, wp->value_F + 3);
+                MojiTaskExec2(0, wp->course_no_F + 3);
                 wp->routine_3++;
             }
             break;
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
-                st05_w50_32_main_2_next((STAGE_OBJ *)wp);
+                st05_w50_32_main_2_next(wp);
             }
             break;
     }
 }
 
-void st05_w50_32_main_2_3(STAGE_OBJ *wp)
+void st05_w50_32_main_2_3(ST05_RACE *wp)
 {
     switch (wp->routine_3)
     {
         case 0:
             if (Player_control_off(&Player_work))
             {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                Moji_item_set(st05_w50_32_prize_tbl[wp->u_E.b.byte_F].value_14[0]);
+                Sce_flag_on(wp->course_no_F + 0x201);
+                Moji_item_set(st05_w50_32_prize_tbl[wp->course_no_F].item_14[0]);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x36);
                 wp->routine_3++;
@@ -911,7 +911,7 @@ void st05_w50_32_main_2_3(STAGE_OBJ *wp)
             {
                 if (!(Moji_flag & 0x08000000))
                 {
-                    Moji_weapon_set(wp->u_E.b.byte_F * 3 + st05_w50_32_rank);
+                    Moji_weapon_set(wp->course_no_F * 3 + st05_w50_32_rank);
                     MojiTaskExec2(0, 2);
                     wp->routine_3++;
                 }
@@ -924,21 +924,21 @@ void st05_w50_32_main_2_3(STAGE_OBJ *wp)
         case 2:
             if (!(Moji_flag & 0x08000000))
             {
-                MojiTaskExec2(0, wp->u_E.b.byte_F + 3);
+                MojiTaskExec2(0, wp->course_no_F + 3);
                 wp->routine_3++;
             }
             break;
         case 3:
             if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
             {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
+                Sce_flag_on(wp->course_no_F + 0x201);
                 st05_w50_32_main_2_next(wp);
             }
             break;
     }
 }
 
-void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
+void st05_w50_32_main_2_4(ST05_RACE *wp)
 {
     switch (wp->routine_3)
     {
@@ -948,9 +948,9 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
                 st05_prize_set(wp);
                 Sce_light_add(7);
                 MojiTaskExec2(0, 0x37);
-                if (Game_work_90[wp->value_F].kind_0 < 3)
+                if (Game_work_90[wp->course_no_F].kind_0 < 3)
                 {
-                    Game_work_90[wp->value_F].kind_0++;
+                    Game_work_90[wp->course_no_F].kind_0++;
                 }
                 wp->routine_3++;
             }
@@ -958,7 +958,7 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
         case 1:
             if (!(Moji_flag & 0x08000000))
             {
-                Moji_weapon_set(wp->value_F * 3 + st05_w50_32_rank);
+                Moji_weapon_set(wp->course_no_F * 3 + st05_w50_32_rank);
                 MojiTaskExec2(0, 2);
                 wp->routine_3++;
             }
@@ -966,45 +966,7 @@ void st05_w50_32_main_2_4(STAGE_OBJ50 *wp)
         case 2:
             if (!(Moji_flag & 0x08000000))
             {
-                MojiTaskExec2(0, wp->value_F + 3);
-                wp->routine_3++;
-            }
-            break;
-        case 3:
-            if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
-            {
-                st05_w50_32_main_2_next((STAGE_OBJ *)wp);
-            }
-            break;
-    }
-}
-
-void st05_w50_32_main_2_5(STAGE_OBJ *wp)
-{
-    switch (wp->routine_3)
-    {
-        case 0:
-            if (Player_control_off(&Player_work))
-            {
-                Sce_flag_on(wp->u_E.b.byte_F + 0x201);
-                Moji_item_set(st05_w50_32_prize_tbl[wp->u_E.b.byte_F].value_14[0]);
-                Sce_light_add(7);
-                MojiTaskExec2(0, 0x4D);
-                wp->routine_3++;
-            }
-            break;
-        case 1:
-            if (!(Moji_flag & 0x08000000))
-            {
-                Moji_weapon_set(wp->u_E.b.byte_F * 3 + st05_w50_32_rank);
-                MojiTaskExec2(0, 2);
-                wp->routine_3++;
-            }
-            break;
-        case 2:
-            if (!(Moji_flag & 0x08000000))
-            {
-                MojiTaskExec2(0, wp->u_E.b.byte_F + 3);
+                MojiTaskExec2(0, wp->course_no_F + 3);
                 wp->routine_3++;
             }
             break;
@@ -1017,18 +979,56 @@ void st05_w50_32_main_2_5(STAGE_OBJ *wp)
     }
 }
 
-void st05_w50_32_main_2(STAGE_OBJ *wp)
+void st05_w50_32_main_2_5(ST05_RACE *wp)
+{
+    switch (wp->routine_3)
+    {
+        case 0:
+            if (Player_control_off(&Player_work))
+            {
+                Sce_flag_on(wp->course_no_F + 0x201);
+                Moji_item_set(st05_w50_32_prize_tbl[wp->course_no_F].item_14[0]);
+                Sce_light_add(7);
+                MojiTaskExec2(0, 0x4D);
+                wp->routine_3++;
+            }
+            break;
+        case 1:
+            if (!(Moji_flag & 0x08000000))
+            {
+                Moji_weapon_set(wp->course_no_F * 3 + st05_w50_32_rank);
+                MojiTaskExec2(0, 2);
+                wp->routine_3++;
+            }
+            break;
+        case 2:
+            if (!(Moji_flag & 0x08000000))
+            {
+                MojiTaskExec2(0, wp->course_no_F + 3);
+                wp->routine_3++;
+            }
+            break;
+        case 3:
+            if (!(Moji_flag & 0x08000000) && Sound_seq_end_check(0) == 0)
+            {
+                st05_w50_32_main_2_next(wp);
+            }
+            break;
+    }
+}
+
+void st05_w50_32_main_2(ST05_RACE *wp)
 {
     st05_w50_32_main_2_tbl[wp->routine_2](wp);
 }
 
-void st05_w50_32_main(STAGE_OBJ *wp)
+void st05_w50_32_main(ST05_RACE *wp)
 {
     st05_w50_32_main_tbl[wp->routine_1](wp);
-    Moji_time_set(wp->vel_z_48.value);
+    Moji_time_set(wp->time_48);
 }
 
-void st05_w50_32_close(STAGE_OBJ50 *wp)
+void st05_w50_32_close(ST05_RACE *wp)
 {
     switch (wp->routine_1)
     {
@@ -1067,8 +1067,8 @@ void st05_w50_32_close(STAGE_OBJ50 *wp)
     }
 }
 
-void st05_w50_32_move(STAGE_OBJ *wp)
+void st05_w50_32_move(ST05_RACE *wp)
 {
     st05_w50_32_tbl[wp->routine_0](wp);
-    wp->position = STAGE_PL_OBJ->position_prev;
+    wp->pos_14 = STAGE_PL_OBJ->position_prev;
 }

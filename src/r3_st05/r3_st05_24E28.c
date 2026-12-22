@@ -41,19 +41,19 @@ void st05_shl1f_kind_0_init(ST05_PROP *wp)
 
 void st05_shl1f_kind_0_main(ST05_PROP *wp)
 {
-    ST05_LINK *link;
+    ST05_RACE *race;
     STCOM_SVECTOR pos;
     uint8 c;
     uint16 f;
 
-    link = Obj_id_work(wp->value_E);
+    race = (ST05_RACE *)Obj_id_work(wp->value_E);
     if (wp->variant_3 < 4)
     {
-        if (link->value_C < wp->value_F)
+        if (race->gate_C < wp->value_F)
         {
             wp->color_B4 = 0x404040;
         }
-        else if (link->value_C == wp->value_F)
+        else if (race->gate_C == wp->value_F)
         {
             f = STAGE_FRAME;
             if (f & 0x10)
@@ -75,8 +75,8 @@ void st05_shl1f_kind_0_main(ST05_PROP *wp)
     else if (wp->hit_BC & 0x22000000)
     {
         Sound_call2(0x168, &Player_work.position);
-        link->timer_D = 0x1E;
-        wp->routine_1 = 0;
+        race->stop_timer_D = 0x1E;
+        wp->routine_1      = 0;
         wp->routine_0++;
     }
     else

@@ -379,7 +379,7 @@ void st06_shl16_close(STAGE_OBJ *wp);
 
 void st06_stcom36_script_run_2124(void);
 
-void st06_script_38a4_step_1(STAGE_OBJ *wp);
+void st06_script_38a4_step_1(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_9(STAGE_ROOM *wp);
 
@@ -389,7 +389,7 @@ void st06_event_12_script_1_step_12(STAGE_ROOM *wp);
 
 void st06_em2e_close(STAGE_OBJ *wp);
 
-void st06_event_59_script_step_2(STAGE_OBJ *wp);
+void st06_event_59_script_step_2(STAGE_ROOM *wp);
 
 // The two objects st06_em_pair_open spawns ([1] is also reached as st06_em_pair_1).
 extern STAGE_OBJ *st06_em_pair[];
@@ -484,7 +484,7 @@ void st06_event_12_script_1_step_3(STAGE_ROOM *wp);
 extern sint32 st06_eve07_frame;
 void st06_eve07_init(STAGE_OBJ *wp);
 
-void st06_event_59_script_step_4(STAGE_OBJ *wp);
+void st06_event_59_script_step_4(STAGE_ROOM *wp);
 
 void st06_em14_0b_variant_0(STAGE_OBJ *wp);
 
@@ -516,7 +516,7 @@ void st06_em26_04_talk(STAGE_OBJ *wp);
 
 void st06_entry_set_6a44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
-void st06_event_10_step_3(sint8 *arg0);
+void st06_event_10_step_3(STAGE_ROOM *wp);
 
 void st06_em2f_walk_in(STAGE_OBJ *wp);
 
@@ -664,7 +664,7 @@ extern STAGE_ROOM2_FUNC st06_event_13_script_1[];
 extern uint8 st06_event_1a_slots[][0x14];
 extern uint8 st06_event_1a_camera[];
 extern STAGE_ROOM2_FUNC st06_event_1a_script[];
-// Where st06_event_59_script_step_1 puts the player, by the room object's value_6.
+// Where st06_event_59_script_step_1 puts the player, by the event's routine_6.
 typedef struct
 {
     sint32 x, y, z;
@@ -801,17 +801,17 @@ void st06_w5a4_0b_pose_10(ST06_OBJ *wp);
 extern ST06_OBJ_FUNC st06_w5a4_0d_01_tbl[];
 void st06_w5a4_0d_01_move(ST06_OBJ *wp);
 
-void st06_event_59_script_step_0(ST06_OBJ *wp);
+void st06_event_59_script_step_0(STAGE_ROOM *wp);
 
 void st06_em_pair_open(ST06_SPAWN *rec);
-void st06_room1_script_0(ST06_OBJ *wp);
+void st06_room1_script_0(STAGE_ROOM_WORK *wp);
 
-void st06_event_10_step_2(ST06_OBJ *wp);
+void st06_event_10_step_2(STAGE_ROOM *wp);
 
 extern ST06_OBJ_FUNC st06_em2f_tbl[];
 void st06_em2f_move(ST06_OBJ *wp);
 
-void st06_event_12_step_2(ST06_OBJ *wp);
+void st06_event_12_step_2(STAGE_ROOM *wp);
 
 extern sint16 *st06_face_eyes_tbl[];
 extern sint16 *st06_face_mouth_tbl[];

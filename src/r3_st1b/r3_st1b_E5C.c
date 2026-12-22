@@ -9,9 +9,9 @@ void st1b_script_nop_e5c(void)
 {
 }
 
-void st1b_room6_script(STAGE_OBJ *wp)
+void st1b_room6_script(STAGE_ROOM_WORK *wp)
 {
-    if (wp->value_4 == 0)
+    if (wp->routine_4 == 0)
     {
         if ((Sce_flag_test(0x33) == 0) && (Sce_flag_test(0x21) != 0))
         {
@@ -22,7 +22,7 @@ void st1b_room6_script(STAGE_OBJ *wp)
         {
             Sce_slot_open_list(&st1b_room6_script_list);
         }
-        wp->value_4 = 0xFF;
+        wp->routine_4 = 0xFF;
     }
 }
 
@@ -137,9 +137,9 @@ void st1b_room_list_open_1204(STAGE_ROOM *wp)
     }
 }
 
-sint32 st1b_room0_first_script(ST1B_VIEW *wp)
+sint32 st1b_room0_first_script(STAGE_ROOM_WORK *wp)
 {
-    if (wp->value_4 == 0)
+    if (wp->routine_4 == 0)
     {
         if (Sce_flag_test(0x235) != 0)
         {
@@ -158,16 +158,16 @@ sint32 st1b_room0_first_script(ST1B_VIEW *wp)
         else if ((Sce_flag_test(0x22C) != 0) && (Sce_flag_test(0x22E) == 0))
         {
             Sce_event_start(0x54);
-            wp->value_4 = 0xFF;
+            wp->routine_4 = 0xFF;
         }
     }
     Sce_flag_on(0x1FF);
     return 0;
 }
 
-sint32 st1b_room1_first_script(STAGE_OBJ *wp)
+sint32 st1b_room1_first_script(STAGE_ROOM_WORK *wp)
 {
-    if ((wp->value_4 == 0) && (Sce_flag_test(0x235) != 0))
+    if ((wp->routine_4 == 0) && (Sce_flag_test(0x235) != 0))
     {
         Sce_flag_on(0x7E2);
         Sce_flag_on(0x7E3);
@@ -178,9 +178,9 @@ sint32 st1b_room1_first_script(STAGE_OBJ *wp)
     return 0;
 }
 
-sint32 st1b_room2_first_script(STAGE_OBJ *wp)
+sint32 st1b_room2_first_script(STAGE_ROOM_WORK *wp)
 {
-    if ((wp->value_4 == 0) && (Sce_flag_test(0x235) != 0))
+    if ((wp->routine_4 == 0) && (Sce_flag_test(0x235) != 0))
     {
         Sce_flag_on(0x7E2);
         Sce_flag_on(0x7E3);
@@ -219,9 +219,9 @@ sint32 st1b_room7_first_script(STAGE_ROOM *wp)
     return 0;
 }
 
-sint32 st1b_room8_first_script(STAGE_OBJ *wp)
+sint32 st1b_room8_first_script(STAGE_ROOM_WORK *wp)
 {
-    if (wp->value_4 == 0)
+    if (wp->routine_4 == 0)
     {
         if ((Sce_flag_test(0x2A) != 0) && (Sce_flag_test(0x249) == 0))
         {

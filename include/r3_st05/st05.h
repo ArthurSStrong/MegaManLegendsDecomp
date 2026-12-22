@@ -404,7 +404,7 @@ sint32 st05_room1_first_script(STAGE_ROOM *wp);
 void st05_w50_0e_main(STAGE_OBJ *wp);
 
 void Sce_script_next(void);
-void st05_event_58_script_step_2(STAGE_OBJ *wp);
+void st05_event_58_script_step_2(STAGE_ROOM *wp);
 
 extern STAGE_ROOM2_FUNC st05_event_07_tbl[];
 void st05_event_07_run(STAGE_ROOM *wp);
@@ -451,8 +451,34 @@ void st05_w50_0f_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_w50_23_tbl[];
 void st05_w50_23_move(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC st05_w50_32_main_2_tbl[];
-void st05_w50_32_main_2(STAGE_OBJ *wp);
+// The obstacle course (st05_w50_32_move), in a 0x50-byte slot: the course picked at the menu, the
+// gate passed so far, the player's position last frame and the frame count.
+typedef struct
+{
+    uint8 flags_0;          // 00
+    uint8 index_1;          // 01
+    uint8 kind_2;           // 02
+    uint8 variant_3;        // 03
+    uint8 reserved04[4];    // 04
+    uint8 routine_0;        // 08
+    uint8 routine_1;        // 09
+    uint8 routine_2;        // 0A
+    uint8 routine_3;        // 0B
+    sint8 gate_C;           // 0C: the next gate to pass
+    sint8 stop_timer_D;     // 0D: frames the clock stays stopped (st05_shl1f_kind_0_main)
+    sint8 menu_no_E;        // 0E: the menu to show: 0, or the last course + 1
+    sint8 course_no_F;      // 0F: the course (st05_w50_32_course_tbl)
+    uint8 reserved10[4];    // 10
+    STCOM_SVECTOR pos_14;   // 14: the player's position last frame
+    uint8 reserved1C[0x2C]; // 1C
+    sint32 time_48;         // 48: frames run
+    sint32 value_4C;        // 4C
+} ST05_RACE;
+
+typedef void (*ST05_RACE_FUNC)(ST05_RACE *wp);
+
+extern ST05_RACE_FUNC st05_w50_32_main_2_tbl[];
+void st05_w50_32_main_2(ST05_RACE *wp);
 
 void st05_room_objs_open_7(STAGE_ROOM *wp);
 
@@ -492,7 +518,7 @@ void st05_w5a4_09_05_state_4(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st05_w50_1e_tbl[];
 void st05_w50_1e_move(STAGE_OBJ *wp);
 
-void st05_w50_32_main_2_next(STAGE_OBJ *wp);
+void st05_w50_32_main_2_next(ST05_RACE *wp);
 
 extern ST05_OBJ_FUNC st05_w5a4_09_06_tbl[];
 extern ST05_OBJ_FUNC st05_w5a4_09_06_action_tbl[];
@@ -508,17 +534,17 @@ void st05_em00_05_action_3(ST05_OBJ *wp);
 
 void st05_pickup_collect(STAGE_OBJ *wp);
 
-extern STAGE_OBJ_FUNC st05_w50_32_main_tbl[];
+extern ST05_RACE_FUNC st05_w50_32_main_tbl[];
 void Moji_time_set(sint32);
-void st05_w50_32_main(STAGE_OBJ *wp);
+void st05_w50_32_main(ST05_RACE *wp);
 
 void st05_em2a_state_9(STAGE_OBJ *wp);
 
-void st05_event_58_script_step_4(STAGE_OBJ *wp);
+void st05_event_58_script_step_4(STAGE_ROOM *wp);
 
 void st05_event_06_script_1_step_22(STAGE_ROOM *wp);
 
-void st05_event_58_script_step_0(STAGE_OBJ *wp);
+void st05_event_58_script_step_0(STAGE_ROOM *wp);
 
 void st05_em2a_scene_3(STAGE_OBJ *wp);
 
@@ -530,9 +556,9 @@ void st05_event_05_script_0_step_0(STAGE_ROOM *wp);
 
 void st05_shl22_end_1(STAGE_OBJ *wp);
 
-void st05_w50_32_main_2_0(STAGE_OBJ *wp);
+void st05_w50_32_main_2_0(ST05_RACE *wp);
 
-void st05_w50_32_main_2_1(STAGE_OBJ *wp);
+void st05_w50_32_main_2_1(ST05_RACE *wp);
 
 // The face cells of event 05 in (eyes, mouth) pairs: the eyes every second byte from
 // st05_event_05_eyes, the mouth from st05_event_05_mouth (pairs 1 and 5 have their own
@@ -1228,13 +1254,10 @@ typedef struct
 // The record Obj_id_work returns (by id): a kind, a counter, a timer and flags.
 typedef struct
 {
-    uint8 reserved00[2]; // 00
-    uint8 kind_2;        // 02
-    uint8 reserved03[9]; // 03
-    sint8 value_C;       // 0C
-    sint8 timer_D;       // 0D
-    uint8 reserved0E;    // 0E
-    uint8 flags_F;       // 0F
+    uint8 reserved00[2];   // 00
+    uint8 kind_2;          // 02
+    uint8 reserved03[0xC]; // 03
+    uint8 flags_F;         // 0F
 } ST05_LINK;
 
 ST05_LINK *Obj_id_work(sint32 id);
@@ -1468,7 +1491,7 @@ extern uint32 Mixer_dist[3];
 
 void Gauge_open(void *wp, sint32 a1, sint32 a2, sint32 a3, sint32 a4);
 
-extern STAGE_OBJ_FUNC st05_w50_32_tbl[];
+extern ST05_RACE_FUNC st05_w50_32_tbl[];
 
 extern STAGE_SLOT_FUNC st05_pickup_action_tbl[];
 void st05_pickup_main(STAGE_PROP *wp);
@@ -1622,14 +1645,14 @@ void st05_w50_23_matrix_set(STAGE_OBJ50 *wp);
 
 void Sce_flag_select(sint32 id);
 
-// A 0x34-byte record of the shop counters (by work slot value_F): where st05_w50_32_pl_set puts the
-// player, and st05_prize_set's numbers.
+// A course's 0x34-byte record (by course_no_F): where st05_w50_32_pl_set puts the player, and
+// st05_prize_set's numbers.
 typedef struct
 {
-    sint32 value_0;         // 00
-    sint32 value_4[3];      // 04: by kind
-    sint32 value_10;        // 10
-    uint8 value_14[4];      // 14
+    sint32 limit_0;         // 00: the time limit of kind 3
+    sint32 prize_4[3];      // 04: by kind
+    sint32 prize_10;        // 10: kind 3: plus the time left, squared
+    uint8 item_14[4];       // 14: [0] the item for the first win at kind 3
     sint16 x_18;            // 18
     sint16 z_1A;            // 1A
     sint16 angle_1C;        // 1C
@@ -2418,31 +2441,6 @@ sint16 Scr_point_height(STCOM_SVECTOR *pos);
 void Obj_arc_vel_set_std(void *a0, void *a1, sint16 a2,
                          sint32 a3); // a3 passed without narrowing (st05_boss_shot)
 
-// A 0x50-byte slot that times a run past the shop counter's items (st05_w50_32_main_1,
-// st05_w50_32_gate_check):
-// the gate passed so far, the player's position last frame and the frame count.
-typedef struct
-{
-    uint8 flags_0;          // 00
-    uint8 index_1;          // 01
-    uint8 kind_2;           // 02
-    uint8 variant_3;        // 03
-    uint8 reserved04[4];    // 04
-    uint8 routine_0;        // 08
-    uint8 routine_1;        // 09
-    uint8 routine_2;        // 0A
-    uint8 routine_3;        // 0B
-    sint8 gate_C;           // 0C: the next gate to pass
-    sint8 value_D;          // 0D
-    sint8 value_E;          // 0E
-    sint8 course_no_F;      // 0F: the counter
-    uint8 reserved10[4];    // 10
-    STCOM_SVECTOR pos_14;   // 14: the player's position last frame
-    uint8 reserved1C[0x2C]; // 1C
-    sint32 time_48;         // 48
-    sint32 value_4C;        // 4C
-} ST05_RACE;
-
 void Moji_item_set(sint32 arg);
 
 void Moji_weapon_set(sint32 arg);
@@ -2459,7 +2457,7 @@ sint32 st05_em00_06_damage(ST05_GUARD *wp);
 
 sint32 Muku_elevation(STCOM_SVECTOR *a, STCOM_SVECTOR *b, sint32 c, sint32 d);
 
-void st05_prize_set(STAGE_OBJ50 *wp);
+void st05_prize_set(ST05_RACE *wp);
 
 // Player_work as the stage's player routines take it (r3_st03's ST03_PL): +0x428/+0x438 a second
 // position in 16.16 and in halfwords, +0x440 a rotation.

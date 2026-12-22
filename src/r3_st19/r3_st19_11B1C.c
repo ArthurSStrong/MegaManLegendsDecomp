@@ -353,14 +353,14 @@ void st19_event_script_step_1(STAGE_ROOM *wp)
     }
 }
 
-void st19_event_script_step_2(STAGE_OBJ *wp)
+void st19_event_script_step_2(STAGE_ROOM *wp)
 {
-    if (wp->value_10 == 0)
+    if (wp->frame_10 == 0)
     {
         st19_pl_face2_eyes_set(0);
         st19_pl_face2_mouth_set(0);
     }
-    if (wp->value_10 == 0x1E)
+    if (wp->frame_10 == 0x1E)
     {
         st19_pl_face2_eyes_set(0);
         st19_pl_face2_mouth_set(0);

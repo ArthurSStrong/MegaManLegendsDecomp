@@ -453,7 +453,7 @@ void st19_w5a4_0a_42_action_0(STAGE_OBJ *wp);
 void st19_w5a4_0b_42_action_0(STAGE_OBJ *wp);
 
 void st19_pl_face2_update(void);
-void st19_event_script_step_2(STAGE_OBJ *wp);
+void st19_event_script_step_2(STAGE_ROOM *wp);
 
 void st19_event_script_step_7(STAGE_ROOM *wp);
 

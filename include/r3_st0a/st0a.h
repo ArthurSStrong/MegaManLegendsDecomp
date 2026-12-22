@@ -928,7 +928,7 @@ void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col);
 void st0a_w5a4_01_01_action_9(STAGE_OBJ *wp);
 void st0a_event_14_script_1_step_3(STAGE_ROOM *wp);
 void st0a_event_14_script_1_step_4(STAGE_ROOM *wp);
-void st0a_event_15_script_1_step_0(STAGE_OBJ *wp);
+void st0a_event_15_script_1_step_0(STAGE_ROOM *wp);
 void st0a_em00_02_variant_1(STAGE_OBJ *wp, STAGE_OBJ *arg1);
 void st0a_em00_02_variant_2_state_4(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg2);
 void Sce_slot_list_clear(void);

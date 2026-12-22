@@ -917,7 +917,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
     Moji_num2_set(Scene_work.work_A);
 }
 
-void st08_event_51_run(STAGE_FX *wp)
+void st08_event_51_run(STAGE_ROOM *wp)
 {
     st08_event_51_main(wp);
 }
@@ -1036,16 +1036,16 @@ void st08_script_nop(void)
 {
 }
 
-void st08_event_55_script_step_2(STAGE_FX *wp)
+void st08_event_55_script_step_2(STAGE_ROOM *wp)
 {
     uint8 temp_v1;
 
-    temp_v1 = wp->flags_6;
+    temp_v1 = wp->routine_6;
     switch (temp_v1)
     {
         case 0:
             Fade_start(0xA);
-            wp->flags_6++;
+            wp->routine_6++;
             return;
         case 1:
             if (Fade_busy == 0)
