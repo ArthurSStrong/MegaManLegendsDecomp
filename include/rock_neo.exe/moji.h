@@ -112,18 +112,20 @@ extern uint32 Moji_num2;
 extern uint16 D_80098912;
 extern MOJI_FUNC D_8008AB08[];
 extern uint8 *D_8008D0D4[];
-extern uint8 *D_8008CBA4[];
-extern uint8 *D_8008CE5C[];
+extern uint8 *Moji_item_name_tbl[]; // [54] on: parts and key items, by Moji_item
+extern uint8 *Moji_repair_name_tbl[]; // [228] on: the buildings to repair
 extern uint8 Moji_list[];
 extern sint32 D_8008AF00[];
 extern uint8 D_800BE3DB[];
-extern uint8 *D_8008CE10[];
-extern uint8 *D_8008CACC[];
+extern uint8 *Moji_area_name_tbl[]; // [209] on: the town's areas
+// The resident messages, used when a task has no message file. The other Moji_*_name_tbl and
+// Moji_mes_* labels are entries of this same table.
+extern uint8 *Moji_mes_tbl[];
 extern uint8 D_8008D028[];
 extern MOJI_FUNC Moji_window_type_tbl[];
 extern MOJI_WORK Moji_work[];
 extern uint8 *D_8008BAA4[];
-extern uint8 *D_8008CE58;
+extern uint8 *Moji_mes_empty; // [227]: no text
 extern uint8 *D_8008CAC8[];
 extern uint32 Game_work[];
 
@@ -183,7 +185,7 @@ extern sint32 Moji_amount;
 extern uint32 Moji_time;
 extern uint8 Moji_weapon;
 extern uint8 Moji_list_top;
-extern uint8 *D_8008CCA4[];
+extern uint8 *Moji_list_name_tbl[]; // [118] on: what a Moji_list holds, from 1
 extern uint32 Moji_flag;
 extern uint32 Moji_flag3;
 extern uint8 D_80098851;

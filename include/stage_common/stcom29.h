@@ -81,8 +81,8 @@ void stcom29_scene_message(void);
 uint8 stcom29_func_055C(void);
 
 // ROCK_NEO.EXE.
-extern uint8 *D_8008CE04; // a message script
-extern uint8 *D_8008CE3C; // a message script
+extern uint8 *Moji_mes_drink_sip; // a message script
+extern uint8 *Moji_mes_refreshed; // a message script
 uint32 Stage_hed_model_get(uint32 key);
 sint32 Sce_flag_test(sint32 flag);
 void Sce_flag_off(sint32 flag);

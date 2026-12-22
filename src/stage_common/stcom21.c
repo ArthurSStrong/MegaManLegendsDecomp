@@ -101,7 +101,7 @@ void stcom21_vend_message(STCOM21_WORK *wp)
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, D_8008CACC[wp->value_B], -1);
+            MojiTaskExec(0, Moji_mes_tbl[wp->value_B], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -145,7 +145,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, D_8008CACC[wp->value_B], -1);
+            MojiTaskExec(0, Moji_mes_tbl[wp->value_B], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -164,7 +164,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
         case 3:
             if (Money_check(-10) < 0)
             {
-                MojiTaskExec(0, D_8008CE08, -1);
+                MojiTaskExec(0, Moji_mes_no_money, -1);
                 wp->routine_2 = 0x14;
             }
             else
@@ -205,7 +205,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             }
             else
             {
-                MojiTaskExec(0, D_8008CE00, -1);
+                MojiTaskExec(0, Moji_mes_drink_get, -1);
                 wp->routine_2++;
             }
             break;
@@ -214,7 +214,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             {
                 pl->routine_1 = 0x14;
                 pl->value_0a  = 0;
-                MojiTaskExec(0, D_8008CE04, -1);
+                MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call2(0x13F, &wp->pos_38);
                 Pl_life_add(pl->value_B0, 0);
                 wp->value_C |= 1;
@@ -231,7 +231,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
         case 10:
             if (!(Moji_flag & 0x8000000))
             {
-                MojiTaskExec(0, D_8008CE3C, -1);
+                MojiTaskExec(0, Moji_mes_refreshed, -1);
                 pl->routine_1 = 0x13;
                 pl->value_0a  = 0;
                 wp->routine_2++;
@@ -324,7 +324,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             }
             else
             {
-                MojiTaskExec(0, D_8008CE00, -1);
+                MojiTaskExec(0, Moji_mes_drink_get, -1);
                 wp->routine_2++;
             }
             break;
@@ -333,7 +333,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             {
                 pl->routine_1 = 0x14;
                 pl->value_0a  = 0;
-                MojiTaskExec(0, D_8008CE04, -1);
+                MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call2(0x13F, &wp->pos_38);
                 Pl_life_add(pl->value_B0, 0);
                 wp->routine_2++;
@@ -355,7 +355,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
         case 15:
             if (!(Moji_flag & 0x8000000))
             {
-                MojiTaskExec(0, D_8008CE3C, -1);
+                MojiTaskExec(0, Moji_mes_refreshed, -1);
                 pl->routine_1 = 0x13;
                 pl->value_0a  = 0;
                 wp->routine_2++;
@@ -421,7 +421,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             }
             break;
         case 23:
-            MojiTaskExec(0, D_8008CE0C, -1);
+            MojiTaskExec(0, Moji_mes_vend_smashed, -1);
             wp->routine_2++;
             break;
         case 24:

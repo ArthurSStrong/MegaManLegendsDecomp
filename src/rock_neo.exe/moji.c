@@ -552,7 +552,7 @@ sint32 Moji_cmd_call(MOJI_WORK *wp)
     }
     else
     {
-        wp->pos_6C = D_8008CACC[wp->pos_6C[1]];
+        wp->pos_6C = Moji_mes_tbl[wp->pos_6C[1]];
     }
     return 1;
 }
@@ -566,7 +566,7 @@ void Moji_text_call(MOJI_WORK *wp)
     }
     else
     {
-        wp->pos_14 = D_8008CACC[wp->pos_14[1]];
+        wp->pos_14 = Moji_mes_tbl[wp->pos_14[1]];
     }
 }
 
@@ -836,7 +836,7 @@ sint32 Moji_cmd_select(MOJI_WORK *wp)
                         }
                         else
                         {
-                            p = D_8008CACC[next];
+                            p = Moji_mes_tbl[next];
                         }
                         wp->pos_48    = p;
                         wp->pos_6C    = p;
@@ -886,7 +886,7 @@ sint32 Moji_cmd_exec(MOJI_WORK *wp)
     }
     else
     {
-        MojiTaskExec((sint8)id, D_8008CACC[index], 0xFF);
+        MojiTaskExec((sint8)id, Moji_mes_tbl[index], 0xFF);
     }
     return 1;
 }
@@ -1242,7 +1242,7 @@ void Moji_text_toggle(MOJI_WORK *wp)
         }
         else
         {
-            MojiTaskExec(wp->pos_14[4], D_8008CACC[wp->pos_14[*D_8008D0D4[wp->pos_14[3]] + 5]],
+            MojiTaskExec(wp->pos_14[4], Moji_mes_tbl[wp->pos_14[*D_8008D0D4[wp->pos_14[3]] + 5]],
                          0xFF);
         }
         wp->pos_14[7] = 0x60;
@@ -1364,7 +1364,7 @@ sint32 Moji_cmd_refill_branch(MOJI_WORK *wp)
         }
         else
         {
-            wp->pos_6C = wp->pos_48 = D_8008CACC[(uint8)x];
+            wp->pos_6C = wp->pos_48 = Moji_mes_tbl[(uint8)x];
         }
         wp->val_3E     = 0;
         wp->val_3C     = 0;
@@ -1393,7 +1393,7 @@ void Moji_text_list_item(MOJI_WORK *wp)
         else
         {
             MojiTaskExec(wp->pos_14[1],
-                         D_8008CACC[wp->pos_14[2] + Moji_list[Moji_list_top + (sint8)wp->val_71]],
+                         Moji_mes_tbl[wp->pos_14[2] + Moji_list[Moji_list_top + (sint8)wp->val_71]],
                          0xFF);
         }
     }
@@ -1408,7 +1408,7 @@ void Moji_text_choice_msg(MOJI_WORK *wp)
     }
     else
     {
-        MojiTaskExec(wp->pos_14[1], D_8008CACC[wp->pos_14[2] + (sint8)wp->val_71], 0xFF);
+        MojiTaskExec(wp->pos_14[1], Moji_mes_tbl[wp->pos_14[2] + (sint8)wp->val_71], 0xFF);
     }
     wp->pos_14 += 3;
 }
@@ -1424,7 +1424,7 @@ void Moji_text_list_choice_msg(MOJI_WORK *wp)
     {
         MojiTaskExec(
             wp->pos_14[1],
-            D_8008CACC[wp->pos_14[2] + ((sint8 *)Moji_list)[(sint8)wp->val_71 + Moji_list_top]],
+            Moji_mes_tbl[wp->pos_14[2] + ((sint8 *)Moji_list)[(sint8)wp->val_71 + Moji_list_top]],
             0xFF);
     }
     wp->pos_14 += 3;
@@ -1653,7 +1653,7 @@ void Moji_text_list_choice(MOJI_WORK *wp)
         }
         else
         {
-            MojiTaskExec(D_80098A64, D_8008CACC[D_80098A65], 0xFF);
+            MojiTaskExec(D_80098A64, Moji_mes_tbl[D_80098A65], 0xFF);
         }
     }
 }
@@ -1758,7 +1758,7 @@ sint32 Moji_cmd_shop_list(MOJI_WORK *wp)
                 }
                 else
                 {
-                    script     = D_8008CACC[index];
+                    script     = Moji_mes_tbl[index];
                     wp->pos_48 = script;
                 }
                 wp->pos_6C     = script;
@@ -1789,7 +1789,7 @@ sint32 Moji_cmd_shop_list(MOJI_WORK *wp)
             }
             else
             {
-                script     = D_8008CACC[index];
+                script     = Moji_mes_tbl[index];
                 wp->pos_48 = script;
             }
             wp->pos_6C     = script;
@@ -1821,7 +1821,7 @@ sint32 Moji_cmd_exec_if(MOJI_WORK *wp)
         }
         else
         {
-            MojiTaskExec((sint8)id, D_8008CACC[index], 0xFF);
+            MojiTaskExec((sint8)id, Moji_mes_tbl[index], 0xFF);
         }
     }
     return 1;
@@ -1865,7 +1865,7 @@ sint32 Moji_cmd_option_exec(MOJI_WORK *wp)
         }
         else
         {
-            MojiTaskExec((sint8)c, D_8008CACC[d], 0xFF);
+            MojiTaskExec((sint8)c, Moji_mes_tbl[d], 0xFF);
         }
     }
     return 1;
@@ -1952,7 +1952,7 @@ sint32 Moji_cmd_jump(MOJI_WORK *wp)
         }
         else
         {
-            wp->pos_6C = wp->pos_48 = D_8008CACC[(uint8)x];
+            wp->pos_6C = wp->pos_48 = Moji_mes_tbl[(uint8)x];
         }
         wp->val_3E     = 0;
         wp->val_3C     = 0;
@@ -2006,14 +2006,14 @@ void Moji_text_price(MOJI_WORK *wp)
 sint32 Moji_cmd_item_msg(MOJI_WORK *wp)
 {
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 1);
-    wp->pos_6C                      = D_8008CBA4[Moji_item];
+    wp->pos_6C                      = Moji_item_name_tbl[Moji_item];
     return 1;
 }
 
 void Moji_text_item_msg(MOJI_WORK *wp)
 {
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 1);
-    wp->pos_14                      = D_8008CBA4[Moji_item];
+    wp->pos_14                      = Moji_item_name_tbl[Moji_item];
 }
 
 // Branches to message byte 1 when Game_work+0x7C is full (equals +0x7D), else byte 2.
@@ -2042,7 +2042,7 @@ sint32 Moji_cmd_full_branch(MOJI_WORK *wp)
         }
         else
         {
-            wp->pos_6C = wp->pos_48 = D_8008CACC[(uint8)x];
+            wp->pos_6C = wp->pos_48 = Moji_mes_tbl[(uint8)x];
         }
         wp->val_3E     = 0;
         wp->val_3C     = 0;
@@ -2082,7 +2082,7 @@ sint32 Moji_cmd_fill_cost_branch(MOJI_WORK *wp)
         }
         else
         {
-            wp->pos_6C = wp->pos_48 = D_8008CACC[(uint8)x];
+            wp->pos_6C = wp->pos_48 = Moji_mes_tbl[(uint8)x];
         }
         wp->val_3E     = 0;
         wp->val_3C     = 0;
@@ -2121,27 +2121,27 @@ sint32 Moji_cmd_item_get(MOJI_WORK *wp)
 {
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 1);
     Sce_flag_on(Moji_item | 0x500);
-    wp->pos_6C = D_8008CBA4[Moji_item];
+    wp->pos_6C = Moji_item_name_tbl[Moji_item];
     return 1;
 }
 
 void Moji_text_item_get(MOJI_WORK *wp)
 {
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 1);
-    wp->pos_14                      = D_8008CBA4[Moji_item];
+    wp->pos_14                      = Moji_item_name_tbl[Moji_item];
 }
 
 sint32 Moji_cmd_item_call(MOJI_WORK *wp)
 {
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 2);
-    wp->pos_6C                      = D_8008CBA4[wp->pos_6C[1]];
+    wp->pos_6C                      = Moji_item_name_tbl[wp->pos_6C[1]];
     return 1;
 }
 
 void Moji_text_item_call(MOJI_WORK *wp)
 {
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 2);
-    wp->pos_14                      = D_8008CBA4[wp->pos_14[1]];
+    wp->pos_14                      = Moji_item_name_tbl[wp->pos_14[1]];
 }
 
 sint32 Moji_cmd_money_add(MOJI_WORK *wp)
@@ -2195,7 +2195,7 @@ sint32 Moji_cmd_list_bits(MOJI_WORK *wp)
         }
         else
         {
-            wp->pos_6C = wp->pos_48 = D_8008CACC[(uint8)x];
+            wp->pos_6C = wp->pos_48 = Moji_mes_tbl[(uint8)x];
         }
         wp->val_3E     = 0;
         wp->val_3C     = 0;
@@ -2207,14 +2207,14 @@ sint32 Moji_cmd_list_bits(MOJI_WORK *wp)
 sint32 Moji_cmd_list_call(MOJI_WORK *wp)
 {
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 2);
-    wp->pos_6C                      = D_8008CE10[Moji_list[wp->pos_6C[1]]];
+    wp->pos_6C                      = Moji_area_name_tbl[Moji_list[wp->pos_6C[1]]];
     return 1;
 }
 
 void Moji_text_list_call(MOJI_WORK *wp)
 {
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 2);
-    wp->pos_14                      = D_8008CE10[Moji_list[wp->pos_14[1]]];
+    wp->pos_14                      = Moji_area_name_tbl[Moji_list[wp->pos_14[1]]];
 }
 
 sint32 Moji_cmd_list_pick(MOJI_WORK *wp)
@@ -2698,7 +2698,7 @@ sint32 Moji_cmd_flag_call(MOJI_WORK *wp)
     }
     else
     {
-        wp->pos_6C = D_8008CE58;
+        wp->pos_6C = Moji_mes_empty;
     }
     return 1;
 }
@@ -2712,7 +2712,7 @@ void Moji_text_flag_call(MOJI_WORK *wp)
     }
     else
     {
-        wp->pos_14 = D_8008CE58;
+        wp->pos_14 = Moji_mes_empty;
     }
 }
 
@@ -2971,14 +2971,14 @@ sint32 Moji_cmd_scroll_wait(MOJI_WORK *wp)
 sint32 Moji_cmd_list_msg(MOJI_WORK *wp)
 {
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 1);
-    wp->pos_6C = D_8008CCA4[((sint8 *)Moji_list)[Moji_list_top + wp->v_72.skip - 1]];
+    wp->pos_6C = Moji_list_name_tbl[((sint8 *)Moji_list)[Moji_list_top + wp->v_72.skip - 1]];
     return 1;
 }
 
 void Moji_text_list_msg(MOJI_WORK *wp)
 {
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 1);
-    wp->pos_14 = D_8008CCA4[((sint8 *)Moji_list)[Moji_list_top + (sint8)wp->val_73 - 1]];
+    wp->pos_14 = Moji_list_name_tbl[((sint8 *)Moji_list)[Moji_list_top + (sint8)wp->val_73 - 1]];
 }
 
 sint32 Moji_cmd_part_name(MOJI_WORK *wp)
@@ -3196,7 +3196,7 @@ sint32 Moji_cmd_repair_cost(MOJI_WORK *wp)
                     p + 7);
     }
     wp->jump_tbl_4C[wp->depth_C0++] = (uint32)(wp->pos_6C + 2);
-    wp->pos_6C                      = D_8008CE5C[Moji_list[index]];
+    wp->pos_6C                      = Moji_repair_name_tbl[Moji_list[index]];
     return 1;
 }
 
@@ -3205,7 +3205,7 @@ void Moji_text_repair_name(MOJI_WORK *wp)
     uint32 idx = wp->pos_14[1];
 
     wp->jump_tbl_18[wp->depth_BE++] = (uint32)(wp->pos_14 + 2);
-    wp->pos_14                      = D_8008CE5C[Moji_list[idx]];
+    wp->pos_14                      = Moji_repair_name_tbl[Moji_list[idx]];
 }
 
 // Number entry. As in Moji_cmd_name_entry, a uint8 cursor plus a copy shifted into the top byte
@@ -3960,7 +3960,7 @@ void Moji_param_exec(sint32 index, sint32 mode, sint32 value, sint32 id)
             MojiTaskExec(id, D_8008CAD4[D_8008AF40[index]], 0xFF);
             break;
         case 2:
-            MojiTaskExec(id, D_8008CACC[D_8008AF40[index]], 0xFF);
+            MojiTaskExec(id, Moji_mes_tbl[D_8008AF40[index]], 0xFF);
             break;
     }
 }

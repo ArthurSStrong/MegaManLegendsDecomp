@@ -72,12 +72,12 @@ void stcom21_vend_break_count(void);
 void stcom21_vend_flag_on(uint8 index, uint8 n);
 
 // ROCK_NEO.EXE.
-extern uint8 *D_8008CACC[];
-extern uint8 *D_8008CE00;
-extern uint8 *D_8008CE04;
-extern uint8 *D_8008CE08;
-extern uint8 *D_8008CE0C;
-extern uint8 *D_8008CE3C;
+extern uint8 *Moji_mes_tbl[];
+extern uint8 *Moji_mes_drink_get;
+extern uint8 *Moji_mes_drink_sip;
+extern uint8 *Moji_mes_no_money;
+extern uint8 *Moji_mes_vend_smashed;
+extern uint8 *Moji_mes_refreshed;
 sint32 Sce_flag_test(sint32 flag);
 void Sce_flag_off(sint32 flag);
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);

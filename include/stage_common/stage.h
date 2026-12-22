@@ -212,7 +212,7 @@ void Sce_script_set(void *a, void *b);
 void func_80067B7C(void);
 sint32 Sce_flag_test(sint32 flag);
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
-extern uint8 *D_8008CE90;
+extern uint8 *Moji_mes_clear_time;
 void Sound_seq_stop_all(void);
 void Cd_xa_play_id(uint32 arg);
 uint32 Sce_cd_reading(void);

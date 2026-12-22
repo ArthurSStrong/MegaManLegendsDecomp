@@ -290,7 +290,7 @@ void stcom29_heal(STCOM29_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 pl->value_448 = 0x36;
-                MojiTaskExec(0, D_8008CE04, -1);
+                MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call(0x13F, 0, 0);
                 wp->routine_1++;
             }
@@ -305,7 +305,7 @@ void stcom29_heal(STCOM29_WORK *wp)
         case 4:
             if (!(Moji_flag & 0x8000000))
             {
-                MojiTaskExec(0, D_8008CE3C, -1);
+                MojiTaskExec(0, Moji_mes_refreshed, -1);
                 pl->value_448 = 0x35;
                 wp->routine_1++;
             }

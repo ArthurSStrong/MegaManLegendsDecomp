@@ -823,7 +823,7 @@ right when written after the first `ofs_A0` store.
 exact division by 0xC4), and the two views' fields don't overlap. Each entry has two read pointers with
 their own call stacks: `mes_ptr_14`/`call_stk_18`/`call_sp_BE` (text) and `cmd_ptr_6C`/`call_stk_4C`/
 `call_sp_C0` (commands). Also banked, all matching at once: `Moji_cmd_window_rect`, `Moji_cmd_call` and
-`Moji_text_call` (call into a message of `mes_file_44`, or of `D_8008CACC` when it's NULL), `Moji_cmd_grid_item`,
+`Moji_text_call` (call into a message of `mes_file_44`, or of `Moji_mes_tbl` when it's NULL), `Moji_cmd_grid_item`,
 `Moji_cmd_list_clear` (fills `Moji_list[0..0x7F]` with 0xFF; GCC reverses the loop), `two_digit_set` (two
 digits from `D_8008D028`, leading 0 replaced by font code 0x4F).
 `Moji_cmd_se` zero-extends the id (`andi 0xFFFF`), so `Sound_call`'s `id` is `uint16`, not `sint16`
@@ -842,7 +842,7 @@ Also banked, matching: `Moji_cmd_flag_off` (`Sce_flag_off` of the 16-bit argumen
 1/2, or `Game_work.unk060` within [byte 1, byte 2]; 0xFF skips; `cmd_top_48 = cmd_ptr_6C = ...`, chained, so
 `cmd_ptr_6C` is stored first), `Moji_task_kill` (`MojiTaskKill` for one entry `n`; clears Moji_flag bits
 `0x403E0000` and `0x08000000 >> n`), `Moji_cmd_flag_call`/`Moji_text_flag_call` (command/text twins: push, then call into
-`D_8008BAA4[flag]` if scene flag `flag` is set, else `D_8008CE58`; both `get_le16` calls cast to `uint16`). Pool bytes `D_800987F8`, `D_80098850`,
+`D_8008BAA4[flag]` if scene flag `flag` is set, else `Moji_mes_empty`; both `get_le16` calls cast to `uint16`). Pool bytes `D_800987F8`, `D_80098850`,
 `D_80098851` are separate commons (`$gp` at an odd address), now tentative in `moji.c`.
 Banked, matching at once: `Moji_cmd_wait` (wait command: loads `timer_4` (`sint16`, `lh`) from the 16-bit
 argument once, under flags_0 bit `0x01000000`, sets bit `0x10000000`, counts down, steps 3 at 0; returns 0),
@@ -865,10 +865,10 @@ pool words `D_80098B2C` (bytes OR'd in per entry by `Moji_update`, read as bytes
 `Moji_flag` and `D_80098960` (frame counter bumped by `Moji_update`). Only `cmd_ptr_6C` is stored through a
 `&Moji_work[i]` pointer; the other fields by index), `MojiTaskKill` (ORs and clears every entry's `flags_0`,
 `mes_no_C2 = 0xFF`, XA stop if bit `0x40000` was set, `Moji_flag = 0`; `MOJI_WORK_MAX` = 5),
-`Moji_cmd_full_branch` (byte 1 or 2 as message by `Game_work.unk07D == unk07C`, falls back to `D_8008CACC` without
+`Moji_cmd_full_branch` (byte 1 or 2 as message by `Game_work.unk07D == unk07C`, falls back to `Moji_mes_tbl` without
 a file; `cmd_ptr_6C = cmd_top_48 = ...`, so `cmd_top_48` is stored first; clears `unk_3E`, `unk_3C`,
 `unk_72`), `Moji_cmd_voice_wait` (`Moji_cmd_wait`'s wait, also ending once bit `0x40000` (XA) clears; clears bits
-`0x11000000`), and the twins `Moji_cmd_part_name`/`Moji_text_part_name` (push, then call into `D_8008CBA4[id - 1]` with
+`0x11000000`), and the twins `Moji_cmd_part_name`/`Moji_text_part_name` (push, then call into `Moji_item_name_tbl[id - 1]` with
 `id = Player_work[0].ids_454[arg2 + Moji_list_top]` if `arg1`, else `ids_450[arg2]` after setting the code's
 byte -1 to 0 (or 3 when `Moji_flag & 0x20000` and the next byte equals `unk_71`). The id bytes load with
 `lb`: cast to `sint8`, since typing the fields `sint8` breaks `Sce_flag_off`).
@@ -901,7 +901,7 @@ like `Moji_cmd_wait`'s wait, but also `unk_3B++` on the first pass; each frame a
 `unk_7E`/`unk_7F` * 12; 2 sets `0x10000000` and clears `0x06000000`; void, in a data table).
 Parked `Moji_cmd_repair_cost` (`NON_MATCHING`; prints `D_8008AF00[i] - Game_work.unk028[i]` for `i =
 Moji_list[arg] < 4`, else `unk062[9 - i] * D_8008AF00[i] - unk028[9 - i]`, at `cmd + 7`, then calls into
-`D_8008CE5C[i]`). Only the else branch differs: the target reuses the `i * 4` computed for
+`Moji_repair_name_tbl[i]`). Only the else branch differs: the target reuses the `i * 4` computed for
 `D_8008AF00[i]`; ours recomputes it (best form `(&arr[9])[-i]`, which at least folds the 9 into the
 symbol offset as the target does).
 

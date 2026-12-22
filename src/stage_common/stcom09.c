@@ -268,7 +268,7 @@ void stcom09_trap_open(STCOM09_WORK *wp)
             wp->routine_1++;
             break;
         case 3:
-            MojiTaskExec(4, D_8008CE74, -1);
+            MojiTaskExec(4, Moji_mes_trap_box, -1);
             EM_Char_Set(wp, 1, 0);
             Sound_call2(0x103, &wp->position);
             wp->routine_1++;

@@ -112,8 +112,7 @@ extern uint16 D_8008ECDC[][4];
 extern uint16 D_8008ECDE[][4];
 extern uint32 D_8008ECE0[][2];
 extern LOGO_WORK Game_logo_work[4];
-extern uint8 *D_8008CACC;
-extern uint8 *D_8008CAD0;
+extern uint8 *Moji_mes_tbl[]; // the resident messages (also in moji.h)
 extern uint8 D_800987D4;
 extern char D_800979AC[];
 extern char D_800979BC[];

@@ -40,8 +40,8 @@ sint32 Debug_menu_open(DEBUG_WORK *wp)
         Debug_item_tbl[i](wp);
     }
     wp->mode_8 = 1;
-    MojiTaskExec(0, D_8008CACC, -1);
-    MojiTaskExec(1, D_8008CAD0, -1);
+    MojiTaskExec(0, Moji_mes_tbl[0], -1);
+    MojiTaskExec(1, Moji_mes_tbl[1], -1);
     return 0;
 }
 

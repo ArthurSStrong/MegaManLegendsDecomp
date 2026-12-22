@@ -1133,7 +1133,7 @@ sint32 Sub_screen_quit(SUB_SEL *wp)
     switch (wp->routine_1)
     {
         case 0:
-            MojiTaskExec(0, D_8008CE78, -1);
+            MojiTaskExec(0, Moji_mes_quit_menu, -1);
             wp->routine_1++;
             break;
         case 1:
@@ -1145,7 +1145,7 @@ sint32 Sub_screen_quit(SUB_SEL *wp)
                 }
                 else
                 {
-                    MojiTaskExec(0, D_8008CE84, -1);
+                    MojiTaskExec(0, Moji_mes_quit_confirm, -1);
                     wp->routine_1++;
                 }
             }

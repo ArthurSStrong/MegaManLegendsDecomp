@@ -331,7 +331,7 @@ void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
                 wp->timer_C = 0;
                 wp->routine_5++;
                 func_80067B7C();
-                MojiTaskExec(0, D_8008CE90, -1);
+                MojiTaskExec(0, Moji_mes_clear_time, -1);
             }
             break;
         case 3:
