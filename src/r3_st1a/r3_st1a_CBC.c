@@ -150,7 +150,8 @@ void st1a_event_43_step_1(STAGE_ROOM *wp)
     Sce_script_update();
 }
 
-// Stores match; retail loads the shared constant 0x800 (and case 1's 1) earlier than GCC, which puts each right before its first use.
+// Stores match; retail loads the shared constant 0x800 (and case 1's 1) earlier than GCC, which
+// puts each right before its first use.
 void st1a_event_43_step_2(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;

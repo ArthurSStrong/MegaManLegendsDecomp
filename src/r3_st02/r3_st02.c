@@ -1333,7 +1333,7 @@ void st02_em27_04_move(STAGE_OBJ *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-void st02_w5a4_05_04_lips_part0_show(STAGE_OBJ *wp, sint32 index)
+void st02_w5a4_05_04_lips_eyes_show(STAGE_OBJ *wp, sint32 index)
 {
     st02_w5a4_05_04_eyes[0]       = st02_w5a4_05_04_eyes_tbl[index];
     st02_w5a4_05_04_eyes_timer[0] = 0;
@@ -1341,7 +1341,7 @@ void st02_w5a4_05_04_lips_part0_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st02_w5a4_05_04_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
-void st02_w5a4_05_04_lips_part1_show(STAGE_OBJ *wp, sint32 index)
+void st02_w5a4_05_04_lips_mouth_show(STAGE_OBJ *wp, sint32 index)
 {
     st02_w5a4_05_04_mouth[0]       = st02_w5a4_05_04_mouth_tbl[index];
     st02_w5a4_05_04_mouth_timer[0] = 0;
@@ -1396,14 +1396,14 @@ void st02_w5a4_05_04_lips_cue(STAGE_OBJ *wp)
         st02_w5a4_05_04_lip_cues.cue_0->u.scene == scene->u_8.both &&
         st02_w5a4_05_04_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
-        st02_w5a4_05_04_lips_part0_show(wp, st02_w5a4_05_04_lip_cues.cue_0->index);
+        st02_w5a4_05_04_lips_eyes_show(wp, st02_w5a4_05_04_lip_cues.cue_0->index);
         st02_w5a4_05_04_lip_cues.cue_0++;
     }
     if (st02_w5a4_05_04_lip_cues.cue_4->u.end != 0xFF &&
         st02_w5a4_05_04_lip_cues.cue_4->u.scene == scene->u_8.both &&
         st02_w5a4_05_04_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
-        st02_w5a4_05_04_lips_part1_show(wp, st02_w5a4_05_04_lip_cues.cue_4->index);
+        st02_w5a4_05_04_lips_mouth_show(wp, st02_w5a4_05_04_lip_cues.cue_4->index);
         st02_w5a4_05_04_lip_cues.cue_4++;
     }
     st02_w5a4_05_04_lips_update(wp);
@@ -1606,7 +1606,7 @@ void st02_w5a4_05_04_move(STAGE_OBJ *wp)
     }
 }
 
-void st02_w5a4_06_04_lips_part0_show(STAGE_OBJ *wp, sint32 index)
+void st02_w5a4_06_04_lips_eyes_show(STAGE_OBJ *wp, sint32 index)
 {
     st02_w5a4_06_04_eyes[0]       = st02_w5a4_06_04_eyes_tbl[index];
     st02_w5a4_06_04_eyes_timer[0] = 0;
@@ -1614,7 +1614,7 @@ void st02_w5a4_06_04_lips_part0_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st02_w5a4_06_04_eyes[0]->id, 0x33, 0x37, 5));
 }
 
-void st02_w5a4_06_04_lips_part1_show(STAGE_OBJ *wp, sint32 index)
+void st02_w5a4_06_04_lips_mouth_show(STAGE_OBJ *wp, sint32 index)
 {
     st02_w5a4_06_04_mouth[0]       = st02_w5a4_06_04_mouth_tbl[index];
     st02_w5a4_06_04_mouth_timer[0] = 0;
@@ -1622,7 +1622,7 @@ void st02_w5a4_06_04_lips_part1_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st02_w5a4_06_04_mouth[0]->id, 0x33, 0x37, 5));
 }
 
-// this keeps their address in t0 for both.
+// cnt serves both timers in turn: this keeps their address in t0 for both.
 void st02_w5a4_06_04_lips_update(STAGE_OBJ *wp)
 {
     STAGE_MOUTH *p;
@@ -1670,14 +1670,14 @@ void st02_w5a4_06_04_lips_cue(STAGE_OBJ *wp)
         st02_w5a4_06_04_lip_cues.cue_0->u.scene == scene->u_8.both &&
         st02_w5a4_06_04_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
-        st02_w5a4_06_04_lips_part0_show(wp, st02_w5a4_06_04_lip_cues.cue_0->index);
+        st02_w5a4_06_04_lips_eyes_show(wp, st02_w5a4_06_04_lip_cues.cue_0->index);
         st02_w5a4_06_04_lip_cues.cue_0++;
     }
     if (st02_w5a4_06_04_lip_cues.cue_4->u.end != 0xFF &&
         st02_w5a4_06_04_lip_cues.cue_4->u.scene == scene->u_8.both &&
         st02_w5a4_06_04_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
-        st02_w5a4_06_04_lips_part1_show(wp, st02_w5a4_06_04_lip_cues.cue_4->index);
+        st02_w5a4_06_04_lips_mouth_show(wp, st02_w5a4_06_04_lip_cues.cue_4->index);
         st02_w5a4_06_04_lip_cues.cue_4++;
     }
     st02_w5a4_06_04_lips_update(wp);
@@ -1690,8 +1690,8 @@ void st02_w5a4_06_04_init(STAGE_OBJ *wp)
     wp->scale.words[1]               = 0x42100200;
     ((ST02_FACE_PREV *)wp)->prev_147 = -1;
     ((ST02_FACE_PREV *)wp)->prev_143 = -1;
-    st02_w5a4_06_04_lip_cues.cue_0 = st02_w5a4_06_04_eyes_cues;
-    st02_w5a4_06_04_lip_cues.cue_4 = st02_w5a4_06_04_mouth_cues;
+    st02_w5a4_06_04_lip_cues.cue_0   = st02_w5a4_06_04_eyes_cues;
+    st02_w5a4_06_04_lip_cues.cue_4   = st02_w5a4_06_04_mouth_cues;
     wp->routine_0++;
 }
 

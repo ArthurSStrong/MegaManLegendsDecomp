@@ -4,7 +4,8 @@
 #include "common.h"
 #include "stage_common/stage.h"
 
-// A 0x3C0-byte work slot as this stage's objects use it (STAGE_OBJ, with the words at +0x64..+0x74).
+// A 0x3C0-byte work slot as this stage's objects use it (STAGE_OBJ, with the words at
+// +0x64..+0x74).
 typedef struct
 {
     sint8 flags_0;                          // 00

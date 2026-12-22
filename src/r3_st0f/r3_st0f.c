@@ -19,15 +19,15 @@ void st0f_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    STAGE_MAP_WORK_PTR->w  = STAGE_MAP_TBL[Game_work.area_no].w;
-    STAGE_MAP_WORK_PTR->h  = STAGE_MAP_TBL[Game_work.area_no].h;
-    STAGE_MAP_WORK_PTR->x0 = STAGE_MAP_TBL[Game_work.area_no].x0;
-    STAGE_MAP_WORK_PTR->z0 = STAGE_MAP_TBL[Game_work.area_no].z0;
-    STAGE_MAP_WORK_PTR->x1 = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
-    STAGE_MAP_WORK_PTR->z1 = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                = STAGE_MAP_TBL[Game_work.area_no].cells;
-    STAGE_PL_BYTE(0x44E) = 0;
-    spawn                = st0f_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
+    STAGE_MAP_WORK_PTR->x1    = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
+    STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
+    cells                     = STAGE_MAP_TBL[Game_work.area_no].cells;
+    STAGE_PL_BYTE(0x44E)      = 0;
+    spawn                     = st0f_room_spawn_tbl[Game_work.area_no];
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
     STAGE_MAP_WORK_PTR->exits = st0f_room_exit_tbl[Game_work.area_no];

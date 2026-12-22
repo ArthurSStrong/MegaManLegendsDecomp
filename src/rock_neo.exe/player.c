@@ -2113,16 +2113,16 @@ void Pl_r1_drink(PL_WORK *pl)
 void Pl_r1_stand_check(PL_WORK *pl)
 {
     uint32 pad;
-    uint32 hold;
+    uint32 trig;
 
     pad  = pl->pad_cur;
-    hold = pl->pad_trg;
+    trig = pl->pad_trg;
     if (pl_aim_start(pl) != 0 || pl_investigate_check(pl) != 0)
     {
         pl->super_dash_timer = 0;
         return;
     }
-    if (hold & (pl->key_forward | pl->key_back | (pl->key_run_l | pl->key_run_r)))
+    if (trig & (pl->key_forward | pl->key_back | (pl->key_run_l | pl->key_run_r)))
     {
         pl->routine_3 = 0;
     }

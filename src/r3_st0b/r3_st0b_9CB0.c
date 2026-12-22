@@ -1671,7 +1671,9 @@ void st0b_plane_move(ST0B_OBJ *wp)
 }
 
 // Routine 0: life and hit strength from its parameters, its flying height and model.
-// One store: retail stores value_64 between anim_prev_AD and anim_AC (after the kind_2 load); here it sinks below routine_1 (score 1; byte_D * 512 gives retail's lb, the early height and life loads its order).
+// One store: retail stores value_64 between anim_prev_AD and anim_AC (after the kind_2 load); here
+// it sinks below routine_1 (score 1; byte_D * 512 gives retail's lb, the early height and life
+// loads its order).
 void st0b_plane_init(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
 {
     sint16 life;
@@ -2005,7 +2007,8 @@ void st0b_plane_bank(STAGE_OBJ *wp, ST0B_HIT_B *ctl)
 }
 
 // Rises or sinks toward its flying height over the play area, or toward -2000 outside it.
-// retail loads the height with lhu and sign-extends it after the join; ours loads it with lh (score 3)
+// retail loads the height with lhu and sign-extends it after the join; ours loads it with lh (score
+// 3)
 void st0b_plane_height(ST0B_OBJ *wp, ST0B_HIT_B *ctl)
 {
     sint16 h;

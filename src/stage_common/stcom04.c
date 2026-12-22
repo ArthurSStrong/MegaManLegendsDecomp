@@ -101,7 +101,7 @@ void stcom04_bird(STCOM04_WORK *wp)
             wp->routine_1++;
             break;
         case 3:
-            hit = Muku(&pl->position, &wp->position, wp->rotation.y, wp->turn_64);
+            hit            = Muku(&pl->position, &wp->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + hit) & 0xFFF;
             if (stcom04_pos_move(wp, &hit))
             {
@@ -221,7 +221,7 @@ void stcom04_bird_talk(STCOM04_WORK *wp)
             }
             break;
         case 2:
-            step = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            step           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if (step == 0 && Camera_moving() == 0)
             {

@@ -677,7 +677,7 @@ void st05_em1a_action_7(ST05_WAGON *wp)
                 wp->routine_2 = 4;
                 wp->anim_AC   = 2;
                 wp->u_E.b.byte_F |= 0x40;
-                ctl->timer_4                      = 8;
+                ctl->timer_4                     = 8;
                 Mixer_key->routine_1             = 1;
                 *(uint16 *)&Mixer_key->routine_2 = 0;
             }
@@ -789,7 +789,7 @@ void st05_em1a_action_4(ST05_WAGON *wp)
             Sound_call2(0xE2, &wp->position);
             // fall through
         case 2:
-            turn = Muku(&wp->position, &ctl->pl_54->joint_3A8[8], wp->rotation.y, 0x80);
+            turn           = Muku(&wp->position, &ctl->pl_54->joint_3A8[8], wp->rotation.y, 0x80);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             pitch =
                 Muku_elevation(&wp->joint_180[3], &ctl->pl_54->joint_3A8[8], ctl->pitch_40[0],
@@ -1333,7 +1333,7 @@ void em1c_move_curve(ST05_WALKER *wp)
             }
             // fall through
         case 3:
-            turn = Muku(&wp->position, &ctl->target_40, wp->rotation.y, wp->turn_66);
+            turn           = Muku(&wp->position, &ctl->target_40, wp->rotation.y, wp->turn_66);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             Obj_pos_set(wp, wp->speed_44, 0, 0);
             if (turn == 0)
@@ -2002,7 +2002,7 @@ sint32 em1c_walk_dir_pick(ST05_WALKER *wp)
     ctl  = &wp->ctl;
     if (wp->variant_3 == 1)
     {
-        dir = (uint32)((Calc_degree2(&wp->position, &Player_work.position) + 0x200) & 0xFFF) >> 10;
+        dir  = (uint32)((Calc_degree2(&wp->position, &Player_work.position) + 0x200) & 0xFFF) >> 10;
         link = wp->ctl.node_38->link_C[dir];
         if (link != -1 && wp->ctl.node_id_49 != link && !(wp->ctl.mask_50 & (0x8000 >> dir)))
         {

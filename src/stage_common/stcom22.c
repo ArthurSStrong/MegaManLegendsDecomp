@@ -94,7 +94,7 @@ void stcom22_lift_init(STCOM22_WORK *wp)
                 pl->rot_440.y = pl->rotation.y = (ctl->rot.y + 0x800) & 0xFFF;
                 wp->spd_y_E   = 8;
                 wp->routine_1 = 2;
-                ctl->value = Scr_height_calc(&wp->pos_38, stcom22_D_0000, 0, 0xFFFF);
+                ctl->value    = Scr_height_calc(&wp->pos_38, stcom22_D_0000, 0, 0xFFFF);
                 Sound_call2(0x176, &wp->pos_38);
                 *count = 1;
             }

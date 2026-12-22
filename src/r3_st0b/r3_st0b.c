@@ -613,7 +613,8 @@ void st0b_event_23_step_1(STAGE_ROOM_WORK *wp)
     Sce_script_update();
 }
 
-// registers: retail keeps the constant 2 of the camera stores in a0 (the call's first argument) and loads &Player_work into a1 before them
+// Registers: retail keeps the constant 2 of the camera stores in a0 (the call's first argument) and
+// loads &Player_work into a1 before them
 void st0b_event_23_step_2(STAGE_ROOM_WORK *wp)
 {
     if (Fade_busy == 0)
@@ -2213,7 +2214,8 @@ void st0b_w5a4_0c_01_init(ST0B_OBJ *wp)
     st0b_w5a4_0c_01_main(wp);
 }
 
-// Register only: retail loads routine_1 into v1 for the 0/2 toggle (li v0,2 in the delay slot); here v0 (score 2).
+// Register only: retail loads routine_1 into v1 for the 0/2 toggle (li v0,2 in the delay slot);
+// here v0 (score 2).
 void st0b_w5a4_0c_01_main(ST0B_OBJ *wp)
 {
     ST0B_CTL *ctl;

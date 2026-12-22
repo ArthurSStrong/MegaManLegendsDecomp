@@ -781,7 +781,7 @@ void st06_w5a4_0d_01_action_1(ST06_CRAB *wp)
             wp->rotation.y   = (wp->rotation.y +
                                 Muku(&wp->position, &pl->position, wp->rotation.y, 0x40)) &
                                0xFFF;
-            body->probe_38.v = pl->position;
+            body->probe_38.v     = pl->position;
             body->probe_fixed_40 = pl->position_fixed;
             Obj_pos_move(&body->probe_38.v, &body->probe_fixed_40,
                          Calc_degree2(&pl->position, &wp->position) & 0xFFF, 0x1100, 0, 0);

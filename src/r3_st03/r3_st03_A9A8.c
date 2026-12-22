@@ -518,7 +518,7 @@ void st03_em09_02_main(STAGE_OBJ *wp)
     Solid_set(wp, 1, -1, 0);
 }
 
-void st03_em09_02_close(ST03_ACTOR *wp)
+void st03_em09_02_event(ST03_ACTOR *wp)
 {
     if (wp->velocity.v.x != 0)
     {
@@ -527,7 +527,7 @@ void st03_em09_02_close(ST03_ACTOR *wp)
             Sound_call2(0x10D, &wp->position);
         }
         Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-        wp->position.y         = Scr_height_check(wp);
+        wp->position.y       = Scr_height_check(wp);
         wp->position_fixed.y = wp->position.y << 0x10;
     }
     else

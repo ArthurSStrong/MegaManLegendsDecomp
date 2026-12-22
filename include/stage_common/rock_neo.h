@@ -234,12 +234,11 @@ void Camera_move_set_pause(STCOM_FIXED_VECTOR *pos, sint32 a1, sint32 angle, sin
 // Muku (turns the angle `rot` at `pos` toward `target` by at most `speed`, returns the
 // step) is declared by each file's header: stcom15 uses its result without narrowing (int), the
 // others as a sint16.
-// Scr_height_check (the ground height under a work slot) is declared by each file's header: ROCK_NEO
-// returns an int, and stcom15 compares the result unextended, but stcom04 and stcom12 narrow it
-// to sint16 at the call.
-// Muku_angle (steps an angle toward a goal by at most a speed, returns the step) is declared
-// by each file's header: its callers disagree on the return type (sint16 in stcom01, int in
-// stcom04, which retail evidently called without a sint16 prototype).
+// Scr_height_check (the ground height under a work slot) is declared by each file's header:
+// ROCK_NEO returns an int, and stcom15 compares the result unextended, but stcom04 and stcom12
+// narrow it to sint16 at the call. Muku_angle (steps an angle toward a goal by at most a speed,
+// returns the step) is declared by each file's header: its callers disagree on the return type
+// (sint16 in stcom01, int in stcom04, which retail evidently called without a sint16 prototype).
 // Rotates (x, y, z) by `angle` into `out`.
 STCOM_FIXED_VECTOR *Calc_local_vec(STCOM_FIXED_VECTOR *out, sint32 angle, sint16 x, sint16 y,
                                    sint16 z);

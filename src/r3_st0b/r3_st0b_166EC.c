@@ -924,7 +924,8 @@ void st0b_eve0c_init(STAGE_OBJ *wp)
     wp->routine_0++;
 }
 
-// Scrolls four textures in VRAM: two 0x40-line strips by 2 lines a frame, two 0x20-line strips by 1.
+// Scrolls four textures in VRAM: two 0x40-line strips by 2 lines a frame, two 0x20-line strips by
+// 1.
 void st0b_eve0c_main(STAGE_OBJ *wp)
 {
     RECT rect;

@@ -123,7 +123,7 @@ void st04_talker_face_spot(ST04_ACTOR *wp)
             ctl->timer_4 = 0x1E;
             // fall through
         case 1:
-            step = Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64);
+            step           = Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if ((sint16)step == 0)
             {
@@ -307,7 +307,7 @@ void st04_em0d_02_variant_0(ST04_ACTOR *wp)
             }
             break;
         case 12:
-            step = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
+            step           = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if (step == 0 && !Camera_moving())
             {
@@ -352,7 +352,7 @@ void st04_em0d_02_variant_0(ST04_ACTOR *wp)
         case 24:
             if (Sce_flag_test(0x20))
             {
-                step = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
+                step           = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
                 wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
                 if (step == 0)
                 {
@@ -502,7 +502,7 @@ void st04_em0f_02_variant_0(ST04_ACTOR *wp)
             }
             break;
         case 25:
-            step = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
+            step           = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if (step == 0)
             {
@@ -802,7 +802,9 @@ void st04_em13_02_action_2(ST04_ACTOR *wp)
             // fall through
         case 1:
             wp->rotation.y =
-                (wp->rotation.y + Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 8)) & 0xFFF;
+                (wp->rotation.y +
+                 Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 8)) &
+                0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
             hit                  = Scr_collision_check(wp);
             y                    = Scr_height_check(wp);
@@ -1013,7 +1015,7 @@ void st04_em13_02_action_1(ST04_ACTOR *wp)
             {
                 dir = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800);
             }
-            wp->turn_64 = dir >> 3;
+            wp->turn_64                 = dir >> 3;
             ctl[1].body_rot_1E          = 0;
             st04_em13_02_cam_cur_weight = Camera_work.cur_weight_2;
             pl->flags_0 &= ~2;
@@ -1098,11 +1100,13 @@ void st04_em13_02_action_4(ST04_ACTOR *wp)
             }
             if (Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 0x800) < 0)
             {
-                wp->turn_64 = (uint32)-Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 0x800) >> 3;
+                wp->turn_64 =
+                    (uint32)-Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 0x800) >> 3;
             }
             else
             {
-                wp->turn_64 = (uint32)Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 0x800) >> 3;
+                wp->turn_64 =
+                    (uint32)Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, 0x800) >> 3;
             }
             ctl->timer_4 = 8;
             ctl->power_8 = 0;
@@ -1113,7 +1117,9 @@ void st04_em13_02_action_4(ST04_ACTOR *wp)
                 ctl->flags_0 |= 1;
             }
             wp->rotation.y =
-                (wp->rotation.y + Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, wp->turn_64)) & 0xFFF;
+                (wp->rotation.y +
+                 Muku(&wp->position, &ctl[1].at_14.goal, wp->rotation.y, wp->turn_64)) &
+                0xFFF;
             break;
     }
 }
@@ -1270,7 +1276,7 @@ void st04_em16_02_variant_0(ST04_ACTOR *wp)
         case 24:
             if (Sce_flag_test(0x20))
             {
-                step = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
+                step           = Muku(&wp->position, &wp->goal_C4, wp->rotation.y, wp->turn_64);
                 wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
                 if (step == 0)
                 {

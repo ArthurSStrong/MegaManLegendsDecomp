@@ -171,7 +171,6 @@ STCOM_SVECTOR st17_homing_shot_aim(ST17_10C *wp)
     return dir;
 }
 
-// code, xy, uv_1C, uv_24 first; this keeps source order and the other operand order.
 void st17_homing_shot_trail_draw(ST17_TRAIL *wp)
 {
     STCOM23_PACKET *p;

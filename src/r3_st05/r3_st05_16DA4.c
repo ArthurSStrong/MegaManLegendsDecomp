@@ -2316,7 +2316,7 @@ void st05_boss_dash(ST05_BOSS *wp)
                 wp->vel_xy_44.half[0] = 0;
                 wp->position          = st05_boss_spot_tbl[wp->ctl.spot_no_EE];
                 Player_work.view_pos  = pl->position;
-                wp->view_pos_C4          = wp->position;
+                wp->view_pos_C4       = wp->position;
                 wp->ctl.size_C8.x     = 2;
                 wp->ctl.size_C8.y     = 9;
                 wp->ctl.size_C8.z     = 4;

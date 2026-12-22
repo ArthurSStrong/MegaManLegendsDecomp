@@ -674,7 +674,9 @@ typedef struct
     uint8 reserved104[8];                   // 104
 } ST19_10C_B;
 
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter sheds a grey puff every few
+// frames (st19_smoke_column_emit); a puff grows and fades while it rises
+// (st19_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST19_SPARK ST19_SPARK;
 
 struct ST19_SPARK
@@ -752,8 +754,8 @@ typedef struct
     STCOM_SVECTOR pos_0;     // 348
     sint16 rot_8;            // 350
     uint8 reserved0A[2];     // 352
-    uint8 *data_C;           // 354: ST19_OBJ's data_354
-    uint8 *script_10;        // 358: ST19_OBJ's data_358
+    uint8 *data_C;           // 354: ST19_OBJ's script_354
+    uint8 *script_10;        // 358: ST19_OBJ's script_358
     uint8 flags_14;          // 35C
     uint8 hit_15;            // 35D: nonzero while its hit box is live (st19_em63_alert_check)
     uint16 timer_16;         // 35E: frames left in the script step
@@ -1393,8 +1395,8 @@ typedef struct
     ST19_PART_D0_B part_D0;                 // D0
 } ST19_10C_C;
 
-// A 0x10C-byte slot's six screen points at +0xD4 (st19_homing_shot_fly projects them, st19_homing_shot_trail_draw
-// draws them).
+// A 0x10C-byte slot's six screen points at +0xD4 (st19_homing_shot_fly projects them,
+// st19_homing_shot_trail_draw draws them).
 typedef struct
 {
     uint32 xy_0; // 0
@@ -1408,7 +1410,8 @@ typedef struct
     uint8 reserved104[0x8]; // 104
 } ST19_TRAIL_B;
 
-// st19_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st19_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start,
+// spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -1441,7 +1444,7 @@ void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 
 extern uint8 st19_em63_start_script[];
 // em63's record per variant: three groups of four action scripts (data_C picks one at random;
-// calm at 0, alert at 0x10, after value_388 bit 27 at 0x20), then st19_em63_range_tbl.
+// calm at 0, alert at 0x10, after hit_388 bit 27 at 0x20), then st19_em63_range_tbl.
 extern uint8 st19_em63_script_tbl[][0x38];
 extern uint8 st19_em63_box[];
 // Set by em63 opened in stage 0x19 room 3: it then also collides with the box at
@@ -1642,11 +1645,11 @@ void st19_face_mouth_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
 void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face);
 
-extern ST19_OBJ_FUNC st19_twin_gun_aim_tbl[]; // by value_349
+extern ST19_OBJ_FUNC st19_twin_gun_aim_tbl[]; // by aim_349
 
 extern ST19_OBJ_FUNC st19_twin_gun_turn_tbl[]; // by routine_1
 
-extern ST19_OBJ_FUNC st19_twin_gun_spray_tbl[]; // by value_34B
+extern ST19_OBJ_FUNC st19_twin_gun_spray_tbl[]; // by spray_34B
 
 // Joint rotations in the scratchpad that the model code reads (st19_twin_gun_main: the guns at
 // joints 1 and 3; st19_boss_main: the guns at joints 3 and 6).

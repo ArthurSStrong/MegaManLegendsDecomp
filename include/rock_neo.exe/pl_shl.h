@@ -191,8 +191,8 @@ void normal_arm_hit_effect(CODE43_WORK *wp);
 sint32 Player_weapon_dist_calc(void *player, sint32 arg);
 void VectorNormalS(CODE43_VECTOR *v, CODE43_SVECTOR *out);
 #ifdef __wasm32__
-CODE43_SVECTOR *Vec_turn_toward(CODE43_SVECTOR *out, CODE43_SVECTOR *dir, CODE43_SVECTOR *cur, sint32 a3,
-                   sint32 a4);
+CODE43_SVECTOR *Vec_turn_toward(CODE43_SVECTOR *out, CODE43_SVECTOR *dir, CODE43_SVECTOR *cur,
+                                sint32 a3, sint32 a4);
 #else
 void Vec_turn_toward(CODE43_SVECTOR *out, CODE43_SVECTOR *dir, CODE43_SVECTOR *cur, sint32 a3,
                      sint32 a4);

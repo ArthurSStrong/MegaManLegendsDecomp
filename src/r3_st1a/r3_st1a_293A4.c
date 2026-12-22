@@ -839,7 +839,8 @@ STAGE_FX *st1a_smoke_column_open(STCOM_SVECTOR *pos, sint32 frame, sint32 type, 
     return (STAGE_FX *)ep;
 }
 
-// Saved registers differ: retail gives s0..s5 to arg2, x, y, arg3, arg4, arg5; GCC to arg3, arg2, x, y first.
+// Saved registers differ: retail gives s0..s5 to arg2, x, y, arg3, arg4, arg5; GCC to arg3, arg2,
+// x, y first.
 STAGE_FX *st1a_smoke_column_spark_open(sint16 x, sint16 y, uint8 arg2, sint16 arg3, sint16 arg4,
                                        sint16 arg5)
 {

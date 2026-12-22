@@ -67,7 +67,7 @@ typedef struct
     uint32 color_B4;                        // B4
     uint8 reservedB8[0x14];                 // B8
     STCOM05_CTL ctl;                        // CC
-    uint8 reservedF3[0x19];                 // F3
+    uint8 reservedF4[0x18];                 // F4
 } STCOM05_WORK;
 
 typedef void (*STCOM05_FUNC)(STCOM05_WORK *wp);

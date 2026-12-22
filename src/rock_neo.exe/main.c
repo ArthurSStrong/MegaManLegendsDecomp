@@ -513,7 +513,8 @@ void thread_exec(void)
                     func_8007FF70();
                     CloseTh((*THREAD_CURRENT_PTR)->handle);
                     (*THREAD_CURRENT_PTR)->handle =
-                        OpenTh(Thread_change_entry, (*THREAD_CURRENT_PTR)->stack, (*THREAD_CURRENT_PTR)->gp);
+                        OpenTh(Thread_change_entry, (*THREAD_CURRENT_PTR)->stack,
+                               (*THREAD_CURRENT_PTR)->gp);
                     func_8007FF80();
                 }
                 break;
@@ -560,7 +561,7 @@ void Thread_close(sint32 index)
 void Thread_change(THREAD_FUNC entry)
 {
     Thread_change_entry = entry;
-    Thread_change_flag = 1;
+    Thread_change_flag  = 1;
     ChangeTh(THREAD_MAIN_HANDLE);
 }
 

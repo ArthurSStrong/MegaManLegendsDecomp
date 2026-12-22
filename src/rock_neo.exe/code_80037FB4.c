@@ -83,7 +83,8 @@ void Camera_look_at(CAM_VEC *vec, CAM_VEC *target)
     sint32 yaw;
 
     Camera_work.pos_48 = *vec;
-    sq                 = (vec->x - target->x) * (vec->x - target->x) + (vec->z - target->z) * (vec->z - target->z);
+    sq                 = (vec->x - target->x) * (vec->x - target->x) +
+                         (vec->z - target->z) * (vec->z - target->z);
     dist               = SquareRoot0(sq);
     if (dist != 0)
     {

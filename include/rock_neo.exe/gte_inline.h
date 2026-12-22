@@ -64,7 +64,8 @@
                      :                                                                          \
                      : "r"(p)                                                                   \
                      : "$12", "$13", "$14")
-// Store MAC1..MAC3 into a three-word array on the stack (addressed directly, not through a register)
+// Store MAC1..MAC3 into a three-word array on the stack (addressed directly, not through a
+// register)
 #define GTE_STMAC123_M(a)                                                                       \
     __asm__ volatile("swc2 $25, %0; swc2 $26, %1; swc2 $27, %2" : "=m"((a)[0]), "=m"((a)[1]), "=m"((a)[2]))
 // Depth-cue: load colour word at p into RGB, run dpcs (after the required two nops)

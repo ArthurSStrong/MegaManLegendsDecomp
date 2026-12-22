@@ -1468,7 +1468,8 @@ typedef struct
     STAGE_OBJ *child[20];   // 24
 } ST1A_ROOM;
 
-// A 0x3C0-byte villager slot driven by the scene, with a talking face at +0x348 (STAGE_OBJ's fields).
+// A 0x3C0-byte villager slot driven by the scene, with a talking face at +0x348 (STAGE_OBJ's
+// fields).
 typedef struct
 {
     sint8 flags_0;    // 00
@@ -4329,7 +4330,7 @@ typedef struct
     sint16 value_98;        // 4D8
     uint8 reserved9A[0x42]; // 4DA
     uint32 cried_DC;        // 51C: the life thresholds whose cry has played
-    sint32 kind_E0;         // 520: the row of the two atari_kind tables (st1a_w5a4_16_00_atari_set)
+    sint32 kind_E0;         // 520: the row of st1a_w5a4_16_00_atari_kind0_tbl and _kind1_tbl
 } ST1A_HITS;
 
 void Obj_target_vel_set(void *wp, STCOM_SVECTOR *target, sint32 speed);

@@ -150,8 +150,8 @@ void st0a_em00_02_variant_2_state_1(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg
             wp->routine_1++;
             break;
         case 4:
-            wp->anim_AC                  = 8;
-            wp->position.y               = -0x34;
+            wp->anim_AC            = 8;
+            wp->position.y         = -0x34;
             wp->position_fixed.v.y = -0x340000;
             if (wp->step_ctl_A7 == -1)
             {
@@ -712,18 +712,18 @@ void st0a_em00_06_init(ST0A_EN *wp)
     wp->ctl.hit_14              = 0;
     wp->ctl.value_18            = 0;
     Search_Player_Init(wp->ctl.track_24, 0, -0x60);
-    wp->ctl.home_34  = wp->position;
-    wp->ctl.held_3C  = NULL;
-    wp->ctl.owner_40 = Obj_id_work(wp->byte_C);
-    life             = Em_param_tbl[wp->kind_2]->life_28;
-    wp->box_78       = st0a_em00_06_box;
-    wp->routine_0    = 1;
-    wp->data_10      = NULL;
-    wp->routine_1    = 2;
+    wp->ctl.home_34           = wp->position;
+    wp->ctl.held_3C           = NULL;
+    wp->ctl.owner_40          = Obj_id_work(wp->byte_C);
+    life                      = Em_param_tbl[wp->kind_2]->life_28;
+    wp->box_78                = st0a_em00_06_box;
+    wp->routine_0             = 1;
+    wp->data_10               = NULL;
+    wp->routine_1             = 2;
     *(uint16 *)&wp->routine_2 = 0;
-    wp->life_6E      = life;
-    wp->life_max_B0  = life;
-    wp->life_prev_B2 = life;
+    wp->life_6E               = life;
+    wp->life_max_B0           = life;
+    wp->life_prev_B2          = life;
     EM_Char_Set(wp, 0, 0);
     st0a_em00_06_main(wp);
 }
@@ -738,7 +738,7 @@ void st0a_em00_06_main(ST0A_EN *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    ctl->rand_2          = rand();
+    ctl->rand_2             = rand();
     if (Search_Player(ctl->track_24, wp))
     {
         ctl->flags_0 |= 0x10;
@@ -908,7 +908,7 @@ void st0a_em00_06_action_1(ST0A_EN *wp)
     {
         case 0:
             wp->routine_2++;
-            wp->anim_AC = 0x25;
+            wp->anim_AC    = 0x25;
             wp->rotation.y = (ctl->owner_40->rotation.y + 0x800) & 0xFFF;
             wp->value_110  = 7;
             ctl->flags_0 &= ~8;

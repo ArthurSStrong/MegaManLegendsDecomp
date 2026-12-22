@@ -1532,7 +1532,8 @@ void st00_bomb_thrower_move(STAGE_STCOM15_WORK_4E0 *wp)
     ctl->hit_14 = 0;
 }
 
-// NON_MATCHING: only the copy of the ground height (move v1,v0) is scheduled before the call arguments here; retail puts it after them.
+// NON_MATCHING: only the copy of the ground height (move v1,v0) is scheduled before the call
+// arguments here; retail puts it after them.
 void st00_bomb_thrower_init(STAGE_STCOM15_WORK_4E0 *wp)
 {
     sint32 life;
@@ -2504,7 +2505,7 @@ sint32 st00_bomb_thrower_damage(STAGE_STCOM15_WORK_4E0 *wp)
     return 1;
 }
 
-void st00_w5a4_05_01_lips_part0_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_01_lips_eyes_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_01_eyes[0]       = st00_w5a4_05_01_eyes_tbl[index];
     st00_w5a4_05_01_eyes_timer[0] = 0;
@@ -2512,7 +2513,7 @@ void st00_w5a4_05_01_lips_part0_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st00_w5a4_05_01_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
-void st00_w5a4_05_01_lips_part1_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_01_lips_mouth_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_01_mouth[0]       = st00_w5a4_05_01_mouth_tbl[index];
     st00_w5a4_05_01_mouth_timer[0] = 0;
@@ -2567,14 +2568,14 @@ void st00_w5a4_05_01_lips_cue(STAGE_OBJ *wp)
         st00_w5a4_05_01_lip_cues.cue_0->u.scene == scene->u_8.both &&
         st00_w5a4_05_01_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_01_lips_part0_show(wp, st00_w5a4_05_01_lip_cues.cue_0->index);
+        st00_w5a4_05_01_lips_eyes_show(wp, st00_w5a4_05_01_lip_cues.cue_0->index);
         st00_w5a4_05_01_lip_cues.cue_0++;
     }
     if (st00_w5a4_05_01_lip_cues.cue_4->u.end != 0xFF &&
         st00_w5a4_05_01_lip_cues.cue_4->u.scene == scene->u_8.both &&
         st00_w5a4_05_01_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_01_lips_part1_show(wp, st00_w5a4_05_01_lip_cues.cue_4->index);
+        st00_w5a4_05_01_lips_mouth_show(wp, st00_w5a4_05_01_lip_cues.cue_4->index);
         st00_w5a4_05_01_lip_cues.cue_4++;
     }
     st00_w5a4_05_01_lips_update(wp);
@@ -3071,7 +3072,7 @@ void st00_w5a4_05_01_move(STAGE_OBJ *wp)
     STAGE_PL.position.z = wp->position.z;
 }
 
-void st00_w5a4_05_02_lips_part0_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_02_lips_eyes_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_02_eyes[0]       = st00_w5a4_05_02_eyes_tbl[index];
     st00_w5a4_05_02_eyes_timer[0] = 0;
@@ -3079,7 +3080,7 @@ void st00_w5a4_05_02_lips_part0_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st00_w5a4_05_02_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
-void st00_w5a4_05_02_lips_part1_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_02_lips_mouth_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_02_mouth[0]       = st00_w5a4_05_02_mouth_tbl[index];
     st00_w5a4_05_02_mouth_timer[0] = 0;
@@ -3132,14 +3133,14 @@ void st00_w5a4_05_02_lips_cue(STAGE_OBJ *wp)
         st00_w5a4_05_02_lip_cues.cue_0->u.scene == scene->u_8.both &&
         st00_w5a4_05_02_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_02_lips_part0_show(wp, st00_w5a4_05_02_lip_cues.cue_0->index);
+        st00_w5a4_05_02_lips_eyes_show(wp, st00_w5a4_05_02_lip_cues.cue_0->index);
         st00_w5a4_05_02_lip_cues.cue_0++;
     }
     if (st00_w5a4_05_02_lip_cues.cue_4->u.end != 0xFF &&
         st00_w5a4_05_02_lip_cues.cue_4->u.scene == scene->u_8.both &&
         st00_w5a4_05_02_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_02_lips_part1_show(wp, st00_w5a4_05_02_lip_cues.cue_4->index);
+        st00_w5a4_05_02_lips_mouth_show(wp, st00_w5a4_05_02_lip_cues.cue_4->index);
         st00_w5a4_05_02_lip_cues.cue_4++;
     }
     st00_w5a4_05_02_lips_update(wp);
@@ -3446,7 +3447,7 @@ void st00_w5a4_05_02_move(STAGE_OBJ *wp)
     STAGE_PL.position.z = wp->position.z;
 }
 
-void st00_w5a4_05_03_lips_part0_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_03_lips_eyes_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_03_eyes[0]       = st00_w5a4_05_03_eyes_tbl[index];
     st00_w5a4_05_03_eyes_timer[0] = 0;
@@ -3454,7 +3455,7 @@ void st00_w5a4_05_03_lips_part0_show(STAGE_OBJ *wp, sint32 index)
                   Uv_cell_offset(st00_w5a4_05_03_eyes[0]->id, 0x2A, 0x33, 6));
 }
 
-void st00_w5a4_05_03_lips_part1_show(STAGE_OBJ *wp, sint32 index)
+void st00_w5a4_05_03_lips_mouth_show(STAGE_OBJ *wp, sint32 index)
 {
     st00_w5a4_05_03_mouth[0]       = st00_w5a4_05_03_mouth_tbl[index];
     st00_w5a4_05_03_mouth_timer[0] = 0;
@@ -3507,14 +3508,14 @@ void st00_w5a4_05_03_lips_cue(STAGE_OBJ *wp)
         st00_w5a4_05_03_lip_cues.cue_0->u.scene == scene->u_8.both &&
         st00_w5a4_05_03_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_03_lips_part0_show(wp, st00_w5a4_05_03_lip_cues.cue_0->index);
+        st00_w5a4_05_03_lips_eyes_show(wp, st00_w5a4_05_03_lip_cues.cue_0->index);
         st00_w5a4_05_03_lip_cues.cue_0++;
     }
     if (st00_w5a4_05_03_lip_cues.cue_4->u.end != 0xFF &&
         st00_w5a4_05_03_lip_cues.cue_4->u.scene == scene->u_8.both &&
         st00_w5a4_05_03_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
-        st00_w5a4_05_03_lips_part1_show(wp, st00_w5a4_05_03_lip_cues.cue_4->index);
+        st00_w5a4_05_03_lips_mouth_show(wp, st00_w5a4_05_03_lip_cues.cue_4->index);
         st00_w5a4_05_03_lip_cues.cue_4++;
     }
     st00_w5a4_05_03_lips_update(wp);

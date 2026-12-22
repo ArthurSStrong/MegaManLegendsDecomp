@@ -8,11 +8,11 @@ void st0e_em3e_move(STAGE_OBJ *wp)
 
 void st0e_em3e_init(ST0E_ACTOR *wp)
 {
-    wp->scale.v.x  = 0x200;
-    wp->scale.v.y  = 0x200;
-    wp->scale.v.z  = 0x200;
+    wp->scale.v.x   = 0x200;
+    wp->scale.v.y   = 0x200;
+    wp->scale.v.z   = 0x200;
     wp->scale.v.pad = 0x4210;
-    wp->rotation.x = 0;
+    wp->rotation.x  = 0;
     wp->flags_0 |= 2;
     wp->rotation.y   = (rand() & 0x1F) << 7;
     wp->rotation.z   = 0;
@@ -22,13 +22,13 @@ void st0e_em3e_init(ST0E_ACTOR *wp)
     Search_Player_Init(&wp->ctl, 9, -0x60);
     wp->box_78          = st0e_em3e_box;
     wp->life_6E = wp->life_max_B0 = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->position.y   = -0x200;
-    wp->air_flag_74  = 1;
-    wp->ctl.found_10 = 0;
-    wp->ctl.hit_14   = 0;
-    wp->ctl.hit.flags_0 = 0;
-    wp->ctl.hit.value_4 = 0;
-    wp->ctl.hit.power_8 = 0;
+    wp->position.y       = -0x200;
+    wp->air_flag_74      = 1;
+    wp->ctl.found_10     = 0;
+    wp->ctl.hit_14       = 0;
+    wp->ctl.hit.flags_0  = 0;
+    wp->ctl.hit.value_4  = 0;
+    wp->ctl.hit.power_8  = 0;
     wp->position_fixed.y = -0x2000000;
     EM_Char_Set(wp, 3, 0);
     wp->routine_0 = 1;
@@ -129,7 +129,7 @@ void st0e_em3e_wall_check(ST0E_ACTOR *wp)
 void st0e_em3e_atari_set(ST0E_ACTOR *wp)
 {
     wp->ctl.hit.flags_0 = 0;
-    wp->ctl.pos_18  = wp->position;
+    wp->ctl.pos_18      = wp->position;
     Set_Atari(&wp->ctl.pos_18, 0x40, 0, 0x8000, wp->work_id_1, &wp->ctl.hit,
                   wp->ctl.hit.power_8 | 0x4000000, 0, 0);
 }
@@ -311,32 +311,32 @@ void st0e_em3e_action_4(ST0E_ACTOR *wp)
 
 void st0e_em3e_action_0_start(ST0E_ACTOR *wp)
 {
-    wp->anim_AC      = 3;
-    wp->velocity.v.x = 0x100;
-    wp->velocity.v.y = -0xF0;
-    wp->acc_y_4E     = 0;
-    wp->ctl.hit.value_C  = st0e_em3e_speed_tbl[rand() & 3];
-    wp->routine_1    = 0;
-    wp->routine_2    = 0;
+    wp->anim_AC         = 3;
+    wp->velocity.v.x    = 0x100;
+    wp->velocity.v.y    = -0xF0;
+    wp->acc_y_4E        = 0;
+    wp->ctl.hit.value_C = st0e_em3e_speed_tbl[rand() & 3];
+    wp->routine_1       = 0;
+    wp->routine_2       = 0;
 }
 
 void st0e_em3e_action_1_start(ST0E_ACTOR *wp)
 {
     wp->ctl.hit.timer_E = 0x80;
-    wp->anim_AC     = 0;
-    wp->routine_1   = 1;
-    wp->routine_2   = 0;
+    wp->anim_AC         = 0;
+    wp->routine_1       = 1;
+    wp->routine_2       = 0;
 }
 
 void st0e_em3e_action_2_start(ST0E_ACTOR *wp)
 {
-    wp->anim_AC      = 1;
-    wp->velocity.v.y = -0xF0;
+    wp->anim_AC          = 1;
+    wp->velocity.v.y     = -0xF0;
     wp->ctl.hit.timer_10 = 0x3C;
-    wp->acc_y_4E     = 0;
-    wp->routine_1    = 2;
-    wp->routine_2    = 0;
-    wp->velocity.v.x = wp->ctl.hit.value_C;
+    wp->acc_y_4E         = 0;
+    wp->routine_1        = 2;
+    wp->routine_2        = 0;
+    wp->velocity.v.x     = wp->ctl.hit.value_C;
 }
 
 void st0e_em3e_top_limit(STAGE_OBJ *wp)
@@ -385,7 +385,8 @@ void st0e_pickup_move(ST0E_PROP *wp)
     ScaleMatrix(m, &scale);
     if (wp->flags_0 & 2)
     {
-        Model_Shadow_Trans(wp, 0x32 - (wp->rotation.v.z >> 6), 0x2C0 - (wp->rotation.v.z >> 4) * 3, 0);
+        Model_Shadow_Trans(wp, 0x32 - (wp->rotation.v.z >> 6),
+                           0x2C0 - (wp->rotation.v.z >> 4) * 3, 0);
     }
     if ((wp->flags_0 & 1) && (wp->ctl.flags_0 & 2))
     {
@@ -416,8 +417,8 @@ void st0e_pickup_init(ST0E_PROP *wp)
     wp->flags_0 |= 6;
     wp->rotation.v.y = (wp->param_C << 9) & 0xE00;
     Model_work_init(wp, NULL);
-    m                = &wp->matrix;
-    wp->ctl.flags_0  = 0;
+    m                           = &wp->matrix;
+    wp->ctl.flags_0             = 0;
     *(uint32 *)&wp->ctl.timer_4 = 0;
     RotMatrixYXZ(&wp->rotation.v, m);
     scale.x = 0x200;

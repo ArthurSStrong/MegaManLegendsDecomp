@@ -36,7 +36,8 @@ void st09_em04_move(STAGE_STCOM15_WORK_348 *wp)
     }
     if (ctl->flags_0 & 0x20)
     {
-        // The joint matrices at +0x208, +0x228 and +0x248, scaled by the vector at the block's +0x34.
+        // The joint matrices at +0x208, +0x228 and +0x248, scaled by the vector at the block's
+        // +0x34.
         scale = &ST09_STCOM15_SCALE(ctl);
         ScaleMatrix((STCOM_MATRIX *)&wp->joints_180[0x11], scale);
         ScaleMatrix((STCOM_MATRIX *)&wp->joints_180[0x15], scale);
@@ -643,7 +644,7 @@ void st09_em04_action_9(ST09_ACTOR *wp)
             ctl->power_8  = 0;
             // fall through
         case 1:
-            turn = Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x20);
+            turn           = Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x20);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (((turn < 0) ? -turn : turn) < 0x20)
             {

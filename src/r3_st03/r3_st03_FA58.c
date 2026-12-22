@@ -127,7 +127,7 @@ void st03_shl0c_move(ST03_PROP *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->color_B4            = 0x808080;
-    wp->hit_BC.h[1]             = rand();
+    wp->hit_BC.h[1]         = rand();
     st03_shl0c_tbl[wp->routine_0](wp);
     RotMatrix(&wp->rotation, &wp->matrix_8C.m);
     scale.x = 0x200;
@@ -154,9 +154,9 @@ void st03_shl0c_init(ST03_PROP *wp)
     wp->speed_44.w  = 0;
     wp->vel_z_48    = 0;
     Model_work_init(wp, &variant);
-    wp->value_6E = 0x400;
+    wp->value_6E    = 0x400;
     wp->hit_BC.h[0] = 0;
-    wp->box_78  = NULL;
+    wp->box_78      = NULL;
     switch (wp->variant_3)
     {
         case 0:
@@ -175,7 +175,7 @@ void st03_shl0c_init(ST03_PROP *wp)
             *(uint16 *)&wp->routine_2 = 0;
             break;
     }
-    wp->color_B4              = 0x808080;
+    wp->color_B4 = 0x808080;
     wp->hit_BC.w = 0;
     RotMatrix(&wp->rotation, &wp->matrix_8C.m);
     scale.x = 0x200;

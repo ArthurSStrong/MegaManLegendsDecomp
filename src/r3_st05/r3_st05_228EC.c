@@ -20,7 +20,8 @@ void st05_pickup_move(ST05_PROP_B *wp)
     ScaleMatrix(m, &scale);
     if (wp->flags_0 & 2)
     {
-        Model_Shadow_Trans(wp, 0x32 - (wp->rotation.v.z >> 6), 0x2C0 - (wp->rotation.v.z >> 4) * 3, 0);
+        Model_Shadow_Trans(wp, 0x32 - (wp->rotation.v.z >> 6),
+                           0x2C0 - (wp->rotation.v.z >> 4) * 3, 0);
     }
     if ((wp->flags_0 & 1) && (wp->ctl.flags_0 & 2))
     {

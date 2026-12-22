@@ -6437,7 +6437,8 @@ void st1a_w5a4_16_00_defeat(ST1A_OBJ *wp)
             {
                 bp->count_CE = 0;
             }
-            // One-pass loops (here and in cases 2-7) weight wp's references so it outranks i for s1.
+            // One-pass loops (here and in cases 2-7) weight wp's references so it outranks i for
+            // s1.
             do
             {
                 if (--wp->routine_3 == 0)
@@ -6755,7 +6756,7 @@ void st1a_w5a4_16_00_action_2(ST1A_OBJ *wp)
             target.x               = wp->position.x * 2;
             target.y               = wp->position.y;
             target.z               = wp->position.z * 2 - 0x400;
-            turn = Muku(&wp->position, &target, wp->rotation.y & 0xFFF, 0x80);
+            turn                   = Muku(&wp->position, &target, wp->rotation.y & 0xFFF, 0x80);
             if (wp->step_ctl_A7 < 0 && turn == 0 && wp->position.y == -0x33)
             {
                 aim->value_98 = 1;

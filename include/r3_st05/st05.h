@@ -539,9 +539,9 @@ extern sint8 st05_boss_zone_tbl[][4]; // the boss's areas: x0, z0, x1, z1 in uni
 extern STCOM_SVECTOR st05_boss_spot_tbl[]; // the boss's four spots (ST05_BOSS_CTL target_C0)
 extern uint8 st05_boss_attack_tbl[][4]; // the boss's next attack: by distance, then at random
 extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
-// The holder's animation steps (st05_w5a4_09_05_init): anim, frames, anim, frames, ... from
-// D_80131A70, read from the first frame count: step i's frames at [i * 2], its animation at
-// [i * 2 - 1].
+// The holder's animation steps (st05_w5a4_09_05_init): anim, frames, anim, frames, ... The
+// label is one word in, at the first frame count: step i's frames are at [i * 2], its animation
+// at [i * 2 - 1].
 extern sint32 st05_w5a4_09_05_anim_tbl[];
 // Their own labels for st05_w5a4_09_05_anim_tbl[5] and [19]: the animations of steps 3 and 10.
 extern sint32 st05_w5a4_09_05_anim_3;
@@ -849,7 +849,7 @@ typedef struct
     STCOM_SVECTOR joint_180[0x18];          // 180: pad is the joint's color
     uint8 reserved240[0x108];               // 240
     ST05_GUARD_CTL ctl;                     // 348
-    uint8 reserved37E[0x42];                // 37E
+    uint8 reserved380[0x40];                // 380
 } ST05_GUARD;
 
 typedef void (*ST05_GUARD_FUNC)(ST05_GUARD *wp);
@@ -1793,7 +1793,7 @@ struct ST05_VILLAGER
     uint8 reserved388[0x38];                // 388
 };
 
-// ends when its emitter's routine does.
+// An effect slot (kind 0x83, a puff of smoke) as st05_em2a's code opens it.
 typedef struct ST05_SPARK ST05_SPARK;
 
 struct ST05_SPARK
@@ -1958,8 +1958,8 @@ void st05_plane_attack(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 void st05_plane_bank(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 void st05_plane_height(ST05_PLANE *wp, ST05_PLANE_CTL *ctl);
 
-// A 0x10C-byte slot (Open_SHL_WORK) of kind 1: a plane's shots (type 0x24, st05_plane_shot) and the boss's
-// shots (types 0 and 1, st05_boss_shot).
+// A 0x10C-byte slot (Open_SHL_WORK) of kind 1: a plane's shots (type 0x24, st05_plane_shot) and the
+// boss's shots (types 0 and 1, st05_boss_shot).
 typedef struct
 {
     uint8 flags_0;                     // 00

@@ -59,7 +59,7 @@ void stcom25_move_init(STCOM25_WORK *wp)
     wp->routine_0++;
 }
 
-// Each frame: runs the state (state_tbl), follows the ground and registers itself as solid.
+// Each frame: runs the state (stcom25_state_tbl), follows the ground and registers itself as solid.
 void stcom25_move_main(STCOM25_WORK *wp)
 {
     STCOM_FIXED_VECTOR scale;

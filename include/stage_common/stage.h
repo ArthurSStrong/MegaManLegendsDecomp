@@ -385,7 +385,7 @@ typedef struct
     sint8 index_11;       // 11
 } STAGE_FACE;
 
-// A work slot carrying its own rotation matrix (func_80101C08).
+// A work slot carrying its own rotation matrix (st18_light_move).
 typedef struct
 {
     uint8 flags_0;       // 00

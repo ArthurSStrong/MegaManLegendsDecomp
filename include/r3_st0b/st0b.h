@@ -615,7 +615,9 @@ typedef struct
     short w, h;
 } ST0B_TILE;
 
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter sheds a grey puff every few
+// frames (st0b_smoke_column_emit); a puff grows and fades while it rises
+// (st0b_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST0B_SPARK ST0B_SPARK;
 
 struct ST0B_SPARK
@@ -1158,7 +1160,8 @@ extern STAGE_SCRIPT_ENTRY st0b_event_slot_tbl[];
 void st0b_event_init(STAGE_ROOM *wp);
 
 // The control block st0b_sub_watch and st0b_sub_attack take with their slot: flags, an angle, a
-// bobbing counter, the last hit (st0b_sub_damage) and a tracking block for Search_Player_Ang/Search_Player.
+// bobbing counter, the last hit (st0b_sub_damage) and a tracking block for
+// Search_Player_Ang/Search_Player.
 typedef struct
 {
     uint8 reserved00[4];       // 00
@@ -1538,7 +1541,8 @@ typedef struct
     ST0B_PART_D0_B part_D0;                 // D0
 } ST0B_10C_F;
 
-// st0b_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st0b_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start,
+// spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -1731,8 +1735,8 @@ typedef struct
     uint8 v;
 } ST0B_UV;
 
-// A 0x10C-byte slot with a sprite at +0x88 and five trail points at +0xCC (st0b_torpedo_init sets it
-// up, st0b_torpedo_trail_draw draws the trail).
+// A 0x10C-byte slot with a sprite at +0x88 and five trail points at +0xCC (st0b_torpedo_init sets
+// it up, st0b_torpedo_trail_draw draws the trail).
 typedef struct
 {
     uint8 flags_0;                          // 00

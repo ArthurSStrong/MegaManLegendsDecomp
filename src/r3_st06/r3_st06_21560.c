@@ -76,7 +76,7 @@ void st06_smoke_plume_main(STAGE_FX *wp)
             p->code_4 = color - shade * 0x40404;
             p->xy_8   = (uint16)st06_smoke_plume_puffs[wp->frame_E][i].x |
                       (st06_smoke_plume_puffs[wp->frame_E][i].y << 16);
-            p->z_10   = st06_smoke_plume_puffs[wp->frame_E][i].z;
+            p->z_10    = st06_smoke_plume_puffs[wp->frame_E][i].z;
             p->size_18 = shade * 16 + 0x100 + frac / 2;
             p->uv_C    = 0x3D48001F;
             p->uv_1C   = 0x201F;

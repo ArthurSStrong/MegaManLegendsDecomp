@@ -1179,7 +1179,7 @@ void st0d_w5a4_05_05_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *fa
     }
 }
 
-void st0d_w5a4_05_05_close(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
+void st0d_w5a4_05_05_cut_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face)
 {
     switch (wp->routine_1)
     {
@@ -2070,8 +2070,8 @@ void st0d_scene_boat_main(ST0D_ACTOR *wp, uint16 *bob)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its routine
-// (st0d_ferry_tbl), then is solid and registers its hit boxes.
+// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its
+// routine (st0d_ferry_tbl), then is solid and registers its hit boxes.
 void st0d_ferry_move(ST0D_FERRY *wp, ST0D_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;

@@ -326,10 +326,10 @@ void Sound_call2(sint16 id, SOUND_ARGS *args)
     if (Sound_call_ptr != Billboard_queue)
     {
         Sound_call_ptr->kind = 1;
-        call             = Sound_call_ptr;
-        call->id         = id;
-        call->args.arg1  = args->arg1;
-        call->args.arg2  = args->arg2;
+        call                 = Sound_call_ptr;
+        call->id             = id;
+        call->args.arg1      = args->arg1;
+        call->args.arg2      = args->arg2;
         Sound_call_ptr       = ++call;
     }
 }

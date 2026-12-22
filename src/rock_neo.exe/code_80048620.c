@@ -754,12 +754,12 @@ sint32 Scr_line_check(PL_WORK *pl)
     return Scr_line_calc(&pl->position, &pl->position_prev, pl->info78, pl->work_id);
 }
 
-// The cell count goes straight to n, the z test uses ABS_NEG (retail lays it out differently
-// from x), the kind and pad go through unsigned locals and the hit loop is a do/while. The two
-// floor tests each get their own single-use variable (the subtraction then lands in the first
-// operand's register), cy is a sint16. Loop depth: the area loop sits one level deeper than the
-// cell loop and the area selection one more (two do/while (0)s, see Scr_pos_hit_check); GCC weights
-// each reference by loop depth, and only this ranks the area pointer above pad (s4/s5).
+// The cell count goes straight to n, the z test uses CODE486_ABS_NEG (retail lays it out
+// differently from x), the kind and pad go through unsigned locals and the hit loop is a do/while.
+// The two floor tests each get their own single-use variable (the subtraction then lands in the
+// first operand's register), cy is a sint16. Loop depth: the area loop sits one level deeper than
+// the cell loop and the area selection one more (two do/while (0)s, see Scr_pos_hit_check); GCC
+// weights each reference by loop depth, and only this ranks the area pointer above pad (s4/s5).
 sint32 Scr_line_calc(PL_SHORT_VECTOR *pos, PL_SHORT_VECTOR *prev, PL_HEIGHT_INFO *info, sint32 kind)
 {
     sint16 box[6];
@@ -2902,7 +2902,7 @@ sint32 Scr_area_octagon_test(uint16 *rect)
     return 0;
 }
 
-// Same layout as the banked scr_push_z (if/else push assignments, ABS_NEG, per-path
+// Same layout as the banked scr_push_z (if/else push assignments, CODE486_ABS_NEG, per-path
 // calls). The x-only, z-only and both-x paths jump to one final `return 0`: with their own
 // returns the x-only tail cross-jumped onto the last `li v0,0` instead of into the both-x
 // tail. The z-only push sits one do/while (0) level deeper (see Scr_pos_hit_check): GCC weights

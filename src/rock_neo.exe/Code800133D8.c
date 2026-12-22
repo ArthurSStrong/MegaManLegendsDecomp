@@ -22,7 +22,7 @@ void Title_task(void)
     wp                                       = &Code800133D8_work;
     CODE800133D8_SCRATCH_MODE                = 2;
     *(uint32 *)&Code800133D8_work.menu_index = 0;
-    Game_work.sce_no                       = 0;
+    Game_work.sce_no                         = 0;
     Game_work.flags_53                       = 0;
     Game_work.flags_82                       = 0;
     Gauge_init();
@@ -62,12 +62,12 @@ void Title_demo(CODE800133D8_STATE *wp)
     if (wp->routine_3 != 0)
     {
         Game_work.stage_no = 1;
-        Game_work.area_no = 0;
+        Game_work.area_no  = 0;
     }
     else
     {
         Game_work.stage_no = 7;
-        Game_work.area_no = 0;
+        Game_work.area_no  = 0;
     }
     Game_work.flags_82 = -128;
     Thread_change(Game_task);
@@ -183,7 +183,7 @@ void Title_menu(CODE800133D8_STATE *wp)
             wp->timer = 900;
             wp->routine_1++;
             gp->stage_no = 0;
-            gp->area_no = 0;
+            gp->area_no  = 0;
             title_logo_draw();
             title_menu_draw(wp->menu_index);
             break;

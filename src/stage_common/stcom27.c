@@ -46,7 +46,7 @@ void stcom27_move_init(STCOM27_WORK *wp)
     wp->routine_3 = 0;
 }
 
-// Each frame while alive: takes hits, runs the state (state_tbl), animates and moves.
+// Each frame while alive: takes hits, runs the state (stcom27_state_tbl), animates and moves.
 void stcom27_move_main(STCOM27_WORK *wp)
 {
     STCOM27_CTL *ctl;
@@ -313,7 +313,7 @@ void stcom27_chase(STCOM27_WORK *wp)
     }
 }
 
-// routine_1 4: the charge, by routine_2 (charge_tbl).
+// routine_1 4: the charge, by routine_2 (stcom27_charge_tbl).
 void stcom27_charge(STCOM27_WORK *wp)
 {
     stcom27_charge_tbl[wp->routine_2](wp);

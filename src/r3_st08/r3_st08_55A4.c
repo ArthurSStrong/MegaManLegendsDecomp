@@ -240,7 +240,8 @@ void st08_em08_action_1(ST08_ACTOR *wp)
     Model_Shadow_Trans(wp, 0x28, 0x200, 0);
 }
 
-// Retail computes &wp->hit early into a2 and the position into a1 (Sound_call2's argument); GCC swaps the two registers and adds a move.
+// Retail computes &wp->hit early into a2 and the position into a1 (Sound_call2's argument); GCC
+// swaps the two registers and adds a move.
 void st08_em08_action_2(ST08_ACTOR *wp)
 {
     ST08_HIT *hit;

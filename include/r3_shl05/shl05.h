@@ -13,7 +13,7 @@ typedef struct
     sint16 value_6; // 06
 } SHL05_LEVEL;
 
-// Sprite scales, cycled by routine_1.
+// Sprite scales, cycled by routine_1; the fields are named after the sprite fields they set.
 typedef struct
 {
     sint32 scale_96;

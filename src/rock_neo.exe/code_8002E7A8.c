@@ -48,7 +48,7 @@ void Work_init_all(sint32 mode)
     }
     id = 0x10;
     Mem_clear(Pl_shl_work_tbl, (uint8 *)Pl_shl_work_tbl + 0x10BC);
-    Pl_shl_work_used = 0;
+    Pl_shl_work_used    = 0;
     Pl_shl_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
@@ -56,7 +56,7 @@ void Work_init_all(sint32 mode)
     }
     id = 0x20;
     Mem_clear(Em_work_tbl, (uint8 *)Em_work_tbl + 0x3BFC);
-    Em_work_used = 0;
+    Em_work_used    = 0;
     Em_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
@@ -72,7 +72,7 @@ void Work_init_all(sint32 mode)
     }
     id = 0x60;
     Mem_clear(Shl_work_tbl, (uint8 *)Shl_work_tbl + 0x217C);
-    Shl_work_used = 0;
+    Shl_work_used    = 0;
     Shl_work_closing = 0;
     for (i = 0; i < 32; i++)
     {
@@ -80,9 +80,9 @@ void Work_init_all(sint32 mode)
     }
     id = 0x80;
     Mem_clear(Effect_work_tbl, (uint8 *)Effect_work_tbl + 0x11FC);
-    Effect_work_used = 0;
-    Effect_work_used_2 = 0;
-    Effect_work_closing = 0;
+    Effect_work_used      = 0;
+    Effect_work_used_2    = 0;
+    Effect_work_closing   = 0;
     Effect_work_closing_2 = 0;
     for (i = 0; i < 64; i++)
     {
@@ -90,7 +90,7 @@ void Work_init_all(sint32 mode)
     }
     id = 0xC0;
     Mem_clear(Eve_work_tbl, (uint8 *)Eve_work_tbl + 0x23C);
-    Eve_work_used = 0;
+    Eve_work_used    = 0;
     Eve_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
@@ -1687,22 +1687,22 @@ void Work_close_apply(void)
     uint32 g;
     uint32 h;
 
-    a = Pl_shl_work_closing;
-    b = Em_work_closing;
-    c = Work_5A4_closing;
-    d = Shl_work_closing;
-    e = Effect_work_closing;
-    f = Effect_work_closing_2;
-    g = Eve_work_closing;
-    h = Work_50_closing;
-    Pl_shl_work_closing = 0;
-    Em_work_closing = 0;
-    Work_5A4_closing = 0;
-    Shl_work_closing = 0;
-    Effect_work_closing = 0;
+    a                     = Pl_shl_work_closing;
+    b                     = Em_work_closing;
+    c                     = Work_5A4_closing;
+    d                     = Shl_work_closing;
+    e                     = Effect_work_closing;
+    f                     = Effect_work_closing_2;
+    g                     = Eve_work_closing;
+    h                     = Work_50_closing;
+    Pl_shl_work_closing   = 0;
+    Em_work_closing       = 0;
+    Work_5A4_closing      = 0;
+    Shl_work_closing      = 0;
+    Effect_work_closing   = 0;
     Effect_work_closing_2 = 0;
-    Eve_work_closing = 0;
-    Work_50_closing = 0;
+    Eve_work_closing      = 0;
+    Work_50_closing       = 0;
     Pl_shl_work_used &= ~a;
     Em_work_used &= ~b;
     Work_5A4_used &= ~c;

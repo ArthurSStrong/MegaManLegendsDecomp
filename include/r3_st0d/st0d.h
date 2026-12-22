@@ -90,8 +90,8 @@ typedef struct
 // st0d_w5a4_06_variant_0_main).
 #define ST0D_OBJ_SBYTE(wp, offset) (*((sint8 *)(wp) + (offset)))
 
-// The routines of st0d_scene_boat_tbl and st0d_moored_boat_tbl: a 0x10C-byte prop and the bobbing state its caller
-// passes through (st0d_moored_boat_main).
+// The routines of st0d_scene_boat_tbl and st0d_moored_boat_tbl: a 0x10C-byte prop and the bobbing
+// state its caller passes through (st0d_moored_boat_main).
 typedef void (*ST0D_BOB_FUNC)(STAGE_PROP *wp, uint16 *bob);
 
 // A flame of ST0D_FLAMES: bit 0 of flags_0 lit, frame_1 its animation frame.
@@ -128,7 +128,8 @@ typedef struct
 } ST0D_FLAMES;
 
 // From r3_st0a (ST0A_GRID_OBJ).
-// A work slot (Open_EM_WORK) that carries a ST0D_GRID6 at +0x88 (st0d_smoke_open, st0d_smoke_open_variant).
+// A work slot (Open_EM_WORK) that carries a ST0D_GRID6 at +0x88 (st0d_smoke_open,
+// st0d_smoke_open_variant).
 typedef struct
 {
     uint8 flags_0;       // 00
@@ -515,8 +516,8 @@ extern uint8 st0d_event_20_slots_2[];
 extern uint8 st0d_event_22_slots_1[];
 extern uint8 st0d_room0_script_5_list[];
 extern sint16 Sin_tbl[];
-// Player_work declared as a work slot (not a cast view): GCC relates its field addresses through one
-// base register (st0d_ferry_main).
+// Player_work declared as a work slot (not a cast view): GCC relates its field addresses through
+// one base register (st0d_ferry_main).
 extern STAGE_OBJ Player_work_obj __asm__("Player_work");
 extern uint8 st0d_event_20_slots_1[];
 extern uint8 st0d_event_20_slots_3[];

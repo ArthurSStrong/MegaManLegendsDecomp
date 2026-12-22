@@ -146,7 +146,7 @@ sint32 Pl_energy_refill(sint32 arg0);
 sint32 Gauge_hold_end(sint32 arg0);
 sint32 Sce_flag_test(sint32 flag);
 // Sce_flag_on, Camera_return_resume and Money_add are void, but Capcom's moji code called them
-// without prototypes (implicitly int): its calls keep the unused v0 result (call_value).
+// without prototypes (implicitly int): its calls keep the unused v0 result.
 #ifdef __wasm32__
 void Sce_flag_on(sint32 flag);
 #else

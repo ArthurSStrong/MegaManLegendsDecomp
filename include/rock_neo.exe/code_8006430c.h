@@ -409,7 +409,7 @@ extern uint16 D_800B7AD2;
 extern uint16 Save_light; // value_60 (Sce_light_add)
 extern uint16 Save_room_loads; // counts Sce_stage_load calls
 extern uint16 Save_pl_rot;
-extern uint32 Save_repair_state; // word_64: repair flags and counters
+extern uint32 Save_repair_state; // repair_state: repair flags and counters
 extern uint8 Save_stage_no;
 extern uint8 Save_area_no;
 extern uint8 Save_sce_no;

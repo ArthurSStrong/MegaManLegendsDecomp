@@ -42,27 +42,27 @@ void Light_stage_init(void)
 
 void light_default_set(void)
 {
-    Light_dir[0].vx = 0x93C;
-    Light_dir[0].vy = 0x93C;
-    Light_dir[0].vz = 0x93C;
-    Light_dir[1].vx = 0x93C;
-    Light_dir[1].vy = 0x93C;
-    Light_dir[1].vz = -0x93C;
-    Light_color[0].r  = 0xA0;
-    Light_color[0].g  = 0xA0;
-    Light_color[0].b  = 0xA0;
-    Light_color[1].r  = 0x60;
-    Light_color[1].g  = 0x60;
-    Light_color[1].b  = 0x60;
-    Light_dir[2].vx = 0;
-    Light_dir[2].vy = 0;
-    Light_dir[2].vz = 0;
-    Light_color[2].r  = 0;
-    Light_color[2].g  = 0;
-    Light_color[2].b  = 0;
-    Light_ambient.vx    = 0xA0;
-    Light_ambient.vy    = 0xA0;
-    Light_ambient.vz    = 0xA0;
+    Light_dir[0].vx  = 0x93C;
+    Light_dir[0].vy  = 0x93C;
+    Light_dir[0].vz  = 0x93C;
+    Light_dir[1].vx  = 0x93C;
+    Light_dir[1].vy  = 0x93C;
+    Light_dir[1].vz  = -0x93C;
+    Light_color[0].r = 0xA0;
+    Light_color[0].g = 0xA0;
+    Light_color[0].b = 0xA0;
+    Light_color[1].r = 0x60;
+    Light_color[1].g = 0x60;
+    Light_color[1].b = 0x60;
+    Light_dir[2].vx  = 0;
+    Light_dir[2].vy  = 0;
+    Light_dir[2].vz  = 0;
+    Light_color[2].r = 0;
+    Light_color[2].g = 0;
+    Light_color[2].b = 0;
+    Light_ambient.vx = 0xA0;
+    Light_ambient.vy = 0xA0;
+    Light_ambient.vz = 0xA0;
 }
 
 void light_model_set(void)

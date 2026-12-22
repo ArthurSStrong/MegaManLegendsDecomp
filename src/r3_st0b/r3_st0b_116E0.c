@@ -168,8 +168,8 @@ void st0b_scene_boat_main(ST0B_ACTOR_C *wp, uint16 *bob)
     Obj_pos_adj_round(&wp->position_fixed, &wp->position);
 }
 
-// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its routine
-// (st0b_ferry_tbl), then is solid and registers its hit boxes. Like st0d_ferry_move.
+// A boat (SHL slot) that follows a path of steps on the water, carrying the player: runs its
+// routine (st0b_ferry_tbl), then is solid and registers its hit boxes. Like st0d_ferry_move.
 void st0b_ferry_move(ST0B_FERRY *wp, ST0B_PATH *path)
 {
     STCOM_FIXED_VECTOR scale;
@@ -429,8 +429,8 @@ void st0b_sign_init(ST0B_ACTOR *wp, uint16 *bob)
 
 // Routine 1: when the player reads it, shows its message (by value_D), fades if its flag is set,
 // sets its scene flag and, the first time, sends the player to its room (st0b_sign_dest_tbl).
-// Same as st0d_sign_read but for the Room_entry_flags zero store, which sched hoists above the z store
-// (retail: after the z store and the angle load).
+// Same as st0d_sign_read but for the Room_entry_flags zero store, which sched hoists above the z
+// store (retail: after the z store and the angle load).
 void st0b_sign_read(ST0B_ACTOR *wp, uint16 *bob)
 {
     sint32 msg;

@@ -2076,18 +2076,18 @@ void Map_layer_set(uint16 **tbl)
 }
 
 // Camera-relative tile layers. The camera words are fields of the camera block Camera_work
-// (pos_98, vec_A8, rot_B8, pos_48.y): through the block GCC keeps &pos_98.x in a saved register
-// and reaches rot_B8.vy (+0x22) and the others from it, as retail does with s5. The y offset's
-// sign test is a conditional whose two arms each subtract pos_48.y (jump2 merges the tails).
-// The tile header stores p[0] twice (0x02000000, then with the link): that keeps 0x02000000 in
-// s8 as retail. Retail reuses its locals: the camera differences go through x, t, y and h, and
-// the distance and the tile row share one variable (s1, live across the calls). The DR_MODE
-// code 0xE1000000 is a local, and each row sets `code = attr | 0x64000000`.
-// The first row goes through `work`, which later holds the layer's link (the addPrims macro
-// written out). That later use is what keeps the quotient in its own register: cse.c's
-// make_regs_eqv makes the copy's destination (dist) canonical only when it is referenced after
-// the copy's source, so with `work` referenced last, y is computed from the quotient (v0) and
-// dist gets a copy, as in retail. A dead `work = 0;` after the loop matches too.
+// (pos_98, pos_prev_A8, rot_B8, pos_48.y): through the block GCC keeps &pos_98.x in a saved
+// register and reaches rot_B8.vy (+0x22) and the others from it, as retail does with s5. The y
+// offset's sign test is a conditional whose two arms each subtract pos_48.y (jump2 merges the
+// tails). The tile header stores p[0] twice (0x02000000, then with the link): that keeps 0x02000000
+// in s8 as retail. Retail reuses its locals: the camera differences go through x, t, y and h, and
+// the distance and the tile row share one variable (s1, live across the calls). The DR_MODE code
+// 0xE1000000 is a local, and each row sets `code = attr | 0x64000000`. The first row goes through
+// `work`, which later holds the layer's link (the addPrims macro written out). That later use is
+// what keeps the quotient in its own register: cse.c's make_regs_eqv makes the copy's destination
+// (dist) canonical only when it is referenced after the copy's source, so with `work` referenced
+// last, y is computed from the quotient (v0) and dist gets a copy, as in retail. A dead `work = 0;`
+// after the loop matches too.
 void Map_layer_draw(void)
 {
     C8001F828_MODEL *m;
@@ -2920,7 +2920,8 @@ void map_cells_draw(void *p, sint32 mode)
                     {
                         ofs += 3;
                     }
-                    // The entry word replaces its pointer in one variable, as retail reuses the register
+                    // The entry word replaces its pointer in one variable, as retail reuses the
+                    // register
                     ofs = (uint32 *)*ofs;
                     Map_list_draw_tbl[mode][(uint32)ofs >> 31]((uint32)ofs & 0xFFFFFF, out[2]);
                 }
@@ -3954,7 +3955,8 @@ void map_cells_draw2(void *p, sint32 mode)
                     {
                         ofs += 3;
                     }
-                    // The entry word replaces its pointer in one variable, as retail reuses the register
+                    // The entry word replaces its pointer in one variable, as retail reuses the
+                    // register
                     ofs = (uint32 *)*ofs;
                     Map_list_draw_tbl[mode][(uint32)ofs >> 31]((uint32)ofs & 0xFFFFFF, out[2]);
                 }

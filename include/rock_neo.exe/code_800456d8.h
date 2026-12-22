@@ -218,7 +218,7 @@ extern uint8 Debris_model_4[];
 extern sint32 item_drop_color_frame;
 extern CODE456_FUNC Item_drop_tbl[];
 extern uint16 Item_drop_glint_uv_tbl[][4];
-extern uint8 Item_drop_glint_size_tbl[]; // by value_a
+extern uint8 Item_drop_glint_size_tbl[]; // by size_a
 
 void Close_EFFECT_WORK(void *wp);
 uint32 Obj_id_class(uint8 id);

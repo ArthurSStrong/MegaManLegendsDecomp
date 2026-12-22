@@ -209,8 +209,9 @@ typedef struct
 
 #define C8001F828_SPLIT2_PTR ((C8001F828_SPLIT2 *)0x1F800130)
 // The same area as the tile model renderers use it: fog CLUT bits at +8, the model's CLUT word at
-// +0xC, the colour word at +0x14, screen XY of the corners at +0x20, the chain slot at +0x48, UV words for the quad splitter at
-// +0x50, four model-space corners at +0x70 and the split CLUT/tpage words at +0x90
+// +0xC, the colour word at +0x14, screen XY of the corners at +0x20, the chain slot at +0x48, UV
+// words for the quad splitter at +0x50, four model-space corners at +0x70 and the split CLUT/tpage
+// words at +0x90
 typedef struct
 {
     uint8 reserved00[8];

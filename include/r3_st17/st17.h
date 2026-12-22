@@ -657,7 +657,8 @@ void st17_face_update_18bb4(ST17_PL_FACE *pl);
 void st17_face_set_17aa4(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);
 void st17_homing_shot_charge_draw(ST17_10C *wp);
-// st17_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st17_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start,
+// spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears
@@ -815,8 +816,8 @@ extern ST17_RIG2_FUNC st17_w5a4_12_02_tbl[];
 extern STCOM_SVECTOR st17_w5a4_12_02_smoke_offset_tbl[];
 void st17_w5a4_12_02_init(STAGE_OBJ *wp, ST17_RIG2 *rig);
 void st17_w5a4_12_02_smoke_pos_set(STAGE_OBJ *wp, ST17_RIG2 *rig);
-// A 0x10C-byte work slot the boss spawns: its homing shots (kind 2, st17_boss_homing_open) and its shots
-// (kind 7, st17_boss_side_shot and st17_boss_center_shot).
+// A 0x10C-byte work slot the boss spawns: its homing shots (kind 2, st17_boss_homing_open) and its
+// shots (kind 7, st17_boss_side_shot and st17_boss_center_shot).
 typedef struct
 {
     uint8 flags_0;                     // 00
@@ -974,8 +975,8 @@ void st17_boss_spot_next(STAGE_OBJ *wp, ST17_BOSS *ext);
 void st17_boss_side_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
 void st17_boss_center_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index);
 void st17_boss_homing_open(STAGE_OBJ *wp, ST17_BOSS *ext);
-// A 0x10C-byte slot's six screen points at +0xD4 (st17_homing_shot_fly projects them, st17_homing_shot_trail_draw
-// draws them).
+// A 0x10C-byte slot's six screen points at +0xD4 (st17_homing_shot_fly projects them,
+// st17_homing_shot_trail_draw draws them).
 typedef struct
 {
     uint32 xy_0; // 0

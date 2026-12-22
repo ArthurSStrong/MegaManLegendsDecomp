@@ -179,7 +179,7 @@ void st19_twin_gun_close(STAGE_OBJ *wp)
     Close_EM_WORK(wp);
 }
 
-// The one-pass do/while (0) loops weight wp's and value_85's references for retail's registers.
+// The one-pass do/while (0) loops weight wp's and flags_85's references for retail's registers.
 // The joint reads after ApplyMatrix need the byte offset `(idx << 3) + 0x180` added to wp for
 // retail's addu s2,s0.
 void st19_twin_gun_fire_homing(ST19_OBJ *wp)
@@ -1329,7 +1329,7 @@ void st19_boss_turn(ST19_MOVER *wp)
         wp->target_30C.x = st19_boss_cell_pos_tbl[ctl->cell_7F][0];
         wp->target_30C.z = st19_boss_cell_pos_tbl[ctl->cell_7F][1];
         wp->target_30C.y = wp->position.y;
-        turn = Muku(&wp->position, &wp->target_30C, wp->rotation.y, ctl->turn_80);
+        turn             = Muku(&wp->position, &wp->target_30C, wp->rotation.y, ctl->turn_80);
         if (!(ctl->flags_7B & 0x10))
         {
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
@@ -2084,7 +2084,7 @@ void st19_em63_action_5(ST19_OBJ *wp)
     switch (wp->routine_2)
     {
         case 0:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800);
+            turn                  = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800);
             wp->vel_xy_44.half[1] = -0x21C;
             wp->vel_z_48.half[0]  = 0x5A;
             wp->anim_AC           = 5;
@@ -2191,7 +2191,7 @@ void st19_em63_action_7(ST19_OBJ *wp)
 {
     sint16 turn;
 
-    turn = Muku(&wp->position, &Player_work.position, wp->rotation.y, wp->u_64.h[0]);
+    turn           = Muku(&wp->position, &Player_work.position, wp->rotation.y, wp->u_64.h[0]);
     wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
     if (turn == 0)
     {

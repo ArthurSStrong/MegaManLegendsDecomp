@@ -137,10 +137,10 @@ extern STAGE_MOUTH_CUE st07_w5a4_09_16_mouth_cues_6[];
 extern STAGE_MOUTH_CUE st07_w5a4_0b_16_eyes_cues[];
 extern STAGE_MOUTH_CUE st07_w5a4_0b_16_mouth_cues[];
 extern STAGE_MOUTH_CUE st07_w5a4_0b_16_cues_6[];
-void st07_w5a4_09_16_lips_part0_show(STAGE_OBJ *wp);
-void st07_w5a4_09_16_lips_part1_show(STAGE_OBJ *wp);
-void st07_w5a4_0b_16_lips_part0_show(STAGE_OBJ *wp);
-void st07_w5a4_0b_16_lips_part1_show(STAGE_OBJ *wp);
+void st07_w5a4_09_16_lips_eyes_show(STAGE_OBJ *wp);
+void st07_w5a4_09_16_lips_mouth_show(STAGE_OBJ *wp);
+void st07_w5a4_0b_16_lips_eyes_show(STAGE_OBJ *wp);
+void st07_w5a4_0b_16_lips_mouth_show(STAGE_OBJ *wp);
 
 // Routines of this module (parameter types from their bodies and callers).
 void st07_event_24_script_step_6(STAGE_ROOM *wp);

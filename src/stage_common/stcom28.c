@@ -39,7 +39,8 @@ void stcom28_move_init(STCOM28_WORK *wp)
     stcom28_choose(wp);
 }
 
-// Each frame: takes hits, runs the state (state_tbl), then bobs, moves and registers the hit box.
+// Each frame: takes hits, runs the state (stcom28_state_tbl), then bobs, moves and registers the
+// hit box.
 void stcom28_move_main(STCOM28_WORK *wp)
 {
     STCOM_MATRIX *m;

@@ -193,7 +193,7 @@ void stcom12_wander(STCOM12_WORK *wp)
             }
             break;
         case 10:
-            step = Muku(&wp->position, &ctl->home_24, wp->rotation.y, wp->turn_64);
+            step           = Muku(&wp->position, &ctl->home_24, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
             if (step == 0)
             {

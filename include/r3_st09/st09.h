@@ -1043,9 +1043,9 @@ typedef struct
     ST09_ROUTE route_0[4];  // 00: st09_puncher_route_0
     ST09_ROUTE route_30[4]; // 30: st09_puncher_route_1
     uint8 reserved60[0x10]; // 60
-    sint16 area_70[4];      // 70: D_8011E238 (x, z, w, d)
+    sint16 area_70[4];      // 70: x, z, w, d
     uint8 reserved78[4];    // 78
-    sint16 area_7C[4];      // 7C: D_8011E244
+    sint16 area_7C[4];      // 7C: x, z, w, d
 } ST09_PATROL;
 
 #define ST09_PATROL_DATA (*(ST09_PATROL *)st09_puncher_route_0)

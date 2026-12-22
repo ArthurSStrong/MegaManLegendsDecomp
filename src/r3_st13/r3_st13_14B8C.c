@@ -52,7 +52,8 @@ void st13_eve18_main(STAGE_OBJ *wp)
 
 void st13_eve18_action_0(STAGE_OBJ *wp)
 {
-    if ((uint16)STAGE_PL.position.y > 0xFFD7 && !(STAGE_PL_BYTE(6) & 0x40) && Sound_fade_flags == 0 && Player_control_off(&Player_work))
+    if ((uint16)STAGE_PL.position.y > 0xFFD7 && !(STAGE_PL_BYTE(6) & 0x40) &&
+        Sound_fade_flags == 0 && Player_control_off(&Player_work))
     {
         Sound_call(0x32, 0, 0);
         Sce_flag_on(0x64B);

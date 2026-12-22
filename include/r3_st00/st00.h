@@ -851,7 +851,9 @@ typedef struct
 
 void st00_screen_tile_draw(uint8 r, uint8 g, uint8 b, uint16 abr);
 
-// ends when its emitter's routine does.
+// The smoke column and its puffs (variant_3 0 and 1): the emitter sheds a grey puff every few
+// frames (st00_smoke_column_emit); a puff grows and fades while it rises
+// (st00_smoke_column_puff_main), and ends when its emitter's routine does.
 typedef struct ST00_SPARK ST00_SPARK;
 
 struct ST00_SPARK
@@ -909,7 +911,7 @@ extern STAGE_MOUTH *st00_w5a4_05_01_eyes[];
 extern STAGE_MOUTH *st00_w5a4_05_01_eyes_S __asm__("st00_w5a4_05_01_eyes");
 #endif
 extern sint16 st00_w5a4_05_01_eyes_timer[];
-void st00_w5a4_05_01_lips_part0_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_01_lips_eyes_show(STAGE_OBJ *wp, sint32 index);
 
 extern STAGE_MOUTH *st00_w5a4_05_01_mouth_tbl[];
 extern STAGE_MOUTH *st00_w5a4_05_01_mouth[];
@@ -919,7 +921,7 @@ extern STAGE_MOUTH *st00_w5a4_05_01_mouth[];
 extern STAGE_MOUTH *st00_w5a4_05_01_mouth_S __asm__("st00_w5a4_05_01_mouth");
 #endif
 extern sint16 st00_w5a4_05_01_mouth_timer[];
-void st00_w5a4_05_01_lips_part1_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_01_lips_mouth_show(STAGE_OBJ *wp, sint32 index);
 
 // A one-field struct view of a lip-sync script pointer: its stores then stay ordered against the
 // step loads that follow (a scalar store and a struct read do not alias for GCC 2.7).
@@ -937,7 +939,7 @@ extern ST00_MOUTH_STEP st00_w5a4_05_02_eyes_V __asm__("st00_w5a4_05_02_eyes");
 #define st00_w5a4_05_02_eyes_S (st00_w5a4_05_02_eyes_V.step)
 #endif
 extern sint16 st00_w5a4_05_02_eyes_timer[];
-void st00_w5a4_05_02_lips_part0_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_02_lips_eyes_show(STAGE_OBJ *wp, sint32 index);
 
 extern STAGE_MOUTH *st00_w5a4_05_02_mouth_tbl[];
 extern STAGE_MOUTH *st00_w5a4_05_02_mouth[];
@@ -948,7 +950,7 @@ extern ST00_MOUTH_STEP st00_w5a4_05_02_mouth_V __asm__("st00_w5a4_05_02_mouth");
 #define st00_w5a4_05_02_mouth_S (st00_w5a4_05_02_mouth_V.step)
 #endif
 extern sint16 st00_w5a4_05_02_mouth_timer[];
-void st00_w5a4_05_02_lips_part1_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_02_lips_mouth_show(STAGE_OBJ *wp, sint32 index);
 
 extern STAGE_MOUTH *st00_w5a4_05_03_eyes_tbl[];
 extern STAGE_MOUTH *st00_w5a4_05_03_eyes[];
@@ -959,7 +961,7 @@ extern ST00_MOUTH_STEP st00_w5a4_05_03_eyes_V __asm__("st00_w5a4_05_03_eyes");
 #define st00_w5a4_05_03_eyes_S (st00_w5a4_05_03_eyes_V.step)
 #endif
 extern sint16 st00_w5a4_05_03_eyes_timer[];
-void st00_w5a4_05_03_lips_part0_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_03_lips_eyes_show(STAGE_OBJ *wp, sint32 index);
 
 extern STAGE_MOUTH *st00_w5a4_05_03_mouth_tbl[];
 extern STAGE_MOUTH *st00_w5a4_05_03_mouth[];
@@ -970,7 +972,7 @@ extern ST00_MOUTH_STEP st00_w5a4_05_03_mouth_V __asm__("st00_w5a4_05_03_mouth");
 #define st00_w5a4_05_03_mouth_S (st00_w5a4_05_03_mouth_V.step)
 #endif
 extern sint16 st00_w5a4_05_03_mouth_timer[];
-void st00_w5a4_05_03_lips_part1_show(STAGE_OBJ *wp, sint32 index);
+void st00_w5a4_05_03_lips_mouth_show(STAGE_OBJ *wp, sint32 index);
 
 // From r3_st09 (STCOM19_MATRIX).
 // A matrix whose identity setup writes its halfwords two at a time.

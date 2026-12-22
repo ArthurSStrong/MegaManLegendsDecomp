@@ -604,7 +604,9 @@ void st0b_wake_bow(ST0B_FLAMES *wp)
 }
 
 // Draws one bow wave, one billboard each side.
-// Retail keeps the raw angle in s0 and updates it in place after the first rcos ((angle + 0x400), then (- 0x800)), with (sint16)angle in s2; rsin * 30 in a temporary stops GCC sharing frame * 30 (the 8011602C problem). Here the side angle takes its own register (score 32).
+// Retail keeps the raw angle in s0 and updates it in place after the first rcos ((angle + 0x400),
+// then (- 0x800)), with (sint16)angle in s2; rsin * 30 in a temporary stops GCC sharing frame * 30
+// (the 8011602C problem). Here the side angle takes its own register (score 32).
 void st0b_wake_bow_draw(ST0B_FLAMES *wp, sint32 angle, sint32 frame)
 {
     STCOM_SVECTOR pos;

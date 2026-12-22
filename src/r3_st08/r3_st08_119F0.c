@@ -15,7 +15,7 @@ void st08_eve0f_init(ST08_EV *wp)
         return;
     }
     wp->step_14 = wp->step_16 = wp->step_17 = wp->step_18 = wp->step_15 = 0;
-    wp->timer_19                                                             = st08_eve0f_timer_0;
+    wp->timer_19 = st08_eve0f_timer_0;
     wp->timer_1A = st08_eve0f_timer_1[wp->step_15 * 2];
     wp->timer_1B = st08_eve0f_timer_2[wp->step_16 * 2];
     wp->timer_1C = st08_eve0f_timer_3[wp->step_17 * 2];
@@ -68,7 +68,7 @@ void st08_eve12_init(ST08_EV1C *wp)
         return;
     }
     wp->value_14 = wp->value_16 = wp->value_17 = wp->value_18 = wp->value_15 = 0;
-    wp->value_16                                                             = st08_eve12_timer_0;
+    wp->value_16 = st08_eve12_timer_0;
     wp->value_17 = st08_eve12_timer_1[wp->value_15 * 2];
     wp->value_18 = st08_eve12_timer_2[wp->value_16 * 2];
     wp->value_19 = st08_eve12_timer_3[wp->value_17 * 2];

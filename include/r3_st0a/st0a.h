@@ -161,7 +161,8 @@ typedef struct
     ST0A_CELL cell_14[6][8]; // 14
 } ST0A_GRID6;
 
-// A work slot (Open_EM_WORK) that carries a ST0A_GRID6 at +0x88 (st0a_smoke_open, st0a_smoke_open_variant).
+// A work slot (Open_EM_WORK) that carries a ST0A_GRID6 at +0x88 (st0a_smoke_open,
+// st0a_smoke_open_variant).
 typedef struct
 {
     uint8 flags_0;           // 00
@@ -938,7 +939,8 @@ void st0a_homing_shot_init(ST0A_10C_B *wp);
 void st0a_homing_shot_burst(ST0A_10C_B *wp);
 void st0a_homing_shot_trail_draw(ST0A_10C_B *wp);
 
-// st0a_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start, spiraling out.
+// st0a_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start,
+// spiraling out.
 typedef struct
 {
     sint16 start_0;  // 0: count_CC when it appears

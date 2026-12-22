@@ -51,7 +51,7 @@ void st06_em14_00_variant_0(ST06_ACTOR *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -97,7 +97,7 @@ void st06_em14_00_variant_0(ST06_ACTOR *wp)
             }
             break;
         case 8:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -129,7 +129,7 @@ void st06_em14_00_variant_0(ST06_ACTOR *wp)
             }
             break;
         case 12:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -147,7 +147,7 @@ void st06_em14_00_variant_0(ST06_ACTOR *wp)
             }
             break;
         case 15:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -215,7 +215,7 @@ void st06_em14_00_variant_1(ST06_ACTOR *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {
@@ -1049,7 +1049,7 @@ void st06_em14_0b_variant_1(ST06_ACTOR *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0 && Camera_moving() == 0)
             {

@@ -1531,7 +1531,7 @@ void st1d_w5a4_14_turn_step(ST1D_VIEW *wp)
     wp->rotation.y = ((uint16)wp->rotation.y + wp->spin_426) & 0xFFF;
     wp->position.x =
         wp->center_x_420 + ((sint32)(wp->radius_42A * rsin((sint32)wp->orbit_rot_428)) >> 0xC);
-    temp_lo        = wp->radius_42A * rcos((sint32)wp->orbit_rot_428);
+    temp_lo              = wp->radius_42A * rcos((sint32)wp->orbit_rot_428);
     wp->position_fixed.x = wp->position.x << 0x10;
     wp->position.z       = wp->center_z_424 + (temp_lo >> 0xC);
     wp->position_fixed.y = wp->position.y << 0x10;

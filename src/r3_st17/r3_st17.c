@@ -429,7 +429,6 @@ void st17_em0a_07_move(STAGE_OBJ *wp)
     EM_World_Pos_Calc_YXZ(wp);
 }
 
-// with the move of wp.
 void st17_em0a_07_pose_0(STAGE_OBJ *wp)
 {
     sint32 mode;
@@ -5860,7 +5859,7 @@ void st17_w5a4_0f_01_run(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, ST17_RIG *rig)
     }
 }
 
-// form gives index first.
+// The ST17_JOINT(wp)[i + 1] form gives retail's operand order (index first).
 void st17_w5a4_0f_01_smoke_pos_set(STAGE_OBJ *wp, ST17_RIG *rig)
 {
     sint8 i;

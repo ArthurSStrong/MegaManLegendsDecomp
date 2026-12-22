@@ -222,7 +222,7 @@ extern uint8 *Half_ptr;
 extern uint8 Save_sce_flag[];
 void Sce_flag_580_init(void);
 void Sce_flag_4C0_on(void);
-// Hand-written block copy entry inside func_80017618 (not yet in the registry).
+// Hand-written block copy (asm_fastmem).
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void Draw_dist_far(void);
 void Draw_dist_mid(void);
@@ -235,7 +235,7 @@ void Draw_dist_near(void);
 typedef void (*SCENE_CAM_FUNC)(sint32 *pos, sint32 *target);
 
 // Game_work through its fixed address (same view type). The stage-load helpers read
-// stage_no/area_no and value_6A this way, so GCC keeps each access on its own lui and does
+// stage_no/area_no and room_file this way, so GCC keeps each access on its own lui and does
 // not fold them into the &Game_work register the rest of the function uses.
 #define SCENE_GAME_FIXED (*(SCENE_GAME_VIEW *)0x800C1B10)
 
