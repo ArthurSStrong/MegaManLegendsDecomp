@@ -80,7 +80,6 @@ extern CODE178_HALF Screen_grid_y[];
 extern sint16 Fade_busy_tbl[];
 extern uint16 Fade_step_tbl[];
 extern sint8 Fade_timer;
-extern uint16 Fade_step;
 extern DR_MODE Fade_shade_mode[2];
 extern CODE178_TILE Fade_dark_tile[2];
 extern POLY_G4 Fade_shade_prim[2][32];

@@ -576,7 +576,6 @@ extern STAGE_SLOT_FUNC st05_w50_kind_tbl[];
 
 // Used by functions still in assembly (types from their accesses).
 extern uint8 Message_event_mes;
-extern sint32 Room_work_1;
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 extern sint16 Sin_tbl[];
 extern STAGE_50 Work_50_tbl[];
