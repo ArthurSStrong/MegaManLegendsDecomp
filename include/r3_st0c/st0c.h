@@ -456,11 +456,6 @@ extern STAGE_ROOM2_FUNC st0c_event_script[];
 extern uint8 st0c_shl02_box[];
 extern ST0C_WHEEL_FUNC st0c_w50_15_variant_tbl[];
 extern ST0C_VIEW *st0c_event_1e_owner;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st0c_event_1e_run(STAGE_ROOM *wp);
 void Sce_slot_list_clear(void);

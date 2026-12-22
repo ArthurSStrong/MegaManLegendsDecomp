@@ -614,9 +614,6 @@ extern STAGE_OBJ_FUNC st03_em24_01_tbl[];
 extern STAGE_OBJ_FUNC st03_em25_01_tbl[];
 extern STAGE_OBJ_FUNC st03_em26_01_tbl[];
 extern STAGE_OBJ_FUNC st03_smoke_column_puff_tbl[];
-extern uint8 D_80100108[];
-extern uint8 D_80100244[];
-extern uint8 D_80100294[];
 extern void *st03_room_layer_tbl[];
 extern void *st03_room_spawn_tbl[];
 extern void *st03_room_exit_tbl[];
@@ -711,11 +708,6 @@ extern ST03_ACTOR *st03_event_actors[5]; // the cutscenes' actors
 // The actor a bomber lifts and tosses (st03_bomber_pop_pass).
 extern ST03_ACTOR *st03_bomber_held;
 extern ST03_ACTOR *Mixer_ptr[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void Sce_no_advance(void);
 void Message_event_clear(void);

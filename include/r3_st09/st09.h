@@ -613,14 +613,6 @@ extern uint16 st09_puncher_route_0_area_3_w;
 extern uint16 st09_puncher_route_0_area_3_d;
 extern ST09_ROUTE st09_puncher_route_1[];
 extern ST09_AREA st09_puncher_room_area;
-extern uint8 D_8011E238[];
-extern sint16 D_8011E23A;
-extern sint16 D_8011E23C;
-extern sint16 D_8011E23E;
-extern uint8 D_8011E244[];
-extern sint16 D_8011E246;
-extern sint16 D_8011E248;
-extern sint16 D_8011E24A;
 // The three dust puffs' offsets (st09_puncher_charge).
 extern sint16 st09_puncher_charge_dust_offset_tbl[];
 // The three dust puffs' offsets (st09_puncher_route_charge).
@@ -659,12 +651,6 @@ extern STCOM_FIXED_VECTOR st09_puncher_arm_pl_fixed;
 extern STCOM_FIXED_VECTOR st09_shl0b_scale[];
 extern sint32 st09_shl0b_scale_y;
 extern sint32 st09_shl0b_scale_z;
-extern uint16 D_8015C004[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st09_room0_script_1(void);
 void st09_event_17_run(STAGE_ROOM *wp);

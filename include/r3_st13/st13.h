@@ -596,19 +596,10 @@ extern sint32 st13_eve18_gauge_color_2;
 extern sint32 st13_eve1c_flag_tbl[];
 // Where st13_bomb_thrower_return walks to: the middle of the home area.
 extern STCOM_SVECTOR st13_bomb_thrower_goal;
-extern sint16 D_80118D2E;
 extern ST13_XZ st13_bomb_thrower_home;    // the home area's corner
 extern ST13_XZ st13_bomb_thrower_home_wh; // and its size
-extern sint16 D_80118D30;
-// Three work slots ([1] and [2] are also D_80118D54, D_80118D58).
+// Three work slots.
 extern STAGE_OBJ *st13_eve18_obj[];
-extern sint32 D_80118D54;
-extern sint32 D_80118D58;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 // ROCK_NEO's records per kind (a byte at +0xA is ORed into the hit flags).
 
 void st13_room_script(void);

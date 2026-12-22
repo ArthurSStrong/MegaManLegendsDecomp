@@ -889,18 +889,10 @@ extern void *st0a_face_mouth_tbl_1[];
 extern STCOM_SVECTOR st0a_w5a4_0b_smoke_offset_tbl[];
 extern uint32 st0a_homing_shot_atari_tbl[];  // hit kinds, by byte_D
 extern uint32 st0a_homing_shot_damage_tbl[]; // Map_obj_hit_damage's amounts, by byte_D
-extern sint16 D_80116422[];
-extern uint16 D_80116424[];
-extern sint16 D_80116426[];
 extern sint16 st0a_drone_box[]; // the pieces' hit box
 extern ST0A_PIECE_FUNC st0a_drone_tbl[];
 extern uint8 st0a_shl02_box[];
 extern uint8 st0a_event_15_fade_timer;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st0a_homing_shot_move(STAGE_OBJ *wp);
 STCOM_SVECTOR st0a_homing_shot_aim(ST0A_10C *wp);

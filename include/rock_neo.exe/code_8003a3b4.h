@@ -45,10 +45,6 @@ extern void OuterProduct0(LIGHT_VEC *v0, LIGHT_VEC *v1, LIGHT_VEC *v2);
 extern void VectorNormal(LIGHT_VEC *v0, LIGHT_VEC *v1);
 extern void NormalColorCol(LIGHT_SVEC *v0, LIGHT_CVEC *v1, LIGHT_CVEC *v2);
 
-extern uint8 D_8015C006[];
-extern uint8 D_8015C008[];
-extern uint8 D_8013A004[];
-
 void light_default_set(void);
 void light_model_set(void);
 void Light_stage_init(void);

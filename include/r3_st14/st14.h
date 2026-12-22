@@ -483,11 +483,6 @@ extern ST14_PROP_FUNC st14_shl23_tbl[];
 extern sint16 st14_shl28_box[];
 extern ST14_TEST_FUNC st14_eve17_box_test_tbl[];
 extern uint8 st14_eve17_msg_tbl[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 // Sound_call2 as st14_w48_17_open's file saw it: without a prototype, so the call returns int and
 // sets v0 (which changes how GCC schedules the other value-returning call there).

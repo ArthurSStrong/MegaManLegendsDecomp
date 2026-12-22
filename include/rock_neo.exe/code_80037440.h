@@ -19,8 +19,6 @@ typedef struct
 #define CODE374_GROUP_MASK  0x000F0000
 
 extern CODE374_VALUES *Weapon_param_tbl[];
-extern CODE374_STATUS D_8015C006[];
-extern uint8 D_8015C008[];
 
 // Map object record (12 bytes): position, then the status word at +6.
 typedef struct
@@ -32,7 +30,6 @@ typedef struct
     sint32 *data;
 } CODE374_ENTRY;
 
-extern CODE374_ENTRY D_8015C000[];
 #define CODE374_ENTRY_PTR ((CODE374_ENTRY *)0x8015C000)
 
 // Small data ($gp-addressed in retail).

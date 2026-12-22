@@ -721,7 +721,6 @@ extern sint32 Player_work_used;
 extern sint32 Billboard_count;
 extern uint32 *Billboard_queue[];
 extern uint8 Work_5A4_0_routine; // Work_5A4_tbl[0].routine_0
-extern uint8 D_801000CC[];
 extern sint32 st00_room_automap_tbl[];      // by room (Automap_room_set)
 extern void *st00_room_layer_tbl[];       // model table by room (Map_layer_set)
 extern void *st00_room_spawn_tbl[];       // spawn list by room
@@ -744,13 +743,6 @@ extern uint8 st00_pouncer_box[];
 extern uint8 st00_pouncer_move_rate_tbl[];
 extern uint8 st00_em1f_box[];
 extern uint8 st00_puncher_box[];
-extern sint16 D_8011C0B6;
-extern sint16 D_8011C0B8;
-extern sint16 D_8011C0BA;
-extern sint16 D_8011C0C0;
-extern sint16 D_8011C0C2;
-extern sint16 D_8011C0C4;
-extern sint16 D_8011C0C6;
 extern uint16 st00_puncher_route_0_area_0;
 extern uint16 st00_puncher_route_0_area_0_z;
 extern uint16 st00_puncher_route_0_area_0_w;
@@ -759,18 +751,6 @@ extern uint16 st00_puncher_route_0_area_3;
 extern uint16 st00_puncher_route_0_area_3_z;
 extern uint16 st00_puncher_route_0_area_3_w;
 extern uint16 st00_puncher_route_0_area_3_d;
-extern sint16 D_8011C12C;
-extern sint16 D_8011C12E;
-extern sint16 D_8011C130;
-extern sint16 D_8011C132;
-extern uint8 D_8011C138[];
-extern sint16 D_8011C13A;
-extern sint16 D_8011C13C;
-extern sint16 D_8011C13E;
-extern uint8 D_8011C144[];
-extern sint16 D_8011C146;
-extern sint16 D_8011C148;
-extern sint16 D_8011C14A;
 extern uint16 D_8011C15C[];
 // The three dust puffs' offsets (st00_puncher_slam).
 extern sint16 st00_puncher_slam_dust_offset_tbl[];
@@ -815,9 +795,6 @@ extern uint8 st00_w48_04_frame_tbl[];
 extern uint8 st00_w48_04_frame_tbl_dy[];
 extern uint8 st00_w48_04_frame_tbl_time[];
 extern uint8 st00_w48_04_frame_tbl_dw[];
-extern uint8 D_8011CE11[];
-extern uint8 D_8011CE21[];
-extern uint16 D_8011CE22[];
 extern sint32 st00_jet_flame_puff_color_tbl[];
 extern uint32 st00_eve01_set_key_tbl[];
 extern STCOM02_STEP *st00_eve03_script_tbl[]; // palette fade scripts, by index_3 (st00_eve03_init)
@@ -825,8 +802,6 @@ extern STCOM02_STEP *st00_eve03_script_tbl[]; // palette fade scripts, by index_
 extern uint8 st00_event_01_shake;
 extern STAGE_FX *st00_em0a_02_jet_flame_0;
 extern STAGE_FX *st00_em0a_02_jet_flame_1;
-extern sint16 D_8012245A;
-extern sint16 D_8012245C;
 extern STAGE_LIP_CUES st00_w5a4_05_01_lip_cues;
 extern STAGE_LIP_CUES st00_w5a4_05_02_lip_cues;
 extern STAGE_LIP_CUES st00_w5a4_05_03_lip_cues;
@@ -835,11 +810,6 @@ extern STCOM_SVECTOR st00_puncher_arm_pl_pos;
 extern STCOM_FIXED_VECTOR st00_puncher_arm_pl_fixed;
 
 extern uint32 st00_eve01_clut_save[6][8];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern sint32 D_80164008[];
 
 void st00_w50_03_variant_5_1_0(ST00_FX *wp);
 

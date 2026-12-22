@@ -530,7 +530,6 @@ extern STAGE_PART_FUNC st0b_smoke_variant_tbl[];
 // Used by functions still in assembly (types from their accesses).
 extern sint32 Room_work_1;
 extern sint16 Sin_tbl[];
-extern uint8 D_801000B8[];
 extern sint32 st0b_room_shade_idx[];
 extern uint8 st0b_room2_script_6_list[];
 extern STAGE_SCRIPT_ENTRY st0b_event_21_slots_0[];
@@ -558,8 +557,6 @@ extern uint8 st0b_w5a4_0c_01_volley_phase_tbl[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_path_tbl[][4]; // four points per room, from room 2
 extern uint8 st0b_w5a4_0c_01_box[];
 extern STCOM_SVECTOR st0b_w5a4_0c_01_child_ofs;
-extern sint16 D_8011AB56;
-extern sint16 D_8011AB58;
 extern uint16 st0b_w5a4_0c_01_sink_time_tbl[][4];
 extern uint8 st0b_w5a4_0c_01_sink_parts_tbl[][8];
 extern uint8 st0b_w5a4_0c_01_gun_step_tbl[];
@@ -577,9 +574,6 @@ extern uint8 st0b_plane_box[];
 extern sint16 st0b_plane_wobble_tbl[];
 extern sint32 st0b_homing_shot_atari_tbl[];
 extern sint32 st0b_homing_shot_damage_tbl[];
-extern sint16 D_8011B66A[];
-extern uint16 D_8011B66C[];
-extern sint16 D_8011B66E[];
 extern uint8 st0b_shl10_scale[];
 extern uint8 st0b_ferry_path1[];
 extern uint8 st0b_ferry_path0[];
@@ -608,11 +602,6 @@ extern sint16 st0b_event_26_dist;
 extern STCOM_FIXED_VECTOR st0b_em31_origin;
 extern STAGE_OBJ *st0b_shl12_obj; // the slot st0b_shl12_open spawns
 extern STAGE_OBJ *st0b_w5a4_0c_obj;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern sint32 D_80164008[];
 
 void Sce_slot_list_clear(void);
 void st0b_room_reset(void);

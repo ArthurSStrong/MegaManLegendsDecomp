@@ -583,7 +583,6 @@ extern STAGE_50 Work_50_tbl[];
 extern uint32 Work_50_used;
 extern uint16 Pl_demo_pad[];
 extern sint16 Pl_demo_pressed;
-extern uint8 D_80100384[];
 extern sint32 st05_room_shade_idx[];
 extern sint8 st05_event_05_eyes_1;
 extern sint8 st05_event_05_mouth_1;
@@ -650,9 +649,6 @@ extern uint8 st05_em26_03_box[];
 extern uint8 st05_em28_01_box[];
 // points st05_em28_01_action_2 and st05_em28_01_action_3 turn to
 extern STCOM_SVECTOR st05_em28_01_target_tbl[];
-extern sint16 D_80131864;
-extern sint32 D_80131898;
-extern sint32 D_801318A0;
 extern uint16 st05_em2a_bounce_speed_tbl[];
 extern uint8 st05_em2a_box[];
 extern uint8 st05_em2a_box2[];
@@ -661,15 +657,7 @@ extern sint16 st05_plane_box[];                  // the plane's box (its box_78;
 extern sint16 st05_plane_bank_roll_tbl[];    // 36 roll angles
 extern uint8 st05_boss_box[];
 extern sint8 st05_boss_zone_tbl[][4]; // the boss's areas: x0, z0, x1, z1 in units of 0x200
-extern sint8 D_801319D5[];
-extern sint8 D_801319D6[];
-extern sint8 D_801319D7[];
 extern STCOM_SVECTOR st05_boss_spot_tbl[]; // the boss's four spots (ST05_BOSS_CTL target_C0)
-extern uint8 D_80131A17[];
-extern sint16 D_80131A18[];
-extern uint16 D_80131A1A[];
-extern uint8 D_80131A1B[];
-extern sint16 D_80131A20;
 extern uint8 st05_boss_attack_tbl[][4]; // the boss's next attack: by distance, then at random
 extern uint8 st05_boss_die_joint_tbl[]; // the joints that blow up as it dies
 // The holder's animation steps (st05_w5a4_09_05_init): anim, frames, anim, frames, ... from
@@ -692,10 +680,6 @@ extern sint16 *st05_w5a4_09_06_mouth_script_tbl;
 #else
 extern sint16 *st05_w5a4_09_06_mouth_script_tbl_T[] __asm__("st05_w5a4_09_06_mouth_script_tbl");
 #endif
-extern sint16 *D_80131B88;
-extern sint16 *D_80131B8C;
-extern sint16 *D_80131B90;
-extern sint16 *D_80131B94;
 extern uint8 st05_w5a4_09_07_anim_tbl[];
 extern uint8 st05_w48_0b_open_20268_dx_tbl[];
 extern uint8 st05_w48_0b_open_20268_dz_tbl[];
@@ -704,7 +688,6 @@ extern uint8 st05_w48_0b_open_20348_dy_tbl[];
 extern uint8 st05_w48_0b_open_20348_dz_tbl[];
 extern uint8 st05_pickup_box[];
 extern uint8 st05_shl22_point_tbl[][2]; // points (x, z) in 256-unit steps
-extern uint8 D_801322CD[];
 extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
 // Where each variant of st05_shl22_init's prop starts.
 extern STCOM_SVECTOR st05_shl22_start_pos_tbl[];
@@ -743,28 +726,14 @@ extern uint8 st05_event_06_dark_on;
 extern uint8 st05_event_06_dark_r_0;
 extern uint8 st05_event_06_dark_g_0;
 extern uint8 st05_event_06_dark_b_0;
-extern uint8 D_80137DC7;
-extern sint16 D_80137DC8;
-extern sint16 D_80137DCA;
-extern sint16 D_80137DCC;
-extern sint16 D_80137DCE;
 extern uint8 st05_event_06_dark_r_1;
 extern uint8 st05_event_06_dark_g_1;
 extern uint8 st05_event_06_dark_b_1;
-extern uint8 D_80137DD7;
-extern sint16 D_80137DD8;
-extern sint16 D_80137DDA;
-extern sint16 D_80137DDC;
-extern sint16 D_80137DDE;
 extern uint8 st05_event_06_shake_on;
 // Fields of st05_pl_face (STAGE_FACE16) that st05_pl_face_update reaches as their own symbols.
 extern sint16 st05_pl_face_prev_2;
 extern sint16 st05_pl_face_index_4;
-extern sint16 D_80137E06;
-extern sint16 D_80137E08;
-extern sint16 D_80137E0A;
 extern sint16 *st05_pl_face_eyes_C;
-extern sint32 D_80137E10;
 extern uint8 D_80137E78;
 extern STCOM_MATRIX st05_em1a_base_mat;
 extern STCOM_MATRIX st05_em1a_base_inv_mat;
@@ -775,8 +744,6 @@ extern STCOM_SVECTOR
     st05_em1a_target[]; // one vector; an array keeps its address in a register (st05_em1a_action_1)
 extern STCOM_FIXED_VECTOR st05_em1a_origin;
 extern STCOM_FIXED_VECTOR st05_em24_02_origin;
-extern sint32 D_80137F6C;
-extern sint32 D_80137F70;
 extern sint32 st05_w5a4_09_06_eyes_script;
 extern sint32 st05_w5a4_09_06_eyes_script_prev;
 extern sint16 *st05_w5a4_09_06_mouth_script;
@@ -792,22 +759,11 @@ extern sint16 st05_w50_0f_angle;
 extern uint8 st05_w50_32_rank;
 extern sint32 st05_em1a_turn;
 extern uint8 D_80138034;
-extern sint32 D_8013803C;
-extern sint32 D_80138040;
-extern sint32 D_80138044;
-extern sint32 D_80138048;
-extern sint32 D_8013804C;
 extern sint16 st05_w5a4_09_05_face;
 extern uint8 D_80138084;
 extern STAGE_OBJ *st05_event_05_actors[2]; // [1] is st05_em2a_obj (st05_em2a_init)
 extern sint32 st05_em2a_push_x;
-extern sint32 D_801380A8;
 extern sint32 st05_em2a_push_z;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern sint32 D_80164008[];
 
 void st05_em1a_close(ST05_OBJ *wp);
 

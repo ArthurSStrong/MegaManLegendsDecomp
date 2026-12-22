@@ -725,12 +725,6 @@ extern ST0E_UV8 st0e_w50_08_uv_tbl[][16];
 extern ST0E_UV8 st0e_w50_08_uv_tbl_1[][16];
 extern ST0E_UV8 st0e_w50_08_uv_tbl_4[16];
 extern uint16 st0e_w50_08_heights[][25];
-extern void *D_8015C008[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st0e_room1_script_3(void);
 void st0e_room2_script_3(void);

@@ -579,10 +579,8 @@ extern STAGE_SLOT_FUNC st06_w50_kind_tbl[];
 // Used by functions still in assembly (types from their accesses).
 extern sint32 Moji_amount_input;
 extern uint8 Room_work_1;
-extern uint8 D_800989FD;
 extern sint16 Sin_tbl[];
 extern sint16 Pl_demo_pad[];
-extern uint8 D_80100474[];
 extern sint32 st06_room_shade_idx[];
 // Map cells the room-0 scripts test with Scr_cell_attr (0x4B) to pick which objects to end.
 extern uint8 st06_room0_cell_pos_0[];
@@ -760,18 +758,10 @@ extern STCOM_SVECTOR st06_smoke_plume_src_tbl[];
 extern uint16 st06_smoke_plume_alt_y_tbl[];
 extern uint8 st06_event_1b_cam_moved;
 extern sint16 st06_em05_05_talk_angle;
-extern sint32 D_8012BA24;
-extern sint32 D_8012BA28;
 extern sint16 st06_em14_01_talk_angle;
 extern sint16 st06_em14_02_talk_angle;
-extern sint32 D_8012BA44;
-extern sint32 D_8012BA48;
 extern STCOM_FIXED_VECTOR st06_em24_03_origin;
-extern sint32 D_8012BA64;
-extern sint32 D_8012BA68;
 extern sint16 st06_em25_04_talk_angle;
-extern sint32 D_8012BA7C;
-extern sint32 D_8012BA80;
 extern sint16 st06_em26_04_talk_angle;
 extern sint16 st06_w5a4_0b_circle_angle;
 extern uint16 st06_crab_alive;
@@ -784,11 +774,6 @@ extern STCOM_SVECTOR st06_smoke_plume_puffs[][16];
 // st06_objs[3] and [4] at their own labels.
 extern STAGE_OBJ *st06_objs_3;
 extern STAGE_OBJ *st06_objs_4;
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern sint32 D_80164008[];
 
 void st06_em2e_segment_close(ST06_BEAM *wp, sint32 arg1);
 

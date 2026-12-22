@@ -448,8 +448,6 @@ extern STAGE_SLOT_FUNC st1d_w5a4_14_action_tbl[];
 extern STAGE_SLOT_FUNC st1d_w5a4_14_spawn_tbl[];
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 extern STAGE_SLOT_FUNC st1d_w5a4_14_path_tbl[];
-extern uint16 D_80114AB4[];
-extern uint16 D_80114AB6[];
 extern ST1D_SPARK_POINT st1d_w5a4_14_spark_joint_tbl[];
 extern STAGE_SLOT_FUNC st1d_gunner_action_tbl[];
 extern uint8 st1d_gunner_box[];
@@ -466,7 +464,6 @@ extern STAGE_SLOT_FUNC st1d_shooter_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_action_tbl[];
 extern STAGE_SLOT_FUNC st1d_shooter_pick_attack_tbl[];
 extern ST1D_STUN_SPARK st1d_shooter_die_tbl[];
-extern uint8 D_80114DF1[];
 extern uint16 st1d_shooter_fire_angle_tbl[];
 extern uint8 st1d_shooter_box[];
 extern STAGE_SLOT_FUNC st1d_em59_tbl[];
@@ -486,14 +483,6 @@ extern STCOM_SVECTOR st1d_gunner_base_save_pos[1];
 extern STCOM_FIXED_VECTOR st1d_gunner_base_save_fixed[1];
 // The attribute of the cell st1d_w50_35_panels_open spawns panels on.
 extern uint32 st1d_w50_35_cell_attr;
-extern uint16 D_8015C000[];
-extern uint16 D_8015C002[];
-extern uint16 D_8015C004[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 extern ST1D_POS_REC st1d_w5a4_14_node_tbl[];
 
 void st1d_slot_tbl_set(void);

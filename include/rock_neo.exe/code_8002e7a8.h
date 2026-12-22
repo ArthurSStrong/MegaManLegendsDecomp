@@ -430,7 +430,6 @@ typedef struct
 } C8002E7A8_FOG;
 extern C8002E7A8_FOG Fog_color;
 extern uint16 Fog_room_near;
-extern uint8 D_800BC818, D_800BC819, D_800BC81A;
 
 // Saved fog state: unknown alignment makes retail copy it with a runtime check.
 typedef struct

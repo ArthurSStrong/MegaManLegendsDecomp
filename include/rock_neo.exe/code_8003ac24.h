@@ -21,7 +21,6 @@ typedef struct
     uint16 h;
     uint16 reserved02[5];
 } C8003AC24_PREV;
-extern C8003AC24_PREV D_8015C006[];
 #define C8003AC24_PREV_SLOTS ((C8003AC24_PREV *)0x8015C006)
 // The same table as whole 12-byte records from 0x8015C000 (D_8015C006 is the first record's
 // halfword, D_8015C008 its word). With nonzero field offsets the literal-address loads expand

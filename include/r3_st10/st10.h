@@ -407,11 +407,6 @@ extern uint8 st10_event_1d_camera[];
 extern STAGE_SLOT_FUNC st10_talker_action_tbl[];
 extern uint8 st10_talker_box[];
 extern uint8 st10_shl02_box[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st10_room_script(void);
 void Sce_slot_open_list(uint8 *);

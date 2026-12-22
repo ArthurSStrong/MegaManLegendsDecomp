@@ -625,7 +625,6 @@ extern uint8 st0d_event_20_slots_3[];
 extern ST0D_ENTRY Room_entry;
 extern uint8 st0d_room0_script_4_list[];
 extern uint8 st0d_sign_box[];
-extern uint8 D_80100004[];
 extern const STCOM_FIXED_VECTOR st0d_unit_scale; // a model scale
 extern const STCOM_FIXED_VECTOR st0d_orbit_unit_scale; // st0d_orbit_move's scale
 extern void *st0d_room_layer_tbl[];
@@ -672,11 +671,6 @@ extern sint32 st0d_villager_flag_tbl[];
 extern uint32 st0d_wake_dist_tbl[]; // flame distances and heights by timer_D (st0d_wake_stern)
 extern uint32 st0d_wake_size_tbl[];
 extern uint32 st0d_wake_height_tbl[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void Sce_slot_list_clear(void);
 void Sce_exit_lock_list(void *a, void *b);

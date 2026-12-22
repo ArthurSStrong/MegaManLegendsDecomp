@@ -693,13 +693,6 @@ extern sint32 Room_work_1;
 extern sint16 Cos_tbl[];
 extern sint16 Sin_tbl[];
 extern sint16 Pl_demo_pad[];
-extern uint8 D_80100004[];
-extern uint8 D_8010069C[];
-extern uint8 D_801006E4[];
-extern uint8 D_801006E8[];
-extern uint8 D_801006EC[];
-extern uint8 D_801006F0[];
-extern uint8 D_801006F4[];
 extern uint8 st1a_room2_script_0_list[];
 extern STAGE_SCRIPT_ENTRY st1a_event_43_slots_0[];
 extern STAGE_SCRIPT_ENTRY st1a_event_43_slots_1[];
@@ -746,7 +739,6 @@ typedef struct
 } ST1A_STUN_SPARK;
 
 extern ST1A_STUN_SPARK st1a_shooter_die_tbl[];
-extern uint8 D_80131F45[];
 extern uint16 st1a_shooter_fire_angle_tbl[];
 extern uint8 st1a_shooter_box[];
 // st1a_em58_fx_open's spawn offsets, by wp->u_C.b.byte_C
@@ -782,7 +774,6 @@ extern STCOM_FIXED_VECTOR st1a_shl35_scale;
 extern uint16 st1a_w50_26_rot_z_tbl[];
 extern STCOM_SVECTOR st1a_door_cell_tbl[]; // the doors' two cells each: [n] and [n + 5]
 extern STCOM_SVECTOR st1a_w50_37_gate_cells[];         // the gate's two cells
-extern uint8 D_80138CDD[];
 extern uint8 st1a_spark_box[];
 // The sprite offsets from the owner, by timer_D: x, y, z halfwords, each label one field.
 extern uint16 st1a_w48_1c_variant_0_ofs_tbl[];
@@ -805,17 +796,7 @@ extern STAGE_OBJ50_FUNC st1a_blast_action_tbl[];
 extern STAGE_OBJ50_FUNC st1a_w50_3b_tbl[];
 extern sint16 st1a_event_43_cell;
 extern uint16 st1a_event_43_cell_y;
-extern sint32 D_8013973C;
-extern sint32 D_80139740;
-extern sint32 D_80139744;
-extern sint32 D_80139748;
 extern uint8 st1a_blast_hits[];
-extern uint16 D_8015C002[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern sint32 D_80164008[];
 
 void st1a_room_reset(void);
 

@@ -432,11 +432,6 @@ extern STAGE_MOUTH_CUE st1b_w5a4_06_00_mouth_cues_48[];
 extern STAGE_MOUTH_CUE st1b_w5a4_06_00_eyes_cues[];
 extern STAGE_MOUTH_CUE st1b_w5a4_06_00_mouth_cues[];
 extern sint32 st1b_eve1c_flag_tbl[];
-extern uint8 D_80164004[];
-extern uint8 D_80164005[];
-extern uint8 D_80164006[];
-extern uint8 D_80164007[];
-extern void *D_80164008[];
 
 void st1b_event_56_run(STAGE_ROOM *wp);
 void st1b_slot_tbl_set(void);
