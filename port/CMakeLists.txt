@@ -77,10 +77,11 @@ function(port_game_source src out_var)
     add_custom_command(
         OUTPUT ${out}
         COMMAND ${CMAKE_C_COMPILER} ${GAME_CPPFLAGS} ${M32} -std=gnu89 -E ${src} -o ${i}
+                -MD -MF ${GEN}/${name}.d -MT ${out}
         COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/tools/asm_rewrite.py ${i} ${out}
         DEPENDS ${src} ${CMAKE_CURRENT_SOURCE_DIR}/tools/asm_rewrite.py
                 ${CMAKE_CURRENT_SOURCE_DIR}/include/port_prelude.h
-        IMPLICIT_DEPENDS C ${src}
+        DEPFILE ${GEN}/${name}.d # the headers it includes (IMPLICIT_DEPENDS is Makefile-only)
         COMMENT "Preparing ${name}.c for the native build"
         VERBATIM)
     # Already preprocessed: compile as is.

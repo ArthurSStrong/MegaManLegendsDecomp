@@ -26,10 +26,11 @@ set(SHIM_C ${SHIM_GEN}/main.port.c)
 add_custom_command(
     OUTPUT ${SHIM_C}
     COMMAND ${CMAKE_C_COMPILER} ${SHIM_CPPFLAGS} ${M32} -std=gnu89 -E ${SHIM_SRC} -o ${SHIM_I}
+            -MD -MF ${SHIM_GEN}/main.d -MT ${SHIM_C}
     COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/tools/asm_rewrite.py ${SHIM_I} ${SHIM_C}
     DEPENDS ${SHIM_SRC} ${CMAKE_CURRENT_SOURCE_DIR}/tools/asm_rewrite.py
             ${CMAKE_CURRENT_SOURCE_DIR}/include/port_prelude.h
-    IMPLICIT_DEPENDS C ${SHIM_SRC}
+    DEPFILE ${SHIM_GEN}/main.d
     COMMENT "Preparing the boot shim's main.c for the native build"
     VERBATIM)
 set_source_files_properties(${SHIM_C} PROPERTIES COMPILE_OPTIONS "-fpreprocessed")
