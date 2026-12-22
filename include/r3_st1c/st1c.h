@@ -31,7 +31,7 @@ typedef struct
     uint8 reserved68[8];                    // 68
     uint32 value_70;                        // 70
     uint32 value_74;                        // 74
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0xDC];                 // 7C
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x260];               // 160

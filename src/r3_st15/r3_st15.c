@@ -18,22 +18,22 @@ void st15_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    Map_layer_set(st15_room_layer_tbl[Game_work.value_51]);
-    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.value_51].z0;
+    Map_layer_set(st15_room_layer_tbl[Game_work.area_no]);
+    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
     STAGE_MAP_WORK_PTR->x1    = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                     = STAGE_MAP_TBL[Game_work.value_51].cells;
+    cells                     = STAGE_MAP_TBL[Game_work.area_no].cells;
     STAGE_PL_BYTE(0x44E)      = 0;
-    spawn                     = st15_room_spawn_tbl[Game_work.value_51];
+    spawn                     = st15_room_spawn_tbl[Game_work.area_no];
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
-    STAGE_MAP_WORK_PTR->exits = st15_room_exit_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st15_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st15_room_shade_tbl[st15_room_shade_idx[Game_work.value_51]],
-                 st15_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st15_room_shade_tbl[st15_room_shade_idx[Game_work.area_no]],
+                 st15_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st15_room_reset();
 }
@@ -47,7 +47,7 @@ void st15_room_reset(void)
 // Runs the current room's script.
 void st15_room_script(void)
 {
-    st15_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st15_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 void st15_room0_script_11(STAGE_ROOM_WORK *wp)
@@ -330,7 +330,7 @@ void st15_event_script_step_10(STAGE_ROOM_WORK *wp)
                 Fade_start(2);
                 wp->timer_C = 0;
                 wp->routine_5++;
-                func_80067B7C();
+                Clear_time_label_set();
                 MojiTaskExec(0, Moji_mes_clear_time, -1);
             }
             break;
@@ -372,9 +372,9 @@ void st15_event_init(STAGE_ROOM_WORK *wp)
 
 void st15_event_step_call(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -487,16 +487,16 @@ void st15_w5a4_09_lips_cue(STAGE_WORK *wp)
 
     scene = &Scene_work;
     if (st15_w5a4_09_lip_cues.cue_0->u.end != 0xFF &&
-        st15_w5a4_09_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st15_w5a4_09_lip_cues.cue_0->line == scene->value_1C)
+        st15_w5a4_09_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st15_w5a4_09_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st15_w5a4_09_eyes[0] = st15_w5a4_09_eyes_tbl[st15_w5a4_09_lip_cues.cue_0->index];
         st15_w5a4_09_lips_part0_show(wp);
         st15_w5a4_09_lip_cues.cue_0++;
     }
     if (st15_w5a4_09_lip_cues.cue_4->u.end != 0xFF &&
-        st15_w5a4_09_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st15_w5a4_09_lip_cues.cue_4->line == scene->value_1C)
+        st15_w5a4_09_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st15_w5a4_09_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st15_w5a4_09_mouth[0] = st15_w5a4_09_mouth_tbl[st15_w5a4_09_lip_cues.cue_4->index];
         st15_w5a4_09_lips_part1_show(wp);
@@ -618,16 +618,16 @@ void st15_w5a4_0b_lips_cue(STAGE_WORK *wp)
 
     scene = &Scene_work;
     if (st15_w5a4_0b_lip_cues.cue_0->u.end != 0xFF &&
-        st15_w5a4_0b_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st15_w5a4_0b_lip_cues.cue_0->line == scene->value_1C)
+        st15_w5a4_0b_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st15_w5a4_0b_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st15_w5a4_0b_eyes[0] = st15_w5a4_0b_eyes_tbl[st15_w5a4_0b_lip_cues.cue_0->index];
         st15_w5a4_0b_lips_part0_show(wp);
         st15_w5a4_0b_lip_cues.cue_0++;
     }
     if (st15_w5a4_0b_lip_cues.cue_4->u.end != 0xFF &&
-        st15_w5a4_0b_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st15_w5a4_0b_lip_cues.cue_4->line == scene->value_1C)
+        st15_w5a4_0b_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st15_w5a4_0b_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st15_w5a4_0b_mouth[0] = st15_w5a4_0b_eyes_tbl[st15_w5a4_0b_lip_cues.cue_4->index];
         st15_w5a4_0b_lips_part1_show(wp);
@@ -641,8 +641,8 @@ void st15_w5a4_0b_init(STAGE_WORK *wp)
     Model_work_init(wp, NULL);
     wp->scale.words[0]          = 0x2000200;
     wp->scale.words[1]          = 0x42100200;
-    st15_w5a4_0b_lip_cues.cue_0 = D_80102E04;
-    st15_w5a4_0b_lip_cues.cue_4 = D_80102E04;
+    st15_w5a4_0b_lip_cues.cue_0 = st15_w5a4_0b_cues;
+    st15_w5a4_0b_lip_cues.cue_4 = st15_w5a4_0b_cues;
     EM_Char_Set(wp, 0, 0);
     wp->routine_0++;
 }

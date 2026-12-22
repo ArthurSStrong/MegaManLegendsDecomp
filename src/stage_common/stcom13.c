@@ -30,14 +30,14 @@ void stcom13_move_init(STCOM13_WORK *wp)
     wp->velocity.words[1]    = 0;
     ctl->flags_0             = 0x10E;
     *(uint32 *)&ctl->timer_4 = 0;
-    *(uint32 *)&ctl->value_8 = 0;
+    *(uint32 *)&ctl->power_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
     ctl->count_34            = 0;
     Search_Player_Init(ctl->track_24, 0, -0x60);
     ctl->timer_36    = 300;
     life             = Em_param_tbl[wp->kind_2]->life_18;
-    wp->data_78      = stcom13_box;
+    wp->box_78       = stcom13_box;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = life;
     wp->data_10                                      = NULL;
     switch (wp->variant_3)
@@ -97,7 +97,7 @@ void stcom13_move_main(STCOM13_WORK *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~1;
     }
-    if (ctl->timer_36 == 0 && wp->value_80 > 0x800000 && !(wp->flags_6 & 0x80))
+    if (ctl->timer_36 == 0 && wp->dist_80 > 0x800000 && !(wp->flags_6 & 0x80))
     {
         Close_EM_WORK(wp);
     }
@@ -132,7 +132,7 @@ void stcom13_move_main(STCOM13_WORK *wp)
         {
             ctl->pos_C.y -= 40;
         }
-        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->value_1, &ctl->hit_14, 0x4000000, 0x800000,
+        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->work_id_1, &ctl->hit_14, 0x4000000, 0x800000,
                   0x80);
     }
 }
@@ -165,7 +165,7 @@ void stcom13_wait(STCOM13_WORK *wp)
 
 // State 1: recoil after a stun hit (Calc_hit_side's side flag set): short hop forward, then
 // flees. Which side the flag means is not known yet.
-void stcom13_func_04E8(STCOM13_WORK *wp)
+void stcom13_recoil_forward(STCOM13_WORK *wp)
 {
     STCOM13_CTL *ctl;
     uint32 hit;
@@ -178,9 +178,9 @@ void stcom13_func_04E8(STCOM13_WORK *wp)
             wp->anim_AC      = 0x21;
             wp->velocity.v.x = 13;
             wp->velocity.v.y = -24;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             ctl->timer_4     = 4;
-            ctl->value_8     = 0;
+            ctl->power_8     = 0;
             ctl->flags_0 &= ~8;
             // fall through
         case 1:
@@ -218,7 +218,7 @@ void stcom13_func_04E8(STCOM13_WORK *wp)
         case 3:
             if (--ctl->timer_4 < 0)
             {
-                wp->value_110 = 6;
+                wp->mesh_110  = 6;
                 ctl->flags_0 |= 0x109;
             }
             break;
@@ -226,7 +226,7 @@ void stcom13_func_04E8(STCOM13_WORK *wp)
 }
 
 // State 2: recoil after a stun hit (side flag clear): longer hop back, then flees.
-void stcom13_func_06B8(STCOM13_WORK *wp)
+void stcom13_recoil_back(STCOM13_WORK *wp)
 {
     STCOM13_CTL *ctl;
     uint32 hit;
@@ -238,10 +238,10 @@ void stcom13_func_06B8(STCOM13_WORK *wp)
             wp->anim_AC      = 0x25;
             wp->velocity.v.x = -11;
             wp->velocity.v.y = -24;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->routine_2++;
             ctl->timer_4 = 4;
-            ctl->value_8 = 0;
+            ctl->power_8 = 0;
             ctl->flags_0 &= ~8;
             // fall through
         case 1:
@@ -289,7 +289,7 @@ void stcom13_func_06B8(STCOM13_WORK *wp)
             if (--ctl->timer_4 < 0)
             {
                 ctl->flags_0 |= 0x109;
-                wp->value_110 = 6;
+                wp->mesh_110  = 6;
             }
             break;
     }
@@ -352,9 +352,9 @@ void stcom13_down(STCOM13_WORK *wp)
             wp->velocity.v.x = -0x100;
             wp->velocity.v.y = 0x300;
             wp->routine_3    = 0;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->routine_2++;
-            ctl->value_8     = 0;
+            ctl->power_8     = 0;
             ctl->timer_4     = 0;
             ctl->flags_0     = (ctl->flags_0 | 0x20) & ~0x4C;
             wp->velocity.v.x = 0x100;
@@ -393,7 +393,7 @@ void stcom13_down(STCOM13_WORK *wp)
             }
             break;
         case 3:
-            if (wp->value_A4 == 0)
+            if (wp->frame_A4 == 0)
             {
                 wp->routine_3 = 0;
                 wp->anim_AC   = 5;

@@ -19,22 +19,22 @@ void stcom11_move_init(STCOM11_WORK *wp)
     wp->sprite.mode_0       = 0x3D08000E;
     wp->sprite.color_4.word = 0x2C808080;
     wp->value_10            = 0;
-    wp->value_78            = 0;
+    wp->box_78              = 0;
     wp->flags_0 |= 0x22;
     wp->sprite.pos_8[0] = wp->position.x = wp->position_fixed.x >> 16;
     wp->sprite.pos_8[1] = wp->position.y = wp->position_fixed.y >> 16;
     wp->sprite.pos_8[2] = wp->position.z = wp->position_fixed.z >> 16;
-    wp->position_fixed_prev              = wp->position_fixed;
-    wp->position_prev                    = wp->position;
-    wp->sprite.value_E                   = 0xE0;
-    wp->sprite.value_F                   = 0x20;
-    wp->sprite.value_10                  = 0x20;
-    wp->param_D                          = 20;
-    wp->sprite.value_12                  = 0;
+    wp->position_fixed_prev = wp->position_fixed;
+    wp->position_prev       = wp->position;
+    wp->sprite.u_E          = 0xE0;
+    wp->sprite.v_F          = 0x20;
+    wp->sprite.size_10      = 0x20;
+    wp->param_D             = 20;
+    wp->sprite.rot_12       = 0;
     switch (wp->type_3)
     {
         case 3:
-            wp->sprite.value_10     = 0x30;
+            wp->sprite.size_10      = 0x30;
             wp->sprite.color_4.word = 0x2C8080FF;
             wp->param_D             = 40;
             // fall through
@@ -46,7 +46,7 @@ void stcom11_move_init(STCOM11_WORK *wp)
             wp->timer_E    = 0;
             wp->velocity.x = (uint32)(-rsin(wp->angle_64) * 9) >> 10;
             wp->velocity.y =
-                (pl->value_3EA - wp->position.y) / (((sint32)Obj_distance(wp, pl) + 36) / 36);
+                (pl->parts_posl_8_y - wp->position.y) / (((sint32)Obj_distance(wp, pl) + 36) / 36);
             wp->velocity.z = (uint32)(-rcos(wp->angle_64) * 9) >> 10;
             wp->accel.x    = 0;
             wp->accel.y    = 0;
@@ -114,10 +114,10 @@ void stcom11_fly_aim(STCOM11_WORK *wp)
         {
             frame = wp->routine_2 + 2;
         }
-        wp->routine_2       = frame;
-        wp->sprite.value_E  = stcom11_frame_tbl[wp->routine_2];
-        wp->sprite.value_F  = stcom11_frame_tbl[wp->routine_2 + 1];
-        wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
+        wp->routine_2     = frame;
+        wp->sprite.u_E    = stcom11_frame_tbl[wp->routine_2];
+        wp->sprite.v_F    = stcom11_frame_tbl[wp->routine_2 + 1];
+        wp->sprite.rot_12 = (wp->sprite.rot_12 + 8) & 0x3F;
         wp->position_fixed.x += (wp->velocity.x + wp->accel.x) << 16;
         wp->position_fixed.y += wp->velocity.y << 16;
         wp->position_fixed.z += (wp->velocity.z + wp->accel.z) << 16;
@@ -143,13 +143,13 @@ void stcom11_fly_aim(STCOM11_WORK *wp)
     }
     if (Scr_line_check(wp) || (wp->sprite.hit_14 & 0x2000000))
     {
-        wp->routine_0      = 4;
-        wp->sprite.value_E = 0;
-        wp->sprite.value_F = 0x40;
+        wp->routine_0  = 4;
+        wp->sprite.u_E = 0;
+        wp->sprite.v_F = 0x40;
     }
     else if (wp->flags_0 & 1)
     {
-        Set_Atari(&wp->position, wp->sprite.value_10 + 0x10, 0, 0xA000, wp->value_1,
+        Set_Atari(&wp->position, wp->sprite.size_10 + 0x10, 0, 0xA000, wp->work_id_1,
                       &wp->sprite.hit_14, wp->param_D | 0x8000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
@@ -176,10 +176,10 @@ void stcom11_fly_fast(STCOM11_WORK *wp)
         {
             frame = wp->routine_2 + 2;
         }
-        wp->routine_2       = frame;
-        wp->sprite.value_E  = stcom11_frame_tbl[wp->routine_2];
-        wp->sprite.value_F  = stcom11_frame_tbl[wp->routine_2 + 1];
-        wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
+        wp->routine_2     = frame;
+        wp->sprite.u_E    = stcom11_frame_tbl[wp->routine_2];
+        wp->sprite.v_F    = stcom11_frame_tbl[wp->routine_2 + 1];
+        wp->sprite.rot_12 = (wp->sprite.rot_12 + 8) & 0x3F;
         Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
         if (wp->timer_E == 0 || --wp->timer_E == 0)
         {
@@ -202,13 +202,13 @@ void stcom11_fly_fast(STCOM11_WORK *wp)
     }
     if (Scr_line_check(wp) || (wp->sprite.hit_14 & 0x2000000))
     {
-        wp->routine_0      = 4;
-        wp->sprite.value_E = 0;
-        wp->sprite.value_F = 0x40;
+        wp->routine_0  = 4;
+        wp->sprite.u_E = 0;
+        wp->sprite.v_F = 0x40;
     }
     else if (wp->flags_0 & 1)
     {
-        Set_Atari(&wp->position, wp->sprite.value_10 + 0x10, 0, 0xA000, wp->value_1,
+        Set_Atari(&wp->position, wp->sprite.size_10 + 0x10, 0, 0xA000, wp->work_id_1,
                       &wp->sprite.hit_14, wp->param_D | 0x8000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;
@@ -235,10 +235,10 @@ void stcom11_fly_param(STCOM11_WORK *wp)
         {
             frame = wp->routine_2 + 2;
         }
-        wp->routine_2       = frame;
-        wp->sprite.value_E  = stcom11_frame_tbl[wp->routine_2];
-        wp->sprite.value_F  = stcom11_frame_tbl[wp->routine_2 + 1];
-        wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
+        wp->routine_2     = frame;
+        wp->sprite.u_E    = stcom11_frame_tbl[wp->routine_2];
+        wp->sprite.v_F    = stcom11_frame_tbl[wp->routine_2 + 1];
+        wp->sprite.rot_12 = (wp->sprite.rot_12 + 8) & 0x3F;
         Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
         if (wp->timer_E == 0 || --wp->timer_E == 0)
         {
@@ -261,13 +261,13 @@ void stcom11_fly_param(STCOM11_WORK *wp)
     }
     if (Scr_line_check(wp) || (wp->sprite.hit_14 & 0x2000000))
     {
-        wp->routine_0      = 4;
-        wp->sprite.value_E = 0;
-        wp->sprite.value_F = 0x40;
+        wp->routine_0  = 4;
+        wp->sprite.u_E = 0;
+        wp->sprite.v_F = 0x40;
     }
     else if (wp->flags_0 & 1)
     {
-        Set_Atari(&wp->position, wp->sprite.value_10 + 0x10, 0, 0xA000, wp->value_1,
+        Set_Atari(&wp->position, wp->sprite.size_10 + 0x10, 0, 0xA000, wp->work_id_1,
                       &wp->sprite.hit_14, wp->param_D | 0x8000000, 0, 0x80);
     }
     wp->sprite.hit_14 = 0;

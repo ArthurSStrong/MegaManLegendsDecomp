@@ -66,7 +66,7 @@ typedef struct
         PL_WORK *pl;
         CODE486_PROP *prop;
     } obj;
-    sint16 value4, value6;
+    sint16 kind_4, index_6;
     uint32 value8;
 } CODE486_REQ;
 
@@ -95,7 +95,7 @@ void Camera_reset(void);
 void Sce_flag_off(sint32 flag);
 uint32 Obj_id_class(uint32 id);
 sint32 scr_wall_dist_calc(PL_SHORT_VECTOR *pos, PL_HEIGHT_INFO *info, sint32 dir, sint32 kind);
-extern uint8 D_8008AA04[];
+extern uint8 Entry_walk_time_tbl[];
 extern uint16 Pl_demo_pad[];
 #define CODE486_GAME_BYTE50 (*(sint8 *)(Game_work + 0x50))
 
@@ -139,10 +139,10 @@ extern PL_WORK3C0 Em_work_tbl[];
 extern PL_WORK5A4 Work_5A4_tbl[];
 extern PL_WORK10C Shl_work_tbl[];
 void ride_clear_one(sint32 key, CODE486_LINK *link);
-extern uint32 *D_8008A9D4[];
-extern uint8 D_8008A9F4[];
+extern uint32 *Entry_walk_cam_out_tbl[];
+extern uint8 Entry_walk_script[];
 // Current room-entry handler (scene.c sees it as a pointer); a one-element array here.
-extern uint32 *D_8008A9E4[];
+extern uint32 *Entry_walk_cam_in_tbl[];
 void Obj_work_flag_change(sint32 mask, sint32 flags);
 sint32 Player_control_off(PL_WORK *pl);
 
@@ -152,7 +152,7 @@ typedef struct
     uint8 routine_0;
     uint8 routine_1;
     uint8 reserved06[4];
-    uint8 value0a;
+    uint8 routine_a;
     uint8 value0b;
     uint32 value0c;
     sint32 value10;
@@ -192,7 +192,7 @@ sint32 Scr_line_calc(PL_SHORT_VECTOR *pos, PL_SHORT_VECTOR *prev, PL_HEIGHT_INFO
                      sint32 kind);
 sint32 Scr_height_calc(PL_SHORT_VECTOR *pos, PL_HEIGHT_INFO *info, sint32 dy, sint32 kind);
 
-// Moving-platform object that the player rides (pl->value_c0).
+// Moving-platform object that the player rides (pl->ride_obj).
 typedef struct
 {
     uint8 reserved00;
@@ -273,7 +273,7 @@ struct CODE486_PROP
 };
 
 // Stand-in solid that props are copied into before the shared tests run.
-extern CODE486_SOLID D_8009A770;
+extern CODE486_SOLID Solid_prop;
 sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint32 value8,
                       sint32 flag);
 sint32 solid_hit(sint32 arg0, PL_WORK *pl, sint32 index, sint32 arg3);
@@ -330,7 +330,7 @@ typedef struct
 
 void RotMatrixY(sint32 angle, CODE486_MTX *m);
 void ApplyMatrixSV(CODE486_MTX *m, CODE486_SVECTOR *v, CODE486_SVECTOR *out);
-extern PL_FIXED_VECTOR D_80098AC0;
+extern PL_FIXED_VECTOR solid_floor_pos;
 void scr_box_hit(sint16 *box, uint16 kind);
 sint32 scr_shape_push(sint16 *box, uint16 kind, sint32 test);
 
@@ -398,13 +398,13 @@ typedef struct
 } CODE486_EXIT;
 #define CODE486_EXIT_LIST (*(CODE486_EXIT **)0x1F800050)
 
-extern uint8 D_8008AA44[];
-extern uint8 D_8008AA50[];
+extern uint8 Scr_mes_2F_tbl[];
+extern uint8 Scr_mes_44_tbl[];
 extern uint8 D_8008AA58[];
-extern uint8 D_8008AA60[];
-extern uint8 D_8008AA68[];
-extern uint8 D_8008AA6C[];
-extern uint8 D_8008AA70[];
+extern uint8 Scr_mes_38_tbl[];
+extern uint8 Scr_mes_3B_tbl[];
+extern uint8 Scr_mes_2C_tbl[];
+extern uint8 Scr_mes_60_tbl[];
 #define CODE486_GAME_WORD174 (*(uint32 *)(Game_work + 0x174))
 #define CODE486_GAME_HALF17A (*(uint16 *)(Game_work + 0x17A))
 sint32 scr_event_get(PL_WORK *pl, sint32 *ofs, CODE486_EVENT *out);

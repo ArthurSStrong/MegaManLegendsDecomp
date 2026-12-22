@@ -12,13 +12,15 @@ void shl05_move(SHL_WORK *wp)
     p.vz = wp->draw.spr.z_94;
     if (wp->index_c)
     {
-        Set_Atari(&p, 8, 0, 0x6000, wp->value_1, &wp->col_c4,
-                  D_80089C6C[Player_work.value_51c].flags_0 | 0x8000000, 0, 0x80);
+        Set_Atari(&p, 8, 0, 0x6000, wp->work_id_1, &wp->col_c4,
+                  Weapon_5_param_tbl[Player_work.weapon_5_attack_level].flags_0 | 0x8000000, 0,
+                  0x80);
     }
     else
     {
-        Set_Atari(&p, 8, 0, 0x4000, wp->value_1, &wp->col_c4,
-                  D_80089C6C[Player_work.value_51c].flags_0 | 0x8000000, 0, 0x80);
+        Set_Atari(&p, 8, 0, 0x4000, wp->work_id_1, &wp->col_c4,
+                  Weapon_5_param_tbl[Player_work.weapon_5_attack_level].flags_0 | 0x8000000, 0,
+                  0x80);
     }
     Model_Shadow_Trans(wp, 0x18, 0x200, 0);
     Solid_mover_set(wp);
@@ -49,12 +51,15 @@ void shl05_init(SHL_WORK *wp)
     dir.vy = 0;
     dir.vz = -0x1000;
     ApplyMatrix(&m, &dir, &v);
-    dir.vx                = v.vx;
-    dir.vy                = v.vy;
-    dir.vz                = v.vz;
-    wp->vel.vx            = (dir.vx * D_80089C6C[Player_work.value_51e].speed_4) >> 4;
-    wp->vel.vy            = (dir.vy * D_80089C6C[Player_work.value_51e].speed_4) >> 4;
-    wp->vel.vz            = (dir.vz * D_80089C6C[Player_work.value_51e].speed_4) >> 4;
+    dir.vx = v.vx;
+    dir.vy = v.vy;
+    dir.vz = v.vz;
+    wp->vel.vx =
+        (dir.vx * Weapon_5_param_tbl[Player_work.weapon_5_dist_level].speed_4) >> 4;
+    wp->vel.vy =
+        (dir.vy * Weapon_5_param_tbl[Player_work.weapon_5_dist_level].speed_4) >> 4;
+    wp->vel.vz =
+        (dir.vz * Weapon_5_param_tbl[Player_work.weapon_5_dist_level].speed_4) >> 4;
     wp->ax                = 0;
     wp->ay                = 0x200;
     wp->az                = 0;
@@ -112,7 +117,7 @@ void shl05_bounce(SHL_WORK *wp)
     shl05_pos_update(wp);
     Obj_pos_adj_round(&wp->old_fpos, &wp->old_pos);
     Obj_pos_adj_round(&wp->fpos, &wp->pos);
-    if ((Game_work.value_50 == 0x10 || Game_work.value_50 == 0x11) && wp->pos.vy >= -1)
+    if ((Game_work.stage_no == 0x10 || Game_work.stage_no == 0x11) && wp->pos.vy >= -1)
     {
         wp->flags_0 = 0;
         Close_PL_SHL_WORK(wp);
@@ -181,7 +186,7 @@ void shl05_fuse(SHL_WORK *wp)
     shl05_pos_update(wp);
     Obj_pos_adj_round(&wp->old_fpos, &wp->old_pos);
     Obj_pos_adj_round(&wp->fpos, &wp->pos);
-    if ((Game_work.value_50 == 0x10 || Game_work.value_50 == 0x11) && wp->pos.vy >= -1)
+    if ((Game_work.stage_no == 0x10 || Game_work.stage_no == 0x11) && wp->pos.vy >= -1)
     {
         goto remove;
     }
@@ -285,7 +290,7 @@ sint16 shl05_map_bounce(SHL_WORK *wp)
                 wp->vel.vx = wp->vel.vx >> 1;
                 wp->vel.vz = wp->vel.vz >> 1;
             }
-            if (Game_work.value_50 == 11 && wp->pos.vy == -1)
+            if (Game_work.stage_no == 11 && wp->pos.vy == -1)
             {
                 Close_PL_SHL_WORK(wp);
                 Sound_call2(0x102, &wp->pos);
@@ -304,14 +309,14 @@ sint16 shl05_map_bounce(SHL_WORK *wp)
                 {
                     fx->routine_0 = 1;
                     fx->kind_2    = 0x83;
-                    fx->flag_3    = 0;
+                    fx->variant_3 = 0;
                     fx->spr       = wp->draw.spr;
                 }
             }
         }
         else
         {
-            if (Game_work.value_50 != 11 || wp->pos.vy != -1)
+            if (Game_work.stage_no != 11 || wp->pos.vy != -1)
             {
                 Sound_call2(0x129, &wp->pos);
             }
@@ -320,7 +325,7 @@ sint16 shl05_map_bounce(SHL_WORK *wp)
             {
                 fx->routine_0 = 1;
                 fx->kind_2    = 0x83;
-                fx->flag_3    = 0;
+                fx->variant_3 = 0;
                 fx->spr       = wp->draw.spr;
             }
         }
@@ -373,15 +378,15 @@ void shl05_explosion_set(SHL_WORK *wp, SHL_FX *fx)
 {
     fx->routine_0 = 5;
     fx->kind_2    = 0x80;
-    fx->flag_3    = 2;
+    fx->variant_3 = 2;
     fx->value_e   = 1;
-    if (Player_work.value_51c == 0)
+    if (Player_work.weapon_5_attack_level == 0)
     {
-        fx->value_d = 1;
+        fx->size_d = 1;
     }
     else
     {
-        fx->value_d = 2;
+        fx->size_d = 2;
     }
     fx->pos_38 = wp->pos;
 }
@@ -415,12 +420,12 @@ sint32 shl05_vec_distance(SVECTOR *a, SVECTOR *b)
     return SquareRoot0(dx * dx + dy * dy + dz * dz);
 }
 
-// Sets fx up as effect 0x19 at the bomb (when it lands where Game_work.value_50 is 11 and
+// Sets fx up as effect 0x19 at the bomb (when it lands where Game_work.stage_no is 11 and
 // y is -1; what that effect is is still unknown).
 void shl05_bounce_fx_set(SHL_WORK *wp, SHL_FX *fx)
 {
     fx->routine_0 = 1;
     fx->kind_2    = 0x19;
-    fx->flag_3    = 0;
+    fx->variant_3 = 0;
     fx->pos_38    = wp->pos;
 }

@@ -45,7 +45,7 @@ void Event_scene_step_0(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_24;
         child->routine_9 = 0;
@@ -59,15 +59,15 @@ void Event_scene_step_1(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(1);
         wp->child_24->flags_0 &= ~2;
         child            = wp->child_28;
         child->routine_9 = 0xB;
-        child->word_1c   = 0xFE480000;
+        child->x_1c      = 0xFE480000;
         child->routine_a = 0;
-        child->word_24   = 0xFE700000;
+        child->z_24      = 0xFE700000;
         child->flags_0 |= 2;
         child            = wp->child_2c;
         child->routine_9 = 0;
@@ -81,13 +81,13 @@ void Event_scene_step_2(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_2c;
         child->routine_9 = 1;
         child->angle_56  = 0x800;
         child->routine_a = 0;
-        child->word_1c   = 0xFEA20000;
+        child->x_1c      = 0xFEA20000;
         child->flags_0 |= 2;
     }
 }
@@ -97,36 +97,36 @@ void Event_scene_step_3(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_28;
         child->routine_9 = 1;
-        child->word_1c   = 0xFE5C0000;
-        child->word_24   = 0xFF380000;
+        child->x_1c      = 0xFE5C0000;
+        child->z_24      = 0xFF380000;
         child->routine_a = 0;
         child->angle_56  = 0xC00;
         child->flags_0 |= 2;
     }
-    if (wp->timer_10 == 0x3E)
+    if (wp->frame_10 == 0x3E)
     {
         child            = wp->child_28;
         child->routine_9 = 2;
         child->routine_a = 0;
     }
-    if (wp->timer_10 == 0x52)
+    if (wp->frame_10 == 0x52)
     {
         child            = wp->child_28;
-        child->word_24   = 0xFF420000;
+        child->z_24      = 0xFF420000;
         child->value_14b = -1;
         child->value_14f = -1;
     }
-    if (wp->timer_10 == 0x79)
+    if (wp->frame_10 == 0x79)
     {
         child            = wp->child_28;
         child->routine_9 = 3;
         child->routine_a = 0;
     }
-    if (wp->timer_10 == 0xD2)
+    if (wp->frame_10 == 0xD2)
     {
         child            = wp->child_28;
         child->routine_9 = 4;
@@ -141,10 +141,10 @@ void Event_scene_step_3(CODE68_WORK *wp)
         child->color_20e = 0x2108;
         child->color_216 = 0x2108;
         child->color_21e = 0x2108;
-        child->value_10b = -1;
-        child->value_117 = -1;
-        child->value_143 = 0;
-        child->value_147 = 0;
+        child->hide_10b  = -1;
+        child->hide_117  = -1;
+        child->hide_143  = 0;
+        child->hide_147  = 0;
     }
 }
 
@@ -152,7 +152,7 @@ void Event_scene_step_4(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->word_c == 0)
+    if (wp->timer_c == 0)
     {
         event_room_set(2);
         child = wp->child_28;
@@ -180,28 +180,28 @@ void Event_scene_step_5(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(1);
         child            = wp->child_28;
         child->routine_9 = 5;
-        child->word_1c   = 0xFE590000;
-        child->word_24   = 0xFF3D0000;
+        child->x_1c      = 0xFE590000;
+        child->z_24      = 0xFF3D0000;
         child->routine_a = 0;
-        child->value_10b = 0;
-        child->value_117 = 0;
-        child->value_143 = -1;
-        child->value_147 = -1;
+        child->hide_10b  = 0;
+        child->hide_117  = 0;
+        child->hide_143  = -1;
+        child->hide_147  = -1;
         child->flags_0 |= 2;
         child = wp->child_2c;
         child->flags_0 |= 2;
-        wp->word_64 = 1;
-        wp->word_74 = 2;
-        wp->word_70 = 0;
-        wp->word_6c = 0;
-        wp->word_68 = 0;
+        wp->fade_on_64  = 1;
+        wp->fade_abr_74 = 2;
+        wp->fade_b_70   = 0;
+        wp->fade_g_6c   = 0;
+        wp->fade_r_68   = 0;
     }
-    if (wp->timer_10 >= 0xE && wp->timer_10 < 0x15)
+    if (wp->frame_10 >= 0xE && wp->frame_10 < 0x15)
     {
         child = wp->child_28;
         part_col_step(child, 1);
@@ -215,24 +215,24 @@ void Event_scene_step_5(CODE68_WORK *wp)
         part_col_step(child, 0x12);
         part_col_step(child, 0x13);
     }
-    if (wp->timer_10 == 0x39)
+    if (wp->frame_10 == 0x39)
     {
         child          = wp->child_28;
         child->value_d = 1;
     }
-    if (wp->timer_10 == 0x57)
+    if (wp->frame_10 == 0x57)
     {
         child          = wp->child_28;
         child->value_d = 0;
     }
-    if (wp->timer_10 >= 0x5A && wp->timer_10 < 0x79)
+    if (wp->frame_10 >= 0x5A && wp->frame_10 < 0x79)
     {
-        wp->word_68 += 9;
-        wp->word_6c += 9;
-        wp->word_70 += 9;
-        if (wp->word_68 >= 0xFF)
+        wp->fade_r_68 += 9;
+        wp->fade_g_6c += 9;
+        wp->fade_b_70 += 9;
+        if (wp->fade_r_68 >= 0xFF)
         {
-            wp->word_68 = wp->word_6c = wp->word_70 = 0xFF;
+            wp->fade_r_68 = wp->fade_g_6c = wp->fade_b_70 = 0xFF;
         }
     }
 }
@@ -241,12 +241,12 @@ void Event_scene_step_6(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child                 = wp->child_2c;
         child->routine_9      = 1;
         child->routine_a      = 0;
-        wp->word_64           = 0;
+        wp->fade_on_64        = 0;
         wp->child_30->value_e = -0x80;
     }
 }
@@ -255,20 +255,20 @@ void Event_scene_step_7(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_2c;
         child->routine_9 = 2;
-        child->word_1c   = 0xFECC0000;
+        child->x_1c      = 0xFECC0000;
         child->routine_a = 0;
-        child->word_24   = 0xFE840000;
+        child->z_24      = 0xFE840000;
         child            = wp->child_28;
         child->routine_9 = 0xC;
         child->routine_a = 0;
-        child->word_1c   = 0xFE5C0000;
+        child->x_1c      = 0xFE5C0000;
         child->angle_56  = 0;
     }
-    if (wp->timer_10 == 0x11)
+    if (wp->frame_10 == 0x11)
     {
         child            = wp->child_2c;
         child->routine_9 = 0;
@@ -281,22 +281,22 @@ void Event_scene_step_8(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_28;
         child->routine_9 = 6;
         child->value_d   = 1;
         child->routine_a = 0;
-        child->word_1c   = 0xFF380000;
-        child->word_24   = 0xFF380000;
+        child->x_1c      = 0xFF380000;
+        child->z_24      = 0xFF380000;
         child->angle_56  = 0;
     }
-    if (wp->timer_10 == 0x3C)
+    if (wp->frame_10 == 0x3C)
     {
         child          = wp->child_28;
         child->value_d = 0;
     }
-    if (wp->timer_10 == 0x66)
+    if (wp->frame_10 == 0x66)
     {
         child            = wp->child_2c;
         child->routine_9 = 3;
@@ -309,7 +309,7 @@ void Event_scene_step_9(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_2c;
         child->routine_9 = 4;
@@ -320,7 +320,7 @@ void Event_scene_step_9(CODE68_WORK *wp)
 
 void Event_scene_step_10(CODE68_WORK *wp)
 {
-    if (wp->timer_10 == 0xA)
+    if (wp->frame_10 == 0xA)
     {
         func_80101D94();
     }
@@ -330,7 +330,7 @@ void Event_scene_step_11(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_2c;
         child->routine_9 = 5;
@@ -342,7 +342,7 @@ void Event_scene_step_12(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_28;
         child->routine_9 = 7;
@@ -355,7 +355,7 @@ void Event_scene_step_13(CODE68_WORK *wp)
     CODE68_CHILD *child;
     CODE68_CHILD *other;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(0);
         child            = wp->child_24;
@@ -373,7 +373,7 @@ void Event_scene_step_14(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(1);
         wp->child_24->flags_0 &= ~2;
@@ -391,7 +391,7 @@ void Event_scene_step_15(CODE68_WORK *wp)
     CODE68_CHILD *child;
     CODE68_CHILD *other;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(0);
         child            = wp->child_24;
@@ -409,7 +409,7 @@ void Event_scene_step_16(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(1);
         wp->child_24->flags_0 &= ~3;
@@ -426,7 +426,7 @@ void Event_scene_step_17(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(0);
         wp->child_24->flags_0 |= 3;
@@ -439,7 +439,7 @@ void Event_scene_step_17(CODE68_WORK *wp)
 
 void Event_scene_step_18(CODE68_WORK *wp)
 {
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         wp->child_24->routine_a = 2;
     }
@@ -449,22 +449,22 @@ void Event_scene_step_19(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         event_room_set(1);
         wp->child_24->flags_0 &= ~2;
         child            = wp->child_28;
         child->routine_9 = 9;
-        child->word_1c   = 0xFF1F0000;
-        child->word_20   = 0xFFFB0000;
-        child->word_24   = 0xFE700000;
+        child->x_1c      = 0xFF1F0000;
+        child->y_20      = 0xFFFB0000;
+        child->z_24      = 0xFE700000;
         child->routine_a = 0;
         child->angle_56  = 0x400;
         child->flags_0 |= 2;
         child = wp->child_2c;
         child->flags_0 |= 2;
     }
-    if (wp->timer_10 == 0x32)
+    if (wp->frame_10 == 0x32)
     {
         child            = wp->child_28;
         child->routine_9 = 0xA;
@@ -477,7 +477,7 @@ void Event_scene_step_20(CODE68_WORK *wp)
 {
     CODE68_CHILD *child;
 
-    if (wp->timer_10 == 0)
+    if (wp->frame_10 == 0)
     {
         child            = wp->child_2c;
         child->routine_9 = 7;
@@ -493,19 +493,19 @@ void event_scene_init(CODE68_WORK *wp)
     Sce_camera_start(0, 0, 0);
     entry                  = Event_scene_slots;
     Sce_camera_work.cmd_C0 = Event_scene_camera;
-    wp->tbl_a4             = Event_scene_script;
+    wp->script_a4          = Event_scene_script;
     Sce_slot_open(entry);
     Sce_slot_open(entry + 1);
     Sce_slot_open(entry + 2);
     Sce_slot_open(entry + 3);
-    wp->word_64 = 0;
+    wp->fade_on_64 = 0;
 }
 
 void event_step_call(CODE68_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_a4[1](wp);
+        wp->script_a4[1](wp);
     }
 }
 
@@ -531,12 +531,12 @@ void Event_scene_main(CODE68_WORK *wp)
         case 1:
             if (Sce_cd_reading() != 0)
             {
-                wp->word_c = 0x1E;
+                wp->timer_c = 0x1E;
                 wp->routine_4++;
             }
             break;
         case 2:
-            if (--wp->word_c == 0)
+            if (--wp->timer_c == 0)
             {
                 wp->routine_4++;
                 Fade_start(2);
@@ -547,7 +547,7 @@ void Event_scene_main(CODE68_WORK *wp)
             wp->routine_4++;
             // fall through
         case 4:
-            if (Fade_busy == 0 && (*(uint8 *)wp->tbl_a4 == 0xFF || Sce_skip_check() != 0))
+            if (Fade_busy == 0 && (*(uint8 *)wp->script_a4 == 0xFF || Sce_skip_check() != 0))
             {
                 Fade_start(10);
                 wp->routine_4++;
@@ -555,14 +555,14 @@ void Event_scene_main(CODE68_WORK *wp)
             // fall through
         case 5:
             event_step_call(wp);
-            if (wp->word_64 != 0)
+            if (wp->fade_on_64 != 0)
             {
-                screen_tile_draw((uint8)wp->word_68, (uint8)wp->word_6c, (uint8)wp->word_70,
-                                 wp->word_74);
+                screen_tile_draw((uint8)wp->fade_r_68, (uint8)wp->fade_g_6c, (uint8)wp->fade_b_70,
+                                 wp->fade_abr_74);
             }
             Sce_camera_script_exec();
             Sce_script_update();
-            if (wp->word_14 == 0x4680)
+            if (wp->frame_total_14 == 0x4680)
             {
                 event_scene_nop();
             }

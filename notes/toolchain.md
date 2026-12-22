@@ -180,7 +180,7 @@ self-written in `include/psyq/inline_c.h`, under Sony's names, each with the exa
 the game (registers, nops, order), and added only as a function needs one. GNU `as` assembles the
 COP2 mnemonics directly (`ctc2`, `lwc2`, `mfc2`, `swc2`, and commands as `cop2 0x...`, e.g. RTPS =
 `cop2 0x0180001`). Since the macros are volatile, their order in C is their order in the binary;
-plain loads and stores between them can still move. First user: `func_80035508`.
+plain loads and stores between them can still move. First user: `homing_target_project`.
 
 ## `$at` and `.set noat`
 

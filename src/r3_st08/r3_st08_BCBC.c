@@ -18,7 +18,7 @@ void st08_shl21_atari_set(ST08_10C *wp)
     STCOM_SVECTOR pos;
 
     pos = wp->position;
-    Set_Atari(&pos, 0x1E, 0, 0x8000, wp->value_1, &wp->hit_BC, 0xC800000, 0x800000, 0x80);
+    Set_Atari(&pos, 0x1E, 0, 0x8000, wp->work_id_1, &wp->hit_BC, 0xC800000, 0x800000, 0x80);
     wp->hit_BC = 0;
 }
 
@@ -35,7 +35,7 @@ void st08_shl21_init(ST08_10C *wp)
     wp->velocity.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->flags_0 |= 6;
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
@@ -185,9 +185,9 @@ void st08_shl26_matrix_set(ST08_10C *wp)
 
     wp->pos_AC = wp->position;
     RotMatrixYXZ(&wp->rotation.v, &wp->matrix);
-    scale.x = size.value[wp->value_D];
-    scale.y = size.value[wp->value_D];
-    scale.z = size.value[wp->value_D];
+    scale.x = size.value[wp->size_D];
+    scale.y = size.value[wp->size_D];
+    scale.z = size.value[wp->size_D];
     ScaleMatrix(&wp->matrix, &scale);
 }
 
@@ -196,7 +196,7 @@ void st08_shl26_atari_set(ST08_10C *wp)
     STCOM_SVECTOR pos;
 
     pos = wp->position;
-    Set_Atari(&pos, 0x78 - wp->value_D * 0x1E, 0, 0x8000, wp->value_1, &wp->hit_BC, 0x4880000,
+    Set_Atari(&pos, 0x78 - wp->size_D * 0x1E, 0, 0x8000, wp->work_id_1, &wp->hit_BC, 0x4880000,
                   0x800000, 0x80);
     wp->hit_BC = 0;
 }
@@ -213,8 +213,8 @@ void st08_shl26_split_open(ST08_10C *wp, sint32 angle)
         obj->flags_0  = 1;
         obj->kind_2   = 0x26;
         obj->value_C  = wp->value_C;
-        obj->value_D  = wp->value_D;
-        obj->value_E  = 1;
+        obj->size_D   = wp->size_D;
+        obj->hop_E    = 1;
         obj->value_F  = wp->value_F;
         obj->position = wp->position;
         if (obj->value_C != 0)
@@ -238,19 +238,19 @@ void st08_shl26_init(ST08_10C *wp)
     wp->rotation.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->rotation.v.y      = 0x400;
     wp->flags_0 |= 6;
     wp->position_prev    = wp->position;
-    wp->value_4E         = 0x10;
+    wp->acc_y_4E         = 0x10;
     wp->velocity.v.y     = 0;
-    wp->value_4C         = 0;
-    wp->value_50         = 0;
+    wp->acc_x_4C         = 0;
+    wp->acc_z_50         = 0;
     wp->color_B4         = 0x808080;
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
-    wp->data_78                                      = st08_shl26_box_tbl[wp->value_D];
+    wp->box_78                                      = st08_shl26_box_tbl[wp->size_D];
     st08_shl26_matrix_set(wp);
     wp->variant_3 = wp->value_C * 4;
     Model_work_init(wp, &wp->variant_3);
@@ -268,12 +268,12 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation.v;
-    if (wp->value_E != 0 && !(STAGE_FRAME & 3))
+    if (wp->hop_E != 0 && !(STAGE_FRAME & 3))
     {
         if (++wp->variant_3 > wp->value_C * 4 + 3)
         {
             wp->variant_3 = wp->value_C * 4;
-            wp->value_E   = 0;
+            wp->hop_E     = 0;
         }
         Model_work_init(wp, &wp->variant_3);
     }
@@ -284,14 +284,14 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         angle            = Calc_degree2(&wp->position, &Player_work.position);
         wp->velocity.v.x = (uint32)(rsin(angle) * wp->speed_CC) >> 12;
         wp->velocity.v.z = (uint32)(rcos(angle) * wp->speed_CC) >> 12;
-        wp->value_E      = 1;
+        wp->hop_E        = 1;
     }
     else if (hit & 0x2000000)
     {
         angle            = Calc_degree2(&wp->position, &Player_work.position);
         wp->velocity.v.x = (uint32)(rsin(angle) * wp->speed_CC) >> 12;
         wp->velocity.v.z = (uint32)(rcos(angle) * wp->speed_CC) >> 12;
-        wp->value_E      = 1;
+        wp->hop_E        = 1;
     }
     else if (hit & 0x8000000)
     {
@@ -303,7 +303,7 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
         {
             Sound_call2(0x16C, &wp->position);
         }
-        if (wp->value_D == 2)
+        if (wp->size_D == 2)
         {
             if (wp->value_C != 0)
             {
@@ -317,9 +317,9 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
             Close_SHL_WORK(wp);
             return;
         }
-        wp->value_D++;
-        wp->value_E      = 1;
-        wp->data_78      = st08_shl26_box_tbl[wp->value_D];
+        wp->size_D++;
+        wp->hop_E        = 1;
+        wp->box_78       = st08_shl26_box_tbl[wp->size_D];
         angle            = Calc_degree2(&wp->position, &Player_work.position);
         dir              = angle + 0x400;
         wp->velocity.v.x = (uint32)(rsin(dir) * wp->speed_CC) >> 12;
@@ -328,13 +328,13 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
     }
     else if (hit & 0x4000000)
     {
-        angle            = Calc_degree2(&wp->position, &wp->value_C4);
+        angle            = Calc_degree2(&wp->position, &wp->push_pos_C4);
         wp->velocity.v.x = (uint32)(rsin(angle) * wp->speed_CC) >> 12;
         wp->velocity.v.z = (uint32)(rcos(angle) * wp->speed_CC) >> 12;
-        wp->value_E      = 1;
+        wp->hop_E        = 1;
     }
     wp->rotation.v.y = (wp->rotation.v.y + 8) & 0xFFF;
-    wp->velocity.v.y += wp->value_4E;
+    wp->velocity.v.y += wp->acc_y_4E;
     wp->position_fixed.x += wp->velocity.v.x << 12;
     wp->position_fixed.z += wp->velocity.v.z << 12;
     wp->position_fixed.y += wp->velocity.v.y << 12;
@@ -342,12 +342,12 @@ void st08_shl26_main(ST08_10C *wp, STAGE_OBJ50 *owner)
     ground = Scr_collision_check(wp);
     if (ground != 0)
     {
-        wp->value_E = 1;
+        wp->hop_E = 1;
         Scr_vec_reflect(&wp->velocity.v, ground);
     }
     st08_shl26_matrix_set(wp);
     st08_shl26_atari_set(wp);
-    Model_Shadow_Trans(wp, 100 - wp->value_D * 20, 0x200, 0);
+    Model_Shadow_Trans(wp, 100 - wp->size_D * 20, 0x200, 0);
 }
 
 void st08_shl26_move(STAGE_FX *wp)

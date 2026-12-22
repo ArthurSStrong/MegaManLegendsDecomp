@@ -70,7 +70,7 @@ typedef struct
     STAGE_MATRIX_W matrix; // 18
     STCOM_SVECTOR pos_38;  // 38
     uint32 color_40;       // 40
-    sint16 value_44;       // 44
+    sint16 rot_z_44;       // 44
     sint16 value_46;       // 46
 } ST07_MOVER;
 
@@ -136,7 +136,7 @@ extern STAGE_MOUTH_CUE st07_w5a4_09_16_eyes_cues_6[];
 extern STAGE_MOUTH_CUE st07_w5a4_09_16_mouth_cues_6[];
 extern STAGE_MOUTH_CUE st07_w5a4_0b_16_eyes_cues[];
 extern STAGE_MOUTH_CUE st07_w5a4_0b_16_mouth_cues[];
-extern STAGE_MOUTH_CUE D_80106B7C[];
+extern STAGE_MOUTH_CUE st07_w5a4_0b_16_cues_6[];
 void st07_w5a4_09_16_lips_part0_show(STAGE_OBJ *wp);
 void st07_w5a4_09_16_lips_part1_show(STAGE_OBJ *wp);
 void st07_w5a4_0b_16_lips_part0_show(STAGE_OBJ *wp);
@@ -219,18 +219,18 @@ void st07_event_16_run(STAGE_ROOM *wp);
 extern sint32 st07_event_0a_timer;
 // Room models' fields through their own symbols (every access repeats its lui; Map_layer_tbl
 // would share one base register).
-extern uint8 D_800BBAC8;
-extern uint8 D_800BBB00;
-extern uint8 D_800BBB38;
-extern uint8 D_800BBC18;
-extern sint16 D_800BBAB0;
-extern sint16 D_800BBB20;
-extern sint8 D_800BBB70;
-extern sint16 D_800BBB90;
-extern sint8 D_800BBBA8;
-extern sint16 D_800BBBC8;
-extern sint8 D_800BBBE0;
-extern sint16 D_800BBC00;
+extern uint8 Map_layer_1_flags;
+extern uint8 Map_layer_2_flags;
+extern uint8 Map_layer_3_flags;
+extern uint8 Map_layer_7_flags;
+extern sint16 Map_layer_0_vel_x;
+extern sint16 Map_layer_2_vel_x;
+extern sint8 Map_layer_4_flags;
+extern sint16 Map_layer_4_vel_x;
+extern sint8 Map_layer_5_flags;
+extern sint16 Map_layer_5_vel_x;
+extern sint8 Map_layer_6_flags;
+extern sint16 Map_layer_6_vel_x;
 
 // A room model's starting flags and position (st07_event_0a_step_0 copies eight into
 // Map_layer_tbl).

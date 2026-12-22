@@ -66,7 +66,7 @@ void st17_w5a4_12_03_pose_1(STAGE_OBJ *wp)
 {
     if (wp->u_C.b.byte_C == 1)
     {
-        wp->position.x += 0x6E - ((Scene_work.value_10 - 0x186) / 20) * 0xF;
+        wp->position.x += 0x6E - ((Scene_work.frame_10 - 0x186) / 20) * 0xF;
     }
     else if (wp->u_C.b.byte_C == 2)
     {
@@ -77,7 +77,7 @@ void st17_w5a4_12_03_pose_1(STAGE_OBJ *wp)
 
 void st17_w5a4_12_03_pose_2(STAGE_OBJ *wp)
 {
-    if (Scene_work.value_10 < 0x30)
+    if (Scene_work.frame_10 < 0x30)
     {
         wp->rotation.z += 2;
         wp->position.x += 5;
@@ -90,11 +90,11 @@ void st17_w5a4_12_03_pose_2(STAGE_OBJ *wp)
 
 void st17_w5a4_12_03_pose_3(STAGE_OBJ *wp)
 {
-    if (Scene_work.value_10 < 0x64)
+    if (Scene_work.frame_10 < 0x64)
     {
         wp->position.x += 0x28;
     }
-    else if (Scene_work.value_10 < 0x8C)
+    else if (Scene_work.frame_10 < 0x8C)
     {
         wp->rotation.z -= 2;
         wp->position.x += 0xC;

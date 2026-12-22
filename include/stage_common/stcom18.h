@@ -15,7 +15,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 reserved02[6];                    // 02
     uint8 routine_0;                        // 08
     uint8 reserved09[2];                    // 09
@@ -33,7 +33,7 @@ typedef struct
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     uint8 reserved64[0x14];                 // 64
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     uint8 reserved7C[0xC];                  // 7C
     STCOM_SPRITE sprite;                    // 88
     uint32 hit_BC;                          // BC

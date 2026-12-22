@@ -160,7 +160,7 @@ void st0e_w50_08_variant_1_0(ST0E_PANEL *wp)
         st0e_w50_08_heights[wp->variant_3][i] = rec->value_2;
         rec++;
     }
-    wp->value_A            = (wp->variant_3 - 1) * 16;
+    wp->uv_frame_A         = (wp->variant_3 - 1) * 16;
     wp->cell_44            = Scr_cell_get(&wp->pos_38);
     wp->cell_C             = STAGE_CELLS[wp->cell_44].value;
     wp->matrix_18.f.key_14 = Stage_hed_model_get(st0e_w50_08_key_tbl[0]);
@@ -239,13 +239,13 @@ void st0e_w50_08_variant_1_1(ST0E_PANEL *wp)
     }
     if (lit == 0)
     {
-        wp->color_40 = 0x02808080;
-        wp->value_A += 2;
-        if ((uint8)wp->value_A >= 0x40)
+        wp->color_40    = 0x02808080;
+        wp->uv_frame_A += 2;
+        if ((uint8)wp->uv_frame_A >= 0x40)
         {
-            wp->value_A = 0;
+            wp->uv_frame_A = 0;
         }
-        anim = (uint8)wp->value_A;
+        anim = (uint8)wp->uv_frame_A;
         for (i = 0; i < 16; i++)
         {
             uv      = st0e_w50_08_uv_tbl_4[i];

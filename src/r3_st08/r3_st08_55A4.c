@@ -18,11 +18,11 @@ void st08_em08_init_0(ST08_ACTOR *wp)
     wp->velocity.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->value_F           = 0;
     wp->hit.flags_0       = 0;
     wp->rotation.v.y      = 0x400;
-    wp->hit.value_2       = 0x400;
+    wp->hit.angle_2       = 0x400;
     wp->hit.timer_4       = 0;
     if (wp->variant_3 == 0)
     {
@@ -49,7 +49,7 @@ void st08_em08_init_0(ST08_ACTOR *wp)
         ep->kind_2   = 0x1F;
         ep->value_44 = (sint32)wp;
     }
-    hit->value_8 = 0;
+    hit->hit_8 = 0;
     wp->routine_1++;
 }
 
@@ -77,10 +77,10 @@ void st08_em08_init_1(ST08_ACTOR *wp)
             case 1:
                 wp->position.x = ((rcos(++wp->value_E * 0x80 + 0x400) * 40) >> 12) - 0x100;
                 wp->position.z = ((rsin((wp->value_E + 8) * 0x80) * 40) >> 12) + 0x300;
-                hit->value_2 -= 0x80;
+                hit->angle_2 -= 0x80;
                 if (wp->value_E >= 0x10)
                 {
-                    hit->value_2   = 0xC00;
+                    hit->angle_2   = 0xC00;
                     wp->position.z = 0x2D8;
                     wp->value_F++;
                 }
@@ -96,10 +96,10 @@ void st08_em08_init_1(ST08_ACTOR *wp)
             case 3:
                 wp->position.x = ((rcos(++wp->value_E * 0x80 + 0xC00) * 40) >> 12) + 0x100;
                 wp->position.z = ((rsin((wp->value_E + 0x18) * 0x80) * 40) >> 12) + 0x300;
-                hit->value_2 -= 0x80;
+                hit->angle_2 -= 0x80;
                 if (wp->value_E >= 0x10)
                 {
-                    hit->value_2   = 0x400;
+                    hit->angle_2   = 0x400;
                     wp->position.z = 0x328;
                     wp->value_F    = 0;
                 }
@@ -120,19 +120,19 @@ void st08_em08_init_1(ST08_ACTOR *wp)
                 wp->rotation.v.y = (sint16)(wp->rotation.v.y - 0x100) - (wp->variant_3 ^ 1) * 48;
             }
         }
-        if (hit->value_8 & 0x8000000)
+        if (hit->hit_8 & 0x8000000)
         {
             if (wp->variant_3 == 0)
             {
-                Scene_work.value_A += ST08_SCENE.value_B + 1;
+                Scene_work.work_A += ST08_SCENE.score_add_B + 1;
             }
-            else if (Scene_work.value_A < 2)
+            else if (Scene_work.work_A < 2)
             {
-                Scene_work.value_A = 0;
+                Scene_work.work_A = 0;
             }
             else
             {
-                Scene_work.value_A = (uint8)(Scene_work.value_A - 1) - ST08_SCENE.value_B;
+                Scene_work.work_A = (uint8)(Scene_work.work_A - 1) - ST08_SCENE.score_add_B;
             }
             wp->value_D = 0x10;
         }
@@ -144,8 +144,8 @@ void st08_em08_init_1(ST08_ACTOR *wp)
     }
     pos = wp->position;
     pos.y -= 0x28;
-    Set_Atari(&pos, 0x4B, 0, 0x8000, wp->value_1, &hit->value_8, 0x4800000, 0, 0x80);
-    hit->value_8 = 0;
+    Set_Atari(&pos, 0x4B, 0, 0x8000, wp->work_id_1, &hit->hit_8, 0x4800000, 0, 0x80);
+    hit->hit_8 = 0;
     EM_Char_Move(wp);
     Model_Shadow_Trans(wp, 0x50, 0x200, 0);
 }
@@ -162,8 +162,8 @@ void st08_em08_atari_set(ST08_ACTOR *wp, ST08_HIT *hit)
 
     pos = wp->position;
     pos.y -= 0x1E;
-    Set_Atari(&pos, 0x1E, 0, 0x8000, wp->value_1, &hit->value_8, 0xC800000, 0x800000, 0x80);
-    hit->value_8 = 0;
+    Set_Atari(&pos, 0x1E, 0, 0x8000, wp->work_id_1, &hit->hit_8, 0xC800000, 0x800000, 0x80);
+    hit->hit_8 = 0;
 }
 
 void st08_em08_action_0(ST08_ACTOR *wp)
@@ -180,7 +180,7 @@ void st08_em08_action_0(ST08_ACTOR *wp)
     wp->velocity.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->flags_0 |= 2;
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
@@ -192,7 +192,7 @@ void st08_em08_action_0(ST08_ACTOR *wp)
     wp->scale.v.pad                                  = 0x4210;
     Model_work_init(wp, &wp->variant_3);
     EM_Char_Set(wp, 0, 0);
-    wp->hit.value_8 = 0;
+    wp->hit.hit_8 = 0;
     wp->routine_1++;
 }
 
@@ -207,7 +207,7 @@ void st08_em08_action_1(ST08_ACTOR *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation.v;
-    if (hit->value_8 & 0x20000000)
+    if (hit->hit_8 & 0x20000000)
     {
         Sound_call2(0x160, &wp->position);
         STAGE_SCENE_WORD(0x10)++;
@@ -256,10 +256,10 @@ void st08_em08_action_2(ST08_ACTOR *wp)
     wp->position_fixed.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position.y << 16;
     wp->position_fixed.z = wp->position.z << 16;
-    if (wp->position.z >= 0x400 || (wp->hit.value_8 & 0x4000000))
+    if (wp->position.z >= 0x400 || (wp->hit.hit_8 & 0x4000000))
     {
         id = 0x161;
-        if (wp->hit.value_8 & 0x4000000)
+        if (wp->hit.hit_8 & 0x4000000)
         {
             id = 0x162;
         }
@@ -346,7 +346,7 @@ void st08_em08_close_0(ST08_ACTOR *wp)
     wp->velocity.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     hit                   = &wp->hit;
     if (rand() & 1)
     {
@@ -365,12 +365,12 @@ void st08_em08_close_0(ST08_ACTOR *wp)
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
-    hit->flags_0                                     = 0;
-    hit->value_2                                     = wp->rotation.v.y;
-    hit->timer_4                                     = 0;
-    wp->scale.words[1]                               = 0x500;
-    wp->scale.words[0]                               = 0x5000500;
-    wp->position.y                                   = -0x64;
+    hit->flags_0       = 0;
+    hit->angle_2       = wp->rotation.v.y;
+    hit->timer_4       = 0;
+    wp->scale.words[1] = 0x500;
+    wp->scale.words[0] = 0x5000500;
+    wp->position.y     = -0x64;
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.z = wp->position_fixed_prev.z = wp->position.z << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
@@ -386,7 +386,7 @@ void st08_em08_close_0(ST08_ACTOR *wp)
         ep->value_44  = (sint32)wp;
         ep->variant_3 = 0;
     }
-    hit->value_8 = 0;
+    hit->hit_8 = 0;
     wp->routine_1++;
 }
 
@@ -438,9 +438,9 @@ void st08_em08_close_1(ST08_ACTOR *wp)
                 wp->rotation.v.y = (sint16)(wp->rotation.v.y - 0x100) - (wp->variant_3 ^ 1) * 48;
             }
         }
-        if (hit->value_8 & 0x8000000)
+        if (hit->hit_8 & 0x8000000)
         {
-            Scene_work.value_A += ST08_SCENE.value_B + 2;
+            Scene_work.work_A += ST08_SCENE.score_add_B + 2;
             wp->value_D = 0x10;
         }
     }
@@ -451,8 +451,8 @@ void st08_em08_close_1(ST08_ACTOR *wp)
     }
     pos = wp->position;
     pos.y -= 0x14;
-    Set_Atari(&pos, 0x4B, 0, 0x8000, wp->value_1, &hit->value_8, 0x4800000, 0, 0x80);
-    hit->value_8 = 0;
+    Set_Atari(&pos, 0x4B, 0, 0x8000, wp->work_id_1, &hit->hit_8, 0x4800000, 0, 0x80);
+    hit->hit_8 = 0;
     EM_Char_Move(wp);
     Model_Shadow_Trans(wp, 0x50, 0x200, 0);
 }

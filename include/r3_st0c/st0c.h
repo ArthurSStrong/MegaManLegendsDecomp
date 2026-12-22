@@ -12,7 +12,7 @@
 typedef struct
 {
     sint8 flags_0;   // 00
-    uint8 value_1;   // 01
+    uint8 work_id_1; // 01
     uint8 kind_2;    // 02
     uint8 variant_3; // 03
     uint8 reserved4; // 04
@@ -45,21 +45,21 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
-    uint16 value_50;                        // 50
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
+    uint16 acc_z_50;                        // 50
     uint8 reserved52[0x2];                  // 52
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     sint32 value_64;                        // 64
     uint8 reserved68[0x6];                  // 68
-    uint16 value_6E;                        // 6E
+    uint16 life_6E;                         // 6E
     uint8 reserved70[0x8];                  // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     sint16 value_7C;                        // 7C
     uint8 reserved7E[0x2];                  // 7E
-    sint32 value_80;                        // 80
+    sint32 dist_80;                         // 80
     uint8 reserved84[0x4];                  // 84
     void *model_88;                         // 88
     sint32 value_8C;                        // 8C
@@ -73,8 +73,8 @@ typedef struct
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[0x2];                  // AE
-    uint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    uint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     sint32 value_B4;                        // B4
     uint8 reservedB8[0x4];                  // B8
     sint32 value_BC;                        // BC
@@ -92,8 +92,8 @@ typedef struct
     uint8 reserved14C[0xC];                 // 14C
     STCOM_SVECTOR_W scale;                  // 158
     uint8 reserved160[0x8];                 // 160
-    uint8 value_168;                        // 168
-    uint8 value_169;                        // 169
+    uint8 eyes_168;                         // 168
+    uint8 mouth_169;                        // 169
     uint8 reserved16A[0x18];                // 16A
     sint16 value_182;                       // 182
     uint8 reserved184[0x2];                 // 184
@@ -149,7 +149,7 @@ typedef struct
     sint16 value_440;                       // 440
     uint16 value_442;                       // 442
     uint8 reserved444[0x4];                 // 444
-    uint8 value_448;                        // 448
+    uint8 demo_seq_no;                      // 448
     uint8 reserved449[0x7];                 // 449
     void *value_450;                        // 450
     sint32 value_454;                       // 454
@@ -241,27 +241,27 @@ struct ST0C_VIEW
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    sint16 value_44;                        // 44
-    sint16 value_46;                        // 46
-    sint16 value_48;                        // 48
+    sint16 vel_x_44;                        // 44
+    sint16 vel_y_46;                        // 46
+    sint16 vel_z_48;                        // 48
     uint8 reserved4A[0x2];                  // 4A
-    sint16 value_4C;                        // 4C
-    sint16 value_4E;                        // 4E
-    sint16 value_50;                        // 50
+    sint16 acc_x_4C;                        // 4C
+    sint16 acc_y_4E;                        // 4E
+    sint16 acc_z_50;                        // 50
     uint8 reserved52[0x2];                  // 52
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 value_64;                        // 64
     uint16 value_66;                        // 66
     uint8 reserved68[0x10];                 // 68
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     sint16 value_7C;                        // 7C
     uint8 reserved7E[0x26];                 // 7E
     sint32 value_A4;                        // A4
     uint8 reservedA8[0x4];                  // A8
     sint16 value_AC;                        // AC
     sint16 value_AE;                        // AE
-    sint16 value_B0;                        // B0
+    sint16 life_max_B0;                     // B0
     uint8 reservedB2[0x2];                  // B2
     sint32 value_B4;                        // B4
     uint8 reservedB8[0xC];                  // B8
@@ -296,7 +296,7 @@ typedef union
 typedef struct
 {
     uint8 flags_0;              // 00
-    uint8 value_1;              // 01
+    uint8 work_id_1;            // 01
     uint8 value_2;              // 02
     uint8 type_3;               // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];        // 04
@@ -337,7 +337,7 @@ typedef struct
     sint8 routine_0;        // 00
     uint8 reserved01;       // 01
     uint8 kind_2;           // 02
-    uint8 flag_3;           // 03
+    uint8 variant_3;        // 03
     uint8 reserved04[0x18]; // 04
     sint16 x_1C;            // 1C
     sint16 y_1E;            // 1E
@@ -347,7 +347,7 @@ typedef struct
     sint16 vy_32;           // 32
     sint16 vz_34;           // 34
     uint8 reserved36[0xA];  // 36
-    uint32 value_40;        // 40
+    uint32 rot_40;          // 40
     uint8 reserved44[4];    // 44
 } ST0C_SHOT_FX;
 
@@ -366,7 +366,7 @@ typedef struct
     STCOM_FIXED_VECTOR fixed_428;      // 428
     STCOM_SVECTOR pos_438;             // 438
     sint16 value_440;                  // 440
-    sint16 value_442;                  // 442
+    sint16 demo_rot_y;                 // 442
 } ST0C_PL;
 
 typedef void (*ST0C_PL_FUNC)(ST0C_PL *wp);
@@ -374,10 +374,10 @@ typedef void (*ST0C_PL_FUNC)(ST0C_PL *wp);
 // with ROCK_NEO's generic layout up to 0x88, then a model's draw data.
 typedef struct
 {
-    sint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 kind_2;  // 02
-    uint8 type_3;  // 03: 0x40 set for a shot fired by another object
+    sint8 flags_0;   // 00
+    uint8 work_id_1; // 01
+    uint8 kind_2;    // 02
+    uint8 type_3;    // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];
     uint8 flags_6; // 06
     uint8 reserved07;
@@ -442,7 +442,7 @@ extern uint8 st0c_event_1e_script_0[];
 extern uint8 st0c_event_1e_script_1[];
 extern void *st0c_room_layer_tbl[];
 extern void *st0c_room_spawn_tbl[];
-extern uint8 D_8010C47E;
+extern uint8 st0c_room0_exit0_stage; // exit record 0's stage: 3, or 0x1B later on
 extern void *st0c_room_exit_tbl[];
 extern uint8 st0c_room_fog_tbl[][0x28];
 extern uint8 st0c_room_shade_tbl[][8];

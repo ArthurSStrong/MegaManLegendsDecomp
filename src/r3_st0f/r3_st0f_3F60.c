@@ -20,7 +20,7 @@ void st0f_em26_02_variant_0(ST0F_OBJ *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->value_64);
+            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0)
             {
@@ -71,7 +71,7 @@ void st0f_em26_02_variant_1(ST0F_OBJ *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->value_64);
+            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0)
             {
@@ -160,7 +160,7 @@ void st0f_em26_02_common_init(ST0F_OBJ *wp)
     wp->rotation.y = 0xC00;
     wp->rotation.x = 0;
     wp->rotation.z = 0;
-    wp->value_64   = 0x80;
+    wp->turn_64    = 0x80;
     wp->velocity.z = 0;
     wp->velocity.y = 0;
     wp->velocity.x = 0;
@@ -169,12 +169,12 @@ void st0f_em26_02_common_init(ST0F_OBJ *wp)
     wp->scale.words[0]   = 0x1D701D7;
     wp->scale.words[1]   = 0x1D7;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->data_10          = st0f_em26_02_box;
     Sce_flag_off(0x223);
     EM_Char_Set(wp, 0, 0);
@@ -188,14 +188,14 @@ sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp)
     pl = &Player_work;
     if (pl->target_184 == wp)
     {
-        wp->value_64 =
+        wp->turn_64 =
             STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >> 3;
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st0f_stcom04_cam_target_4490.x = wp->value_180.x;
-        st0f_stcom04_cam_target_4490.y = wp->value_180.y - 0x20;
-        st0f_stcom04_cam_target_4490.z = wp->value_180.z;
+        st0f_stcom04_cam_target_4490.x = wp->joint_180.x;
+        st0f_stcom04_cam_target_4490.y = wp->joint_180.y - 0x20;
+        st0f_stcom04_cam_target_4490.z = wp->joint_180.z;
         Camera_move_set_pause(&st0f_stcom04_cam_target_4490, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);
@@ -215,7 +215,7 @@ sint32 st0f_em26_02_msg_get(void)
         Sce_flag_on(0x222);
         return 0x22;
     }
-    if (!func_80104798())
+    if (!st0f_st06_building_check())
     {
         return 0x23;
     }
@@ -252,7 +252,7 @@ sint32 st0f_em26_02_msg_get(void)
         STAGE_GAME_BYTE(0x78) = 0;
         return 1;
     }
-    if (!func_801047D8())
+    if (!st0f_st05_building_check())
     {
         return 0x23;
     }
@@ -290,7 +290,8 @@ sint32 st0f_em26_02_msg_get(void)
     return r;
 }
 
-uint8 func_80104798(void)
+// 1 with scene flag 0x1E set and the building ST06 repairs for 250 (repair_paid_30) whole.
+uint8 st0f_st06_building_check(void)
 {
     if (Sce_flag_test(0x1E))
     {
@@ -299,7 +300,8 @@ uint8 func_80104798(void)
     return 0;
 }
 
-uint8 func_801047D8(void)
+// The same with flag 0x27 and ST05's building (repair_paid_34).
+uint8 st0f_st05_building_check(void)
 {
     if (Sce_flag_test(0x27))
     {

@@ -7,7 +7,7 @@ void Title_chr_init(CODE14_WORK *wp, CODE14_SCRIPT *script)
     Model_work_init(wp, 0);
     *(uint32 *)&wp->scale.x        = 0x04000400;
     *(uint32 *)&wp->scale.z        = 0x42100400;
-    wp->table78                    = D_800979FC;
+    wp->table78                    = Title_chr_hit_box;
     wp->rotation.x                 = 0;
     wp->rotation.z                 = 0;
     wp->value64                    = 0;
@@ -283,7 +283,7 @@ void Title_chr_control(CODE800133D8_STATE *wp)
     sint32 i;
     CODE14_WORK *entry;
 
-    switch ((sint16)wp->value0a)
+    switch ((sint16)wp->routine_a)
     {
         case 0:
             if (Fade_busy == 0)
@@ -302,7 +302,7 @@ void Title_chr_control(CODE800133D8_STATE *wp)
                     }
                 }
                 wp->timer06 = 300;
-                wp->value0a++;
+                wp->routine_a++;
             }
             break;
         case 1:
@@ -313,7 +313,7 @@ void Title_chr_control(CODE800133D8_STATE *wp)
                 {
                     wp->index08 = 0;
                 }
-                wp->value0a++;
+                wp->routine_a++;
             }
             else
             {
@@ -323,7 +323,7 @@ void Title_chr_control(CODE800133D8_STATE *wp)
         case 2:
             if (Fade_busy == 0 && ((uint32)(wp->routine_0 - 4) < 2 || (sint8)wp->routine_0 == 6))
             {
-                wp->value0a = 0;
+                wp->routine_a = 0;
             }
             break;
     }

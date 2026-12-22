@@ -35,7 +35,7 @@ void stcom32_move_init(STCOM32_WORK *wp)
     else
     {
         i = 0;
-        while (stcom32_D_0078[i].stage_0 != Game_work.value_50)
+        while (stcom32_D_0078[i].stage_0 != Game_work.stage_no)
         {
             if (stcom32_D_0078[i].stage_0 < 0)
             {
@@ -121,8 +121,8 @@ void stcom32_pick_up(STCOM32_WORK *wp)
             }
             break;
         case 1:
-            pl->value_448 = 0x34;
-            wp->timer_A   = 0;
+            pl->demo_seq_no = 0x34;
+            wp->timer_A     = 0;
             wp->routine_1++;
             break;
         case 2:
@@ -138,7 +138,7 @@ void stcom32_pick_up(STCOM32_WORK *wp)
             }
             break;
         case 3:
-            if (pl->flags_A7 < 0)
+            if (pl->step_ctl < 0)
             {
                 Moji_param_exec(2, 0, stcom32_D_00A8[wp->variant_3], 0);
                 if (wp->variant_3 == 0)
@@ -170,7 +170,7 @@ void stcom32_pick_up(STCOM32_WORK *wp)
             {
                 if (wp->variant_3 == 0)
                 {
-                    pl->value_448 = 0x35;
+                    pl->demo_seq_no = 0x35;
                     wp->routine_1++;
                 }
                 else
@@ -181,7 +181,7 @@ void stcom32_pick_up(STCOM32_WORK *wp)
             }
             break;
         case 5:
-            if (pl->flags_A7 < 0)
+            if (pl->step_ctl < 0)
             {
                 wp->routine_1 = 0xA;
             }

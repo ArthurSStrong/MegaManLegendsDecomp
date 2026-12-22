@@ -28,11 +28,11 @@ void st03_shl15_init(STAGE_PROP *wp)
     wp->position_AC = wp->position;
     wp->rotation.x  = 0;
     wp->rotation.z  = 0;
-    wp->value_44    = 0;
-    wp->value_48    = 0;
+    wp->vel_xy_44   = 0;
+    wp->vel_z_48    = 0;
     wp->value_64    = 0;
     wp->value_70    = 0;
-    wp->value_74    = 0;
+    wp->air_word_74 = 0;
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
     wp->flags_BC = 0;
@@ -43,7 +43,7 @@ void st03_shl15_init(STAGE_PROP *wp)
     scale.z = 0x200;
     ScaleMatrix(&wp->matrix_8C.m, &scale);
     wp->value_6E              = 0x400;
-    wp->data_78               = st03_shl15_box2;
+    wp->box_78                = st03_shl15_box2;
     wp->data_10               = st03_shl15_box;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
@@ -79,8 +79,8 @@ void st03_shl15_action_0(STAGE_PROP *wp)
         case 0:
             wp->routine_2++;
             wp->u_C0.h[0] = 0;
-            wp->value_44  = 0;
-            wp->value_48  = 0;
+            wp->vel_xy_44 = 0;
+            wp->vel_z_48  = 0;
             // fall through
         case 1:
             if (pl->target_184 == wp)

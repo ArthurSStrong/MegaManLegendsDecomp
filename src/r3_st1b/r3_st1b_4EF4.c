@@ -24,17 +24,17 @@ void st1b_em0a_08_init(STAGE_OBJ *wp, uint16 *arg1)
 {
     wp->flags_0 |= 0x42;
     Model_work_init(wp, NULL);
-    wp->scale.words[0]          = 0x02000200;
-    wp->scale.words[1]          = 0x42100200;
-    wp->value_78                = 0;
-    wp->anim_AC                 = 0;
-    wp->anim_prev_AD            = 0xFF;
-    wp->u_C.b.byte_C            = 0;
-    wp->value_48.words.fraction = 0;
-    wp->value_44.words.integer  = 0;
-    wp->value_44.words.fraction = 0;
-    *arg1                       = (uint16)wp->position.y;
-    wp->routine_1               = 0;
+    wp->scale.words[0]           = 0x02000200;
+    wp->scale.words[1]           = 0x42100200;
+    wp->box_78                   = 0;
+    wp->anim_AC                  = 0;
+    wp->anim_prev_AD             = 0xFF;
+    wp->u_C.b.byte_C             = 0;
+    wp->vel_z_48.words.fraction  = 0;
+    wp->vel_xy_44.words.integer  = 0;
+    wp->vel_xy_44.words.fraction = 0;
+    *arg1                        = (uint16)wp->position.y;
+    wp->routine_1                = 0;
     wp->routine_0++;
 }
 
@@ -87,11 +87,11 @@ void st1b_em0a_00_pose_1(STAGE_OBJ *wp)
             wp->position_fixed.v.y += 0xFFFF0000;
             return;
         case 2:
-            wp->value_44.words.integer = -0x2000;
+            wp->vel_xy_44.words.integer = -0x2000;
             wp->routine_2++;
         case 3:
-            temp_v0                    = (uint16)wp->value_44.words.integer - 0x88;
-            wp->value_44.words.integer = temp_v0;
+            temp_v0                     = (uint16)wp->vel_xy_44.words.integer - 0x88;
+            wp->vel_xy_44.words.integer = temp_v0;
             wp->position_fixed.v.y += (sint32)(temp_v0 << 0x10) >> 0xC;
             return;
     }

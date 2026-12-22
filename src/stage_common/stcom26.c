@@ -20,18 +20,18 @@ void stcom26_move_init(STCOM26_WORK *wp)
     sint16 i;
 
     gw = &Game_work;
-    switch (gw->value_50)
+    switch (gw->stage_no)
     {
         case 5:
-            if (gw->value_52 == 0)
+            if (gw->sce_no == 0)
             {
                 wp->variant_3 = 0;
             }
-            else if (gw->value_52 == 1)
+            else if (gw->sce_no == 1)
             {
                 wp->variant_3 = 1;
             }
-            else if (gw->value_52 < 8)
+            else if (gw->sce_no < 8)
             {
                 wp->variant_3 = 2;
             }
@@ -41,15 +41,15 @@ void stcom26_move_init(STCOM26_WORK *wp)
             }
             break;
         case 6:
-            if (gw->value_52 == 0)
+            if (gw->sce_no == 0)
             {
                 wp->variant_3 = 4;
             }
-            else if (gw->value_52 < 6)
+            else if (gw->sce_no < 6)
             {
                 wp->variant_3 = 5;
             }
-            else if (gw->value_52 < 8)
+            else if (gw->sce_no < 8)
             {
                 wp->variant_3 = 6;
             }
@@ -59,7 +59,7 @@ void stcom26_move_init(STCOM26_WORK *wp)
             }
             break;
         case 8:
-            if (gw->value_52 < 8)
+            if (gw->sce_no < 8)
             {
                 wp->variant_3 = 8;
             }
@@ -75,7 +75,7 @@ void stcom26_move_init(STCOM26_WORK *wp)
             wp->variant_3 = 0xFF;
             break;
     }
-    if (gw->value_51 != 0)
+    if (gw->area_no != 0)
     {
         wp->variant_3 = 0xFF;
     }
@@ -122,7 +122,7 @@ void stcom26_erase(STCOM26_WORK *wp)
 }
 
 // Empty (routine 3).
-void stcom26_func_033C(void)
+void stcom26_move_nop_3(void)
 {
 }
 
@@ -177,13 +177,13 @@ void stcom26_gap_update(STCOM26_WORK *wp)
         }
         if ((flags & 0x50) == 0x50)
         {
-            if (ctl->value_1C > 0)
+            if (ctl->timer_1C > 0)
             {
-                ctl->value_1C--;
+                ctl->timer_1C--;
                 continue;
             }
             ctl->flags_F  = flags & ~0x10;
-            ctl->value_1C = 0xF;
+            ctl->timer_1C = 0xF;
         }
         for (j = 0; j < stcom26_count_tbl[wp->variant_3][0]; j++)
         {
@@ -198,9 +198,9 @@ void stcom26_gap_update(STCOM26_WORK *wp)
         }
         if (clear != 0)
         {
-            if (++ctl->value_1C >= 0x10)
+            if (++ctl->timer_1C >= 0x10)
             {
-                ctl->value_1C = 0;
+                ctl->timer_1C = 0;
                 if (!(ctl->flags_F & 0x40))
                 {
                     ctl->flags_F |= 1;
@@ -210,7 +210,7 @@ void stcom26_gap_update(STCOM26_WORK *wp)
         }
         else
         {
-            ctl->value_1C = 0;
+            ctl->timer_1C = 0;
         }
     }
 }
@@ -437,15 +437,15 @@ void stcom26_speed_set(STCOM25_WORK *wp)
                     wp->ctl.flags_F |= 0x60;
                     if (corner == 0x80)
                     {
-                        wp->ctl.value_1C = 0xF;
+                        wp->ctl.timer_1C = 0xF;
                     }
                     else if (corner == 0xA0)
                     {
-                        wp->ctl.value_1C = 0x1E;
+                        wp->ctl.timer_1C = 0x1E;
                     }
                     else
                     {
-                        wp->ctl.value_1C = 0xF0;
+                        wp->ctl.timer_1C = 0xF0;
                     }
                 }
                 else

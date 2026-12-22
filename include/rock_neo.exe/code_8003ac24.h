@@ -45,35 +45,35 @@ sint32 Map_obj_state_alive(sint32 bit);
 sint32 map_obj_state_cur(sint32 bit);
 sint32 map_obj_state_inc(sint32 row, sint32 bit);
 void map_obj_key_alive_clear(uint32 *out, uint32 key);
-extern uint32 D_80089F7C;
-extern uint32 D_80089F80;
-extern uint32 D_80089F84;
-extern uint32 D_80089F88;
-extern uint32 D_80089F8C;
-extern uint32 D_80089F90;
+extern uint32 Map_obj_st05_alive_key;
+extern uint32 Map_obj_st05_count_key;
+extern uint32 Map_obj_st06_alive_key_0;
+extern uint32 Map_obj_st06_alive_key_1;
+extern uint32 Map_obj_st06_alive_key_2;
+extern uint32 Map_obj_st06_count_key;
 
 void map_obj_repair_save(void);
 void Sce_flag_on(sint32 flag);
 void Sce_flag_off(sint32 flag);
 void map_obj_group_state_set(uint32 *remain, uint32 amount, uint32 key, sint32 row, sint32 flag);
-extern uint8 D_80097D74[][7];
+extern uint8 Map_obj_st06_state_tbl[][7];
 void map_obj_group7_state_set(uint32 *remain, uint32 amount, uint32 key, sint32 unused);
-extern uint32 D_80089F64;
-extern uint32 D_80089F68;
-extern uint32 D_80089F6C;
-extern uint32 D_80089F70;
-extern uint32 D_80089F74;
-extern uint32 D_80089F78;
+extern uint32 Map_obj_st05_group_key;
+extern uint32 Map_obj_st05_all_key;
+extern uint32 Map_obj_st06_group_key_0;
+extern uint32 Map_obj_st06_group_key_1;
+extern uint32 Map_obj_st06_group_key_2;
+extern uint32 Map_obj_st06_all_key;
 #define C8003AC24_GAME32(off) (*(uint32 *)(Game_work + (off)))
 #define C8003AC24_GAME_FLAG64 (*(uint16 *)(Game_work + 0x64))
-extern uint32 D_80089F24[2][2][4];
+extern uint32 Map_obj_key_tbl[2][2][4];
 extern sint16 D_8015D554;
 extern sint16 D_8015D556;
 extern sint16 D_8015D558;
 extern sint16 D_8015D7A0;
 extern sint16 D_8015D7A2;
 extern sint16 D_8015D7A4;
-extern uint32 D_800B6230[];
+extern uint32 Save_map_obj_state[]; // the save image's copy of Map_obj_state
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void map_obj_repair_load(void);
 uint32 Stage_hed_model_get(uint32 key);
@@ -81,6 +81,6 @@ uint32 Map_obj_model_swap(sint32 idx, uint32 key);
 void map_obj_model_put(sint32 idx, uint32 val);
 sint32 map_obj_state_set(sint32 a0, sint32 bit, uint32 val);
 void map_obj_key_count(uint8 *count, uint32 a1, uint32 a2);
-void func_8003BE38(void);
+void map_obj_nop_be38(void);
 
 #endif // CODE_8003AC24_H

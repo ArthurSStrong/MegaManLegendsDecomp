@@ -50,7 +50,7 @@ struct STCOM22_WORK
     uint8 value_B;         // 0B
     sint8 value_C;         // 0C
     sint8 value_D;         // 0D
-    sint8 value_E;         // 0E: lift speed
+    sint8 spd_y_E;         // 0E: lift speed
     sint8 value_F;         // 0F
     void *model_10;        // 10
     uint8 reserved14[4];   // 14
@@ -92,7 +92,7 @@ typedef struct
     STCOM_FIXED_VECTOR fixed_428;      // 428
     STCOM_SVECTOR pos_438;             // 438
     STCOM_SVECTOR rot_440;             // 440
-    uint8 value_448;                   // 448
+    uint8 demo_seq_no;                 // 448
 } STCOM22_PL_WORK;
 
 #define STCOM22_PL ((STCOM22_PL_WORK *)&Player_work)
@@ -103,9 +103,9 @@ typedef struct
     uint8 reserved00[0x7B];  // 00
     sint8 value_7B;          // 7B
     uint8 reserved7C[0x118]; // 7C
-    sint16 value_194;        // 194: set once the lift has carried the player in
-    sint16 value_196;        // 196: lift 0's height
-    sint16 value_198;        // 198: lift 1's height
+    sint16 lift_used;        // 194: set once the lift has carried the player in
+    sint16 lift_0_height;    // 196: lift 0's height
+    sint16 lift_1_height;    // 198: lift 1's height
     sint16 value_19A;        // 19A
 } STCOM22_GAME_WORK;
 

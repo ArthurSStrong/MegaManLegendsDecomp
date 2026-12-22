@@ -42,7 +42,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
             }
             break;
         case 2:
-            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->value_64);
+            turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0)
             {
@@ -63,7 +63,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
             }
             break;
         case 4:
-            turn           = Muku_angle(ctl->angle_0, wp->rotation.y, wp->value_64);
+            turn           = Muku_angle(ctl->angle_0, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
             if (turn == 0)
             {
@@ -81,7 +81,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
 
 void st0f_em13_03_model_init(ST0F_OBJ *wp)
 {
-    wp->value_64   = 0x80;
+    wp->turn_64    = 0x80;
     wp->rotation.z = 0;
     wp->rotation.x = 0;
     wp->flags_0 |= 2;
@@ -90,12 +90,12 @@ void st0f_em13_03_model_init(ST0F_OBJ *wp)
     wp->scale.words[0]   = 0x2000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->data_10          = st0f_em13_03_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_2 = 0;
@@ -108,14 +108,14 @@ sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
     pl = &Player_work;
     if (pl->target_184 == wp)
     {
-        wp->value_64 =
+        wp->turn_64 =
             STCOM_ABS(Muku(&wp->position, &pl->position, wp->rotation.y, 0x800)) >> 3;
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st0f_stcom04_cam_target_3cd8.x = wp->value_180.x;
-        st0f_stcom04_cam_target_3cd8.y = wp->value_180.y - 0x20;
-        st0f_stcom04_cam_target_3cd8.z = wp->value_180.z;
+        st0f_stcom04_cam_target_3cd8.x = wp->joint_180.x;
+        st0f_stcom04_cam_target_3cd8.y = wp->joint_180.y - 0x20;
+        st0f_stcom04_cam_target_3cd8.z = wp->joint_180.z;
         Camera_move_set_pause(&st0f_stcom04_cam_target_3cd8, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);

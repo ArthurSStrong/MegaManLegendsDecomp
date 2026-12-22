@@ -31,10 +31,10 @@ typedef struct
 // Sprite effects, 40 of them from 0x801EF000 (stride 0x50).
 typedef struct
 {
-    uint8 value_0; // 00
-    uint8 value_1; // 01
-    uint8 value_2; // 02
-    uint8 value_3; // 03
+    uint8 flags_0;   // 00
+    uint8 work_id_1; // 01
+    uint8 value_2;   // 02
+    uint8 value_3;   // 03
     uint8 reserved04[4];
     union
     {
@@ -69,39 +69,39 @@ typedef struct
     uint8 routine_2; // 02
     uint8 routine_3; // 03
     uint8 reserved04[4];
-    sint16 value_08; // 08
-    sint16 value_0a; // 0A
-    VECTOR vec_0c;   // 0C
-    sint32 value_1c; // 1C
-    sint32 value_20; // 20
-    sint32 value_24; // 24
-    VECTOR vec_28;   // 28
-    sint32 value_38; // 38
-    sint32 value_3c; // 3C
-    sint32 value_40; // 40
-    sint32 value_44; // 44
-    sint32 value_48; // 48
-    sint32 value_4c; // 4C
+    sint16 result_08;     // 08
+    sint16 timer_0a;      // 0A
+    VECTOR cam_pos_0c;    // 0C
+    sint32 cam_dist_1c;   // 1C
+    sint32 cam_rot_20;    // 20
+    sint32 cam_pitch_24;  // 24
+    VECTOR from_pos_28;   // 28
+    sint32 from_dist_38;  // 38
+    sint32 from_rot_3c;   // 3C
+    sint32 from_pitch_40; // 40
+    sint32 goal_x_44;     // 44
+    sint32 goal_y_48;     // 48
+    sint32 goal_z_4c;     // 4C
     uint8 reserved50[4];
-    sint32 value_54; // 54
-    sint32 value_58; // 58
-    sint32 value_5c; // 5C
-    sint32 value_60; // 60
-    sint16 value_64; // 64
-    uint16 value_66; // 66
-    VECTOR scale_68; // 68: scale of every sprite's matrix
-    VECTOR scale_78; // 78: scale of the selected part's model
-    SVECTOR rot_88;  // 88: rotation of the selected part's model
-    sint16 value_90; // 90
-    sint16 value_92; // 92
-    sint16 anim_94;  // 94
-    sint16 value_96; // 96
-    sint32 value_98; // 98
-    sint16 value_9c; // 9C
+    sint32 goal_dist_54;  // 54
+    sint32 goal_rot_58;   // 58
+    sint32 goal_pitch_5c; // 5C
+    sint32 weapon_60;     // 60
+    sint16 panel_x_64;    // 64
+    uint16 panel_y_66;    // 66
+    VECTOR scale_68;      // 68: scale of every sprite's matrix
+    VECTOR scale_78;      // 78: scale of the selected part's model
+    SVECTOR rot_88;       // 88: rotation of the selected part's model
+    sint16 menu_state_90; // 90
+    sint16 scroll_dir_92; // 92
+    sint16 anim_94;       // 94
+    sint16 stat_no_96;    // 96
+    sint32 price_98;      // 98
+    sint16 redraw_9c;     // 9C
     uint8 reserved9e[2];
-    uint8 value_a0; // A0: not cleared by sup_init
-    sint8 count_a1; // A1: countdown in sup_develop_run
-    sint8 found_a2; // A2: sup_develop_check's result
+    uint8 result_next_a0; // A0: not cleared by sup_init
+    sint8 count_a1;       // A1: countdown in sup_develop_run
+    sint8 found_a2;       // A2: sup_develop_check's result
     uint8 reserveda3;
 } SUP_WORK;
 
@@ -167,18 +167,18 @@ typedef struct
     SVECTOR rot;     // 54
     SVECTOR old_rot; // 5C
     uint8 reserved64[0x10];
-    uint8 value_74; // 74
-    uint8 value_75; // 75
-    uint8 value_76; // 76
-    uint8 value_77; // 77
+    uint8 air_flag;     // 74
+    uint8 air_flag_old; // 75
+    uint8 value_76;     // 76
+    uint8 value_77;     // 77
     uint8 reserved78[0xF8];
-    sint8 value_170; // 170
-    uint8 value_171; // 171
-    sint8 value_172; // 172
-    uint8 value_173; // 173
+    sint8 weapon_right_no;   // 170
+    uint8 weapon_left_no;    // 171
+    sint8 part_index;        // 172
+    uint8 weapon_left_equip; // 173
     uint8 reserved174[0x2DA];
-    sint8 value_44e; // 44E
-    uint8 value_44f; // 44F
+    sint8 weapon_mode;     // 44E
+    uint8 weapon_right_on; // 44F
     uint8 reserved450[0xA4];
     uint8 level_4f4[32][8]; // 4F4: part levels, eight per part kind
 } SUP_PLAYER;
@@ -227,18 +227,18 @@ extern uint8 sup_weapon_uv_tbl[][2]; // texture u, v by slot
 // Camera offsets for sup_cam_set.
 typedef struct
 {
-    sint16 value_0, value_2, value_4, value_6, value_8, value_a;
+    sint16 x_0, y_2, z_4, dist_6, rot_8, pitch_a;
 } SUP_CAM;
 
 extern SUP_CAM sup_cam_tbl[];
 extern SVECTOR sup_pl_pos_tbl[];
 extern SVECTOR sup_sprite_pos_tbl[];         // sprite positions; pad holds value_3
-extern uint16 sup_weapon_slot_tbl[];          // the slot of the equipped weapon (value_172)
+extern uint16 sup_weapon_slot_tbl[];          // the slot of the equipped weapon (part_index)
 extern uint16 sup_weapon_tbl[];               // weapon of each slot (flag 0x4C0 + id: available)
 extern uint8 sup_weapon_msg_tbl[][2];         // message by slot
 extern uint8 sup_weapon_stat_1_msg_tbl[];     // message of upgrade row 1, by slot
 extern uint8 sup_weapon_stat_4_msg_tbl[];     // message of upgrade row 4, by slot
-extern sint8 sup_pl_pos_index_tbl[];          // sup_pl_pos_tbl entry by Game_work.value_50
+extern sint8 sup_pl_pos_index_tbl[];          // sup_pl_pos_tbl entry by Game_work.stage_no
 
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
 void MojiTaskKill(void);

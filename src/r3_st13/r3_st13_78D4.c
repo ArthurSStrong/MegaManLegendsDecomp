@@ -12,7 +12,7 @@ void st13_w50_2b_init(STAGE_OBJ *wp)
     uint8 i;
     sint16 dx;
     sint16 dz;
-    rec = st13_w50_2b_room_tbl[Game_work.value_51];
+    rec = st13_w50_2b_room_tbl[Game_work.area_no];
     pl  = &STAGE_PL;
     switch (wp->routine_1)
     {
@@ -56,7 +56,7 @@ void st13_w50_2b_main_1(STAGE_OBJ *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(0x4C) || Sce_flag_test(0x645) || (sint8)STAGE_PL.value_74 == 0)
+            if (Sce_flag_test(0x4C) || Sce_flag_test(0x645) || (sint8)STAGE_PL.air_flag == 0)
             {
                 wp->routine_0 = 0;
                 wp->routine_1 = 0;
@@ -65,7 +65,7 @@ void st13_w50_2b_main_1(STAGE_OBJ *wp)
             wp->routine_2++;
             break;
         case 1:
-            if ((sint8)STAGE_PL.value_74 == 0)
+            if ((sint8)STAGE_PL.air_flag == 0)
             {
                 if (STAGE_PL.position.y >= -0x22)
                 {
@@ -94,7 +94,7 @@ void st13_w50_2b_main_2(STAGE_OBJ *wp)
             wp->routine_2++;
             // fall through
         case 1:
-            if (Scene_work.reserved00[0] != 0)
+            if (Scene_work.event_on_0 != 0)
             {
                 break;
             }
@@ -154,7 +154,7 @@ void st13_w50_2b_main_3(STAGE_OBJ *wp)
 void st13_w50_2b_main(STAGE_OBJ *wp)
 {
     st13_w50_2b_main_tbl[wp->routine_1](
-        wp, &st13_w50_2b_room_tbl[Game_work.value_51][wp->u_C.b.byte_C]);
+        wp, &st13_w50_2b_room_tbl[Game_work.area_no][wp->u_C.b.byte_C]);
 }
 
 void st13_w50_2b_move(STAGE_OBJ *wp)

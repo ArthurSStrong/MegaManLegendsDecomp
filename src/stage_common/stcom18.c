@@ -16,12 +16,12 @@ void stcom18_move(STCOM18_WORK *wp)
 
 void stcom18_move_init(STCOM18_WORK *wp)
 {
-    wp->sprite.value_12 = 0;
+    wp->sprite.rot_12 = 0;
     wp->flags_0 |= 0x22;
     if (!(wp->flags_F & 1))
     {
-        wp->sprite.value_E = 0x40;
-        wp->sprite.value_F = 0x80;
+        wp->sprite.u_E = 0x40;
+        wp->sprite.v_F = 0x80;
         if (!(wp->flags_F & 0x10))
         {
             wp->sprite.color_4.word = 0x2C808080;
@@ -36,13 +36,13 @@ void stcom18_move_init(STCOM18_WORK *wp)
     {
         if (!(wp->flags_F & 8))
         {
-            wp->sprite.value_E = stcom18_frame_tbl[0].a;
-            wp->sprite.value_F = stcom18_frame_tbl[0].b;
+            wp->sprite.u_E = stcom18_frame_tbl[0].a;
+            wp->sprite.v_F = stcom18_frame_tbl[0].b;
         }
         else
         {
-            wp->sprite.value_E = stcom18_frame2_tbl[0].a;
-            wp->sprite.value_F = stcom18_frame2_tbl[0].b;
+            wp->sprite.u_E = stcom18_frame2_tbl[0].a;
+            wp->sprite.v_F = stcom18_frame2_tbl[0].b;
         }
         wp->sprite.color_4.word = 0x2C808080;
         wp->sprite.mode_0       = 0x3D48000E;
@@ -52,7 +52,7 @@ void stcom18_move_init(STCOM18_WORK *wp)
     wp->sprite.pos_8[2] = wp->position.z;
     if (!(wp->flags_F & 2))
     {
-        wp->sprite.value_10 = 0x20;
+        wp->sprite.size_10 = 0x20;
         if (!(wp->flags_F & 0x10))
         {
             wp->kind_E = 4;
@@ -64,8 +64,8 @@ void stcom18_move_init(STCOM18_WORK *wp)
     }
     else
     {
-        wp->sprite.value_10 = 0x10;
-        wp->kind_E          = 8;
+        wp->sprite.size_10 = 0x10;
+        wp->kind_E         = 8;
     }
     if (!(wp->flags_F & 0x20))
     {
@@ -75,10 +75,10 @@ void stcom18_move_init(STCOM18_WORK *wp)
     {
         wp->timer_B = 0x4B;
     }
-    wp->data_10  = NULL;
-    wp->value_78 = 0;
-    wp->hit_BC   = 0;
-    Set_Atari(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->value_1, &wp->hit_BC,
+    wp->data_10 = NULL;
+    wp->box_78  = 0;
+    wp->hit_BC  = 0;
+    Set_Atari(&wp->position, wp->sprite.size_10, 0, 0xA000, wp->work_id_1, &wp->hit_BC,
               wp->kind_E | 0x8000000, 0, 0x80);
     if (Scr_line_check(wp))
     {
@@ -98,20 +98,20 @@ void stcom18_move_main(STCOM18_WORK *wp)
     wp->timer_B--;
     if (!(wp->flags_F & 1))
     {
-        wp->sprite.value_12 = (wp->sprite.value_12 + 8) & 0x3F;
+        wp->sprite.rot_12 = (wp->sprite.rot_12 + 8) & 0x3F;
     }
     else
     {
         frame = (0xF0 - wp->timer_B) % 6;
         if (!(wp->flags_F & 8))
         {
-            wp->sprite.value_E = stcom18_frame_tbl[frame].a;
-            wp->sprite.value_F = stcom18_frame_tbl[frame].b;
+            wp->sprite.u_E = stcom18_frame_tbl[frame].a;
+            wp->sprite.v_F = stcom18_frame_tbl[frame].b;
         }
         else
         {
-            wp->sprite.value_E = stcom18_frame2_tbl[frame].a;
-            wp->sprite.value_F = stcom18_frame2_tbl[frame].b;
+            wp->sprite.u_E = stcom18_frame2_tbl[frame].a;
+            wp->sprite.v_F = stcom18_frame2_tbl[frame].b;
         }
         wp->sprite.color_4.word = 0x2C808080;
         Pos_Shadow_Trans(&wp->position, 0x30, 0x200, 0);
@@ -141,7 +141,7 @@ void stcom18_move_main(STCOM18_WORK *wp)
     }
     else
     {
-        Set_Atari(&wp->position, wp->sprite.value_10, 0, 0xA000, wp->value_1, &wp->hit_BC,
+        Set_Atari(&wp->position, wp->sprite.size_10, 0, 0xA000, wp->work_id_1, &wp->hit_BC,
                   wp->kind_E | 0x8000000, 0, 0x80);
         wp->hit_BC = 0;
         hit        = Scr_line_check(wp);

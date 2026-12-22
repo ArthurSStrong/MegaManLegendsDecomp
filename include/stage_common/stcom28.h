@@ -50,9 +50,9 @@ typedef struct
     sint8 jump_74;                          // 74: set while it is in the air
     sint8 jump_prev_75;                     // 75
     uint8 reserved76[2];                    // 76
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[8];                    // 84
     STCOM_MATRIX matrix;                    // 8C
     STCOM_SVECTOR pos_AC;                   // AC: where it is drawn
@@ -65,13 +65,13 @@ typedef struct
 typedef struct
 {
     uint8 reserved00[0xA];
-    uint8 value_A; // ctl.kind_3C while it bursts
+    uint8 power_A; // ctl.kind_3C while it bursts
 } STCOM28_KIND;
 
 typedef void (*STCOM28_FUNC)(STCOM28_WORK *wp);
 
 extern STCOM28_FUNC stcom28_move_tbl[];  // by routine_0
-extern sint16 stcom28_box[];             // data_78
+extern sint16 stcom28_box[];             // box_78
 extern STCOM28_FUNC stcom28_state_tbl[]; // by routine_1
 extern uint16 stcom28_bob_tbl[];         // bobbing offsets, 32 steps
 extern uint16 stcom28_time_tbl[];        // move durations, 8 choices

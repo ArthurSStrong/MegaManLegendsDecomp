@@ -30,7 +30,7 @@ typedef struct
     sint16 pivot_16;       // E2: the corner's center (x)
     sint16 pivot_18;       // E4: (z)
     sint16 index_1A;       // E6: position in order_8
-    sint16 value_1C;       // E8
+    sint16 timer_1C;       // E8
     uint8 reserved1E[2];   // EA
 } STCOM25_CTL;
 
@@ -58,7 +58,7 @@ typedef struct
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     uint8 reserved64[0x14];                 // 64
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x10];                 // 7C
     STCOM_MATRIX matrix;                    // 8C
     STCOM_SVECTOR draw_pos;                 // AC

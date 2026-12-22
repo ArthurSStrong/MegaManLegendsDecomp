@@ -69,14 +69,14 @@ void st06_shl29_move(ST06_10C_B *wp)
     switch (wp->routine_0)
     {
         case 0:
-            wp->value_C      = 0;
-            wp->value_D      = 0;
+            wp->path_no_C    = 0;
+            wp->turn_left_D  = 0;
             wp->turn_64      = 0;
             wp->rotation.v.x = 0;
             wp->rotation.v.z = 0;
             wp->turn_64      = 0;
             wp->value_70     = 0;
-            wp->value_74     = 0;
+            wp->air_word_74  = 0;
             wp->color_B4     = 0x808080;
             wp->flags_0 |= 6;
             st06_shl29_matrix_set(wp, 0x200);
@@ -87,34 +87,34 @@ void st06_shl29_move(ST06_10C_B *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (wp->value_D == 0)
+            if (wp->turn_left_D == 0)
             {
                 if (wp->rotation.v.y == 0x800)
                 {
-                    if (wp->position.z >= st06_shl29_path_tbl[wp->value_C].limit_0)
+                    if (wp->position.z >= st06_shl29_path_tbl[wp->path_no_C].limit_0)
                     {
-                        wp->value_D = 8;
+                        wp->turn_left_D = 8;
                     }
                 }
                 else if (wp->rotation.v.y == 0x400 &&
-                         wp->position.x <= st06_shl29_path_tbl[wp->value_C].limit_0)
+                         wp->position.x <= st06_shl29_path_tbl[wp->path_no_C].limit_0)
                 {
-                    wp->value_D = 8;
+                    wp->turn_left_D = 8;
                 }
-                if (wp->value_D == 8)
+                if (wp->turn_left_D == 8)
                 {
-                    if (st06_shl29_path_tbl[wp->value_C].turn_2 == 0)
+                    if (st06_shl29_path_tbl[wp->path_no_C].turn_2 == 0)
                     {
                         Close_SHL_WORK(wp);
                         break;
                     }
-                    wp->value_C++;
+                    wp->path_no_C++;
                 }
             }
             else
             {
-                wp->rotation.v.y += st06_shl29_path_tbl[wp->value_C - 1].turn_2;
-                wp->value_D--;
+                wp->rotation.v.y += st06_shl29_path_tbl[wp->path_no_C - 1].turn_2;
+                wp->turn_left_D--;
             }
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
             wp->position.y       = Scr_height_check(wp);

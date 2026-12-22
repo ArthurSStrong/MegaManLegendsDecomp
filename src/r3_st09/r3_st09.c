@@ -19,7 +19,7 @@ void st09_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    room                      = Game_work.value_51;
+    room                      = Game_work.area_no;
     STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[room].w;
     STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[room].h;
     STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[room].x0;
@@ -33,43 +33,43 @@ void st09_room_init(void)
     switch (room)
     {
         case 0:
-            if (STAGE_GAME_VALUE_52 >= 7)
+            if (STAGE_GAME_SCE_NO >= 7)
             {
-                D_8011D4B2 = 0x1B;
+                st09_room0_exit0_stage = 0x1B;
             }
             else
             {
-                D_8011D4B2 = 3;
+                st09_room0_exit0_stage = 3;
             }
             break;
         case 1:
-            if (STAGE_GAME_VALUE_52 >= 7)
+            if (STAGE_GAME_SCE_NO >= 7)
             {
-                D_8011D542 = 0x1B;
+                st09_room1_exit0_stage = 0x1B;
             }
             else
             {
-                D_8011D542 = 3;
+                st09_room1_exit0_stage = 3;
             }
             break;
         case 2:
             if (Sce_flag_test(6) && !Sce_flag_test(0x2C))
             {
-                D_8011D67B = 1;
+                st09_room2_exit0_room = 1;
             }
             else
             {
-                D_8011D67B = 0;
+                st09_room2_exit0_room = 0;
             }
             break;
     }
-    pl->value_44E   = 1;
-    spawn           = st09_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_EXITS = st09_room_exit_tbl[Game_work.value_51];
+    pl->weapon_mode = 1;
+    spawn           = st09_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_EXITS = st09_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st09_room_shade_tbl[st09_room_shade_idx[Game_work.value_51]],
-                 st09_room_fog_tbl[Game_work.value_51]);
-    Automap_room_set(st09_room_automap_tbl[Game_work.value_51]);
+    Fog_room_set(st09_room_shade_tbl[st09_room_shade_idx[Game_work.area_no]],
+                 st09_room_fog_tbl[Game_work.area_no]);
+    Automap_room_set(st09_room_automap_tbl[Game_work.area_no]);
     st09_room_reset();
 }
 
@@ -83,7 +83,7 @@ void st09_room_reset(void)
 // Runs the current room's script.
 void st09_room_script(void)
 {
-    st09_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st09_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 void st09_room0_script_0(STAGE_ROOM *wp)
@@ -147,7 +147,7 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
                 Sce_camera_work.cmd_C0 = st09_event_17_camera;
-                wp->tbl_A4             = st09_event_17_script;
+                wp->script_A4          = st09_event_17_script;
                 STAGE_PL.routine_0     = 3;
                 STAGE_PL.routine_1     = 1;
                 STAGE_PL.fixed_428.x   = 0x58620000;
@@ -155,11 +155,11 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
                 STAGE_PL.fixed_428.z   = 0x1D8B0000;
                 STAGE_PL.flags_bd |= 0x10;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-                STAGE_PL.value_442 = 0xDD4;
-                STAGE_PL.value_440 = 0;
-                STAGE_PL.value_444 = 0;
-                STAGE_PL.value_448 = 0x30;
-                wp->timer_C        = 0x1E;
+                STAGE_PL.rot_saved_y = 0xDD4;
+                STAGE_PL.rot_saved_x = 0;
+                STAGE_PL.rot_saved_z = 0;
+                STAGE_PL.demo_seq_no = 0x30;
+                wp->timer_C          = 0x1E;
                 wp->routine_6++;
                 Obj_work_flag_change(0x3FE, 5);
                 obj->flags_0 |= 3;
@@ -180,18 +180,18 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
             {
                 if (wp->timer_C == 0x24)
                 {
-                    STAGE_PL.value_448 = 0xD;
+                    STAGE_PL.demo_seq_no = 0xD;
                 }
                 if (wp->timer_C != 0 && --wp->timer_C != 0)
                 {
-                    STAGE_PL.value_442 =
-                        (STAGE_PL.value_442 +
-                         Muku(&pl->position, &obj->position, (sint16)STAGE_PL.value_442, 0x20)) &
+                    STAGE_PL.rot_saved_y =
+                        (STAGE_PL.rot_saved_y +
+                         Muku(&pl->position, &obj->position, (sint16)STAGE_PL.rot_saved_y, 0x20)) &
                         0xFFF;
                 }
                 else
                 {
-                    pl->value_448 = 0x30;
+                    pl->demo_seq_no = 0x30;
                     wp->routine_6++;
                 }
             }
@@ -210,9 +210,9 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
     }
     if (wp->routine_6 != 0 && wp->routine_6 < 3)
     {
-        if (*(uint8 *)wp->tbl_A4 != 0xFF)
+        if (*(uint8 *)wp->script_A4 != 0xFF)
         {
-            wp->tbl_A4[1](wp);
+            wp->script_A4[1](wp);
         }
     }
     if (wp->routine_6 != 0 && wp->routine_6 < 3 && Sce_skip_check())
@@ -228,10 +228,10 @@ void st09_event_17_step_0(STAGE_ROOM_WORK *wp)
         pl->fixed_428.y = 0xFDBF0000;
         pl->fixed_428.z = 0x1D8B0000;
         Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-        pl->value_442 = 0x961;
-        pl->value_440 = 0;
-        pl->value_444 = 0;
-        pl->value_448 = 0x30;
+        pl->rot_saved_y = 0x961;
+        pl->rot_saved_x = 0;
+        pl->rot_saved_z = 0;
+        pl->demo_seq_no = 0x30;
     }
 }
 
@@ -318,7 +318,7 @@ void st09_gunner_move(ST09_VIEW *wp)
     STAGE_ACTOR_EXT *ext;
     STCOM_SVECTOR *save;
 
-    wp->value_AD            = wp->value_AC;
+    wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
@@ -326,9 +326,9 @@ void st09_gunner_move(ST09_VIEW *wp)
     wp->ext.u_2.h           = rand();
     st09_gunner_tbl[wp->routine_0](wp);
     ext = &wp->ext;
-    if (wp->value_AD != wp->value_AC)
+    if (wp->anim_prev_AD != wp->anim_AC)
     {
-        EM_Char_Set2(wp, wp->value_AC, 0);
+        EM_Char_Set2(wp, wp->anim_AC, 0);
     }
     else
     {
@@ -365,10 +365,10 @@ void st09_gunner_move(ST09_VIEW *wp)
     {
         ext->pos_C = wp->vec_180;
         ext->pos_C.y += 30;
-        Set_Atari(&ext->pos_C, 0x50, 0, 0x8000, wp->value_1, &ext->value_14,
-                  ext->value_8 | 0x4880000, 0x800000, 0);
+        Set_Atari(&ext->pos_C, 0x50, 0, 0x8000, wp->value_1, &ext->hit_14,
+                  ext->power_8 | 0x4880000, 0x800000, 0);
     }
-    ext->value_14 = 0;
+    ext->hit_14 = 0;
 }
 
 void st09_gunner_init(ST09_VIEW *wp)
@@ -386,10 +386,10 @@ void st09_gunner_init(ST09_VIEW *wp)
     wp->u_15C.w[0]              = 0x200;
     wp->ext.flags_0             = 0x26;
     *(sint32 *)&wp->ext.u_4     = 0;
-    *(sint32 *)&wp->ext.value_8 = 0;
-    wp->ext.value_14            = 0;
+    *(sint32 *)&wp->ext.power_8 = 0;
+    wp->ext.hit_14              = 0;
     wp->ext.value_18            = 0;
-    Search_Player_Init(wp->ext.u_24.track, Em_param_tbl[wp->kind_2]->value_F, -0x60);
+    Search_Player_Init(wp->ext.u_24.track, Em_param_tbl[wp->kind_2]->track_F, -0x60);
     wp->ext.u_34.h[0]         = 0;
     wp->ext.u_34.h[1]         = 0;
     wp->ext.u_3C.h[0]         = 0;
@@ -398,14 +398,14 @@ void st09_gunner_init(ST09_VIEW *wp)
     wp->ext.u_44.fx[0]        = (STAGE_FX *)Obj_id_work(wp->ext.obj_40->u_C.b.byte_D);
     wp->ext.u_44.fx[1]        = (STAGE_FX *)Obj_id_work(wp->ext.obj_40->u_E.b.byte_E);
     life                      = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78               = st09_gunner_box;
+    wp->box_78                = st09_gunner_box;
     wp->value_10              = 0;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
-    wp->value_6E              = life;
-    wp->value_B0              = life;
-    wp->value_B2              = life;
+    wp->life_6E               = life;
+    wp->life_max_B0           = life;
+    wp->life_prev_B2          = life;
     EM_Char_Set(wp, 0, 0);
     wp->u_15C.h[1] = 0x4210;
 }
@@ -475,9 +475,9 @@ void st09_gunner_main(ST09_VIEW *wp)
     {
         ext->u_34.h[0]--;
     }
-    if (ext->value_A != 0)
+    if (ext->timer_A != 0)
     {
-        ext->value_A--;
+        ext->timer_A--;
     }
     if (ext->u_34.h[1] != 0)
     {
@@ -533,9 +533,9 @@ void st09_gunner_spin_main(ST09_VIEW *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ext->flags_0 &= ~1;
     }
-    if (ext->value_A != 0)
+    if (ext->timer_A != 0)
     {
-        ext->value_A--;
+        ext->timer_A--;
     }
     if (ext->flags_0 & 0x800)
     {
@@ -575,9 +575,9 @@ void st09_gunner_wait(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2    = 1;
-            wp->value_AC     = 0;
+            wp->anim_AC      = 0;
             wp->ext.u_4.h[0] = 30;
-            wp->ext.value_8  = 0;
+            wp->ext.power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
@@ -595,16 +595,16 @@ void st09_gunner_walk(ST09_VIEW *wp)
 
     ext              = &wp->ext;
     wp->ext.u_58.obj = STAGE_PL_OBJ;
-    if (wp->ext.value_14 & 0x2000000)
+    if (wp->ext.hit_14 & 0x2000000)
     {
-        wp->ext.value_8 = 0;
+        wp->ext.power_8 = 0;
     }
     switch (wp->routine_2)
     {
         case 0:
             wp->routine_2     = 1;
-            wp->value_AC      = 1;
-            wp->ext.value_8   = 0;
+            wp->anim_AC       = 1;
+            wp->ext.power_8   = 0;
             wp->ext.u_34.h[1] = (wp->ext.u_2.h & 0x1F) + 0x10;
             if (wp->variant_3 == 0)
             {
@@ -645,7 +645,7 @@ void st09_gunner_walk(ST09_VIEW *wp)
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
             }
-            if ((uint32)wp->value_80 <= 0x1FFFF)
+            if ((uint32)wp->dist_80 <= 0x1FFFF)
             {
                 wp->routine_1             = 12;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -715,16 +715,16 @@ void st09_gunner_run(ST09_VIEW *wp)
 
     ext              = &wp->ext;
     wp->ext.u_58.obj = STAGE_PL_OBJ;
-    if (wp->ext.value_14 & 0x2000000)
+    if (wp->ext.hit_14 & 0x2000000)
     {
-        wp->ext.value_8 = 0;
+        wp->ext.power_8 = 0;
     }
     switch (wp->routine_2)
     {
         case 0:
             wp->routine_2   = 1;
-            wp->value_AC    = 2;
-            wp->ext.value_8 = Em_param_tbl[wp->kind_2]->value_A;
+            wp->anim_AC     = 2;
+            wp->ext.power_8 = Em_param_tbl[wp->kind_2]->power_A;
             // fall through
         case 1:
             if (wp->u_A4.b[2] == 2)
@@ -749,7 +749,7 @@ void st09_gunner_run(ST09_VIEW *wp)
                 wp->position_fixed.y      = wp->position_fixed_prev.y;
                 break;
             }
-            if ((ext->u_5C.w & 0xF00) || (ext->value_14 & 0x2000000))
+            if ((ext->u_5C.w & 0xF00) || (ext->hit_14 & 0x2000000))
             {
                 wp->position              = wp->position_prev;
                 wp->position_fixed        = wp->position_fixed_prev;
@@ -757,7 +757,7 @@ void st09_gunner_run(ST09_VIEW *wp)
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
             }
-            if ((uint32)wp->value_80 > 0x480000 &&
+            if ((uint32)wp->dist_80 > 0x480000 &&
                 Angle_range_check(&ext->u_58.obj->position_fixed.v, ext->u_58.obj->rotation.y,
                                   0x800, &wp->position_fixed, wp->rotation.y, 0x400))
             {
@@ -781,8 +781,8 @@ void st09_gunner_stand(ST09_VIEW *wp)
     if (wp->routine_2 == 0)
     {
         wp->routine_2   = 1;
-        wp->value_AC    = 0;
-        wp->ext.value_8 = 0;
+        wp->anim_AC     = 0;
+        wp->ext.power_8 = 0;
     }
 }
 
@@ -796,11 +796,11 @@ void st09_gunner_turn(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 5;
+            wp->anim_AC   = 5;
             wp->u_64.h[1] =
                 Muku(&wp->position, &wp->ext.u_58.obj->position, wp->rotation.y, 0x800) >> 2;
             wp->ext.u_4.h[0] = 4;
-            wp->ext.value_8  = 0;
+            wp->ext.power_8  = 0;
             wp->ext.obj_40->u_E.b.byte_F |= 1;
             wp->ext.u_44.fx[0]->routine_1 = 0;
             wp->ext.u_44.fx[1]->routine_1 = 0;
@@ -827,9 +827,9 @@ void st09_gunner_turn_around(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2    = 1;
-            wp->value_AC     = 5;
+            wp->anim_AC      = 5;
             wp->ext.u_4.h[0] = 16;
-            wp->ext.value_8  = 0;
+            wp->ext.power_8  = 0;
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + 0x80) & 0xFFF;
@@ -850,11 +850,11 @@ void st09_gunner_knock_back(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 0x20;
-            ext->value_8  = 0;
+            wp->anim_AC   = 0x20;
+            ext->power_8  = 0;
             ext->flags_0 &= ~0x20;
             wp->rotation.y &= 0xFFF;
-            if (wp->value_6E <= 0)
+            if (wp->life_6E <= 0)
             {
                 ext->flags_0 &= ~4;
             }
@@ -886,7 +886,7 @@ void st09_gunner_knock_back(ST09_VIEW *wp)
                 }
                 if (ext->u_5C.w & 0x1000)
                 {
-                    wp->value_AC  = 0x21;
+                    wp->anim_AC   = 0x21;
                     wp->routine_2 = 4;
                     wp->u_44.h[0] = -0xA0;
                     wp->u_44.h[1] = 0;
@@ -932,11 +932,11 @@ void st09_gunner_knock_forward(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 0x1E;
-            ext->value_8  = 0;
+            wp->anim_AC   = 0x1E;
+            ext->power_8  = 0;
             ext->flags_0 &= ~0x20;
             wp->rotation.y &= 0xFFF;
-            if (wp->value_6E <= 0)
+            if (wp->life_6E <= 0)
             {
                 ext->flags_0 &= ~4;
             }
@@ -968,7 +968,7 @@ void st09_gunner_knock_forward(ST09_VIEW *wp)
                 }
                 if (ext->u_5C.w & 0x1000)
                 {
-                    wp->value_AC  = 0x1F;
+                    wp->anim_AC   = 0x1F;
                     wp->routine_2 = 4;
                     wp->u_44.h[0] = 0xA0;
                     wp->u_44.h[1] = 0;
@@ -1015,9 +1015,9 @@ void st09_gunner_knock_back_end(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 0x1C;
+            wp->anim_AC   = 0x1C;
             ext->u_4.h[0] = 7;
-            ext->value_8  = 0;
+            ext->power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] >= 0)
@@ -1077,9 +1077,9 @@ void st09_gunner_knock_forward_end(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 0x1D;
+            wp->anim_AC   = 0x1D;
             ext->u_4.h[0] = 13;
-            ext->value_8  = 0;
+            ext->power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
@@ -1150,9 +1150,9 @@ void st09_gunner_fall(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2 = 1;
-            wp->value_AC  = 0x11;
+            wp->anim_AC   = 0x11;
             ext->u_4.h[0] = 10;
-            ext->value_8  = 0;
+            ext->power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
@@ -1171,7 +1171,7 @@ void st09_gunner_fall(ST09_VIEW *wp)
                 break;
             }
             wp->routine_2 = 3;
-            wp->value_AC  = 0x12;
+            wp->anim_AC   = 0x12;
             ext->u_4.h[0] = 3;
             // fall through
         case 3:
@@ -1207,15 +1207,15 @@ void st09_gunner_back_off(ST09_VIEW *wp)
     {
         case 0:
             wp->routine_2    = 1;
-            wp->value_AC     = 0x13;
+            wp->anim_AC      = 0x13;
             wp->ext.u_4.h[0] = 13;
-            wp->ext.value_8  = 0;
+            wp->ext.power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
             {
                 wp->routine_2 = 2;
-                wp->value_AC  = 0;
+                wp->anim_AC   = 0;
                 ext->u_4.h[0] = 6;
             }
             else
@@ -1257,22 +1257,22 @@ void st09_gunner_leap(ST09_VIEW *wp)
             wp->routine_2 = 1;
             if (ext->flags_0 & 8)
             {
-                wp->value_AC  = 0x18;
+                wp->anim_AC   = 0x18;
                 wp->u_48.h[0] = -0x1C;
             }
             else
             {
-                wp->value_AC  = 0x14;
+                wp->anim_AC   = 0x14;
                 wp->u_48.h[0] = 0x1C;
             }
             ext->u_4.h[0] = 5;
-            ext->value_8  = 0;
+            ext->power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
             {
                 wp->routine_2 = 2;
-                wp->value_AC++;
+                wp->anim_AC++;
                 ext->u_4.h[0] = 10;
                 Sound_call2(0xB7, &wp->position);
             }
@@ -1321,7 +1321,7 @@ void st09_gunner_leap(ST09_VIEW *wp)
                     }
                 }
                 wp->routine_2 = 3;
-                wp->value_AC++;
+                wp->anim_AC++;
                 ext->u_4.h[0] = 4;
             }
             break;
@@ -1367,14 +1367,14 @@ void st09_gunner_dash(ST09_VIEW *wp)
             wp->routine_2 = 1;
             if (wp->ext.flags_0 & 8)
             {
-                wp->value_AC = 0x1B;
+                wp->anim_AC = 0x1B;
             }
             else
             {
-                wp->value_AC = 0x17;
+                wp->anim_AC = 0x17;
             }
             ext->u_4.h[0] = 6;
-            ext->value_8  = 0;
+            ext->power_8  = 0;
             // fall through
         case 1:
             if (--ext->u_4.h[0] < 0)
@@ -1453,22 +1453,22 @@ sint32 st09_gunner_damage(ST09_VIEW *wp)
     STAGE_ACTOR_EXT *ext;
 
     ext = &wp->ext;
-    if ((wp->ext.u_4C.i = wp->ext.value_14 & 0xFFFFFF) != 0)
+    if ((wp->ext.u_4C.i = wp->ext.hit_14 & 0xFFFFFF) != 0)
     {
-        if (wp->ext.value_14 & 0x38000000)
+        if (wp->ext.hit_14 & 0x38000000)
         {
-            wp->value_B2 = wp->value_6E;
-            wp->value_6E -= wp->ext.u_4C.i;
-            if (wp->value_6E <= 0)
+            wp->life_prev_B2 = wp->life_6E;
+            wp->life_6E -= wp->ext.u_4C.i;
+            if (wp->life_6E <= 0)
             {
                 wp->ext.flags_0 = (wp->ext.flags_0 & ~2) | 0x820;
                 wp->ext.u_4C.i  = Em_param_tbl[wp->kind_2]->limit_9;
             }
             if (wp->ext.flags_0 & 0x20)
             {
-                wp->ext.value_A += wp->ext.u_4C.i;
-                if ((wp->ext.value_14 & 0x20000000) ||
-                    wp->ext.value_A >= Em_param_tbl[wp->kind_2]->limit_9)
+                wp->ext.timer_A += wp->ext.u_4C.i;
+                if ((wp->ext.hit_14 & 0x20000000) ||
+                    wp->ext.timer_A >= Em_param_tbl[wp->kind_2]->limit_9)
                 {
                     Sound_call2(0xA2, &wp->position);
                     if (wp->ext.from_1C.pad & 1)
@@ -1500,15 +1500,15 @@ sint32 st09_gunner_damage(ST09_VIEW *wp)
                         }
                     }
                     *(uint16 *)&wp->routine_2 = 0;
-                    ext->value_A              = 0;
+                    ext->timer_A              = 0;
                 }
                 else
                 {
                     Sound_call2(0xA0, &wp->position);
                 }
             }
-            else if ((wp->ext.value_14 & 0x20000000) ||
-                     wp->ext.value_A >= Em_param_tbl[wp->kind_2]->limit_9)
+            else if ((wp->ext.hit_14 & 0x20000000) ||
+                     wp->ext.timer_A >= Em_param_tbl[wp->kind_2]->limit_9)
             {
                 Sound_call2(0xA2, &wp->position);
             }

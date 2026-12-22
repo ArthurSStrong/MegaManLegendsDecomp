@@ -77,9 +77,9 @@ void st06_crab_mgr_reset(STAGE_OBJ *wp)
     ST06_CRAB *crab;
     sint32 i;
 
-    D_8012BAA8      = 0;
-    st06_crab_kills = 0;
-    st06_crab_alive = 0;
+    st06_crab_shot_count = 0;
+    st06_crab_kills      = 0;
+    st06_crab_alive      = 0;
     for (i = 0; i < 7; i++)
     {
         crab  = st06_crab_tbl[i];
@@ -136,7 +136,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
                 {
                     crab->u_C.b.byte_C &= ~2;
                     variant = 0;
-                    if (track->u_3C.b.value_7 >= 2 && track->u_3C.b.value_7 < 6 &&
+                    if (track->u_3C.b.spot_no_7 >= 2 && track->u_3C.b.spot_no_7 < 6 &&
                         (track->random_6 & 3))
                     {
                         variant = !Sce_flag_test(0x625);
@@ -169,7 +169,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
                     {
                         ctl->owner_0->routine_1 = 2;
                     }
-                    D_8012BAA8++;
+                    st06_crab_shot_count++;
                 }
             }
             if ((crab->u_C.b.byte_C & 1) && crab->flags_0 != 0)
@@ -190,7 +190,7 @@ void st06_crab_mgr_main(STAGE_OBJ *wp)
             }
         }
     }
-    if (st06_crab_kills == 3 && D_8012BAA8 < 3)
+    if (st06_crab_kills == 3 && st06_crab_shot_count < 3)
     {
         Sce_flag_on(0x627);
     }
@@ -323,7 +323,7 @@ sint32 st06_crab_mgr_pick(STAGE_OBJ *wp)
     }
     if (chase)
     {
-        func_8005D4D4();
+        Gauge_life_alert();
     }
     else
     {

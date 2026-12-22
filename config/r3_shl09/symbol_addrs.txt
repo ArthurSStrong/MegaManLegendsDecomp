@@ -28,3 +28,4 @@ shl09_beam_reach_tbl = 0x800D9758;
 shl09_beam_size_tbl = 0x800D9778;
 shl09_beam_scale_tbl = 0x800D9798;
 shl09_front_size_tbl = 0x800D97D8;
+shl09_beam_box = 0x800D96F8;

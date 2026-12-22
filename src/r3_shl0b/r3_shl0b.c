@@ -16,15 +16,15 @@ void shl0b_init(SHL_WORK *wp)
     Homing_target_clear(wp->bit_d);
     wp->box_78   = &shl0b_box;
     wp->value_74 = 1;
-    wp->value_cc = 0xF0;
+    wp->timer_cc = 0xF0;
     wp->col_bc   = 0;
     wp->col_c0   = 0;
     wp->col_c4   = 0;
     wp->col_c8   = 0;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
-    wp->value_d0 = Player_work.value_54c;
-    wp->value_d4 = Player_weapon_attack_calc(&Player_work, 0xB);
+    wp->level_d0 = Player_work.weapon_11_attack_level;
+    wp->power_d4 = Player_weapon_attack_calc(&Player_work, 0xB);
     rot.vx       = 0;
     rot.vy       = wp->rot_y & 0xFFF;
     rot.vz       = 0;
@@ -58,7 +58,7 @@ void shl0b_init(SHL_WORK *wp)
     v.vx           = 0x200;
     v.vy           = 0x300;
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
-    if (wp->value_d0)
+    if (wp->level_d0)
     {
         wp->draw.mdl.color_b4 = 0x8080C0;
     }
@@ -126,9 +126,9 @@ void shl0b_wait(SHL_WORK *wp)
     wp->draw.mdl.pos.vx = wp->pos.vx;
     wp->draw.mdl.pos.vy = wp->pos.vy;
     wp->draw.mdl.pos.vz = wp->pos.vz;
-    if (--wp->value_cc == 0)
+    if (--wp->timer_cc == 0)
     {
-        wp->value_cc  = 0x3C;
+        wp->timer_cc  = 0x3C;
         wp->routine_0 = 3;
     }
     shl0b_atari_set(wp, 0x6000);
@@ -140,7 +140,7 @@ void shl0b_fuse(SHL_WORK *wp)
 {
     sint32 *timer; // retail keeps &wp->value_cc in a saved register from the start
 
-    timer = &wp->value_cc;
+    timer = &wp->timer_cc;
     if (Shot_map_check(wp, 0) == 0x7FFF)
     {
         goto end;
@@ -162,7 +162,7 @@ void shl0b_fuse(SHL_WORK *wp)
         }
         wp->draw.mdl.color_b4 = 0xE0E0E0;
     }
-    else if (wp->value_d0)
+    else if (wp->level_d0)
     {
         wp->draw.mdl.color_b4 = 0x8080C0;
     }
@@ -188,7 +188,7 @@ void shl0b_atari_set(SHL_WORK *wp, uint16 arg)
     p.vx = wp->pos.vx;
     p.vy = wp->pos.vy - 0x28;
     p.vz = wp->pos.vz;
-    Set_Atari(&p, 0x30, 0, arg, wp->value_1, &wp->col_c4, wp->value_d4 | 0x8000000, 0, 0x80);
+    Set_Atari(&p, 0x30, 0, arg, wp->work_id_1, &wp->col_c4, wp->power_d4 | 0x8000000, 0, 0x80);
     wp->col_bc = 0;
     wp->col_c0 = 0;
     wp->col_c4 = 0;
@@ -205,9 +205,9 @@ void shl0b_explosion_set(SHL_WORK *wp)
     {
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
+        fx->variant_3 = 2;
         fx->value_c   = 1;
-        fx->value_d   = shl0b_explosion_size_tbl[wp->value_d0];
+        fx->size_d    = shl0b_explosion_size_tbl[wp->level_d0];
         fx->value_e   = 1;
         fx->pos_38    = wp->pos;
     }

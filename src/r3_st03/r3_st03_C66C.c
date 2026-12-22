@@ -35,10 +35,10 @@ void st03_em24_01_init(ST03_ACTOR *wp)
     st03_em24_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
     Obj_pos_move(&ctl->target_C, &st03_em24_01_origin, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E              = 0x80;
-    wp->value_B0              = 0x80;
-    wp->value_B2              = 0x80;
-    wp->value_78              = (sint32)st03_em24_01_box;
+    wp->life_6E               = 0x80;
+    wp->life_max_B0           = 0x80;
+    wp->life_prev_B2          = 0x80;
+    wp->box_78                = (sint32)st03_em24_01_box;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
@@ -58,7 +58,7 @@ void st03_em24_01_main(ST03_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     st03_em24_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
@@ -116,7 +116,7 @@ void st03_em24_01_action_1(ST03_ACTOR *wp)
                               Muku(&wp->position, &wp->ctl.target_C, wp->rotation.y, wp->turn_64)) &
                              0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call(0x10A, 0, 0);
             }
@@ -157,7 +157,7 @@ void st03_stcom37_talk_cab8(ST03_OBJ *wp)
             }
             return;
         case 2:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2 = temp_a1 - 1;
                 wp->anim_AC   = 0;
@@ -175,7 +175,7 @@ void st03_em24_04_move(ST03_ACTOR *wp)
             Model_work_init(wp, NULL);
             wp->scale.words[0] = 0x021A021A;
             wp->scale.words[1] = 0x21A;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->data_10        = NULL;
             wp->scale.v.pad    = 0x4210;
             wp->velocity.v.x   = 0;
@@ -273,7 +273,7 @@ void st03_em24_05_run(ST03_ACTOR *wp)
             }
             break;
         case 4:
-            if (Scene_work.u_8.byte[1] == 2)
+            if (Scene_work.u_8.b.sub_no == 2)
             {
                 EM_Char_Set(wp, 8, 0);
                 MojiTaskExec2(0, 0xB4);
@@ -289,7 +289,7 @@ void st03_em24_05_run(ST03_ACTOR *wp)
             }
             break;
         case 6:
-            if (Scene_work.u_8.byte[1] == 4)
+            if (Scene_work.u_8.b.sub_no == 4)
             {
                 EM_Char_Set(wp, 8, 0);
                 MojiTaskExec2(0, 0xB6);
@@ -340,20 +340,20 @@ void st03_em24_05_init(ST03_ACTOR *wp)
     wp->scale.words[0]   = 0x021A021A;
     wp->scale.words[1]   = 0x21A;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     y                    = Scr_height_check(wp);
     wp->position.y       = y;
     wp->position_fixed.y = y << 0x10;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
 }
 
 void st03_em24_05_step_sound(ST03_ACTOR *wp)
 {
-    if (wp->value_A4 == 7 || wp->value_A4 == 0x17)
+    if (wp->frame_A4 == 7 || wp->frame_A4 == 0x17)
     {
         Sound_call2(0x10C, &wp->position);
     }
@@ -379,10 +379,10 @@ void st03_em25_01_init(ST03_ACTOR *wp)
     st03_em25_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
     Obj_pos_move(&ctl->target_C, &st03_em25_01_origin, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E          = 0x80;
-    wp->value_B0          = 0x80;
-    wp->value_B2          = 0x80;
-    wp->value_78          = (sint32)st03_em25_01_box2;
+    wp->life_6E           = 0x80;
+    wp->life_max_B0       = 0x80;
+    wp->life_prev_B2      = 0x80;
+    wp->box_78            = (sint32)st03_em25_01_box2;
     wp->rotation.x        = 0;
     wp->rotation.z        = 0;
     wp->velocity.words[0] = 0;
@@ -410,7 +410,7 @@ void st03_em25_01_main(ST03_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     st03_em25_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
@@ -504,7 +504,7 @@ void st03_em25_01_action_4(ST03_ACTOR *wp)
             }
             break;
         case 3:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2--;
                 wp->anim_AC = 0;
@@ -531,7 +531,7 @@ void st03_em25_01_action_1(ST03_ACTOR *wp)
                               Muku(&wp->position, &wp->ctl.target_C, wp->rotation.y, wp->turn_64)) &
                              0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call(0x10D, 0, 0);
             }
@@ -572,7 +572,7 @@ void st03_stcom37_talk_d730(ST03_OBJ *wp)
             }
             return;
         case 2:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2 = temp_a1 - 1;
                 wp->anim_AC   = 0;
@@ -618,7 +618,7 @@ void st03_em25_01_action_5(ST03_ACTOR *wp)
             wp->rotation.y =
                 (wp->rotation.y + Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64)) &
                 0xFFF;
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->anim_AC = 0;
                 wp->routine_2--;
@@ -657,10 +657,10 @@ void st03_em26_01_init(ST03_ACTOR *wp)
     st03_em26_01_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
     Obj_pos_move(&ctl->target_C, &st03_em26_01_origin, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E              = 0x80;
-    wp->value_B0              = 0x80;
-    wp->value_B2              = 0x80;
-    wp->value_78              = (sint32)st03_em26_01_box;
+    wp->life_6E               = 0x80;
+    wp->life_max_B0           = 0x80;
+    wp->life_prev_B2          = 0x80;
+    wp->box_78                = (sint32)st03_em26_01_box;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
@@ -680,7 +680,7 @@ void st03_em26_01_main(ST03_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     st03_em26_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {
@@ -743,7 +743,7 @@ void st03_em26_01_action_1(ST03_ACTOR *wp)
                               Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64)) &
                              0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call(0x10C, 0, 0);
             }
@@ -766,7 +766,7 @@ void st03_em26_01_action_1(ST03_ACTOR *wp)
             }
             break;
         case 3:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2--;
                 wp->anim_AC = 0;
@@ -795,7 +795,7 @@ void st03_em26_01_action_2(ST03_ACTOR *wp)
         case 1:
             turn           = Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64);
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call(0x10C, 0, 0);
             }
@@ -814,7 +814,7 @@ void st03_em26_01_action_2(ST03_ACTOR *wp)
                               Muku(&wp->position, &ctl->target_C, wp->rotation.y, wp->turn_64)) &
                              0xFFF;
             Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call(0x10C, 0, 0);
             }
@@ -855,7 +855,7 @@ void st03_stcom37_talk_e014(ST03_OBJ *wp)
             }
             return;
         case 2:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2 = temp_a1 - 1;
                 wp->anim_AC   = 0;
@@ -951,11 +951,11 @@ void st03_em39_01_model_init(ST03_VIEW *wp)
     wp->value_158        = 0x02000200;
     wp->u_15C.w[0]       = 0x200;
     wp->u_15C.h[1]       = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     temp_v0              = Scr_height_check(wp);
     wp->position.y       = temp_v0;
     wp->position_fixed.y = temp_v0 << 0x10;
-    wp->value_6E         = 0;
+    wp->life_6E          = 0;
     wp->vec_AC.z         = 0;
     wp->vec_AC.pad       = 0;
     wp->value_10         = (sint32)st03_em39_01_box;
@@ -982,9 +982,9 @@ sint32 st03_stcom04_talk_check(ST03_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st03_stcom04_cam_target.x = wp->value_180[0].x;
-        st03_stcom04_cam_target.y = wp->value_180[0].y - 0x20;
-        st03_stcom04_cam_target.z = wp->value_180[0].z;
+        st03_stcom04_cam_target.x = wp->joint_180[0].x;
+        st03_stcom04_cam_target.y = wp->joint_180[0].y - 0x20;
+        st03_stcom04_cam_target.z = wp->joint_180[0].z;
         Camera_move_set_pause(&st03_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);

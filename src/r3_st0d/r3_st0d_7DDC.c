@@ -47,18 +47,18 @@ void st0d_villager_init(ST0D_VILLAGER *wp, ST0D_TALK *talk)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
     wp->data_10          = st0d_villager_box;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->anim_AC          = 0;
     wp->anim_prev_AD     = 0xFF;
     talk->msg_0          = st0d_villager_msg_tbl[wp->value_D];
     talk->flag_on_4      = st0d_villager_flag_on_tbl[wp->value_D];
-    talk->flag_8         = st0d_villager_flag_tbl[wp->value_D];
+    talk->sce_flag_8     = st0d_villager_flag_tbl[wp->value_D];
     talk->first_C        = 1;
     talk->dest_10        = st0d_villager_dest_tbl[wp->value_D];
     wp->routine_1        = 0;
@@ -85,9 +85,9 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
                 pl->target_184 = NULL;
                 pl->flags_0 &= ~2;
                 pl->flags_bd |= 0x80;
-                cam.x = wp->value_180.x;
-                cam.y = wp->value_180.y - 0x20;
-                cam.z = wp->value_180.z;
+                cam.x = wp->joint_180.x;
+                cam.y = wp->joint_180.y - 0x20;
+                cam.z = wp->joint_180.z;
                 Camera_move_set_pause(
                     &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
                     Camera_work.height_14);
@@ -125,9 +125,9 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
                         wp->routine_1 = 3;
                         break;
                     case 2:
-                        if (talk->flag_8 != 0x7FFFFFFF)
+                        if (talk->sce_flag_8 != 0x7FFFFFFF)
                         {
-                            if (Sce_flag_test(talk->flag_8))
+                            if (Sce_flag_test(talk->sce_flag_8))
                             {
                                 Fade_start(10);
                                 wp->routine_1 = 3;
@@ -153,9 +153,9 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
                         wp->routine_1 = 3;
                         break;
                     case 2:
-                        if (talk->flag_8 != 0x7FFFFFFF)
+                        if (talk->sce_flag_8 != 0x7FFFFFFF)
                         {
-                            if (Sce_flag_test(talk->flag_8))
+                            if (Sce_flag_test(talk->sce_flag_8))
                             {
                                 Fade_start(10);
                                 wp->routine_1 = 3;
@@ -187,9 +187,9 @@ void st0d_villager_talk(ST0D_VILLAGER *wp, ST0D_TALK *talk)
         case 5:
             if (talk->flag_on_4 != 0x7FFFFFFF)
             {
-                if (talk->flag_8 != 0x7FFFFFFF)
+                if (talk->sce_flag_8 != 0x7FFFFFFF)
                 {
-                    if (Sce_flag_test(talk->flag_8))
+                    if (Sce_flag_test(talk->sce_flag_8))
                     {
                         Sce_flag_on(talk->flag_on_4);
                     }
@@ -253,10 +253,10 @@ ST0D_GRID_OBJ *st0d_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *orig
     wp->value_10        = 0;
     wp->grid.mode_0     = 3;
     wp->grid.mask_1     = 0x3F;
-    wp->grid.reserved02 = owner->value_1;
+    wp->grid.reserved02 = owner->work_id_1;
     wp->grid.rows_3     = rows;
     wp->grid.kind_B     = 0;
-    wp->grid.value_10   = 0x2E808080;
+    wp->grid.color_10   = 0x2E808080;
     wp->grid.frame_C    = 0;
     for (i = 0; i < rows; i++)
     {
@@ -299,26 +299,26 @@ ST0D_GRID_OBJ *st0d_smoke_open_variant(STAGE_OBJ *owner, sint8 variant, STCOM_SV
             grid->mode_0   = 0;
             grid->rows_3   = 3;
             grid->kind_B   = 1;
-            grid->value_10 = 0x2E808080;
+            grid->color_10 = 0x2E808080;
             break;
         case 1:
             grid->mode_0   = 1;
             grid->rows_3   = 6;
             grid->kind_B   = 1;
-            grid->value_10 = 0x2E404040;
+            grid->color_10 = 0x2E404040;
             break;
         case 3:
             grid->mode_0   = 4;
             grid->rows_3   = 6;
             grid->kind_B   = 2;
-            grid->value_10 = 0x2E404040;
+            grid->color_10 = 0x2E404040;
             break;
         default:
             Close_EM_WORK(wp);
             return NULL;
     }
     grid->mask_1     = 0x3F;
-    grid->reserved02 = owner->value_1;
+    grid->reserved02 = owner->work_id_1;
     grid->frame_C    = 0;
     for (i = 0; i < grid->rows_3; i++)
     {
@@ -526,7 +526,7 @@ void st0d_smoke_puff_update(ST0D_GRID6 *grid, uint8 row, uint8 col)
     st0d_smoke_puff_tbl[grid->mode_0](grid, cell);
     if ((grid->mask_1 >> row) & 1)
     {
-        st0d_smoke_draw_tbl[grid->kind_B](cell, grid->value_10);
+        st0d_smoke_draw_tbl[grid->kind_B](cell, grid->color_10);
     }
 }
 
@@ -761,7 +761,7 @@ void st0d_em1d_01_bob_init(ST0D_BOBBER *wp, ST0D_BOB *bob)
     wp->scale.words[0] = 0x02000200;
     wp->scale.words[1] = 0x200;
     wp->scale.v.pad    = 0x4210;
-    wp->value_78       = 0;
+    wp->box_78         = 0;
     bob->speed_0       = wp->speed_C * 10;
     bob->height_2      = wp->height_D * 10;
     bob->period_4      = wp->period_E * 10;
@@ -797,7 +797,7 @@ void st0d_em46_move(STAGE_OBJ *wp)
         Model_work_init(wp, NULL);
         wp->scale.words[0] = 0x02000200;
         wp->scale.words[1] = 0x42100200;
-        wp->value_78       = 0;
+        wp->box_78         = 0;
         wp->anim_AC        = 0;
         wp->anim_prev_AD   = 0xFF;
         wp->routine_0++;
@@ -819,11 +819,11 @@ void st0d_em55_init(ST0D_MARKER *wp)
     wp->value_64          = 0;
     wp->rotation.words[0] = 0;
     wp->rotation.words[1] = 0;
-    wp->value_44          = 0;
-    wp->value_48          = 0;
+    wp->vel_xy_44         = 0;
+    wp->vel_z_48          = 0;
     wp->value_64          = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->position.z        = -0xED;
     wp->position.y        = Scr_height_check(wp);
     wp->scale.words[0]    = 0x02000200;

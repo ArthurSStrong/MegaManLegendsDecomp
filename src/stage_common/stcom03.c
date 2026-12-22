@@ -19,8 +19,8 @@ void stcom03_move_init(STCOM03_WORK *wp)
     {
         case 0:
             wp->mode_14   = 0x3D48000E;
-            wp->value_22  = 0x40;
-            wp->value_23  = 0x20;
+            wp->u_22      = 0x40;
+            wp->v_23      = 0x20;
             wp->size_24   = 0x30;
             wp->routine_0 = 1;
             wp->color_18  = 0x2E808080;
@@ -31,8 +31,8 @@ void stcom03_move_init(STCOM03_WORK *wp)
             wp->mode_14               = 0x3D48000E;
             wp->routine_0             = 2;
             wp->routine_1             = 1;
-            wp->value_22              = 0x40;
-            wp->value_23              = 0x20;
+            wp->u_22                  = 0x40;
+            wp->v_23                  = 0x20;
             *(uint16 *)&wp->routine_2 = 0;
             switch (wp->param_C)
             {
@@ -52,9 +52,9 @@ void stcom03_move_init(STCOM03_WORK *wp)
             break;
         case 2:
             wp->mode_14               = 0x3D48000E;
-            wp->value_22              = 0x40;
+            wp->u_22                  = 0x40;
             wp->routine_1             = wp->type_3;
-            wp->value_23              = 0x20;
+            wp->v_23                  = 0x20;
             *(uint16 *)&wp->routine_2 = 0;
             wp->routine_0             = 3;
             wp->color_18              = 0x2E000080;
@@ -63,8 +63,8 @@ void stcom03_move_init(STCOM03_WORK *wp)
             break;
         case 3:
             wp->mode_14               = 0x3D48002E;
-            wp->value_22              = 0xE0;
-            wp->value_23              = 0x60;
+            wp->u_22                  = 0xE0;
+            wp->v_23                  = 0x60;
             wp->routine_0             = 4;
             wp->routine_1             = 0xC;
             *(uint16 *)&wp->routine_2 = 0;
@@ -82,8 +82,8 @@ void stcom03_move_init(STCOM03_WORK *wp)
             break;
         case 4:
             wp->mode_14               = 0x3D08000E;
-            wp->value_22              = 0xE0;
-            wp->value_23              = 0x20;
+            wp->u_22                  = 0xE0;
+            wp->v_23                  = 0x20;
             wp->routine_0             = 3;
             wp->color_18              = 0x2E000080;
             wp->routine_1             = 0;

@@ -22,17 +22,17 @@ void st05_shl1f_kind_0_init(ST05_PROP *wp)
     y                                                = Scr_height_check(wp);
     wp->position.y                                   = y;
     wp->position_fixed.y = wp->position_fixed_prev.y = y << 16;
-    wp->position_prev                                = wp->position;
-    wp->draw_88.pos_24                               = wp->position;
-    wp->rotation.x                                   = 0;
-    *(sint32 *)&wp->rotation.z                       = 0; // z and pad
-    wp->velocity.words[0]                            = 0;
-    wp->velocity.words[1]                            = 0;
-    *(sint32 *)&wp->turn_64                          = 0;
-    wp->value_70                                     = 0;
-    wp->value_74                                     = 0;
-    wp->rotation_prev                                = wp->rotation;
-    wp->hit_BC                                       = 0;
+    wp->position_prev          = wp->position;
+    wp->draw_88.pos_24         = wp->position;
+    wp->rotation.x             = 0;
+    *(sint32 *)&wp->rotation.z = 0; // z and pad
+    wp->velocity.words[0]      = 0;
+    wp->velocity.words[1]      = 0;
+    *(sint32 *)&wp->turn_64    = 0;
+    wp->value_70               = 0;
+    wp->air_word_74            = 0;
+    wp->rotation_prev          = wp->rotation;
+    wp->hit_BC                 = 0;
     st05_shl1f_matrix_set(wp, 0x200);
     Model_work_init(wp, &wp->variant_3);
     wp->color_B4 = 0x808080;
@@ -83,7 +83,7 @@ void st05_shl1f_kind_0_main(ST05_PROP *wp)
     {
         pos = wp->position;
         pos.y -= 0x32;
-        Set_Atari(&pos, 0x32, 0, 0x8000, wp->value_1, &wp->hit_BC, 0x8800000, 0, 0x80);
+        Set_Atari(&pos, 0x32, 0, 0x8000, wp->work_id_1, &wp->hit_BC, 0x8800000, 0, 0x80);
         wp->hit_BC = 0;
     }
 }
@@ -94,7 +94,7 @@ void st05_shl1f_kind_0_action_0(ST05_PROP *wp)
     wp->velocity.v.x = -(rsin(STCOM_PLAYER_WORK_PTR->rotation.y) * 0x600) >> 12;
     wp->velocity.v.y = -0x640;
     wp->accel_4C.y   = 0x80;
-    if ((wp->hit_BC & 0x20000000) || STAGE_PL.value_44 > 0x258)
+    if ((wp->hit_BC & 0x20000000) || STAGE_PL.spd_x > 0x258)
     {
         wp->velocity.v.x <<= 1;
         wp->velocity.v.z <<= 1;
@@ -163,7 +163,7 @@ void st05_shl1f_kind_1_init(ST05_PROP *wp)
     wp->velocity.words[1]      = 0;
     *(sint32 *)&wp->turn_64    = 0;
     wp->value_70               = 0;
-    wp->value_74               = 0;
+    wp->air_word_74            = 0;
     wp->hit_BC                 = 0;
     wp->position_fixed.x = wp->position_fixed_prev.x = wp->position.x << 16;
     wp->position_fixed.y = wp->position_fixed_prev.y = wp->position.y << 16;
@@ -204,7 +204,7 @@ void st05_shl22_move(ST05_OBJ *wp)
     wp->position_prev       = wp->position;
     wp->rotation_prev       = wp->rotation;
     st05_shl22_tbl[wp->routine_0](wp);
-    wp->value_BC = 0;
+    wp->hit_BC = 0;
 }
 
 void st05_shl22_init(ST05_PROP *wp)
@@ -227,8 +227,8 @@ void st05_shl22_init(ST05_PROP *wp)
     wp->accel_4C.y       = 0;
     wp->rotation.x       = 0;
     wp->rotation.z       = 0;
-    wp->value_CC         = 0;
-    wp->data_78          = NULL;
+    wp->spin_CC          = 0;
+    wp->box_78           = NULL;
     wp->position.y       = Scr_point_height(&wp->position);
     wp->draw_88.pos_24   = wp->position;
     RotMatrix(&wp->rotation, &wp->draw_88.matrix_4.m);
@@ -266,7 +266,7 @@ void st05_shl22_main(ST05_PROP *wp)
     {
         if ((wp->hit_BC & 0x28000000) == 0x08000000 && (wp->hit_BC & 0xFFFFFF))
         {
-            wp->value_CC += 0x100;
+            wp->spin_CC += 0x100;
             if (!(Moji_flag & 0x08000000))
             {
                 if (wp->variant_3 == 0)
@@ -325,19 +325,19 @@ void st05_shl22_main(ST05_PROP *wp)
     Obj_pos_set(wp, wp->velocity.v.x, 0, 0);
     draw->pos_24 = wp->position;
     angle        = wp->rotation.y;
-    wp->rotation.y += wp->value_CC & 0xFFF;
+    wp->rotation.y += wp->spin_CC & 0xFFF;
     RotMatrixYXZ(&wp->rotation, &draw->matrix_4.m);
     scale.x = 0x200;
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(&draw->matrix_4.m, &scale);
-    if (wp->turn_64 < wp->value_CC)
+    if (wp->turn_64 < wp->spin_CC)
     {
-        wp->value_CC -= wp->turn_64;
+        wp->spin_CC -= wp->turn_64;
     }
     else
     {
-        wp->value_CC = 0;
+        wp->spin_CC = 0;
     }
     wp->rotation.y = angle;
     Solid_set(wp, 1, -1, 0x1000008);
@@ -346,7 +346,7 @@ void st05_shl22_main(ST05_PROP *wp)
     pos.y -= 0x50;
     pos.x += (rsin((sint16)angle) * 0) >> 12;
     pos.z += (rcos((sint16)angle) * 0) >> 12;
-    Set_Atari(&pos, 0x80, 0, 0x8000, wp->value_1, &wp->hit_BC, 0x8880000, 0, 0x80);
+    Set_Atari(&pos, 0x80, 0, 0x8000, wp->work_id_1, &wp->hit_BC, 0x8880000, 0, 0x80);
     wp->hit_BC = 0;
 }
 
@@ -371,8 +371,8 @@ void st05_shl22_state_4(ST05_OBJ *wp)
     pos.y -= 0x50;
     pos.x += (rsin(angle) * 0) >> 12; // a zero offset along the facing
     pos.z += (rcos(angle) * 0) >> 12;
-    Set_Atari(&pos, 0x80, 0, 0x8000, wp->value_1, &wp->value_BC, 0x8880000, 0, 0x80);
-    wp->value_BC = 0;
+    Set_Atari(&pos, 0x80, 0, 0x8000, wp->work_id_1, &wp->hit_BC, 0x8880000, 0, 0x80);
+    wp->hit_BC = 0;
 }
 
 void st05_shl22_action_0(STAGE_OBJ *wp)
@@ -465,18 +465,18 @@ void st05_shl22_end_1(STAGE_OBJ *wp)
 {
     sint16 temp_v0;
 
-    temp_v0 = (sint16)wp->value_44.words.fraction;
+    temp_v0 = (sint16)wp->vel_xy_44.words.fraction;
     if (temp_v0 < 0x20)
     {
-        wp->value_44.words.fraction = 0;
-        wp->value_4C.words.fraction = 0;
+        wp->vel_xy_44.words.fraction = 0;
+        wp->acc_xy_4C.words.fraction = 0;
         wp->routine_3++;
     }
     else
     {
-        wp->value_44.words.fraction = temp_v0 - 0x20;
+        wp->vel_xy_44.words.fraction = temp_v0 - 0x20;
     }
-    if ((sint16)wp->value_44.words.fraction < 0x100)
+    if ((sint16)wp->vel_xy_44.words.fraction < 0x100)
     {
         if (temp_v0 >= 0x101)
         {
@@ -490,16 +490,16 @@ void st05_shl22_end_2(ST05_OBJ *wp)
 {
     STAGE_OBJ *part;
 
-    if ((wp->value_BC & 0x08FFFFFF) == 0x08000000)
+    if ((wp->hit_BC & 0x08FFFFFF) == 0x08000000)
     {
-        part                        = wp->u_B8.part;
-        part->value_4C.half[0]      = 0;
-        part->value_44.half[0]      = 0;
-        wp->u_B8.part->routine_0    = 4;
-        wp->value_44.words.fraction = 0x300;
-        wp->value_50                = 0;
-        wp->value_4C.words.integer  = 0;
-        wp->value_4C.words.fraction = 0;
+        part                         = wp->u_B8.part;
+        part->acc_xy_4C.half[0]      = 0;
+        part->vel_xy_44.half[0]      = 0;
+        wp->u_B8.part->routine_0     = 4;
+        wp->vel_xy_44.words.fraction = 0x300;
+        wp->acc_z_50                 = 0;
+        wp->acc_xy_4C.words.integer  = 0;
+        wp->acc_xy_4C.words.fraction = 0;
         wp->routine_3++;
         Sound_call2(0x18A, &wp->position);
     }
@@ -512,27 +512,27 @@ void st05_shl22_end_3(ST05_OBJ *wp)
     STCOM_EFFECT *mark;
     STCOM_EFFECT *fx;
 
-    if (wp->value_44.half[0] < 0x20 || Scr_collision_check(wp) != 0)
+    if (wp->vel_xy_44.half[0] < 0x20 || Scr_collision_check(wp) != 0)
     {
         obj                 = Sce_slot_open_keep(&st05_shl22_slots[0]);
         obj->position       = wp->position;
         obj->position_fixed = wp->position_fixed;
         obj->rotation       = wp->rotation;
         obj->rotation.y += STAGE_FRAME & 0x1FF;
-        obj->value_44.words.integer = -0xC0;
-        obj                         = Sce_slot_open_keep(&st05_shl22_slots[0]);
-        obj->position               = wp->position;
-        obj->position_fixed         = wp->position_fixed;
-        obj->rotation               = wp->rotation;
+        obj->vel_xy_44.words.integer = -0xC0;
+        obj                          = Sce_slot_open_keep(&st05_shl22_slots[0]);
+        obj->position                = wp->position;
+        obj->position_fixed          = wp->position_fixed;
+        obj->rotation                = wp->rotation;
         obj->rotation.y -= STAGE_FRAME & 0x1FF;
-        obj->value_44.words.integer = -0xC0;
-        mark                        = Sce_slot_open_keep(&st05_shl22_slots[1]);
-        mark->sprite.position       = wp->position;
-        mark->value_F               = (uint8)wp->rotation.y >> 6;
-        obj                         = Sce_slot_open_keep(&st05_shl22_slots[2]);
-        obj->position               = wp->u_B8.part->position;
-        obj->position_fixed         = wp->u_B8.part->position_fixed;
-        obj->rotation               = wp->u_B8.part->rotation;
+        obj->vel_xy_44.words.integer = -0xC0;
+        mark                         = Sce_slot_open_keep(&st05_shl22_slots[1]);
+        mark->sprite.position        = wp->position;
+        mark->value_F                = (uint8)wp->rotation.y >> 6;
+        obj                          = Sce_slot_open_keep(&st05_shl22_slots[2]);
+        obj->position                = wp->u_B8.part->position;
+        obj->position_fixed          = wp->u_B8.part->position_fixed;
+        obj->rotation                = wp->u_B8.part->rotation;
         Obj_pos_set(obj, 0, 0, -0xC80);
         fx = Open_EFFECT_WORK();
         if (fx != NULL)
@@ -543,7 +543,7 @@ void st05_shl22_end_3(ST05_OBJ *wp)
             fx->sprite.position   = wp->position;
             fx->sprite.position.y = wp->position.y - 0x64;
             wp->u_B8.fx           = fx;
-            wp->value_44.half[0]  = 0;
+            wp->vel_xy_44.half[0] = 0;
             wp->flags_0 &= ~2;
             wp->routine_3++;
         }
@@ -551,7 +551,7 @@ void st05_shl22_end_3(ST05_OBJ *wp)
     else
     {
         wp->rotation.y = (wp->rotation.y + 0x40) & 0xFFF;
-        wp->value_44.half[0] -= 0x20;
+        wp->vel_xy_44.half[0] -= 0x20;
     }
     st05_shl22_end_fx_open((STAGE_OBJ *)wp, 1);
 }
@@ -879,23 +879,23 @@ void st05_shl02_atari_set(STAGE_SHOT *wp)
     p.x   = wp->pos.x * 2 - wp->old_pos.x;
     p.y   = wp->pos.y * 2 - wp->old_pos.y;
     p.z   = wp->pos.z * 2 - wp->old_pos.z;
-    if (STAGE_PL.value_171 == 0)
+    if (STAGE_PL.weapon_left_no == 0)
     {
         flags = 0x1000;
     }
     if (wp->type_3 & 0x40)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->value_1, &wp->col_c4, 0x8000005,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id_1, &wp->col_c4, 0x8000005,
                    0, 0x80);
     }
     else if (wp->index_c)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
 }
@@ -917,23 +917,23 @@ void st05_shl02_hit_effect_set(STAGE_SHOT *wp, sint32 arg)
         fx->vz_34     = wp->vel.z;
         if (wp->type_3 == 0x40)
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x41)
         {
-            fx->value_40 = (wp->rot_y - 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y - 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x42)
         {
-            fx->value_40 = 0xFFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = 0xFFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg;
         }
     }
 }
@@ -955,10 +955,10 @@ void st05_eve_kind_0_init(ST05_EVENT *wp)
     }
     model = (ST05_MODEL *)((uint32)model & 0xFFFFFF);
     wp->u_8.routine_0++;
-    D_80137F98      = model->part_18[0];
-    D_80137F9C      = model->part_18[1];
-    wp->color_1C[0] = model->part_18[0]->color_24;
-    wp->color_1C[1] = model->part_18[1]->color_24;
+    st05_eve_kind_0_part_0 = model->part_18[0];
+    st05_eve_kind_0_part_1 = model->part_18[1];
+    wp->color_1C[0]        = model->part_18[0]->color_24;
+    wp->color_1C[1]        = model->part_18[1]->color_24;
 }
 
 void st05_eve_kind_0_main(ST05_GLOW_EV *wp)

@@ -37,8 +37,8 @@ void st09_puncher_move(STAGE_STCOM15_WORK_4E0 *wp)
     if ((wp->flags_0 & 1) && (ctl->flags_0 & 8))
     {
         ctl->pos_C = wp->joints_180[0];
-        Set_Atari(&ctl->pos_C, 0xD0, 0, 0x8000, wp->value_1, &ctl->hit_14,
-                      ctl->value_8 | 0x4880008, 0x800000, 0);
+        Set_Atari(&ctl->pos_C, 0xD0, 0, 0x8000, wp->work_id_1, &ctl->hit_14,
+                      ctl->power_8 | 0x4880008, 0x800000, 0);
     }
     ctl->hit_14 = 0;
 }
@@ -54,7 +54,7 @@ void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->flags_0      = 0x25;
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->kind_2       = 0xA;
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->variant_3    = 0;
-        ((ST09_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.byte_C = wp->value_1;
+        ((ST09_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.byte_C = wp->work_id_1;
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->u_C.b.byte_D = 2;
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.byte_E = 0x40;
         ((ST09_PAIR_CTL *)&wp->ctl)->part_34->u_E.b.byte_F = 1;
@@ -68,7 +68,7 @@ void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
         ((ST09_PAIR_CTL *)ctl)->part_38->flags_0      = 0x25;
         ((ST09_PAIR_CTL *)ctl)->part_38->kind_2       = 0xA;
         ((ST09_PAIR_CTL *)ctl)->part_38->variant_3    = 1;
-        ((ST09_PAIR_CTL *)ctl)->part_38->u_C.b.byte_C = wp->value_1;
+        ((ST09_PAIR_CTL *)ctl)->part_38->u_C.b.byte_C = wp->work_id_1;
         ((ST09_PAIR_CTL *)ctl)->part_38->u_C.b.byte_D = 4;
         if (wp->variant_3 != 0)
         {
@@ -93,12 +93,12 @@ void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
     wp->scale.words[1]       = 0x200;
     ctl->flags_0             = 0x1E;
     *(uint32 *)&ctl->timer_4 = 0;
-    *(uint32 *)&ctl->value_8 = 0;
+    *(uint32 *)&ctl->power_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
-    Search_Player_Init(ctl->track_24, Work_5A4_param_tbl[wp->kind_2][wp->variant_3].value_F, -0x60);
+    Search_Player_Init(ctl->track_24, Work_5A4_param_tbl[wp->kind_2][wp->variant_3].track_F, -0x60);
     life                 = Work_5A4_param_tbl[wp->kind_2][wp->variant_3].life_8 << 5;
-    wp->data_78          = st09_puncher_box;
+    wp->box_78           = st09_puncher_box;
     wp->data_10          = NULL;
     wp->life_6E          = life;
     wp->life_max_B0      = life;
@@ -107,10 +107,10 @@ void st09_puncher_init(STAGE_STCOM15_WORK_4E0 *wp)
     wp->position_fixed.y = wp->position.y << 16;
     if (wp->variant_3 != 0)
     {
-        ST09_OBJ_PART(wp)[1].value_3 = -1;
-        wp->routine_0                = 1;
-        wp->routine_1                = 0;
-        *(uint16 *)&wp->routine_2    = 0;
+        ST09_OBJ_PART(wp)[1].hide_3 = -1;
+        wp->routine_0               = 1;
+        wp->routine_1               = 0;
+        *(uint16 *)&wp->routine_2   = 0;
         EM_Char_Set(wp, 0, 0);
         Gauge_open(wp, 0, 0, 0x51, 0x203050);
     }
@@ -147,7 +147,7 @@ void st09_puncher_main(STAGE_STCOM15_WORK_4E0 *wp)
         if (wp->life_6E <= 0)
         {
             wp->routine_1 = 0;
-            if (Game_work.value_50 == 0 && !(ctl->flags_0 & 0x40))
+            if (Game_work.stage_no == 0 && !(ctl->flags_0 & 0x40))
             {
                 ctl->flags_0 |= 0x40;
                 Sce_flag_on(0x606);
@@ -245,8 +245,8 @@ void st09_puncher_route_main(STAGE_STCOM15_WORK_4E0 *wp)
     if ((wp->flags_0 & 1) && (ctl->flags_0 & 8))
     {
         ctl->pos_C = wp->joints_180[0];
-        Set_Atari(&ctl->pos_C, 0xD0, 0, 0x8000, wp->value_1, &ctl->hit_14,
-                      ctl->value_8 | 0x4880000, 0x800000, 0);
+        Set_Atari(&ctl->pos_C, 0xD0, 0, 0x8000, wp->work_id_1, &ctl->hit_14,
+                      ctl->power_8 | 0x4880000, 0x800000, 0);
     }
     ctl->hit_14 = 0;
 }
@@ -267,7 +267,7 @@ void st09_puncher_wait(STAGE_STCOM15_WORK_4E0 *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 0;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if ((ctl->flags_0 & 0x20) || (ctl->hit_14 & 0xFFFFFF))
@@ -292,10 +292,10 @@ void st09_puncher_walk(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2   = 1;
             wp->anim_AC     = 1;
             wp->ctl.timer_4 = 0x50;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
-            if (wp->value_80 < 0xC8000)
+            if (wp->dist_80 < 0xC8000)
             {
                 wp->anim_AC = wp->anim_prev_AD;
                 if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x80, &pl->position_fixed,
@@ -331,7 +331,7 @@ void st09_puncher_walk(STAGE_STCOM15_WORK_4E0 *wp)
                              0xFFF;
             Obj_pos_set(wp, 0x100, 0, 0);
             hit = Scr_collision_check(wp);
-            if (!(((STAGE_OBJ *)wp)->value_A4 & 3))
+            if (!(((STAGE_OBJ *)wp)->frame_A4 & 3))
             {
                 Sound_call2(0xC8, &wp->position);
             }
@@ -372,7 +372,7 @@ void st09_puncher_patrol(STAGE_STCOM15_WORK_4E0 *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             dx = pl->position.x - st09_puncher_route_area.x;
@@ -395,7 +395,7 @@ void st09_puncher_patrol(STAGE_STCOM15_WORK_4E0 *wp)
                 wp->anim_AC               = wp->anim_prev_AD;
                 break;
             }
-            if (wp->value_80 < 0xC8000)
+            if (wp->dist_80 < 0xC8000)
             {
                 wp->anim_AC = wp->anim_prev_AD;
                 if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x80, &pl->position_fixed,
@@ -411,7 +411,7 @@ void st09_puncher_patrol(STAGE_STCOM15_WORK_4E0 *wp)
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
             }
-            if (*(sint16 *)&ctl->u_3C == 0 && wp->value_80 > 0x200000)
+            if (*(sint16 *)&ctl->u_3C == 0 && wp->dist_80 > 0x200000)
             {
                 if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed,
                                   pl->rotation.y, 0x800) != 0)
@@ -428,7 +428,7 @@ void st09_puncher_patrol(STAGE_STCOM15_WORK_4E0 *wp)
             }
             Obj_pos_set(wp, 0x100, 0, 0);
             Scr_collision_check(wp);
-            if (!(((STAGE_OBJ *)wp)->value_A4 & 3))
+            if (!(((STAGE_OBJ *)wp)->frame_A4 & 3))
             {
                 Sound_call2(0xC8, &wp->position);
             }
@@ -463,11 +463,11 @@ void st09_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 2;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->ctl.timer_4 = wp->ctl.level_6;
             // fall through
         case 1:
-            if (--ctl->timer_4 < 0 || (ctl->hit_14 & 0x2000000) || wp->value_80 < 0x48000)
+            if (--ctl->timer_4 < 0 || (ctl->hit_14 & 0x2000000) || wp->dist_80 < 0x48000)
             {
                 ctl->flags_0 |= 1;
                 break;
@@ -503,7 +503,7 @@ void st09_puncher_charge(STAGE_STCOM15_WORK_4E0 *wp)
                 wp->anim_AC               = wp->anim_prev_AD;
                 ctl->level_6              = ctl->timer_4;
             }
-            else if (wp->value_A6 == 1)
+            else if (wp->step_flag_A6 == 1)
             {
                 for (i = 0; i < 3; i++)
                 {
@@ -543,7 +543,7 @@ void st09_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2                         = 1;
             wp->anim_AC                           = 2;
             wp->ctl.timer_4                       = 0x20;
-            wp->ctl.value_8                       = 0;
+            wp->ctl.power_8                       = 0;
             ((ST09_ROUTE_CTL *)&wp->ctl)->step_3E = 0;
             wp->ctl.flags_0 &= ~4;
             if (wp->rotation.y > 0x800)
@@ -588,7 +588,7 @@ void st09_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
             wp->position.y       = Scr_height_check(wp);
             wp->position_fixed.y = wp->position.y << 16;
         puff:
-            if (wp->value_A6 & 1)
+            if (wp->step_flag_A6 & 1)
             {
                 for (i = 0; i < 3; i++)
                 {
@@ -616,7 +616,7 @@ void st09_puncher_route_charge(STAGE_STCOM15_WORK_4E0 *wp)
             Scr_collision_check(wp);
             wp->position.y       = Scr_height_check(wp);
             wp->position_fixed.y = wp->position.y << 16;
-            if (wp->value_A6 & 1)
+            if (wp->step_flag_A6 & 1)
             {
                 for (i = 0; i < 3; i++)
                 {
@@ -659,7 +659,7 @@ void st09_puncher_turn(STAGE_STCOM15_WORK_4E0 *wp)
             wp->anim_AC   = 3;
             turn          = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800) / 12;
             ctl->timer_4  = 0xC;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             wp->turn_66   = STCOM_ABS(turn);
             // fall through
         case 1:
@@ -670,7 +670,7 @@ void st09_puncher_turn(STAGE_STCOM15_WORK_4E0 *wp)
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &pl->position,
                                                              wp->rotation.y, wp->turn_66)) &
                              0xFFF;
-            if (((STAGE_OBJ *)wp)->value_A4 & 1)
+            if (((STAGE_OBJ *)wp)->frame_A4 & 1)
             {
                 Sound_call2(0xC8, &wp->position);
             }
@@ -733,11 +733,11 @@ void st09_puncher_route_turn(STAGE_STCOM15_WORK_4E0 *wp)
             }
             wp->turn_66  = Muku(&wp->position, &target, wp->rotation.y, 0x800) / 12;
             ctl->timer_4 = 0xC;
-            ctl->value_8 = 0;
+            ctl->power_8 = 0;
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + wp->turn_66) & 0xFFF;
-            if (((STAGE_OBJ *)wp)->value_A4 & 1)
+            if (((STAGE_OBJ *)wp)->frame_A4 & 1)
             {
                 Sound_call2(0xC8, &wp->position);
             }
@@ -767,16 +767,16 @@ void st09_puncher_turn_around(STAGE_OBJ *wp)
         case 0:
             wp->routine_2 = 1;
             wp->anim_AC   = 3;
-            hw->value_4   = 0x10;
+            hw->timer_4   = 0x10;
             hw->vec_8.x   = 0;
             // fall through
         case 1:
             wp->rotation.y = (wp->rotation.y + 0x80) & 0xFFF;
-            if (wp->value_A4 & 1)
+            if (wp->frame_A4 & 1)
             {
                 Sound_call2(0xC8, &wp->position);
             }
-            if (--hw->value_4 <= 0)
+            if (--hw->timer_4 <= 0)
             {
                 hw->value_0 |= 1;
             }
@@ -792,19 +792,19 @@ void st09_puncher_recoil(STAGE_OBJ *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->routine_2        = 1;
-            wp->anim_AC          = 4;
-            wp->value_44.half[0] = 0;
-            wp->u_4E0.hw.value_4 = 0x1C;
-            wp->u_4E0.hw.vec_8.x = 0;
+            wp->routine_2         = 1;
+            wp->anim_AC           = 4;
+            wp->vel_xy_44.half[0] = 0;
+            wp->u_4E0.hw.timer_4  = 0x1C;
+            wp->u_4E0.hw.vec_8.x  = 0;
             wp->u_4E0.hw.value_0 &= ~4;
             // fall through
         case 1:
-            if (--hw->value_4 <= 0)
+            if (--hw->timer_4 <= 0)
             {
                 hw->value_0 |= 5;
             }
-            Obj_pos_set(wp, wp->value_44.half[0] << 3, 0, 0);
+            Obj_pos_set(wp, wp->vel_xy_44.half[0] << 3, 0, 0);
             Scr_collision_check(wp);
             wp->position.y         = Scr_height_check(wp);
             wp->position_fixed.v.y = wp->position.y << 16;
@@ -878,7 +878,7 @@ void st09_puncher_die(STAGE_STCOM15_WORK_4E0 *wp)
             wp->accel.y      = 4;
             for (i = 6; i < 12; i++)
             {
-                ST09_PART_FLAGS_F8(wp)[i].value_3 = -1;
+                ST09_PART_FLAGS_F8(wp)[i].hide_3 = -1;
             }
             // fall through
         case 3:
@@ -922,11 +922,11 @@ void st09_puncher_die(STAGE_STCOM15_WORK_4E0 *wp)
                     {
                         break;
                     }
-                    fx->flags_0                       = 5;
-                    fx->kind_2                        = 0x80;
-                    fx->variant_3                     = 0x40;
-                    fx->sprite.position               = wp->joints_180[i];
-                    ST09_PART_FLAGS_F8(wp)[i].value_3 = -1;
+                    fx->flags_0                      = 5;
+                    fx->kind_2                       = 0x80;
+                    fx->variant_3                    = 0x40;
+                    fx->sprite.position              = wp->joints_180[i];
+                    ST09_PART_FLAGS_F8(wp)[i].hide_3 = -1;
                 }
                 wp->routine_2 = 4;
             }
@@ -960,7 +960,7 @@ void st09_puncher_slam(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2 = 1;
             wp->anim_AC   = 0xB;
             ctl->timer_4  = 0xD;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             Sound_call2(0xBF, &wp->position);
             // fall through
         case 1:
@@ -1046,7 +1046,7 @@ void st09_puncher_route_slam(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2 = 1;
             wp->anim_AC   = 0xB;
             ctl->timer_4  = 0xD;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             Sound_call2(0xBF, &wp->position);
             // fall through
         case 1:
@@ -1114,7 +1114,7 @@ void st09_puncher_route_slam(STAGE_STCOM15_WORK_4E0 *wp)
         case 5:
             if (--ctl->timer_4 < 0)
             {
-                if (wp->value_80 < 0xC8000)
+                if (wp->dist_80 < 0xC8000)
                 {
                     wp->routine_1             = 3;
                     wp->param_D               = 0xD;
@@ -1146,7 +1146,7 @@ void st09_puncher_punch(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2 = 1;
             wp->anim_AC   = 6;
             ctl->timer_4  = 0x32;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             ctl->flags_0 &= ~4;
             Sound_call2(0xC3, &wp->position);
             // fall through
@@ -1260,7 +1260,7 @@ void st09_puncher_route_punch(STAGE_STCOM15_WORK_4E0 *wp)
             wp->routine_2 = 1;
             wp->anim_AC   = 6;
             ctl->timer_4  = 0x32;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             ctl->flags_0 &= ~4;
             Sound_call2(0xC3, &wp->position);
             // fall through
@@ -1377,7 +1377,7 @@ void st09_puncher_lurk(STAGE_STCOM15_WORK_4E0 *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 0;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             area = ST09_PATROL_DATA.area_70;
@@ -1431,7 +1431,7 @@ sint32 st09_puncher_damage(STAGE_STCOM15_WORK_4E0 *wp)
             wp->life_6E -= damage;
             if (wp->life_6E <= 0)
             {
-                if (Game_work.value_50 != 0)
+                if (Game_work.stage_no != 0)
                 {
                     wp->life_6E               = 0;
                     wp->ctl.flags_0           = (wp->ctl.flags_0 & ~2) | 4;

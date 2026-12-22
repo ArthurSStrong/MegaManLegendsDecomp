@@ -9,3 +9,4 @@ shl0a_atari_set = 0x800D8E48; // type:func
 shl0a_box = 0x800D8F04;
 shl0a_size_tbl = 0x800D8F10;
 shl0a_scale_tbl = 0x800D8F40;
+shl0a_sprite_code_tbl = 0x800D8F20;

@@ -17,7 +17,7 @@ typedef struct
 typedef struct
 {
     uint8 reserved00[6];
-    uint8 byte_6;
+    uint8 flags_6;
     uint8 byte_7;
     uint8 reserved08[7];
     uint8 byte_F;
@@ -326,7 +326,7 @@ typedef struct
     uint8 flags_0;
     uint8 reserved1;
     uint8 kind_2;
-    uint8 flag_3;
+    uint8 variant_3;
     uint8 reserved4[8];
     uint8 value_c;
     sint8 id_d;
@@ -391,7 +391,7 @@ extern uint32 Shl_work_closing, Shl_work_used, Pl_shl_work_closing, Pl_shl_work_
 extern uint32 Work_50_closing, Work_50_used, Work_5A4_closing, Work_5A4_used;
 // Two-word masks, indexed as (&D_x)[i]: retail reaches word 0 like a scalar
 extern uint32 Effect_work_closing, Effect_work_used;
-extern uint32 D_800988CC, D_8009883C;
+extern uint32 Effect_work_closing_2, Effect_work_used_2; // the masks of slots 32-63
 typedef struct
 {
     uint8 reserved00[0xBC];
@@ -407,13 +407,13 @@ typedef struct
         POS4_WORK u;
         SVECTOR s;
     } pos;
-    uint32 word_8;
+    uint32 id_tbl_8; // the owner's work id (top byte) and its hit table
 } QUEUE_ENTRY;
 
 extern SPAWN_TARGET *Homing_target_tbl[];
 sint32 homing_target_set(SPAWN_TARGET *value, MASK_WORK *wp);
 extern uint32 Atari_count;
-extern uint32 D_800A2F50[];
+extern uint32 Atari_queue_obj[];
 extern QUEUE_ENTRY Atari_queue[];
 // Entry i's pad halfword read through a halfword view of the queue: the kind tests use this
 // form, which makes GCC hoist &Atari_queue[0].pos.pad into a base register as retail does.
@@ -429,7 +429,7 @@ typedef struct
     uint16 near;
 } C8002E7A8_FOG;
 extern C8002E7A8_FOG Fog_color;
-extern uint16 D_800BC81C;
+extern uint16 Fog_room_near;
 extern uint8 D_800BC818, D_800BC819, D_800BC81A;
 
 // Saved fog state: unknown alignment makes retail copy it with a runtime check.
@@ -438,7 +438,7 @@ typedef struct
     uint8 b[0x28];
 } FOGSAVE_WORK;
 
-extern FOGSAVE_WORK D_8009A350;
+extern FOGSAVE_WORK Fog_cur;
 
 extern void RotMatrixYXZ(SVECTOR *r, MATRIX *m);
 extern void RotMatrix(SVECTOR *r, MATRIX *m);
@@ -458,7 +458,7 @@ extern void calc_arc_vel(SHORT3_WORK *a, SHORT3_WORK *b, SHORT3_WORK *out, sint1
                           sint16 f, sint16 g);
 extern sint32 obj_arc_angle(void *a0, sint32 a1, sint16 a2, sint16 a3, sint16 a4);
 
-void func_800358E8(void);
+void atari_nop_58e8(void);
 void shift_model(SYNC_POS_WORK *wp, uint16 *delta);
 void shift_effect(MOVE_WORK *wp, uint16 *delta);
 void Close_EM_WORK(GAME_WORK_3C0 *wp);
@@ -475,10 +475,10 @@ void Homing_target_clear(sint32 bit);
 void shift_eve(POS_WORK *wp, uint16 *delta);
 uint32 Obj_id_class(uint32 val);
 sint32 Calc_degree2(SHORT3_WORK *a, SHORT3_WORK *b);
-extern SHORT3_WORK D_80097CF4;
+extern SHORT3_WORK Vec_zero;
 void Pl_key_unpack(void *wp, sint32 arg);
 extern void ApplyMatrixLV(MATRIX *m, sint32 *v0, sint32 *v1);
-void func_80031324(SPAWN_OWNER *owner, SPAWN_CHILD *child, sint16 index);
+void obj_part_split(SPAWN_OWNER *owner, SPAWN_CHILD *child, sint16 index);
 void Obj_pos_adj_round(sint32 *in, sint16 *out);
 extern void RotMatrixY(sint32 angle, MATRIX *m);
 extern void SetRotMatrix(MATRIX *m);
@@ -486,9 +486,9 @@ extern void SetTransMatrix(MATRIX *m);
 extern sint32 RotTrans(SVECTOR *v0, sint32 *v1, sint32 *flag);
 extern void ApplyMatrix(MATRIX *m, SVECTOR *v, sint32 *out);
 extern void MulMatrix(MATRIX *m0, MATRIX *m1);
-void func_80033D80(MATRIX *src, MATRIX *dst, SVECTOR *rot, SVECTOR *vec);
+void joint_mtx_calc(MATRIX *src, MATRIX *dst, SVECTOR *rot, SVECTOR *vec);
 extern void TransposeMatrix(MATRIX *src, MATRIX *dst);
-MATRIX *func_800355F0(MATRIX *out, sint32 index, sint32 angle);
+MATRIX *player_view_mtx_get(MATRIX *out, sint32 index, sint32 angle);
 typedef struct
 {
     sint32 w[4];
@@ -587,7 +587,7 @@ extern SEEK_SLOT_5A4 Seek_5a4[4] __asm__("Work_5A4_tbl");
 extern sint32 rsin(sint32 angle);
 extern sint32 rcos(sint32 angle);
 extern void VectorNormalS(VEC32_WORK *v, SVECTOR *out);
-void *func_80035C90(SEEK_PLAYER *pl, sint32 arc, uint32 max_dist, sint32 min_dot);
+void *search_front_obj(SEEK_PLAYER *pl, sint32 arc, uint32 max_dist, sint32 min_dot);
 
 // Unsigned-halfword vector: the retail code reads these fields with lhu.
 typedef struct
@@ -615,12 +615,12 @@ typedef struct
     sint16 pos_420[3];
 } JOINT_WORK;
 
-extern sint32 D_80097CFC;
+extern sint32 pl_joint_scale;
 #define JOINT_SCR_MTX ((MATRIX *)0x1F8000C0)
 #define JOINT_SRC_A   ((SVECTOR *)0x1F800120)
 #define JOINT_SRC_B   ((SVECTOR *)0x1F8001A0)
 
-extern SVECTOR *D_800DD600;
+extern SVECTOR *Pl_model_joint_ptr; // first word of the player's model file: its joints
 // Packed pose banks (12-bit components) at fixed addresses, picked like the script banks.
 #define POSE_BANK_DD604 ((uint32 ***)0x800DD604)
 #define POSE_BANK_E9600 ((uint32 ***)0x800E9600)
@@ -650,7 +650,7 @@ typedef struct
     } w2;
     uint16 half_4;
     uint8 reserved6;
-    uint8 byte_7;
+    uint8 rot_7;
     uint32 word_8;
     sint16 x_c, y_e, z_10, pad_12;
 } SPAWN_ENTRY;
@@ -788,8 +788,8 @@ typedef struct
     uint32 dist_80;
 } TRACK_TARGET;
 
-extern TRACK_INFO D_800899AC[];
-extern PL_HEIGHT_INFO D_80097D0C;
+extern TRACK_INFO Track_param_tbl[];
+extern PL_HEIGHT_INFO track_hit_box;
 extern sint32 Pl_invisible_get(void);
 extern void Gauge_life_keep(void);
 extern SVECTOR *Vec_turn_toward(SVECTOR *out, SVECTOR *a, SVECTOR *b, sint32 len, uint32 limit);
@@ -890,20 +890,21 @@ extern LOCK_WINDOW Shot_aim_zone_tbl[];
                      :                                                                             \
                      : "r"(p)                                                                      \
                      : "$12", "memory")
-void func_80035508(void);
-extern uint8 D_80089A8B[];
+void homing_target_project(void);
+extern uint8 Weapon_shot_kind[]; // Weapon_anim_tbl + 7: the effect kind of its shot
 void pl_shot_set(sint32 a0, sint32 a1, OWNER35_WORK *owner, sint32 index, sint32 flag);
 
-extern PL_HEIGHT_INFO D_80097D18;
+extern PL_HEIGHT_INFO lockon_hit_box;
 sint32 view_cone_check(DELTA0_WORK *a, DELTA0_WORK *b, sint16 *shift, sint16 angle);
 #define TIME_START (*(sint32 *)0x800D9BE4)
 #define TIME_SPLIT (*(sint32 *)0x800D9BF4)
 #define TIME_TOTAL (*(sint32 *)0x800D9BF8)
 
 extern sint32 VSync(sint32 mode);
-extern uint8 D_80097D00[];
+// Bit per kind: which kinds each kind hits, by the queue entry's top bits
+extern uint8 Atari_pair_tbl[];
 extern sint32 Lockon_target;
-extern uint8 D_80097D02, D_80097D03;
+extern uint8 atari_pair_2, atari_pair_3;
 void pl_shot_aim(void);
 sint32 lockon_search(void *pl);
 void atari_pair_check(uint32 *pi, uint32 *pj);
@@ -961,7 +962,7 @@ void Mem_copy_words(void *src, void *dst, sint32 count);
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 extern uint32 Map_shade_tbl[];
 extern uint8 Fog_clut_tbl[];
-extern FOGSAVE_WORK D_800BC7F8;
+extern FOGSAVE_WORK Fog_room; // the room's fog, restored by fog_room_restore
 #define FOG_FAR_MODE (*(uint8 *)0x1F800078)
 #define DEBUG_TRAP   (*(sint32 *)0x87654321)
 

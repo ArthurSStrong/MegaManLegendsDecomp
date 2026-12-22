@@ -20,36 +20,36 @@ void stcom30_move(STCOM30_WORK *wp)
 
     spawn = NULL;
     count = 0;
-    flag  = wp->flag_2C;
-    if (Game_work.value_50 == 0xE)
+    flag  = wp->sce_flags_2C;
+    if (Game_work.stage_no == 0xE)
     {
-        done           = 0x1E;
-        on_1           = 0x609;
-        on_2           = 0x60A;
-        on_3           = 0x60B;
-        wp->flag_2C[0] = 0x52E;
-        wp->flag_2C[1] = 0x52F;
-        wp->flag_2C[2] = 0x530;
+        done                = 0x1E;
+        on_1                = 0x609;
+        on_2                = 0x60A;
+        on_3                = 0x60B;
+        wp->sce_flags_2C[0] = 0x52E;
+        wp->sce_flags_2C[1] = 0x52F;
+        wp->sce_flags_2C[2] = 0x530;
     }
-    else if (Game_work.value_50 == 0x14)
+    else if (Game_work.stage_no == 0x14)
     {
-        done           = 0x27;
-        on_1           = 0x606;
-        on_2           = 0x607;
-        on_3           = 0x608;
-        wp->flag_2C[0] = 0x531;
-        wp->flag_2C[1] = 0x532;
-        wp->flag_2C[2] = 0x533;
+        done                = 0x27;
+        on_1                = 0x606;
+        on_2                = 0x607;
+        on_3                = 0x608;
+        wp->sce_flags_2C[0] = 0x531;
+        wp->sce_flags_2C[1] = 0x532;
+        wp->sce_flags_2C[2] = 0x533;
     }
     else
     {
-        done           = 0x44;
-        on_1           = 0x63E;
-        on_2           = 0x63F;
-        on_3           = 0x640;
-        wp->flag_2C[0] = 0x534;
-        wp->flag_2C[1] = 0x535;
-        wp->flag_2C[2] = 0x536;
+        done                = 0x44;
+        on_1                = 0x63E;
+        on_2                = 0x63F;
+        on_3                = 0x640;
+        wp->sce_flags_2C[0] = 0x534;
+        wp->sce_flags_2C[1] = 0x535;
+        wp->sce_flags_2C[2] = 0x536;
     }
     if (Sce_flag_test(done) == 0)
     {
@@ -68,7 +68,7 @@ void stcom30_move(STCOM30_WORK *wp)
         if (count == 1)
         {
             Sce_flag_on(on_1);
-            if (Game_work.value_50 == 0x13 && Sce_flag_test(0x4B) == 0 && !(Moji_flag & 0x800000))
+            if (Game_work.stage_no == 0x13 && Sce_flag_test(0x4B) == 0 && !(Moji_flag & 0x800000))
             {
                 Sce_flag_on(0x4B);
                 MojiTaskExec2(4, 0xE);
@@ -86,20 +86,20 @@ void stcom30_move(STCOM30_WORK *wp)
             Sce_flag_on(on_2);
             Sce_flag_on(on_3);
         }
-        if (Game_work.value_50 == 0xE)
+        if (Game_work.stage_no == 0xE)
         {
-            spawn = stcom30_spawn0_tbl[Game_work.value_51];
+            spawn = stcom30_spawn0_tbl[Game_work.area_no];
         }
-        else if (Game_work.value_50 == 0x14)
+        else if (Game_work.stage_no == 0x14)
         {
-            spawn = stcom30_spawn1_tbl[Game_work.value_51];
+            spawn = stcom30_spawn1_tbl[Game_work.area_no];
         }
-        if (Game_work.value_50 == 0xE)
+        if (Game_work.stage_no == 0xE)
         {
             stcom30_spawn_left(wp, spawn);
             Close_WORK_50(wp);
         }
-        else if (Game_work.value_50 == 0x14 && wp->spawned_9 == 0)
+        else if (Game_work.stage_no == 0x14 && wp->spawned_9 == 0)
         {
             stcom30_spawn_all(wp, spawn);
             wp->spawned_9 = 1;
@@ -117,13 +117,13 @@ void stcom30_spawn_left(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
     sint32 *flag;
     sint16 skip;
 
-    flag = wp->flag_2C;
+    flag = wp->sce_flags_2C;
     skip = 0;
     do
     {
         if (spawn->kind_1 == 0x20)
         {
-            if (spawn->value_2 == 0x35 && Sce_flag_test(flag[2]))
+            if (spawn->kind_2 == 0x35 && Sce_flag_test(flag[2]))
             {
                 skip = 1;
             }
@@ -137,9 +137,9 @@ void stcom30_spawn_left(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                 if (obj != NULL)
                 {
                     obj->flags_0          = spawn->flags_0;
-                    obj->kind_2           = spawn->value_2;
-                    obj->value_3          = spawn->value_3;
-                    obj->handler_4        = spawn->value_4;
+                    obj->kind_2           = spawn->kind_2;
+                    obj->value_3          = spawn->variant_3;
+                    obj->handler_4        = spawn->handler_4;
                     obj->value_5          = spawn->value_5;
                     obj->rotation.y       = spawn->rotation_7 << 4;
                     obj->value_C          = spawn->value_8;
@@ -160,7 +160,7 @@ void stcom30_spawn_left(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
             skip = 0;
             if (spawn->kind_1 == 0x60)
             {
-                if (spawn->value_2 == 0x2A)
+                if (spawn->kind_2 == 0x2A)
                 {
                     if (spawn->value_8 == 2)
                     {
@@ -177,9 +177,9 @@ void stcom30_spawn_left(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                     if (obj != NULL)
                     {
                         obj->flags_0          = spawn->flags_0;
-                        obj->kind_2           = spawn->value_2;
-                        obj->value_3          = spawn->value_3;
-                        obj->handler_4        = spawn->value_4;
+                        obj->kind_2           = spawn->kind_2;
+                        obj->value_3          = spawn->variant_3;
+                        obj->handler_4        = spawn->handler_4;
                         obj->value_5          = spawn->value_5;
                         obj->rotation.y       = spawn->rotation_7 << 4;
                         obj->value_C          = spawn->value_8;
@@ -201,9 +201,9 @@ void stcom30_spawn_left(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
                 if (obj50 != NULL)
                 {
                     obj50->flags_0   = spawn->flags_0;
-                    obj50->kind_2    = spawn->value_2;
-                    obj50->variant_3 = spawn->value_3;
-                    obj50->value_4   = spawn->value_4;
+                    obj50->kind_2    = spawn->kind_2;
+                    obj50->variant_3 = spawn->variant_3;
+                    obj50->value_4   = spawn->handler_4;
                     obj50->value_5   = spawn->value_5;
                     obj50->value_C   = spawn->value_8;
                     obj50->value_D   = spawn->value_9;
@@ -233,9 +233,9 @@ void stcom30_spawn_all(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
             if (obj != NULL)
             {
                 obj->flags_0          = spawn->flags_0;
-                obj->kind_2           = spawn->value_2;
-                obj->value_3          = spawn->value_3;
-                obj->handler_4        = spawn->value_4;
+                obj->kind_2           = spawn->kind_2;
+                obj->value_3          = spawn->variant_3;
+                obj->handler_4        = spawn->handler_4;
                 obj->value_5          = spawn->value_5;
                 obj->rotation.y       = spawn->rotation_7 << 4;
                 obj->value_C          = spawn->value_8;
@@ -256,9 +256,9 @@ void stcom30_spawn_all(STCOM30_WORK *wp, STCOM30_SPAWN *spawn)
             if (obj50 != NULL)
             {
                 obj50->flags_0   = spawn->flags_0;
-                obj50->kind_2    = spawn->value_2;
-                obj50->variant_3 = spawn->value_3;
-                obj50->value_4   = spawn->value_4;
+                obj50->kind_2    = spawn->kind_2;
+                obj50->variant_3 = spawn->variant_3;
+                obj50->value_4   = spawn->handler_4;
                 obj50->value_5   = spawn->value_5;
                 obj50->value_C   = spawn->value_8;
                 obj50->value_D   = spawn->value_9;

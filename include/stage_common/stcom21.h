@@ -30,8 +30,8 @@ struct STCOM21_WORK
     uint8 routine_0;       // 08
     uint8 routine_1;       // 09
     uint8 routine_2;       // 0A
-    uint8 value_B;         // 0B: message (vending machine), lid frame (chest)
-    sint8 value_C;         // 0C: flags (vending machine), scene flag - 0x400 (chest)
+    uint8 mes_no_B;        // 0B: message (vending machine), lid frame (chest)
+    sint8 flags_C;         // 0C: flags (vending machine), scene flag - 0x400 (chest)
     sint8 value_D;         // 0D: contents' kind
     sint8 value_E;         // 0E: timer (vending machine), contents (chest)
     sint8 value_F;         // 0F: rotation

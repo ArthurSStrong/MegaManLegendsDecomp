@@ -13,7 +13,7 @@
 // Mega Man with player_entry_set and set Game_work's stage and room (+0x50, +0x51).
 //
 // From the panel: choosing a destination closes the game's pause menu the way Start does on its
-// top screen (the sub-screen's state word D_800A38F0 = 8, Sub_screen_exit: returns 1, and
+// top screen (the sub-screen's state word Sub_screen_work = 8, Sub_screen_exit: returns 1, and
 // Game_sub_screen takes the field back) and closes the panel. The mod hooks Game_play; once
 // the field is back in its normal state 2 with no request, no cutscene and no fade, it writes
 // the request and calls the music function exactly as a door does, then lets the state run.
@@ -33,7 +33,7 @@
 #define FUNC_FIELD    0x800158F0u // void Game_play(GAME_WORK *wp): Game_main_tbl[3]
 #define FUNC_MUSIC    0x8001F6C4u // void Sce_stage_file_seek(void): seek to the exit's stage file
 #define ENTRY         0x800C3558u // Room_entry, ROOM_ENTRY (include/rock_neo.exe/room_entry.h)
-#define SUB_WORK      0x800A38F0u // D_800A38F0, the sub-screen's SUB_WORK (sub_scrn.h)
+#define SUB_WORK      0x800A38F0u // Sub_screen_work, the sub-screen's SUB_WORK (sub_scrn.h)
 #define SCENE_WORK    0x800C4C48u // Scene_work: non-zero during a cutscene
 #define FADE_BUSY     0x80098A72u // Fade_busy: a screen fade is running
 #define PL_POSITION   (MODS_PLAYER_WORK + 0x14) // PL_WORK.position x, y, z

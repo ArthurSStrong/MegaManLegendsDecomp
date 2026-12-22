@@ -45,14 +45,14 @@ void shl03_init(SHL_WORK *wp)
     wp->draw.spr.x_90 = wp->pos.vx = wp->fpos.h.x;
     wp->draw.spr.y_92 = wp->pos.vy = wp->fpos.h.y;
     wp->draw.spr.z_94 = wp->pos.vz = wp->fpos.h.z;
-    wp->old_fpos                   = wp->fpos;
-    wp->old_pos                    = wp->pos;
-    wp->draw.spr.scale_96          = 0x80;
-    wp->draw.spr.scale_97          = 0x80;
-    wp->draw.spr.size_98           = shl03_size_tbl[Player_work.value_50c];
-    wp->hit_7c                     = 0;
-    wp->timer_b                    = 0;
-    wp->routine_1                  = 0;
+    wp->old_fpos          = wp->fpos;
+    wp->old_pos           = wp->pos;
+    wp->draw.spr.scale_96 = 0x80;
+    wp->draw.spr.scale_97 = 0x80;
+    wp->draw.spr.size_98  = shl03_size_tbl[Player_work.weapon_3_attack_level];
+    wp->hit_7c            = 0;
+    wp->timer_b           = 0;
+    wp->routine_1         = 0;
     wp->routine_0++;
     if (wp->mode_a)
     {
@@ -128,8 +128,8 @@ void shl03_explosion_set(SHL_WORK *wp)
     {
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
-        fx->value_d   = shl03_explosion_size_tbl[Player_work.value_50c];
+        fx->variant_3 = 2;
+        fx->size_d    = shl03_explosion_size_tbl[Player_work.weapon_3_attack_level];
         fx->value_e   = 1;
         fx->pos_38    = wp->pos;
     }
@@ -145,7 +145,7 @@ void shl03_smoke_set(SHL_WORK *wp)
     {
         fx->routine_0 = 1;
         fx->kind_2    = 0x83;
-        fx->flag_3    = 1;
+        fx->variant_3 = 1;
         fx->x_1c      = wp->pos.vx;
         fx->y_1e      = wp->pos.vy;
         fx->z_20      = wp->pos.vz;
@@ -162,12 +162,12 @@ void shl03_atari_set(SHL_WORK *wp)
     flags = Player_weapon_attack_calc(&Player_work, 3);
     if (wp->index_c)
     {
-        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
 }

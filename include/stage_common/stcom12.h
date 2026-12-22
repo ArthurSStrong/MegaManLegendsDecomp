@@ -56,25 +56,25 @@ typedef struct
     sint16 turn_64;                         // 64: turn speed
     uint16 turn_66;                         // 66: turn per frame while wandering
     uint8 reserved68[6];                    // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[4];                    // 70
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x2B];                 // 7C
-    sint8 state_A7;                         // A7: negative when the animation ends
+    sint8 step_ctl_A7;                      // A7: negative when the animation ends
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4
+    STCOM_SVECTOR view_pos_C4;              // C4
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180
+    STCOM_SVECTOR joint_180;                // 180
     uint8 reserved188[0x1C0];               // 188
     STCOM12_CTL ctl;                        // 348
     uint8 reserved374[0x4C];                // 374
@@ -84,7 +84,7 @@ typedef void (*STCOM12_FUNC)(STCOM12_WORK *wp);
 
 extern STCOM12_FUNC stcom12_move_tbl[];       // routine_0 handlers (stcom12_move)
 extern uint8 stcom12_box[];                   // data_10
-extern uint8 stcom12_box2[];                  // data_78
+extern uint8 stcom12_box2[];                  // box_78
 extern uint16 stcom12_scale_tbl[];            // scale by param_E
 extern STCOM_FIXED_VECTOR stcom12_camera_pos; // camera target when examined (other object's data)
 

@@ -13,7 +13,7 @@ void Obj_work_flag_change(sint32 arg, sint32 flags);
 #endif
 
 // Small data reached through $gp
-static SCENE_HALF_BYTES D_80098198;
+static SCENE_HALF_BYTES half_buf;
 
 void Sound_fade_start(uint8 arg)
 {
@@ -25,7 +25,7 @@ void Sound_fade_start(uint8 arg)
 
 uint32 Sce_cd_reading(void)
 {
-    return D_80098AB8 & 0x20;
+    return Cd_drive_status & 0x20;
 }
 
 void Sce_cd_read_wait(sint32 arg)
@@ -48,12 +48,12 @@ void Sce_flag_init(sint32 arg)
         {
             *p++ = 0;
         }
-        func_80067E18();
-        func_80067E4C();
+        Sce_flag_580_init();
+        Sce_flag_4C0_on();
     }
     else
     {
-        Mem_copy_blocks(D_800B6130, Sce_flag, 8);
+        Mem_copy_blocks(Save_sce_flag, Sce_flag, 8);
     }
 }
 
@@ -64,7 +64,7 @@ void sce_work_reset(sint32 arg)
 
     if (arg == 0)
     {
-        p = D_800BE438;
+        p = Sce_flag_600;
         for (i = 15; i >= 0; i--)
         {
             *p++ = 0;
@@ -72,8 +72,8 @@ void sce_work_reset(sint32 arg)
     }
     *(uint32 *)&Scene_work = 0;
     Room_work              = 0;
-    D_800989FC             = 0;
-    D_80098A00             = 0;
+    Room_work_1            = 0;
+    Room_work_2            = 0;
 }
 
 void Sce_no_advance(void)
@@ -86,22 +86,22 @@ void Sce_update(void)
     SCENE_WORK *wp;
 
     wp = &Scene_work;
-    if (wp->routine_0 == 0)
+    if (wp->event_on_0 == 0)
     {
         if (Room_entry_mode == 0)
         {
-            D_80088FA8[Game_work.stage_no]();
+            Sce_stage_script_tbl[Game_work.stage_no]();
         }
     }
-    if (wp->routine_0 != 0)
+    if (wp->event_on_0 != 0)
     {
-        if (wp->routine_1 != 0xFF)
+        if (wp->event_no_1 != 0xFF)
         {
-            Event_scene_tbl[wp->routine_1](wp);
+            Event_scene_tbl[wp->event_no_1](wp);
         }
-        if (wp->routine_0 == 0)
+        if (wp->event_on_0 == 0)
         {
-            Sce_flag_on(wp->routine_1 + 0x380);
+            Sce_flag_on(wp->event_no_1 + 0x380);
         }
     }
 }
@@ -242,17 +242,17 @@ void Sce_flag_off(uint32 flag)
 
 sint16 half_get_next(void)
 {
-    D_80098198.byte[0] = D_80098B60[0];
-    D_80098198.byte[1] = D_80098B60[1];
-    D_80098B60 += 2;
-    return D_80098198.half;
+    half_buf.byte[0] = Half_ptr[0];
+    half_buf.byte[1] = Half_ptr[1];
+    Half_ptr += 2;
+    return half_buf.half;
 }
 
 sint16 half_get(uint8 *p)
 {
-    D_80098198.byte[0] = p[0];
-    D_80098198.byte[1] = p[1];
-    return D_80098198.half;
+    half_buf.byte[0] = p[0];
+    half_buf.byte[1] = p[1];
+    return half_buf.half;
 }
 
 void Sce_event_start(uint8 arg)
@@ -260,22 +260,22 @@ void Sce_event_start(uint8 arg)
     SCENE_WORK *wp;
     sint32 i;
 
-    if (Player_work.value_6E >= 0)
+    if (Player_work.life >= 0)
     {
-        wp                       = &Scene_work;
-        wp->routine_0            = 1;
-        Scene_work.flag_9        = 0;
-        Scene_work.flag_8        = 0;
-        Scene_work.routine_1     = arg;
-        Scene_work.work_10       = 0;
-        Scene_work.work_C        = 0;
-        Scene_work.work_1C       = 0;
-        Scene_work.work_18       = 0;
-        Scene_work.work_14       = 0;
-        Scene_work.cmds_4        = 0;
-        Scene_work.reserved0a[1] = 0;
-        Scene_work.reserved0a[0] = 0;
-        Scene_work.script_A4     = 0;
+        wp                        = &Scene_work;
+        wp->event_on_0            = 1;
+        Scene_work.sub_no_9       = 0;
+        Scene_work.cut_no_8       = 0;
+        Scene_work.event_no_1     = arg;
+        Scene_work.frame_10       = 0;
+        Scene_work.work_C         = 0;
+        Scene_work.sub_frame_1C   = 0;
+        Scene_work.cut_frame_18   = 0;
+        Scene_work.frame_total_14 = 0;
+        Scene_work.cmds_4         = 0;
+        Scene_work.work_B         = 0;
+        Scene_work.work_A         = 0;
+        Scene_work.script_A4      = 0;
         for (i = 0xF; i >= 0; i--)
         {
             wp->slot_24[i] = 0;
@@ -285,7 +285,7 @@ void Sce_event_start(uint8 arg)
 
 uint32 Sce_skip_check(void)
 {
-    if (Game_work.option_5A != 0 || Sce_flag_test(Scene_work.routine_1 + 0x380) != 0)
+    if (Game_work.option_5A != 0 || Sce_flag_test(Scene_work.event_no_1 + 0x380) != 0)
     {
         if (Joy1.pressed & 8)
         {
@@ -295,7 +295,7 @@ uint32 Sce_skip_check(void)
     return 0;
 }
 
-void func_8001DEDC(void)
+void sce_nop_dedc(void)
 {
 }
 
@@ -303,10 +303,10 @@ void Sce_slot_list_clear(void)
 {
     sint32 i;
 
-    D_800988E8 = 0;
+    Sce_slot_flag = 0;
     for (i = 31; i >= 0; i--)
     {
-        D_800ACDBC[i - 31] = 0;
+        Sce_slot_ptr_31[i - 31] = 0;
     }
 }
 
@@ -319,9 +319,9 @@ void Sce_slot_open_list(SCENE_CMD_LIST *list)
     {
         slot = list->cmds_4[i].slot_0;
         Sce_slot_open(&list->cmds_4[i]);
-        D_800ACD40[slot] = Scene_work.slot_24[slot];
-        D_800ACD40[slot]->flags_6 &= 0xDF;
-        D_800988E8 |= 0x80000000 >> slot;
+        Sce_slot_ptr_tbl[slot] = Scene_work.slot_24[slot];
+        Sce_slot_ptr_tbl[slot]->flags_6 &= 0xDF;
+        Sce_slot_flag |= 0x80000000 >> slot;
     }
 }
 
@@ -331,8 +331,8 @@ void slot_open_index(SCENE_CMD_LIST *work, sint32 index)
 
     slot = work->cmds_4[index].slot_0;
     Sce_slot_open(&work->cmds_4[index]);
-    D_800ACD40[slot] = Scene_work.slot_24[slot];
-    D_800988E8 |= 0x80000000 >> slot;
+    Sce_slot_ptr_tbl[slot] = Scene_work.slot_24[slot];
+    Sce_slot_flag |= 0x80000000 >> slot;
 }
 
 void Sce_slot_close_all(void)
@@ -341,22 +341,22 @@ void Sce_slot_close_all(void)
     sint32 i;
 
     i = 0;
-    while (D_800988E8 != 0)
+    while (Sce_slot_flag != 0)
     {
-        if (D_800988E8 & (0x80000000U >> i))
+        if (Sce_slot_flag & (0x80000000U >> i))
         {
-            slot = D_800ACD40[i];
+            slot = Sce_slot_ptr_tbl[i];
             switch ((sint32)Obj_id_class(slot->id_1))
             {
                 case 0x40:
                     slot->routine_8 = 2;
-                    SCENE_TBL_5C[slot->kind_2][slot->value_4](slot);
+                    SCENE_TBL_5C[slot->kind_2][slot->handler_4](slot);
                     break;
                 case 0x20:
                     if (slot->kind_2 != 0x10)
                     {
                         slot->routine_8 = 2;
-                        SCENE_TBL_58[slot->kind_2][slot->value_4](slot);
+                        SCENE_TBL_58[slot->kind_2][slot->handler_4](slot);
                     }
                     else
                     {
@@ -372,7 +372,7 @@ void Sce_slot_close_all(void)
                     SCENE_TBL_6C[slot->kind_2](slot);
                     break;
             }
-            D_800988E8 &= ~(0x80000000U >> i);
+            Sce_slot_flag &= ~(0x80000000U >> i);
         }
         i++;
     }
@@ -382,20 +382,20 @@ void Sce_slot_close(sint8 index)
 {
     SCENE_SLOT *slot;
 
-    if (D_800988E8 & (0x80000000U >> index))
+    if (Sce_slot_flag & (0x80000000U >> index))
     {
-        slot = D_800ACD40[index];
+        slot = Sce_slot_ptr_tbl[index];
         switch ((sint32)Obj_id_class(slot->id_1))
         {
             case 0x40:
                 slot->routine_8 = 2;
-                SCENE_TBL_5C[slot->kind_2][slot->value_4](slot);
+                SCENE_TBL_5C[slot->kind_2][slot->handler_4](slot);
                 break;
             case 0x20:
                 if (slot->kind_2 != 0x10)
                 {
                     slot->routine_8 = 2;
-                    SCENE_TBL_58[slot->kind_2][slot->value_4](slot);
+                    SCENE_TBL_58[slot->kind_2][slot->handler_4](slot);
                 }
                 else
                 {
@@ -411,7 +411,7 @@ void Sce_slot_close(sint8 index)
                 SCENE_TBL_6C[slot->kind_2](slot);
                 break;
         }
-        D_800988E8 &= ~(0x80000000U >> index);
+        Sce_slot_flag &= ~(0x80000000U >> index);
     }
 }
 
@@ -434,7 +434,7 @@ void Sce_flag_select(sint32 arg)
 
 void Sce_light_add(sint32 arg)
 {
-    sint16 *value = &Game_work.value_60;
+    sint16 *value = &Game_work.light;
 
     arg = (sint16)arg * 2;
     *value += *(uint16 *)((uint8 *)Sce_light_tbl + arg);
@@ -495,7 +495,7 @@ void Sce_camera_apply(void)
     SCENE_CAM *cam;
 
     cam = &Sce_camera_work;
-    if (Sce_camera_work.flag_3 == 0)
+    if (Sce_camera_work.follow_3 == 0)
     {
         pos[0] = (Sce_camera_work.pos_10 + Sce_camera_work.off_A0) >> 16;
         pos[1] = (Sce_camera_work.pos_14 + Sce_camera_work.off_A4) >> 16;
@@ -504,9 +504,9 @@ void Sce_camera_apply(void)
     else
     {
         slot                   = Scene_work.slot_24[Sce_camera_work.index_9];
-        Sce_camera_work.pos_10 = slot->pos_1C + Sce_camera_work.value_B0;
-        Sce_camera_work.pos_14 = slot->pos_20 + Sce_camera_work.value_B4;
-        Sce_camera_work.pos_18 = slot->pos_24 + Sce_camera_work.value_B8;
+        Sce_camera_work.pos_10 = slot->pos_1C + Sce_camera_work.ofs_x_B0;
+        Sce_camera_work.pos_14 = slot->pos_20 + Sce_camera_work.ofs_y_B4;
+        Sce_camera_work.pos_18 = slot->pos_24 + Sce_camera_work.ofs_z_B8;
         pos[0]                 = Sce_camera_work.pos_10 >> 16;
         pos[1]                 = Sce_camera_work.pos_14 >> 16;
         pos[2]                 = Sce_camera_work.pos_18 >> 16;
@@ -582,9 +582,9 @@ sint32 Sce_point_angle(sint16 x0, sint16 y0, sint16 x1, sint16 y1)
     }
     if (quad == 0 || quad == 3)
     {
-        return D_800891F0[quad] - catan(dy / dx);
+        return Quad_angle_tbl[quad] - catan(dy / dx);
     }
-    return catan(dy / dx) + D_800891F0[quad];
+    return catan(dy / dx) + Quad_angle_tbl[quad];
 }
 
 // The type 0xE0 slot shares the table store with the others, and an unknown type jumps to the
@@ -658,9 +658,9 @@ SCENE_SLOT *Sce_slot_open(SCENE_CMD *cmd)
         case 0x20:
         case 0x60:
         case 0xE0:
-            slot->value_3 = cmd->value_4;
-            slot->value_4 = cmd->value_2;
-            slot->word_C  = cmd->word_8;
+            slot->value_3   = cmd->value_4;
+            slot->handler_4 = cmd->value_2;
+            slot->word_C    = cmd->word_8;
             break;
     }
     return slot;
@@ -696,7 +696,7 @@ void Sce_camera_script_exec(void)
             switch (cmd >> 24)
             {
                 case 0:
-                    if (sw->work_14 < (cam->cmd_C0[0] & 0xFFFFFF))
+                    if (sw->frame_total_14 < (cam->cmd_C0[0] & 0xFFFFFF))
                     {
                         done = 1;
                         break;
@@ -704,9 +704,9 @@ void Sce_camera_script_exec(void)
                     cam->cmd_C0++;
                     break;
                 case 1:
-                    if (sw->flag_8 == (cmd & 0xFF0000) >> 16)
+                    if (sw->cut_no_8 == (cmd & 0xFF0000) >> 16)
                     {
-                        if (sw->work_18 == (cmd & 0xFFFF))
+                        if (sw->cut_frame_18 == (cmd & 0xFFFF))
                         {
                             cam->cmd_C0++;
                         }
@@ -721,9 +721,9 @@ void Sce_camera_script_exec(void)
                     }
                     break;
                 case 2:
-                    if (sw->flag_9 == (cmd & 0xFF0000) >> 16)
+                    if (sw->sub_no_9 == (cmd & 0xFF0000) >> 16)
                     {
-                        if (sw->work_1C == (cmd & 0xFFFF))
+                        if (sw->sub_frame_1C == (cmd & 0xFFFF))
                         {
                             cam->cmd_C0++;
                         }
@@ -746,18 +746,18 @@ void Sce_camera_script_exec(void)
                     cam->cmd_C0++;
                     break;
                 case 5:
-                    cam->flag_3 = 0;
+                    cam->follow_3 = 0;
                     cam->cmd_C0++;
                     break;
                 case 6:
-                    cam->flag_3 = 1;
+                    cam->follow_3 = 1;
                     cam->cmd_C0++;
                     break;
                 case 0x10:
-                    cam->flag_3 = 0;
-                    cam->pos_10 = cam->cmd_C0[1];
-                    cam->pos_14 = cam->cmd_C0[2];
-                    cam->pos_18 = cam->cmd_C0[3];
+                    cam->follow_3 = 0;
+                    cam->pos_10   = cam->cmd_C0[1];
+                    cam->pos_14   = cam->cmd_C0[2];
+                    cam->pos_18   = cam->cmd_C0[3];
                     cam->cmd_C0 += 4;
                     break;
                 case 0x11:
@@ -779,11 +779,11 @@ void Sce_camera_script_exec(void)
                     cam->cmd_C0 += 4;
                     break;
                 case 0x14:
-                    cam->flag_3   = 1;
+                    cam->follow_3 = 1;
                     cam->index_9  = (cam->cmd_C0[0] & 0xFF0000) >> 16;
-                    cam->value_B0 = cam->cmd_C0[1];
-                    cam->value_B4 = cam->cmd_C0[2];
-                    cam->value_B8 = cam->cmd_C0[3];
+                    cam->ofs_x_B0 = cam->cmd_C0[1];
+                    cam->ofs_y_B4 = cam->cmd_C0[2];
+                    cam->ofs_z_B8 = cam->cmd_C0[3];
                     cam->cmd_C0 += 4;
                     break;
                 case 0x15:
@@ -832,27 +832,27 @@ void Sce_script_update(void)
     uint8 *script;
     sint16 time;
 
-    SCENE_WORK_FIXED.work_14++;
-    SCENE_WORK_FIXED.work_18++;
-    SCENE_WORK_FIXED.work_1C++;
-    SCENE_WORK_FIXED.work_10++;
+    SCENE_WORK_FIXED.frame_total_14++;
+    SCENE_WORK_FIXED.cut_frame_18++;
+    SCENE_WORK_FIXED.sub_frame_1C++;
+    SCENE_WORK_FIXED.frame_10++;
     script = SCENE_WORK_FIXED.script_A4;
     time   = *(sint16 *)(script + 2);
-    if (time != -1 && time == SCENE_WORK_FIXED.work_10)
+    if (time != -1 && time == SCENE_WORK_FIXED.frame_10)
     {
         SCENE_WORK_FIXED.script_A4 = script + 8;
-        if (SCENE_WORK_FIXED.flag_8 != script[8])
+        if (SCENE_WORK_FIXED.cut_no_8 != script[8])
         {
-            SCENE_WORK_FIXED.work_18 = 0;
-            SCENE_WORK_FIXED.work_1C = 0;
+            SCENE_WORK_FIXED.cut_frame_18 = 0;
+            SCENE_WORK_FIXED.sub_frame_1C = 0;
         }
-        SCENE_WORK_FIXED.flag_8 = script[8];
-        if (SCENE_WORK_FIXED.flag_9 != script[9])
+        SCENE_WORK_FIXED.cut_no_8 = script[8];
+        if (SCENE_WORK_FIXED.sub_no_9 != script[9])
         {
-            SCENE_WORK_FIXED.work_1C = 0;
+            SCENE_WORK_FIXED.sub_frame_1C = 0;
         }
-        SCENE_WORK_FIXED.flag_9  = script[9];
-        SCENE_WORK_FIXED.work_10 = 0;
+        SCENE_WORK_FIXED.sub_no_9 = script[9];
+        SCENE_WORK_FIXED.frame_10 = 0;
     }
 }
 
@@ -862,35 +862,35 @@ void Sce_script_next(void)
 
     script = SCENE_WORK_FIXED.script_A4;
     SCENE_WORK_FIXED.script_A4 += 8;
-    if (SCENE_WORK_FIXED.flag_8 != script[8])
+    if (SCENE_WORK_FIXED.cut_no_8 != script[8])
     {
-        SCENE_WORK_FIXED.work_18 = 0;
-        SCENE_WORK_FIXED.work_1C = 0;
+        SCENE_WORK_FIXED.cut_frame_18 = 0;
+        SCENE_WORK_FIXED.sub_frame_1C = 0;
     }
-    SCENE_WORK_FIXED.flag_8 = script[8];
-    if (SCENE_WORK_FIXED.flag_9 != script[9])
+    SCENE_WORK_FIXED.cut_no_8 = script[8];
+    if (SCENE_WORK_FIXED.sub_no_9 != script[9])
     {
-        SCENE_WORK_FIXED.work_1C = 0;
+        SCENE_WORK_FIXED.sub_frame_1C = 0;
     }
-    SCENE_WORK_FIXED.flag_9  = script[9];
-    SCENE_WORK_FIXED.work_10 = 0;
+    SCENE_WORK_FIXED.sub_no_9 = script[9];
+    SCENE_WORK_FIXED.frame_10 = 0;
 }
 
 void Sce_script_timer_clear(void)
 {
-    Scene_work.work_10 = 0;
-    Scene_work.work_18 = 0;
-    Scene_work.work_1C = 0;
-    Scene_work.flag_8  = 0;
-    Scene_work.flag_9  = 0;
+    Scene_work.frame_10     = 0;
+    Scene_work.cut_frame_18 = 0;
+    Scene_work.sub_frame_1C = 0;
+    Scene_work.cut_no_8     = 0;
+    Scene_work.sub_no_9     = 0;
 }
 
 void Sce_script_set(uint8 *script, uint32 *camera)
 {
     Sce_camera_work.cmd_C0 = camera;
     Scene_work.script_A4   = script;
-    Scene_work.flag_8      = script[0];
-    Scene_work.flag_9      = script[1];
+    Scene_work.cut_no_8    = script[0];
+    Scene_work.sub_no_9    = script[1];
 }
 
 sint32 Sce_stage_load(void)
@@ -907,16 +907,16 @@ sint32 Sce_stage_load(void)
     sce_stage_init();
     id = Sce_stage_reverb_tbl[routine];
     Sound_reverb_set(id);
-    cur = SCENE_GAME_FIXED.value_68;
+    cur = SCENE_GAME_FIXED.stage_file;
     id  = Sce_stage_file_tbl[routine][0];
     gw  = &Game_work;
     if (cur != id)
     {
-        SCENE_GAME_FIXED.value_68 = id;
+        SCENE_GAME_FIXED.stage_file = id;
         Mem_clear((void *)0x8015C000, (void *)0x80161FFC);
         Cd_read_comb(id);
-        next                      = Sce_stage_file_tbl[routine][sub + 1];
-        SCENE_GAME_FIXED.value_6A = next;
+        next                       = Sce_stage_file_tbl[routine][sub + 1];
+        SCENE_GAME_FIXED.room_file = next;
         if (next >= 0)
         {
             Cd_read_comb(next);
@@ -925,9 +925,9 @@ sint32 Sce_stage_load(void)
         Light_stage_init();
         Map_obj_state_load();
     }
-    D_80089714[routine]();
+    Sce_slot_tbl_set_tbl[routine]();
     sce_work_reset(SCENE_GAME_FIXED.flags_82 & 1);
-    gw->value_62++;
+    gw->room_loads++;
     if ((uint32)((uint8)gw->stage_no - 5) >= 2 && gw->stage_no != 0xF)
     {
         gw->flag_65 = 1;
@@ -958,18 +958,18 @@ sint32 Sce_room_load(void)
     if (Room_entry_mode != -1)
     {
         cd = Sce_stage_file_tbl[routine][sub + 1];
-        if (cd >= 0 && SCENE_GAME_FIXED.value_6A != cd)
+        if (cd >= 0 && SCENE_GAME_FIXED.room_file != cd)
         {
             Cd_read_comb(cd);
-            SCENE_GAME_FIXED.value_6A = cd;
+            SCENE_GAME_FIXED.room_file = cd;
         }
         Sce_pl_parts_load();
         Sce_cd_read_wait(0);
         Obj_work_flag_change(0x3FE, 0x80);
         Work_close_apply();
     }
-    D_80089790[routine]();
-    if (Scene_work.routine_0 == 0)
+    Sce_room_init_tbl[routine]();
+    if (Scene_work.event_on_0 == 0)
     {
         *(uint8 *)0x1F800074 = 0;
         if (Room_entry_mode != -1)
@@ -1016,7 +1016,7 @@ void Sce_file_read(sint16 arg0, sint32 arg1, sint32 arg2)
     }
     if (arg2 != 0)
     {
-        Game_work.value_6A = arg0;
+        Game_work.room_file = arg0;
     }
     Cd_read_comb(arg0);
 }
@@ -1026,25 +1026,25 @@ void Sce_pl_parts_load(void)
     sint32 value;
     sint32 idx;
 
-    value = D_80089200[Player_work.value_16A];
-    if (Game_work.value_70 != value)
+    value = Sce_helmet_file_tbl[Player_work.helmet];
+    if (Game_work.helmet_file != value)
     {
-        Game_work.value_70 = value;
+        Game_work.helmet_file = value;
         Cd_read_comb(value);
     }
-    value = D_80089204[(sint8)Player_work.value_16B >> 1];
-    if (Game_work.value_72 != value)
+    value = Sce_foot_file_tbl[(sint8)Player_work.foot_flags >> 1];
+    if (Game_work.foot_file != value)
     {
-        Game_work.value_72 = value;
+        Game_work.foot_file = value;
         Cd_read_comb(value);
     }
-    idx = Player_work.value_172;
+    idx = Player_work.part_index;
     if (idx >= 2)
     {
-        value = D_80089208[idx];
-        if (Game_work.value_74 != value)
+        value = Sce_weapon_file_tbl[idx];
+        if (Game_work.weapon_file != value)
         {
-            Game_work.value_74 = value;
+            Game_work.weapon_file = value;
             Cd_read_comb(value);
         }
     }
@@ -1059,7 +1059,8 @@ void Sce_stage_file_seek(void)
     tbl   = Sce_stage_file_tbl[Room_entry_stage];
     value = tbl[0];
     sub   = Room_entry_room;
-    if (Game_work.value_68 != value || ((value = tbl[sub + 1]) >= 0 && Game_work.value_6A != value))
+    if (Game_work.stage_file != value ||
+        ((value = tbl[sub + 1]) >= 0 && Game_work.room_file != value))
     {
         Cd_seek_file(value);
     }

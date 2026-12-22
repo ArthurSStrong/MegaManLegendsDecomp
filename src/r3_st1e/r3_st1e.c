@@ -20,8 +20,8 @@ void st1e_room_init(void)
     sint16 *cells;
     void *spawn;
 
-    map = &STAGE_MAP_TBL[Game_work.value_51];
-    Map_layer_set(st1e_room_layer_tbl[Game_work.value_51]);
+    map = &STAGE_MAP_TBL[Game_work.area_no];
+    Map_layer_set(st1e_room_layer_tbl[Game_work.area_no]);
     STAGE_MAP_WORK_PTR->w     = map->w;
     STAGE_MAP_WORK_PTR->h     = map->h;
     STAGE_MAP_WORK_PTR->x0    = map->x0;
@@ -30,13 +30,13 @@ void st1e_room_init(void)
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
     cells                     = map->cells;
     STAGE_PL_BYTE(0x44E)      = 0;
-    spawn                     = st1e_room_spawn_tbl[Game_work.value_51];
+    spawn                     = st1e_room_spawn_tbl[Game_work.area_no];
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
-    STAGE_MAP_WORK_PTR->exits = st1e_room_exit_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st1e_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st1e_room_shade_tbl[st1e_room_shade_idx[Game_work.value_51]],
-                 st1e_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st1e_room_shade_tbl[st1e_room_shade_idx[Game_work.area_no]],
+                 st1e_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st1e_room_reset();
 }
@@ -50,7 +50,7 @@ void st1e_room_reset(void)
 // Runs the current room's script.
 void st1e_room_script(void)
 {
-    st1e_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st1e_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 void st1e_room0_script_11(STAGE_ROOM *wp)
@@ -688,9 +688,9 @@ void st1e_event_init(STAGE_ROOM *wp)
 
 void st1e_event_step_call(STAGE_ROOM *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -725,7 +725,7 @@ void st1e_event_run(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 4:
-            if (Fade_busy == 0 && *(uint8 *)wp->tbl_A4 == 0xFF)
+            if (Fade_busy == 0 && *(uint8 *)wp->script_A4 == 0xFF)
             {
                 Fade_start(0xB);
                 wp->routine_4++;
@@ -1164,16 +1164,16 @@ void st1e_w5a4_05_lips_cue(STAGE_OBJ *wp)
 
     scene = &Scene_work;
     if (st1e_w5a4_05_lip_cues.cue_0->u.end != 0xFF &&
-        st1e_w5a4_05_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st1e_w5a4_05_lip_cues.cue_0->line == scene->value_1C)
+        st1e_w5a4_05_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st1e_w5a4_05_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st1e_w5a4_05_eyes[0] = st1e_w5a4_05_eyes_tbl[st1e_w5a4_05_lip_cues.cue_0->index];
         st1e_w5a4_05_lips_part0_show(wp);
         st1e_w5a4_05_lip_cues.cue_0++;
     }
     if (st1e_w5a4_05_lip_cues.cue_4->u.end != 0xFF &&
-        st1e_w5a4_05_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st1e_w5a4_05_lip_cues.cue_4->line == scene->value_1C)
+        st1e_w5a4_05_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st1e_w5a4_05_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st1e_w5a4_05_mouth[0] = st1e_w5a4_05_mouth_tbl[st1e_w5a4_05_lip_cues.cue_4->index];
         st1e_w5a4_05_lips_part1_show(wp);

@@ -8,19 +8,19 @@
 typedef struct
 {
     uint16 flags;        // 348
-    uint8 value_2;       // 34A
+    uint8 anim_old_2;    // 34A
     uint8 routine;       // 34B
-    sint16 value_4;      // 34C
+    sint16 rot_goal_4;   // 34C
     sint16 turn;         // 34E: turn speed
     sint16 timer;        // 350: countdown
-    sint16 value_A;      // 352
+    sint16 rot_home_A;   // 352
     STCOM_SVECTOR pos_C; // 354
-    sint16 value_14;     // 35C
+    sint16 back_14;      // 35C
     sint16 value_16;     // 35E
     sint16 value_18;     // 360
     sint16 value_1A;     // 362
-    sint16 value_1C;     // 364
-    sint16 value_1E;     // 366
+    sint16 rot_goal_1C;  // 364
+    sint16 walk_len_1E;  // 366
     uint16 range_20;     // 368: how near the player must come (stcom01_move_main)
 } STCOM01_CTL;
 
@@ -53,17 +53,17 @@ typedef struct STCOM01_WORK
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 rot_goal_64;                     // 64: angle the slot turns toward
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     uint8 reserved7C[0x2B];                 // 7C
-    sint8 state_A7;                         // A7: negative ends routine_2's step
+    sint8 step_ctl_A7;                      // A7: negative ends routine_2's step
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC: animation (stcom01_walk_anim picks it)
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x1E8];               // 160

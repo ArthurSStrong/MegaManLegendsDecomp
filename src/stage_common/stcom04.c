@@ -29,18 +29,18 @@ void stcom04_work_init(STCOM04_WORK *wp)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->data_78          = stcom04_box;
+    wp->box_78           = stcom04_box;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
     wp->ctl.rot_speed.x  = 10;
     wp->velocity.x       = 0x80;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->value_10         = 0;
     wp->ctl.rot_speed.y  = 0;
     wp->ctl.rot_speed.z  = 0;
-    wp->value_74         = 0;
+    wp->air_flag_74      = 0;
     wp->ctl.value_0      = 0;
     wp->ctl.value_4      = 0;
     wp->velocity.y       = 0;
@@ -125,8 +125,8 @@ void stcom04_bird(STCOM04_WORK *wp)
                 EM_Char_Set(wp, 4, 0);
                 stcom04_wings_show(wp, 1);
                 stcom04_legs_show(wp, 1);
-                wp->velocity.y = -0x100;
-                wp->value_74   = 1;
+                wp->velocity.y  = -0x100;
+                wp->air_flag_74 = 1;
                 wp->routine_0++;
             }
             else
@@ -145,7 +145,7 @@ void stcom04_bird(STCOM04_WORK *wp)
             }
             break;
         case 5:
-            if (wp->state_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 EM_Char_Set(wp, 3, 0);
                 stcom04_wings_show(wp, 1);
@@ -318,11 +318,11 @@ void stcom04_legs_show(STCOM04_WORK *wp, uint8 on)
 {
     if (on)
     {
-        wp->value_107 = 0;
+        wp->hide_107 = 0;
     }
     else
     {
-        wp->value_107 = -1;
+        wp->hide_107 = -1;
     }
 }
 
@@ -330,13 +330,13 @@ void stcom04_wings_show(STCOM04_WORK *wp, uint8 on)
 {
     if (on)
     {
-        wp->value_FF  = 0;
-        wp->value_103 = 0;
+        wp->hide_FF  = 0;
+        wp->hide_103 = 0;
     }
     else
     {
-        wp->value_FF  = -1;
-        wp->value_103 = -1;
+        wp->hide_FF  = -1;
+        wp->hide_103 = -1;
     }
 }
 
@@ -352,9 +352,9 @@ sint32 stcom04_talk_check(STCOM04_WORK *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        stcom04_cam_target.x = wp->value_180.x;
-        stcom04_cam_target.y = wp->value_180.y - 0x20;
-        stcom04_cam_target.z = wp->value_180.z;
+        stcom04_cam_target.x = wp->joint_180.x;
+        stcom04_cam_target.y = wp->joint_180.y - 0x20;
+        stcom04_cam_target.z = wp->joint_180.z;
         Camera_move_set_pause(&stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);
@@ -385,7 +385,8 @@ uint8 stcom04_pos_move(STCOM04_WORK *wp, uint32 *hit)
     return 0;
 }
 
-void stcom04_func_0AF4(STCOM04_WORK *wp)
+// Falls nose down (speeds up and pitches to 90 degrees). Not referenced.
+void stcom04_fall(STCOM04_WORK *wp)
 {
     wp->velocity.y += 4;
     wp->rotation.x += 0x20;
@@ -411,8 +412,8 @@ void stcom04_flee_init(STCOM04_WORK *wp)
     EM_Char_Set(wp, 3, rand() & 3);
     stcom04_wings_show(wp, 1);
     stcom04_legs_show(wp, 0);
-    wp->velocity.y = -0x10;
-    wp->value_74   = 1;
+    wp->velocity.y  = -0x10;
+    wp->air_flag_74 = 1;
     wp->position.y -= 0x50;
     wp->position_fixed.y = wp->position.y << 16;
     wp->routine_0++;

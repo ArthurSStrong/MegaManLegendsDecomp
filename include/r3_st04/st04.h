@@ -15,15 +15,15 @@ typedef union
 typedef struct
 {
     uint16 flags_0;          // 00
-    uint16 value_2;          // 02
+    uint16 random_2;         // 02
     sint16 timer_4;          // 04
     sint16 value_6;          // 06
-    uint16 value_8;          // 08: hit kind bits
+    uint16 power_8;          // 08: hit kind bits
     sint16 timer_A;          // 0A
     STCOM_SVECTOR target_C;  // 0C: where the actor turns or walks to
     ST04_ACTOR_CTL_14 at_14; // 14
-    uint16 value_1C;         // 1C: the waypoint index in the second block
-    uint16 value_1E;         // 1E
+    uint16 route_no_1C;      // 1C: the waypoint index in the second block
+    uint16 body_rot_1E;      // 1E
 } ST04_ACTOR_CTL;
 
 // A 0x3C0-byte work slot as this stage's villagers use it: STAGE_ACTOR with the blocks at +0x348
@@ -31,7 +31,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 reserved04[4];                    // 04
@@ -54,26 +54,26 @@ typedef struct
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 turn_64;                         // 64
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x28];                 // 7C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5;                       // A5
-    sint8 value_A6;                         // A6
-    sint8 value_A7;                         // A7
+    sint8 step_flag_A6;                     // A6
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4
+    STCOM_SVECTOR goal_C4;                  // C4
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180: the talk camera's point
+    STCOM_SVECTOR joint_180;                // 180: the talk camera's point
     uint8 reserved188[0x1C0];               // 188
     ST04_ACTOR_CTL ctl;                     // 348
     ST04_ACTOR_CTL ctl2;                    // 368
@@ -86,7 +86,7 @@ typedef void (*ST04_ACTOR_FUNC)(ST04_ACTOR *wp);
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 reserved02[6];                    // 02
     uint8 routine_0;                        // 08
     uint8 routine_1;                        // 09
@@ -106,9 +106,9 @@ typedef struct
     sint16 spin_64;                         // 64: rotation.x step
     sint16 spin_66;                         // 66: rotation.y step
     uint8 reserved68[0xC];                  // 68
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x10];                 // 7C
     STAGE_MATRIX_W matrix;                  // 8C
     STCOM_SVECTOR pos_AC;                   // AC
@@ -186,7 +186,7 @@ extern uint8 st04_em13_02_box[];
 extern uint8 st04_em13_02_move_weight_tbl[][3];
 extern uint8 st04_eve16_slot[];    // scene command (Sce_slot_open)
 
-extern uint8 D_800987B5; // Message_event[5]
+extern uint8 Message_event_mes; // Message_event[5]
 extern sint8 st04_eve15_msg_event_tbl[];
 void Close_WORK_50(void *wp);
 
@@ -405,7 +405,7 @@ typedef struct
     STCOM_FIXED_VECTOR fixed_428;      // 428
     STCOM_SVECTOR pos_438;             // 438
     STCOM_SVECTOR rot_440;             // 440
-    uint8 value_448;                   // 448
+    uint8 demo_seq_no;                 // 448
     uint8 reserved449[5];              // 449
     uint8 value_44E;                   // 44E
 } ST04_PL_WORK;
@@ -415,8 +415,8 @@ void Moji_task_kill(sint32 arg);
 #define ST04_PL ((ST04_PL_WORK *)&Player_work)
 
 extern void *st04_room_layer_tbl[]; // room models by room
-extern uint8 D_8010AABB;
-extern uint8 D_8010AAA2;
+extern uint8 st04_room0_exit1_room;  // exit record 1's room, set by the story
+extern uint8 st04_room0_exit0_stage; // exit record 0's stage: 3, or 0x1B later on
 extern void *st04_room_spawn_tbl[]; // spawn list by room
 extern void *st04_room_exit_tbl[]; // exit list by room
 extern sint32 st04_room_shade_idx[];
@@ -431,7 +431,7 @@ void st04_em00_01_main(ST04_ACTOR *wp);
 typedef struct
 {
     sint8 flags_0;    // 00
-    uint8 value_1;    // 01
+    uint8 work_id_1;  // 01
     uint8 kind_2;     // 02
     uint8 variant_3;  // 03
     uint8 value_4;    // 04
@@ -465,10 +465,10 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
-    sint16 value_50;                        // 50: with value_4C, the acceleration
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
+    sint16 acc_z_50;                        // 50: with acc_xy_4C, the acceleration
     uint8 reserved52[2];                    // 52
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
@@ -476,15 +476,15 @@ typedef struct
     uint8 reserved68[6];                    // 68
     sint16 life_6E;                         // 6E
     uint8 reserved70[0x8];                  // 70
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0xC];                  // 7C
     void *model_88;                         // 88
     uint8 reserved8C[0xC];                  // 8C
     uint8 *anim_98;                         // 98: current animation frame
     uint8 reserved9C[0x8];                  // 9C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5[0x2];                  // A5
-    sint8 value_A7;                         // A7
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[0x4];                  // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -562,8 +562,8 @@ extern ST04_ACTOR_FUNC st04_em13_02_tbl[];
 
 // The talk camera (st04_em13_02_action_1): ROCK_NEO's camera settings it saves, overrides and
 // restores.
-extern uint8 st04_em13_02_cam_flag_2;              // the saved Camera_work.flag_2
-extern uint8 st04_em13_02_cam_flag_3;              // the saved Camera_work.flag_3
+extern uint8 st04_em13_02_cam_cur_weight;              // the saved Camera_work.flag_2
+extern uint8 st04_em13_02_cam_weight_cut;              // the saved Camera_work.weight_cut_3
 
 void st04_em13_02_action_1(ST04_ACTOR *wp);
 

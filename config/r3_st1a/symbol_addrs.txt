@@ -289,7 +289,7 @@ stcom27_knock_fly = 0x8010E470; // type:func
 stcom27_knock_bounce = 0x8010E4F0; // type:func
 stcom27_wall_stop = 0x8010E564; // type:func
 stcom27_air_move = 0x8010E588; // type:func
-stcom27_func_0E2C = 0x8010E5D8; // type:func
+stcom27_state_nop_7 = 0x8010E5D8; // type:func
 stcom27_idle_init = 0x8010E5E0; // type:func
 stcom27_walk_init = 0x8010E5F8; // type:func
 stcom27_turn_init = 0x8010E624; // type:func
@@ -310,9 +310,9 @@ stcom34_D_0002 = 0x80138D0A;
 stcom34_D_0004 = 0x80138D0C;
 stcom34_move_tbl = 0x80138D18;
 // stcom39 (src/stage_common/stcom39.c): this stage's copy, under the shared names.
-stcom39_func_0000 = 0x80100CA4; // type:func
-stcom39_func_0008 = 0x80100CAC; // type:func
-stcom39_func_0010 = 0x80100CB4; // type:func
+stcom39_nop_0 = 0x80100CA4; // type:func
+stcom39_nop_1 = 0x80100CAC; // type:func
+stcom39_nop_2 = 0x80100CB4; // type:func
 // Capcom names (tcrf: eve19.c)
 StXX_eve19_move = 0x8012B8E4; // type:func
 eve19_main = 0x8012B920; // type:func
@@ -1417,3 +1417,4 @@ st1a_shl32_speed_scale = 0x801330F4;
 st1a_spark_box = 0x80138CEC;
 st1a_lamp_flicker_tbl = 0x80138EA0;
 st1a_shl32_variant = 0x80133108;
+st1a_w5a4_13_02_atari_flags_tbl = 0x80132DF0;

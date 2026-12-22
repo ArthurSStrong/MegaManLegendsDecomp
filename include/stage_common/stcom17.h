@@ -58,9 +58,9 @@ typedef struct
     uint8 count_4F;              // 337: missiles left
     uint8 timer_50;              // 338
     uint8 timer_51;              // 339
-    uint8 value_52;              // 33A
+    uint8 timer_52;              // 33A
     uint8 timer_53;              // 33B
-    uint8 value_54;              // 33C: near the player (aims low)
+    uint8 near_54;               // 33C: near the player (aims low)
     uint8 reserved55[0x83];      // 33D
 } STCOM17_CTL;
 
@@ -68,7 +68,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 variant_3;                        // 03: mode in the low nibble
     uint8 value_4;                          // 04
@@ -95,14 +95,14 @@ typedef struct
     uint8 reserved64[0xA];                  // 64
     sint16 life_6E;                         // 6E
     uint8 reserved70[4];                    // 70
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x22];                 // 84
-    sint8 value_A6;                         // A6: animation frame
-    sint8 flags_A7;                         // A7: -1 when the animation ends
+    sint8 step_flag_A6;                     // A6: animation frame
+    sint8 step_ctl_A7;                      // A7: -1 when the animation ends
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -110,7 +110,7 @@ typedef struct
     sint16 life_max_B0;                     // B0
     sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4: a joint, for the player range tests
+    STCOM_SVECTOR view_pos_C4;              // C4: a joint, for the player range tests
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
@@ -131,7 +131,7 @@ typedef struct
     uint32 hit_28;               // 330: damage in the low 24 bits, kind bits above
     uint32 value_2C;             // 334
     uint8 track_30[0x10];        // 338
-    uint32 dist_40;              // 348: value_80 when the pitch was last aimed
+    uint32 dist_40;              // 348: dist_80 when the pitch was last aimed
     STCOM_SVECTOR size_44;       // 34C: the player range box (View_check_ang)
     STCOM_FIXED_VECTOR fixed_4C; // 354
     uint16 power_5C;             // 364: or'd into the hit block's kind bits
@@ -151,7 +151,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 variant_3;                        // 03
     uint8 value_4;                          // 04
@@ -174,14 +174,14 @@ typedef struct
     uint8 reserved64[0xA];                  // 64
     sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x2C];                 // 84
     sint16 life_max_B0;                     // B0
     sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4: a joint, for the player range tests
+    STCOM_SVECTOR view_pos_C4;              // C4: a joint, for the player range tests
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
@@ -195,12 +195,12 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;  // times 16
     uint8 limit_9; // damage that knocks it back (ctl.damage_40)
-    uint8 value_A; // power
+    uint8 power_A; // power
 } STCOM17_KIND;
 
 typedef void (*STCOM17_FUNC)(STCOM17_WORK *wp);
 
-extern uint8 stcom17_box[];                   // data_78
+extern uint8 stcom17_box[];                   // box_78
 extern STCOM17_FUNC stcom17_tank_tbl[];       // routine_0 handlers (stcom17_tank)
 extern STCOM17_FUNC stcom17_tank_state_tbl[]; // routine_1 handlers (stcom17_tank_main)
 

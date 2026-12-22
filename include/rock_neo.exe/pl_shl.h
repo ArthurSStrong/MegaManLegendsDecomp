@@ -48,7 +48,7 @@ typedef struct
     uint8 flags_0;
     uint8 reserved01;
     uint8 kind_2;
-    uint8 value_3;
+    uint8 variant_3;
     uint8 reserved04[8];
     sint8 value_c;
     uint8 reserved0d[0xF];
@@ -74,7 +74,7 @@ typedef struct
     uint8 flags_0;
     uint8 value_1;
     uint8 reserved02;
-    uint8 value_3;
+    uint8 variant_3;
     uint8 reserved04[2];
     uint8 flags_6;
     uint8 reserved07;
@@ -122,7 +122,7 @@ typedef struct
     uint16 z_94;
     uint8 value_96;
     uint8 value_97;
-    uint16 value_98;
+    uint16 size_98;
     uint16 value_9a;
     uint8 reserved9c[8];
     CODE43_SVECTOR pos_a4;
@@ -142,7 +142,7 @@ typedef struct
             uint32 w_c0;
         } w;
     } target;
-    uint32 word_c4;
+    uint32 col_c4;
     uint32 word_c8;
 } CODE43_WORK;
 
@@ -152,7 +152,7 @@ typedef struct
     uint8 reserved00[0x174];
     sint8 flags_174;
     uint8 reserved175[2];
-    sint8 value_177;
+    sint8 shot_pending;
 } CODE43_FLAGS;
 
 typedef void (*CODE43_FUNC)(CODE43_WORK *wp);
@@ -171,8 +171,8 @@ typedef struct
 
 extern CODE43_GAME Game_work;
 extern CODE43_PLAYER Player_work[];
-extern uint8 D_80097DA0[];
-extern uint32 D_80097DAC[];
+extern uint8 Buster_shot_hit_box[];
+extern uint32 Buster_shot_sprite_tbl[];
 extern uint8 Buster_size_tbl[];
 extern uint8 Buster_speed_tbl[];
 extern CODE43_FUNC Pl_shl_normal_arm_tbl[];

@@ -56,16 +56,16 @@ void st1b_w5a4_05_lips_cue(STAGE_OBJ *wp)
 
     scene = &Scene_work;
     if (st1b_w5a4_05_lip_cues.cue_0->u.end != 0xFF &&
-        st1b_w5a4_05_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st1b_w5a4_05_lip_cues.cue_0->line == scene->value_1C)
+        st1b_w5a4_05_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st1b_w5a4_05_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st1b_w5a4_05_eyes[0] = st1b_w5a4_05_eyes_tbl[st1b_w5a4_05_lip_cues.cue_0->index];
         st1b_w5a4_05_lips_part0_show(wp);
         st1b_w5a4_05_lip_cues.cue_0++;
     }
     if (st1b_w5a4_05_lip_cues.cue_4->u.end != 0xFF &&
-        st1b_w5a4_05_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st1b_w5a4_05_lip_cues.cue_4->line == scene->value_1C)
+        st1b_w5a4_05_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st1b_w5a4_05_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st1b_w5a4_05_mouth[0] = st1b_w5a4_05_mouth_tbl[st1b_w5a4_05_lip_cues.cue_4->index];
         st1b_w5a4_05_lips_part1_show(wp);
@@ -78,7 +78,7 @@ void st1b_w5a4_05_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    if (Scene_work.reserved00[1] == 0x48)
+    if (Scene_work.event_no_1 == 0x48)
     {
         st1b_w5a4_05_lip_cues.cue_0 = st1b_w5a4_05_eyes_cues_48;
         st1b_w5a4_05_lip_cues.cue_4 = st1b_w5a4_05_mouth_cues_48;
@@ -165,12 +165,12 @@ void st1b_w5a4_06_01_init(ST1B_VIEW *wp)
     wp->value_10   = (sint32)st1b_w5a4_06_01_box;
     wp->rotation.x = 0;
     wp->rotation.z = 0;
-    wp->value_44   = 0;
-    wp->value_48   = 0;
-    wp->value_6E   = 0;
+    wp->vel_x_44   = 0;
+    wp->vel_z_48   = 0;
+    wp->life_6E    = 0;
     wp->vec_AC.z   = 0;
     wp->vec_AC.pad = 0;
-    wp->value_78   = 0;
+    wp->box_78     = 0;
     wp->routine_1  = 0;
     wp->flags_0 |= 2;
     wp->value_4EA = (sint16)(uint16)wp->rotation.y;
@@ -232,7 +232,7 @@ void st1b_w5a4_06_01_idle(STAGE_OBJ *wp)
 void st1b_w5a4_06_01_idle_0(STAGE_OBJ *wp)
 {
     wp->anim_AC             = 0;
-    wp->u_4E0.face16.prev_8 = (sint16)D_8010E91C[rand() & 0xF];
+    wp->u_4E0.face16.prev_8 = (sint16)st1b_w5a4_06_01_wait_tbl[rand() & 0xF];
     wp->routine_2++;
 }
 
@@ -251,7 +251,7 @@ void st1b_w5a4_06_01_idle_1(STAGE_OBJ *wp)
 
 void st1b_w5a4_06_01_idle_2(ST1B_STCOM01_WORK *wp)
 {
-    if (wp->state_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->routine_2 = 0;
     }
@@ -309,7 +309,7 @@ void st1b_w5a4_06_01_talk_2(ST1B_TALKER *wp)
     wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &Player_work.position,
                                                      wp->rotation.y, wp->talk.turn_6)) &
                      0xFFF;
-    if (wp->value_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC = 0;
         wp->talk.routine_3--;
@@ -409,16 +409,16 @@ void st1b_w5a4_06_00_lips_cue(STAGE_OBJ *wp)
 
     scene = &Scene_work;
     if (st1b_w5a4_06_00_lip_cues.cue_0->u.end != 0xFF &&
-        st1b_w5a4_06_00_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st1b_w5a4_06_00_lip_cues.cue_0->line == scene->value_1C)
+        st1b_w5a4_06_00_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st1b_w5a4_06_00_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st1b_w5a4_06_00_eyes[0] = st1b_w5a4_06_00_eyes_tbl[st1b_w5a4_06_00_lip_cues.cue_0->index];
         st1b_w5a4_06_00_lips_part0_show(wp);
         st1b_w5a4_06_00_lip_cues.cue_0++;
     }
     if (st1b_w5a4_06_00_lip_cues.cue_4->u.end != 0xFF &&
-        st1b_w5a4_06_00_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st1b_w5a4_06_00_lip_cues.cue_4->line == scene->value_1C)
+        st1b_w5a4_06_00_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st1b_w5a4_06_00_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st1b_w5a4_06_00_mouth[0] = st1b_w5a4_06_00_mouth_tbl[st1b_w5a4_06_00_lip_cues.cue_4->index];
         st1b_w5a4_06_00_lips_part1_show(wp);
@@ -431,7 +431,7 @@ void st1b_w5a4_06_00_init(STAGE_OBJ *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    if (Scene_work.reserved00[1] == 0x48)
+    if (Scene_work.event_no_1 == 0x48)
     {
         st1b_w5a4_06_00_lip_cues.cue_0 = st1b_w5a4_06_00_eyes_cues_48;
         st1b_w5a4_06_00_lip_cues.cue_4 = st1b_w5a4_06_00_mouth_cues_48;

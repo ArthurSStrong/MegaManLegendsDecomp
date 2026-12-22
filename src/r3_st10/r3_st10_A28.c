@@ -78,7 +78,7 @@ void st10_event_1d_step_0(STAGE_ROOM *wp)
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
                 Sce_camera_work.cmd_C0 = st10_event_1d_camera;
-                wp->tbl_A4             = st10_event_1d_script;
+                wp->script_A4          = st10_event_1d_script;
                 STAGE_PL.routine_0     = 3;
                 STAGE_PL.routine_1     = 1;
                 STAGE_PL.fixed_428.x   = -0x1000000;
@@ -86,11 +86,11 @@ void st10_event_1d_step_0(STAGE_ROOM *wp)
                 STAGE_PL.fixed_428.z   = -0x1230000;
                 STAGE_PL.flags_bd |= 0x10;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-                STAGE_PL.value_442 = 0x800;
-                STAGE_PL.value_440 = 0;
-                STAGE_PL.value_444 = 0;
-                STAGE_PL.value_448 = 0x30;
-                wp->timer_C        = 0xA;
+                STAGE_PL.rot_saved_y = 0x800;
+                STAGE_PL.rot_saved_x = 0;
+                STAGE_PL.rot_saved_z = 0;
+                STAGE_PL.demo_seq_no = 0x30;
+                wp->timer_C          = 0xA;
                 wp->routine_6++;
                 MojiTaskExec2(1, 0);
             }
@@ -98,7 +98,7 @@ void st10_event_1d_step_0(STAGE_ROOM *wp)
         case 1:
             if (--wp->timer_C < 0)
             {
-                STAGE_PL.value_448 = 0x32;
+                STAGE_PL.demo_seq_no = 0x32;
                 wp->routine_6++;
             }
             if ((sint32)Moji_flag >= 0)
@@ -109,7 +109,7 @@ void st10_event_1d_step_0(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            if (STAGE_PL.flags_A7 < 0)
+            if (STAGE_PL.step_ctl < 0)
             {
                 wp->timer_C = (rand() & 0x1F) + 0x10;
                 wp->routine_6--;
@@ -122,9 +122,9 @@ void st10_event_1d_step_0(STAGE_ROOM *wp)
             }
             break;
     }
-    if (wp->routine_6 != 0 && *(uint8 *)wp->tbl_A4 != 0xFF)
+    if (wp->routine_6 != 0 && *(uint8 *)wp->script_A4 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -146,14 +146,14 @@ void st10_event_pl_pose_0(ST10_PL *wp)
     switch (wp->routine_D)
     {
         case 0:
-            wp->pos_438.x  = -0x220C;
-            wp->pos_438.y  = -0x201;
-            wp->pos_438.z  = -0x15B0;
-            wp->rot_440.y  = 0x800;
-            wp->value_448  = 0x30;
-            wp->rot_440.x  = 0;
-            wp->rot_440.z  = 0;
-            wp->target_184 = NULL;
+            wp->pos_438.x   = -0x220C;
+            wp->pos_438.y   = -0x201;
+            wp->pos_438.z   = -0x15B0;
+            wp->rot_440.y   = 0x800;
+            wp->demo_seq_no = 0x30;
+            wp->rot_440.x   = 0;
+            wp->rot_440.z   = 0;
+            wp->target_184  = NULL;
             wp->flags_0 &= ~2;
             wp->fixed_428.x = wp->pos_438.x << 16;
             wp->routine_D++;
@@ -226,7 +226,7 @@ void st10_event_init(STAGE_ROOM *wp)
 
     Sce_camera_start(0, 0, 0);
     Sce_camera_work.cmd_C0 = st10_event_camera;
-    wp->tbl_A4             = st10_event_script;
+    wp->script_A4          = st10_event_script;
     slot                   = Sce_slot_open(&st10_event_slot_tbl[0]);
     slot->flags_6 &= ~0x20;
     slot = Sce_slot_open(&st10_event_slot_tbl[1]);
@@ -238,9 +238,9 @@ void st10_event_init(STAGE_ROOM *wp)
 
 void st10_event_step_call(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -257,7 +257,7 @@ void st10_event_run(STAGE_ROOM *wp)
             }
             break;
         case 1:
-            if (*(uint8 *)wp->tbl_A4 == 0xFF)
+            if (*(uint8 *)wp->script_A4 == 0xFF)
             {
                 wp->routine_4++;
             }

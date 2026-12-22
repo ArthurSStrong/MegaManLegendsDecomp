@@ -67,7 +67,7 @@ void st14_shl23_close(ST14_PROP *wp)
             }
             break;
         case 1:
-            Player_work.value_448 = 0x30;
+            Player_work.demo_seq_no = 0x30;
             wp->routine_1++;
             break;
         case 2:
@@ -182,7 +182,7 @@ void st14_shl28_main(ST14_PROP *wp)
 
 void st14_shl28_atari_set(ST14_PROP *wp)
 {
-    Set_Atari(&wp->position, wp->count_F * 3 + 0x40, 0, 0xA000, wp->value_1, &wp->hit_BC,
+    Set_Atari(&wp->position, wp->count_F * 3 + 0x40, 0, 0xA000, wp->work_id_1, &wp->hit_BC,
                   0x8000020, 0, 0x80);
     wp->hit_BC = 0;
     wp->hit_C0 = 0;

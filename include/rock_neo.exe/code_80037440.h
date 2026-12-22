@@ -63,10 +63,10 @@ typedef struct
 // Effect record from Open_EFFECT_WORK (fields this file sets).
 typedef struct
 {
-    uint8 kind_0;
+    uint8 flags_0;
     uint8 reserved01;
-    uint8 value_2;
-    uint8 value_3;
+    uint8 kind_2;
+    uint8 variant_3;
     uint8 reserved04[0x18];
     sint16 x_1c;
     sint16 y_1e;

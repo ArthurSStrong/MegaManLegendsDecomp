@@ -34,8 +34,8 @@ typedef struct CODE43_WORK
 {
     uint8 flags_0;
     uint8 byte_1;
-    uint8 value_2;
-    uint8 value_3;
+    uint8 kind_2;
+    uint8 variant_3;
     uint8 reserved04[4];
     uint8 routine_8;
     uint8 count_9;
@@ -51,21 +51,21 @@ typedef struct CODE43_WORK
         uint32 word;
         CODE43_PARENT *parent;
     } u14;
-    uint32 word_18;
+    uint32 color_18;
     uint8 sound_1c[2];
-    uint16 value_1e;
-    uint16 value_20;
-    uint8 value_22;
-    uint8 value_23;
-    uint16 value_24;
+    uint16 y_1e;
+    uint16 z_20;
+    uint8 u_22;
+    uint8 v_23;
+    uint16 hit_size_24;
     uint16 value_26;
-    sint16 value_28;
-    sint16 value_2a;
-    sint16 value_2c;
+    sint16 acc_x_28;
+    sint16 acc_y_2a;
+    sint16 acc_z_2c;
     sint16 reserved2e;
-    sint16 value_30;
-    sint16 value_32;
-    sint16 value_34;
+    sint16 vx_30;
+    sint16 vy_32;
+    sint16 vz_34;
     uint8 reserved36[2];
     CODE43_POS8 pos_38;
     uint32 word_40;
@@ -118,8 +118,8 @@ typedef struct
     uint8 reserved07;
 } CODE43_FADE;
 
-extern CODE43_FADE D_8008A1A8[];
-extern CODE43_FADE D_8008A1C8[];
+extern CODE43_FADE Effect_explosion_pulse_tbl[];
+extern CODE43_FADE Effect_explosion_fade_tbl[];
 // The fade-out table keeps its step in the byte after the limit.
 typedef struct
 {
@@ -127,10 +127,10 @@ typedef struct
     uint8 step;
     uint8 reserved03[5];
 } CODE43_FADE_STEP;
-extern CODE43_FADE_STEP D_8008A1E8[];
+extern CODE43_FADE_STEP Effect_explosion_dim_tbl[];
 extern CODE43_FUNC Effect_explosion_size_tbl[];
-extern uint8 D_80097DDC[];
-extern uint8 D_800986C0[];
+extern uint8 Effect_explosion_damage_tbl[]; // by sel_d
+extern uint8 effect_explosion_hit[]; // the hit slot every explosion passes to Set_Atari
 extern CODE43_FUNC Effect_explosion_tbl[];
 extern CODE43_FUNC Effect_ghost_tbl[];
 extern CODE43_FUNC Effect_buster_hit_tbl[];
@@ -138,24 +138,24 @@ extern CODE43_FUNC Effect_smoke_tbl[];
 extern CODE43_FUNC Effect_arm_hit_tbl[];
 extern CODE43_FUNC Effect_shot_hit_tbl[];
 extern CODE43_FUNC Effect_debris_tbl[];
-extern CODE43_PAIR D_80097E08[];
-extern CODE43_ENTRY D_80097DF0[];
-extern uint8 D_80097DE0[];
-extern CODE43_PAIR D_8008A138[][4]; // [value_3 & 0xF][sel_d]
-extern uint8 D_80097DE5[];
-extern uint8 D_80097DE6[];
-extern uint8 D_80097DE7[];
-extern uint8 D_80097DE4[4];
-extern uint8 D_80097DE8[4];
-extern uint8 D_80097DEC[4];
-extern uint8 D_8008A234[];
-extern uint8 D_8008A235[];
-extern uint8 D_8008A240[];
-extern uint8 D_8008A248[];
-extern uint8 D_8008A26C[];
-extern uint8 D_8008A26D[];
-extern uint8 D_8008A278[];
-extern uint8 D_8008A280[];
+extern CODE43_PAIR Effect_shot_hit_flash_tbl[];
+extern CODE43_ENTRY Effect_shot_hit_param_tbl[];
+extern uint8 Effect_explosion_model_tbl[];
+extern CODE43_PAIR Effect_explosion_speed_tbl[][4]; // [value_3 & 0xF][sel_d]
+extern uint8 Effect_smoke_time_1[];
+extern uint8 Effect_smoke_time_2[];
+extern uint8 Effect_smoke_time_3[];
+extern uint8 effect_smoke_time_small[4];
+extern uint8 effect_smoke_time_mid[4];
+extern uint8 effect_smoke_time_large[4];
+extern uint8 Effect_buster_hit_u_tbl[];
+extern uint8 Effect_buster_hit_v_tbl[];
+extern uint8 Effect_buster_hit_time_tbl[];
+extern uint8 Effect_buster_hit_size_tbl[];
+extern uint8 Effect_arm_hit_u_tbl[];
+extern uint8 Effect_arm_hit_v_tbl[];
+extern uint8 Effect_arm_hit_time_tbl[];
+extern uint8 Effect_arm_hit_size_tbl[];
 
 void Close_EFFECT_WORK(CODE43_WORK *wp);
 void RotMatrixY();

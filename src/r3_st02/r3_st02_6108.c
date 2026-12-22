@@ -8,7 +8,7 @@ void st02_uv_anim_open(STAGE_EV *wp)
     sint32 base;
     sint32 i;
 
-    base = (Game_work.value_50 != 2) ? 5 : 0;
+    base = (Game_work.stage_no != 2) ? 5 : 0;
     for (i = 0; i < 5; i++)
     {
         ep = Open_EVE_WORK();

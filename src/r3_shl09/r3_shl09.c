@@ -18,7 +18,7 @@ void shl09_beam_move(SHL_WORK *wp)
 // Routine 0: sets the beam's model up at the player and lives 13 frames.
 void shl09_beam_init(SHL_WORK *wp)
 {
-    wp->box_78 = &D_800D96F8;
+    wp->box_78 = &shl09_beam_box;
     wp->col_bc = 0;
     wp->col_c0 = 0;
     wp->col_c4 = 0;
@@ -38,8 +38,8 @@ void shl09_beam_init(SHL_WORK *wp)
     wp->routine_0 = 1;
 }
 
-// Routine 1: follows the player; at frame 9 opens the spark (and the shot when value_53e is
-// set); frames 8-10 also hit just in front of the player.
+// Routine 1: follows the player; at frame 9 opens the spark (and the shot when
+// weapon_9_dist_level is set); frames 8-10 also hit just in front of the player.
 void shl09_beam_main(SHL_WORK *wp)
 {
     if (--wp->value_f == 0)
@@ -49,7 +49,7 @@ void shl09_beam_main(SHL_WORK *wp)
     }
     if (wp->value_f == 9)
     {
-        if (Player_work.value_53e)
+        if (Player_work.weapon_9_dist_level)
         {
             shl09_shot_open(wp);
         }
@@ -78,7 +78,7 @@ void shl09_shot_init(SHL_WORK *wp)
     SVECTOR rot;
     VECTOR v;
 
-    wp->box_78 = &D_800D96F8;
+    wp->box_78 = &shl09_beam_box;
     wp->col_c4 = 0;
     wp->col_c8 = 0;
     wp->flags_0 |= 6;
@@ -191,7 +191,7 @@ void shl09_beam_set(SHL_WORK *wp)
     sint32 level;
     sint32 flags;
 
-    level = Player_work.value_53c;
+    level = Player_work.weapon_9_attack_level;
     flags = Player_weapon_attack_calc(&Player_work, 9);
     m     = Player_work.mtx_248;
     p     = Player_work.pos_3c8;
@@ -225,7 +225,7 @@ void shl09_beam_set(SHL_WORK *wp)
     v.vy   = shl09_beam_scale_tbl[level].len + 0x1000;
     ScaleMatrix(&wp->draw.mdl.mtx_8c, &v);
     Set_Atari2(&dir, shl09_beam_size_tbl[level], &wp->pos, shl09_beam_size_tbl[level], 0x200,
-               0x4000, wp->value_1, &wp->col_bc, flags | 0x28000000, 0, 0x80);
+               0x4000, wp->work_id_1, &wp->col_bc, flags | 0x28000000, 0, 0x80);
     wp->col_bc = 0;
     wp->col_c0 = 0;
 }
@@ -242,7 +242,7 @@ void shl09_front_atari_set(SHL_WORK *wp)
 
     f = Player_work.fpos;
     f.w.y -= 0x500000;
-    size  = shl09_front_size_tbl[Player_work.value_53c];
+    size  = shl09_front_size_tbl[Player_work.weapon_9_attack_level];
     flags = Player_weapon_attack_calc(&Player_work, 9);
     shl09_aim_vec(&d, 0x3C);
     a.vx = (f.w.x + (d.vx << 9)) >> 16;
@@ -251,7 +251,7 @@ void shl09_front_atari_set(SHL_WORK *wp)
     b.vx = (f.w.x + (d.vx << 8)) >> 16;
     b.vy = (f.w.y + (d.vy << 8)) >> 16;
     b.vz = (f.w.z + (d.vz << 8)) >> 16;
-    Set_Atari2(&a, size, &b, size, 0x200, 0x4000, wp->value_1, &wp->col_c4, flags | 0x28000000, 0,
+    Set_Atari2(&a, size, &b, size, 0x200, 0x4000, wp->work_id_1, &wp->col_c4, flags | 0x28000000, 0,
                0x80);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
@@ -264,8 +264,8 @@ void shl09_shot_atari_set(SHL_WORK *wp)
 {
     sint8 level;
 
-    level = Player_work.value_53c;
-    Set_Atari2(&wp->pos, 8, &wp->old_pos, 0x5C, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+    level = Player_work.weapon_9_attack_level;
+    Set_Atari2(&wp->pos, 8, &wp->old_pos, 0x5C, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                shl09_shot_flags_tbl[level] | 0x8000000, 0, 0x80);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
@@ -280,9 +280,9 @@ void shl09_shot_open(SHL_WORK *wp)
     if (np)
     {
         np->flags_0 = 1;
-        np->value_2 = wp->value_2;
+        np->kind_2  = wp->kind_2;
         np->type_3  = 1;
-        np->index_c = wp->value_1;
+        np->index_c = wp->work_id_1;
     }
 }
 
@@ -303,9 +303,9 @@ void shl09_spark_open(SHL_WORK *wp)
     if (np)
     {
         np->flags_0       = 1;
-        np->value_2       = wp->value_2;
+        np->kind_2        = wp->kind_2;
         np->type_3        = 2;
-        np->index_c       = wp->value_1;
+        np->index_c       = wp->work_id_1;
         np->draw.spr.x_90 = v.vx >> 16;
         np->draw.spr.y_92 = v.vy >> 16;
         np->draw.spr.z_94 = v.vz >> 16;

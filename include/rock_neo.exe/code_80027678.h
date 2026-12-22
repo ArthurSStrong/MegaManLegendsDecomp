@@ -68,8 +68,8 @@ extern C80027678_SLOT50 Work_50_tbl[0x20];
 extern C80027678_SLOT10C Pl_shl_work_tbl[0x10];
 extern C80027678_SLOT10C Shl_work_tbl[0x20];
 extern C80027678_ENT12 Shadow_queue[];
-extern C80027678_UVAL12 D_800ACE08[];
-extern C80027678_VAL12 D_800ACE0A[];
+extern C80027678_UVAL12 Shadow_queue_size[];
+extern C80027678_VAL12 Shadow_queue_dist[]; // distance to the ground: fades the shadow
 extern sint32 Shadow_count;
 extern uint32 Billboard_count;
 extern uint8 *Billboard_queue[];
@@ -164,9 +164,9 @@ typedef struct
 extern C80027678_REC5A4 Work_5A4_tbl[];
 extern C80027678_REC3C0 Em_work_tbl[];
 
-extern uint32 D_80098824;
-extern sint32 D_800D9BFC;
-extern sint32 D_800D9C00;
+extern uint32 Draw_stop; // 1: the map, the works and the debug text are not drawn
+extern sint32 Time_parts_draw;
+extern sint32 Time_parts_draw2;
 extern uint8 Game_work[];
 #define C80027678_ROOM (*(sint8 *)(Game_work + 0x50))
 
@@ -175,13 +175,13 @@ void obj_parts_draw(void *rec);
 void Obj_parts_draw2(void *rec);
 extern C80027678_UPD Player_work;
 extern C80027678_UPD Player_work2;
-extern uint8 D_8009BF88[];
-extern uint8 D_8009AE48[];
-extern sint32 D_800D9BE8;
-extern sint32 D_800D9BEC;
-extern sint32 D_800D9BF0;
-extern sint32 D_800D9BF4;
-extern sint32 D_800D9BF8;
+extern uint8 Pl_body_ot[];
+extern uint8 Pl_body_ot2[];
+extern sint32 Time_billboard_draw;
+extern sint32 Time_shadow_draw;
+extern sint32 Time_shl_draw;
+extern sint32 Time_effect_draw;
+extern sint32 Time_work_50_draw;
 #define C80027678_SCRATCH_00 (*(uint8 *)0x1F800000)
 #define C80027678_VSYNC_MARK (*(sint32 *)0x800D9BE4)
 
@@ -222,9 +222,9 @@ typedef struct
 } C80027678_BODY;
 
 // Part draw tables: per body pose, five groups of mesh lists, counts and part indices.
-extern C80027678_MESH *D_800898EC[][5];
-extern uint8 D_80089928[][5];
-extern uint8 D_80089938[];
+extern C80027678_MESH *Pl_body_mesh_tbl[][5];
+extern uint8 Pl_body_count_tbl[][5];
+extern uint8 Pl_body_joint_tbl[];
 
 #define C80027678_MESH_PTR (*(C80027678_MESH **)0x1F8000E8)
 #define C80027678_ROT_A    ((uint8 *)0x1F800008)
@@ -352,7 +352,7 @@ sint32 Pl_invisible_get(void);
 #define C80027678_GTE_RTV0() __asm__ volatile("nop; nop; mvmva 1, 0, 0, 3, 0")
 
 // Small data ($gp-addressed in retail; not yet owned by this file).
-extern sint32 D_80098550;
+extern sint32 pl_body_ot_base;
 
 #define C80027678_SCRATCH_E0 (*(uint32 *)0x1F8000E0)
 #define C80027678_SCRATCH_E4 (*(uint32 *)0x1F8000E4)

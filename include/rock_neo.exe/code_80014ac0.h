@@ -73,7 +73,7 @@ typedef void (*CODE14_FUNC)(CODE14_WORK *wp, CODE14_SCRIPT *script);
 
 extern CODE14_FUNC Title_chr_routine_tbl[];
 extern sint16 **Title_chr_script_tbl[];
-extern uint32 D_800979FC[];
+extern uint32 Title_chr_hit_box[]; // the title models' hit box
 
 void Close_EM_WORK(GAME_WORK_3C0 *wp);
 void Model_work_init(CODE14_WORK *wp, sint32 arg);

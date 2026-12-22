@@ -43,7 +43,7 @@ void stcom17_tank_init(STCOM17_WORK *wp)
     ctl->size_28.z     = 4;
     ctl->timer_50      = 0;
     ctl->timer_53      = 0;
-    ctl->value_54      = 0;
+    ctl->near_54       = 0;
     ctl->flags_4E      = 0;
     ctl->timer_48      = 0;
     ctl->timer_49      = 0;
@@ -59,13 +59,13 @@ void stcom17_tank_init(STCOM17_WORK *wp)
     ctl->power_42 = 0;
     Search_Player_Init(ctl->track_18, 11, -0x60);
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->anim_AC                                      = 0;
-    wp->routine_0                                    = 1;
-    wp->scale.v.pad                                  = 0x4210;
-    wp->anim_prev_AD                                 = 0;
-    wp->routine_1                                    = 0;
-    wp->value_74                                     = 0;
-    wp->data_78                                      = stcom17_box;
+    wp->anim_AC      = 0;
+    wp->routine_0    = 1;
+    wp->scale.v.pad  = 0x4210;
+    wp->anim_prev_AD = 0;
+    wp->routine_1    = 0;
+    wp->air_flag_74  = 0;
+    wp->box_78       = stcom17_box;
     EM_Char_Set2(wp, wp->anim_AC, 0);
     EM_World_Pos_Calc(wp);
 }
@@ -104,13 +104,13 @@ void stcom17_tank_main(STCOM17_WORK *wp)
         }
         else
         {
-            if (pl->value_76 == 0)
+            if (pl->ride_flag == 0)
             {
                 held = 0;
             }
             else
             {
-                held = pl->value_C0 == wp;
+                held = pl->ride_obj == wp;
             }
             if (!held)
             {
@@ -175,7 +175,7 @@ void stcom17_tank_main(STCOM17_WORK *wp)
         ctl->pos_0.x = wp->joints_180[0].x;
         ctl->pos_0.y = wp->joints_180[0].y - 0x8C;
         ctl->pos_0.z = wp->joints_180[0].z;
-        Set_Atari(&ctl->pos_0, 0x118, 0, 0x8000, wp->value_1, &ctl->hit_8,
+        Set_Atari(&ctl->pos_0, 0x118, 0, 0x8000, wp->work_id_1, &ctl->hit_8,
                   ctl->power_42 | 0x4080000, 0x800000, 0);
     }
 }
@@ -462,14 +462,14 @@ void stcom17_tank_fire(STCOM17_WORK *wp)
                 shot->position_fixed.z = shot->position.z << 16;
                 Obj_pos_move(&shot->position, &shot->position_fixed,
                              (wp->rotation.y + wp->ctl.turn_44) & 0xFFF, 0xC00, 0, 0);
-                pl->value_C4       = shot->position;
-                wp->ctl.fixed_30.x = pl->value_C4.x << 16;
-                wp->ctl.fixed_30.y = Player_work.value_C4.y << 16;
-                wp->ctl.fixed_30.z = Player_work.value_C4.z << 16;
-                Obj_pos_move(&pl->value_C4, &wp->ctl.fixed_30,
+                pl->view_pos       = shot->position;
+                wp->ctl.fixed_30.x = pl->view_pos.x << 16;
+                wp->ctl.fixed_30.y = Player_work.view_pos.y << 16;
+                wp->ctl.fixed_30.z = Player_work.view_pos.z << 16;
+                Obj_pos_move(&pl->view_pos, &wp->ctl.fixed_30,
                              (wp->rotation.y + wp->ctl.turn_44) & 0xFFF, 0x2000, 0, 0);
-                Player_work.value_C4.y += 0x50;
-                Obj_target_vel_set(shot, &pl->value_C4, 0x30);
+                Player_work.view_pos.y += 0x50;
+                Obj_target_vel_set(shot, &pl->view_pos, 0x30);
                 effect = Open_EFFECT_WORK();
                 if (effect != NULL)
                 {
@@ -499,17 +499,17 @@ void stcom17_tank_fire(STCOM17_WORK *wp)
             }
         }
     }
-    else if (wp->flags_A7 == -1)
+    else if (wp->step_ctl_A7 == -1)
     {
         if ((View_check_ang(wp, pl, &wp->ctl.size_28, &wp->ctl.fixed_30,
                             wp->rotation.y + wp->ctl.turn_44) &
              2) &&
-            wp->ctl.value_52 == 0)
+            wp->ctl.timer_52 == 0)
         {
             wp->anim_AC      = 1;
             wp->anim_prev_AD = 0;
             wp->ctl.flags_4E |= 4;
-            wp->ctl.value_52--;
+            wp->ctl.timer_52--;
         }
         else
         {
@@ -599,7 +599,7 @@ void stcom17_tank_knock(STCOM17_WORK *wp)
                 EM_Char_Set2(wp, wp->anim_AC, 0);
                 wp->anim_prev_AD = wp->anim_AC;
             }
-            else if (wp->flags_A7 == -1)
+            else if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1    = 1;
                 wp->ctl.flags_4E = 0;
@@ -657,9 +657,9 @@ void stcom17_tank_attack(STCOM17_WORK *wp)
 
     ctl                  = &wp->ctl;
     pl                   = &Player_work;
-    Player_work.value_C4 = Player_work.position;
-    wp->value_C4         = wp->joints_180[1];
-    if (wp->value_80 <= 0x7FFFFF && (wp->flags_6 & 0x80))
+    Player_work.view_pos = Player_work.position;
+    wp->view_pos_C4      = wp->joints_180[1];
+    if (wp->dist_80 <= 0x7FFFFF && (wp->flags_6 & 0x80))
     {
         if ((View_check_ang(wp, pl, &wp->ctl.size_28, &wp->ctl.fixed_30,
                             wp->rotation.y + wp->ctl.turn_44) &
@@ -678,7 +678,7 @@ void stcom17_tank_attack(STCOM17_WORK *wp)
     }
     if (wp->routine_1 != 3)
     {
-        wp->value_C4 = wp->joints_180[0];
+        wp->view_pos_C4 = wp->joints_180[0];
         if ((View_check_center(wp, pl, &ctl->size_28, &ctl->fixed_30) & 2) &&
             !(ctl->flags_4E & 0xA))
         {
@@ -691,7 +691,7 @@ void stcom17_tank_attack(STCOM17_WORK *wp)
     if (wp->routine_1 == 3)
     {
         wp->anim_AC   = 1;
-        ctl->value_52 = 3;
+        ctl->timer_52 = 3;
         ctl->timer_53 = 0;
         ctl->flags_4E &= ~0xA;
         stcom17_tank_fire(wp);
@@ -710,13 +710,13 @@ void stcom17_tank_missile(STCOM17_WORK *wp)
     sint16 y;
 
     ctl = &wp->ctl;
-    if (wp->value_80 <= 0x1FFFFF)
+    if (wp->dist_80 <= 0x1FFFFF)
     {
-        wp->ctl.value_54 = 1;
+        wp->ctl.near_54 = 1;
     }
     else
     {
-        wp->ctl.value_54 = 0;
+        wp->ctl.near_54 = 0;
     }
     if (ctl->flags_4E & 0xA)
     {
@@ -743,7 +743,7 @@ void stcom17_tank_missile(STCOM17_WORK *wp)
                             shot->position.z       = wp->joints_180[1].z;
                             shot->position_fixed.x = shot->position.x << 16;
                             shot->position_fixed.z = shot->position.z << 16;
-                            if (ctl->value_54 == 0)
+                            if (ctl->near_54 == 0)
                             {
                                 y                      = wp->joints_180[1].y + 0x22;
                                 shot->value_66         = 0x80;
@@ -834,7 +834,7 @@ void stcom17_gun(STCOM17_GUN_WORK *wp)
             wp->ctl.timer_68 = 0;
         }
         ctl->pos_0 = wp->joints_180[2];
-        Set_Atari(&ctl->pos_0, 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_28,
+        Set_Atari(&ctl->pos_0, 0xA0, 0, 0x8000, wp->work_id_1, &ctl->hit_28,
                   ctl->power_5C | 0x4080000, 0, 0);
     }
     ctl->hit_28 = 0;
@@ -867,15 +867,15 @@ void stcom17_gun_init(STCOM17_GUN_WORK *wp)
     wp->ctl.timer_63             = 0;
     wp->ctl.timer_68             = 0;
     wp->ctl.angle_60             = wp->ctl.angle_20;
-    wp->ctl.dist_40              = wp->value_80;
-    wp->ctl.power_5C             = Em_param_tbl[wp->kind_2]->value_A;
+    wp->ctl.dist_40              = wp->dist_80;
+    wp->ctl.power_5C             = Em_param_tbl[wp->kind_2]->power_A;
     Search_Player_Init(wp->ctl.track_30, 12, -0x60);
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->routine_0                                    = 1;
-    wp->routine_1                                    = 0;
-    wp->routine_2                                    = 0;
-    wp->scale.v.pad                                  = 0x4210;
-    wp->data_78                                      = NULL;
+    wp->routine_0   = 1;
+    wp->routine_1   = 0;
+    wp->routine_2   = 0;
+    wp->scale.v.pad = 0x4210;
+    wp->box_78      = NULL;
 }
 
 void stcom17_gun_main(STCOM17_GUN_WORK *wp)
@@ -944,10 +944,10 @@ void stcom17_gun_wait(STCOM17_GUN_WORK *wp)
     else
     {
         wp->ctl.timer_63 = 180;
-        if (wp->value_80 > 0x8000 && wp->value_80 < 0xA20000)
+        if (wp->dist_80 > 0x8000 && wp->dist_80 < 0xA20000)
         {
-            Player_work.value_C4 = Player_work.position;
-            wp->value_C4         = wp->joints_180[2];
+            Player_work.view_pos = Player_work.position;
+            wp->view_pos_C4      = wp->joints_180[2];
             if ((View_check_ang(wp, pl, &wp->ctl.size_44, &wp->ctl.fixed_4C,
                                 wp->rotation.y + wp->ctl.rot_18.v.y) &
                  2) &&
@@ -968,7 +968,7 @@ void stcom17_gun_wait(STCOM17_GUN_WORK *wp)
     }
 }
 
-// Scheduling of the shot's position stores and of the Player_work.value_C4 writes differs.
+// Scheduling of the shot's position stores and of the Player_work.view_pos writes differs.
 void stcom17_gun_fire(STCOM17_GUN_WORK *wp)
 {
     STCOM17_GUN_CTL *ctl;
@@ -999,25 +999,25 @@ void stcom17_gun_fire(STCOM17_GUN_WORK *wp)
             shot->position_fixed.x = shot->position.x << 16;
             shot->position_fixed.y = shot->position.y << 16;
             shot->position_fixed.z = shot->position.z << 16;
-            Player_work.value_C4   = pl->position;
-            wp->value_C4           = wp->joints_180[2];
+            Player_work.view_pos   = pl->position;
+            wp->view_pos_C4        = wp->joints_180[2];
             if (View_check_ang(wp, pl, &wp->ctl.size_44, &wp->ctl.fixed_4C,
                                wp->rotation.y + wp->ctl.rot_18.v.y) &
                 2)
             {
-                Player_work.value_C4.x = pl->position.x;
-                Player_work.value_C4.y = Player_work.position.y - 0x50;
-                Player_work.value_C4.z = pl->position.z;
+                Player_work.view_pos.x = pl->position.x;
+                Player_work.view_pos.y = Player_work.position.y - 0x50;
+                Player_work.view_pos.z = pl->position.z;
             }
             else
             {
-                wp->value_80 = SquareRoot0(wp->value_80);
-                c            = rcos((wp->rotation.y + 0x800) + ctl->rot_18.v.y);
-                Player_work.value_C4.x =
+                wp->dist_80 = SquareRoot0(wp->dist_80);
+                c           = rcos((wp->rotation.y + 0x800) + ctl->rot_18.v.y);
+                Player_work.view_pos.x =
                     wp->position.x +
-                    ((rsin((wp->rotation.y + 0x800) + ctl->rot_18.v.y) * wp->value_80) >> 12);
-                Player_work.value_C4.y = Player_work.position.y - 0x50;
-                Player_work.value_C4.z = wp->position.z + ((c * wp->value_80) >> 12);
+                    ((rsin((wp->rotation.y + 0x800) + ctl->rot_18.v.y) * wp->dist_80) >> 12);
+                Player_work.view_pos.y = Player_work.position.y - 0x50;
+                Player_work.view_pos.z = wp->position.z + ((c * wp->dist_80) >> 12);
             }
             Obj_arc_vel_set(shot, pl, ctl->speed_5E, 0, 0xAC);
             stcom17_gun_pitch(wp);
@@ -1129,7 +1129,7 @@ void stcom17_gun_pitch(STCOM17_GUN_WORK *wp)
 
     ctl = &wp->ctl;
     pl  = &Player_work;
-    if (wp->ctl.dist_40 == wp->value_80)
+    if (wp->ctl.dist_40 == wp->dist_80)
     {
         if (wp->ctl.angle_60 != wp->ctl.angle_20)
         {
@@ -1162,9 +1162,9 @@ void stcom17_gun_pitch(STCOM17_GUN_WORK *wp)
     else
     {
         angle        = wp->ctl.angle_20 & 0xFFF;
-        pl->value_C4 = Player_work.position;
+        pl->view_pos = Player_work.position;
         goal         = wp->ctl.angle_60 =
-            Calc_arc_angle(&wp->joints_180[3], &pl->value_C4, wp->ctl.speed_5E, 0, 0xAC) & 0xFFF;
+            Calc_arc_angle(&wp->joints_180[3], &pl->view_pos, wp->ctl.speed_5E, 0, 0xAC) & 0xFFF;
         wp->ctl.angle_20 = goal;
         if (angle >= 0 && angle < 0x800)
         {
@@ -1189,7 +1189,7 @@ void stcom17_gun_pitch(STCOM17_GUN_WORK *wp)
             }
         }
     }
-    ctl->dist_40 = wp->value_80;
+    ctl->dist_40 = wp->dist_80;
 }
 
 void stcom17_func_22C8(STCOM17_GUN_WORK *wp, sint16 angle, sint16 goal)

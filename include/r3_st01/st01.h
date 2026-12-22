@@ -24,7 +24,7 @@ extern STAGE_FUNC st01_em0a_47_pose_tbl[];      // routine_1 handlers (st01_em0a
 extern STAGE_FUNC st01_scroll_tbl[]; // routine_0 handlers (st01_scroll_move)
 
 // Room model 0's x (STAGE_MODEL_TBL[0]), reached through its own symbol.
-extern sint16 D_800BBA9C[];
+extern sint16 Map_layer_0_x[];
 
 void st01_event_init(STAGE_ROOM_WORK *wp);
 void st01_event_step_call(STAGE_ROOM_WORK *wp);

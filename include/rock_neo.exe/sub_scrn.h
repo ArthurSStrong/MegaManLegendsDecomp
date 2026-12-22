@@ -16,12 +16,12 @@ typedef union
 typedef struct
 {
     uint8 dst_0;
-    uint8 val_1;
+    uint8 goal_1;
     uint8 src_2;
     uint8 dst_3;
-    uint8 val_4;
+    uint8 goal_4;
     uint8 src_5;
-    uint8 flag_6;
+    uint8 max_6;
     uint8 reserved7;
 } SUB_ENTRY;
 
@@ -31,10 +31,11 @@ typedef struct
     sint8 routine_1;
     uint8 routine_2;
     uint8 routine_3;
-    uint8 reserved4[2];
+    uint8 choice_4;    // the message or list entry chosen
+    uint8 weapon_no_5; // Sub_screen_weapon: the weapon whose data shows (0: none)
     uint8 mode_6;
     uint8 reserved7[5];
-    uint16 flag_C;
+    uint16 sce_flag_C;
     uint8 reservedE[2];
     SUB_ENTRY entry[5];
 } SUB_WORK;
@@ -43,22 +44,22 @@ typedef struct
 typedef struct
 {
     uint8 reserved00[0x6E];
-    sint16 value_6E;
+    sint16 life;
     uint8 reserved70[0xB0 - 0x70];
-    sint16 value_B0;
+    sint16 life_max;
     uint8 reserved_B2[0x110 - 0xB2];
     uint8 value_110;
     uint8 reserved111[0x59];
-    sint8 value_16A;
-    uint8 flags_16b;
-    sint8 value_16C;
+    sint8 helmet;
+    uint8 foot_flags;
+    sint8 armor;
     uint8 reserved16d[3];
-    sint8 value_170;
+    sint8 weapon_right_no;
     uint8 reserved171;
-    sint8 value_172;
+    sint8 part_index;
     uint8 reserved173[0x2DB];
-    sint8 value_44E;
-    sint8 value_44F;
+    sint8 weapon_mode;
+    sint8 weapon_right_on;
     union
     {
         struct
@@ -99,9 +100,9 @@ typedef struct
     uint8 reserved00[8];
     uint32 flags_8;
     uint8 reserved0c[0x164];
-    sint8 value_170;
+    sint8 weapon_right_no;
     uint8 reserved171[3];
-    sint8 value_174;
+    sint8 shot_status_flag;
     uint8 reserved175[3];
     sint8 value_178;
     uint8 reserved179[0x24F];
@@ -120,18 +121,18 @@ typedef struct
     uint8 reserved02[0xA];
     uint32 play_time; // frames played (30 per second)
     uint8 reserved10[0xC];
-    sint32 value_1C;
+    sint32 money;
     uint8 reserved20[0x30];
-    sint8 value_50;
-    sint8 value_51;
+    sint8 stage_no;
+    sint8 area_no;
     uint8 reserved52[2];
-    sint8 value_54;
+    sint8 key_type;
     uint8 reserved55[0x78 - 0x55];
-    sint8 value_78;
-    uint8 value_79;
-    uint8 value_7A;
+    sint8 warp_flag;
+    uint8 warp_stage_no;
+    uint8 warp_area_no;
     uint8 reserved7B;
-    uint8 value_7C;
+    uint8 life_refill;
 } SUB_GAME;
 
 // Sprite primitive as five raw words (tag, rgb+code, xy, uv+clut, wh)
@@ -172,24 +173,24 @@ typedef void (*SUB_FUNC)(SUB_WORK *wp);
 
 extern SUB_PLAYER Player_work;
 extern SUB_OT *Disp_env_ptr;
-extern SUB_WORK D_800A38F0;
+extern SUB_WORK Sub_screen_work;
 extern SUB_FUNC Sub_screen_routine_tbl[];
 extern SUB_BYTE Rock_buster_parts_tbl[][8];
-extern SUB_BYTE D_8008FE65[][8];
-extern SUB_BYTE D_8008FE66[][8];
-extern SUB_BYTE D_8008FE67[][8];
-extern uint8 D_80098B2D;
-extern uint8 D_80098B31;
-extern uint8 D_80098B2E;
+extern SUB_BYTE Rock_buster_parts_energy[][8];
+extern SUB_BYTE Rock_buster_parts_range[][8];
+extern SUB_BYTE Rock_buster_parts_rapid[][8];
+extern uint8 Moji_cursor_1;
+extern uint8 Moji_parts_preview; // Moji_flag3's second byte: the part under the cursor
+extern uint8 Moji_cursor_2;
 extern SUB_GAME Game_work;
 extern uint32 Moji_flag3;
-extern uint8 *D_8008CB64;
+extern uint8 *Moji_mes_options;
 extern SUB_CODE_STATE Code800133D8_work;
 extern uint8 *Moji_mes_quit_menu;
 extern uint8 *Moji_mes_quit_confirm;
 extern uint32 Moji_flag;
-extern uint8 D_8008DAF4[];
-extern uint8 *D_8008CB94;
+extern uint8 Sub_screen_item_flag_tbl[];
+extern uint8 *Moji_mes_sub_screen;
 
 uint32 Sce_flag_test(uint32 flag);
 sint32 Cd_read_sync2(void);
@@ -221,7 +222,7 @@ void sub_screen_key_item_equip(SUB_SEL *wp);
 void sub_screen_key_item_refill(SUB_SEL *wp);
 void sub_screen_key_item_info(SUB_SEL *wp);
 void sub_screen_key_item_warp(SUB_SEL *wp);
-void func_8005FFBC(SUB_SEL *wp);
+void sub_screen_key_item_info3(SUB_SEL *wp);
 sint32 Sub_screen_cancel_check(void);
 sint32 sub_screen_warp_check(SUB_GAME *gw);
 #ifdef __wasm32__
@@ -251,7 +252,7 @@ extern uint32 Sound_flags;
 void Sub_screen_gauge_set(sint32 x, sint32 y, sint32 width, sint32 row);
 void Sub_screen_status_calc(SUB_WORK *wp, sint32 slot);
 extern uint8 Weapon_bar_tbl[][5][4];
-extern uint16 D_8008DB08[];
+extern uint16 Weapon_bar_index_tbl[];
 extern uint8 D_8008D7EC[];
 // Defined as uint8 in code_8005C258.c; Sub_screen_item tests v0 without an andi, so it saw int.
 sint32 Gauge_hold_state(void);

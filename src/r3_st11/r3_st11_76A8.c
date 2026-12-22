@@ -154,23 +154,24 @@ void st11_shl02_atari_set(STAGE_SHOT *wp)
     p.x   = wp->pos.x * 2 - wp->old_pos.x;
     p.y   = wp->pos.y * 2 - wp->old_pos.y;
     p.z   = wp->pos.z * 2 - wp->old_pos.z;
-    if (STAGE_PL.value_171 == 0)
+    if (STAGE_PL.weapon_left_no == 0)
     {
         flags = 0x1000;
     }
     if (wp->type_3 & 0x40)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->value_1, &wp->col_c4, 0x8000005, 0,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id_1, &wp->col_c4, 0x8000005,
+                   0,
                    0x80);
     }
     else if (wp->index_c)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
 }
@@ -193,23 +194,23 @@ void st11_shl02_hit_effect_set(STAGE_SHOT *wp, sint32 arg)
         fx->vz_34     = wp->vel.z;
         if (wp->type_3 == 0x40)
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x41)
         {
-            fx->value_40 = (wp->rot_y - 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y - 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x42)
         {
-            fx->value_40 = 0xFFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = 0xFFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg;
         }
     }
 }

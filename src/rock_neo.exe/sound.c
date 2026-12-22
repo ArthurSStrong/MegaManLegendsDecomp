@@ -17,7 +17,7 @@ void Bgm_set_st04(void)
     }
     for (i = 0; i < 6; i++)
     {
-        D_80082224[i] = v;
+        BGM_ST04_TBL[i] = v;
     }
 }
 
@@ -37,18 +37,18 @@ void Bgm_set_st05(void)
     {
         v = 0x39;
     }
-    D_8008222C = v;
+    Bgm_st05_area0 = v;
 }
 
 void Bgm_set_st0A(void)
 {
     if (GAME_WORK_FLAG53 == 1)
     {
-        D_80082274 = 0x29;
+        Bgm_st0A_area0 = 0x29;
     }
     else
     {
-        D_80082274 = 0x108;
+        Bgm_st0A_area0 = 0x108;
     }
 }
 
@@ -63,21 +63,21 @@ void Bgm_set_st0C(void)
         {
             if (Sce_flag_test(0x30))
             {
-                D_80082278 = 0x108;
+                Bgm_st0C_area0 = 0x108;
             }
             else
             {
-                D_80082278 = 0x16;
+                Bgm_st0C_area0 = 0x16;
             }
         }
         else
         {
-            D_80082278 = 0x108;
+            Bgm_st0C_area0 = 0x108;
         }
     }
     else
     {
-        D_80082278 = 0x108;
+        Bgm_st0C_area0 = 0x108;
     }
 }
 
@@ -89,7 +89,7 @@ void Bgm_set_st10(void)
     value = (GAME_WORK_FLAG53 == 1) ? 0x17 : 0x108;
     for (i = 5; i >= 0; i--)
     {
-        D_800822A0[i] = value;
+        BGM_ST10_TBL[i] = value;
     }
 }
 
@@ -101,7 +101,7 @@ void Bgm_set_st11(void)
     value = (GAME_WORK_FLAG53 == 1) ? 0x17 : 0x108;
     for (i = 4; i >= 0; i--)
     {
-        D_800822A8[i] = value;
+        BGM_ST11_TBL[i] = value;
     }
 }
 
@@ -109,11 +109,11 @@ void Bgm_set_st13(void)
 {
     if (Sce_flag_test(0x1E1))
     {
-        D_800822D6 = 0x25;
+        Bgm_st13_area11 = 0x25;
     }
     else
     {
-        D_800822D6 = 0x30;
+        Bgm_st13_area11 = 0x30;
     }
 }
 
@@ -121,13 +121,13 @@ void Bgm_set_st1A(void)
 {
     if (Sce_flag_test(0x35))
     {
-        D_800822F2 = 0x2D;
-        D_800822F4 = 0x2D;
+        Bgm_st1A_area1 = 0x2D;
+        Bgm_st1A_area2 = 0x2D;
     }
     else
     {
-        D_800822F2 = 0xFFFF;
-        D_800822F4 = 0xFFFF;
+        Bgm_st1A_area1 = 0xFFFF;
+        Bgm_st1A_area2 = 0xFFFF;
     }
 }
 
@@ -135,11 +135,11 @@ void Bgm_set_st1B(void)
 {
     if (Sce_flag_test(0x1E1))
     {
-        D_80082218 = 0x25;
+        Bgm_st03_area6 = 0x25;
     }
     else
     {
-        D_80082218 = 0x30;
+        Bgm_st03_area6 = 0x30;
     }
 }
 
@@ -158,13 +158,13 @@ void Bgm_set_st1D(sint32 arg)
     switch (idx % 3)
     {
         case 0:
-            D_80082314[idx] = Sce_flag_test(0x616) ? 0xFFFF : 0x3A;
+            Bgm_st1D_tbl[idx] = Sce_flag_test(0x616) ? 0xFFFF : 0x3A;
             break;
         case 1:
-            D_80082314[idx] = Sce_flag_test(0x617) ? 0xFFFF : 0x3B;
+            Bgm_st1D_tbl[idx] = Sce_flag_test(0x617) ? 0xFFFF : 0x3B;
             break;
         case 2:
-            D_80082314[idx] = Sce_flag_test(0x68) ? 0xFFFF : 0x3C;
+            Bgm_st1D_tbl[idx] = Sce_flag_test(0x68) ? 0xFFFF : 0x3C;
             break;
     }
 }
@@ -249,27 +249,27 @@ void Sound_init(void)
     sint32 i;
 
     func_8006B594();
-    SsSetTableSize(D_800C1010, 4, 4);
+    SsSetTableSize(Sound_seq_table_buf, 4, 4);
     SsSetTickMode(1);
-    Sound_fade_flags = 0;
-    Sound_call_ptr   = Sound_call_buf;
-    Sound_flags      = 0;
-    Sound_work.unk04 = 0x7F;
-    Sound_work.unk08 = 0x40;
-    Sound_work.unk0A = 0x64;
-    Sound_fade_speed = 4;
-    Sound_work.unk06 = 0x7F;
-    Sound_work.unk12 = 0x7F;
-    Sound_work.unk10 = 0x7F;
-    Sound_work.unk0E = 0x7F;
-    Sound_work.unk0C = 0x7F;
-    Sound_work.unk18 = 0xF;
-    Sound_work.unk19 = 0;
+    Sound_fade_flags            = 0;
+    Sound_call_ptr              = Sound_call_buf;
+    Sound_flags                 = 0;
+    Sound_work.master_vol_04    = 0x7F;
+    Sound_work.se_vol_08        = 0x40;
+    Sound_work.seq_vol_0A       = 0x64;
+    Sound_fade_speed            = 4;
+    Sound_work.cd_vol_06        = 0x7F;
+    Sound_work.seq_fade_12      = 0x7F;
+    Sound_work.se_fade_10       = 0x7F;
+    Sound_work.cd_fade_0E       = 0x7F;
+    Sound_work.master_fade_0C   = 0x7F;
+    Sound_work.voice_num_18     = 0xF;
+    Sound_work.voice_num_set_19 = 0;
     SsSetSerialAttr(0, 0, 1);
     SsSetSerialVol(0, 0x7F, 0x7F);
-    Sound_work.unk1A = 0;
-    Sound_work.unk20 = 0;
-    Sound_work.unk1C = (uint8 *)D_800821F8;
+    Sound_work.reverb_step_1A = 0;
+    Sound_work.reverb_set_20  = 0;
+    Sound_work.reverb_1C      = (uint8 *)Sound_reverb_tbl;
     for (i = 0; i < 5; i++)
     {
         Game_work.sound_1b8[i].vab = -1;
@@ -277,8 +277,8 @@ void Sound_init(void)
     }
     for (i = 0; i < 4; i++)
     {
-        D_80098AFA[i][0] = -1;
-        D_80098AD0[i].id = 0xFF;
+        Sound_seq_kind[i][0]     = -1;
+        Sound_seq_data_tbl[i].id = 0xFF;
     }
     p_Player_work = (SOUND_PLAYER *)&Player_work;
     env.mask      = 1;
@@ -290,7 +290,7 @@ void Sound_init(void)
 
 void Sound_reverb_set(sint32 index)
 {
-    Sound_work.unk1C = (uint8 *)&D_800821F8[index];
+    Sound_work.reverb_1C = (uint8 *)&Sound_reverb_tbl[index];
 }
 
 void Sound_bgm_tbl_set(void)
@@ -339,9 +339,9 @@ sint32 Sound_seq_end_check(sint32 i)
     sint32 r;
 
     r = 0;
-    if (D_80098AFA[i][0] != -1 && D_80098AF8[i][0] != -1)
+    if (Sound_seq_kind[i][0] != -1 && Sound_seq_handle[i][0] != -1)
     {
-        r = SsIsEos(D_80098AF8[i][0], D_80098AFC[i][0]);
+        r = SsIsEos(Sound_seq_handle[i][0], Sound_seq_no[i][0]);
     }
     return r;
 }
@@ -357,7 +357,7 @@ void Sound_update(void)
         sound_volume_update();
         for (i = 0; i < 4; i++)
         {
-            D_80098AFD[i][0] = Sound_seq_end_check(i);
+            Sound_seq_end[i][0] = Sound_seq_end_check(i);
         }
         call = Sound_call_buf;
         if (Sound_call_ptr != call)
@@ -393,7 +393,7 @@ sint32 sound_seq_find(sint32 id)
 
     for (i = 0; i < 5; i++)
     {
-        if (D_80098AD0[i].id == id)
+        if (Sound_seq_data_tbl[i].id == id)
         {
             return i;
         }
@@ -483,10 +483,10 @@ void sound_pan_calc(SOUND_POS *pos, uint32 pan, uint16 *left, uint16 *right, sin
             *right = (*right * fade) / 5000;
             break;
     }
-    *left  = (*left * Sound_work.unk08) / 127;
-    *right = (*right * Sound_work.unk08) / 127;
-    *left  = (*left * Sound_work.unk10) / 127;
-    *right = (*right * Sound_work.unk10) / 127;
+    *left  = (*left * Sound_work.se_vol_08) / 127;
+    *right = (*right * Sound_work.se_vol_08) / 127;
+    *left  = (*left * Sound_work.se_fade_10) / 127;
+    *right = (*right * Sound_work.se_fade_10) / 127;
 }
 
 sint32 sound_pitch_calc(sint32 n)
@@ -497,13 +497,13 @@ sint32 sound_pitch_calc(sint32 n)
     a = 0x1000;
     if (n >= 0)
     {
-        f = D_80082C70[n % 12];
+        f = Sound_pitch_up_tbl[n % 12];
         a <<= n / 12;
     }
     else
     {
         n = -n;
-        f = D_80082CA0[n % 12];
+        f = Sound_pitch_down_tbl[n % 12];
         a >>= n / 12;
     }
     a *= f;
@@ -530,13 +530,13 @@ void sound_se_key_on(sint32 vab, SOUND_VOICE *voice, SOUND_TONE *tone, SOUND_POS
 
     slot = voice->voice_3 & 0x1F;
     sound_pan_calc(pos, tone->pan_2, &attr.volume_l, &attr.volume_r, SOUND_DIST_TBL[slot]);
-    attr.voice       = 1 << slot;
-    attr.mask        = 0x60093;
-    attr.addr        = SsUtGetVagAddr((sint16)vab, tone->vag_16);
-    attr.pitch       = sound_pitch_fine(tone->note_6 - tone->note_4, tone->frac_5);
-    attr.adsr1       = tone->adsr1_10;
-    attr.adsr2       = tone->adsr2_12;
-    D_80098B48[slot] = voice->priority_2 & 0xF;
+    attr.voice             = 1 << slot;
+    attr.mask              = 0x60093;
+    attr.addr              = SsUtGetVagAddr((sint16)vab, tone->vag_16);
+    attr.pitch             = sound_pitch_fine(tone->note_6 - tone->note_4, tone->frac_5);
+    attr.adsr1             = tone->adsr1_10;
+    attr.adsr2             = tone->adsr2_12;
+    Sound_voice_prio[slot] = voice->priority_2 & 0xF;
     SpuSetKeyOnWithAttr(&attr);
 }
 
@@ -550,7 +550,7 @@ sint32 sound_se_voice_check(SOUND_VOICE *voice, SOUND_POS *pos)
 
     slot   = voice->voice_3 & 0x1F;
     status = SpuGetKeyStatus(1 << slot);
-    if (status == 1 && (voice->priority_2 & 0xF) < D_80098B48[slot])
+    if (status == 1 && (voice->priority_2 & 0xF) < Sound_voice_prio[slot])
     {
         return 0;
     }
@@ -565,7 +565,7 @@ sint32 sound_se_voice_check(SOUND_VOICE *voice, SOUND_POS *pos)
         {
             return 0;
         }
-        if (status == 1 && (voice->priority_2 & 0xF) <= D_80098B48[slot] && dist >= 0xBB9)
+        if (status == 1 && (voice->priority_2 & 0xF) <= Sound_voice_prio[slot] && dist >= 0xBB9)
         {
             return 0;
         }
@@ -649,7 +649,7 @@ void Sound_seq_play(SOUND_CALL *call)
             SsSepClose(seq->seq);
         }
     }
-    seq->seq  = SsSeqOpen(D_80098AD4[idx][0], GAME_WORK_SLOT_VAB(slot));
+    seq->seq  = SsSeqOpen(Sound_seq_data_addr[idx][0], GAME_WORK_SLOT_VAB(slot));
     seq->prio = info->byte_2 & 0xF;
     seq->kind = 0;
     if (seq->seq != -1)
@@ -663,8 +663,8 @@ void Sound_seq_play(SOUND_CALL *call)
         {
             SsSeqPlay(seq->seq, 1, 1);
         }
-        sw->unk12 = 0x7F;
-        seq->id   = call->id;
+        sw->seq_fade_12 = 0x7F;
+        seq->id         = call->id;
     }
 }
 
@@ -692,7 +692,7 @@ void Sound_sep_play(SOUND_CALL *call)
     seq = &SOUND_SEQ_TBL[info->byte_2 >> 4];
     if (call->args.arg1 == 0 && seq->flag_5 != 0 && seq->id == call->id)
     {
-        sw->unk12 = 0x7F;
+        sw->seq_fade_12 = 0x7F;
         return;
     }
     if ((info->byte_2 & 0xF) < seq->prio)
@@ -713,7 +713,8 @@ void Sound_sep_play(SOUND_CALL *call)
         }
     }
     seq->seq =
-        SsSepOpen(D_80098AD4[idx][0], GAME_WORK_SLOT_VAB(slot), D_80098AD0[idx].reserved01[0]);
+        SsSepOpen(Sound_seq_data_addr[idx][0], GAME_WORK_SLOT_VAB(slot),
+                  Sound_seq_data_tbl[idx].seq_num);
     seq->prio = info->byte_2 & 0xF;
     seq->kind = 1;
     if (seq->seq != -1)
@@ -728,8 +729,8 @@ void Sound_sep_play(SOUND_CALL *call)
         {
             SsSepPlay(seq->seq, sep, 1, 1);
         }
-        sw->unk12 = 0x7F;
-        seq->id   = call->id;
+        sw->seq_fade_12 = 0x7F;
+        seq->id         = call->id;
     }
 }
 
@@ -764,7 +765,7 @@ sint32 sound_fade_step(sint32 flags, uint16 *p)
 }
 
 // The table base in a local lets loop.c treat tbl[i] as an induction variable (retail strength-
-// reduces it after hoisting the -1); indexing D_80098AFC directly leaves the base unhoisted.
+// reduces it after hoisting the -1); indexing Sound_seq_no directly leaves the base unhoisted.
 void sound_volume_update(void)
 {
     sint32 i;
@@ -776,20 +777,20 @@ void sound_volume_update(void)
     uint8(*tbl)[8];
 
     sw = &Sound_work;
-    if (!sound_fade_step(Sound_fade_flags & 3, (uint16 *)&sw->unk0C))
+    if (!sound_fade_step(Sound_fade_flags & 3, (uint16 *)&sw->master_fade_0C))
     {
         Sound_fade_flags &= 0xFC;
     }
-    if (!sound_fade_step((Sound_fade_flags & 0xC) >> 2, (uint16 *)&sw->unk10))
+    if (!sound_fade_step((Sound_fade_flags & 0xC) >> 2, (uint16 *)&sw->se_fade_10))
     {
         Sound_fade_flags &= 0xF3;
     }
-    if (!sound_fade_step((Sound_fade_flags & 0x30) >> 4, (uint16 *)&sw->unk12))
+    if (!sound_fade_step((Sound_fade_flags & 0x30) >> 4, (uint16 *)&sw->seq_fade_12))
     {
         Sound_fade_flags &= 0xCF;
     }
     Sound_flags |= 0x400;
-    if (!sound_fade_step(Sound_fade_flags >> 6, (uint16 *)&sw->unk0E))
+    if (!sound_fade_step(Sound_fade_flags >> 6, (uint16 *)&sw->cd_fade_0E))
     {
         if (Sound_fade_flags & 0x40)
         {
@@ -797,11 +798,11 @@ void sound_volume_update(void)
         }
         Sound_fade_flags &= 0x3F;
     }
-    vol = sw->unk04 * sw->unk0C / 127;
+    vol = sw->master_vol_04 * sw->master_fade_0C / 127;
     SsSetMVol(vol, vol);
     if (!(sw->flags & SOUND_FLAG_CD_OFF))
     {
-        vol = sw->unk06 * sw->unk0E / 127;
+        vol = sw->cd_vol_06 * sw->cd_fade_0E / 127;
         SsSetSerialVol(SS_SERIAL_A, vol, vol);
         if (GAME_WORK_FLAG58)
         {
@@ -827,14 +828,14 @@ void sound_volume_update(void)
     {
         func_80075AB8();
     }
-    ph  = D_80098AF8[0];
-    tbl = D_80098AFC;
+    ph  = Sound_seq_handle[0];
+    tbl = Sound_seq_no;
     for (i = 0; i < 4; i++, ph += 4)
     {
         pc = tbl[i];
         if (*ph != -1 && ((sint8 *)pc)[-2] != -1)
         {
-            vol = sw->unk0A * sw->unk12 / 127;
+            vol = sw->seq_vol_0A * sw->seq_fade_12 / 127;
             if (((sint8 *)pc)[-2] == 0)
             {
                 func_80070634(*ph, vol, vol);
@@ -846,34 +847,34 @@ void sound_volume_update(void)
         }
     }
     Sound_flags &= ~0x400;
-    if (sw->unk18 != sw->unk19)
+    if (sw->voice_num_18 != sw->voice_num_set_19)
     {
         func_80070974(0);
-        SsSetReservedVoice(sw->unk18);
+        SsSetReservedVoice(sw->voice_num_18);
     }
-    sw->unk19 = sw->unk18;
-    reverb    = sw->unk1C;
-    switch (sw->unk1A)
+    sw->voice_num_set_19 = sw->voice_num_18;
+    reverb               = sw->reverb_1C;
+    switch (sw->reverb_step_1A)
     {
         case 0:
-            if (reverb != sw->unk20)
+            if (reverb != sw->reverb_set_20)
             {
                 SsUtSetReverbType(reverb[0]);
                 func_800721C4();
-                sw->unk1B = 30;
-                sw->unk1A++;
+                sw->reverb_timer_1B = 30;
+                sw->reverb_step_1A++;
             }
             break;
         case 1:
-            if (--sw->unk1B == 0)
+            if (--sw->reverb_timer_1B == 0)
             {
                 if (reverb[0])
                 {
                     SsUtSetReverbDepth(reverb[2], reverb[2]);
                     SsSetRVol(reverb[1], reverb[1]);
                 }
-                sw->unk1A = 0;
-                sw->unk20 = reverb;
+                sw->reverb_step_1A = 0;
+                sw->reverb_set_20  = reverb;
             }
             break;
     }
@@ -896,10 +897,10 @@ void Sound_seq_stop_all(void)
     uint8 *pc;
     sint32 kind;
 
-    ph = D_80098AF8[0];
+    ph = Sound_seq_handle[0];
     for (i = 0; i < 4; i++, ph += 4)
     {
-        pc = D_80098AFC[i];
+        pc = Sound_seq_no[i];
         if (*ph != -1 && (kind = ((sint8 *)pc)[-2]) != -1)
         {
             if (kind == 0)

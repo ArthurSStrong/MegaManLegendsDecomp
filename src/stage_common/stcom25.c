@@ -32,17 +32,17 @@ void stcom25_move_init(STCOM25_WORK *wp)
     wp->rotation.y       = (wp->ctl.start_4[wp->start_D].dir_3 & 0x30) << 6;
     wp->rotation.z       = 0;
     wp->ctl.dir_C = wp->ctl.dir_D = (wp->ctl.start_4[wp->start_D].dir_3 & 0x30) >> 4;
-    wp->position_fixed_prev       = wp->position_fixed;
-    wp->position_prev             = wp->position;
-    wp->rotation_prev             = wp->rotation;
-    wp->velocity.words[0]         = 0;
-    wp->velocity.words[1]         = 0;
-    wp->accel.words[0]            = 0;
-    wp->accel.words[1]            = 0;
-    wp->ctl.speed_10              = wp->ctl.start_4[wp->start_D].flags_2 << 4;
-    wp->ctl.flags_F               = 0;
-    wp->data_78                   = NULL;
-    wp->position.y                = Scr_point_height(&wp->position);
+    wp->position_fixed_prev = wp->position_fixed;
+    wp->position_prev       = wp->position;
+    wp->rotation_prev       = wp->rotation;
+    wp->velocity.words[0]   = 0;
+    wp->velocity.words[1]   = 0;
+    wp->accel.words[0]      = 0;
+    wp->accel.words[1]      = 0;
+    wp->ctl.speed_10        = wp->ctl.start_4[wp->start_D].flags_2 << 4;
+    wp->ctl.flags_F         = 0;
+    wp->box_78              = NULL;
+    wp->position.y          = Scr_point_height(&wp->position);
     stcom25_tilt(wp, 0x100);
     m                    = &wp->matrix;
     wp->position_fixed.y = wp->position.y << 16;
@@ -55,7 +55,7 @@ void stcom25_move_init(STCOM25_WORK *wp)
     wp->variant_3 = wp->ctl.start_4[wp->start_D].next[0];
     wp->color_B4  = 0x808080;
     Model_work_init(wp, &wp->variant_3);
-    wp->ctl.value_1C = 0;
+    wp->ctl.timer_1C = 0;
     wp->ctl.index_1A = 0;
     wp->routine_1    = 0;
     wp->routine_0++;
@@ -93,7 +93,7 @@ void stcom25_erase(STCOM25_WORK *wp)
 }
 
 // routine_0 3: nothing.
-void stcom25_func_042C(void)
+void stcom25_move_nop_3(void)
 {
 }
 

@@ -21,14 +21,14 @@ void st10_room_init(void)
     STAGE_PL_VIEW *pl;
     void *spawn;
     sint16 *cells;
-    Map_layer_set(st10_room_layer_tbl[Game_work.value_51]);
-    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.value_51].z0;
+    Map_layer_set(st10_room_layer_tbl[Game_work.area_no]);
+    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
     STAGE_MAP_WORK_PTR->x1    = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                     = STAGE_MAP_TBL[Game_work.value_51].cells;
+    cells                     = STAGE_MAP_TBL[Game_work.area_no].cells;
     pl                        = &STAGE_PL;
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
@@ -40,7 +40,7 @@ void st10_room_init(void)
     {
         Sce_flag_on(0x218);
     }
-    if (Game_work.value_51 == 0)
+    if (Game_work.area_no == 0)
     {
         if (Sce_flag_test(0x21B))
         {
@@ -52,28 +52,28 @@ void st10_room_init(void)
             st10_room0_spawn_3 = st10_room0_spawn_3_218;
             Map_obj_model_swap(Scr_cell_get(&st10_room_swap_cell), 0x180200);
         }
-        pl->value_44E = 1;
+        pl->weapon_mode = 1;
     }
     else
     {
-        pl->value_44E = 0;
+        pl->weapon_mode = 0;
     }
-    spawn                     = st10_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = st10_room_exit_tbl[Game_work.value_51];
+    spawn                     = st10_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->exits = st10_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st10_room_shade_tbl[st10_room_shade_idx[Game_work.value_51]],
-                 st10_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st10_room_shade_tbl[st10_room_shade_idx[Game_work.area_no]],
+                 st10_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st10_room_reset();
 }
 
-// Clears the room's slot list, locks the exits for Game_work.value_52 and resets the room script's
+// Clears the room's slot list, locks the exits for Game_work.sce_no and resets the room script's
 // routines.
 void st10_room_reset(void)
 {
     *(uint32 *)&Room_work.routine_4 = 0;
     Sce_slot_list_clear();
-    Sce_exit_lock_list(st10_exit_lock_ids, st10_exit_lock_tbl[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st10_exit_lock_ids, st10_exit_lock_tbl[STAGE_GAME_SCE_NO]);
 }
 
 // Runs the current room's script (the second set once scene flag 0x1FF is set).
@@ -81,11 +81,11 @@ void st10_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st10_first_script_tbl[Game_work.value_51](&Room_work);
+        st10_first_script_tbl[Game_work.area_no](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st10_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+        st10_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
     }
 }
 

@@ -48,7 +48,7 @@ void Pl_special_std(C800425FC_ACT *ap)
     switch ((sint8)ap->b178)
     {
         case 0:
-            if (ap->b100 == D_80089A84[act * 12])
+            if (ap->b100 == Weapon_anim_tbl[act * 12])
             {
                 ap->b178 += 2;
                 ap->b174 |= 0x10;
@@ -57,19 +57,19 @@ void Pl_special_std(C800425FC_ACT *ap)
         case 1:
             if (!(ap->b174 & 4))
             {
-                Pl_Char_Set(ap, ap->b0ac, D_80089A84[act * 12]);
+                Pl_Char_Set(ap, ap->b0ac, Weapon_anim_tbl[act * 12]);
             }
             dir      = Pl_anim_special(ap);
             ap->b104 = dir;
-            Pl_Char_Set_Upper(ap, ap->b174 & 3, dir, D_80089A84[act * 12]);
+            Pl_Char_Set_Upper(ap, ap->b174 & 3, dir, Weapon_anim_tbl[act * 12]);
             ap->b178++;
             ap->b174 |= 0x10;
             break;
         case 2:
             ap->b174 &= 0xCF;
-            if (D_80089A87[act * 12] != 0 && ap->weapon_data[act].bullet_left > 0)
+            if (Weapon_anim_repeat[act * 12] != 0 && ap->weapon_data[act].bullet_left > 0)
             {
-                if (ap->b100 != D_80089A85[act * 12] + Player_weapon_repeat_calc(ap, act))
+                if (ap->b100 != Weapon_anim_fire[act * 12] + Player_weapon_repeat_calc(ap, act))
                 {
                     break;
                 }
@@ -82,7 +82,7 @@ void Pl_special_std(C800425FC_ACT *ap)
             }
             // fall through
         case 3:
-            if (ap->b100 == D_80089A86[act * 12])
+            if (ap->b100 == Weapon_anim_end[act * 12])
             {
                 ap->b178++;
             }
@@ -137,7 +137,7 @@ void Pl_special_recoil(C800425FC_ACT *ap)
     switch ((sint8)ap->b178)
     {
         case 0:
-            if (ap->b100 != D_80089A84[act * 12])
+            if (ap->b100 != Weapon_anim_tbl[act * 12])
             {
                 ap->h44.u = 0;
             }
@@ -188,7 +188,7 @@ void Pl_special_hold(C800425FC_ACT *ap)
     switch ((sint8)ap->b178)
     {
         case 0:
-            if (ap->b100 == D_80089A84[act * 12])
+            if (ap->b100 == Weapon_anim_tbl[act * 12])
             {
                 ap->b178 += 2;
                 ap->b174 |= 0x10;
@@ -197,12 +197,12 @@ void Pl_special_hold(C800425FC_ACT *ap)
         case 1:
         case 2:
             ap->b174 &= 0xCF;
-            if (ap->b100 >= D_80089A86[act * 12])
+            if (ap->b100 >= Weapon_anim_end[act * 12])
             {
                 // The second read of each table byte goes through the base symbol;
                 // the same spelling twice lets GCC keep the whole address live.
-                Pl_Char_Set(ap, ap->b0ac, D_80089A85[act * 12]);
-                Pl_Char_Set_Upper(ap, ap->b174 & 3, ap->b104, D_80089A84[act * 12 + 1]);
+                Pl_Char_Set(ap, ap->b0ac, Weapon_anim_fire[act * 12]);
+                Pl_Char_Set_Upper(ap, ap->b174 & 3, ap->b104, Weapon_anim_tbl[act * 12 + 1]);
             }
             if (!(pad & ap->h13c) || ap->weapon_data[act].bullet_left <= 0)
             {
@@ -211,8 +211,8 @@ void Pl_special_hold(C800425FC_ACT *ap)
             }
             break;
         case 3:
-            Pl_Char_Set(ap, ap->b0ac, D_80089A86[act * 12]);
-            Pl_Char_Set_Upper(ap, ap->b174 & 3, ap->b104, D_80089A84[act * 12 + 2]);
+            Pl_Char_Set(ap, ap->b0ac, Weapon_anim_end[act * 12]);
+            Pl_Char_Set_Upper(ap, ap->b174 & 3, ap->b104, Weapon_anim_tbl[act * 12 + 2]);
             ap->b110 = 0;
             ap->b178++;
             break;
@@ -273,7 +273,7 @@ void Pl_special_lunge(C800425FC_ACT *ap)
     switch ((sint8)ap->b178)
     {
         case 0:
-            if (ap->b100 == D_80089A84[act * 12])
+            if (ap->b100 == Weapon_anim_tbl[act * 12])
             {
                 ap->b178 = ap->b178 + 1;
                 ap->b174 |= 0x10;
@@ -289,14 +289,14 @@ void Pl_special_lunge(C800425FC_ACT *ap)
             break;
         case 1:
             ap->b174 &= 0xCF;
-            if (ap->b100 == D_80089A85[act * 12])
+            if (ap->b100 == Weapon_anim_fire[act * 12])
             {
                 ap->h44.u = 0;
                 ap->b178++;
             }
             break;
         case 2:
-            if (ap->b100 >= D_80089A86[act * 12])
+            if (ap->b100 >= Weapon_anim_end[act * 12])
             {
                 if (Game_work[0x83] == 1)
                 {
@@ -332,7 +332,7 @@ void Pl_buster_std(C800425FC_ACT *ap)
     switch ((sint8)ap->b178)
     {
         case 0:
-            if (ap->b100 == D_80089A84[act * 12])
+            if (ap->b100 == Weapon_anim_tbl[act * 12])
             {
                 ap->b178 += 2;
                 ap->b174 |= 0x20;
@@ -341,19 +341,19 @@ void Pl_buster_std(C800425FC_ACT *ap)
         case 1:
             if (!(ap->b174 & 4))
             {
-                Pl_Char_Set(ap, ap->b0ac, D_80089A84[act * 12]);
+                Pl_Char_Set(ap, ap->b0ac, Weapon_anim_tbl[act * 12]);
             }
             dir      = Pl_anim_buster(ap);
             ap->b104 = dir;
-            Pl_Char_Set_Upper(ap, ap->b174 & 3, dir, D_80089A84[act * 12]);
+            Pl_Char_Set_Upper(ap, ap->b174 & 3, dir, Weapon_anim_tbl[act * 12]);
             ap->b178++;
             ap->b174 |= 0x20;
             break;
         case 2:
             ap->b174 &= 0xCF;
-            if (D_80089A87[act * 12] != 0 && ap->weapon_data[act].bullet_left > 0)
+            if (Weapon_anim_repeat[act * 12] != 0 && ap->weapon_data[act].bullet_left > 0)
             {
-                if (ap->b100 != D_80089A85[act * 12] + Player_weapon_repeat_calc(ap, act))
+                if (ap->b100 != Weapon_anim_fire[act * 12] + Player_weapon_repeat_calc(ap, act))
                 {
                     break;
                 }
@@ -366,7 +366,7 @@ void Pl_buster_std(C800425FC_ACT *ap)
             }
             // fall through
         case 3:
-            if (ap->b100 == D_80089A86[act * 12])
+            if (ap->b100 == Weapon_anim_end[act * 12])
             {
                 ap->b178++;
             }

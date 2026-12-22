@@ -34,7 +34,7 @@ void st0a_em00_02_variant_0(STAGE_OBJ *wp, STAGE_OBJ *arg1)
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 0x19;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->anim_prev_AD   = 0xFF;
             wp->routine_0++;
             break;
@@ -65,7 +65,7 @@ void st0a_em00_02_variant_1(STAGE_OBJ *wp, STAGE_OBJ *arg1)
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 9;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->anim_prev_AD   = 0xFF;
             wp->routine_0++;
             break;
@@ -99,13 +99,13 @@ void st0a_em00_02_variant_2_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_S
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 0x10;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->anim_prev_AD   = 0xFF;
             hit->y             = 0;
             wp->routine_1++;
             break;
         case 1:
-            if (scene->reserved00[6] == 4)
+            if (scene->routine_6 == 4)
             {
                 wp->routine_1 = 0;
                 wp->routine_0++;
@@ -153,7 +153,7 @@ void st0a_em00_02_variant_2_state_1(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg
             wp->anim_AC                  = 8;
             wp->position.y               = -0x34;
             wp->position_fixed.v.y = -0x340000;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
             }
@@ -194,7 +194,7 @@ void st0a_em00_02_variant_2_state_1(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg
             wp->anim_AC            = 8;
             wp->position.y         = -1;
             wp->position_fixed.v.y = -0x10000;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1 = 0;
                 wp->routine_0++;
@@ -323,8 +323,8 @@ void st0a_em00_02_variant_2_state_5(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg
                 arg2[0] = (uint16)arg2[0] + 1;
                 break;
             }
-            arg2[0]       = 0;
-            wp->value_110 = 6;
+            arg2[0]      = 0;
+            wp->mesh_110 = 6;
             wp->routine_1++;
             break;
         case 3:
@@ -342,20 +342,20 @@ void st0a_em00_02_variant_2_state_5(STAGE_OBJ *wp, STAGE_ROOM *arg1, sint16 *arg
             wp->routine_1++;
             break;
         case 5:
-            if (wp->value_A4 == 0x12)
+            if (wp->frame_A4 == 0x12)
             {
                 arg2[1] = 0;
             }
-            if (wp->value_A4 >= 0xA && wp->value_A4 < 0x1B)
+            if (wp->frame_A4 >= 0xA && wp->frame_A4 < 0x1B)
             {
                 Obj_pos_set(wp, 0x30, -0x30, 0);
             }
-            else if (wp->value_A4 == 0x1B)
+            else if (wp->frame_A4 == 0x1B)
             {
                 wp->position.y         = -0x34;
                 wp->position_fixed.v.y = -0x340000;
             }
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
             }
@@ -416,14 +416,14 @@ void st0a_em00_02_variant_3_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_S
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 9;
             wp->anim_prev_AD   = 0xFF;
-            wp->value_78       = 0;
-            wp->value_110      = 7;
+            wp->box_78         = 0;
+            wp->mesh_110       = 7;
             hit->y             = 0;
             wp->routine_1++;
             break;
         case 1:
             wp->rotation.y += 0x80;
-            if (scene->reserved00[6] == 3)
+            if (scene->routine_6 == 3)
             {
                 wp->routine_1++;
             }
@@ -437,7 +437,7 @@ void st0a_em00_02_variant_3_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STCOM_S
             }
             break;
         case 3:
-            if (scene->reserved00[6] == 4)
+            if (scene->routine_6 == 4)
             {
                 wp->routine_1 = 0;
                 wp->routine_0++;
@@ -484,7 +484,7 @@ void st0a_em00_02_variant_3_state_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint
             wp->anim_AC            = 8;
             wp->position.y         = -0x34;
             wp->position_fixed.v.y = -0x340000;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
             }
@@ -528,7 +528,7 @@ void st0a_em00_02_variant_3_state_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint
             wp->anim_AC            = 8;
             wp->position.y         = -1;
             wp->position_fixed.v.y = -0x10000;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1 = 0;
                 wp->routine_0++;
@@ -564,7 +564,7 @@ void st0a_em00_02_variant_3_state_2(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint
             wp->routine_1++;
             break;
         case 3:
-            if (wp->value_A7 != -1)
+            if (wp->step_ctl_A7 != -1)
             {
                 Obj_pos_set(wp, 0x40, 0, 0);
                 break;
@@ -580,13 +580,13 @@ void st0a_em00_02_variant_3_state_2(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint
             wp->routine_1++;
             break;
         case 5:
-            wp->anim_AC   = 0x23;
-            wp->value_110 = 8;
-            *arg2         = 0;
+            wp->anim_AC  = 0x23;
+            wp->mesh_110 = 8;
+            *arg2        = 0;
             wp->routine_1++;
             break;
         case 6:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
             }
@@ -631,20 +631,20 @@ void st0a_em00_02_variant_3_state_3(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, sint
             wp->routine_1++;
             break;
         case 1:
-            if (wp->value_A4 == 0x12)
+            if (wp->frame_A4 == 0x12)
             {
                 arg2[1] = 0;
             }
-            if (wp->value_A4 >= 0xA && wp->value_A4 < 0x1B)
+            if (wp->frame_A4 >= 0xA && wp->frame_A4 < 0x1B)
             {
                 Obj_pos_set(wp, 0x30, -0x30, 0);
             }
-            else if (wp->value_A4 == 0x1B)
+            else if (wp->frame_A4 == 0x1B)
             {
                 wp->position.y         = -0x34;
                 wp->position_fixed.v.y = -0x340000;
             }
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
             }
@@ -698,25 +698,25 @@ void st0a_em00_06_init(ST0A_EN *wp)
 
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->scale.words[0]           = 0x2000200;
-    wp->scale.words[1]           = 0x200;
-    wp->scale.v.pad              = 0x4210;
-    wp->rotation.x               = 0;
-    wp->rotation.z               = 0;
-    *(uint32 *)&wp->turn_64      = 0;
-    wp->velocity.words[0]        = 0;
-    wp->velocity.words[1]        = 0;
-    wp->ctl.flags_0              = 0xE;
-    *(uint32 *)&wp->ctl.timer_4  = 0;
-    *(uint32 *)&wp->ctl.value_8  = 0;
-    wp->ctl.hit_14               = 0;
-    wp->ctl.value_18             = 0;
+    wp->scale.words[0]          = 0x2000200;
+    wp->scale.words[1]          = 0x200;
+    wp->scale.v.pad             = 0x4210;
+    wp->rotation.x              = 0;
+    wp->rotation.z              = 0;
+    *(uint32 *)&wp->turn_64     = 0;
+    wp->velocity.words[0]       = 0;
+    wp->velocity.words[1]       = 0;
+    wp->ctl.flags_0             = 0xE;
+    *(uint32 *)&wp->ctl.timer_4 = 0;
+    *(uint32 *)&wp->ctl.power_8 = 0;
+    wp->ctl.hit_14              = 0;
+    wp->ctl.value_18            = 0;
     Search_Player_Init(wp->ctl.track_24, 0, -0x60);
     wp->ctl.home_34  = wp->position;
     wp->ctl.held_3C  = NULL;
     wp->ctl.owner_40 = Obj_id_work(wp->byte_C);
     life             = Em_param_tbl[wp->kind_2]->life_28;
-    wp->data_78      = st0a_em00_06_box;
+    wp->box_78       = st0a_em00_06_box;
     wp->routine_0    = 1;
     wp->data_10      = NULL;
     wp->routine_1    = 2;
@@ -787,7 +787,8 @@ void st0a_em00_06_main(ST0A_EN *wp)
     {
         ctl->pos_C = wp->position;
         ctl->pos_C.y -= 0x28;
-        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->value_1, &ctl->hit_14, 0x4000000, 0x800000, 0);
+        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->work_id_1, &ctl->hit_14, 0x4000000, 0x800000,
+                  0);
     }
 }
 
@@ -892,7 +893,7 @@ void st0a_em00_06_action_2(ST0A_EN *wp)
             ctl->owner_40->u_E.b.byte_F |= 2;
             break;
     }
-    if (wp->value_A6 != 0)
+    if (wp->step_flag_A6 != 0)
     {
         Sound_call2(0xD7, &wp->position);
     }

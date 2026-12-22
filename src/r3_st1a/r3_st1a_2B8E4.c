@@ -319,7 +319,7 @@ sint32 check_swing_camera(STAGE_EV *wp)
             wp->routine_2++;
             break;
         case 1:
-            if (Camera_work.flag_7 == 0)
+            if (Camera_work.swing_7 == 0)
             {
                 if (wp->key_1C >= 0x5A)
                 {

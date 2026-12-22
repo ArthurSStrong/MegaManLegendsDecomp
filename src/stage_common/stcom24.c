@@ -91,20 +91,20 @@ void stcom24_move_init(STCOM24_WORK *wp)
     wp->scale.v.z = 0x200;
     Search_Player_Init(wp->ctl.track_40, 3, -200);
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78                                      = stcom24_box;
-    wp->position.y                                   = Scr_height_check(wp);
-    wp->position_fixed.y                             = wp->position.y << 16;
-    wp->routine_0                                    = 1;
-    wp->routine_1                                    = 0;
-    wp->routine_2                                    = 0;
-    wp->routine_3                                    = 0;
-    wp->scale.v.pad                                  = 0x4210;
+    wp->box_78           = stcom24_box;
+    wp->position.y       = Scr_height_check(wp);
+    wp->position_fixed.y = wp->position.y << 16;
+    wp->routine_0        = 1;
+    wp->routine_1        = 0;
+    wp->routine_2        = 0;
+    wp->routine_3        = 0;
+    wp->scale.v.pad      = 0x4210;
     EM_Char_Set(wp, 5, 0);
     wp->ctl.timer_4 = 180;
     wp->ctl.timer_6 = 0;
     wp->ctl.flags_0 |= 1;
-    wp->ctl.kind_10         = Em_param_tbl[wp->kind_2]->value_B;
-    wp->ctl.kind_14         = Em_param_tbl[wp->kind_2]->value_C;
+    wp->ctl.kind_10         = Em_param_tbl[wp->kind_2]->power_B;
+    wp->ctl.kind_14         = Em_param_tbl[wp->kind_2]->power_C;
     wp->ctl.damage_12       = 0;
     wp->ctl.damage_16       = 0;
     wp->ctl.body_20.hit_0   = 0;
@@ -146,7 +146,7 @@ void stcom24_idle(STCOM24_WORK *wp)
         wp->rotation.y =
             (wp->rotation.y + Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x34)) &
             0xFFF;
-        if (wp->flags_A7 < 0)
+        if (wp->step_ctl_A7 < 0)
         {
             wp->anim_AC = 0;
             wp->routine_0++;
@@ -175,7 +175,7 @@ void stcom24_shoot(STCOM24_WORK *wp)
 
 void stcom24_shoot_start(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC     = 1;
         wp->ctl.timer_8 = 0;
@@ -188,7 +188,7 @@ void stcom24_shoot_aim(STCOM24_WORK *wp)
 {
     sint16 turn;
 
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         turn = Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x400);
         if (STCOM_ABS(turn) > 0x68)
@@ -222,7 +222,7 @@ void stcom24_shoot_fire(STCOM24_WORK *wp)
 {
     STCOM24_SHOT *shot;
 
-    if (wp->flags_A7 < 0 && wp->ctl.timer_8 == 0)
+    if (wp->step_ctl_A7 < 0 && wp->ctl.timer_8 == 0)
     {
         shot = Open_SHL_WORK();
         if (shot != NULL)
@@ -246,7 +246,7 @@ void stcom24_shoot_fire(STCOM24_WORK *wp)
 
 void stcom24_shoot_recover(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC = 2;
         wp->routine_1++;
@@ -255,7 +255,7 @@ void stcom24_shoot_recover(STCOM24_WORK *wp)
 
 void stcom24_shoot_end(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC   = 1;
         wp->routine_1 = 1;
@@ -310,7 +310,7 @@ void stcom24_guard_init(STCOM24_WORK *wp)
 
 void stcom24_guard_wait(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         if (--wp->ctl.timer_4 == 0)
         {
@@ -322,7 +322,7 @@ void stcom24_guard_wait(STCOM24_WORK *wp)
 
 void stcom24_guard_end(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->routine_0 = 1;
         wp->routine_1 = 0;
@@ -365,7 +365,7 @@ void stcom24_stagger(STCOM24_WORK *wp)
     }
     wp->position.x += (rsin(wp->ctl.angle_C + 0x800) * speed) >> 12;
     wp->position.z += (rcos(wp->ctl.angle_C + 0x800) * speed) >> 12;
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         if (wp->variant_3 != 0)
         {
@@ -431,7 +431,7 @@ void stcom24_knock_fly(STCOM24_WORK *wp)
     wp->position.x += (rsin(wp->ctl.angle_C + 0x800) * speed) >> 12;
     wp->position.z += (rcos(wp->ctl.angle_C + 0x800) * speed) >> 12;
     wp->position.y += rise;
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         if (wp->ctl.flags_0 & 8)
         {
@@ -454,7 +454,7 @@ void stcom24_knock_land(STCOM24_WORK *wp)
     ctl = &wp->ctl;
     wp->position.x += (rsin(ctl->angle_C + 0x800) * 5) >> 12;
     wp->position.z += (rcos(ctl->angle_C + 0x800) * 5) >> 12;
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         if (wp->life_6E == 0)
         {
@@ -503,7 +503,7 @@ void stcom24_knock_slide(STCOM24_WORK *wp)
     wp->ctl.timer_4++;
     wp->position.x += (rsin(wp->ctl.angle_C) * speed) >> 12;
     wp->position.z += (rcos(wp->ctl.angle_C) * speed) >> 12;
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         if (wp->variant_3 != 0)
         {
@@ -583,7 +583,7 @@ void stcom24_walk_start(STCOM24_WORK *wp)
         wp->rotation.y =
             (wp->rotation.y + Muku(&wp->position, &ctl->home_50, wp->rotation.y, 0x100)) & 0xFFF;
     }
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         tz = 0;
         if (wp->variant_3 != 0)
@@ -642,7 +642,7 @@ void stcom24_walk_move(STCOM24_WORK *wp)
     {
         Sound_call2(0x1B6, &wp->position);
     }
-    if (wp->flags_A7 < 0 && ctl->timer_4 == 0)
+    if (wp->step_ctl_A7 < 0 && ctl->timer_4 == 0)
     {
         wp->anim_AC = 7;
         wp->routine_1++;
@@ -651,7 +651,7 @@ void stcom24_walk_move(STCOM24_WORK *wp)
 
 void stcom24_walk_end(STCOM24_WORK *wp)
 {
-    if (wp->flags_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->routine_0 = 2;
         wp->routine_1 = 0;

@@ -13,8 +13,8 @@ void st04_eve15_init(STAGE_OBJ *wp)
 
 void st04_eve15_main(STAGE_OBJ50 *wp)
 {
-    if (Message_event[0] != 0 && D_800987B5 < 0x10 &&
-        (wp->u_C.b.lo = st04_eve15_msg_event_tbl[D_800987B5]) != 0)
+    if (Message_event[0] != 0 && Message_event_mes < 0x10 &&
+        (wp->u_C.b.lo = st04_eve15_msg_event_tbl[Message_event_mes]) != 0)
     {
         wp->routine_0 = 2;
         wp->routine_1 = 0;
@@ -39,7 +39,7 @@ void st04_eve15_close(STAGE_OBJ50 *wp)
             }
             break;
         case 1:
-            pl->value_448 = 0x30;
+            pl->demo_seq_no = 0x30;
             wp->routine_1++;
             break;
         case 2:
@@ -74,7 +74,7 @@ void st04_eve15_close(STAGE_OBJ50 *wp)
         case 5:
             if (Joy1.held != 0 || !(Moji_flag & 0x8000000) || !Sce_cd_reading())
             {
-                pl->value_448 = 0x31;
+                pl->demo_seq_no = 0x31;
                 Moji_task_kill(0);
                 Sound_fade_start(0x40);
                 wp->routine_1++;
@@ -151,16 +151,16 @@ void st04_eve16_close(ST04_EV *wp)
             }
             break;
         case 2:
-            pl->value_448 = 0x30;
+            pl->demo_seq_no = 0x30;
             wp->routine_1++;
             break;
         case 3:
-            pl->value_448 = 0x35;
+            pl->demo_seq_no = 0x35;
             MojiTaskExec2(0, 0xD2);
             wp->routine_1++;
             break;
         case 4:
-            if (pl->flags_A7 < 0 && !(Moji_flag & 0x08000000))
+            if (pl->step_ctl < 0 && !(Moji_flag & 0x08000000))
             {
                 MojiTaskExec2(0, 0xD3);
                 wp->routine_1++;

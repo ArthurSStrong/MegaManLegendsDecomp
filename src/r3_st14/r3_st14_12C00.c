@@ -132,7 +132,7 @@ sint32 st14_eve17_box_check(STAGE_OBJ *wp, ST14_BOX *box)
 {
     if ((uint16)((sint8)wp->position.x - box->x) < box->w &&
         (uint16)((sint8)wp->position.z - box->z) < box->h &&
-        (box->room == Game_work.value_51 || box->room == -1))
+        (box->room == Game_work.area_no || box->room == -1))
     {
         return 1;
     }

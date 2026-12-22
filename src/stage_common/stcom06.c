@@ -26,11 +26,11 @@ void stcom06_move(STCOM06_WORK *wp)
     {
         if (wp->routine_2 != 0)
         {
-            Set_Atari(&pos, 0x20, 0, 0x4000, wp->value_1, &wp->sprite.hit_14, 0x8000000, 0, 0x80);
+            Set_Atari(&pos, 0x20, 0, 0x4000, wp->work_id_1, &wp->sprite.hit_14, 0x8000000, 0, 0x80);
         }
         else
         {
-            Set_Atari(&pos, 0x20, 0, 0x8000, wp->value_1, &wp->sprite.hit_14, 0x8000000, 0, 0x80);
+            Set_Atari(&pos, 0x20, 0, 0x8000, wp->work_id_1, &wp->sprite.hit_14, 0x8000000, 0, 0x80);
         }
         Solid_mover_set(wp);
     }
@@ -60,19 +60,19 @@ void stcom06_move_init(STCOM06_WORK *wp)
     wp->position_fixed_prev.y = wp->position_fixed.y;
     wp->position_fixed_prev.z = wp->position_fixed.z - (wp->velocity.v.z << 10);
     Obj_pos_adj_round(&wp->position_fixed_prev, &wp->position_prev);
-    wp->value_78 = 0;
+    wp->box_78 = 0;
     if (wp->type_3 & 0x80)
     {
-        wp->sprite.value_E = stcom06_frame2_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame2_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame2_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame2_tbl[wp->index_F].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_frame_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame_tbl[wp->index_F].b;
     }
-    wp->sprite.value_10 = 0x20;
-    wp->value_74        = 1;
+    wp->sprite.size_10 = 0x20;
+    wp->air_flag_74    = 1;
     wp->flags_0 |= 2;
     if (stcom06_bounce(wp) != 0)
     {
@@ -154,13 +154,13 @@ void stcom06_move_fly(STCOM06_WORK *wp)
     wp->sprite.color_4.word = 0x2C808080;
     if (wp->type_3 & 0x80)
     {
-        wp->sprite.value_E = stcom06_frame2_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame2_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame2_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame2_tbl[wp->index_F].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_frame_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame_tbl[wp->index_F].b;
     }
     stcom06_pos_update(wp);
     Obj_pos_adj_round(&wp->position_fixed_prev, &wp->position_prev);
@@ -197,16 +197,16 @@ void stcom06_move_explode(STCOM06_WORK *wp)
     wp->sprite.pos_8[2] = wp->position.z = wp->position_fixed.z >> 16;
     if (wp->type_3 & 0x80)
     {
-        wp->sprite.value_E = stcom06_frame2_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame2_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame2_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame2_tbl[wp->index_F].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_frame_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame_tbl[wp->index_F].b;
     }
-    wp->sprite.value_10 = 0x20;
-    effect              = Open_EFFECT_WORK();
+    wp->sprite.size_10 = 0x20;
+    effect             = Open_EFFECT_WORK();
     if (effect != NULL)
     {
         stcom06_explosion_set(wp, effect);
@@ -268,13 +268,13 @@ void stcom06_move_land(STCOM06_WORK *wp)
     {
         if (wp->type_3 & 0x80)
         {
-            wp->sprite.value_E = stcom06_frame2_tbl[wp->index_F].a;
-            wp->sprite.value_F = stcom06_frame2_tbl[wp->index_F].b;
+            wp->sprite.u_E = stcom06_frame2_tbl[wp->index_F].a;
+            wp->sprite.v_F = stcom06_frame2_tbl[wp->index_F].b;
         }
         else
         {
-            wp->sprite.value_E = stcom06_frame_tbl[wp->index_F].a;
-            wp->sprite.value_F = stcom06_frame_tbl[wp->index_F].b;
+            wp->sprite.u_E = stcom06_frame_tbl[wp->index_F].a;
+            wp->sprite.v_F = stcom06_frame_tbl[wp->index_F].b;
         }
     }
     wp->position_fixed_prev = wp->position_fixed;
@@ -317,7 +317,8 @@ void stcom06_move_land(STCOM06_WORK *wp)
     Close_SHL_WORK(wp);
 }
 
-void stcom06_func_0934(STCOM06_WORK *wp)
+// routine_0 4: stays where it is, showing frame index_F.
+void stcom06_move_hold(STCOM06_WORK *wp)
 {
     STCOM_FIXED_VECTOR unused; // never used; retail reserves its frame
 
@@ -333,15 +334,15 @@ void stcom06_func_0934(STCOM06_WORK *wp)
     wp->position_prev       = wp->position;
     if (wp->type_3 & 0x80)
     {
-        wp->sprite.value_E = stcom06_frame2_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame2_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame2_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame2_tbl[wp->index_F].b;
     }
     else
     {
-        wp->sprite.value_E = stcom06_frame_tbl[wp->index_F].a;
-        wp->sprite.value_F = stcom06_frame_tbl[wp->index_F].b;
+        wp->sprite.u_E = stcom06_frame_tbl[wp->index_F].a;
+        wp->sprite.v_F = stcom06_frame_tbl[wp->index_F].b;
     }
-    wp->sprite.value_10 = 0x20;
+    wp->sprite.size_10 = 0x20;
     wp->flags_0 |= 2;
 }
 
@@ -374,7 +375,7 @@ sint16 stcom06_bounce(STCOM06_WORK *wp)
                 wp->velocity.v.x >>= 1;
                 wp->velocity.v.z >>= 1;
             }
-            if (Game_work.value_50 == 0xB && wp->position.y == -1)
+            if (Game_work.stage_no == 0xB && wp->position.y == -1)
             {
                 Close_PL_SHL_WORK(wp);
                 Sound_call2(0x102, &wp->position);
@@ -383,7 +384,7 @@ sint16 stcom06_bounce(STCOM06_WORK *wp)
                 {
                     effect->sprite = wp->sprite;
                 }
-                stcom06_func_0E68(wp, effect);
+                stcom06_splash_set(wp, effect);
             }
             else
             {
@@ -400,7 +401,7 @@ sint16 stcom06_bounce(STCOM06_WORK *wp)
         }
         else
         {
-            if (Game_work.value_50 != 0xB || wp->position.y != -1)
+            if (Game_work.stage_no != 0xB || wp->position.y != -1)
             {
                 Sound_call2(0xB3, &wp->position);
             }
@@ -472,7 +473,8 @@ void stcom06_explosion_set(STCOM06_WORK *wp, STCOM_EFFECT *effect)
     effect->sprite.position = wp->position;
 }
 
-void stcom06_func_0E68(STCOM06_WORK *wp, STCOM_EFFECT *effect)
+// The effect where it falls into the water (ST0B).
+void stcom06_splash_set(STCOM06_WORK *wp, STCOM_EFFECT *effect)
 {
     effect->flags_0         = 1;
     effect->kind_2          = 0x19;

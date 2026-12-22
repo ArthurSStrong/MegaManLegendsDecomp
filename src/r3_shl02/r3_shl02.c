@@ -37,7 +37,7 @@ void shl02_init(SHL_WORK *wp)
     }
     else
     {
-        switch (Player_work.value_508)
+        switch (Player_work.weapon_2_sp_perform)
         {
             case 0:
                 rot.vx += ((rand() & 3) - 2) * 2;
@@ -63,7 +63,7 @@ void shl02_init(SHL_WORK *wp)
     rot.vy = 0;
     rot.vz = -0x1000;
     ApplyMatrix(&wp->draw.mdl.mtx_8c, &rot, &v);
-    if (!(wp->type_3 & 0x40) && Player_work.value_507 >= 3)
+    if (!(wp->type_3 & 0x40) && Player_work.weapon_2_repeat_level >= 3)
     {
         wp->vel.vx = (uint32)(v.vx * 15) >> 1;
         wp->vel.vy = (uint32)(v.vy * 15) >> 1;
@@ -151,28 +151,29 @@ void shl02_atari_set(SHL_WORK *wp)
     p.vx  = wp->pos.vx * 2 - wp->old_pos.vx;
     p.vy  = wp->pos.vy * 2 - wp->old_pos.vy;
     p.vz  = wp->pos.vz * 2 - wp->old_pos.vz;
-    if (Player_work.value_171 == 0)
+    if (Player_work.weapon_left_no == 0)
     {
         flags = 0x1000;
     }
     if (wp->type_3 & 0x40)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->value_1, &wp->col_c4, 0x8000005, 0,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id_1, &wp->col_c4, 0x8000005,
+                   0,
                    0x80);
     }
     else if (wp->index_c)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
 }
 
-// Opens an Effect_shot_hit (effect 0x85) at the shot, moving with it; arg goes in flag_3.
+// Opens an Effect_shot_hit (effect 0x85) at the shot, moving with it; arg goes in variant_3.
 void shl02_hit_effect_set(SHL_WORK *wp, sint32 arg)
 {
     SHL_FX *fx;
@@ -190,23 +191,23 @@ void shl02_hit_effect_set(SHL_WORK *wp, sint32 arg)
         fx->vz_34     = wp->vel.vz;
         if (wp->type_3 == 0x40)
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x41)
         {
-            fx->value_40 = (wp->rot_y - 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y - 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x42)
         {
-            fx->value_40 = 0xFFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = 0xFFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg;
         }
     }
 }

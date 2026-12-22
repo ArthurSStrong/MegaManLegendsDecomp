@@ -44,9 +44,9 @@ void stcom35_emit(STCOM_EFFECT *wp)
             fx->sprite.mode_0 = 0x3D48002E;
         }
         fx->sprite.color_4.word = 0x2E000000;
-        fx->sprite.value_E      = 0xA0;
-        fx->sprite.value_F      = 0x60;
-        fx->sprite.value_10     = 0x10;
+        fx->sprite.u_E          = 0xA0;
+        fx->sprite.v_F          = 0x60;
+        fx->sprite.size_10      = 0x10;
         if (fx->variant_3 == 0)
         {
             fx->timer_B = 0x4E;

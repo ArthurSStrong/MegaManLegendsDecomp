@@ -31,12 +31,12 @@ typedef struct
     sint16 turn_64;                         // 64: turn speed
     sint16 rot_speed_66;                    // 66: added to rotation.y each frame
     uint8 reserved68[6];                    // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     uint8 reserved7C[0x34];                 // 7C
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x1EC];               // 160

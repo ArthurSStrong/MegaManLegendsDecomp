@@ -104,8 +104,8 @@ Done for every file in the table. The layout and what it rests on:
   - `.sdata`: one initialized global per label.
   - `.sbss`: `static`s. ASPSX 2.56 (maspsx `LcommAlignment.WORD`) aligns each `.lcomm` to 4 and pads
     it to a multiple of 4, so objects start at 4-aligned addresses and are 4 or 8 bytes.
-- **Labels inside an object** (splat names every referenced address, e.g. `D_800981BE` =
-  `D_800981BC+2`) are kept for the assembly by a `.globl`/`.set` alias block at the end of the C
+- **Labels inside an object** (splat names every referenced address, e.g. `Sce_st03_area0_file` =
+  `Sce_st03_file+2`) are kept for the assembly by a `.globl`/`.set` alias block at the end of the C
   file. The same block makes global any static that `.data` tables or other files point to.
 - **The pool** (`0x80098788`–): small non-`static` uninitialized globals. ASPSX left them as commons,
   for the linker to allocate, interleaved across files. They stay assembly. A C file whose code
@@ -121,7 +121,7 @@ Done for every file in the table. The layout and what it rests on:
   tables are only read indexed or by address. It's placed by file order: in the asm stretch
   `0x80097D74`–`0x80097DE3` each variable has one user file, in link order (`code_8003AC24`,
   `player`, `pl_shl`, `code_80043F34`), so `0x80097DA0`–`0x80097DDB` is `pl_shl`'s and
-  `code_80043F34`'s piece starts at `0x80097DDC` (`D_80097DDC`, `D_80097DE0`, indexed only).
+  `code_80043F34`'s piece starts at `0x80097DDC` (`Effect_explosion_damage_tbl`, `Effect_explosion_model_tbl`, indexed only).
 
 ## Data order (`.data`, by pointer-linked units)
 
@@ -142,7 +142,7 @@ address.
   small-data section.
 - **Rows 24–29 (`moji` ... `code_8006430C`) interleave**, for two identified reasons:
   - **Shared message data.** Pointer tables of `moji` and of `code_8006430C`'s code point to the same
-    encoded text (`D_8008AF90` from both `D_8008CAD4` and `D_8008CAD8`), and `code_8006430C`'s
+    encoded text (`D_8008AF90` from both `D_8008CAD4` and `Card_mes_no_data`), and `code_8006430C`'s
     `0x8008CAD8`–`0x8008D198` tables sit among `moji`'s data. **Suspected:** `moji.c` defines them and the
     later code uses them as `extern`. With them counted as `moji`'s, the order is `moji`
     (`0x8008AAC0`–`0x8008D198`), `code_8005C258` (`0x8008D19C`–`0x8008D7C8`), `sub_scrn` (`0x8008D7E8`–
@@ -167,14 +167,14 @@ address.
   users give a file's code range only as a lower bound. The table below lists which files own which
   blocks. Files with no switch statements or string literals have no rodata and can't be seen this way.
 - **Rodata block -> file** (users from `jlabel` targets and `%hi` references):
-  `800` rows 1 (`D_80010000`, `D_80010040`) and 2 (3 jump tables); `8B4` row 3; `938` row 4; `9E4` rows 6
+  `800` rows 1 (`D_80010000`, `Exception_fmt_row_bytes`) and 2 (3 jump tables); `8B4` row 3; `938` row 4; `9E4` rows 6
   (`Fade_start`), 8 (`0xA44`–`0xAAF`: `cd_cmd_read_comb`'s 3 tables, **confirmed**) and 9 (the path strings, reached via `.data` table
   `Sce_stage_file_tbl`); `10C0` row 10; `1294` row 13; `1330` row 15; `136C` row 18; `14D0` row 19;
   `1514` row 21; `1530` row 22; `156C` rows 23, 25, 26, 27; `1BD8` rows 29 and 30.
 - **Padding is not a boundary marker here.** Functions are packed back to back; the only extra `nop`s
   after a function are three hand-written routines (`Stack_scratch_set`, `_800175FC`, `_80017668`, which pad to
   8 bytes). Those mark one *assembly* file (row 5, `asm_fastmem`), not Capcom C-file ends. There are 40 eight-byte
-  empty functions (`jr ra; nop`); only `Sce_stage_init_none` and `func_8003BE38` sit right before a candidate
+  empty functions (`jr ra; nop`); only `Sce_stage_init_none` and `map_obj_nop_be38` sit right before a candidate
   boundary, the rest are mid-file, so they are not a reliable end-of-file marker.
 - **`Sound_key_off_voice` (`0x8001B2F0`) is not `SsSetNck`.** It is a 0x24-byte Capcom wrapper
   (`sll`/`sra` to `short`, then a tail into `SsUtKeyOffV`, which keys off one SPU voice: it
@@ -207,7 +207,7 @@ piece of evidence.
 
 | # | Start | Offset | End | Size | Name | Conf. | Single | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `0x80011C90` | `0x2490` | `0x800133D8` | 0x1748 | `main` | high | no | Start of the Capcom range; ChrisNonyminus `main` 0x2490; names `main`, `Vsync_handler`; rodata block `800` part 1 (`D_80010000` pointer table, `D_80010040` format string) used by `exception_handler`/`debug_mem_dump`; PCopen/PCread dev leftovers inside. |
+| 1 | `0x80011C90` | `0x2490` | `0x800133D8` | 0x1748 | `main` | high | no | Start of the Capcom range; ChrisNonyminus `main` 0x2490; names `main`, `Vsync_handler`; rodata block `800` part 1 (`D_80010000` pointer table, `Exception_fmt_row_bytes` format string) used by `exception_handler`/`debug_mem_dump`; PCopen/PCread dev leftovers inside. |
 | 2 | `0x800133D8` | `0x3BD8` | `0x80014AC0` | 0x16E8 | `code_800133D8` | medium | no | ChrisNonyminus `code_800133D8` 0x3BD8; zero local links cross the gap; block `800` jump tables (`Title_logo`, `_8001389C`, `_80013CA0`) start right after the 0x70 bytes main needs. Cannot be proven from rodata alone (block `800` is one splat block). |
 | 3 | `0x80014AC0` | `0x52C0` | `0x800155A4` | 0xAE4 | `code_80014AC0` | medium | no | Rodata block `8B4` (users `script_exec`, `_800150E0`) needs a new file; `title_menu_draw` is only called from file 2 and `Title_chr_init` calls `Title_chr_move` (file 3), so the gap is one of two candidates. First user of `.data` 0x800820E0. |
 | 4 | `0x800155A4` | `0x5DA4` | `0x800175D8` | 0x2034 | `game` | medium | no | ChrisNonyminus `game` 0x5DA4; sole minimum-cost gap in the block `8B4`/`938` window; `Game_task` calls `play_time_count`/`_80016BF4` and the helpers `_80016D0C`..`_80017528` are called from `_80015DB4` and the jump-table functions; rodata block `938` (6 jump tables). |
@@ -223,7 +223,7 @@ piece of evidence.
 | 14 | `0x80037534` | `0x27D34` | `0x80037FB4` | 0xA80 | `code_80037534` | low | yes | **Start moved** from `0x80037440`: `Pl_special_shot_check` is in row 13's file, by both its `.sbss` and its `.data` (`0x800899E0`, the cluster this row was first based on; see "Small data ownership"). `0x80037534` is the earliest possible start; the boundary lies in `0x80037534`–`0x80037FB4`, or the row merges into 13. Left: the `0x80089EAC` table used by six tiny 0x30-byte functions. No rodata. |
 | 15 | `0x80037FB4` | `0x287B4` | `0x8003A3B4` | 0x2400 | `code_80037FB4` | low | no | Rodata block `1330` (users `Camera_update`, `_80039A60`) + `.sdata` 0x80097D28..0x80097D70 cluster (`Camera_init`..); contains `Swing_Camera2` (0x800398F8), so possibly a camera file. |
 | 16 | `0x8003A3B4` | `0x2ABB4` | `0x8003AC24` | 0x870 | `code_8003A3B4` | low | yes | Atom edges only (both gaps cost 0); no data of its own except bss. Could be merged with neighbours. |
-| 17 | `0x8003AC24` | `0x2B424` | `0x8003BE40` | 0x121C | `code_8003AC24` | low | yes | Atom edge + `.data` 0x80089F04..0x80089F90 cluster; ends at the 8-byte stub `func_8003BE38`. |
+| 17 | `0x8003AC24` | `0x2B424` | `0x8003BE40` | 0x121C | `code_8003AC24` | low | yes | Atom edge + `.data` 0x80089F04..0x80089F90 cluster; ends at the 8-byte stub `map_obj_nop_be38`. |
 | 18 | `0x8003BE40` | `0x2C640` | `0x800425FC` | 0x67BC | `player` | medium | no | ChrisNonyminus `player` 0x2C640; new `.sdata` cluster begins at 0x8003BE6C (0x80097D90); gap cost 0; `Pl00_shot_enable_off/on`; rodata block `136C` (11 jump-table functions, 0x8003CD4C..0x80042458). End 0x800425FC is a guess within a window of six cost-1.0 gaps (0x800424D4..0x80042770). |
 | 19 | `0x800425FC` | `0x32DFC` | `0x8004324C` | 0xC50 | `code_800425FC` | low | no | Rodata block `14D0` (users 0x80042770..0x80042F78); first user of `.data` 0x8008A04C (a new cluster) at 0x800425FC. Start is one of six tied gaps; end 0x8004324C is right after the last jump-table function. |
 | 20 | `0x8004324C` | `0x33A4C` | `0x80043F34` | 0xCE8 | `pl_shl` | low | yes | Named `pl_shl` by the owner (2026-11-23; was `code_8004324C`): the resident player shots (`Pl_shl_normal_arm`, `Pl_shl_buster`, `PL_SHL_WORK`) plus `Money_*`/`Pl_life_add`; Capcom's file name unknown. Window between rodata blocks `14D0` and `1514` (0x80042F78..0x8004441C); many cost-0 gaps. Single guess: edge right after the last `14D0` user. |
@@ -235,7 +235,7 @@ piece of evidence.
 | 26 | `0x8005EC34` | `0x4F434` | `0x800629E0` | 0x3DAC | `sub_scrn` | medium | no | **End confirmed** (Capcom's source: `sub_scrn.c` ends with `map_cursor_set`; row 27 merged in). ChrisNonyminus `sub_scrn` 0x4F434; rodata block `156C` tables for `Sub_screen_top`..`_80060618`; `Sub_screen_*` names (0x80060E64..0x80062490). Conflict: call graph prefers 0x8005EBA4 (two 0x10-byte accessors only called from `_8005ED9C`). |
 | 27 | `0x8006259C` | `0x52D9C` | `0x800629E0` | 0x444 | `map_screen` | **not a file** | | **Confirmed part of `sub_scrn.c`** by Capcom's source (TCRF, `ST1E.BIN`): `Map_screen_init`, `Map_screen_task`, `map_screen_set` and `map_cursor_set` are its last four functions, then "End of File". Its `.data` interleaves with `sub_scrn`'s (step 3). Merged into row 26 in the yaml. |
 | 28 | `0x800629E0` | `0x531E0` | `0x8006430C` | 0x192C | `debug` | **start confirmed** | no | `sub_scrn.c` ends at `map_cursor_set`, i.e. at 0x800629E0 (Capcom's source); ChrisNonyminus `debug` 0x531E0; the last named function (`map_cursor_set`) ends exactly at 0x800629E0; gap cost 0; new `.data` cluster 0x8008DBD4..0x8008ECE0 (17 variables). Holds `Game_logo_kill`. |
-| 29 | `0x8006430C` | `0x54B0C` | `0x80067FF8` | 0x3CEC | `code_8006430C` | low | yes | Rodata block `1BD8` (first user `func_8006430C`) is a new rodata-owning file; the gap lies in 0x800629E0..0x8006430C. Might be the same file as `debug`. Ends at `2MBYTE.OBJ` (0x80067FF8, certain). |
+| 29 | `0x8006430C` | `0x54B0C` | `0x80067FF8` | 0x3CEC | `code_8006430C` | low | yes | Rodata block `1BD8` (first user `Game_logo_draw_icons`) is a new rodata-owning file; the gap lies in 0x800629E0..0x8006430C. Might be the same file as `debug`. Ends at `2MBYTE.OBJ` (0x80067FF8, certain). |
 | 30 | `0x800680BC` | `0x588BC` | `0x80069038` | 0xF7C | `code_800680BC` | high | no | `2MBYTE.OBJ` sits between Capcom objects, so a new file starts here; rodata block `1BD8` last table (`Event_scene_main`). Ends at the first libgcc object `ADDDF3` (0x80069038). `event_room_set` (0x64 bytes) is probably a separate tiny file from `screen_tile_draw` on. |
 
 Row 1's start and row 30's end are fixed by the ranges; `0x80067FF8` (end of row 29) is the start of

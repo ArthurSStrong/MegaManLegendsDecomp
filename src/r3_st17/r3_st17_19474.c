@@ -25,7 +25,7 @@ void st17_event_36_script_1_step_5(STAGE_ROOM *wp)
         case 1:
             if (wp->frame_10 == 80)
             {
-                wp->reserved09[1] |= 0x80;
+                wp->work_A |= 0x80;
                 Fade_start(0xE);
                 wp->routine_5 = 2;
                 wp->routine_6++;
@@ -79,7 +79,7 @@ void st17_event_36_script_1_step_6(STAGE_ROOM *wp)
             if (Fade_busy == 0)
             {
                 wp->routine_5 = 3;
-                wp->reserved09[1] &= 0x7F;
+                wp->work_A &= 0x7F;
             }
             break;
         case 2: // empty, but it shapes the compare chain
@@ -144,7 +144,7 @@ void st17_event_36_script_1_step_11(STAGE_ROOM *wp)
     }
     if (wp->frame_10 == 0xC8)
     {
-        wp->reserved09[1] |= 0x80;
+        wp->work_A |= 0x80;
         Fade_start(0xA);
     }
 }
@@ -357,14 +357,14 @@ void st17_event_37_script_1_step_4(STAGE_ROOM *wp)
             if (Fade_busy == 0)
             {
                 Close_WORK_5A4(wp->child_24);
-                wp->reserved09[1] = 30;
+                wp->work_A = 30;
                 wp->routine_6++;
             }
             break;
         case 3:
-            if (wp->reserved09[1] != 0)
+            if (wp->work_A != 0)
             {
-                wp->reserved09[1]--;
+                wp->work_A--;
             }
             else
             {
@@ -396,15 +396,15 @@ void st17_event_37_script_1_step_5(STAGE_ROOM *wp)
             STAGE_PL.fixed_428.x = 0x0A400000;
             STAGE_PL.fixed_428.y = 0xE7950000;
             STAGE_PL.fixed_428.z = 0xF4C40000;
-            STAGE_PL.value_442   = 0x800;
-            STAGE_PL.value_440   = 0;
-            STAGE_PL.value_444   = 0;
-            STAGE_PL.value_448   = 0x84;
-            STAGE_PL.value_76    = 1;
-            STAGE_PL.value_74    = 0;
+            STAGE_PL.rot_saved_y = 0x800;
+            STAGE_PL.rot_saved_x = 0;
+            STAGE_PL.rot_saved_z = 0;
+            STAGE_PL.demo_seq_no = 0x84;
+            STAGE_PL.ride_flag   = 1;
+            STAGE_PL.air_flag    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            STAGE_PL.value_C0    = wp->child_28;
+            STAGE_PL.ride_obj    = wp->child_28;
             STAGE_PL_BYTE(0x170) = 0;
             st17_face_eyes_set_198bc(0);
             st17_face_mouth_set_198f4(0);
@@ -484,7 +484,7 @@ void st17_event_37_step_0(STAGE_ROOM *wp)
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
             Sce_camera_work.cmd_C0 = st17_event_37_camera_0;
-            wp->tbl_A4             = st17_event_37_script_0;
+            wp->script_A4          = st17_event_37_script_0;
             wp->timer_C            = 0;
             Sce_slot_open(st17_event_37_slots_0);
             wp->routine_5++;
@@ -522,12 +522,12 @@ void st17_event_37_step_1(STAGE_ROOM *wp)
             {
                 Sce_script_timer_clear();
                 Sce_camera_work.cmd_C0 = st17_event_37_camera_1;
-                wp->tbl_A4             = st17_event_37_script_1;
+                wp->script_A4          = st17_event_37_script_1;
                 wp->routine_5++;
             }
             break;
         case 1:
-            if (wp->routine_8 != 0xFF)
+            if (wp->cut_no_8 != 0xFF)
             {
                 if (Sce_skip_check() != 0 && !(st17_event_37_skip & 0x80))
                 {
@@ -535,7 +535,7 @@ void st17_event_37_step_1(STAGE_ROOM *wp)
                     wp->routine_5      = 0;
                     wp->routine_4++;
                 }
-                wp->tbl_A4[1](wp);
+                wp->script_A4[1](wp);
             }
             else
             {

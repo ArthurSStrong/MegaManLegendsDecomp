@@ -276,7 +276,7 @@ void st1b_level_slots_open(void)
             }
             break;
     }
-    if (Game_work.value_51 == 8)
+    if (Game_work.area_no == 8)
     {
         count = &st1b_level_slot_counts_room8[state];
         base  = 0xA;
@@ -572,9 +572,9 @@ void st1b_event_init(STAGE_ROOM_WORK *wp)
 
 void st1b_event_step_call_1c70(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -593,7 +593,7 @@ void st1b_event_48_run(STAGE_ROOM *wp)
                 STAGE_PL.pos_438.x   = -0xE40;
                 STAGE_PL.pos_438.y   = -1;
                 STAGE_PL.pos_438.z   = -0x87;
-                STAGE_PL.value_442   = 0x800;
+                STAGE_PL.rot_saved_y = 0x800;
                 STAGE_PL.flags_0 &= ~2;
                 Cd_xa_play_id(0x20010009);
                 wp->routine_4++;
@@ -615,7 +615,7 @@ void st1b_event_48_run(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 4:
-            if (Fade_busy == 0 && (*(uint8 *)wp->tbl_A4 == 0xFF || Sce_skip_check() != 0))
+            if (Fade_busy == 0 && (*(uint8 *)wp->script_A4 == 0xFF || Sce_skip_check() != 0))
             {
                 Fade_start(0xA);
                 wp->routine_4++;
@@ -632,7 +632,7 @@ void st1b_event_48_run(STAGE_ROOM *wp)
                 Camera_reset();
                 STAGE_PL.flags_0 |= 2;
                 Player_control_on(&Player_work);
-                STAGE_PL.value_6E = STAGE_PL.value_B0;
+                STAGE_PL.life = STAGE_PL.life_max;
                 Gauge_show_release();
                 Obj_work_flag_change(0x56, 0x80);
                 wp->routine_4++;
@@ -800,9 +800,9 @@ void st1b_event_49_step_4(STAGE_ROOM *wp)
 
 void st1b_event_step_call_2294(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -842,7 +842,7 @@ void st1b_event_49_run(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 5:
-            if (Fade_busy == 0 && *(uint8 *)wp->tbl_A4 == 0xFF)
+            if (Fade_busy == 0 && *(uint8 *)wp->script_A4 == 0xFF)
             {
                 Fade_start(0xB);
                 wp->routine_4++;

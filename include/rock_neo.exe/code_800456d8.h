@@ -26,10 +26,10 @@ typedef struct
         struct
         {
             sint16 tx_lo;
-            sint16 value_2e;
+            sint16 vy_2e;
             sint16 ty_lo;
             sint16 ty_hi;
-            sint16 value_34;
+            sint16 acc_y_34;
             sint16 tz_hi;
         } h;
     } tr;
@@ -48,12 +48,12 @@ typedef struct CODE456_WORK
     uint8 routine_0;
     uint8 id_1;
     uint8 index_2;
-    uint8 flag_3;
+    uint8 variant_3;
     uint8 routine_4;
     uint8 reserved05[3];
     uint8 routine_8;
     uint8 routine_9;
-    uint8 value_a;
+    uint8 size_a;
     uint8 timer_b;
     sint16 rot_c;
     sint16 rot_e;
@@ -69,7 +69,7 @@ typedef struct
 {
     uint8 routine_0;
     uint8 reserved01[2];
-    uint8 flag_3;
+    uint8 variant_3;
     uint8 reserved04[4];
     uint8 routine_8;
     uint8 step_9;
@@ -77,13 +77,13 @@ typedef struct
     uint8 timer_b;
     sint8 value_c;
     sint8 index_d;
-    sint8 value_e;
+    sint8 timer_e;
     uint8 reserved0f[5];
     uint32 word_14;
     uint32 word_18;
     uint8 reserved1c[6];
-    uint8 value_22;
-    uint8 value_23;
+    uint8 u_22;
+    uint8 v_23;
     uint16 value_24;
 } CODE456_ANIM;
 
@@ -98,7 +98,7 @@ typedef struct
 {
     uint8 routine_0;
     uint8 reserved01[2];
-    uint8 flag_3;
+    uint8 variant_3;
     uint8 reserved04[2];
     uint8 flags_6;
     uint8 reserved07;
@@ -115,11 +115,11 @@ typedef struct
     uint8 routine_0;
     uint8 id_1;
     uint8 index_2;
-    uint8 flag_3;
+    uint8 variant_3;
     uint8 reserved04[4];
     uint8 routine_8;
     uint8 reserved09;
-    uint8 value_a;
+    uint8 step_a;
     uint8 timer_b;
     sint8 sound_c;
     uint8 reserved0d[0xB];
@@ -139,8 +139,8 @@ typedef struct
     uint32 word;
     uint8 value_4;
     uint8 timer_5;
-    uint8 value_6;
-    uint8 value_7;
+    uint8 u_6;
+    uint8 v_7;
 } CODE456_ANIM_STEP;
 
 typedef struct
@@ -175,49 +175,50 @@ extern CODE456_FUNC Effect_explosion2_tbl[];
 extern CODE456_FUNC Effect_dash_spark_tbl[];
 extern CODE456_FUNC Effect_wall_spark_tbl[];
 extern CODE456_FUNC Entry_walk_tbl[];
-extern uint16 D_80097E64[];
-extern uint16 D_80097EE0[];
-extern uint16 D_80097E70[];
-extern uint16 D_80097EEC[][4];
+extern uint16 Debris_scale_tbl[];
+extern uint16 Item_drop_scale_tbl[];
+extern uint16 Debris_touch_tbl[];
+extern uint16 Item_drop_touch_tbl[][4];
 extern uint16 Item_zenny_tbl[][8];
 extern uint16 Item_life_tbl[][8];
-extern CODE456_ANIM_STEP D_8008A6C8[];
+extern CODE456_ANIM_STEP Explosion2_burst_tbl[];
 extern CODE456_ENTRY **Em_param_tbl;
 extern CODE456_ENTRY **Work_5A4_param_tbl;
 extern CODE456_ENTRY **Shl_param_tbl;
 extern CODE456_ENTRY **Work_50_param_tbl;
 extern PL_WORK Player_work2;
 extern CODE456_FUNC Effect_explosion2_size_tbl[];
-extern uint8 D_800986D8[];
-extern CODE456_B6 D_8008A734[];
-extern CODE456_B6 D_8008A74C[];
-extern CODE456_H6 D_8008A730[];
-extern CODE456_H6 D_8008A732[];
-extern CODE456_H6 D_8008A748[];
-extern CODE456_H6 D_8008A74A[];
-extern CODE456_REC12 D_8008A618[][4];
-extern CODE456_REC12 D_8008A310[];
-extern uint16 D_80097E7A[];
-extern uint16 D_80097EFA[];
-extern sint16 D_80097F1C[];
-extern uint16 D_80097F24[];
+extern uint8 effect_explosion2_hit[]; // the hit slot it passes to Set_Atari
+extern CODE456_B6 Wall_spark_time_tbl[];
+extern CODE456_B6 Wall_spark_big_time_tbl[];
+extern CODE456_H6 Wall_spark_u_tbl[];
+extern CODE456_H6 Wall_spark_v_tbl[];
+extern CODE456_H6 Wall_spark_big_u_tbl[];
+extern CODE456_H6 Wall_spark_big_v_tbl[];
+extern CODE456_REC12 Item_drop_hit_box_tbl[][4];
+extern CODE456_REC12 Debris_hit_box_tbl[];
+extern uint16 Debris_angle_step_tbl[];
+extern uint16 Item_drop_angle_step_tbl[];
+extern sint16 Item_drop_speed_tbl[];
+extern uint16 Item_drop_rise_tbl[];
 extern uint8 Item_size_tbl[][16];
-extern uint32 D_8009A6C0[][5];
-extern uint32 D_8009A710[][4];
-extern uint32 D_8008A378[][32];
-extern uint32 D_8008A578[];
-extern sint16 D_80097E9C[];
-extern uint16 D_80097EA8[];
-extern uint8 D_8008A2B0[][16];
-extern uint8 D_8009A5A0[];
-extern uint8 D_8009A5D0[];
-extern uint8 D_8009A600[];
-extern uint8 D_8009A630[];
-extern uint8 D_8009A660[];
-extern sint32 D_800986D0;
+extern uint32 Item_drop_color[][5];
+extern uint32 Item_drop_energy_color[][4];
+extern uint32 Item_drop_color_tbl[][32];
+extern uint32 Item_drop_energy_color_tbl[];
+extern sint16 Debris_speed_tbl[];
+extern uint16 Debris_rise_tbl[];
+extern uint8 Debris_size_tbl[][16];
+// The debris pieces' five models, picked at random.
+extern uint8 Debris_model_0[];
+extern uint8 Debris_model_1[];
+extern uint8 Debris_model_2[];
+extern uint8 Debris_model_3[];
+extern uint8 Debris_model_4[];
+extern sint32 item_drop_color_frame;
 extern CODE456_FUNC Item_drop_tbl[];
-extern uint16 D_80097EC0[][4];
-extern uint8 D_80097EE8[];
+extern uint16 Item_drop_glint_uv_tbl[][4];
+extern uint8 Item_drop_glint_size_tbl[]; // by value_a
 
 void Close_EFFECT_WORK(void *wp);
 uint32 Obj_id_class(uint8 id);

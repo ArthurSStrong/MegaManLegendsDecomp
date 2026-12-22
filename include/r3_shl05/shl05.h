@@ -25,13 +25,13 @@ typedef struct
 {
     sint8 routine_0; // 00
     uint8 reserved01;
-    uint8 kind_2; // 02
-    uint8 flag_3; // 03
+    uint8 kind_2;    // 02
+    uint8 variant_3; // 03
     uint8 reserved04[0x10];
     SHL_SPRITE spr; // 14
 } SHL05_FX;
 
-extern SHL05_LEVEL D_80089C6C[];
+extern SHL05_LEVEL Weapon_5_param_tbl[];
 
 extern SHL_BOX shl05_box;
 extern SHL05_SCALE shl05_scale_tbl[6];

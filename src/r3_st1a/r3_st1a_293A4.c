@@ -166,7 +166,7 @@ void st1a_w48_1c_variant_2_1(STAGE_FX *wp)
     {
         wp->type_F = 0;
     }
-    if (wp->frame_E != Scene_work.u_8.byte[1])
+    if (wp->frame_E != Scene_work.u_8.b.sub_no)
     {
         wp->routine_0 = 2;
     }
@@ -329,11 +329,11 @@ void st1a_w48_1c_variant_4_pos_set(STAGE_FX *wp)
     wp->h_26     = st1a_w48_1c_flame_h_tbl[wp->timer_D];
     wp->color_18 = 0x2E000000 | (c << 16) | (c << 8) | c;
     wp->mode_14  = 0x3DC0002E;
-    if (Scene_work.u_8.value_8 == 0x1B00)
+    if (Scene_work.u_8.both == 0x1B00)
     {
         wp->h_26 = st1a_w48_1c_flame_scene_h_tbl[wp->timer_D];
     }
-    if (Scene_work.u_8.value_8 == 0x1C00)
+    if (Scene_work.u_8.both == 0x1C00)
     {
         wp->h_26 = st1a_w48_1c_flame_scene_h_tbl[wp->timer_D];
     }
@@ -350,8 +350,8 @@ void st1a_blast_init(ST1A_LAMP *wp)
 
     wp->flags_0 |= 2;
     type                 = wp->variant_3 & 0xF;
-    wp->value_44         = st1a_blast_speed_tbl[type][wp->value_D].value_0;
-    wp->value_46         = st1a_blast_speed_tbl[type][wp->value_D].value_2;
+    wp->spd_44           = st1a_blast_speed_tbl[type][wp->kind_D].value_0;
+    wp->acc_46           = st1a_blast_speed_tbl[type][wp->kind_D].value_2;
     wp->color_40         = 0x2808080;
     wp->routine_2        = 0;
     wp->pos_38.pad       = 0;
@@ -406,7 +406,7 @@ void st1a_blast_main(STAGE_OBJ50 *wp)
     sint32 color;
 
     st1a_blast_action_tbl[wp->routine_1](wp);
-    if (STAGE_GAME.value_5B >= 2)
+    if (STAGE_GAME.difficulty >= 2)
     {
         color = st1a_blast_color_tbl[wp->value_E][wp->u_C.b.hi];
     }
@@ -428,20 +428,20 @@ void st1a_blast_grow(ST1A_LAMP *wp)
     {
         case 0:
         default:
-            wp->value_44 += wp->value_46;
-            wp->pos_38.pad += wp->value_44;
-            if (wp->value_44 <= 0)
+            wp->spd_44 += wp->acc_46;
+            wp->pos_38.pad += wp->spd_44;
+            if (wp->spd_44 <= 0)
             {
-                low = st1a_blast_flicker_tbl[wp->value_D].low_0;
+                low = st1a_blast_flicker_tbl[wp->kind_D].low_0;
                 if (wp->pos_38.pad < low)
                 {
                     wp->routine_0++;
                     wp->pos_38.pad = 0;
                     return;
                 }
-                wp->value_46 = 0;
-                wp->value_44 = st1a_blast_flicker_tbl[wp->value_D].kick_2;
-                if (wp->pos_38.pad > st1a_blast_flicker_tbl[wp->value_D].high_4)
+                wp->acc_46 = 0;
+                wp->spd_44 = st1a_blast_flicker_tbl[wp->kind_D].kick_2;
+                if (wp->pos_38.pad > st1a_blast_flicker_tbl[wp->kind_D].high_4)
                 {
                     c = 0x80;
                 }
@@ -461,16 +461,16 @@ void st1a_blast_grow(ST1A_LAMP *wp)
             wp->color_40 = (c | 0x2000000) | (c << 8) | (c << 16);
             break;
         case 1:
-            wp->value_44 += wp->value_46;
-            wp->pos_38.pad += wp->value_44;
+            wp->spd_44 += wp->acc_46;
+            wp->pos_38.pad += wp->spd_44;
             if (wp->pos_38.pad <= 0)
             {
                 wp->routine_0++;
                 wp->pos_38.pad = 0;
                 return;
             }
-            low = st1a_lamp_flicker_tbl[wp->value_D].low_0;
-            if (wp->value_44 <= 0 && low >= wp->pos_38.pad)
+            low = st1a_lamp_flicker_tbl[wp->kind_D].low_0;
+            if (wp->spd_44 <= 0 && low >= wp->pos_38.pad)
             {
                 c = 0x60 - ((low - wp->pos_38.pad) << 7) / low;
             }
@@ -489,17 +489,17 @@ void st1a_blast_grow(ST1A_LAMP *wp)
             wp->color_40 = (c | 0x2000000) | (c << 8) | (c << 16);
             break;
         case 2:
-            wp->value_44 += wp->value_46;
-            wp->pos_38.pad += wp->value_44;
-            if (wp->value_44 <= 0)
+            wp->spd_44 += wp->acc_46;
+            wp->pos_38.pad += wp->spd_44;
+            if (wp->spd_44 <= 0)
             {
                 wp->routine_0++;
                 wp->pos_38.pad = 0;
                 return;
             }
-            if (st1a_blast_fade_tbl[wp->value_D].level_0 < wp->pos_38.pad)
+            if (st1a_blast_fade_tbl[wp->kind_D].level_0 < wp->pos_38.pad)
             {
-                wp->routine_2 += st1a_blast_fade_tbl[wp->value_D].step_2;
+                wp->routine_2 += st1a_blast_fade_tbl[wp->kind_D].step_2;
                 if (wp->routine_2 <= 0x80)
                 {
                     c = 0x80 - wp->routine_2;
@@ -523,7 +523,7 @@ void st1a_blast_grow(ST1A_LAMP *wp)
                 wp->pos_38.pad = 0;
                 return;
             }
-            c            = (uint8)wp->value_D;
+            c            = (uint8)wp->kind_D;
             wp->color_40 = (c | 0x2000000) | (c << 8) | (c << 16);
             break;
     }

@@ -152,10 +152,10 @@ void stcom07_close(STCOM07_WORK *wp)
     }
 }
 
-void stcom07_func_0618(STCOM07_WORK *wp)
+void stcom07_move_nop_5(STCOM07_WORK *wp)
 {
 }
 
-void stcom07_func_0620(STCOM07_WORK *wp)
+void stcom07_move_nop_6(STCOM07_WORK *wp)
 {
 }

@@ -78,7 +78,7 @@ extern STCOM29_FUNC stcom29_heal_tbl[];        // routine_0 handlers (stcom29_he
 
 void stcom29_anim_step(STCOM29_WORK *wp);
 void stcom29_scene_message(void);
-uint8 stcom29_func_055C(void);
+uint8 stcom29_town_whole_check(void);
 
 // ROCK_NEO.EXE.
 extern uint8 *Moji_mes_drink_sip; // a message script

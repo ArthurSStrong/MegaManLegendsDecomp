@@ -21,10 +21,10 @@ void st03_em00_02_init(ST03_ACTOR *wp)
     st03_em00_02_origin      = wp->position_fixed;
     ctl->target_C            = wp->position;
     Obj_pos_move(&ctl->target_C, &st03_em00_02_origin, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E          = 0x80;
-    wp->value_B0          = 0x80;
-    wp->value_B2          = 0x80;
-    wp->value_78          = (sint32)st03_em00_02_box2;
+    wp->life_6E           = 0x80;
+    wp->life_max_B0       = 0x80;
+    wp->life_prev_B2      = 0x80;
+    wp->box_78            = (sint32)st03_em00_02_box2;
     wp->rotation.x        = 0;
     wp->rotation.z        = 0;
     wp->velocity.words[0] = 0;
@@ -73,7 +73,7 @@ void st03_em00_02_main(ST03_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     st03_em00_02_action_tbl[wp->routine_1](wp);
     if (wp->ctl.flags_0 & 1)
     {

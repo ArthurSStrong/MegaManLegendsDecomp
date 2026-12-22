@@ -40,28 +40,28 @@ typedef struct
     sint16 turn_64;                         // 64: turn speed
     sint16 rot_goal_66;                     // 66
     uint8 reserved68[6];                    // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[4];                    // 70
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x28];                 // 7C
     uint8 frame_A4;                         // A4
     uint8 reservedA5[2];                    // A5
-    sint8 state_A7;                         // A7
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[8];                    // A8
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x4B];                 // B4
-    sint8 value_FF;                         // FF
+    sint8 hide_FF;                         // FF
     uint8 reserved100[3];                   // 100
-    sint8 value_103;                        // 103
+    sint8 hide_103;                        // 103
     uint8 reserved104[3];                   // 104
-    sint8 value_107;                        // 107
+    sint8 hide_107;                        // 107
     uint8 reserved108[0x50];                // 108
     STCOM_SVECTOR_W scale;                  // 158
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180
+    STCOM_SVECTOR joint_180;                // 180
     uint8 reserved188[0x1C0];               // 188
     STCOM04_CTL ctl;                        // 348
     uint8 reserved368[0x58];                // 368
@@ -71,7 +71,7 @@ typedef void (*STCOM04_FUNC)(STCOM04_WORK *wp);
 
 extern STCOM04_FUNC stcom04_type_tbl[]; // handlers by index_3 (stcom04_move)
 extern STCOM04_FUNC stcom04_flee_tbl[]; // routine_0 handlers (stcom04_flee)
-extern uint8 stcom04_box[];             // data_78 (stcom04_work_init)
+extern uint8 stcom04_box[];             // box_78 (stcom04_work_init)
 // Camera target for Camera_move_set_pause (stcom04_talk_check).
 extern STCOM_FIXED_VECTOR stcom04_cam_target;
 

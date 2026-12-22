@@ -18,17 +18,17 @@ void st0e_shl1e_init(ST0E_VIEW *wp)
     wp->u_48.h[0]  = 0;
     wp->u_44.h[1]  = 0;
     wp->u_44.h[0]  = 0;
-    wp->value_50   = 0;
+    wp->acc_z_50   = 0;
     wp->u_4C.h[1]  = 0;
     wp->u_4C.h[0]  = 0;
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
-    wp->value_78  = 0;
-    wp->value_6E  = 0;
+    wp->box_78    = 0;
+    wp->damage_6E = 0;
     wp->u_74.b[0] = 0;
-    wp->value_E8  = 0;
+    wp->hit_E8    = 0;
     wp->value_EC  = 0;
-    wp->value_F0  = 0;
+    wp->timer_F0  = 0;
     wp->routine_0 = 1;
     wp->routine_1 = 0;
     wp->routine_2 = 0;
@@ -43,16 +43,16 @@ void st0e_shl1e_main(ST0E_VIEW *wp)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
-    wp->value_B4            = 0x808080;
+    wp->color_B4            = 0x808080;
     st0e_shl1e_damage(wp);
     rot = &wp->rotation;
     if (wp->routine_0 != 2)
     {
         st0e_shl1e_spawn(wp);
-        wp->value_E8 = 0;
-        wp->vec_E0   = wp->position;
+        wp->hit_E8 = 0;
+        wp->vec_E0 = wp->position;
         wp->vec_E0.y -= 0x80;
-        Set_Atari(&wp->vec_E0, 0x80, 0, 0x8000, wp->value_1, &wp->value_E8, 0x04080000, 0, 0);
+        Set_Atari(&wp->vec_E0, 0x80, 0, 0x8000, wp->value_1, &wp->hit_E8, 0x04080000, 0, 0);
         wp->vec_AC = wp->position;
         RotMatrix(rot, &wp->matrix_8C);
         scale.x = 0x200;
@@ -71,13 +71,13 @@ void st0e_shl1e_damage(ST0E_VIEW *wp)
     STCOM_EFFECT *fx;
     sint32 damage;
 
-    damage = wp->value_E8 & 0xFFFFFF;
+    damage = wp->hit_E8 & 0xFFFFFF;
     if (damage != 0)
     {
-        wp->value_6E += damage;
+        wp->damage_6E += damage;
         Sound_call2(0xA0, &wp->position);
-        wp->value_B4 = 0xFFFFFF;
-        if (wp->value_6E >= Shl_param_tbl[wp->kind_2]->life_8 * 16)
+        wp->color_B4 = 0xFFFFFF;
+        if (wp->damage_6E >= Shl_param_tbl[wp->kind_2]->life_8 * 16)
         {
             fx = Open_EFFECT_WORK();
             if (fx != NULL)
@@ -111,19 +111,19 @@ void st0e_shl1e_spawn(ST0E_VIEW *wp)
 {
     uint16 temp_v0;
 
-    if (((uint32)wp->value_80 <= 0x22550FU) && ((uint16)st0e_em3e_count < 8))
+    if (((uint32)wp->dist_80 <= 0x22550FU) && ((uint16)st0e_em3e_count < 8))
     {
-        temp_v0 = wp->value_F0;
+        temp_v0 = wp->timer_F0;
         if (temp_v0 == 0)
         {
-            wp->value_F0 = st0e_shl1e_spawn_wait_tbl[rand() & 7];
+            wp->timer_F0 = st0e_shl1e_spawn_wait_tbl[rand() & 7];
             Sound_call2(0x157, &wp->position);
             st0e_em3e_open(wp);
             st0e_shl1e_sparks_open(wp);
             st0e_em3e_count++;
             return;
         }
-        wp->value_F0 = temp_v0 - 1;
+        wp->timer_F0 = temp_v0 - 1;
     }
 }
 
@@ -196,10 +196,10 @@ void st0e_shl2a_init(ST0E_ITEM *wp)
     wp->color_8C   = 0x2C808080;
     wp->u_48.w     = 0;
     wp->routine_0++;
-    hit          = &wp->hit;
-    wp->value_64 = 0;
-    wp->value_70 = 0;
-    wp->value_74 = 0;
+    hit             = &wp->hit;
+    wp->value_64    = 0;
+    wp->value_70    = 0;
+    wp->air_word_74 = 0;
     if (wp->variant_3 != 0)
     {
         wp->routine_1 = 0;
@@ -213,7 +213,7 @@ void st0e_shl2a_init(ST0E_ITEM *wp)
     wp->u_48.h[0] = -0x28;
     wp->u_4C.h[1] = 0xC;
     wp->value_6E  = 1;
-    wp->value_78  = 0;
+    wp->box_78    = 0;
     wp->x_90      = wp->position.x;
     wp->y_92      = wp->position.y;
     wp->z_94      = wp->position.z;
@@ -247,7 +247,7 @@ void st0e_shl2a_main(ST0E_ITEM *wp)
         wp->z_94   = wp->position.z;
         hit->pos_0 = wp->position;
         hit->pos_0.y -= 0x20;
-        Set_Atari(hit, 0x20, 0, 0xA000, wp->value_1, &hit->flags_8, 0x04080000, 0, 0x80);
+        Set_Atari(hit, 0x20, 0, 0xA000, wp->work_id_1, &hit->flags_8, 0x04080000, 0, 0x80);
         hit->flags_8 = 0;
         return;
     }

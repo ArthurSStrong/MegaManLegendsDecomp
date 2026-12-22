@@ -24,10 +24,10 @@ void st17_boss_scene(STAGE_OBJ *wp)
         wp->scale.words[0]   = 0x0C000C00;
         wp->scale.words[1]   = 0xC00;
         wp->scale.v.pad      = 0x4210;
-        wp->value_78         = 0;
+        wp->box_78           = 0;
         wp->anim_AC          = 0;
         wp->anim_prev_AD     = 0xFF;
-        wp->value_48.half[0] = 0;
+        wp->vel_z_48.half[0] = 0;
         wp->routine_1        = 0;
         wp->routine_0++;
     }
@@ -36,18 +36,18 @@ void st17_boss_scene(STAGE_OBJ *wp)
     {
         if (wp->position.z > step * 0x540 + 0x1E00)
         {
-            wp->value_48.half[0] = -((5 - step) * 4);
+            wp->vel_z_48.half[0] = -((5 - step) * 4);
         }
-        else if (wp->value_48.half[0] < 0)
+        else if (wp->vel_z_48.half[0] < 0)
         {
-            wp->value_48.half[0] += 8;
-            if (wp->value_48.half[0] > 0)
+            wp->vel_z_48.half[0] += 8;
+            if (wp->vel_z_48.half[0] > 0)
             {
-                wp->value_48.half[0] = 0;
+                wp->vel_z_48.half[0] = 0;
             }
         }
     }
-    z                      = wp->position.z + wp->value_48.half[0];
+    z                      = wp->position.z + wp->vel_z_48.half[0];
     wp->position.z         = z;
     wp->position_fixed.v.z = z << 16;
     anim                   = wp->anim_AC;
@@ -120,7 +120,7 @@ void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
         }
         ext->life_max_B8[i]    = ext->life_A0[i];
         ext->hit_D0[i].value_4 = 0;
-        ext->hit_D0[i].value_0 = 0;
+        ext->hit_D0[i].hit_0   = 0;
         ext->timer_130[i]      = 0xFF;
     }
     life = ext->life_max_B8[9] + ext->life_max_B8[0] + ext->life_max_B8[1] + ext->life_max_B8[2];
@@ -135,38 +135,38 @@ void st17_boss_init(STAGE_OBJ *wp, ST17_BOSS *ext)
         pos->y = st17_boss_part_pos_tbl[i].y + wp->position.y;
         pos->z = st17_boss_part_pos_tbl[i].z + wp->position.z;
     }
-    ext->value_1E  = data->value_9;
-    ext->model_C   = st17_w5a4_03_open(wp, 0, &ext->pos_20[0]);
-    ext->model_10  = st17_smoke_open_variant(wp, 1, &ext->pos_20[3]);
-    ext->flags_14  = 2;
-    ext->timer_18  = 0;
-    ext->timer_1A  = 0;
-    ext->homing_4  = NULL;
-    ext->homing_8  = NULL;
-    ext->phase_1F  = 0;
-    ext->count_13C = 0;
-    ext->count_13D = 0;
-    ext->count_13E = 0;
-    ext->value_13F = 0;
-    ext->flags_141 = 0;
-    ext->flags_140 = 0;
-    ext->frame_142 = 0;
-    ext->count_144 = 0;
+    ext->shot_type_1E = data->value_9;
+    ext->model_C      = st17_w5a4_03_open(wp, 0, &ext->pos_20[0]);
+    ext->model_10     = st17_smoke_open_variant(wp, 1, &ext->pos_20[3]);
+    ext->flags_14     = 2;
+    ext->timer_18     = 0;
+    ext->timer_1A     = 0;
+    ext->homing_4     = NULL;
+    ext->homing_8     = NULL;
+    ext->phase_1F     = 0;
+    ext->count_13C    = 0;
+    ext->count_13D    = 0;
+    ext->count_13E    = 0;
+    ext->part_no_13F  = 0;
+    ext->flags_141    = 0;
+    ext->flags_140    = 0;
+    ext->frame_142    = 0;
+    ext->count_144    = 0;
     Search_Player_Init(ext->track_148, 0, 0);
-    wp->anim_prev_AD     = 0xFF;
-    wp->u_C.b.byte_C     = 0;
-    wp->value_48.half[0] = 0;
-    wp->value_44.half[1] = 0;
-    wp->value_44.half[0] = 0;
-    wp->value_50         = 0;
-    wp->value_4C.half[1] = 0;
-    wp->value_4C.half[0] = 0;
-    wp->value_78         = 0;
-    wp->anim_AC          = 0;
-    wp->routine_0        = 1;
-    wp->routine_1        = 0;
-    wp->routine_2        = 0;
-    wp->routine_3        = 0;
+    wp->anim_prev_AD      = 0xFF;
+    wp->u_C.b.byte_C      = 0;
+    wp->vel_z_48.half[0]  = 0;
+    wp->vel_xy_44.half[1] = 0;
+    wp->vel_xy_44.half[0] = 0;
+    wp->acc_z_50          = 0;
+    wp->acc_xy_4C.half[1] = 0;
+    wp->acc_xy_4C.half[0] = 0;
+    wp->box_78            = 0;
+    wp->anim_AC           = 0;
+    wp->routine_0         = 1;
+    wp->routine_1         = 0;
+    wp->routine_2         = 0;
+    wp->routine_3         = 0;
 }
 
 // Routine 1: runs the current action (st17_boss_action_tbl) and, when one ends, picks the next
@@ -279,10 +279,10 @@ void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext)
     switch (wp->routine_1)
     {
         case 0:
-            ext->timer_18        = 0;
-            wp->value_4C.half[0] = 0;
-            wp->value_4C.half[1] = 0;
-            wp->value_50         = 0;
+            ext->timer_18         = 0;
+            wp->acc_xy_4C.half[0] = 0;
+            wp->acc_xy_4C.half[1] = 0;
+            wp->acc_z_50          = 0;
             wp->routine_1++;
             // fall through
         case 1:
@@ -291,42 +291,42 @@ void st17_boss_leave(STAGE_OBJ *wp, ST17_BOSS *ext)
                 switch (ext->timer_18)
                 {
                     case 0:
-                        wp->value_4C.half[0] = -1;
-                        wp->value_4C.half[1] = -1;
+                        wp->acc_xy_4C.half[0] = -1;
+                        wp->acc_xy_4C.half[1] = -1;
                         break;
                     case 0x10:
-                        wp->value_4C.half[0] = 0;
-                        wp->value_4C.half[1] = 0;
-                        wp->u_C.b.byte_C     = 1;
+                        wp->acc_xy_4C.half[0] = 0;
+                        wp->acc_xy_4C.half[1] = 0;
+                        wp->u_C.b.byte_C      = 1;
                         break;
                     case 0x30:
-                        wp->value_4C.half[1] = 1;
+                        wp->acc_xy_4C.half[1] = 1;
                         break;
                     case 0x40:
-                        wp->value_4C.half[1] = 0;
+                        wp->acc_xy_4C.half[1] = 0;
                         break;
                     case 0x88:
-                        wp->value_50 = -1;
+                        wp->acc_z_50 = -1;
                         break;
                 }
                 ext->timer_18++;
             }
             else
             {
-                ext->timer_18        = 0;
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                ext->timer_18         = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
                 wp->routine_1++;
             }
             break;
     }
-    wp->value_44.half[0] += wp->value_4C.half[0];
-    wp->value_44.half[1] += wp->value_4C.half[1];
-    wp->value_48.half[0] += wp->value_50;
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
+    wp->vel_xy_44.half[0] += wp->acc_xy_4C.half[0];
+    wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
+    wp->vel_z_48.half[0]  += wp->acc_z_50;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
     if (ext->flags_14 & 4)
     {
         wp->position.x = -0x1000;
@@ -345,10 +345,10 @@ void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
     switch (wp->routine_2)
     {
         case 0:
-            ext->timer_18        = 0;
-            wp->value_4C.half[0] = 0;
-            wp->value_4C.half[1] = 0;
-            wp->value_50         = 0;
+            ext->timer_18         = 0;
+            wp->acc_xy_4C.half[0] = 0;
+            wp->acc_xy_4C.half[1] = 0;
+            wp->acc_z_50          = 0;
             wp->routine_2++;
             break;
         case 1:
@@ -357,13 +357,13 @@ void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
                 switch (ext->timer_18)
                 {
                     case 0:
-                        wp->value_50 = -1;
+                        wp->acc_z_50 = -1;
                         break;
                     case 0x10:
-                        wp->value_50 = 0;
+                        wp->acc_z_50 = 0;
                         break;
                     case 0xC0:
-                        wp->value_50 = 1;
+                        wp->acc_z_50 = 1;
                         break;
                 }
                 ext->timer_18++;
@@ -372,9 +372,9 @@ void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
             {
                 ext->timer_18 = 0;
                 ext->flags_14 |= 4;
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
             }
             break;
         case 2:
@@ -383,20 +383,20 @@ void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
                 switch (ext->timer_18)
                 {
                     case 0:
-                        wp->value_50 = 1;
+                        wp->acc_z_50 = 1;
                         break;
                     case 0x10:
-                        wp->value_50 = 0;
+                        wp->acc_z_50 = 0;
                         break;
                     case 0x100:
-                        wp->value_4C.half[1] = 1;
+                        wp->acc_xy_4C.half[1] = 1;
                         break;
                     case 0x110:
-                        wp->value_4C.half[1] = 0;
+                        wp->acc_xy_4C.half[1] = 0;
                         break;
                     case 0x1E0:
-                        wp->value_4C.half[1] = -1;
-                        wp->value_50         = -1;
+                        wp->acc_xy_4C.half[1] = -1;
+                        wp->acc_z_50          = -1;
                         break;
                 }
                 ext->timer_18++;
@@ -405,19 +405,19 @@ void st17_boss_enter(STAGE_OBJ *wp, ST17_BOSS *ext)
             {
                 ext->timer_18 = 0;
                 ext->flags_14 |= 5;
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
                 ext->flags_140 |= 1;
             }
             break;
     }
-    wp->value_44.half[0] += wp->value_4C.half[0];
-    wp->value_44.half[1] += wp->value_4C.half[1];
-    wp->value_48.half[0] += wp->value_50;
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
+    wp->vel_xy_44.half[0] += wp->acc_xy_4C.half[0];
+    wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
+    wp->vel_z_48.half[0]  += wp->acc_z_50;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
     if (ext->flags_14 & 4)
     {
         if (wp->routine_2 == 1)
@@ -448,10 +448,10 @@ void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
 
     if (wp->routine_2 == 0)
     {
-        ext->timer_18        = 0;
-        wp->value_4C.half[0] = 0;
-        wp->value_4C.half[1] = 0;
-        wp->value_50         = 0;
+        ext->timer_18         = 0;
+        wp->acc_xy_4C.half[0] = 0;
+        wp->acc_xy_4C.half[1] = 0;
+        wp->acc_z_50          = 0;
         wp->routine_2++;
     }
     if (ext->timer_18 < 0x2F8)
@@ -459,8 +459,8 @@ void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
         switch (ext->timer_18)
         {
             case 0:
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = -1;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = -1;
                 break;
             case 0x74:
                 step = -1;
@@ -468,17 +468,17 @@ void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = 1;
                 }
-                wp->value_4C.half[0] = step;
+                wp->acc_xy_4C.half[0] = step;
                 break;
             case 0x16C:
-                wp->value_4C.half[1] = 1;
+                wp->acc_xy_4C.half[1] = 1;
                 break;
             case 0x17C:
                 ext->flags_14 |= 4;
                 break;
             case 0x10:
             case 0x18C:
-                wp->value_4C.half[1] = 0;
+                wp->acc_xy_4C.half[1] = 0;
                 break;
             case 0x274:
                 step = 1;
@@ -486,14 +486,14 @@ void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = -1;
                 }
-                wp->value_4C.half[0] = step;
+                wp->acc_xy_4C.half[0] = step;
                 break;
             case 0x84:
             case 0x284:
-                wp->value_4C.half[0] = 0;
+                wp->acc_xy_4C.half[0] = 0;
                 break;
             case 0x2E8:
-                wp->value_4C.half[1] = -1;
+                wp->acc_xy_4C.half[1] = -1;
                 break;
         }
         ext->timer_18++;
@@ -502,15 +502,15 @@ void st17_boss_cross(STAGE_OBJ *wp, ST17_BOSS *ext)
     {
         ext->timer_18 = 0;
         ext->flags_14 |= 5;
-        wp->value_4C.half[0] = 0;
-        wp->value_4C.half[1] = 0;
+        wp->acc_xy_4C.half[0] = 0;
+        wp->acc_xy_4C.half[1] = 0;
     }
-    wp->value_44.half[0] += wp->value_4C.half[0];
-    wp->value_44.half[1] += wp->value_4C.half[1];
-    wp->value_48.half[0] += wp->value_50;
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
+    wp->vel_xy_44.half[0] += wp->acc_xy_4C.half[0];
+    wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
+    wp->vel_z_48.half[0]  += wp->acc_z_50;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
     if (ext->flags_14 & 4)
     {
         if (wp->routine_2 == 1)
@@ -542,10 +542,10 @@ void st17_boss_shift(STAGE_OBJ *wp, ST17_BOSS *ext)
 {
     if (wp->routine_2 == 0)
     {
-        ext->timer_18        = 0;
-        wp->value_4C.half[0] = 0;
-        wp->value_4C.half[1] = 0;
-        wp->value_50         = 0;
+        ext->timer_18         = 0;
+        wp->acc_xy_4C.half[0] = 0;
+        wp->acc_xy_4C.half[1] = 0;
+        wp->acc_z_50          = 0;
         wp->routine_2++;
     }
     if (wp->routine_1 == 2 || wp->routine_1 == 4)
@@ -556,12 +556,12 @@ void st17_boss_shift(STAGE_OBJ *wp, ST17_BOSS *ext)
     {
         st17_boss_shift_out(wp, ext);
     }
-    wp->value_44.half[0] += wp->value_4C.half[0];
-    wp->value_44.half[1] += wp->value_4C.half[1];
-    wp->value_48.half[0] += wp->value_50;
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
+    wp->vel_xy_44.half[0] += wp->acc_xy_4C.half[0];
+    wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
+    wp->vel_z_48.half[0]  += wp->acc_z_50;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
     if (ext->flags_14 & 4)
     {
         switch (wp->routine_1)
@@ -722,10 +722,10 @@ void st17_boss_homing(STAGE_OBJ *wp, ST17_BOSS *ext)
     switch (wp->routine_2)
     {
         case 0:
-            ext->timer_18        = 0;
-            ext->timer_1A        = 0;
-            wp->value_4C.half[1] = 0;
-            wp->value_50         = 0;
+            ext->timer_18         = 0;
+            ext->timer_1A         = 0;
+            wp->acc_xy_4C.half[1] = 0;
+            wp->acc_z_50          = 0;
             wp->routine_2++;
             // fall through
         case 1:
@@ -818,7 +818,7 @@ void st17_boss_damage(STAGE_OBJ *wp, ST17_BOSS *ext)
     damage_1 = 0;
     while (i < 12)
     {
-        hit    = ext->hit_D0[i].value_0;
+        hit    = ext->hit_D0[i].hit_0;
         damage = hit & 0xFFFFFF;
         if (damage != 0)
         {
@@ -968,25 +968,25 @@ void st17_boss_parts_update(STAGE_OBJ *wp, ST17_BOSS *ext)
                     case 2:
                         ep->kind_2    = 0x14;
                         ep->variant_3 = 1;
-                        ep->value_E   = 0;
+                        ep->frame_E   = 0;
                         ep->target_44 = &ext->pos_20[2];
                         break;
                     case 0:
                         ep->kind_2    = 0x14;
                         ep->variant_3 = 2;
-                        ep->value_E   = 0;
+                        ep->frame_E   = 0;
                         ep->target_44 = &ext->pos_20[0];
                         break;
                     case 1:
                         ep->kind_2    = 0x14;
                         ep->variant_3 = 3;
-                        ep->value_E   = 0;
+                        ep->frame_E   = 0;
                         ep->target_44 = &ext->pos_20[1];
                         break;
                     case 9:
                         ep->kind_2    = 0x14;
                         ep->variant_3 = 4;
-                        ep->value_E   = 0;
+                        ep->frame_E   = 0;
                         ep->target_44 = &ext->pos_20[9];
                         break;
                     default:
@@ -1069,12 +1069,12 @@ void st17_boss_atari_set(STAGE_OBJ *wp, ST17_BOSS *ext)
         pos->z = st17_boss_part_pos_tbl[i].z + wp->position.z;
         if (i < 12)
         {
-            ext->hit_D0[i].value_0 = 0;
+            ext->hit_D0[i].hit_0 = 0;
         }
     }
     for (i = 0; i < 12; i++)
     {
-        Set_Atari(&ext->pos_20[i], st17_boss_part_pos_tbl[i].pad, 0, 0x8000, wp->value_1,
+        Set_Atari(&ext->pos_20[i], st17_boss_part_pos_tbl[i].pad, 0, 0x8000, wp->work_id_1,
                   &ext->hit_D0[i], 0x04880000, 0, 0x80);
     }
     Solid_set(wp, 1, -1, 0);
@@ -1091,10 +1091,10 @@ void st17_boss_msg_update(STAGE_OBJ *wp, ST17_BOSS *ext)
                 wp->routine_3 = 3;
                 break;
             }
-            for (ext->value_13F = 0; ext->value_13F < 7; ext->value_13F++)
+            for (ext->part_no_13F = 0; ext->part_no_13F < 7; ext->part_no_13F++)
             {
-                if (((ext->flags_140 >> ext->value_13F) & 1) &&
-                    !((ext->flags_141 >> ext->value_13F) & 1))
+                if (((ext->flags_140 >> ext->part_no_13F) & 1) &&
+                    !((ext->flags_141 >> ext->part_no_13F) & 1))
                 {
                     wp->routine_3 = 1;
                     break;
@@ -1104,11 +1104,11 @@ void st17_boss_msg_update(STAGE_OBJ *wp, ST17_BOSS *ext)
         case 1:
             if (!(Moji_flag & 0x800000))
             {
-                MojiTaskExec2(4, st17_boss_msg_tbl[ext->value_13F]);
-                ext->flags_141 |= 1 << ext->value_13F;
+                MojiTaskExec2(4, st17_boss_msg_tbl[ext->part_no_13F]);
+                ext->flags_141 |= 1 << ext->part_no_13F;
                 wp->routine_3 = 2;
             }
-            else if ((ext->flags_141 >> ext->value_13F) & 1)
+            else if ((ext->flags_141 >> ext->part_no_13F) & 1)
             {
                 Moji_task_kill(4);
                 Cd_subcmd(0, 1, 0);
@@ -1134,7 +1134,7 @@ void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext)
         switch (ext->timer_18)
         {
             case 0:
-                wp->value_50 = 1;
+                wp->acc_z_50 = 1;
                 break;
             case 0xAC:
                 step = -1;
@@ -1142,20 +1142,20 @@ void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = 1;
                 }
-                wp->value_4C.half[0] = step;
+                wp->acc_xy_4C.half[0] = step;
                 break;
             case 0xBC:
-                wp->value_4C.half[0] = 0;
+                wp->acc_xy_4C.half[0] = 0;
                 break;
             case 0x120:
-                wp->value_4C.half[1] = -1;
-                wp->value_50         = -1;
+                wp->acc_xy_4C.half[1] = -1;
+                wp->acc_z_50          = -1;
                 break;
             case 0x130:
-                wp->value_4C.half[1] = 0;
+                wp->acc_xy_4C.half[1] = 0;
                 // fall through
             case 0x10:
-                wp->value_50 = 0;
+                wp->acc_z_50 = 0;
                 break;
             case 0x1AC:
                 step = 1;
@@ -1163,8 +1163,8 @@ void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = -1;
                 }
-                wp->value_4C.half[0] = step;
-                wp->value_4C.half[1] = 1;
+                wp->acc_xy_4C.half[0] = step;
+                wp->acc_xy_4C.half[1] = 1;
                 break;
         }
         ext->timer_18++;
@@ -1173,9 +1173,9 @@ void st17_boss_shift_in(STAGE_OBJ *wp, ST17_BOSS *ext)
     {
         ext->timer_18 = 0;
         ext->flags_14 |= 5;
-        wp->value_4C.half[0] = 0;
-        wp->value_4C.half[1] = 0;
-        wp->value_50         = 0;
+        wp->acc_xy_4C.half[0] = 0;
+        wp->acc_xy_4C.half[1] = 0;
+        wp->acc_z_50          = 0;
     }
 }
 
@@ -1194,20 +1194,20 @@ void st17_boss_shift_out(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = 1;
                 }
-                wp->value_4C.half[0] = step;
-                wp->value_4C.half[1] = 1;
+                wp->acc_xy_4C.half[0] = step;
+                wp->acc_xy_4C.half[1] = 1;
                 break;
             case 0x10:
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
                 break;
             case 0x8C:
-                wp->value_4C.half[1] = -1;
-                wp->value_50         = -1;
+                wp->acc_xy_4C.half[1] = -1;
+                wp->acc_z_50          = -1;
                 break;
             case 0x9C:
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
                 break;
             case 0x100:
                 step = 1;
@@ -1215,13 +1215,13 @@ void st17_boss_shift_out(STAGE_OBJ *wp, ST17_BOSS *ext)
                 {
                     step = -1;
                 }
-                wp->value_4C.half[0] = step;
+                wp->acc_xy_4C.half[0] = step;
                 break;
             case 0x110:
-                wp->value_4C.half[0] = 0;
+                wp->acc_xy_4C.half[0] = 0;
                 break;
             case 0x1AC:
-                wp->value_50 = 1;
+                wp->acc_z_50 = 1;
                 break;
         }
         ext->timer_18++;
@@ -1230,9 +1230,9 @@ void st17_boss_shift_out(STAGE_OBJ *wp, ST17_BOSS *ext)
     {
         ext->timer_18 = 0;
         ext->flags_14 |= 5;
-        wp->value_4C.half[0] = 0;
-        wp->value_4C.half[1] = 0;
-        wp->value_50         = 0;
+        wp->acc_xy_4C.half[0] = 0;
+        wp->acc_xy_4C.half[1] = 0;
+        wp->acc_z_50          = 0;
     }
 }
 
@@ -1245,20 +1245,20 @@ void st17_boss_homing_approach(STAGE_OBJ *wp, ST17_BOSS *ext)
         {
             case 0:
                 ext->flags_140 |= 0x20;
-                wp->value_4C.half[1] = 1;
-                wp->value_50         = 1;
+                wp->acc_xy_4C.half[1] = 1;
+                wp->acc_z_50          = 1;
                 break;
             case 0x10:
-                wp->value_4C.half[1] = 0;
+                wp->acc_xy_4C.half[1] = 0;
                 // fall through
             case 0x30:
-                wp->value_50 = 0;
+                wp->acc_z_50 = 0;
                 break;
             case 0x20:
-                wp->value_50 = -1;
+                wp->acc_z_50 = -1;
                 break;
             case 0xA0:
-                wp->value_4C.half[1] = -1;
+                wp->acc_xy_4C.half[1] = -1;
                 break;
         }
         ext->timer_18++;
@@ -1267,14 +1267,14 @@ void st17_boss_homing_approach(STAGE_OBJ *wp, ST17_BOSS *ext)
     {
         ext->timer_18 = 0;
         ext->flags_14 |= 0x84;
-        wp->value_4C.half[1] = 0;
-        wp->value_50         = 0;
+        wp->acc_xy_4C.half[1] = 0;
+        wp->acc_z_50          = 0;
         wp->routine_2++;
     }
-    wp->value_44.half[1] += wp->value_4C.half[1];
-    wp->value_48.half[0] += wp->value_50;
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
+    wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
+    wp->vel_z_48.half[0]  += wp->acc_z_50;
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
     if (ext->flags_14 & 4)
     {
         wp->position.x = 0;
@@ -1438,7 +1438,7 @@ void st17_boss_side_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
             }
             shot->value_D            = (sint16)(ext->random_16 >> 4) % 3;
             shot->value_E            = 1;
-            shot->value_F            = ext->value_1E;
+            shot->value_F            = ext->shot_type_1E;
             shot->position           = ext->pos_20[part];
             shot->position_fixed.v.x = shot->position.x << 16;
             shot->position_fixed.v.y = shot->position.y << 16;
@@ -1474,7 +1474,7 @@ void st17_boss_center_shot(STAGE_OBJ *wp, ST17_BOSS *ext, sint32 index)
         shot->value_C    = index;
         shot->value_D    = (ext->random_16 >> 2) & 1;
         shot->value_E    = 1;
-        shot->value_F    = ext->value_1E;
+        shot->value_F    = ext->shot_type_1E;
         shot->target_CC  = &STAGE_PL_BYTE(0x3A8);
         shot->position.x = wp->position.x + st17_boss_center_offset.x + (sint16)(index % 4) * 200;
         shot->position.y = wp->position.y + st17_boss_center_offset.y;
@@ -1537,7 +1537,7 @@ void st17_w5a4_12_01_move(STAGE_OBJ *wp)
         wp->scale.words[0] = 0x0C000C00;
         wp->scale.words[1] = 0xC00;
         wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
+        wp->box_78         = 0;
         EM_Char_Set(wp, 0, 0);
         wp->routine_0++;
         return;
@@ -1566,15 +1566,15 @@ void st17_w5a4_12_02_init(STAGE_OBJ *wp, ST17_RIG2 *rig)
 {
     wp->flags_0 |= 2;
     Model_work_init2(wp, 0);
-    wp->scale.words[0]   = 0x0C000C00;
-    wp->scale.words[1]   = 0xC00;
-    wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
-    wp->u_C.b.byte_C     = 0;
-    wp->value_44.half[0] = 0;
-    wp->value_48.half[0] = 0;
-    rig->slot_0          = st17_w5a4_03_open(wp, 1, &rig->pos_8[0]);
-    rig->slot_4          = st17_w5a4_03_open(wp, 1, &rig->pos_8[9]);
+    wp->scale.words[0]    = 0x0C000C00;
+    wp->scale.words[1]    = 0xC00;
+    wp->scale.v.pad       = 0x4210;
+    wp->box_78            = 0;
+    wp->u_C.b.byte_C      = 0;
+    wp->vel_xy_44.half[0] = 0;
+    wp->vel_z_48.half[0]  = 0;
+    rig->slot_0           = st17_w5a4_03_open(wp, 1, &rig->pos_8[0]);
+    rig->slot_4           = st17_w5a4_03_open(wp, 1, &rig->pos_8[9]);
     EM_Char_Set(wp, 0, 0);
     wp->routine_0++;
 }

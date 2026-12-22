@@ -192,3 +192,4 @@ st15_w5a4_0b_eyes_9 = 0x80102D78;
 st15_w5a4_0b_eyes_10 = 0x80102D9C;
 st15_w5a4_0b_eyes_11 = 0x80102DA0;
 st15_w5a4_0b_eyes_12 = 0x80102DC4;
+st15_w5a4_0b_cues = 0x80102E04;

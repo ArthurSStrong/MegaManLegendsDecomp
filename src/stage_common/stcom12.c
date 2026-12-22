@@ -52,29 +52,29 @@ void stcom12_move_init(STCOM12_WORK *wp)
     Model_work_init(wp, NULL);
     scale           = stcom12_scale_tbl[wp->param_E];
     wp->scale.v.pad = 0x4210;
-    wp->data_78     = stcom12_box2;
+    wp->box_78      = stcom12_box2;
     wp->scale.v.x = wp->scale.v.y = wp->scale.v.z = scale;
-    wp->position.y                                = Scr_height_check(wp);
-    wp->position_fixed.y                          = wp->position.y << 16;
-    wp->ctl.home_24                               = wp->position;
-    wp->data_10                                   = stcom12_box;
-    wp->ctl.dist_8                                = 0x7FFFFFFF;
-    wp->value_6E                                  = 0;
-    wp->value_B0                                  = 0;
-    wp->value_B2                                  = 0;
-    wp->velocity.x                                = 0;
-    wp->velocity.y                                = 0;
-    wp->velocity.z                                = 0;
-    wp->value_74                                  = 0;
-    wp->param_E                                   = 0;
-    wp->param_F                                   = 0;
-    wp->routine_0                                 = 0;
-    wp->routine_1                                 = 0;
-    wp->routine_2                                 = 0;
-    wp->routine_3                                 = 0;
-    wp->ctl.counter_0                             = 0;
-    wp->ctl.hit_C                                 = 0;
-    wp->ctl.value_10                              = 0;
+    wp->position.y       = Scr_height_check(wp);
+    wp->position_fixed.y = wp->position.y << 16;
+    wp->ctl.home_24      = wp->position;
+    wp->data_10          = stcom12_box;
+    wp->ctl.dist_8       = 0x7FFFFFFF;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
+    wp->velocity.x       = 0;
+    wp->velocity.y       = 0;
+    wp->velocity.z       = 0;
+    wp->air_flag_74      = 0;
+    wp->param_E          = 0;
+    wp->param_F          = 0;
+    wp->routine_0        = 0;
+    wp->routine_1        = 0;
+    wp->routine_2        = 0;
+    wp->routine_3        = 0;
+    wp->ctl.counter_0    = 0;
+    wp->ctl.hit_C        = 0;
+    wp->ctl.value_10     = 0;
     switch (wp->variant_3)
     {
         case 0:
@@ -180,7 +180,7 @@ void stcom12_wander(STCOM12_WORK *wp)
             }
             break;
         case 2:
-            if (wp->state_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 EM_Char_Set(wp, 0, 0);
                 wp->velocity.x = 0;
@@ -244,7 +244,7 @@ void stcom12_wait_near(STCOM12_WORK *wp)
             }
             break;
         case 1:
-            if (wp->state_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 EM_Char_Set(wp, 0, 0);
                 wp->routine_0 = 1;
@@ -286,7 +286,7 @@ void stcom12_examine(STCOM12_WORK *wp)
             {
                 break;
             }
-            if (Game_work.value_50 == 0x12 && wp->param_C == 0 && (Moji_flag & 0xFF) == 0)
+            if (Game_work.stage_no == 0x12 && wp->param_C == 0 && (Moji_flag & 0xFF) == 0)
             {
                 wp->routine_1 = 20;
                 break;
@@ -385,7 +385,7 @@ void stcom12_kicked(STCOM12_WORK *wp)
                 wp->position_fixed = wp->position_fixed_prev;
             }
             stcom12_fall(wp, hit);
-            if (wp->state_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 EM_Char_Set(wp, 0, 0);
                 wp->velocity.x = wp->velocity.y = wp->velocity.z = 0;
@@ -416,7 +416,7 @@ void stcom12_release(STCOM12_WORK *wp)
             }
             break;
         case 1:
-            pl->value_448 = 0x30;
+            pl->demo_seq_no = 0x30;
             wp->routine_1++;
             // fall through
         case 2:
@@ -491,9 +491,9 @@ sint32 stcom12_examine_check(STCOM12_WORK *wp)
         Player_work.target_184 = NULL;
         pl->flags_0 &= ~2;
         Player_work.flags_bd |= 0x40;
-        stcom12_camera_pos.x = target->value_180.x;
-        stcom12_camera_pos.y = target->value_180.y - 0x20;
-        stcom12_camera_pos.z = target->value_180.z;
+        stcom12_camera_pos.x = target->joint_180.x;
+        stcom12_camera_pos.y = target->joint_180.y - 0x20;
+        stcom12_camera_pos.z = target->joint_180.z;
         Camera_move_set_pause(&stcom12_camera_pos, 0x100,
                               Calc_degree2(&pl->position, &target->position) + 0x800,
                               Camera_work.height_14);
@@ -544,11 +544,11 @@ uint8 stcom12_player_check(STCOM12_WORK *wp)
     pl = &Player_work;
     if (wp->ctl.dist_8 < 100)
     {
-        wp->value_C4 = wp->value_180;
-        pl->value_C4 = pl->position;
-        size.x       = 2;
-        size.y       = 9;
-        size.z       = 4;
+        wp->view_pos_C4 = wp->joint_180;
+        pl->view_pos    = pl->position;
+        size.x          = 2;
+        size.y          = 9;
+        size.z          = 4;
         if (View_check_center(wp, pl, &size, &out) & 0x10)
         {
             return 1;

@@ -9,7 +9,7 @@ typedef struct
 {
     uint16 flags_0;      // 308
     sint16 timer_2;      // 30A: set when hit
-    uint32 value_4;      // 30C
+    uint32 atari_code_4; // 30C
     STCOM_SVECTOR pos_8; // 310: the hit box's center
     sint16 ofs_10;       // 318: its offset from the position, turned with rotation.y
     sint16 ofs_12;       // 31A
@@ -48,7 +48,7 @@ typedef union
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 index_3;                          // 03: stcom09_type_tbl handler
     uint8 reserved04[2];                    // 04
@@ -58,8 +58,8 @@ typedef struct
     uint8 routine_1;                        // 09
     uint8 timer_A;                          // 0A
     uint8 reserved0B;                       // 0B
-    sint8 flag_C;                           // 0C: scene flag 0x400 + this
-    sint8 value_D;                          // 0D: message kind
+    sint8 sce_flag_C;                       // 0C: scene flag 0x400 + this
+    sint8 param_D;                          // 0D: message kind
     sint8 param_E;                          // 0E
     uint8 reserved0F;                       // 0F
     void *data_10;                          // 10
@@ -75,11 +75,11 @@ typedef struct
     uint8 reserved66[8];                    // 66
     sint16 life_6E;                         // 6E
     uint8 reserved70[4];                    // 70
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x2B];                 // 7C
-    sint8 flags_A7;                         // A7: sign bit set when the animation ends
+    sint8 step_ctl_A7;                      // A7: sign bit set when the animation ends
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -87,11 +87,11 @@ typedef struct
     sint16 life_max_B0;                     // B0
     sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4
+    STCOM_SVECTOR view_pos_C4;              // C4
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180
+    STCOM_SVECTOR joint_180;                // 180
     uint8 reserved188[0x180];               // 188
     STCOM09_HIT hit;                        // 308
     uint8 track_328[0x98];                  // 328
@@ -109,7 +109,7 @@ typedef void (*STCOM09_FUNC)(STCOM09_WORK *wp);
 extern STCOM09_FUNC stcom09_type_tbl[]; // handlers by index_3 (stcom09_move)
 extern STCOM09_FUNC stcom09_trap_tbl[]; // routine_0 handlers (stcom09_trap)
 extern uint8 stcom09_box[];             // data_10
-extern uint8 stcom09_box2[];            // data_78
+extern uint8 stcom09_box2[];            // box_78
 
 // ROCK_NEO.EXE.
 extern STCOM09_KIND **Em_param_tbl;

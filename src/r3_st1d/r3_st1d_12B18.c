@@ -25,7 +25,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             {
                 wp->routine_1 = 1;
             }
-            else if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
+            else if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.area_no]) != 0)
             {
                 wp->routine_0 = 1;
             }
@@ -35,7 +35,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            if (STAGE_PL.position.z < st1d_eve1a_z_tbl[Game_work.value_51])
+            if (STAGE_PL.position.z < st1d_eve1a_z_tbl[Game_work.area_no])
             {
                 MojiTaskExec2(4, 1);
                 Sce_flag_on(0x64);
@@ -49,7 +49,7 @@ void st1d_eve1a_init_0(STAGE_OBJ *wp)
             }
             break;
         case 3:
-            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.area_no]) != 0)
             {
                 wp->routine_1++;
             }
@@ -77,7 +77,7 @@ void st1d_eve1a_init_1(STAGE_OBJ *wp)
     switch (wp->routine_1)
     {
         case 0:
-            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) == 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.area_no]) == 0)
             {
                 wp->routine_1++;
             }
@@ -87,7 +87,7 @@ void st1d_eve1a_init_1(STAGE_OBJ *wp)
             }
             break;
         case 1:
-            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.value_51]) != 0)
+            if (Sce_flag_test(st1d_eve1a_flag_tbl[Game_work.area_no]) != 0)
             {
                 wp->routine_1++;
             }
@@ -127,7 +127,7 @@ void st1d_eve1a_init_2(ST1D_VIEW *wp)
 {
     if (wp->routine_1 == 0)
     {
-        if (Sce_flag_test(st1d_eve1a_fade_flag_tbl[Game_work.value_51]))
+        if (Sce_flag_test(st1d_eve1a_fade_flag_tbl[Game_work.area_no]))
         {
             Sound_fade_start(0x10);
             wp->routine_1++;

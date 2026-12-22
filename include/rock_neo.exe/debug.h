@@ -19,7 +19,7 @@ typedef struct
 {
     sint8 state_0;
     uint8 reserved1[3];
-    sint8 value_4;
+    sint8 select_4;
     uint8 reserved5;
     sint16 index_6;
 } DEBUG_ENTRY;
@@ -36,7 +36,7 @@ typedef struct
     sint8 sel_9;
     uint8 reserved_a[2];
     sint8 sel_c;
-    sint8 value_d;
+    sint8 cursor_d;
     uint8 reserved_e[2];
     DEBUG_ENTRY entry[5];
 } DEBUG_WORK;
@@ -49,10 +49,10 @@ typedef struct
     sint8 flag_1;
     sint8 kind_2;
     uint8 reserved3;
-    sint8 value_4;
-    sint8 value_5;
+    sint8 draw_mode_4;
+    sint8 layer_5;
     uint8 reserved6[2];
-    uint32 value_8;
+    uint32 sprite_8;
 } LOGO_WORK;
 
 typedef void (*LOGO_FUNC)(LOGO_WORK *wp);
@@ -80,7 +80,8 @@ typedef struct
     uint32 wh_c;
 } LOGO_SPRITE;
 
-// Message event request (Message_event_set): one word at +0 (flag byte, mode byte, step half), then B4/B8.
+// Message event request (Message_event_set): one word at +0 (flag byte, mode byte, step half),
+// then the message (Message_event_task, _mes) and the point the camera looks at (_pos).
 typedef union
 {
     uint32 word;
@@ -100,26 +101,26 @@ typedef struct
 } MESSAGE_EVENT;
 
 extern MESSAGE_EVENT_HEAD Message_event;
-extern uint8 D_800987B1;
-extern sint16 D_800987B2;
-extern uint32 D_800987B4;
-extern uint32 D_800987B8;
+extern uint8 Message_event_mode;
+extern sint16 Message_event_step;
+extern uint32 Message_event_task;
+extern uint32 Message_event_pos;
 extern DEBUG_WORK Debug_work;
 extern DEBUG_FUNC Debug_mode_tbl[];
 extern DEBUG_FUNC Debug_item_tbl[];
 extern LOGO_FUNC Game_logo_draw_tbl[];
-extern uint16 D_8008ECDC[][4];
-extern uint16 D_8008ECDE[][4];
-extern uint32 D_8008ECE0[][2];
+extern uint16 Game_logo_tbl[][4];
+extern uint16 Game_logo_mode_tbl[][4];
+extern uint32 Game_logo_sprite_tbl[][2];
 extern LOGO_WORK Game_logo_work[4];
 extern uint8 *Moji_mes_tbl[]; // the resident messages (also in moji.h)
-extern uint8 D_800987D4;
-extern char D_800979AC[];
-extern char D_800979BC[];
-extern char D_80010040[];
+extern uint8 Print_page; // only this page of Print text is shown, 0 = all
+extern char Exception_fmt_row_words[];
+extern char Exception_fmt_row_halves[];
+extern char Exception_fmt_row_bytes[];
 
-extern uint8 D_800987B5;
-extern uint32 D_8008DD54[];
+extern uint8 Message_event_mes;
+extern uint32 Message_event_flag_tbl[];
 void MojiTaskExec2(uint8 a, uint8 b);
 void MojiTaskKill(void);
 void Message_event_update(void);
@@ -131,7 +132,7 @@ typedef struct
 } DEBUG_MENU_LINE;
 extern DEBUG_MENU_LINE Debug_weapon_left_tbl[];
 extern DEBUG_MENU_LINE Debug_weapon_right_tbl[];
-extern uint32 D_80098700; // held-direction repeat counter for the stage menu
+extern uint32 debug_repeat_timer; // held-direction repeat counter for the stage menu
 sint32 Debug_item_weapon_left(DEBUG_WORK *wp);
 extern DEBUG_MENU_LINE Debug_helmet_tbl[];
 sint32 Debug_item_helmet(DEBUG_WORK *wp);

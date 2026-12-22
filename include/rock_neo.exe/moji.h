@@ -11,10 +11,10 @@
 typedef struct MOJI_WORK
 {
     uint32 flags_0;
-    sint16 val_4;
+    sint16 timer_4;
     sint16 index_6;
-    uint16 val_8;
-    sint16 val_A;
+    uint16 win_x_8;
+    sint16 win_y_A;
     sint16 val_C;
     sint16 val_E;
     uint16 pos_10;
@@ -22,76 +22,86 @@ typedef struct MOJI_WORK
     uint8 *pos_14;
     uint32 jump_tbl_18[1];
     uint8 unk_1C[0x1C];
-    uint16 val_38;
-    sint8 val_3A;
+    uint16 scroll_38;
+    sint8 scroll_speed_3A;
     uint8 count_3B;
-    uint8 val_3C;
-    uint8 val_3D;
-    uint8 val_3E;
-    uint8 val_3F;
-    uint32 val_40;
+    uint8 color_start_3C;
+    uint8 ot_3D;
+    uint8 color_3E;
+    uint8 speed_3F;
+    uint32 money_40;
     uint8 *base_44;
     uint8 *pos_48;
     uint32 jump_tbl_4C[1];
     uint8 unk_50[0x1C];
     uint8 *pos_6C;
-    uint8 val_70;
-    uint8 val_71;
+    uint8 color_line_70;
+    uint8 choice_71;
     union
     {
         sint8 skip;
         uint8 count;
-    } v_72;
-    uint8 val_73;
+    } num_72;
+    uint8 draw_no_73;
     uint8 *pos_74;
-    uint8 val_78;
-    uint8 val_79;
-    uint8 unk_7A[2];
-    uint8 val_7C;
-    uint8 val_7D;
-    uint8 val_7E;
-    uint8 val_7F;
-    uint32 val_80;
+    uint8 bright_78;
+    uint8 choice_prev_79;
+    uint8 choice_saved_7A[2]; // choice_71 kept by two boxes (bits 0x20 and 0x10 of their size byte)
+    uint8 win_type_7C;
+    uint8 win_step_7D;
+    uint8 win_w_7E;
+    uint8 win_h_7F;
+    uint32 flag_saved_80;
     uint8 unk_84;
-    uint8 val_85;
+    uint8 open_speed_85;
     uint8 unk_86[2];
-    sint16 val_88, val_8A, val_8C, val_8E;
-    sint16 val_90, val_92, val_94, val_96;
+    sint16 x0_88;
+    sint16 y0_8A;
+    sint16 x1_8C;
+    sint16 y1_8E;
+    sint16 x2_90;
+    sint16 y2_92;
+    sint16 x3_94;
+    sint16 y3_96;
     POLY_F4 *prim_98;
     POLY_F4 *prim_9C;
     POLY_G4 *prim_A0[4];
-    uint8 val_B0, val_B1, val_B2;
+    uint8 r_B0;
+    uint8 g_B1;
+    uint8 b_B2;
     uint8 unk_B3;
-    uint16 val_B4;
-    uint16 val_B6;
-    uint16 val_B8;
-    uint16 val_BA;
-    uint16 val_BC;
+    uint16 margin_x_B4;
+    uint16 margin_y_B6;
+    uint16 pad_held_B8;
+    uint16 pad_pressed_BA;
+    uint16 repeat_BC;
     uint16 depth_BE;
     uint16 depth_C0;
-    uint16 val_C2;
+    uint16 mes_no_C2;
 } MOJI_WORK;
 
 // Local view of Game_work: only the fields the moji commands read.
 typedef struct
 {
     uint8 reserved00[0x1C];
-    uint32 value1C;
+    uint32 money;
     uint8 reserved20[8];
-    uint32 value28, value2C, value30, value34, value38, value3C;
+    uint32 repair_paid_28; // zenny paid per city repair (as in STAGE_GAME_VIEW)
+    uint32 repair_paid_2C, repair_paid_30, repair_paid_34, repair_paid_38, repair_paid_3C;
     uint8 reserved40[0x20];
-    sint16 value60;
+    sint16 light;
     uint8 reserved62[4];
-    uint8 value66, value67;
+    uint8 repair_num_66;
+    uint8 repair_num_67;
     uint8 reserved68[0x14];
-    uint8 value7C;
-    uint8 value7D;
+    uint8 life_refill;
+    uint8 life_refill_max;
     uint8 reserved7E[6];
     struct
     {
-        uint32 value0;
-        uint16 value4[6];
-    } value84[1];
+        uint32 score;   // points or a time
+        uint16 name[6]; // the holder's letters
+    } ranking[1];       // 15 records (MEM_RECORD)
 } MOJI_WORK_G;
 
 #define MOJI_GAME ((MOJI_WORK_G *)Game_work)
@@ -109,19 +119,19 @@ typedef MOJI_WORK MOJI_WORK2;
 #define MOJI_FLAG_20000000 0x20000000
 
 extern uint32 Moji_num2;
-extern uint16 D_80098912;
-extern MOJI_FUNC D_8008AB08[];
-extern uint8 *D_8008D0D4[];
+extern uint16 Card_work_save;
+extern MOJI_FUNC Moji_text_window_tbl[];
+extern uint8 *Moji_var_tbl[];
 extern uint8 *Moji_item_name_tbl[]; // [54] on: parts and key items, by Moji_item
 extern uint8 *Moji_repair_name_tbl[]; // [228] on: the buildings to repair
 extern uint8 Moji_list[];
-extern sint32 D_8008AF00[];
-extern uint8 D_800BE3DB[];
+extern sint32 Moji_repair_cost_tbl[];
+extern uint8 Sce_flag_318[];
 extern uint8 *Moji_area_name_tbl[]; // [209] on: the town's areas
 // The resident messages, used when a task has no message file. The other Moji_*_name_tbl and
 // Moji_mes_* labels are entries of this same table.
 extern uint8 *Moji_mes_tbl[];
-extern uint8 D_8008D028[];
+extern uint8 Moji_digit_tbl[];
 extern MOJI_FUNC Moji_window_type_tbl[];
 extern MOJI_WORK Moji_work[];
 extern uint8 *D_8008BAA4[];
@@ -156,15 +166,15 @@ void Camera_return_resume(void);
 #else
 sint32 Camera_return_resume(void);
 #endif
-extern uint8 D_80097F6C[][6];
-extern uint8 D_80097F79[];
-extern uint8 D_80097F7A[];
-extern uint8 D_80097F7B[];
+extern uint8 Moji_window_rgb_tbl[][6];
+extern uint8 Moji_window_shade_1[];
+extern uint8 Moji_window_shade_2[];
+extern uint8 Moji_window_shade_3[];
 sint32 Calc_degree2(MOJI_POS *pos, PL_SHORT_VECTOR *target);
 void Camera_move_set_pause(sint32 *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 void Camera_move_set(sint32 *vec, sint32 arg1, sint32 arg2, sint32 arg3);
 sint32 Camera_moving(void);
-extern MOJI_POS *D_800987B8;
+extern MOJI_POS *Message_event_pos;
 extern uint8 Message_event[];
 extern uint8 Scene_work;
 void Cd_subcmd(sint32 arg0, sint32 arg1, sint32 arg2);
@@ -188,51 +198,51 @@ extern uint8 Moji_list_top;
 extern uint8 *Moji_list_name_tbl[]; // [118] on: what a Moji_list holds, from 1
 extern uint32 Moji_flag;
 extern uint32 Moji_flag3;
-extern uint8 D_80098851;
-extern uint32 D_80098824;
-extern uint8 D_800988F4;
-extern uint16 D_80097F64[];
-extern uint8 D_80097F68[];
-extern uint16 D_8008FE40[];
-extern uint16 D_8008FE44;
-extern uint16 D_8008FE62;
+extern uint8 Moji_swap_item;
+extern uint32 Draw_stop; // 1: the map, the works and the debug text are not drawn
+extern uint8 Moji_list_top_save;
+extern uint16 Moji_shop_flag_tbl[];
+extern uint8 Moji_shop_count_tbl[];
+extern uint16 Shop_stock_price_tbl[];
+extern uint16 Shop_life_price_max;
+extern uint16 Shop_stock_price_max;
 extern uint8 Sce_flag[];
-extern uint8 D_80098B2D;
-extern uint8 D_800987D4;
-extern char D_80097F60[];
+extern uint8 Moji_cursor_1;
+extern uint8 Print_page; // only this page of Print text is shown, 0 = all
+extern char Moji_next_mark[];
 void Print(uint32 flags, const char *fmt, ...);
 void Sub_screen_rb_parts_set(void);
 void time_to_text(uint32 frames, uint8 *out);
 void num2_to_text(uint32 value, uint8 *out);
-extern uint16 D_8008FD7C[];
-extern uint8 D_80097FF4[];
+extern uint16 Shop_item_price_tbl[];
+extern uint8 Clear_time_label[];
 extern uint16 Weapon_price_tbl[][5][4];
-extern uint8 D_80097FEC[];
-extern uint8 D_80097FE4[];
-extern uint8 D_80097FDC[];
+extern uint8 Moji_level_none[];
+extern uint8 Moji_level_max[];
+extern uint8 Moji_level_label[];
 extern uint8 *D_8008CBA0[];
-extern uint16 D_8008AF40[];
+extern uint16 Moji_param_mes_tbl[];
 extern uint8 *D_8008CAD0[];
 extern uint8 *D_8008CAD4[];
 extern sint32 Moji_list_count;
-extern uint8 D_800BE420[];
+extern uint8 Sce_flag_540[];
 uint32 get_le32(uint8 *p);
 uint32 Sce_cd_reading(void);
-extern sint32 D_800986F0;
-extern uint8 D_80098930;
-extern uint8 D_80098B6C;
-extern uint32 D_8008AF24[];
-extern uint8 D_8008AF3C[];
-extern uint16 D_8008FD3C[];
-extern uint8 D_80098850;
+extern sint32 num_started;
+extern uint8 Moji_shop_item;
+extern uint8 Moji_shop_can_buy;
+extern uint32 Moji_num_place_tbl[];
+extern uint8 Moji_num_pad_tbl[];
+extern uint16 Shop_parts_price_tbl[];
+extern uint8 Moji_shop_kind;
 extern uint8 D_800987F8;
-extern sint32 D_80098B2C;
-extern uint32 D_80098960;
+extern sint32 Moji_cursor;
+extern uint32 Moji_timer;
 
-extern uint8 D_80097FE2; // byte 6 of the D_80097FDC script, written as its own symbol
+extern uint8 Moji_level_digit; // byte 6 of the Moji_level_label script, written as its own symbol
 
 extern DISP_ENV *Disp_env_ptr;
-extern uint8 D_8008AF18[];
+extern uint8 Moji_window_color_tbl[];
 void moji_window_fill_set(MOJI_WORK *wp, sint32 index);
 sint32 Moji_cmd_select(MOJI_WORK *wp);
 void Moji_text_list_choice(MOJI_WORK *wp);
@@ -242,22 +252,22 @@ void Sub_screen_sort_attack(void);
 void Sub_screen_sort_energy(void);
 void Sub_screen_sort_range(void);
 void Sub_screen_sort_rapid(void);
-extern uint8 D_80098A64;
-extern uint8 D_80098A65;
-extern uint8 D_8008D0AC[];
-extern uint8 D_800986E0;
-extern uint8 D_800986E4;
+extern uint8 Moji_list_task;
+extern uint8 Moji_list_mes;
+extern uint8 Moji_name_char_tbl[];
+extern uint8 name_blink;
+extern uint8 name_blink_step;
 extern uint8 Moji_weapon;
-extern uint8 D_800986E8;
-extern uint8 D_800986EC;
+extern uint8 amount_blink;
+extern uint8 amount_blink_step;
 extern uint32 Moji_amount_input;
 typedef sint32 (*MOJI_CMD_FUNC)(MOJI_WORK *);
 extern MOJI_CMD_FUNC D_8008A91C[];
 // Text opcode table (0x8008ACD4) minus 0x84 entries: indexed by the opcode byte (>= 0x84)
 extern MOJI_FUNC D_8008AAC4[];
 extern MOJI_FUNC Moji_window_draw_tbl[];
-extern RECT D_80097F50[];
-extern uint16 D_80097F30[];
-extern uint8 D_8008AE7C[];
+extern RECT Moji_screen_rect[];
+extern uint16 Moji_clut_tbl[];
+extern uint8 Moji_font_width_tbl[];
 
 #endif

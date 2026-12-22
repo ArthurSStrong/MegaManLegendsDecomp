@@ -11,9 +11,9 @@ void st17_homing_shot_init(ST17_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
-    wp->sprite.value_E      = 0x60;
-    wp->sprite.value_F      = 0x20;
-    wp->sprite.value_10     = 8;
+    wp->sprite.u_E          = 0x60;
+    wp->sprite.v_F          = 0x20;
+    wp->sprite.size_10      = 8;
     wp->sprite.mode_0       = 0x3D48002E;
     wp->sprite.color_4.word = 0x2E40E040;
     wp->routine_1           = 0;
@@ -98,13 +98,13 @@ void st17_homing_shot_fly(ST17_10C_B *wp)
     {
         target = st17_homing_shot_aim((ST17_10C *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
-        wp->sprite.dir_1C    = dir;
-        wp->value_44.half[0] = (dir.x * 25) >> 2;
-        wp->value_44.half[1] = (dir.y * 25) >> 2;
-        wp->value_48.half[0] = (dir.z * 25) >> 2;
-        wp->position_fixed.v.x += wp->value_44.half[0] << 8;
-        wp->position_fixed.v.y += wp->value_44.half[1] << 8;
-        wp->position_fixed.v.z += wp->value_48.half[0] << 8;
+        wp->sprite.dir_1C     = dir;
+        wp->vel_xy_44.half[0] = (dir.x * 25) >> 2;
+        wp->vel_xy_44.half[1] = (dir.y * 25) >> 2;
+        wp->vel_z_48.half[0]  = (dir.z * 25) >> 2;
+        wp->position_fixed.v.x += wp->vel_xy_44.half[0] << 8;
+        wp->position_fixed.v.y += wp->vel_xy_44.half[1] << 8;
+        wp->position_fixed.v.z += wp->vel_z_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
         st17_homing_shot_trail_draw((ST17_TRAIL *)wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
@@ -247,7 +247,7 @@ void st17_homing_shot_charge_draw(ST17_10C *wp)
         if (t == st17_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
-            wp->sprite.value_10 += 8;
+            wp->sprite.size_10 += 8;
         }
     }
 }
@@ -331,8 +331,8 @@ void st17_boss_shot_init(ST17_10C *wp, ST17_PART_D0 *part)
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed.v;
     part->flags_0           = 0;
-    part->value_1           = 0;
-    part->value_4           = 0;
+    part->frame_1           = 0;
+    part->timer_4           = 0;
     part->value_6           = 0;
     r                       = rand();
     r16                     = r; // case 2 reads a 16-bit copy (keeps its own register)
@@ -342,64 +342,64 @@ void st17_boss_shot_init(ST17_10C *wp, ST17_PART_D0 *part)
         case 1:
             if (wp->byte_C == 0)
             {
-                part->value_A        = wp->position.x - ((r & 0xF) + 0x1900);
-                wp->value_44.half[0] = -0x50 - (sint32)((r >> 2) & 3);
+                part->end_x_A         = wp->position.x - ((r & 0xF) + 0x1900);
+                wp->vel_xy_44.half[0] = -0x50 - (sint32)((r >> 2) & 3);
             }
             else
             {
-                part->value_A        = wp->position.x + ((r & 0xF) + 0x1900);
-                wp->value_44.half[0] = ((r >> 2) & 3) + 0x50;
+                part->end_x_A         = wp->position.x + ((r & 0xF) + 0x1900);
+                wp->vel_xy_44.half[0] = ((r >> 2) & 3) + 0x50;
             }
-            wp->value_44.words.integer  = 0;
-            wp->value_48.words.fraction = 0;
+            wp->vel_xy_44.words.integer = 0;
+            wp->vel_z_48.words.fraction = 0;
             wp->sprite.mode_0           = 0x3D08000E;
             wp->sprite.color_4.word     = 0x2C808080;
-            wp->sprite.value_E          = st17_boss_shot_u_tbl[0];
-            wp->sprite.value_F          = st17_boss_shot_v_tbl[0];
+            wp->sprite.u_E              = st17_boss_shot_u_tbl[0];
+            wp->sprite.v_F              = st17_boss_shot_v_tbl[0];
             break;
         case 2:
             switch (wp->byte_C)
             {
                 case 0:
                 case 7:
-                    wp->value_4C.half[0] = -0x20 - (r16 & 0xF);
+                    wp->acc_xy_4C.half[0] = -0x20 - (r16 & 0xF);
                     break;
                 case 1:
                 case 6:
-                    wp->value_4C.half[0] = -0x10 - (r16 & 7);
+                    wp->acc_xy_4C.half[0] = -0x10 - (r16 & 7);
                     break;
                 case 2:
                 case 5:
-                    wp->value_4C.half[0] = (r16 & 7) + 0x10;
+                    wp->acc_xy_4C.half[0] = (r16 & 7) + 0x10;
                     break;
                 case 3:
                 case 4:
-                    wp->value_4C.half[0] = (r16 & 0xF) + 0x20;
+                    wp->acc_xy_4C.half[0] = (r16 & 0xF) + 0x20;
                     break;
             }
             if (!(wp->byte_C & 1))
             {
-                wp->value_4C.words.integer = -0x20 - (sint32)((r16 >> 3) & 0xF);
-                wp->value_50               = -0x10;
+                wp->acc_xy_4C.words.integer = -0x20 - (sint32)((r16 >> 3) & 0xF);
+                wp->acc_z_50                = -0x10;
             }
             else
             {
-                wp->value_4C.words.integer = ((r16 >> 3) & 0xF) + 0x20;
-                wp->value_50               = -0x10;
+                wp->acc_xy_4C.words.integer = ((r16 >> 3) & 0xF) + 0x20;
+                wp->acc_z_50                = -0x10;
             }
             part->value_E           = (r16 >> 6) & 0xF;
             wp->sprite.mode_0       = 0x3C48000E;
             wp->sprite.color_4.word = 0x2C808080;
-            wp->sprite.value_E      = st17_boss_shot_chase_u_tbl[0];
-            wp->sprite.value_F      = st17_boss_shot_chase_v_tbl[0];
+            wp->sprite.u_E          = st17_boss_shot_chase_u_tbl[0];
+            wp->sprite.v_F          = st17_boss_shot_chase_v_tbl[0];
             break;
     }
     part->value_C       = wp->byte_F + wp->byte_D * 2;
-    wp->sprite.value_10 = 0x40;
+    wp->sprite.size_10  = 0x40;
     wp->value_C8        = 0;
-    wp->value_C4        = 0;
+    wp->hit_C4          = 0;
     wp->value_C0        = 0;
-    wp->value_BC        = 0;
+    wp->hit_BC          = 0;
     wp->routine_0       = 1;
     wp->routine_1       = 0;
     wp->routine_2       = 0;
@@ -463,13 +463,13 @@ void st17_boss_shot_straight(ST17_10C *wp, ST17_PART_D0 *part)
 {
     uint8 frame;
 
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
-    frame              = (part->value_1 >> 1) % 6;
-    wp->sprite.value_E = st17_boss_shot_u_tbl[frame * 2];
-    wp->sprite.value_F = st17_boss_shot_v_tbl[frame * 2];
-    part->value_1++;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
+    frame          = (part->frame_1 >> 1) % 6;
+    wp->sprite.u_E = st17_boss_shot_u_tbl[frame * 2];
+    wp->sprite.v_F = st17_boss_shot_v_tbl[frame * 2];
+    part->frame_1++;
 }
 
 // Variant 1: flies straight, then past a random point curves back and drops.
@@ -480,39 +480,39 @@ void st17_boss_shot_drop(ST17_10C *wp, ST17_PART_D0 *part)
     switch (wp->routine_1)
     {
         case 0:
-            part->value_8 = (rand() & 7) * 0x84 + 0x3A0;
+            part->limit_x_8 = (rand() & 7) * 0x84 + 0x3A0;
             if (wp->byte_C == 1)
             {
-                part->value_8 = -part->value_8;
+                part->limit_x_8 = -part->limit_x_8;
             }
             wp->routine_1++;
             break;
         case 1:
             if (wp->byte_C == 0)
             {
-                if (wp->position.x < part->value_8)
+                if (wp->position.x < part->limit_x_8)
                 {
                     wp->routine_1++;
                 }
             }
-            else if (wp->position.x > part->value_8)
+            else if (wp->position.x > part->limit_x_8)
             {
                 wp->routine_1++;
             }
             break;
         case 2:
-            if (part->value_4 < 0x10)
+            if (part->timer_4 < 0x10)
             {
                 if (wp->byte_C == 0)
                 {
-                    wp->value_44.half[0]++;
+                    wp->vel_xy_44.half[0]++;
                 }
                 else
                 {
-                    wp->value_44.half[0]--;
+                    wp->vel_xy_44.half[0]--;
                 }
-                wp->value_44.half[1]++;
-                part->value_4++;
+                wp->vel_xy_44.half[1]++;
+                part->timer_4++;
             }
             else
             {
@@ -520,13 +520,13 @@ void st17_boss_shot_drop(ST17_10C *wp, ST17_PART_D0 *part)
             }
             break;
     }
-    wp->position.x += wp->value_44.half[0];
-    wp->position.y += wp->value_44.half[1];
-    wp->position.z += wp->value_48.half[0];
-    frame              = (part->value_1 >> 1) % 6;
-    wp->sprite.value_E = st17_boss_shot_u_tbl[frame * 2];
-    wp->sprite.value_F = st17_boss_shot_v_tbl[frame * 2];
-    part->value_1++;
+    wp->position.x += wp->vel_xy_44.half[0];
+    wp->position.y += wp->vel_xy_44.half[1];
+    wp->position.z += wp->vel_z_48.half[0];
+    frame          = (part->frame_1 >> 1) % 6;
+    wp->sprite.u_E = st17_boss_shot_u_tbl[frame * 2];
+    wp->sprite.v_F = st17_boss_shot_v_tbl[frame * 2];
+    part->frame_1++;
 }
 
 // Variant 2: slows from its push, bobs, then chases its target (the player) until it reaches
@@ -542,54 +542,54 @@ void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
     switch (wp->routine_1)
     {
         case 0:
-            if (part->value_4 < 0x10)
+            if (part->timer_4 < 0x10)
             {
-                wp->value_44.half[0] = (wp->value_4C.half[0] / 16) * (0x10 - part->value_4);
-                wp->value_44.half[1] = (wp->value_4C.half[1] / 16) * (0x10 - part->value_4);
-                wp->value_48.half[0] = (wp->value_50 / 16) * (0x10 - part->value_4);
-                part->value_4++;
+                wp->vel_xy_44.half[0] = (wp->acc_xy_4C.half[0] / 16) * (0x10 - part->timer_4);
+                wp->vel_xy_44.half[1] = (wp->acc_xy_4C.half[1] / 16) * (0x10 - part->timer_4);
+                wp->vel_z_48.half[0]  = (wp->acc_z_50 / 16) * (0x10 - part->timer_4);
+                part->timer_4++;
             }
             else
             {
-                part->value_4        = 0;
-                wp->value_44.half[0] = 0;
-                wp->value_44.half[1] = 0;
-                wp->value_48.half[0] = 0;
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                part->timer_4         = 0;
+                wp->vel_xy_44.half[0] = 0;
+                wp->vel_xy_44.half[1] = 0;
+                wp->vel_z_48.half[0]  = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
                 wp->routine_1++;
             }
             break;
         case 1:
-            if (part->value_4 < 0x40)
+            if (part->timer_4 < 0x40)
             {
-                switch (part->value_4 >> 2)
+                switch (part->timer_4 >> 2)
                 {
                     case 6:
-                        wp->value_4C.half[1] = -1;
+                        wp->acc_xy_4C.half[1] = -1;
                         break;
                     case 2:
                     case 10:
-                        wp->value_4C.half[1] = 0;
+                        wp->acc_xy_4C.half[1] = 0;
                         break;
                     case 0:
                     case 14:
-                        wp->value_4C.half[1] = 1;
+                        wp->acc_xy_4C.half[1] = 1;
                         break;
                 }
-                part->value_4++;
-                wp->value_44.half[1] += wp->value_4C.half[1];
+                part->timer_4++;
+                wp->vel_xy_44.half[1] += wp->acc_xy_4C.half[1];
             }
             else
             {
-                part->value_4        = 0;
-                wp->value_44.half[0] = 0;
-                wp->value_44.half[1] = 0;
-                wp->value_48.half[0] = 0;
-                wp->value_4C.half[0] = 0;
-                wp->value_4C.half[1] = 0;
-                wp->value_50         = 0;
+                part->timer_4         = 0;
+                wp->vel_xy_44.half[0] = 0;
+                wp->vel_xy_44.half[1] = 0;
+                wp->vel_z_48.half[0]  = 0;
+                wp->acc_xy_4C.half[0] = 0;
+                wp->acc_xy_4C.half[1] = 0;
+                wp->acc_z_50          = 0;
                 wp->routine_1++;
             }
             break;
@@ -597,34 +597,34 @@ void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
             d = part->dx_10 >> 6;
             if (part->dx_10 > 0)
             {
-                wp->value_44.half[0] = d + 4;
+                wp->vel_xy_44.half[0] = d + 4;
             }
             else
             {
-                wp->value_44.half[0] = d - 4;
+                wp->vel_xy_44.half[0] = d - 4;
             }
             d = part->dy_12 >> 6;
             if (part->dy_12 > 0)
             {
-                wp->value_44.half[1] = d + 4;
+                wp->vel_xy_44.half[1] = d + 4;
             }
             else
             {
-                wp->value_44.half[1] = d - 4;
+                wp->vel_xy_44.half[1] = d - 4;
             }
             d = part->dz_14 >> 6;
             if (part->dz_14 > 0)
             {
-                wp->value_48.half[0] = d + 4;
+                wp->vel_z_48.half[0] = d + 4;
             }
             else
             {
-                wp->value_48.half[0] = d - 4;
+                wp->vel_z_48.half[0] = d - 4;
             }
             if (STCOM_ABS(part->dx_10) < 0x400 || STCOM_ABS(part->dy_12) < 0x400 ||
                 STCOM_ABS(part->dz_14) < 0x400)
             {
-                part->value_4 = 0;
+                part->timer_4 = 0;
                 wp->routine_1++;
             }
             break;
@@ -634,29 +634,29 @@ void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
                 d = part->dx_10 >> 4;
                 if (part->dx_10 > 0)
                 {
-                    wp->value_44.half[0] = d + 0xC;
+                    wp->vel_xy_44.half[0] = d + 0xC;
                 }
                 else
                 {
-                    wp->value_44.half[0] = d - 0xC;
+                    wp->vel_xy_44.half[0] = d - 0xC;
                 }
                 d = part->dy_12 >> 4;
                 if (part->dy_12 > 0)
                 {
-                    wp->value_44.half[1] = d + 0xC;
+                    wp->vel_xy_44.half[1] = d + 0xC;
                 }
                 else
                 {
-                    wp->value_44.half[1] = d - 0xC;
+                    wp->vel_xy_44.half[1] = d - 0xC;
                 }
                 d = part->dz_14 >> 4;
                 if (part->dz_14 > 0)
                 {
-                    wp->value_48.half[0] = d + 0xC;
+                    wp->vel_z_48.half[0] = d + 0xC;
                 }
                 else
                 {
-                    wp->value_48.half[0] = d - 0xC;
+                    wp->vel_z_48.half[0] = d - 0xC;
                 }
             }
             else
@@ -664,62 +664,62 @@ void st17_boss_shot_chase(ST17_10C *wp, ST17_PART_D0 *part)
                 d = part->dx_10 >> 5;
                 if (part->dx_10 > 0)
                 {
-                    wp->value_44.half[0] = d + 8;
+                    wp->vel_xy_44.half[0] = d + 8;
                 }
                 else
                 {
-                    wp->value_44.half[0] = d - 8;
+                    wp->vel_xy_44.half[0] = d - 8;
                 }
                 d = part->dy_12 >> 5;
                 if (part->dy_12 > 0)
                 {
-                    wp->value_44.half[1] = d + 8;
+                    wp->vel_xy_44.half[1] = d + 8;
                 }
                 else
                 {
-                    wp->value_44.half[1] = d - 8;
+                    wp->vel_xy_44.half[1] = d - 8;
                 }
                 d = part->dz_14 >> 5;
                 if (part->dz_14 > 0)
                 {
-                    wp->value_48.half[0] = d + 8;
+                    wp->vel_z_48.half[0] = d + 8;
                 }
                 else
                 {
-                    wp->value_48.half[0] = d - 8;
+                    wp->vel_z_48.half[0] = d - 8;
                 }
             }
-            if (part->value_4 < 0x100)
+            if (part->timer_4 < 0x100)
             {
-                part->value_4++;
+                part->timer_4++;
             }
             else
             {
-                part->value_4 = 0;
+                part->timer_4 = 0;
                 part->flags_0 |= 1;
             }
             if (STCOM_ABS(part->dx_10) < 0x28 && STCOM_ABS(part->dy_12) < 0x28 &&
                 STCOM_ABS(part->dz_14) < 0x28)
             {
-                part->value_4 = 0;
+                part->timer_4 = 0;
                 part->flags_0 |= 1;
             }
             break;
     }
-    wp->position.x += wp->value_44.half[0] + ((part->random_2 >> 2) & 3);
-    wp->position.y += wp->value_44.half[1] + ((part->random_2 >> 4) & 3);
-    wp->position.z += wp->value_48.half[0];
+    wp->position.x += wp->vel_xy_44.half[0] + ((part->random_2 >> 2) & 3);
+    wp->position.y += wp->vel_xy_44.half[1] + ((part->random_2 >> 4) & 3);
+    wp->position.z += wp->vel_z_48.half[0];
     if (wp->routine_1 == 0)
     {
-        wp->sprite.value_E = st17_boss_shot_chase_u_tbl[0];
-        wp->sprite.value_F = st17_boss_shot_chase_v_tbl[0];
+        wp->sprite.u_E = st17_boss_shot_chase_u_tbl[0];
+        wp->sprite.v_F = st17_boss_shot_chase_v_tbl[0];
     }
     else
     {
-        index              = part->value_1 & 0x1E;
-        wp->sprite.value_E = st17_boss_shot_chase_u_tbl[index];
-        wp->sprite.value_F = st17_boss_shot_chase_v_tbl[index];
-        part->value_1++;
+        index          = part->frame_1 & 0x1E;
+        wp->sprite.u_E = st17_boss_shot_chase_u_tbl[index];
+        wp->sprite.v_F = st17_boss_shot_chase_v_tbl[index];
+        part->frame_1++;
     }
 }
 
@@ -729,7 +729,7 @@ void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part)
     sint32 flag;
     sint32 variant;
 
-    if (wp->value_BC & 0x0A000000)
+    if (wp->hit_BC & 0x0A000000)
     {
         part->flags_0 |= 1;
     }
@@ -741,17 +741,17 @@ void st17_boss_shot_atari_set(ST17_10C *wp, ST17_PART_D0 *part)
         {
             if (variant < 2)
             {
-                if ((wp->byte_C == 0 && wp->position.x < part->value_A) ||
-                    (wp->byte_C == 1 && wp->position.x > part->value_A))
+                if ((wp->byte_C == 0 && wp->position.x < part->end_x_A) ||
+                    (wp->byte_C == 1 && wp->position.x > part->end_x_A))
                 {
                     part->flags_0 |= 1;
                 }
             }
         }
-        Set_Atari(&wp->position, 0x40, 0, 0x8000, wp->reserved01, &wp->value_BC,
+        Set_Atari(&wp->position, 0x40, 0, 0x8000, wp->reserved01, &wp->hit_BC,
                   part->value_C | 0x04000000, 0, flag);
     }
-    wp->value_BC = 0;
+    wp->hit_BC = 0;
     if (Scr_line_check(wp) != 0)
     {
         part->flags_0 |= 1;
@@ -912,17 +912,18 @@ void st17_shl02_atari_set(ST17_SHL *wp)
     }
     if (wp->type_3 & 0x40)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->value_1, &wp->col_c4, 0x8000005, 0,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0xA000, wp->work_id_1, &wp->col_c4, 0x8000005,
+                   0,
                    0x80);
     }
     else if (wp->index_c)
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&p, 0x20, &wp->pos, 0x20, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x8000000, 0, 0x80);
     }
 }
@@ -944,23 +945,23 @@ void st17_shl02_hit_effect_set(ST17_SHL *wp, sint32 arg)
         fx->vz_34     = wp->vel.z;
         if (wp->type_3 == 0x40)
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x41)
         {
-            fx->value_40 = (wp->rot_y - 0x400) & 0xFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = (wp->rot_y - 0x400) & 0xFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else if (wp->type_3 == 0x42)
         {
-            fx->value_40 = 0xFFFF;
-            fx->flag_3   = arg + 0x10;
+            fx->rot_40    = 0xFFFF;
+            fx->variant_3 = arg + 0x10;
         }
         else
         {
-            fx->value_40 = (wp->rot_y + 0x400) & 0xFFF;
-            fx->flag_3   = arg;
+            fx->rot_40    = (wp->rot_y + 0x400) & 0xFFF;
+            fx->variant_3 = arg;
         }
     }
 }
@@ -1009,7 +1010,7 @@ void st17_boss_part_fx_1(ST17_MARK *wp)
     sint16 dz;
     sint32 t;
 
-    if (wp->value_E % 5 == 0)
+    if (wp->frame_E % 5 == 0)
     {
         ep = Open_EFFECT_WORK();
         if (ep != NULL)
@@ -1037,7 +1038,7 @@ void st17_boss_part_fx_1(ST17_MARK *wp)
             ep->pos_38.z += dz;
         }
     }
-    if (++wp->value_E == 41)
+    if (++wp->frame_E == 41)
     {
         Close_EFFECT_WORK(wp);
     }
@@ -1052,7 +1053,7 @@ void st17_boss_part_fx_2(ST17_MARK *wp)
     sint16 dy;
     sint16 dz;
 
-    if (wp->value_E % 5 == 0)
+    if (wp->frame_E % 5 == 0)
     {
         ep = Open_EFFECT_WORK();
         if (ep != NULL)
@@ -1093,7 +1094,7 @@ void st17_boss_part_fx_2(ST17_MARK *wp)
             pos->z += dz;
         }
     }
-    if (++wp->value_E == 41)
+    if (++wp->frame_E == 41)
     {
         Close_EFFECT_WORK(wp);
     }
@@ -1108,7 +1109,7 @@ void st17_boss_part_fx_3(ST17_MARK *wp)
     sint16 dy;
     sint16 dz;
 
-    if (wp->value_E % 5 == 0)
+    if (wp->frame_E % 5 == 0)
     {
         ep = Open_EFFECT_WORK();
         if (ep != NULL)
@@ -1149,7 +1150,7 @@ void st17_boss_part_fx_3(ST17_MARK *wp)
             pos->z += dz;
         }
     }
-    if (++wp->value_E == 41)
+    if (++wp->frame_E == 41)
     {
         Close_EFFECT_WORK(wp);
     }
@@ -1163,7 +1164,7 @@ void st17_boss_part_fx_4(ST17_MARK *wp)
     sint16 dy;
     sint32 t;
 
-    if (wp->value_E % 5 == 0)
+    if (wp->frame_E % 5 == 0)
     {
         ep = Open_EFFECT_WORK();
         if (ep != NULL)
@@ -1191,7 +1192,7 @@ void st17_boss_part_fx_4(ST17_MARK *wp)
             ep->pos_38.z += -0x280 + ((r >> 8) & 0xFF);
         }
     }
-    if (++wp->value_E == 51)
+    if (++wp->frame_E == 51)
     {
         Close_EFFECT_WORK(wp);
     }

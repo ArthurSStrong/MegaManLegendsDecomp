@@ -31,7 +31,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 reserved04[4];                    // 04
@@ -54,26 +54,26 @@ typedef struct
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 turn_64;                         // 64
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x28];                 // 7C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5;                       // A5
-    sint8 value_A6;                         // A6
-    sint8 value_A7;                         // A7
+    sint8 step_flag_A6;                     // A6
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4
+    STCOM_SVECTOR view_pos_C4;              // C4
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180: the talk camera's point
+    STCOM_SVECTOR joint_180;                // 180: the talk camera's point
     STCOM_SVECTOR value_188;                // 188: a joint
     uint8 reserved190[0x1B8];               // 190
     ST13_ACTOR_CTL ctl;                     // 348
@@ -115,9 +115,9 @@ typedef struct
 {
     uint8 reserved0[8]; // 0
     uint8 life_8;       // 8: times 16
-    uint8 value_9;      // 9
-    uint8 value_A;      // A: or'd into the hit box's kind bits
-    uint8 value_B;      // B
+    uint8 limit_9;      // 9
+    uint8 power_A;      // A: or'd into the hit box's kind bits
+    uint8 shot_num_B;   // B
     uint8 reservedC[3]; // C
     uint8 track_F;      // F: Search_Player_Init's argument
 } ST13_KIND;
@@ -228,11 +228,11 @@ typedef struct
     sint8 jump_74;                          // 74: set while it is in the air
     sint8 jump_prev_75;                     // 75
     uint8 reserved76[2];                    // 76
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 dist_80;                         // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x20];                 // 84
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5[7];                    // A5
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -251,7 +251,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;   // 00
-    uint8 value_1;   // 01
+    uint8 work_id_1; // 01
     uint8 kind_2;    // 02
     uint8 variant_3; // 03
     uint8 reserved4; // 04
@@ -285,21 +285,21 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
-    sint32 value_50;                        // 50
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
+    sint32 acc_z_50;                        // 50
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     uint8 reserved64[0x2];                  // 64
     sint16 value_66;                        // 66
     uint8 reserved68[0x6];                  // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     sint32 value_70;                        // 70
-    sint32 value_74;                        // 74
-    sint32 value_78;                        // 78
+    sint32 air_word_74;                     // 74
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x4];                  // 7C
-    sint32 value_80;                        // 80
+    sint32 dist_80;                         // 80
     uint8 reserved84[0x4];                  // 84
     void *model_88;                         // 88
     sint32 value_8C;                        // 8C
@@ -309,13 +309,13 @@ typedef struct
     sint32 value_9C;                        // 9C
     sint32 value_A0;                        // A0
     uint8 reservedA4[3];                    // A4
-    sint8 value_A7;                         // A7
+    sint8 step_ctl_A7;                      // A7
     sint32 value_A8;                        // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     sint16 value_AE;                        // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     sint32 value_B4;                        // B4
     sint32 value_B8;                        // B8
     sint32 value_BC;                        // BC
@@ -426,13 +426,13 @@ struct ST13_VIEW
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    sint16 value_44;                        // 44
-    sint16 value_46;                        // 46
-    sint16 value_48;                        // 48
+    sint16 vel_x_44;                        // 44
+    sint16 vel_y_46;                        // 46
+    sint16 vel_z_48;                        // 48
     uint8 reserved4A[0x2];                  // 4A
-    sint16 value_4C;                        // 4C
-    uint16 value_4E;                        // 4E
-    sint16 value_50;                        // 50
+    sint16 acc_x_4C;                        // 4C
+    uint16 acc_y_4E;                        // 4E
+    sint16 acc_z_50;                        // 50
     uint8 reserved52[0x2];                  // 52
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
@@ -442,14 +442,14 @@ struct ST13_VIEW
         sint32 w[1];
     } u_64;                // 64
     uint8 reserved68[0x6]; // 68
-    sint16 value_6E;       // 6E
+    sint16 life_6E;        // 6E
     uint8 reserved70[0x4]; // 70
-    sint8 value_74;        // 74
+    sint8 air_flag_74;     // 74
     sint8 value_75;        // 75
     uint8 reserved76[0x2]; // 76
-    sint32 value_78;       // 78
+    sint32 box_78;         // 78
     uint8 reserved7C[0x4]; // 7C
-    sint32 value_80;       // 80
+    sint32 dist_80;        // 80
     uint8 reserved84[0xC]; // 84
     sint16 value_90;       // 90
     sint16 value_92;       // 92
@@ -461,11 +461,11 @@ struct ST13_VIEW
         sint32 w[1];
     } u_A4;                 // A4
     uint8 reservedA8[0x4];  // A8
-    uint8 value_AC;         // AC
-    uint8 value_AD;         // AD
+    uint8 anim_AC;          // AC
+    uint8 anim_prev_AD;     // AD
     uint8 reservedAE[0x2];  // AE
-    sint16 value_B0;        // B0
-    sint16 value_B2;        // B2
+    sint16 life_max_B0;     // B0
+    sint16 life_prev_B2;    // B2
     uint8 reservedB4[0x16]; // B4
     uint8 value_CA;         // CA
     uint8 value_CB;         // CB
@@ -506,7 +506,7 @@ struct ST13_VIEW
     sint32 value_500;       // 500
     sint32 value_504;       // 504
     uint8 reserved508[0x8]; // 508
-    sint32 value_510;       // 510
+    sint32 power_510;       // 510
     union
     {
         sint16 h[2];
@@ -563,7 +563,7 @@ extern uint8 st13_exit_lock_ids[];
 extern uint8 st13_exit_lock_tbl[][8];
 extern STAGE_SCRIPT_ENTRY st13_level_slots[];
 extern uint8 st13_event_weapon_save;
-extern uint8 D_80118D4C;
+extern uint8 st13_event_weapon_left_save;
 extern uint8 st13_event_camera[];
 extern STAGE_ROOM2_FUNC st13_event_script[];
 extern ST13_REC10 *st13_w50_2b_room_tbl[];
@@ -645,7 +645,7 @@ void st13_spark_move(STAGE_OBJ *wp);
 void st13_spark_run(STAGE_OBJ *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
 void st13_w50_2b_move(STAGE_OBJ *wp);
-void func_8003354C(void *wp);
+void Em_work_color_dim(void *wp);
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 sint32 Scr_ground_check(void *wp);
 sint32 Search_Player(void *track, void *wp);

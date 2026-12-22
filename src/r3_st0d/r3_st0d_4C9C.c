@@ -129,7 +129,7 @@ void st0d_sign_read(ST0D_ACTOR *wp, uint16 *bob)
 void st0d_moored_boat_move(STAGE_PROP *wp, uint16 *bob)
 {
     STCOM_FIXED_VECTOR scale;
-    scale                   = D_801000F0;
+    scale                   = st0d_unit_scale;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
@@ -156,14 +156,14 @@ void st0d_moored_boat_main(STAGE_OBJ *wp, uint16 *bob)
     wp->position_fixed.v.z = wp->position.z << 16;
 }
 
-const STCOM_FIXED_VECTOR D_80100118 = {0x200, 0x200, 0x200, 0};
+const STCOM_FIXED_VECTOR st0d_orbit_unit_scale = {0x200, 0x200, 0x200, 0};
 
 // Same code as st12_orbit_move.
 void st0d_orbit_move(ST0D_ORBITER *wp)
 {
     STCOM_FIXED_VECTOR scale;
     ST0D_ORBIT *orbit;
-    scale = D_80100118;
+    scale = st0d_orbit_unit_scale;
     orbit = &wp->orbit;
     if (wp->routine_0 == 0)
     {

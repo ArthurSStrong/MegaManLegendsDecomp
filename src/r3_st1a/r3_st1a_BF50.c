@@ -21,9 +21,9 @@ void st1a_em11_00_move(ST1A_NPC *wp)
             st1a_em11_00_init(wp, face);
             break;
         case 1:
-            if (Scene_work.u_8.byte[1] == 14)
+            if (Scene_work.u_8.b.sub_no == 14)
             {
-                switch (Scene_work.value_10)
+                switch (Scene_work.frame_10)
                 {
                     case 0x3C:
                     case 0x50:
@@ -32,7 +32,7 @@ void st1a_em11_00_move(ST1A_NPC *wp)
                     case 0x186:
                     case 0x2B2:
                     case 0x334:
-                        wp->face_348.value_2 = 1;
+                        wp->face_348.start_frame_2 = 1;
                         break;
                     case 0x1E:
                     case 0x46:
@@ -42,11 +42,11 @@ void st1a_em11_00_move(ST1A_NPC *wp)
                     case 0x288:
                     case 0x320:
                     case 0x382:
-                        face->value_2 = 0;
+                        face->start_frame_2 = 0;
                         break;
                 }
             }
-            else if (Scene_work.u_8.byte[1] == 15)
+            else if (Scene_work.u_8.b.sub_no == 15)
             {
                 wp->routine_0++;
             }
@@ -71,22 +71,22 @@ void st1a_em11_00_init(ST1A_NPC *wp, STAGE_FACE *face)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->scale.words[0] = 0x2000200;
-    wp->scale.words[1] = 0x42100200;
-    wp->value_78       = 0;
-    wp->anim_AC        = 1;
-    wp->anim_prev_AD   = 0xFF;
-    face->timer_0      = 0;
-    face->value_2      = 1;
-    wp->routine_0      = 1;
-    wp->routine_1      = 0;
-    wp->routine_2      = 0;
-    wp->routine_3      = 0;
+    wp->scale.words[0]  = 0x2000200;
+    wp->scale.words[1]  = 0x42100200;
+    wp->box_78          = 0;
+    wp->anim_AC         = 1;
+    wp->anim_prev_AD    = 0xFF;
+    face->timer_0       = 0;
+    face->start_frame_2 = 1;
+    wp->routine_0       = 1;
+    wp->routine_1       = 0;
+    wp->routine_2       = 0;
+    wp->routine_3       = 0;
 }
 
 void st1a_em11_00_blink(ST1A_NPC *wp, STAGE_FACE *face)
 {
-    if (face->value_2 == 0)
+    if (face->start_frame_2 == 0)
     {
         wp->blink_114 = 7;
         return;
@@ -127,7 +127,7 @@ void st1a_em30_init(ST1A_NPC *wp, STAGE_FACE *face)
     wp->kind_2         = 0x30;
     wp->scale.words[0] = 0x2000200;
     wp->scale.words[1] = 0x42100200;
-    wp->value_78       = 0;
+    wp->box_78         = 0;
     wp->anim_AC        = st1a_em30_anim_tbl[wp->variant_3];
     wp->anim_prev_AD   = 0xFF;
     face->timer_0      = 0;
@@ -145,7 +145,7 @@ void st1a_em30_variant_0(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
             st1a_em30_init(wp, face);
             break;
         case 1:
-            if (scene->u_8.byte[1] == 0x11 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 0x11 && scene->frame_10 == 1)
             {
                 if (wp->variant_3 == 0)
                 {
@@ -182,26 +182,26 @@ void st1a_em30_variant_2(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
             break;
         case 1:
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 5 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 5 && scene->frame_10 == 1)
             {
                 wp->routine_0++;
             }
             break;
         case 2:
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 5 && scene->value_10 == 0xA)
+            if (scene->u_8.b.sub_no == 5 && scene->frame_10 == 0xA)
             {
                 wp->routine_0++;
             }
             break;
         case 3:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 1)
             {
                 wp->routine_0++;
             }
             break;
         case 4:
-            if (scene->u_8.byte[1] == 0x10 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 0x10 && scene->frame_10 == 1)
             {
                 wp->anim_AC   = 0x19;
                 face->timer_0 = 0;
@@ -211,14 +211,14 @@ void st1a_em30_variant_2(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
         case 5:
             wp->anim_prev_AD = 0xFF;
             st1a_em30_blink(wp);
-            if (scene->u_8.byte[1] == 0x10 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 0x10 && scene->frame_10 == 0x1E)
             {
                 wp->routine_0++;
             }
             break;
         case 6:
             st1a_em30_blink(wp);
-            if (scene->u_8.byte[1] == 0x11 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 0x11 && scene->frame_10 == 1)
             {
                 wp->routine_0++;
             }
@@ -235,13 +235,13 @@ void st1a_em30_variant_3(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
             break;
         case 1:
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 5)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 5)
             {
                 wp->routine_0++;
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 7 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 7 && scene->frame_10 == 1)
             {
                 wp->anim_AC      = 0x14;
                 wp->anim_prev_AD = 0xFF;
@@ -251,7 +251,7 @@ void st1a_em30_variant_3(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
             break;
         case 3:
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 0x13 && scene->value_10 == 5)
+            if (scene->u_8.b.sub_no == 0x13 && scene->frame_10 == 5)
             {
                 wp->face_FC = 0xF;
                 wp->routine_0++;
@@ -270,32 +270,32 @@ void st1a_em30_variant_4(ST1A_NPC *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face
             st1a_em30_init(wp, face);
             break;
         case 1:
-            if (scene->u_8.byte[1] == 0x1B && scene->value_10 == 0x96)
+            if (scene->u_8.b.sub_no == 0x1B && scene->frame_10 == 0x96)
             {
                 wp->anim_AC = 8;
                 wp->routine_0++;
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 0x1B && scene->value_10 == 0xE6)
+            if (scene->u_8.b.sub_no == 0x1B && scene->frame_10 == 0xE6)
             {
                 wp->anim_AC = 0x13;
             }
-            if (scene->u_8.byte[1] == 0x1D && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 0x1D && scene->frame_10 == 1)
             {
                 wp->anim_AC = 0;
                 wp->routine_0++;
             }
             break;
         case 3:
-            if (scene->u_8.byte[1] == 0x1D && scene->value_10 == 0xCD)
+            if (scene->u_8.b.sub_no == 0x1D && scene->frame_10 == 0xCD)
             {
                 wp->anim_AC = 8;
                 wp->routine_0++;
             }
             break;
         case 4:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->anim_prev_AD = 0xFF;
                 wp->routine_0++;

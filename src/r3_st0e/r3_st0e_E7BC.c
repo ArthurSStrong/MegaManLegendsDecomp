@@ -8,7 +8,7 @@ void st0e_eve13_move(STAGE_OBJ *wp)
 
 void st0e_eve13_init(STAGE_OBJ *wp)
 {
-    if (STAGE_GAME_VALUE_52 != 3 || STAGE_GAME.value_174 == 0x3F)
+    if (STAGE_GAME_SCE_NO != 3 || STAGE_GAME.value_174 == 0x3F)
     {
         wp->routine_0 = 2;
     }
@@ -36,7 +36,7 @@ void st0e_eve13_action_0(STAGE_OBJ *wp)
     sint8 i;
 
     i = 0;
-    if (STAGE_GAME_VALUE_52 != 3 || STAGE_GAME.value_174 == 0x3F)
+    if (STAGE_GAME_SCE_NO != 3 || STAGE_GAME.value_174 == 0x3F)
     {
         wp->routine_0 = 2;
         return;

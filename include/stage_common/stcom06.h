@@ -15,7 +15,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 reserved02;                       // 02
     uint8 type_3;                           // 03: bit 7 picks stcom06_frame2_tbl
     uint8 reserved04[4];                    // 04
@@ -37,11 +37,11 @@ typedef struct
     uint8 reserved54[0x10];                 // 54
     sint16 angle_64;                        // 64
     uint8 reserved66[0xE];                  // 66
-    uint8 value_74;                         // 74
+    uint8 air_flag_74;                      // 74
     uint8 reserved75;                       // 75
     uint8 value_76;                         // 76
     uint8 reserved77;                       // 77
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     sint16 value_7C;                        // 7C
     uint8 reserved7E[0xA];                  // 7E
     STCOM_SPRITE sprite;                    // 88
@@ -55,7 +55,7 @@ extern STCOM06_PAIR stcom06_frame2_tbl[];
 extern STCOM06_FUNC stcom06_move_tbl[]; // routine_0 handlers (stcom06_move)
 
 void stcom06_explosion_set(STCOM06_WORK *wp, STCOM_EFFECT *effect);
-void stcom06_func_0E68(STCOM06_WORK *wp, STCOM_EFFECT *effect);
+void stcom06_splash_set(STCOM06_WORK *wp, STCOM_EFFECT *effect);
 sint16 stcom06_bounce(STCOM06_WORK *wp);
 void stcom06_pos_update(STCOM06_WORK *wp);
 

@@ -19,7 +19,7 @@
 // enable bit (a jump landing on the skates turns it off) and calls pl_shot_start(pl, 2). With
 // `how` 2 a weapon that cannot fire on the move (its table's reload byte 0) does not fire, and
 // shot_status_flag gets bit 4, so the shot only animates the arm layer and leaves the skating body
-// animation alone, as a shot in the air does. Of the weapon table (D_80089A84, 12 bytes each,
+// animation alone, as a shot in the air does. Of the weapon table (Weapon_anim_tbl, 12 bytes each,
 // reload at +4) the buster (part 1) and specials 2 and 5 fire on the move; parts whose handlers
 // move Mega Man themselves (part 0's recoil, specials 3, 4, 7 and 9) have reload 0 and do not fire
 // on the skates, so the skates' speed is never touched by a shot.

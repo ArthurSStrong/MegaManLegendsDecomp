@@ -41,19 +41,19 @@ void shl0a_init(SHL_WORK *wp)
     wp->ax                = 0;
     wp->ay                = 0x200;
     wp->az                = 0;
-    wp->draw.spr.code_88  = D_800D8F20[Player_work.value_544];
+    wp->draw.spr.code_88  = shl0a_sprite_code_tbl[Player_work.weapon_10_attack_level];
     wp->draw.spr.color_8c = 0x2C808080;
     wp->draw.spr.x_90 = wp->pos.vx = wp->fpos.h.x;
     wp->draw.spr.y_92 = wp->pos.vy = wp->fpos.h.y;
     wp->draw.spr.z_94 = wp->pos.vz = wp->fpos.h.z;
-    wp->old_fpos                   = wp->fpos;
-    wp->old_pos                    = wp->pos;
-    wp->draw.spr.scale_96          = 0;
-    wp->draw.spr.scale_97          = 0;
-    wp->draw.spr.size_98           = shl0a_size_tbl[Player_work.value_544];
-    wp->hit_7c                     = 0;
-    wp->timer_b                    = 0;
-    wp->routine_1                  = 0;
+    wp->old_fpos          = wp->fpos;
+    wp->old_pos           = wp->pos;
+    wp->draw.spr.scale_96 = 0;
+    wp->draw.spr.scale_97 = 0;
+    wp->draw.spr.size_98  = shl0a_size_tbl[Player_work.weapon_10_attack_level];
+    wp->hit_7c            = 0;
+    wp->timer_b           = 0;
+    wp->routine_1         = 0;
     wp->routine_0++;
     shl0a_atari_set(wp);
     Sound_call2(0x12F, &wp->pos);
@@ -102,21 +102,21 @@ void shl0a_main(SHL_WORK *wp)
 }
 
 // Explosions (effect 0x80) at the shot and in a ring around it: 4 at 150 units, or at
-// the higher level (value_544) bigger ones and 8 at 250 units.
+// the higher level (weapon_10_attack_level) bigger ones and 8 at 250 units.
 void shl0a_explosion_ring_set(SHL_WORK *wp)
 {
     SHL_FX *fx;
     sint32 i;
 
-    if (Player_work.value_544 == 0)
+    if (Player_work.weapon_10_attack_level == 0)
     {
         fx = Open_EFFECT_WORK();
         if (fx)
         {
             fx->routine_0 = 5;
             fx->kind_2    = 0x80;
-            fx->flag_3    = 2;
-            fx->value_d   = 1;
+            fx->variant_3 = 2;
+            fx->size_d    = 1;
             fx->value_e   = 1;
             fx->pos_38    = wp->pos;
         }
@@ -127,8 +127,8 @@ void shl0a_explosion_ring_set(SHL_WORK *wp)
             {
                 fx->routine_0 = 5;
                 fx->kind_2    = 0x80;
-                fx->flag_3    = 2;
-                fx->value_d   = 0;
+                fx->variant_3 = 2;
+                fx->size_d    = 0;
                 fx->value_e   = 1;
                 fx->pos_38.vx = wp->pos.vx + ((rcos(i << 10) * 150) >> 12);
                 fx->pos_38.vz = wp->pos.vz + ((rsin(i << 10) * 150) >> 12);
@@ -143,8 +143,8 @@ void shl0a_explosion_ring_set(SHL_WORK *wp)
         {
             fx->routine_0 = 5;
             fx->kind_2    = 0x80;
-            fx->flag_3    = 2;
-            fx->value_d   = 2;
+            fx->variant_3 = 2;
+            fx->size_d    = 2;
             fx->value_e   = 1;
             fx->pos_38    = wp->pos;
         }
@@ -155,8 +155,8 @@ void shl0a_explosion_ring_set(SHL_WORK *wp)
             {
                 fx->routine_0 = 5;
                 fx->kind_2    = 0x80;
-                fx->flag_3    = 2;
-                fx->value_d   = 1;
+                fx->variant_3 = 2;
+                fx->size_d    = 1;
                 fx->value_e   = 1;
                 fx->pos_38.vx = wp->pos.vx + ((rcos(i << 9) * 250) >> 12);
                 fx->pos_38.vz = wp->pos.vz + ((rsin(i << 9) * 250) >> 12);
@@ -176,12 +176,12 @@ void shl0a_atari_set(SHL_WORK *wp)
     flags = Player_weapon_attack_calc(&Player_work, 1);
     if (wp->index_c)
     {
-        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, size, &wp->old_pos, size, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
 }

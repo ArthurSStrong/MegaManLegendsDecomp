@@ -13,7 +13,7 @@ typedef struct
 
 extern SHL_BOX shl0a_box;
 extern uint16 shl0a_size_tbl[]; // sprite size by Player_work.value_544
-extern uint32 D_800D8F20[]; // sprite code by Player_work.value_544
+extern uint32 shl0a_sprite_code_tbl[]; // sprite code by Player_work.value_544
 extern SHL0A_SCALE shl0a_scale_tbl[8];
 extern SHL_FUNC shl0a_move_tbl[]; // routine_0 handlers
 

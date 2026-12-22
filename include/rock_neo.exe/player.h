@@ -23,9 +23,9 @@ typedef struct
 {
     uint8 value00;
     uint8 reserved01;
-    uint8 value02, value03;
+    uint8 kind_2, variant_3;
     uint8 reserved04[0x34];
-    PL_BYTES8 value38;
+    PL_BYTES8 pos_38;
 } PL_CMD;
 
 // One weapon's record in PL_WORK.weapon_data (Capcom's field names, from tcrf's sub_scrn.c): the
@@ -51,7 +51,7 @@ typedef struct
 {
     uint8 routine_0;
     uint8 reserved01;
-    uint8 value02, value03;
+    uint8 kind_2, variant_3;
     uint8 reserved04[0x18];
     PL_SHORT_VECTOR position;
 } PL_EFFECT;
@@ -65,7 +65,7 @@ typedef struct
 typedef struct PL_WORK
 {
     uint8 routine_0;
-    uint8 value01;
+    uint8 work_id;
     uint8 reserved02[4];
     uint8 flags06;
     uint8 reserved07;
@@ -78,9 +78,9 @@ typedef struct PL_WORK
     PL_FIXED_VECTOR position_fixed;
     PL_SHORT_VECTOR position_prev;
     PL_FIXED_VECTOR position_fixed_prev;
-    sint16 value44, value46, value48;
+    sint16 spd_x, spd_y, spd_z; // speed in the player's own axes (Pl_move)
     uint8 reserved4A[0x4];
-    sint16 value4e;
+    sint16 add_y;
     uint8 reserved50[0x4];
     PL_SHORT_VECTOR rotation;
     PL_SHORT_VECTOR rotation_prev;
@@ -88,57 +88,57 @@ typedef struct PL_WORK
     sint16 value6c;
     sint16 life; // Capcom's name (ZAKO_WORK.life in tcrf)
     uint8 reserved70;
-    uint8 value71;
+    uint8 damage_dir; // side the last hit came from, 1-4 (0: none)
     uint8 reserved72;
-    uint8 value73;
-    sint8 value74;
-    sint8 value75;
-    sint8 value76;
-    uint8 value77;
+    uint8 damage_sum; // recent damage: past the limit the player is knocked down
+    sint8 air_flag;   // 0 on the ground, 1 in the air, 2 climbing up onto a ledge
+    sint8 air_flag_old;
+    sint8 ride_flag; // standing on ride_obj
+    uint8 ride_flag_old;
     PL_HEIGHT_INFO *info78;
-    uint16 value7c;
+    uint16 solid_hit;
     uint8 reserved7E[0x26];
-    uint8 value_a4;
+    uint8 frame_no; // the current animation step's frame, flag and control bytes (STEP_WORK)
     uint8 reservedA5[0x1];
-    sint8 value_a6;
-    sint8 value_a7;
+    sint8 step_flag;
+    sint8 step_ctl;
     uint8 reserveda8[4];
-    uint8 value_ac;
-    uint8 value_ad;
+    uint8 seq_no; // animation, and last frame's (0xFF: start it again)
+    uint8 seq_old;
     uint8 reservedAE[0x2];
     sint16 life_max;
-    uint16 value_b2; // last frame's life
-    sint16 value_b4;
-    sint16 value_b6;
+    uint16 life_old; // last frame's life
+    sint16 turn_speed;
+    sint16 turn_add;
     uint8 reservedb8[5];
     uint8 flags_bd;
     uint8 reservedbe[2];
-    uint32 value_c0;
+    uint32 ride_obj;
     uint32 value_c4;
     uint8 reservedc8[0x38];
-    uint8 value100;
+    uint8 upper_frame_no; // the same three for the upper body (Pl_Char_Set_Upper)
     uint8 reserved101[3];
-    uint8 value104;
-    uint8 value105;
+    uint8 upper_seq_no;
+    uint8 upper_seq_old;
     uint8 reserved106[0x2];
-    sint16 value108;
-    uint16 value10a;
-    sint16 value10c;
-    sint16 value10e;
-    sint8 value110;
-    uint8 value111;
-    uint8 value112, value113;
-    uint16 value114;
-    uint16 value116;
-    uint16 value118;
+    sint16 aim_pitch; // aiming state: camera height, direction to the target, speed of the pitch
+    uint16 aim_rot;
+    sint16 pitch_speed;
+    sint16 turn_step;
+    sint8 invincible_flag; // above 0: no damage, blinking, for invincible_timer frames
+    uint8 invincible_timer;
+    uint8 move_dir, move_dir_old; // running: 0 forward, 1 left, 2 back, 3 right
+    uint16 rot_ofs_x;             // turn of the model from the direction faced (rotation)
+    uint16 rot_ofs_y;
+    uint16 rot_ofs_z;
     uint8 reserved11A[0x2];
     uint16 pad_cur; // buttons held
     uint16 pad_trg; // buttons pressed this frame
     uint16 pad_rel; // buttons released this frame
     uint16 pad_rep; // buttons with auto-repeat this frame
-    // Button masks per action, copied from the control layout Pl_key_type_tbl[Game_work.flags_54] by
-    // Pl_key_type_set (layout A: Up, Down, L1, R1, Left, Right, Left, Right, Circle, Circle, Cross,
-    // Square, Triangle, L2, R2).
+    // Button masks per action, copied from the control layout Pl_key_type_tbl[Game_work.key_type]
+    // by Pl_key_type_set (layout A: Up, Down, L1, R1, Left, Right, Left, Right, Circle, Circle,
+    // Cross, Square, Triangle, L2, R2).
     uint16 key_forward;
     uint16 key_back;
     uint16 key_turn_l, key_turn_r;
@@ -148,36 +148,41 @@ typedef struct PL_WORK
     uint16 key_check;
     uint16 key_jump;
     uint16 key_shot_l, key_shot_r;
-    uint16 value13e, key_aim;
+    uint16 key_quick_turn, key_aim;
     uint8 reserved142[0x2];
     PL_PAD_ENTRY pad_tbl[4];
-    sint16 value164;
+    sint16 quick_turn_key; // the direction button held through Pl_r1_quick_turn
     uint8 reserved166[0x2];
     sint8 eyes_168, mouth_169; // face cells: eyes, mouth (Pl_face_set)
-    uint8 reserved16a;
-    uint8 flags16b;
-    uint8 reserved16c[4];
+    sint8 helmet;              // 1 on: the body file (Sce_helmet_file_tbl) and harder to knock over
+    uint8 foot_flags;          // 1 jump springs (a higher jump), 2 jet skates (the dash)
+    sint8 armor;               // damage taken loses armor / 4 of itself
+    uint8 reserved16d[3];
     sint8 weapon_right_no, weapon_left_no;
     sint8 part_index;
-    uint8 reserved173;
+    uint8 weapon_left_equip; // the weapon weapon_left_no goes back to when armed (scene.c)
     sint8 shot_status_flag;
-    uint8 value175, value176;
-    sint8 value177;
+    uint8 shot_enable_flag, shot_request;
+    sint8 shot_pending; // a shot due when its button comes: 1 the left weapon, 2 the right
     uint16 value178;
     uint8 reserved17a[0x6];
     PL_SHORT_VECTOR table180[1];
-    uint32 value188, value18c, value190, value194;
+    uint32 hit; // the last hit received: damage and attack flags (Set_Atari fills it)
+    uint32 value18c, value190, value194;
     uint8 reserved198[0x210];
-    PL_BYTES8 table3a8[16];
+    PL_BYTES8 parts_posl[16];
     PL_FIXED_VECTOR position_saved_fixed;
     PL_SHORT_VECTOR position_saved;
     PL_SHORT_VECTOR rotation_saved;
-    uint8 value448;
-    sint8 value449;
-    uint8 value44a, value44b;
+    uint8 demo_seq_no;      // animation a scene asks for while kind is 3 (0xFF: none)
+    sint8 atari_off_flag;   // nonzero: no hit check (-1 set by Player_control_off)
+    uint8 super_dash_timer; // frames the dash button was held (starts at 9)
+    uint8 super_dash_off;   // nonzero: the super dash can't start
     uint8 reserved44C[0x1];
-    uint8 value44d;
-    uint8 reserved44E[0xA6];
+    uint8 camera_run_flag; // 1: the camera may move back to 0x300 (Camera_update)
+    sint8 weapon_mode;     // 1 armed, 0 unarmed, -1 as before
+    uint8 weapon_right_on; // nonzero: the special weapon is on the arm (scene.c)
+    uint8 reserved450[0xA4];
     PL_PART_STATE weapon_data[16];
     uint8 reserved574[0xE0];
 } PL_WORK;
@@ -187,18 +192,18 @@ extern PL_WORK Player_work2;
 
 #define PL_ABS(x) (((x) < 0) ? -(x) : (x))
 
-// Position snapshots stored as 8-byte records in table3a8.
-#define PL_TABLE_VEC(pl, i) ((PL_SHORT_VECTOR *)&(pl)->table3a8[i])
-extern uint8 D_80089A84[];
+// Position snapshots stored as 8-byte records in parts_posl.
+#define PL_TABLE_VEC(pl, i) ((PL_SHORT_VECTOR *)&(pl)->parts_posl[i])
+extern uint8 Weapon_anim_tbl[];
 // Weapon records, 12 bytes each; only the first byte (reload) is read through this symbol.
 typedef struct
 {
     uint8 reload;
     uint8 reserved01[0xB];
 } PL_RELOAD_TBL;
-extern PL_RELOAD_TBL D_80089A88[];
-extern uint8 D_80089A89[];
-extern uint8 D_80089A8A[];
+extern PL_RELOAD_TBL Weapon_reload_tbl[];
+extern uint8 Weapon_shot_move_ok[]; // Weapon_anim_tbl + 5: 0 stops the player while firing
+extern uint8 Weapon_shot_turn_ok[]; // Weapon_anim_tbl + 6: 0 stops turning while firing
 
 // Local views of bytes inside Game_work.
 #define PL_GAME_FLAG55 (*(sint8 *)((uint8 *)&Game_work + 0x55))
@@ -258,7 +263,7 @@ void Pl00_shot_enable_off(PL_WORK *pl);
 void Solid_mover_set(PL_WORK *pl);
 extern uint16 Pl_demo_pad[];
 extern uint16 Pl_demo_pressed, Pl_demo_released, Pl_demo_repeat;
-extern uint16 D_800C0FE6, D_800C0FEA, D_800C0FEC, D_800C0FEE;
+extern uint16 Joy3_held, Joy3_pressed, Joy3_released, Joy3_repeat;
 void pl_move_exec(PL_WORK *pl);
 extern PL_FUNC Pl_r1_check_tbl[];
 extern PL_FUNC Pl_r1_tbl[];
@@ -289,7 +294,7 @@ void Player_weapon_init(PL_WORK *wp);
 void Player_weapon_refill(void);
 void Mem_clear(void *start, void *end);
 extern uint32 Player_work_used;
-extern PL_HEIGHT_INFO D_80097D90;
+extern PL_HEIGHT_INFO Pl_hit_box;
 extern uint8 Cd_ring_buf[]; // same as cd_local.h
 // Generic effect allocator; CODE456_WORK is its full layout (code_800456d8.h).
 struct CODE456_WORK *Open_EFFECT_WORK(void);
@@ -330,7 +335,7 @@ void Calc_rotate_about(); // signature differs between callers; see code_8002e7a
 sint32 Calc_distance_xz(sint16 *a, sint16 *b);
 
 extern sint32 Lockon_target; // same as code_8002e7a8.h
-extern sint32 D_80098B18;    // same as code_8005c258.h
+extern sint32 Gauge_drawn;    // same as code_8005c258.h
 
 // Common head of the 0x3C0, 0x5A4 and 0x10C entity records as the lock-on search
 // (pl_investigate_check) reads it: collision bounds, then position and rotation.

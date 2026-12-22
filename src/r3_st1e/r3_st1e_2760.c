@@ -56,16 +56,16 @@ void st1e_w5a4_06_lips_cue(STAGE_OBJ *wp)
 
     scene = &Scene_work;
     if (st1e_w5a4_06_lip_cues.cue_0->u.end != 0xFF &&
-        st1e_w5a4_06_lip_cues.cue_0->u.scene == scene->u_8.value_8 &&
-        st1e_w5a4_06_lip_cues.cue_0->line == scene->value_1C)
+        st1e_w5a4_06_lip_cues.cue_0->u.scene == scene->u_8.both &&
+        st1e_w5a4_06_lip_cues.cue_0->line == scene->sub_frame_1C)
     {
         st1e_w5a4_06_eyes[0] = st1e_w5a4_06_eyes_tbl[st1e_w5a4_06_lip_cues.cue_0->index];
         st1e_w5a4_06_lips_part0_show(wp);
         st1e_w5a4_06_lip_cues.cue_0++;
     }
     if (st1e_w5a4_06_lip_cues.cue_4->u.end != 0xFF &&
-        st1e_w5a4_06_lip_cues.cue_4->u.scene == scene->u_8.value_8 &&
-        st1e_w5a4_06_lip_cues.cue_4->line == scene->value_1C)
+        st1e_w5a4_06_lip_cues.cue_4->u.scene == scene->u_8.both &&
+        st1e_w5a4_06_lip_cues.cue_4->line == scene->sub_frame_1C)
     {
         st1e_w5a4_06_mouth[0] = st1e_w5a4_06_mouth_tbl[st1e_w5a4_06_lip_cues.cue_4->index];
         st1e_w5a4_06_lips_part1_show(wp);

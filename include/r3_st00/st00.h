@@ -20,7 +20,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;   // 00
-    uint8 value_1;   // 01
+    uint8 work_id_1; // 01
     uint8 kind_2;    // 02
     uint8 variant_3; // 03
     sint16 value_4;  // 04
@@ -53,9 +53,9 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
     uint8 reserved50[0x4];                  // 50
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
@@ -69,12 +69,12 @@ typedef struct
         } h;
     } u_64;
     uint8 reserved68[0x6];     // 68
-    sint16 value_6E;           // 6E
+    sint16 life_6E;            // 6E
     sint32 value_70;           // 70
-    sint32 value_74;           // 74
-    uint8 *value_78;           // 78
+    sint32 air_word_74;        // 74
+    uint8 *box_78;             // 78
     uint8 reserved7C[0x4];     // 7C
-    sint32 value_80;           // 80
+    sint32 dist_80;            // 80
     uint8 reserved84[0x4];     // 84
     void *model_88;            // 88
     sint32 value_8C;           // 8C
@@ -88,8 +88,8 @@ typedef struct
     uint8 anim_AC;             // AC
     uint8 anim_prev_AD;        // AD
     uint8 reservedAE[0x2];     // AE
-    sint16 value_B0;           // B0
-    sint16 value_B2;           // B2
+    sint16 life_max_B0;        // B0
+    sint16 life_prev_B2;       // B2
     sint32 value_B4;           // B4
     uint8 reservedB8[0x4];     // B8
     uint16 value_BC;           // BC
@@ -152,7 +152,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                     // 00
-    uint8 value_1;                     // 01
+    uint8 work_id_1;                   // 01
     uint8 kind_2;                      // 02
     uint8 variant_3;                   // 03
     sint16 value_4;                    // 04
@@ -175,10 +175,10 @@ typedef struct
     sint32 value_38;                   // 38
     sint32 value_3C;                   // 3C
     sint32 value_40;                   // 40
-    sint32 value_44;                   // 44
-    sint32 value_48;                   // 48
-    uint16 value_4C;                   // 4C
-    uint16 value_4E;                   // 4E
+    sint32 slot_44;                    // 44
+    sint32 vel_z_48;                   // 48
+    uint16 acc_x_4C;                   // 4C
+    uint16 acc_y_4E;                   // 4E
     uint8 reserved50[0x6];             // 50
     sint16 value_56;                   // 56
     sint32 value_58;                   // 58
@@ -189,10 +189,10 @@ typedef struct
     uint8 reserved68[0x6];             // 68
     sint16 value_6E;                   // 6E
     sint32 value_70;                   // 70
-    sint32 value_74;                   // 74
-    sint32 value_78;                   // 78
+    sint32 air_word_74;                // 74
+    sint32 box_78;                     // 78
     uint8 reserved7C[0x4];             // 7C
-    sint32 value_80;                   // 80
+    sint32 dist_80;                    // 80
     uint8 reserved84[0x4];             // 84
     sint32 value_88;                   // 88
     STAGE_MATRIX matrix_8C;            // 8C
@@ -233,7 +233,7 @@ typedef void (*ST00_10C_FUNC)(ST00_10C *wp);
 typedef struct
 {
     uint8 flags_0;   // 00
-    uint8 value_1;   // 01
+    uint8 work_id_1; // 01
     uint8 kind_2;    // 02
     uint8 variant_3; // 03
     sint16 value_4;  // 04
@@ -288,7 +288,7 @@ typedef struct
 typedef struct
 {
     sint8 kind_0;        // 0
-    sint8 value_1;       // 1: a message (st00_trigger_kind_3)
+    sint8 mes_no_1;       // 1: a message (st00_trigger_kind_3)
     sint8 x_2;           // 2
     sint8 y_3;           // 3
     uint16 w_4;          // 4
@@ -720,7 +720,7 @@ extern STAGE_SLOT_FUNC st00_w50_kind_tbl[];
 extern sint32 Player_work_used;
 extern sint32 Billboard_count;
 extern uint32 *Billboard_queue[];
-extern uint8 D_800C3588;
+extern uint8 Work_5A4_0_routine; // Work_5A4_tbl[0].routine_0
 extern uint8 D_801000CC[];
 extern sint32 st00_room_automap_tbl[];      // by room (Automap_room_set)
 extern void *st00_room_layer_tbl[];       // model table by room (Map_layer_set)
@@ -1120,20 +1120,20 @@ typedef struct
     sint16 turn_64;                         // 64
     sint16 value_66;                        // 66
     uint8 reserved68[6];                    // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[4];                    // 7C
     uint32 dist_80;                         // 80: squared distance to the player
     uint8 reserved84[0x28];                 // 84
     uint8 anim_AC;                          // AC
     uint8 reservedAD[3];                    // AD
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180: the talk camera's point
+    STCOM_SVECTOR joint_180;                // 180: the talk camera's point
     uint8 reserved188[0x1C0];               // 188
     ST00_ACTOR_CTL ctl;                     // 348
     uint8 reserved360[0x60];                // 360
@@ -1184,7 +1184,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;    // 00
-    uint8 value_1;    // 01
+    uint8 work_id_1;  // 01
     uint8 kind_2;     // 02
     uint8 variant_3;  // 03
     uint8 value_4;    // 04
@@ -1218,25 +1218,25 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
-    sint16 value_50;                        // 50: with value_4C, the acceleration
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
+    sint16 acc_z_50;                        // 50: with acc_xy_4C, the acceleration
     uint8 reserved52[2];                    // 52
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     uint8 reserved64[0xA];                  // 64
     sint16 life_6E;                         // 6E
     uint8 reserved70[0x8];                  // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0xC];                  // 7C
     void *model_88;                         // 88
     uint8 reserved8C[0xC];                  // 8C
     uint8 *anim_98;                         // 98: current animation frame
     uint8 reserved9C[0x8];                  // 9C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5[0x2];                  // A5
-    sint8 value_A7;                         // A7
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[0x4];                  // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -1275,7 +1275,7 @@ void st00_stcom19_close(STAGE_PANEL_WORK *wp);
 // the list (st00_flag_event_tbl).
 typedef struct
 {
-    uint16 flag_0; // 0
+    uint16 sce_flag_0; // 0
     uint8 id_2;    // 2
 } ST00_FLAG_EVENT;
 
@@ -1285,7 +1285,7 @@ extern ST00_FLAG_EVENT st00_flag_event_tbl[];
 typedef struct
 {
     sint8 flags_0;    // 00
-    uint8 value_1;    // 01
+    uint8 work_id_1;  // 01
     uint8 kind_2;     // 02
     uint8 variant_3;  // 03
     uint8 value_4;    // 04
@@ -1319,25 +1319,25 @@ typedef struct
     STAGE_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    STAGE_FIXED value_44;                   // 44
-    STAGE_FIXED value_48;                   // 48
-    STAGE_FIXED value_4C;                   // 4C
-    sint16 value_50;                        // 50: with value_4C, the acceleration
+    STAGE_FIXED vel_xy_44;                  // 44
+    STAGE_FIXED vel_z_48;                   // 48
+    STAGE_FIXED acc_xy_4C;                  // 4C
+    sint16 acc_z_50;                        // 50: with acc_xy_4C, the acceleration
     uint8 reserved52[2];                    // 52
     STCOM_SVECTOR_W rotation;               // 54
     STCOM_SVECTOR_W rotation_prev;          // 5C
     uint8 reserved64[0xA];                  // 64
     sint16 life_6E;                         // 6E
     uint8 reserved70[0x8];                  // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0xC];                  // 7C
     void *model_88;                         // 88
     uint8 reserved8C[0xC];                  // 8C
     uint8 *anim_98;                         // 98: current animation frame
     uint8 reserved9C[0x8];                  // 9C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5[0x2];                  // A5
-    sint8 value_A7;                         // A7
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[0x4];                  // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -1441,8 +1441,8 @@ struct ST00_POINT_FX
     STAGE_FIXED y_2C;        // 2C
     STAGE_FIXED z_30;        // 30
     STAGE_FIXED speed_34;    // 34: the emitter's, grown each frame
-    sint16 value_38;         // 38: the angles the puffs fly at
-    sint16 value_3A;         // 3A
+    sint16 rot_x_38;         // 38: the angles the puffs fly at
+    sint16 rot_y_3A;         // 3A
     ST00_POINT_FX *owner_3C; // 3C: a puff's emitter
     uint8 reserved40[8];     // 40
 };
@@ -1573,8 +1573,8 @@ typedef struct
     STCOM_SVECTOR position;            // 14
     STCOM_FIXED_VECTOR position_fixed; // 1C
     uint8 reserved2C[0x18];            // 2C
-    STAGE_FIXED value_44;              // 44: [0] the speed forward
-    sint16 value_48;                   // 48
+    STAGE_FIXED vel_xy_44;             // 44: [0] the speed forward
+    sint16 vel_z_48;                   // 48
     uint8 reserved4A[0xA];             // 4A
     STCOM_SVECTOR rotation;            // 54
     uint8 reserved5C[0x50];            // 5C
@@ -1632,8 +1632,8 @@ typedef struct
     uint8 reserved68[0x6];  // 68
     sint16 value_6E;        // 6E
     sint32 value_70;        // 70
-    sint32 value_74;        // 74
-    uint8 *value_78;        // 78
+    sint32 air_word_74;     // 74
+    uint8 *box_78;          // 78
     uint8 reserved7C[0xC];  // 7C
     void *model_88;         // 88
     uint8 reserved8C[0x26]; // 8C
@@ -1643,7 +1643,7 @@ typedef struct
     sint16 value_BC;        // BC
     uint8 reservedBE[0x2];  // BE
     sint32 value_C0;        // C0
-    sint32 value_C4;        // C4
+    sint32 hit_C4;          // C4
     uint8 reservedC8[0x8];  // C8
     sint32 value_D0;        // D0
     uint8 reservedD4[0xC];  // D4
@@ -1667,10 +1667,10 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;        // 08: times 16
     uint8 limit_9;       // 09
-    uint8 value_A;       // 0A
+    uint8 power_A;       // 0A
     uint8 count_B;       // 0B: shots in a burst (st00_bomb_thrower_chase)
     uint8 reserved0C[3]; // 0C
-    uint8 value_F;       // 0F
+    uint8 track_F;       // 0F
 } ST00_KIND;
 
 extern ST00_KIND **Em_param_tbl;
@@ -1689,12 +1689,12 @@ typedef struct
 // The block a puncher arm keeps at +0xBC.
 typedef struct
 {
-    uint16 flags_0;              // BC: 1 resets the routine, 2 hittable, 8 registers its hit box,
+    uint16 flags_0; // BC: 1 resets the routine, 2 hittable, 8 registers its hit box,
                                  // 0x10 follows its joint, 0x40 keeps it on the ground
     uint16 random_2;             // BE: rand()
     uint16 timer_4;              // C0
     uint16 count_6;              // C2: frames, for every other one (st00_puncher_arm_punch)
-    uint8 value_8;               // C4: hit flags
+    uint8 power_8;               // C4: hit flags
     uint8 reserved9;             // C5
     sint16 timer_A;              // C6
     STCOM_SVECTOR pos_C;         // C8: its hit box
@@ -1737,8 +1737,8 @@ typedef struct
     uint8 reserved68[6];                    // 68
     sint16 life_6E;                         // 6E
     sint32 value_70;                        // 70
-    sint32 value_74;                        // 74
-    uint8 *data_78;                         // 78
+    sint32 air_word_74;                     // 74
+    uint8 *box_78;                          // 78
     uint8 reserved7C[0xC];                  // 7C
     void *model_88;                         // 88
     STAGE_MATRIX matrix_8C;                 // 8C
@@ -1754,10 +1754,10 @@ void st00_puncher_arm_stretch(ST00_PART *wp);
 // its hit bits (Set_Atari).
 typedef struct
 {
-    uint16 flags_0; // 2C: 2 hittable, 4 registers its hit box, 8 resets the color
-    uint16 value_2; // 2E: rand(); bit 0 picks Obj_item_drop_n's drop
-    uint32 hit_4;   // 30: damage (low 24 bits) and kind bits
-    uint32 value_8; // 34
+    uint16 flags_0;  // 2C: 2 hittable, 4 registers its hit box, 8 resets the color
+    uint16 random_2; // 2E: rand(); bit 0 picks Obj_item_drop_n's drop
+    uint32 hit_4;    // 30: damage (low 24 bits) and kind bits
+    uint32 value_8;  // 34
 } ST00_BOX_CTL;
 
 typedef union
@@ -1791,23 +1791,24 @@ typedef struct
     STCOM_SVECTOR pos_38;   // 38: pad holds the scenario flag it sets
     uint32 color_40;        // 40
     sint16 life_44;         // 44
-    sint16 flag_46;         // 46
+    sint16 sce_flag_46;         // 46
     uint8 reserved48[8];    // 48
 } ST00_BOX_B;
 
 extern STAGE_SLOT_FUNC st00_crate_action_tbl[];
-extern sint32 D_8011CAF8[];
-extern sint32 D_8011CB00[];
+// The crate's Set_Atari arguments by variant_3 >> 4: the hit flags and the hit group (<< 13).
+extern sint32 st00_crate_atari_flags_tbl[];
+extern sint32 st00_crate_atari_group_tbl[];
 void st00_crate_main(ST00_BOX_B *wp);
 
 // The block at +0x348 of ST00_ACTOR_B (STAGE_ACTOR_CTL with more fields named).
 typedef struct
 {
     uint16 flags_0;          // 348
-    uint16 value_2;          // 34A
+    uint16 random_2;         // 34A
     uint16 timer_4;          // 34C
     uint8 reserved06[2];     // 34E
-    uint16 value_8;          // 350: or'd into the hit box's kind bits
+    uint16 power_8;          // 350: or'd into the hit box's kind bits
     sint16 timer_A;          // 352
     STCOM_SVECTOR pos_C;     // 354: the hit box
     uint32 hit_14;           // 35C: damage in the low 24 bits, kind bits above
@@ -1851,23 +1852,23 @@ typedef struct
     sint16 turn_64;                         // 64
     sint16 spin_66;                         // 66
     uint8 reserved68[6];                    // 68
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x28];                 // 7C
     uint8 frame_A4;                         // A4: the animation's frame
     uint8 reservedA5;                       // A5
-    sint8 value_A6;                         // A6: animation frame
+    sint8 step_flag_A6;                     // A6: animation frame
     uint8 reservedA7[5];                    // A7
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180: the talk camera's point
+    STCOM_SVECTOR joint_180;                // 180: the talk camera's point
     uint8 reserved188[0x80];                // 188
     STCOM_MATRIX matrix_208;                // 208: the body's matrix
     uint8 reserved228[0x120];               // 228
@@ -1928,15 +1929,15 @@ ST00_SPARK *st00_smoke_column_open(STCOM_SVECTOR *pos, sint32 width, sint32 type
 // STAGE_ROOM with the effect st00_event_01_step_5 keeps at +0x64.
 typedef struct
 {
-    uint8 reserved00[0x28];   // 00
-    STAGE_OBJ *child_28;      // 28
-    uint8 reserved2C[4];      // 2C
-    STAGE_OBJ *child_30;      // 30
-    uint8 reserved34[0x2C];   // 34
-    STAGE_OBJ *child_60;      // 60
-    STAGE_FX *fx_64;          // 64
-    uint8 reserved68[0x3C];   // 68
-    STAGE_ROOM2_FUNC *tbl_A4; // A4
+    uint8 reserved00[0x28];      // 00
+    STAGE_OBJ *child_28;         // 28
+    uint8 reserved2C[4];         // 2C
+    STAGE_OBJ *child_30;         // 30
+    uint8 reserved34[0x2C];      // 34
+    STAGE_OBJ *child_60;         // 60
+    STAGE_FX *fx_64;             // 64
+    uint8 reserved68[0x3C];      // 68
+    STAGE_ROOM2_FUNC *script_A4; // A4
 } ST00_ROOM_FX;
 
 // A 0x24-byte event slot (STAGE_EVENT) as st00_event_01_script_step_10 starts it.
@@ -2156,7 +2157,7 @@ typedef struct
     uint8 reserved04[4];  // 04
     uint8 routine_0;      // 08
     uint8 routine_1;      // 09
-    sint8 value_A;        // 0A: the texture scroll
+    sint8 uv_frame_A;     // 0A: the texture scroll
     uint8 routine_3;      // 0B
     uint32 cell_C;        // 0C
     void *data_10;        // 10
@@ -2247,8 +2248,9 @@ typedef struct
 #define ST00_PART_FLAGS_F8(wp) (((ST00_PARTS_VIEW *)(wp))->part_F8)
 
 // A scratch rotation, or a saved position (st00_puncher_arm_main).
-extern STCOM_SVECTOR D_801224AC[];
-extern STCOM_FIXED_VECTOR D_801224B4[]; // a scratch scale, or a saved 16.16 position
+extern STCOM_SVECTOR st00_puncher_arm_rot_tmp[];
+// A scratch scale, or a saved 16.16 position.
+extern STCOM_FIXED_VECTOR st00_puncher_arm_scale_tmp[];
 
 typedef void (*ST00_PART_FUNC)(ST00_PART *wp);
 

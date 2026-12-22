@@ -59,7 +59,7 @@ void st05_event_task_set(uint8 index, uint8 kind)
     rec->active_0 = 1;
     rec->value_2  = 0;
     rec->value_3  = 0;
-    rec->data_4   = st05_event_task_func_tbl[kind];
+    rec->func_4   = st05_event_task_func_tbl[kind];
 }
 
 void st05_event_task_stop(uint8 index)
@@ -106,10 +106,10 @@ void st05_event_50_run(STAGE_ROOM *wp)
                 STAGE_PL.fixed_428.x = 0x4000000;
                 STAGE_PL.fixed_428.y = 0xFFFF0000;
                 STAGE_PL.fixed_428.z = 0x1D1F0000;
-                STAGE_PL.value_440   = 0;
-                STAGE_PL.value_442   = 0;
-                STAGE_PL.value_444   = 0;
-                STAGE_PL.value_448   = 0;
+                STAGE_PL.rot_saved_x = 0;
+                STAGE_PL.rot_saved_y = 0;
+                STAGE_PL.rot_saved_z = 0;
+                STAGE_PL.demo_seq_no = 0;
                 STAGE_PL.flags_bd |= 0x10;
                 Sce_camera_start(0, 0, 0);
                 cam->rot_40 = (STAGE_PL.rotation.y + 0x800) << 16;
@@ -206,9 +206,9 @@ void st05_nop(void)
 
 void st05_event_step_call_6524(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -267,7 +267,7 @@ void st05_event_58_script_step_1(STAGE_ROOM *wp)
         STAGE_PL.fixed_428.x = 0xFF000000;
         STAGE_PL.fixed_428.y = 0xFFFF0000;
         STAGE_PL.fixed_428.z = 0x0B000000;
-        STAGE_PL.value_442   = 0x200;
+        STAGE_PL.rot_saved_y = 0x200;
         wp->routine_7        = 1;
         Sce_camera_start(0, 0, 0);
         Sce_camera_work.cmd_C0 = st05_event_58_camera;
@@ -318,21 +318,21 @@ void st05_nop_689c(void)
 
 void st05_event_58_step_0(STAGE_ROOM *wp)
 {
-    wp->tbl_A4        = st05_event_58_script;
-    wp->reserved09[2] = 0;
-    wp->reserved09[1] = 0;
-    wp->timer_C       = 0;
-    wp->routine_7     = 0;
-    wp->reserved09[1] = 0; // stored twice in retail
+    wp->script_A4 = st05_event_58_script;
+    wp->work_B    = 0;
+    wp->work_A    = 0;
+    wp->timer_C   = 0;
+    wp->routine_7 = 0;
+    wp->work_A    = 0; // stored twice in retail
     Obj_work_flag_change(0x56, 5);
     Sce_flag_off(0x246);
 }
 
 void st05_event_step_call_68f4(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -352,7 +352,7 @@ void st05_event_58_run(STAGE_ROOM *wp)
             {
                 STAGE_PL.routine_0 = 3;
                 STAGE_PL.routine_1 = 0;
-                pl->value_448      = 0x30;
+                pl->demo_seq_no    = 0x30;
                 wp->routine_4++;
                 Fade_start(1);
             }
@@ -364,11 +364,11 @@ void st05_event_58_run(STAGE_ROOM *wp)
             }
             break;
         case 3:
-            if (wp->routine_8 == 0xFF)
+            if (wp->cut_no_8 == 0xFF)
             {
                 goto next;
             }
-            if (Sce_skip_check() && wp->reserved09[1] == 1 && Fade_busy == 0)
+            if (Sce_skip_check() && wp->work_A == 1 && Fade_busy == 0)
             {
                 Moji_task_kill(0);
                 Fade_start(9);
@@ -410,11 +410,11 @@ void st05_event_58_run(STAGE_ROOM *wp)
 void st05_room_map_obj_swap(void);
 #endif
 
-// Locks the exits for Game_work.value_52 and resets the room script's routines.
+// Locks the exits for Game_work.sce_no and resets the room script's routines.
 void st05_room_reset(void)
 {
-    Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    if (STAGE_GAME_VALUE_52 == 0)
+    Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[STAGE_GAME_SCE_NO]);
+    if (STAGE_GAME_SCE_NO == 0)
     {
         if (Sce_flag_test(1))
         {
@@ -425,7 +425,7 @@ void st05_room_reset(void)
             Sce_exit_lock_list(st05_exit_lock_ids, st05_exit_lock_tbl[12]);
         }
     }
-    if ((uint8)(STAGE_GAME_VALUE_52 - 9) < 2 && Game_work.value_51 == 0)
+    if ((uint8)(STAGE_GAME_SCE_NO - 9) < 2 && Game_work.area_no == 0)
     {
         st05_room_map_obj_swap();
     }
@@ -437,9 +437,9 @@ void st05_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        if (STAGE_GAME_VALUE_52 != 0xB)
+        if (STAGE_GAME_SCE_NO != 0xB)
         {
-            st05_first_script_tbl[Game_work.value_51](&Room_work);
+            st05_first_script_tbl[Game_work.area_no](&Room_work);
         }
         else
         {
@@ -448,7 +448,7 @@ void st05_room_script(void)
     }
     if (Sce_flag_test(0x1FF))
     {
-        st05_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+        st05_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
     }
 }
 
@@ -527,7 +527,7 @@ void st05_room1_script_0(STAGE_ROOM *wp)
             {
                 Sce_event_start(0xE);
                 Sce_exit_lock_list(st05_exit_lock_ids, st05_room1_exit_locks_0);
-                Scene_work.reserved00[4] = 1;
+                Scene_work.routine_4 = 1;
                 st05_em32_open();
                 wp->routine_4++;
             }
@@ -536,7 +536,7 @@ void st05_room1_script_0(STAGE_ROOM *wp)
             if (Sce_flag_test(0x611))
             {
                 Sce_event_start(0xE);
-                Scene_work.reserved00[4] = 2;
+                Scene_work.routine_4 = 2;
                 wp->routine_4++;
             }
             break;
@@ -939,7 +939,7 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
                 wp->routine_4 = 0xFF;
                 break;
             }
-            if (Sce_flag_test(0x246) != 0 && Sce_flag_test(0x200) == 0 && STAGE_GAME.value_52 < 0xB)
+            if (Sce_flag_test(0x246) != 0 && Sce_flag_test(0x200) == 0 && STAGE_GAME.sce_no < 0xB)
             {
                 Sce_event_start(0x58);
                 return 1;
@@ -961,7 +961,7 @@ sint32 st05_room0_first_script(STAGE_ROOM *wp)
                     Sce_flag_on(0x214);
                     Sce_flag_select(0x2E4);
                     Sce_light_add(6);
-                    STAGE_GAME.value_78 = 1;
+                    STAGE_GAME.warp_flag = 1;
                 }
                 else
                 {
@@ -1076,7 +1076,8 @@ void st05_bomber_move(STAGE_STCOM15_WORK_348 *wp)
     {
         ctl->pos_C = wp->position;
         ctl->pos_C.y -= 0x28;
-        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->value_1, &ctl->hit_14, ctl->value_8 | 0x4000000,
+        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->work_id_1, &ctl->hit_14,
+                  ctl->power_8 | 0x4000000,
                   0x800000, 0x80);
     }
     ctl->hit_14 = 0;
@@ -1102,16 +1103,16 @@ void st05_bomber_init(ST05_VILLAGER *wp)
     wp->scale.words[1]       = 0x200;
     ctl->flags_0             = 0xE;
     *(uint32 *)&ctl->timer_4 = 0;
-    *(uint32 *)&ctl->value_8 = 0;
+    *(uint32 *)&ctl->power_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
     Search_Player_Init(ctl->track_24, 0, -0x60);
-    ctl->range_34 = 0x7FFFFFFF;
-    life          = Em_param_tbl[wp->kind_2]->life_8;
-    wp->value_78  = 0;
-    wp->value_6E  = life;
-    wp->value_B0  = life;
-    wp->value_B2  = life;
+    ctl->range_34    = 0x7FFFFFFF;
+    life             = Em_param_tbl[wp->kind_2]->life_8;
+    wp->box_78       = 0;
+    wp->life_6E      = life;
+    wp->life_max_B0  = life;
+    wp->life_prev_B2 = life;
     if ((wp->variant_3 & 0xF0) != 0x50)
     {
         wp->position.y       = Scr_height_check(wp);
@@ -1206,7 +1207,7 @@ void st05_bomber_main(ST05_VILLAGER *wp)
             case 9:
             case 10:
             case 11:
-                if (wp->value_6E > 0)
+                if (wp->life_6E > 0)
                 {
                     wp->spin_66   = 0x80;
                     wp->routine_1 = 5;
@@ -1289,7 +1290,7 @@ void st05_bomber_dying(ST05_VILLAGER *wp)
             wp->routine_2   = 1;
             wp->ctl.timer_4 = 0x40;
             wp->accel_4C.y  = 0x40;
-            wp->ctl.value_6 = 0;
+            wp->ctl.blink_6 = 0;
             wp->timer_C     = 0;
             wp->anim_AC     = 0;
             wp->accel_4C.x  = 0x30;
@@ -1303,16 +1304,16 @@ void st05_bomber_dying(ST05_VILLAGER *wp)
                 }
                 ep->flags_0 = 3;
                 ep->kind_2  = 0x83;
-                ep->x_1C    = wp->value_180[i].x;
-                ep->y_1E    = wp->value_180[i].y;
-                ep->z_20    = wp->value_180[i].z;
+                ep->x_1C    = wp->joint_180[i].x;
+                ep->y_1E    = wp->joint_180[i].y;
+                ep->z_20    = wp->joint_180[i].z;
             }
             wp->value_FB  = -1;
             wp->value_103 = -1;
             wp->value_107 = -1;
-            wp->value_10B = -1;
-            wp->value_10F = -1;
-            Obj_item_drop(wp, wp->value_180);
+            wp->hide_10B  = -1;
+            wp->hide_10F  = -1;
+            Obj_item_drop(wp, wp->joint_180);
             // fall through
         case 1:
             t            = (uint16)ctl->timer_4 - 1;
@@ -1328,8 +1329,8 @@ void st05_bomber_dying(ST05_VILLAGER *wp)
             // fall through
         case 2:
             wp->flags_0 |= 2;
-            ctl->value_6 = (ctl->value_6 + 1) & 3;
-            if (wp->value_6E <= 0 && ctl->value_6 == 0)
+            ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+            if (wp->life_6E <= 0 && ctl->blink_6 == 0)
             {
                 wp->flags_0 &= ~2;
             }
@@ -1505,7 +1506,7 @@ void st05_bomber_approach(ST05_VILLAGER *wp)
                 break;
             }
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
-            if (STCOM_ABS(turn) < 0x10 && wp->value_80 < ctl->range_34)
+            if (STCOM_ABS(turn) < 0x10 && wp->dist_80 < ctl->range_34)
             {
                 if (wp->timer_C != 0)
                 {
@@ -1572,7 +1573,7 @@ void st05_bomber_chase(ST05_VILLAGER *wp)
             }
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
             turn = STCOM_ABS(turn);
-            if (turn < 0x10 && wp->value_80 < ctl->range_34)
+            if (turn < 0x10 && wp->dist_80 < ctl->range_34)
             {
                 if (wp->timer_C != 0)
                 {
@@ -1604,7 +1605,7 @@ void st05_bomber_chase(ST05_VILLAGER *wp)
             {
                 wp->rotation.y = (wp->rotation.y + 0x800) & 0xFFF;
             }
-            else if (!(ctl->value_2 & 0x1FF))
+            else if (!(ctl->random_2 & 0x1FF))
             {
                 wp->routine_1             = 0xA;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -1683,7 +1684,7 @@ void st05_bomber_throw(ST05_VILLAGER *wp)
             wp->ctl.timer_4 = 15;
             wp->anim_AC     = 0x30;
             wp->routine_2   = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if (--ctl->timer_4 >= 0)
@@ -1716,7 +1717,7 @@ void st05_bomber_leap(ST05_VILLAGER *wp)
     ctl = &wp->ctl;
     if (wp->ctl.hit_14 & 0x2000000)
     {
-        wp->ctl.value_8 = 0;
+        wp->ctl.power_8 = 0;
     }
     switch (wp->routine_2)
     {
@@ -1734,7 +1735,7 @@ void st05_bomber_leap(ST05_VILLAGER *wp)
             wp->anim_AC      = 0x18;
             wp->velocity.v.x = 0xF;
             ctl->timer_4     = 0xF;
-            ctl->value_8     = Em_param_tbl[wp->kind_2]->life_A[0];
+            ctl->power_8     = Em_param_tbl[wp->kind_2]->life_A[0];
             // fall through
         case 2:
             ctl->timer_4--;
@@ -1755,7 +1756,7 @@ void st05_bomber_leap(ST05_VILLAGER *wp)
                 if (hit & 0x1000)
                 {
                     ctl->timer_4  = 0xF;
-                    ctl->value_8  = 0;
+                    ctl->power_8  = 0;
                     wp->anim_AC   = 0x17;
                     wp->routine_2 = 3;
                 }
@@ -1833,13 +1834,13 @@ void st05_bomber_knock_fwd(ST05_VILLAGER *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->ctl.value_8  = 0;
+            wp->ctl.power_8  = 0;
             wp->ctl.timer_4  = 4;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x21;
             wp->velocity.v.x = 0xD;
             wp->velocity.v.y = -0x18;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->ctl.flags_0 &= ~8;
             wp->rotation.y &= 0xFFF;
             if (wp->timer_C != 0)
@@ -1890,14 +1891,14 @@ void st05_bomber_knock_fwd(ST05_VILLAGER *wp)
             if (--wp->ctl.timer_4 < 0)
             {
                 wp->ctl.flags_0 |= 1;
-                wp->value_110 = 6;
+                wp->mesh_110 = 6;
                 wp->ctl.flags_0 |= 8;
             }
             break;
     }
     wp->flags_0 |= 2;
-    ctl->value_6 = (ctl->value_6 + 1) & 3;
-    if (wp->value_6E <= 0 && ctl->value_6 == 0)
+    ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+    if (wp->life_6E <= 0 && ctl->blink_6 == 0)
     {
         wp->flags_0 &= ~2;
     }
@@ -1914,14 +1915,14 @@ void st05_bomber_knock_back(ST05_VILLAGER *wp)
     {
         case 0:
             ctl->timer_4 = 4;
-            ctl->value_6 = 0;
-            ctl->value_8 = 0;
+            ctl->blink_6 = 0;
+            ctl->power_8 = 0;
             ctl->flags_0 &= ~8;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x25;
             wp->velocity.v.x = -0xB;
             wp->velocity.v.y = -0x18;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->rotation.y &= 0xFFF;
             if (wp->timer_C != 0)
             {
@@ -1980,14 +1981,14 @@ void st05_bomber_knock_back(ST05_VILLAGER *wp)
             if (--ctl->timer_4 < 0)
             {
                 ctl->flags_0 |= 1;
-                wp->value_110 = 6;
+                wp->mesh_110  = 6;
                 ctl->flags_0 |= 8;
             }
             break;
     }
     wp->flags_0 |= 2;
-    ctl->value_6 = (ctl->value_6 + 1) & 3;
-    if (wp->value_6E <= 0 && ctl->value_6 == 0)
+    ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+    if (wp->life_6E <= 0 && ctl->blink_6 == 0)
     {
         wp->flags_0 &= ~2;
     }
@@ -2004,7 +2005,7 @@ void st05_bomber_fall(ST05_VILLAGER *wp)
     {
         case 0:
             ctl->timer_4     = 5;
-            ctl->value_8     = 0;
+            ctl->power_8     = 0;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x10;
             wp->velocity.v.x = 8;
@@ -2050,7 +2051,7 @@ void st05_bomber_fall(ST05_VILLAGER *wp)
                 }
                 if (hit & 0x1000)
                 {
-                    if (!(ctl->value_2 & 0xF))
+                    if (!(ctl->random_2 & 0xF))
                     {
                         ctl->timer_4  = 0xE;
                         wp->routine_2 = 4;
@@ -2063,7 +2064,7 @@ void st05_bomber_fall(ST05_VILLAGER *wp)
                             ctl->other_38->value_A0  = 0x10;
                             wp->timer_C              = 0;
                         }
-                        wp->value_110 = 7;
+                        wp->mesh_110 = 7;
                     }
                     else
                     {
@@ -2079,7 +2080,7 @@ void st05_bomber_fall(ST05_VILLAGER *wp)
             {
                 break;
             }
-            wp->value_110 = 6;
+            wp->mesh_110  = 6;
             ctl->timer_4  = 0x26;
             wp->routine_2 = 5;
             wp->anim_AC   = 0x28;
@@ -2103,7 +2104,7 @@ void st05_bomber_idle(ST05_VILLAGER *wp)
         case 0:
             wp->ctl.timer_4 = 14;
             wp->routine_2   = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->anim_AC     = 0xC;
             // fall through
         case 1:
@@ -2111,7 +2112,7 @@ void st05_bomber_idle(ST05_VILLAGER *wp)
             {
                 break;
             }
-            ctl->timer_4  = (ctl->value_2 & 0x1F) + 8;
+            ctl->timer_4  = (ctl->random_2 & 0x1F) + 8;
             wp->routine_2 = 2;
             wp->anim_AC   = 0xD;
             // fall through
@@ -2156,10 +2157,10 @@ void st05_bomber_pop(ST05_VILLAGER *wp)
             wp->routine_2 = 2;
             wp->anim_AC   = 0x11;
             wp->flags_0 |= 2;
-            ctl->timer_4  = 8;
-            ctl->value_8  = 0;
-            wp->value_10B = -1;
-            wp->value_10F = -1;
+            ctl->timer_4 = 8;
+            ctl->power_8 = 0;
+            wp->hide_10B = -1;
+            wp->hide_10F = -1;
             // fall through
         case 2:
             if (--ctl->timer_4 < 0)
@@ -2217,9 +2218,9 @@ void st05_bomber_pop_throw(ST05_VILLAGER *wp)
             wp->anim_AC                 = 0x30;
             wp->ctl.timer_4             = 0xF;
             wp->routine_2               = 1;
-            wp->ctl.value_8             = 0;
-            wp->value_10B               = -1;
-            wp->value_10F               = -1;
+            wp->ctl.power_8             = 0;
+            wp->hide_10B                = -1;
+            wp->hide_10F                = -1;
             wp->flags_0 |= 2;
             // fall through
         case 1:
@@ -2284,11 +2285,11 @@ void st05_bomber_pop_pass(ST05_VILLAGER *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 0x30;
-            wp->value_10B   = -1;
-            wp->value_10F   = -1;
+            wp->hide_10B    = -1;
+            wp->hide_10F    = -1;
             wp->ctl.timer_4 = 0xF;
             wp->value_D     = 0;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->flags_0 |= 2;
             held->routine_1             = 5;
             *(uint16 *)&held->routine_2 = 0;
@@ -2311,13 +2312,13 @@ void st05_bomber_pop_pass(ST05_VILLAGER *wp)
                 held->rotation.y       = wp->rotation.y;
                 break;
             }
-            wp->routine_2                         = 2;
-            wp->timer_C                           = 0;
-            ctl->timer_4                          = 8;
-            held->routine_1                       = 2;
-            *(uint16 *)&held->routine_2           = 0;
-            ST05_VILLAGERS[wp->value_E]->value_C4 = ST05_VILLAGERS[wp->value_E]->value_180[0];
-            ST05_VILLAGERS[wp->value_E]->value_C4.y -= 0x140;
+            wp->routine_2                            = 2;
+            wp->timer_C                              = 0;
+            ctl->timer_4                             = 8;
+            held->routine_1                          = 2;
+            *(uint16 *)&held->routine_2              = 0;
+            ST05_VILLAGERS[wp->value_E]->view_pos_C4 = ST05_VILLAGERS[wp->value_E]->joint_180[0];
+            ST05_VILLAGERS[wp->value_E]->view_pos_C4.y -= 0x140;
             Obj_arc_vel_set_std(held, ST05_VILLAGERS[wp->value_E], 0x18, 0);
             ST05_VILLAGERS[ST05_VILLAGERS[wp->value_E]->value_D]->value_F &= ~0x40;
             // fall through
@@ -2364,7 +2365,7 @@ sint32 st05_bomber_walk_choose(ST05_VILLAGER *wp)
     for (i = 0; i < 6; i++)
     {
         sum += *tbl;
-        if ((wp->ctl.value_2 & 0xF) < sum)
+        if ((wp->ctl.random_2 & 0xF) < sum)
         {
             break;
         }
@@ -2418,7 +2419,7 @@ sint32 st05_bomber_damage(ST05_VILLAGER *wp)
     {
         return 1;
     }
-    if (wp->value_6E <= 0)
+    if (wp->life_6E <= 0)
     {
         wp->ctl.flags_0 = (wp->ctl.flags_0 & ~4) | 8;
         damage          = Em_param_tbl[wp->kind_2]->limit_9;

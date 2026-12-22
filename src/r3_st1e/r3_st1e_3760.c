@@ -2,14 +2,14 @@
 #include "st1e.h"
 
 // Opens the five texture animations (EVE slots, kind 6, variants 0-4) on the models of
-// st1e_uv_anim_model_tbl (the second set when Game_work.value_50 is not 2), then closes.
+// st1e_uv_anim_model_tbl (the second set when Game_work.stage_no is not 2), then closes.
 void st1e_uv_anim_open(STAGE_EV *wp)
 {
     STAGE_EV *ep;
     sint32 i;
     sint32 base;
 
-    base = Game_work.value_50 != 2 ? 5 : 0;
+    base = Game_work.stage_no != 2 ? 5 : 0;
     for (i = 0; i < 5; i++)
     {
         ep = Open_EVE_WORK();

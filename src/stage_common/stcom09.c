@@ -32,19 +32,19 @@ void stcom09_work_init(STCOM09_WORK *wp)
     wp->scale.v.pad      = 0x4210;
     wp->position.y       = Scr_height_check(wp);
     wp->position_fixed.y = wp->position.y << 16;
-    wp->data_78          = stcom09_box2;
+    wp->box_78           = stcom09_box2;
     wp->data_10          = stcom09_box;
     wp->velocity.x       = 10;
     wp->velocity.y       = 0;
     wp->velocity.z       = 0;
-    wp->value_74         = 0;
+    wp->air_flag_74      = 0;
     wp->hit.flags_0      = 0;
     wp->hit.pos_8        = wp->position;
     wp->hit.ofs_10       = -0x30;
     wp->hit.ofs_12       = -0x48;
     wp->hit.size_16      = 0x48;
     wp->hit.ofs_14       = 0;
-    wp->hit.value_4      = 0x8880000;
+    wp->hit.atari_code_4 = 0x8880000;
     wp->hit.timer_2      = 0;
     Search_Player_Init(wp->track_328, 0, -0x60);
     stcom09_ofs_rotate(&ofs, wp->rotation.y, wp->hit.ofs_10, wp->hit.ofs_12, wp->hit.ofs_14);
@@ -98,10 +98,10 @@ void stcom09_chest(STCOM09_WORK *wp)
         case 3:
             if (Player_control_off(pl))
             {
-                pl->routine_0 = 3;
-                pl->routine_1 = 0;
-                pl->value_448 = 0x30;
-                pl->value_C   = 0;
+                pl->routine_0   = 3;
+                pl->routine_1   = 0;
+                pl->demo_seq_no = 0x30;
+                pl->value_C     = 0;
                 Obj_work_flag_change(0x3FE, 1);
                 wp->flags_0 |= 1;
                 wp->flags_6 |= 1;
@@ -126,23 +126,23 @@ void stcom09_chest(STCOM09_WORK *wp)
         case 7:
             if (stcom09_item_check(wp))
             {
-                if (wp->value_D == 0)
+                if (wp->param_D == 0)
                 {
                     Message_event_set(&wp->position, 2, 0, wp->param_E);
                 }
-                else if (wp->value_D == 1)
+                else if (wp->param_D == 1)
                 {
                     Message_event_set(&wp->position, 2, 0, 0);
                 }
-                else if (wp->value_D & 0x80)
+                else if (wp->param_D & 0x80)
                 {
-                    id = (((wp->value_D & 0x7F) << 8) | (uint8)wp->param_E) * 10;
+                    id = (((wp->param_D & 0x7F) << 8) | (uint8)wp->param_E) * 10;
                     Moji_param_exec(2, 1, id / 10, 0);
-                    Sce_flag_on(wp->flag_C + 0x400);
+                    Sce_flag_on(wp->sce_flag_C + 0x400);
                 }
                 else if (wp->param_E != -1)
                 {
-                    if (wp->flag_C == 0x40 || wp->flag_C == 0x42)
+                    if (wp->sce_flag_C == 0x40 || wp->sce_flag_C == 0x42)
                     {
                         Message_event_set(&wp->position, 2, 0, 0xC);
                     }
@@ -150,8 +150,8 @@ void stcom09_chest(STCOM09_WORK *wp)
                     {
                         Moji_param_exec(2, 0, (uint8)wp->param_E, 0);
                     }
-                    Sce_flag_on(wp->flag_C + 0x400);
-                    pl->value_448 = 0x35;
+                    Sce_flag_on(wp->sce_flag_C + 0x400);
+                    pl->demo_seq_no = 0x35;
                 }
                 else
                 {
@@ -182,7 +182,7 @@ void stcom09_chest(STCOM09_WORK *wp)
             break;
         case 6:
         case 9:
-            if (wp->flags_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_0++;
             }
@@ -198,7 +198,7 @@ void stcom09_chest(STCOM09_WORK *wp)
             break;
     }
     Solid_set(wp, 1, 0, 0);
-    Set_Atari(&wp->position, 0x28, 0, 0x8000, wp->value_1, &hit->hit_18, 0x4000000, 0, 0x80);
+    Set_Atari(&wp->position, 0x28, 0, 0x8000, wp->work_id_1, &hit->hit_18, 0x4000000, 0, 0x80);
     hit->hit_18 = 0;
 }
 
@@ -227,7 +227,8 @@ void stcom09_trap(STCOM09_WORK *wp)
     }
     else
     {
-        Set_Atari(&hit->pos_8, hit->size_16, 0, 0x8000, wp->value_1, &hit->hit_18, hit->value_4,
+        Set_Atari(&hit->pos_8, hit->size_16, 0, 0x8000, wp->work_id_1, &hit->hit_18,
+                  hit->atari_code_4,
                       0, 0);
     }
     if (wp->anim_prev_AD == wp->anim_AC)
@@ -281,10 +282,10 @@ void stcom09_trap_open(STCOM09_WORK *wp)
         case 5:
             if (--wp->timer_A == 0)
             {
-                wp->routine_0 = 1;
-                wp->routine_1 = 0;
-                wp->timer_A   = 45;
-                hit->value_4  = 0x48C0002;
+                wp->routine_0     = 1;
+                wp->routine_1     = 0;
+                wp->timer_A       = 45;
+                hit->atari_code_4 = 0x48C0002;
             }
             break;
     }
@@ -374,7 +375,7 @@ void stcom09_trap_erase(STCOM09_WORK *wp)
 
 uint8 stcom09_item_check(STCOM09_WORK *wp)
 {
-    if (Sce_flag_test(wp->flag_C + 0x400) == 0)
+    if (Sce_flag_test(wp->sce_flag_C + 0x400) == 0)
     {
         if (wp->param_E != -1)
         {
@@ -396,9 +397,9 @@ uint8 stcom09_examine_check(STCOM09_WORK *wp)
     STCOM_PL_WORK *pl;
     sint32 mask;
 
-    wp->value_C4         = wp->value_180;
+    wp->view_pos_C4      = wp->joint_180;
     pl                   = &Player_work;
-    Player_work.value_C4 = pl->position;
+    Player_work.view_pos = pl->position;
     size.x               = 2;
     size.y               = 9;
     size.z               = 4;

@@ -35,10 +35,10 @@ void st05_em05_03_init(ST05_ACTOR *wp)
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
     wp->velocity.words[1]     = 0;
-    wp->value_6E              = 0;
-    wp->value_B0              = 0;
-    wp->value_B2              = 0;
-    wp->data_78               = NULL;
+    wp->life_6E               = 0;
+    wp->life_max_B0           = 0;
+    wp->life_prev_B2          = 0;
+    wp->box_78                = NULL;
     wp->data_10               = NULL;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
@@ -54,7 +54,7 @@ void st05_em05_03_main(ST05_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl2.value_2        = rand();
+    wp->ctl2.random_2       = rand();
     st05_em05_03_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
@@ -105,7 +105,7 @@ void st05_em05_03_action_1(ST05_OBJ *wp)
             wp->anim_AC = 0x13;
             break;
         case 1:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_1             = 4;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -123,7 +123,7 @@ void st05_em05_03_action_2(ST05_OBJ *wp)
             wp->anim_AC = 0x11;
             break;
         case 1:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2++;
                 wp->anim_AC = 0;
@@ -144,7 +144,7 @@ void st05_em05_03_action_3(ST05_OBJ *wp)
             wp->anim_AC = 0x12;
             break;
         case 1:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2++;
                 wp->anim_AC = 0;
@@ -220,7 +220,7 @@ void st05_stcom37_talk(ST05_OBJ *wp)
             }
             return;
         case 2:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_2 = temp_a1 - 1;
                 wp->anim_AC   = 0;
@@ -247,7 +247,7 @@ void st05_em07_07_init(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     wp->scale.words[0]     = 0x02000200;
     wp->scale.words[1]     = 0x200;
     wp->scale.v.pad        = 0x4210;
-    wp->value_78           = 0;
+    wp->box_78             = 0;
     y                      = wp->position.y + Scr_height_check(wp) - 0x4C0;
     wp->position.y         = y;
     wp->position_fixed.v.y = y << 16;
@@ -269,9 +269,9 @@ void st05_em07_07_descend(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall
             fall->speed_4.value -= 0x8000;
         }
     }
-    else if (scene->u_8.byte[1] == 4 && scene->value_10 >= 0x79)
+    else if (scene->u_8.b.sub_no == 4 && scene->frame_10 >= 0x79)
     {
-        fall->value_8 = 0;
+        fall->tilt_8  = 0;
         fall->step_A  = 0xE;
         fall->count_C = 0;
         wp->routine_0++;
@@ -283,12 +283,12 @@ void st05_em07_07_tilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     sint16 value;
 
-    if (scene->reserved00[7] == 0)
+    if (scene->routine_7 == 0)
     {
-        value = fall->value_8;
+        value = fall->tilt_8;
         if (value < 0x600)
         {
-            fall->value_8 = value + fall->step_A;
+            fall->tilt_8 = value + fall->step_A;
             if (!(++fall->count_C % 4))
             {
                 fall->step_A += 0x14;
@@ -296,18 +296,18 @@ void st05_em07_07_tilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
         }
         else
         {
-            fall->value_8        = 0x600;
-            fall->step_A         = 0xE;
-            fall->count_C        = 0;
-            scene->reserved00[7] = 1;
+            fall->tilt_8     = 0x600;
+            fall->step_A     = 0xE;
+            fall->count_C    = 0;
+            scene->routine_7 = 1;
         }
     }
-    if (scene->u_8.byte[1] == 6 && scene->value_10 >= 0xB)
+    if (scene->u_8.b.sub_no == 6 && scene->frame_10 >= 0xB)
     {
         wp->routine_0++;
     }
     EM_Char_Move2(wp);
-    *(uint16 *)0x1F800130 = fall->value_8;
+    *(uint16 *)0x1F800130 = fall->tilt_8;
     EM_World_Pos_Calc(wp);
 }
 
@@ -315,10 +315,10 @@ void st05_em07_07_untilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
 {
     sint16 value;
 
-    value = fall->value_8;
+    value = fall->tilt_8;
     if (value > 0)
     {
-        fall->value_8 = value - fall->step_A;
+        fall->tilt_8 = value - fall->step_A;
         if (!(++fall->count_C % 4))
         {
             fall->step_A += 0x14;
@@ -326,16 +326,16 @@ void st05_em07_07_untilt(ST05_OBJ *wp, STAGE_SCENE_WORK *scene, ST05_FALL *fall)
     }
     else
     {
-        fall->value_8 = 0;
+        fall->tilt_8 = 0;
     }
-    if (scene->u_8.byte[1] == 6 && scene->value_10 >= 0x33)
+    if (scene->u_8.b.sub_no == 6 && scene->frame_10 >= 0x33)
     {
         fall->count_0       = 0;
         fall->speed_4.value = 0x10000;
         wp->routine_0++;
     }
     EM_Char_Move2(wp);
-    *(uint16 *)0x1F800130 = fall->value_8;
+    *(uint16 *)0x1F800130 = fall->tilt_8;
     EM_World_Pos_Calc(wp);
 }
 
@@ -358,7 +358,7 @@ void st05_em0c_06_move(ST05_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     st05_em0c_06_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -370,7 +370,7 @@ void st05_em0c_06_move(ST05_ACTOR *wp)
     }
     else
     {
-        EM_Char_Set(wp, wp->anim_AC, wp->value_A4);
+        EM_Char_Set(wp, wp->anim_AC, wp->frame_A4);
     }
     Model_Shadow_Trans(wp, 0x30, 0x200, 0);
 }

@@ -39,13 +39,13 @@ void stcom08_move_init(STCOM08_WORK *wp)
     wp->scale.words[0]   = 0x1800180;
     wp->scale.words[1]   = 0x180;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     wp->position.y       = Scr_height_check(wp) - 100;
     wp->position_fixed.y = wp->position.y << 16;
     wp->home             = wp->position;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->velocity.x       = 0x10;
     wp->velocity.y       = 0;
     wp->velocity.z       = 0;

@@ -37,15 +37,15 @@ void shl04_main(SHL_WORK *wp)
         shl04_nop(wp, 1);
         Sound_call(0x125, 0, 0);
     }
-    if (tp->state_170 == 4)
+    if (tp->weapon_right_no == 4)
     {
-        if (tp->timer_51a != 0)
+        if (tp->weapon_4_bullet_left != 0)
         {
-            if (tp->timer_51a != 0x7FFF)
+            if (tp->weapon_4_bullet_left != 0x7FFF)
             {
-                tp->timer_51a--;
+                tp->weapon_4_bullet_left--;
             }
-            if (tp->value_100 <= D_80089AB6 && tp->value_174 != 0)
+            if (tp->upper_frame_no <= Weapon_4_anim_end && tp->shot_status_flag != 0)
             {
                 goto rotate;
             }
@@ -76,7 +76,7 @@ void shl04_atari_set(SHL_WORK *wp)
     pos.vx = tp->pos_3c8.vx + (tp->pos_3c8.vx - tp->pos_3c0.vx) * 4;
     pos.vy = tp->pos_3c8.vy + (tp->pos_3c8.vy - tp->pos_3c0.vy) * 4;
     pos.vz = tp->pos_3c8.vz + (tp->pos_3c8.vz - tp->pos_3c0.vz) * 4;
-    Set_Atari2(&tp->pos_3c8, 0x14, &pos, 8, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+    Set_Atari2(&tp->pos_3c8, 0x14, &pos, 8, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                flags | 0x88000000, 0, 0x80);
     wp->col_c4 = 0;
     wp->col_c8 = 0;
@@ -96,9 +96,9 @@ void shl04_tip_rotate(SHL_PLAYER *tp, SVECTOR *rot)
     MATRIX rm;
     MATRIX m;
 
-    pos.vx = D_800DD600->pos_20.vx;
-    pos.vy = D_800DD600->pos_20.vy;
-    pos.vz = D_800DD600->pos_20.vz;
+    pos.vx = Pl_model_joint_ptr->pos_20.vx;
+    pos.vy = Pl_model_joint_ptr->pos_20.vy;
+    pos.vz = Pl_model_joint_ptr->pos_20.vz;
     m      = tp->mtx_228;
     ApplyMatrix(&m, &pos, &v);
     RotMatrix(rot, &rm);

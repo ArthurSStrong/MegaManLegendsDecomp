@@ -31,7 +31,7 @@ void st14_spark_spinner_init(STAGE_SPIN *wp)
                 effect->flags_0   = 1;
                 effect->kind_2    = 0x18;
                 effect->variant_3 = 0;
-                effect->value_C   = wp->value_1;
+                effect->value_C   = wp->work_id_1;
             }
         }
     }

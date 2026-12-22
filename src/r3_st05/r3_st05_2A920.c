@@ -4,7 +4,7 @@
 void st05_w50_1e_move(STAGE_OBJ *wp)
 {
     st05_w50_1e_tbl[wp->routine_0](wp);
-    wp->value_48.value = 0;
+    wp->vel_z_48.value = 0;
 }
 
 void st05_w50_1e_init(STAGE_OBJ50 *wp)
@@ -157,16 +157,16 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
         case 10:
             if (Player_control_off(pl) != 0)
             {
-                pl->routine_0 = 3;
-                pl->routine_1 = 0;
-                pl->value_448 = 0x30;
-                pl->value_C   = 0;
+                pl->routine_0   = 3;
+                pl->routine_1   = 0;
+                pl->demo_seq_no = 0x30;
+                pl->value_C     = 0;
                 wp->routine_1++;
             }
             break;
         case 11:
-            pl->value_448 = 0x34;
-            wp->timer_C   = 0x10;
+            pl->demo_seq_no = 0x34;
+            wp->timer_C     = 0x10;
             wp->routine_1++;
             break;
         case 12:
@@ -178,7 +178,7 @@ void st05_w50_1e_close(ST05_PRIZE *wp)
             {
                 wp->flags_0 &= ~2;
             }
-            if (pl->flags_A7 < 0)
+            if (pl->step_ctl < 0)
             {
                 wp->routine_1++;
             }
@@ -248,7 +248,7 @@ sint32 st05_w50_1e_clear_check(void)
         Sce_flag_off(0x7E0);
         Sce_flag_off(0x236);
         Sce_flag_on(0x206);
-        Game_work.value_78 = 1;
+        Game_work.warp_flag = 1;
         return 1;
     }
     return 0;
@@ -342,8 +342,8 @@ void st05_w50_23_close(STAGE_OBJ50 *wp)
             }
             break;
         case 1:
-            pl->value_448 = 0x34;
-            wp->routine_2 = 0;
+            pl->demo_seq_no = 0x34;
+            wp->routine_2   = 0;
             wp->routine_1++;
             break;
         case 2:
@@ -359,7 +359,7 @@ void st05_w50_23_close(STAGE_OBJ50 *wp)
             }
             break;
         case 3:
-            if (pl->flags_A7 < 0)
+            if (pl->step_ctl < 0)
             {
                 Message_event_set(&wp->pos_38, 2, 0, 0x45);
                 Sce_flag_on(0x546);
@@ -452,12 +452,12 @@ void st05_w50_32_pl_set(STAGE_OBJ50 *wp)
     z                    = st05_w50_32_prize_tbl[wp->value_F].z_1A;
     STAGE_PL.fixed_428.x = x << 16;
     STAGE_PL.fixed_428.y = 0xFFFF0000;
-    STAGE_PL.value_440   = 0;
+    STAGE_PL.rot_saved_x = 0;
     STAGE_PL.pos_438.z   = z;
     STAGE_PL.fixed_428.z = z << 16;
-    STAGE_PL.value_442   = st05_w50_32_prize_tbl[wp->value_F].angle_1C;
-    STAGE_PL.value_444   = 0;
-    STAGE_PL.value_448   = 0;
+    STAGE_PL.rot_saved_y = st05_w50_32_prize_tbl[wp->value_F].angle_1C;
+    STAGE_PL.rot_saved_z = 0;
+    STAGE_PL.demo_seq_no = 0;
 }
 
 // A for (;;) loop that returns 0 at the end marker and breaks out to the gate check gives
@@ -483,7 +483,7 @@ sint32 st05_w50_32_gate_check(ST05_RACE *wp)
 
     i    = 0;
     pl   = &STAGE_PL;
-    item = st05_w50_32_course_tbl[wp->value_F].items_0;
+    item = st05_w50_32_course_tbl[wp->course_no_F].items_0;
     pos  = &wp->pos_14;
     for (;;)
     {
@@ -495,25 +495,25 @@ sint32 st05_w50_32_gate_check(ST05_RACE *wp)
         w = item->variant_4 + 1;
         if (item->flag_5 == 0)
         {
-            mid = (pl->position.z + pl->value_30) >> 1;
+            mid = (pl->position.z + pl->pos_prev_z) >> 1;
             d1  = w << 6;
             if (item->z_2 + d1 < mid || mid < item->z_2 - d1)
             {
                 goto next;
             }
-            a = pl->value_2C; // set twice: puts a in v1
+            a = pl->pos_prev_x; // set twice: puts a in v1
             a = x - a;
             b = x - pos->x;
         }
         else
         {
-            mid2 = (pl->position.x + pl->value_2C) >> 1;
+            mid2 = (pl->position.x + pl->pos_prev_x) >> 1;
             d2   = w << 6;
             if (x + d2 < mid2 || mid2 < x - d2)
             {
                 goto next;
             }
-            a = item->z_2 - pl->value_30;
+            a = item->z_2 - pl->pos_prev_z;
             b = item->z_2 - pos->z;
         }
         ext = a << 16;
@@ -752,8 +752,8 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             wp->routine_1++;
             if (st05_w50_32_rank != 0)
             {
-                if (Game_work_90[wp->value_F].kind_0 == 3 &&
-                    Sce_flag_test(wp->value_F + 0x201) == 0)
+                if (Game_work_90[wp->course_no_F].kind_0 == 3 &&
+                    Sce_flag_test(wp->course_no_F + 0x201) == 0)
                 {
                     wp->routine_2 = 3;
                 }
@@ -764,8 +764,8 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             }
             else
             {
-                if (Game_work_90[wp->value_F].kind_0 == 3 &&
-                    Sce_flag_test(wp->value_F + 0x201) == 0)
+                if (Game_work_90[wp->course_no_F].kind_0 == 3 &&
+                    Sce_flag_test(wp->course_no_F + 0x201) == 0)
                 {
                     wp->routine_2 = 5;
                 }
@@ -780,7 +780,8 @@ void st05_w50_32_main_1(ST05_RACE *wp)
             // fall through
         case 0:
             if (wp->time_48 >=
-                st05_w50_32_limit_tbl[wp->value_F].limit_0[Game_work_90[wp->value_F].kind_0])
+                st05_w50_32_limit_tbl[wp->course_no_F]
+                    .limit_0[Game_work_90[wp->course_no_F].kind_0])
             {
                 wp->routine_2 = 1;
                 wp->routine_1++;
@@ -1024,7 +1025,7 @@ void st05_w50_32_main_2(STAGE_OBJ *wp)
 void st05_w50_32_main(STAGE_OBJ *wp)
 {
     st05_w50_32_main_tbl[wp->routine_1](wp);
-    Moji_time_set(wp->value_48.value);
+    Moji_time_set(wp->vel_z_48.value);
 }
 
 void st05_w50_32_close(STAGE_OBJ50 *wp)
@@ -1058,7 +1059,7 @@ void st05_w50_32_close(STAGE_OBJ50 *wp)
                 Sound_work.volume_6 = 0x7F;
                 Sce_flag_off(0x7E0);
                 Sce_flag_off(0x200);
-                STAGE_GAME.value_78 = 1;
+                STAGE_GAME.warp_flag = 1;
                 Player_control_on(&Player_work);
                 Close_WORK_50(wp);
             }

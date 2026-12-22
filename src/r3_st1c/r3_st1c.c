@@ -19,21 +19,21 @@ void st1c_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.value_51].z0;
+    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
     STAGE_MAP_WORK_PTR->x1    = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                     = STAGE_MAP_TBL[Game_work.value_51].cells;
+    cells                     = STAGE_MAP_TBL[Game_work.area_no].cells;
     STAGE_PL_BYTE(0x44E)      = 0;
-    spawn                     = st1c_room_spawn_tbl[Game_work.value_51];
+    spawn                     = st1c_room_spawn_tbl[Game_work.area_no];
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
-    STAGE_MAP_WORK_PTR->exits = st1c_room_exit_tbl[Game_work.value_51];
+    STAGE_MAP_WORK_PTR->exits = st1c_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st1c_room_shade_tbl[st1c_room_shade_idx[Game_work.value_51]],
-                 st1c_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st1c_room_shade_tbl[st1c_room_shade_idx[Game_work.area_no]],
+                 st1c_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st1c_room_reset();
 }
@@ -47,11 +47,11 @@ void st1c_room_reset(void)
 // Runs the current room's script.
 void st1c_room_script(void)
 {
-    st1c_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st1c_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 // Room 0: opens the slot list for the exhibit level once (and closes slot 0 while
-// Game_work.value_52 < 8).
+// Game_work.sce_no < 8).
 void st1c_room0_script(STAGE_ROOM_WORK *wp)
 {
     sint32 level;
@@ -60,7 +60,7 @@ void st1c_room0_script(STAGE_ROOM_WORK *wp)
     if (wp->routine_4 == 0)
     {
         Sce_slot_open_list(&st1c_room0_script_list[level]);
-        if (STAGE_GAME_VALUE_52 < 8)
+        if (STAGE_GAME_SCE_NO < 8)
         {
             Sce_slot_close(0);
         }

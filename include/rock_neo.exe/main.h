@@ -60,23 +60,25 @@ typedef struct
 } DEBUG_TEXT;
 
 extern uint8 Disp_env_hold;
-extern volatile sint32 D_80098A90;
+extern volatile sint32 draw_sync_left;
 extern sint32 D_800D9B00;
-extern sint32 D_800D9BCC;
-extern sint32 D_800D9BD0;
-extern u_long D_8009BF88[][0x200];
-extern u_long D_8009AE48[][0x200];
-extern uint32 D_800806EC[][2];
-extern uint8 D_800C0FC0[];
+extern sint32 Time_frame_start;
+extern sint32 Time_frame_start2;
+extern u_long Pl_body_ot[][0x200];
+extern u_long Pl_body_ot2[][0x200];
+extern uint32 Prim_buf_tbl[][2]; // primitive buffer addresses, [mode][frame]
+extern uint8 Joy3[]; // third pad, drives Player_work2
 extern sint16 Cos_tbl[];
 extern sint16 Sin_tbl[];
-extern DEBUG_TEXT D_80080730[];
-extern DEBUG_TEXT D_80080858[];
-extern char D_800979A4[];
-extern char D_8009787C[], D_80097880[], D_80097884[], D_8009788C[];
-extern char D_80097894[], D_8009789C[], D_800978A4[], D_800978A8[];
-extern char D_800978AC[], D_800978B0[], D_800978B4[], D_800978B8[];
-extern char D_800978BC[], D_800978C0[], D_800978C4[], D_800978C8[];
+extern DEBUG_TEXT Exception_text_tbl[];
+extern DEBUG_TEXT Exception_msg_tbl[];
+extern char Exception_fmt_word[];
+extern char Exception_name_int[], Exception_name_mod[], Exception_name_tlbl[],
+    Exception_name_tlbs[];
+extern char Exception_name_adel[], Exception_name_ades[], Exception_name_ibe[],
+    Exception_name_dbe[];
+extern char Exception_name_sys[], Exception_name_bp[], Exception_name_ri[], Exception_name_cpu[];
+extern char Exception_name_ov[], Exception_name_1[], Exception_name_2[], Exception_name_3[];
 
 void __main(void);
 void StopCallback(void);

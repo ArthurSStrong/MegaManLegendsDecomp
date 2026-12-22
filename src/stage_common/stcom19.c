@@ -194,8 +194,8 @@ void stcom19_spawn(void)
     found = 0;
     for (i = 0; stcom19_D_0000[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == stcom19_D_0000[i].stage &&
-            Game_work.value_51 == stcom19_D_0000[i].room)
+        if (Game_work.stage_no == stcom19_D_0000[i].stage &&
+            Game_work.area_no == stcom19_D_0000[i].room)
         {
             found = 1;
             list  = stcom19_D_0000[i].list;

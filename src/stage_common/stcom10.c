@@ -15,11 +15,11 @@ void stcom10_move_init(STCOM10_WORK *wp)
 {
     wp->flags_0      = 1;
     wp->state.area_8 = wp->state.value_9 = -1;
-    wp->state.table_0                    = stcom10_area_tbl[Game_work.value_50][Game_work.value_51];
-    wp->state.area_4                     = NULL;
-    stcom10_E_0010[0].index              = -1;
-    stcom10_E_0010[0].flag               = 0xFF;
-    switch (Game_work.value_50)
+    wp->state.table_0       = stcom10_area_tbl[Game_work.stage_no][Game_work.area_no];
+    wp->state.area_4        = NULL;
+    stcom10_E_0010[0].index = -1;
+    stcom10_E_0010[0].flag  = 0xFF;
+    switch (Game_work.stage_no)
     {
         case 0:
             Sce_flag_off(0x630);
@@ -81,7 +81,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                                 dx      = pair->flag & 0x1F;
                                 if (mask & (0x80000000 >> dx))
                                 {
-                                    Sce_flag_on(area->list_8[pair->index].flag_14);
+                                    Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                                 }
                                 else
                                 {
@@ -95,7 +95,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                                 dx      = pair->flag & 0x1F;
                                 if (mask & (0x80000000 >> dx))
                                 {
-                                    Sce_flag_on(area->list_8[pair->index].flag_14);
+                                    Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                                 }
                                 else
                                 {
@@ -109,7 +109,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                                 dx      = pair->flag & 0x1F;
                                 if (mask & (0x80000000 >> dx))
                                 {
-                                    Sce_flag_on(area->list_8[pair->index].flag_14);
+                                    Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                                 }
                                 else
                                 {
@@ -123,7 +123,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                                 dx     = pair->flag & 0x1F;
                                 if (mask & (0x80000000 >> dx))
                                 {
-                                    Sce_flag_on(area->list_8[pair->index].flag_14);
+                                    Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                                 }
                                 else
                                 {
@@ -149,7 +149,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                         dx   = pair->flag & 0x1F;
                         if (mask & (0x80000000 >> dx))
                         {
-                            Sce_flag_on(area->list_8[pair->index].flag_14);
+                            Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                         }
                         break;
                     case 0x40:
@@ -157,7 +157,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                         dx   = pair->flag & 0x1F;
                         if (mask & (0x80000000 >> dx))
                         {
-                            Sce_flag_on(area->list_8[pair->index].flag_14);
+                            Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                         }
                         break;
                     case 0x60:
@@ -165,7 +165,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                         dx   = pair->flag & 0x1F;
                         if (mask & (0x80000000 >> dx))
                         {
-                            Sce_flag_on(area->list_8[pair->index].flag_14);
+                            Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                         }
                         break;
                     case 0xE0:
@@ -173,7 +173,7 @@ void stcom10_area_check(STCOM10_WORK *wp)
                         dx   = pair->flag & 0x1F;
                         if (mask & (0x80000000 >> dx))
                         {
-                            Sce_flag_on(area->list_8[pair->index].flag_14);
+                            Sce_flag_on(area->list_8[pair->index].sce_flag_14);
                         }
                         break;
                 }
@@ -202,7 +202,7 @@ void stcom10_area_spawn(STCOM10_WORK *wp)
     pair = stcom10_E_0010;
     for (spawn = area->list_8; spawn->flags_0 != -1; spawn++, i++)
     {
-        if (Sce_flag_test(spawn->flag_14))
+        if (Sce_flag_test(spawn->sce_flag_14))
         {
             continue;
         }
@@ -215,9 +215,9 @@ void stcom10_area_spawn(STCOM10_WORK *wp)
                     break;
                 }
                 obj->flags_0          = spawn->flags_0;
-                obj->kind_2           = spawn->value_2;
-                obj->value_3          = spawn->value_3;
-                obj->handler_4        = spawn->value_4;
+                obj->kind_2           = spawn->kind_2;
+                obj->value_3          = spawn->variant_3;
+                obj->handler_4        = spawn->handler_4;
                 obj->value_5          = spawn->value_5;
                 obj->value_C          = spawn->value_8;
                 obj->position_fixed.x = obj->position_fixed_prev.x = spawn->pos_C.x << 16;
@@ -238,9 +238,9 @@ void stcom10_area_spawn(STCOM10_WORK *wp)
                     break;
                 }
                 obj->flags_0          = spawn->flags_0;
-                obj->kind_2           = spawn->value_2;
-                obj->value_3          = spawn->value_3;
-                obj->handler_4        = spawn->value_4;
+                obj->kind_2           = spawn->kind_2;
+                obj->value_3          = spawn->variant_3;
+                obj->handler_4        = spawn->handler_4;
                 obj->value_5          = spawn->value_5;
                 obj->value_C          = spawn->value_8;
                 obj->position_fixed.x = obj->position_fixed_prev.x = spawn->pos_C.x << 16;
@@ -261,8 +261,8 @@ void stcom10_area_spawn(STCOM10_WORK *wp)
                     break;
                 }
                 obj->flags_0          = spawn->flags_0;
-                obj->kind_2           = spawn->value_2;
-                obj->value_3          = spawn->value_3;
+                obj->kind_2           = spawn->kind_2;
+                obj->value_3          = spawn->variant_3;
                 obj->value_C          = spawn->value_8;
                 obj->position_fixed.x = obj->position_fixed_prev.x = spawn->pos_C.x << 16;
                 obj->position_fixed.y = obj->position_fixed_prev.y = spawn->pos_C.y << 16;
@@ -282,8 +282,8 @@ void stcom10_area_spawn(STCOM10_WORK *wp)
                     break;
                 }
                 obj50->flags_0 = spawn->flags_0;
-                obj50->kind_2  = spawn->value_2;
-                obj50->value_3 = spawn->value_3;
+                obj50->kind_2  = spawn->kind_2;
+                obj50->value_3 = spawn->variant_3;
                 obj50->value_C = spawn->value_8;
                 obj50->pos_38  = spawn->pos_C;
                 obj50->x_1C    = spawn->pos_C.x;

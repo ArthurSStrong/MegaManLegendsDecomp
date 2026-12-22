@@ -9,15 +9,15 @@ typedef struct
 {
     sint8 flags_0;       // 00: -1 ends the list
     uint8 kind_1;        // 01: pool (0x20, 0x40, 0x60 or 0xE0, as Obj_id_class returns)
-    uint8 value_2;       // 02
-    uint8 value_3;       // 03
-    uint8 value_4;       // 04
+    uint8 kind_2;        // 02
+    uint8 variant_3;     // 03
+    uint8 handler_4;     // 04
     uint8 value_5;       // 05
     uint8 reserved06;    // 06
     uint8 rotation_7;    // 07: rotation.y / 16
     uint32 value_8;      // 08
     STCOM_SVECTOR pos_C; // 0C
-    sint32 flag_14;      // 14: scene flag: set once the object is gone, and then not spawned
+    sint32 sce_flag_14;      // 14: scene flag: set once the object is gone, and then not spawned
 } STCOM10_SPAWN;
 
 // An area of the room: a box of map cells (512 units) and the objects spawned in it.
@@ -107,7 +107,7 @@ typedef struct
 typedef void (*STCOM10_FUNC)(STCOM10_WORK *wp);
 
 extern STCOM10_FUNC stcom10_move_tbl[]; // routine_0 handlers (stcom10_move)
-// Area tables by stage (Game_work.value_50) and room (value_51).
+// Area tables by stage (Game_work.stage_no) and room (area_no).
 extern STCOM10_AREA **stcom10_area_tbl[];
 extern uint32 stcom10_E_0000;         // the pools' allocation masks at the last area change: 0x5A4
 extern uint32 stcom10_E_0004;         // 0x3C0

@@ -22,7 +22,7 @@ void shl0c_init(SHL_WORK *wp)
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
     Homing_target_clear(wp->bit_d);
-    wp->value_f = Player_work.value_558;
+    wp->value_f = Player_work.weapon_12_sp_perform;
     rot.vx      = Camera_pitch_get();
     rot.vy      = Player_work.rot.vy & 0xFFF;
     rot.vz      = 0;
@@ -75,16 +75,16 @@ void shl0c_main(SHL_WORK *wp)
     {
         Player_work.value_44c |= 1;
     }
-    if (Player_work.timer_55a == 0)
+    if (Player_work.weapon_12_bullet_left == 0)
     {
     end:
         Sound_call2(0x135, &wp->pos);
         Close_PL_SHL_WORK(wp);
         return;
     }
-    if (Player_work.timer_55a != 0x7FFF)
+    if (Player_work.weapon_12_bullet_left != 0x7FFF)
     {
-        Player_work.timer_55a--;
+        Player_work.weapon_12_bullet_left--;
     }
     rot.vx = Camera_pitch_get();
     rot.vy = Player_work.rot.vy & 0xFFF;
@@ -113,7 +113,7 @@ void shl0c_main(SHL_WORK *wp)
 
 uint8 shl0c_fire_released(void)
 {
-    if ((PLAYER_WORK_PTR->pad_11c & PLAYER_WORK_PTR->value_13c) && Pl_shot_busy(&Player_work))
+    if ((PLAYER_WORK_PTR->pad_cur & PLAYER_WORK_PTR->key_shot_r) && Pl_shot_busy(&Player_work))
     {
         return 0;
     }
@@ -128,9 +128,9 @@ void shl0c_atari_set(SHL_WORK *wp)
     p.vx = (wp->fpos.w.x + (wp->vel.vx << 10)) >> 16;
     p.vy = (wp->fpos.w.y + (wp->vel.vy << 10)) >> 16;
     p.vz = (wp->fpos.w.z + (wp->vel.vz << 10)) >> 16;
-    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0, wp->value_1, &wp->col_c4, 0x2000001, 0,
+    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0, wp->work_id_1, &wp->col_c4, 0x2000001, 0,
               0x80);
-    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0x4000, wp->value_1, &wp->col_bc,
+    Set_Atari(&p, shl0c_atari_size_tbl[wp->value_f], 0, 0x4000, wp->work_id_1, &wp->col_bc,
               0x28000001, 0, 0x80);
     wp->col_bc = 0;
     wp->col_c0 = 0;

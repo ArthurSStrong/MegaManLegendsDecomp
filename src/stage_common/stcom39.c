@@ -6,14 +6,14 @@
 #define ASM_DIR TARGET_ASM "/stage_common/stcom39"
 
 // Three empty handlers (room routines that do nothing).
-void stcom39_func_0000(void)
+void stcom39_nop_0(void)
 {
 }
 
-void stcom39_func_0008(void)
+void stcom39_nop_1(void)
 {
 }
 
-void stcom39_func_0010(void)
+void stcom39_nop_2(void)
 {
 }

@@ -5,15 +5,17 @@
 
 // Small data reached through $gp
 sint32 D_80097C3C;
-sint8 D_80097C40;
-sint16 D_800981BC, D_800981BE, D_800981C0, D_800981C2;
-sint16 D_800981D0, D_800981D2, D_800981E2;
-sint16 D_800981EE, D_800981F2, D_8009823A, D_8009823E, D_80098240;
-sint16 D_80098208, D_8009820A, D_8009820C, D_8009820E;
-sint16 D_80098212, D_80098236, D_8009824C, D_8009825A, D_80098276;
-sint16 D_8009827C, D_8009827E, D_8009828C, D_8009828E;
-sint16 D_800982FA, D_800982FC, D_800982FE;
-sint8 D_80098340, D_80098344, D_80098348, D_8009834C;
+sint8 print_page_timer;
+sint16 Sce_st03_file, Sce_st03_area0_file, Sce_st03_area1_file, Sce_st03_area2_file;
+sint16 Sce_st04_file, Sce_st04_area0_file, Sce_st05_area0_file;
+sint16 Sce_st06_area0_file, Sce_st06_area2_file;
+sint16 Sce_st0B_area0_file, Sce_st0B_area2_file, Sce_st0B_area3_file;
+sint16 Sce_st07_area5_file, Sce_st07_area6_file, Sce_st07_area7_file, Sce_st07_area8_file;
+sint16 Sce_st08_area0_file, Sce_st0A_area0_file, Sce_st0C_file;
+sint16 Sce_st0D_area0_file, Sce_st0F_area2_file;
+sint16 Sce_st10_file, Sce_st10_area0_file, Sce_st11_file, Sce_st11_area0_file;
+sint16 Sce_st1B_area0_file, Sce_st1B_area1_file, Sce_st1B_area2_file;
+sint8 print_rainbow, print_rainbow_color, print_rainbow_timer, print_rainbow_start;
 sint32 D_80098A08, D_800989AC;
 
 void Sce_init_st03(void)
@@ -25,30 +27,30 @@ void Sce_init_st03(void)
         case 0:
             if (Sce_flag_test(0xC))
             {
-                D_800981BC = 0x32;
+                Sce_st03_file = 0x32;
             }
             else
             {
-                D_800981BC = 0x31;
+                Sce_st03_file = 0x31;
             }
             return;
         case 1:
-            D_800981BC = 0x32;
-            id         = 0x36;
+            Sce_st03_file = 0x32;
+            id            = 0x36;
             break;
         case 2:
         case 3:
         case 4:
         case 5:
-            D_800981BC = 0x32;
-            id         = 0x34;
+            Sce_st03_file = 0x32;
+            id            = 0x34;
             break;
         default:
-            D_800981BC = 0x32;
-            id         = 0x35;
+            Sce_st03_file = 0x32;
+            id            = 0x35;
             break;
     }
-    D_800981BE = D_800981C0 = D_800981C2 = id;
+    Sce_st03_area0_file = Sce_st03_area1_file = Sce_st03_area2_file = id;
 }
 
 void Sce_init_st04(void)
@@ -60,37 +62,37 @@ void Sce_init_st04(void)
         case 0:
             if (Sce_flag_test(6) && !Sce_flag_test(0x59))
             {
-                D_800981D0 = 0x3D;
+                Sce_st04_file = 0x3D;
             }
             else
             {
-                D_800981D0 = 0x3C;
+                Sce_st04_file = 0x3C;
             }
             return;
         case 1:
-            D_800981D0 = 0x3C;
-            id         = 0x3F;
+            Sce_st04_file = 0x3C;
+            id            = 0x3F;
             break;
         case 2:
         case 3:
-            D_800981D0 = 0x3C;
-            id         = 0x40;
+            Sce_st04_file = 0x3C;
+            id            = 0x40;
             break;
         case 4:
         case 5:
-            D_800981D0 = 0x3C;
-            id         = 0x41;
+            Sce_st04_file = 0x3C;
+            id            = 0x41;
             break;
         case 11:
-            D_800981D0 = 0x3C;
-            id         = 0x43;
+            Sce_st04_file = 0x3C;
+            id            = 0x43;
             break;
         default:
-            D_800981D0 = 0x3C;
-            id         = 0x42;
+            Sce_st04_file = 0x3C;
+            id            = 0x42;
             break;
     }
-    D_800981D2 = id;
+    Sce_st04_area0_file = id;
 }
 
 void Sce_init_st05(void)
@@ -144,7 +146,7 @@ void Sce_init_st05(void)
                 break;
         }
     }
-    D_800981E2 = id;
+    Sce_st05_area0_file = id;
 }
 
 void Sce_init_st06(void)
@@ -154,14 +156,14 @@ void Sce_init_st06(void)
     switch (C8001F828_GAME_52)
     {
         case 0:
-            D_800981EE = 0x59;
+            Sce_st06_area0_file = 0x59;
             if (Sce_flag_test(0x630))
             {
-                D_800981F2 = 0x61;
+                Sce_st06_area2_file = 0x61;
             }
             else
             {
-                D_800981F2 = 0x5F;
+                Sce_st06_area2_file = 0x5F;
             }
             return;
         case 1:
@@ -177,18 +179,20 @@ void Sce_init_st06(void)
             id = 0x5C;
             break;
     }
-    D_800981EE = id;
+    Sce_st06_area0_file = id;
 }
 
 void Sce_init_st07(void)
 {
     if (C8001F828_GAME_52 == 6)
     {
-        D_80098208 = D_8009820A = D_8009820C = D_8009820E = 0x67;
+        Sce_st07_area5_file = Sce_st07_area6_file = Sce_st07_area7_file = Sce_st07_area8_file =
+            0x67;
     }
     else
     {
-        D_80098208 = D_8009820A = D_8009820C = D_8009820E = 0x66;
+        Sce_st07_area5_file = Sce_st07_area6_file = Sce_st07_area7_file = Sce_st07_area8_file =
+            0x66;
     }
 }
 
@@ -214,7 +218,7 @@ void Sce_init_st08(void)
             id = 0x6B;
             break;
     }
-    D_80098212 = id;
+    Sce_st08_area0_file = id;
 }
 
 void Sce_init_st0A(void)
@@ -237,7 +241,7 @@ void Sce_init_st0A(void)
             id = 0x78;
             break;
     }
-    D_80098236 = id;
+    Sce_st0A_area0_file = id;
 }
 
 void Sce_init_st0B(void)
@@ -248,14 +252,14 @@ void Sce_init_st0B(void)
     {
         if (Sce_flag_test(0x1C))
         {
-            D_8009823A = 0x7A;
-            D_8009823E = 0x7C;
-            D_80098240 = -1;
+            Sce_st0B_area0_file = 0x7A;
+            Sce_st0B_area2_file = 0x7C;
+            Sce_st0B_area3_file = -1;
             return;
         }
         if (Sce_flag_test(0x1B))
         {
-            D_8009823A = D_8009823E = D_80098240 = -1;
+            Sce_st0B_area0_file = Sce_st0B_area2_file = Sce_st0B_area3_file = -1;
             return;
         }
         id = 0x7A;
@@ -264,7 +268,7 @@ void Sce_init_st0B(void)
     {
         id = 0x7B;
     }
-    D_8009823E = D_80098240 = id;
+    Sce_st0B_area2_file = Sce_st0B_area3_file = id;
 }
 
 void Sce_init_st0C(void)
@@ -287,7 +291,7 @@ void Sce_init_st0C(void)
             id = 0x81;
             break;
     }
-    D_8009824C = id;
+    Sce_st0C_file = id;
 }
 
 void Sce_init_st0D(void)
@@ -310,7 +314,7 @@ void Sce_init_st0D(void)
             id = 0x87;
             break;
     }
-    D_8009825A = id;
+    Sce_st0D_area0_file = id;
 }
 
 void Sce_init_st0F(void)
@@ -337,7 +341,7 @@ void Sce_init_st0F(void)
             id = 0x91;
             break;
     }
-    D_80098276 = id;
+    Sce_st0F_area2_file = id;
 }
 
 void Sce_init_st10(void)
@@ -345,25 +349,25 @@ void Sce_init_st10(void)
     switch (C8001F828_GAME_52)
     {
         case 1:
-            D_8009827C = 0x93;
+            Sce_st10_file = 0x93;
             break;
         default:
-            D_8009827C = 0x94;
+            Sce_st10_file = 0x94;
             break;
     }
     switch (C8001F828_GAME_52)
     {
         case 0:
         case 1:
-            D_8009827E = 0x95;
+            Sce_st10_area0_file = 0x95;
             break;
         case 2:
         case 3:
         case 4:
-            D_8009827E = 0x96;
+            Sce_st10_area0_file = 0x96;
             break;
         default:
-            D_8009827E = 0x97;
+            Sce_st10_area0_file = 0x97;
             break;
     }
 }
@@ -373,25 +377,25 @@ void Sce_init_st11(void)
     switch (C8001F828_GAME_52)
     {
         case 1:
-            D_8009828C = 0x9D;
+            Sce_st11_file = 0x9D;
             break;
         default:
-            D_8009828C = 0x9E;
+            Sce_st11_file = 0x9E;
             break;
     }
     switch (C8001F828_GAME_52)
     {
         case 0:
         case 1:
-            D_8009828E = 0x9F;
+            Sce_st11_area0_file = 0x9F;
             break;
         case 2:
         case 3:
         case 4:
-            D_8009828E = 0xA0;
+            Sce_st11_area0_file = 0xA0;
             break;
         default:
-            D_8009828E = 0xA1;
+            Sce_st11_area0_file = 0xA1;
             break;
     }
 }
@@ -417,10 +421,10 @@ void Sce_init_st1B(void)
         default:
             return;
     }
-    D_800982FA = D_800982FC = D_800982FE = id;
+    Sce_st1B_area0_file = Sce_st1B_area1_file = Sce_st1B_area2_file = id;
 }
 
-// Debug printf into the D_800BEAD8 text buffer (%-flags, width, l, X/x/d/i/u/o/b/c/s, $-escapes).
+// Debug printf into the Print_buf text buffer (%-flags, width, l, X/x/d/i/u/o/b/c/s, $-escapes).
 // fmt is `const char *`: its reads are then unchanging, so sched may move them above the stores
 // to fmt's stack slot (the digit loop and the 'l' test load before storing fmt + 1, as retail).
 // Each numeric case reads its argument as `(mode & 0x10000000) ? long : int` (both arms the
@@ -443,24 +447,24 @@ void Print(uint32 flags, const char *fmt, ...)
     {
         return;
     }
-    if (D_80098824)
+    if (Draw_stop)
     {
         return;
     }
-    if (*(sint8 *)&D_800987D4 != 0 && *(sint8 *)&D_800987D4 != *(sint8 *)&D_800987DC)
+    if (*(sint8 *)&Print_page != 0 && *(sint8 *)&Print_page != *(sint8 *)&Print_page_cur)
     {
         return;
     }
-    if (D_8009893C >= D_800BEF88)
+    if (Print_ptr >= Print_buf_end)
     {
         return;
     }
-    *D_8009893C++ = (flags & 0x100) >> 8;
-    *D_8009893C++ = flags;
-    *D_8009893C++ = flags >> 9;
-    *D_8009893C++ = (flags >> 17) & 7;
-    mode          = 0;
-    ap            = (sint32 *)(&fmt + 1);
+    *Print_ptr++ = (flags & 0x100) >> 8;
+    *Print_ptr++ = flags;
+    *Print_ptr++ = flags >> 9;
+    *Print_ptr++ = (flags >> 17) & 7;
+    mode         = 0;
+    ap           = (sint32 *)(&fmt + 1);
     while (*fmt)
     {
         c = *fmt;
@@ -483,7 +487,7 @@ void Print(uint32 flags, const char *fmt, ...)
                     mode |= 0x40000000;
                     break;
                 case '%':
-                    *D_8009893C++ = '%';
+                    *Print_ptr++ = '%';
                     continue;
                 default:
                     fmt--;
@@ -524,7 +528,7 @@ void Print(uint32 flags, const char *fmt, ...)
                 case 'x':
                     mode &= 0xF7FFF00F;
                     val = (mode & 0x10000000) ? (ap += 1)[-1] : (ap += 1)[-1];
-                    D_8009893C += print_number(mode | 0xF, val, D_8009893C, width);
+                    Print_ptr += print_number(mode | 0xF, val, Print_ptr, width);
                     break;
                 case 'd':
                 case 'i':
@@ -535,38 +539,38 @@ void Print(uint32 flags, const char *fmt, ...)
                         mode &= ~0xFF0;
                         mode |= 0x2D0;
                     }
-                    D_8009893C += print_number(mode | 9, val, D_8009893C, width);
+                    Print_ptr += print_number(mode | 9, val, Print_ptr, width);
                     break;
                 case 'u':
                     val = (mode & 0x10000000) ? (ap += 1)[-1] : (ap += 1)[-1];
-                    D_8009893C += print_number(mode | 9, val, D_8009893C, width);
+                    Print_ptr += print_number(mode | 9, val, Print_ptr, width);
                     break;
                 case 'o':
                     mode &= 0xF7FFF00F;
                     val = (mode & 0x10000000) ? (ap += 1)[-1] : (ap += 1)[-1];
-                    D_8009893C += print_number(mode | 7, val, D_8009893C, width);
+                    Print_ptr += print_number(mode | 7, val, Print_ptr, width);
                     break;
                 case 'b':
                     mode &= 0xF7FFF00F;
                     val = (mode & 0x10000000) ? (ap += 1)[-1] : (ap += 1)[-1];
-                    D_8009893C += print_number(mode | 1, val, D_8009893C, width);
+                    Print_ptr += print_number(mode | 1, val, Print_ptr, width);
                     break;
                 case 'c':
-                    *D_8009893C++ = *(char *)((ap += 1) - 1);
+                    *Print_ptr++ = *(char *)((ap += 1) - 1);
                     break;
                 case 's':
                     s = (char *)(ap += 1)[-1];
-                    while ((*D_8009893C++ = *s++) != '\0')
+                    while ((*Print_ptr++ = *s++) != '\0')
                     {
                         if (width-- == 0)
                         {
                             break;
                         }
                     }
-                    D_8009893C--;
+                    Print_ptr--;
                     while (width-- > 0)
                     {
-                        *D_8009893C++ = ' ';
+                        *Print_ptr++ = ' ';
                     }
                     break;
                 default:
@@ -583,30 +587,30 @@ void Print(uint32 flags, const char *fmt, ...)
                 if (val == '$')
                 {
                     fmt++;
-                    *D_8009893C++ = '$';
+                    *Print_ptr++ = '$';
                 }
                 else if ((uint32)(val - 'A') < 0x1C)
                 {
                     fmt++;
-                    *D_8009893C++ = val + 0x3E;
+                    *Print_ptr++ = val + 0x3E;
                 }
             }
             else
             {
-                *D_8009893C++ = c;
+                *Print_ptr++ = c;
             }
             fmt++;
         }
     }
-    *D_8009893C++ = 0;
+    *Print_ptr++ = 0;
 }
 
 void Print_clear(void)
 {
-    D_800BEAD8[0] = 0;
-    D_8009893C    = D_800BEAD8;
-    D_800987D4    = 0;
-    D_800987DC    = 0;
+    Print_buf[0]   = 0;
+    Print_ptr      = Print_buf;
+    Print_page     = 0;
+    Print_page_cur = 0;
 }
 
 void Print_draw(void)
@@ -625,7 +629,7 @@ void Print_draw(void)
     {
         return;
     }
-    if (D_80098824)
+    if (Draw_stop)
     {
         return;
     }
@@ -633,59 +637,59 @@ void Print_draw(void)
     {
         if (Joy2.pressed & 0x10)
         {
-            D_80097C40 = 0;
-            D_800987DC++;
+            print_page_timer = 0;
+            Print_page_cur++;
         }
         else if (Joy2.held & 0x10)
         {
-            if (D_80097C40 >= 0x10)
+            if (print_page_timer >= 0x10)
             {
-                D_800987DC++;
+                Print_page_cur++;
             }
             else
             {
-                D_80097C40++;
+                print_page_timer++;
             }
         }
         else if (Joy2.pressed & 0x40)
         {
-            D_80097C40 = 0;
-            D_800987DC--;
+            print_page_timer = 0;
+            Print_page_cur--;
         }
         else if (Joy2.held & 0x40)
         {
-            if (D_80097C40 >= 0x10)
+            if (print_page_timer >= 0x10)
             {
-                D_800987DC--;
+                Print_page_cur--;
             }
             else
             {
-                D_80097C40++;
+                print_page_timer++;
             }
         }
-        if ((sint8)D_800987DC >= 0x1F)
+        if ((sint8)Print_page_cur >= 0x1F)
         {
-            D_800987DC = 0;
+            Print_page_cur = 0;
         }
-        if ((sint8)D_800987DC < 0)
+        if ((sint8)Print_page_cur < 0)
         {
-            D_800987DC = 0x1E;
+            Print_page_cur = 0x1E;
         }
     }
-    if (D_8009893C == D_800BEAD8)
+    if (Print_ptr == Print_buf)
     {
         return;
     }
-    if (++D_80098348 == 10)
+    if (++print_rainbow_timer == 10)
     {
-        D_80098348 = 0;
-        if (++D_8009834C == 5)
+        print_rainbow_timer = 0;
+        if (++print_rainbow_start == 5)
         {
-            D_8009834C = 0;
+            print_rainbow_start = 0;
         }
     }
-    p = D_800BEAD8;
-    while (p < D_8009893C)
+    p = Print_buf;
+    while (p < Print_ptr)
     {
         hi  = *p++;
         x   = *p++ | (hi << 8);
@@ -697,12 +701,12 @@ void Print_draw(void)
             switch (*p)
             {
                 case 0:
-                    D_80098340 = 0;
+                    print_rainbow = 0;
                     p++;
                     goto next;
                 case 7:
-                    D_80098340 ^= 1;
-                    D_80098344 = D_8009834C;
+                    print_rainbow ^= 1;
+                    print_rainbow_color = print_rainbow_start;
                     p++;
                     continue;
                 case 8:
@@ -724,16 +728,16 @@ void Print_draw(void)
                     x += 8;
                     break;
                 default:
-                    if (D_80098340 == 0)
+                    if (print_rainbow == 0)
                     {
                         c = col;
                     }
                     else
                     {
-                        c = D_80089888[D_80098344];
-                        if (++D_80098344 == 5)
+                        c = Print_rainbow_tbl[print_rainbow_color];
+                        if (++print_rainbow_color == 5)
                         {
-                            D_80098344 = 0;
+                            print_rainbow_color = 0;
                         }
                     }
                     if (*p >= 0x5F)
@@ -756,7 +760,7 @@ void Print_draw(void)
                     sp->y0   = y;
                     sp->u0   = ((*p & 1) << 3) - 0x10;
                     sp->v0   = (*p & 0xFE) << 2;
-                    sp->clut = D_80097C44[c];
+                    sp->clut = Print_clut_tbl[c];
                     x += 8;
                     addPrim(&Disp_env_ptr->layer[0], sp);
                     break;
@@ -769,7 +773,7 @@ void Print_draw(void)
     C8001F828_PRIM_PTR = (uint8 *)(dm + 1);
     SetDrawMode(dm, 0, 0, 0x1F, NULL);
     addPrim(&Disp_env_ptr->layer[0], dm);
-    D_8009893C = D_800BEAD8;
+    Print_ptr = Print_buf;
 }
 
 // Number formatter. buf[32] gives retail's frame and 'while (n++ < width - orig)' its pad loop;
@@ -790,7 +794,7 @@ sint32 print_number(uint32 flags, sint32 val, uint8 *out, sint32 width)
     base = (flags & 0xF) + 1;
     do
     {
-        buf[n++] = D_80097C64[(uint32)val % base];
+        buf[n++] = Print_digit_tbl[(uint32)val % base];
         val      = (uint32)val / base;
     } while (val != 0);
     prefix = flags & 0xFF0;
@@ -879,7 +883,7 @@ void map_tile_all_scan(void)
     sint32 y1;
     sint32 tile;
 
-    D_8009886C = 0;
+    Map_near_num = 0;
     GTE_SET_TR(C8001F828_TR_B);
     y0   = *(uint8 *)0x1F800041;
     y1   = *(uint8 *)0x1F800043;
@@ -928,15 +932,15 @@ void map_tile_window(void)
     sint32 y;
     sint32 yaw;
 
-    D_8009886C = 0;
+    Map_near_num = 0;
     GTE_SET_TR(C8001F828_TR_B);
     if ((*(uint8 *)0x1F800078 & 4) && *(uint8 *)0x1F800074 < 3U)
     {
-        C8001F828_S16(0x1F800076) = D_80097C84[*(uint8 *)0x1F800074];
+        C8001F828_S16(0x1F800076) = Map_depth_max_tbl2[*(uint8 *)0x1F800074];
     }
     else
     {
-        C8001F828_S16(0x1F800076) = D_80097C78[*(uint8 *)0x1F800074];
+        C8001F828_S16(0x1F800076) = Map_depth_max_tbl[*(uint8 *)0x1F800074];
     }
     cx = rsin(Camera_work.rot_B8.vy);
     cz = rcos(Camera_work.rot_B8.vy);
@@ -1298,11 +1302,11 @@ void map_tile_lod_draw(sint32 x, sint32 y, uint16 id)
     }
     else
     {
-        n = D_8009886C;
+        n = Map_near_num;
         if (n < 0x80)
         {
-            D_800BBE50[n] = (x << 24) | (y << 16) | id;
-            D_8009886C    = n + 1;
+            Map_near_list[n] = (x << 24) | (y << 16) | id;
+            Map_near_num     = n + 1;
         }
         return;
     }
@@ -1371,66 +1375,66 @@ void map_tile_model_draw(uint8 *data, C8001F828_SVEC *pos, uint32 id)
     oz            = pos->vz << C8001F828_SHIFT;
     while (left != 0)
     {
-        sz1             = face[0];
-        scr->v_70[0].vy = oy;
-        sz2             = face[1];
+        sz1                = face[0];
+        scr->vert_70[0].vy = oy;
+        sz2                = face[1];
         left--;
-        scr->v_70[1].vy = oy;
-        scr->v_70[2].vy = oy;
-        sz3             = face[2];
+        scr->vert_70[1].vy = oy;
+        scr->vert_70[2].vy = oy;
+        sz3                = face[2];
         if (id & 1)
         {
-            scr->v_70[0].vz = -(((sz1 << 24) >> 24) << sh);
-            scr->v_70[0].vx = ((sz1 << 8) >> 24) << sh;
-            scr->v_70[1].vz = -((sz1 >> 24) << sh);
-            scr->v_70[1].vx = ((sz2 << 16) >> 24) << sh;
-            scr->v_70[2].vz = -(((sz2 << 8) >> 24) << sh);
-            scr->v_70[2].vx = ((sz3 << 24) >> 24) << sh;
-            scr->v_70[3].vz = -(((sz3 << 16) >> 24) << sh);
-            scr->v_70[3].vx = (sz3 >> 24) << sh;
+            scr->vert_70[0].vz = -(((sz1 << 24) >> 24) << sh);
+            scr->vert_70[0].vx = ((sz1 << 8) >> 24) << sh;
+            scr->vert_70[1].vz = -((sz1 >> 24) << sh);
+            scr->vert_70[1].vx = ((sz2 << 16) >> 24) << sh;
+            scr->vert_70[2].vz = -(((sz2 << 8) >> 24) << sh);
+            scr->vert_70[2].vx = ((sz3 << 24) >> 24) << sh;
+            scr->vert_70[3].vz = -(((sz3 << 16) >> 24) << sh);
+            scr->vert_70[3].vx = (sz3 >> 24) << sh;
         }
         else
         {
-            scr->v_70[0].vx = ((sz1 << 24) >> 24) << sh;
-            scr->v_70[0].vz = ((sz1 << 8) >> 24) << sh;
-            scr->v_70[1].vx = (sz1 >> 24) << sh;
-            scr->v_70[1].vz = ((sz2 << 16) >> 24) << sh;
-            scr->v_70[2].vx = ((sz2 << 8) >> 24) << sh;
-            scr->v_70[2].vz = ((sz3 << 24) >> 24) << sh;
-            scr->v_70[3].vx = ((sz3 << 16) >> 24) << sh;
-            scr->v_70[3].vz = (sz3 >> 24) << sh;
+            scr->vert_70[0].vx = ((sz1 << 24) >> 24) << sh;
+            scr->vert_70[0].vz = ((sz1 << 8) >> 24) << sh;
+            scr->vert_70[1].vx = (sz1 >> 24) << sh;
+            scr->vert_70[1].vz = ((sz2 << 16) >> 24) << sh;
+            scr->vert_70[2].vx = ((sz2 << 8) >> 24) << sh;
+            scr->vert_70[2].vz = ((sz3 << 24) >> 24) << sh;
+            scr->vert_70[3].vx = ((sz3 << 16) >> 24) << sh;
+            scr->vert_70[3].vz = (sz3 >> 24) << sh;
         }
         if (id & 2)
         {
-            scr->v_70[0].vx = ox - scr->v_70[0].vx;
-            scr->v_70[0].vz = oz - scr->v_70[0].vz;
-            scr->v_70[1].vx = ox - scr->v_70[1].vx;
-            scr->v_70[1].vz = oz - scr->v_70[1].vz;
-            scr->v_70[2].vx = ox - scr->v_70[2].vx;
-            scr->v_70[2].vz = oz - scr->v_70[2].vz;
+            scr->vert_70[0].vx = ox - scr->vert_70[0].vx;
+            scr->vert_70[0].vz = oz - scr->vert_70[0].vz;
+            scr->vert_70[1].vx = ox - scr->vert_70[1].vx;
+            scr->vert_70[1].vz = oz - scr->vert_70[1].vz;
+            scr->vert_70[2].vx = ox - scr->vert_70[2].vx;
+            scr->vert_70[2].vz = oz - scr->vert_70[2].vz;
         }
         else
         {
-            scr->v_70[0].vx += ox;
-            scr->v_70[0].vz += oz;
-            scr->v_70[1].vx += ox;
-            scr->v_70[1].vz += oz;
-            scr->v_70[2].vx += ox;
-            scr->v_70[2].vz += oz;
+            scr->vert_70[0].vx += ox;
+            scr->vert_70[0].vz += oz;
+            scr->vert_70[1].vx += ox;
+            scr->vert_70[1].vz += oz;
+            scr->vert_70[2].vx += ox;
+            scr->vert_70[2].vz += oz;
         }
-        C8001F828_GTE_LDV3C(scr->v_70);
-        scr->v_70[3].vy = oy;
+        C8001F828_GTE_LDV3C(scr->vert_70);
+        scr->vert_70[3].vy = oy;
         GTE_NOP2();
         GTE_RTPT();
         if (id & 2)
         {
-            scr->v_70[3].vx = ox - scr->v_70[3].vx;
-            scr->v_70[3].vz = oz - scr->v_70[3].vz;
+            scr->vert_70[3].vx = ox - scr->vert_70[3].vx;
+            scr->vert_70[3].vz = oz - scr->vert_70[3].vz;
         }
         else
         {
-            scr->v_70[3].vx += ox;
-            scr->v_70[3].vz += oz;
+            scr->vert_70[3].vx += ox;
+            scr->vert_70[3].vz += oz;
         }
         C8001F828_GTE_NCLIP();
         flags = face[-1];
@@ -1453,7 +1457,7 @@ void map_tile_model_draw(uint8 *data, C8001F828_SVEC *pos, uint32 id)
         }
         else
         {
-            GTE_LDV0(&scr->v_70[3]);
+            GTE_LDV0(&scr->vert_70[3]);
             C8001F828_GTE_RTPS();
             scr->rgbc_14 = (flags & 0x03FFFFFF) | 0x2C000000;
             GTE_STSXY2(&pk[8]);
@@ -1586,10 +1590,10 @@ void map_tile_near_draw(void)
     sint32 *scr;
 
     scr   = (sint32 *)0x1F800130;
-    count = D_8009886C;
+    count = Map_near_num;
     for (i = 0; i < count; i++)
     {
-        e     = D_800BBE50[i];
+        e     = Map_near_list[i];
         sv.vx = ((e >> 24) << 9) - 0x7F00;
         sv.vz = (((e >> 16) & 0xFF) << 9) - 0x7F00;
         id    = e & 0xFFFF;
@@ -1672,66 +1676,66 @@ void map_tile_model_draw2(uint8 *data, C8001F828_SVEC *pos, uint32 id)
     oz            = pos->vz << C8001F828_SHIFT;
     while (left != 0)
     {
-        sz1             = face[0];
-        scr->v_70[0].vy = oy;
-        sz2             = face[1];
+        sz1                = face[0];
+        scr->vert_70[0].vy = oy;
+        sz2                = face[1];
         left--;
-        scr->v_70[1].vy = oy;
-        scr->v_70[2].vy = oy;
-        sz3             = face[2];
+        scr->vert_70[1].vy = oy;
+        scr->vert_70[2].vy = oy;
+        sz3                = face[2];
         if (id & 1)
         {
-            scr->v_70[0].vz = -(((sz1 << 24) >> 24) << sh);
-            scr->v_70[0].vx = ((sz1 << 8) >> 24) << sh;
-            scr->v_70[1].vz = -((sz1 >> 24) << sh);
-            scr->v_70[1].vx = ((sz2 << 16) >> 24) << sh;
-            scr->v_70[2].vz = -(((sz2 << 8) >> 24) << sh);
-            scr->v_70[2].vx = ((sz3 << 24) >> 24) << sh;
-            scr->v_70[3].vz = -(((sz3 << 16) >> 24) << sh);
-            scr->v_70[3].vx = (sz3 >> 24) << sh;
+            scr->vert_70[0].vz = -(((sz1 << 24) >> 24) << sh);
+            scr->vert_70[0].vx = ((sz1 << 8) >> 24) << sh;
+            scr->vert_70[1].vz = -((sz1 >> 24) << sh);
+            scr->vert_70[1].vx = ((sz2 << 16) >> 24) << sh;
+            scr->vert_70[2].vz = -(((sz2 << 8) >> 24) << sh);
+            scr->vert_70[2].vx = ((sz3 << 24) >> 24) << sh;
+            scr->vert_70[3].vz = -(((sz3 << 16) >> 24) << sh);
+            scr->vert_70[3].vx = (sz3 >> 24) << sh;
         }
         else
         {
-            scr->v_70[0].vx = ((sz1 << 24) >> 24) << sh;
-            scr->v_70[0].vz = ((sz1 << 8) >> 24) << sh;
-            scr->v_70[1].vx = (sz1 >> 24) << sh;
-            scr->v_70[1].vz = ((sz2 << 16) >> 24) << sh;
-            scr->v_70[2].vx = ((sz2 << 8) >> 24) << sh;
-            scr->v_70[2].vz = ((sz3 << 24) >> 24) << sh;
-            scr->v_70[3].vx = ((sz3 << 16) >> 24) << sh;
-            scr->v_70[3].vz = (sz3 >> 24) << sh;
+            scr->vert_70[0].vx = ((sz1 << 24) >> 24) << sh;
+            scr->vert_70[0].vz = ((sz1 << 8) >> 24) << sh;
+            scr->vert_70[1].vx = (sz1 >> 24) << sh;
+            scr->vert_70[1].vz = ((sz2 << 16) >> 24) << sh;
+            scr->vert_70[2].vx = ((sz2 << 8) >> 24) << sh;
+            scr->vert_70[2].vz = ((sz3 << 24) >> 24) << sh;
+            scr->vert_70[3].vx = ((sz3 << 16) >> 24) << sh;
+            scr->vert_70[3].vz = (sz3 >> 24) << sh;
         }
         if (id & 2)
         {
-            scr->v_70[0].vx = ox - scr->v_70[0].vx;
-            scr->v_70[0].vz = oz - scr->v_70[0].vz;
-            scr->v_70[1].vx = ox - scr->v_70[1].vx;
-            scr->v_70[1].vz = oz - scr->v_70[1].vz;
-            scr->v_70[2].vx = ox - scr->v_70[2].vx;
-            scr->v_70[2].vz = oz - scr->v_70[2].vz;
+            scr->vert_70[0].vx = ox - scr->vert_70[0].vx;
+            scr->vert_70[0].vz = oz - scr->vert_70[0].vz;
+            scr->vert_70[1].vx = ox - scr->vert_70[1].vx;
+            scr->vert_70[1].vz = oz - scr->vert_70[1].vz;
+            scr->vert_70[2].vx = ox - scr->vert_70[2].vx;
+            scr->vert_70[2].vz = oz - scr->vert_70[2].vz;
         }
         else
         {
-            scr->v_70[0].vx += ox;
-            scr->v_70[0].vz += oz;
-            scr->v_70[1].vx += ox;
-            scr->v_70[1].vz += oz;
-            scr->v_70[2].vx += ox;
-            scr->v_70[2].vz += oz;
+            scr->vert_70[0].vx += ox;
+            scr->vert_70[0].vz += oz;
+            scr->vert_70[1].vx += ox;
+            scr->vert_70[1].vz += oz;
+            scr->vert_70[2].vx += ox;
+            scr->vert_70[2].vz += oz;
         }
-        C8001F828_GTE_LDV3C(scr->v_70);
-        scr->v_70[3].vy = oy;
+        C8001F828_GTE_LDV3C(scr->vert_70);
+        scr->vert_70[3].vy = oy;
         GTE_NOP2();
         GTE_RTPT();
         if (id & 2)
         {
-            scr->v_70[3].vx = ox - scr->v_70[3].vx;
-            scr->v_70[3].vz = oz - scr->v_70[3].vz;
+            scr->vert_70[3].vx = ox - scr->vert_70[3].vx;
+            scr->vert_70[3].vz = oz - scr->vert_70[3].vz;
         }
         else
         {
-            scr->v_70[3].vx += ox;
-            scr->v_70[3].vz += oz;
+            scr->vert_70[3].vx += ox;
+            scr->vert_70[3].vz += oz;
         }
         C8001F828_GTE_NCLIP();
         flags = face[-1];
@@ -1759,7 +1763,7 @@ void map_tile_model_draw2(uint8 *data, C8001F828_SVEC *pos, uint32 id)
         }
         else
         {
-            GTE_LDV0(&scr->v_70[3]);
+            GTE_LDV0(&scr->vert_70[3]);
             C8001F828_GTE_RTPS();
             scr->rgbc_14 = (flags & 0x03FFFFFF) | 0x2C000000;
             GTE_STSXY2(&pk[8]);
@@ -2028,15 +2032,15 @@ void Map_layer_set(uint16 **tbl)
 
     if (Room_entry_mode == -1)
     {
-        if (Scene_work.routine_0 != 0)
+        if (Scene_work.event_on_0 != 0)
         {
             return;
         }
     }
     else
     {
-        D_80098970 = 0;
-        D_80098A78 = 0;
+        Map_layer_timer    = 0;
+        Map_layer_parallax = 0;
     }
     m                       = Map_layer_tbl;
     *(uint16 ***)0x1F800054 = tbl;
@@ -2051,8 +2055,8 @@ void Map_layer_set(uint16 **tbl)
             b->w26      = *src++;
             b->w2a      = *src++;
             b->w28      = *src++;
-            b->w20      = *src++;
-            b->w22      = 0;
+            b->spd_x_20 = *src++;
+            b->spd_y_22 = 0;
             b->xy_1c.x  = *src++;
             b->xy_1c.y  = *src++;
             b->w2c.h.lo = *src++;
@@ -2111,27 +2115,27 @@ void Map_layer_draw(void)
     uint32 size;
     sint32 work;
 
-    if (D_80098824 != 0)
+    if (Draw_stop != 0)
     {
         return;
     }
-    D_800D9BD8 = VSync(1);
-    x          = Camera_work.pos_98.x;
-    t          = Camera_work.vec_A8.x;
-    dx         = x - t;
-    y          = Camera_work.pos_98.z;
-    h          = Camera_work.vec_A8.z;
-    dz         = y - h;
-    p          = *(uint32 **)0x1F800070;
-    start      = p;
-    d2         = dx * dx + dz * dz;
-    dist       = SquareRoot0(d2);
+    Time_layer_start = VSync(1);
+    x                = Camera_work.pos_98.x;
+    t                = Camera_work.pos_prev_A8.x;
+    dx               = x - t;
+    y                = Camera_work.pos_98.z;
+    h                = Camera_work.pos_prev_A8.z;
+    dz               = y - h;
+    p                = *(uint32 **)0x1F800070;
+    start            = p;
+    d2               = dx * dx + dz * dz;
+    dist             = SquareRoot0(d2);
     if (dist != 0)
     {
         dist = (d2 / dist + dist) >> 1;
     }
-    D_80098970++;
-    D_80098A78 -= (dist * rsin(Camera_work.rot_B8.vy - ratan2(dx, dz))) / 24;
+    Map_layer_timer++;
+    Map_layer_parallax -= (dist * rsin(Camera_work.rot_B8.vy - ratan2(dx, dz))) / 24;
     for (m = Map_layer_tbl; m < Map_layer_tbl + 11; m++)
     {
         if (m->id.b.lo & 1)
@@ -2143,8 +2147,10 @@ void Map_layer_draw(void)
             if (m->id.b.flag == 0)
             {
                 m->x_4 =
-                    (((((Camera_work.rot_B8.vy + m->body.xy_1c.x + D_80098A78 / (t * t)) * 8) +
-                       ((uint32)((sint16)m->body.w20 * D_80098970) >> 8)) &
+                    (((((Camera_work.rot_B8.vy + m->body.xy_1c.x +
+                          Map_layer_parallax / (t * t)) *
+                         8) +
+                       ((uint32)((sint16)m->body.spd_x_20 * Map_layer_timer) >> 8)) &
                       0x7FFF)
                      << 5) *
                     t * 2;
@@ -2156,8 +2162,8 @@ void Map_layer_draw(void)
             }
             else
             {
-                m->x_4 += (sint16)m->body.w20 << 8;
-                m->body.y_8 += (sint16)m->body.w22 << 8;
+                m->x_4 += (sint16)m->body.spd_x_20 << 8;
+                m->body.y_8 += (sint16)m->body.spd_y_22 << 8;
             }
             map_layer_wrap((C8001F828_LAYER *)m);
         }
@@ -2254,9 +2260,9 @@ void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
     C8001F828_SCRVEC *scr = C8001F828_SCRV;
     C8001F828_SVEC pos;
 
-    if (D_80098824 == 0)
+    if (Draw_stop == 0)
     {
-        C8001F828_SCR_75 = D_800C0DE6;
+        C8001F828_SCR_75 = Map_draw_mode;
         Camera_set(vec, arg1, arg2, arg3);
         GTE_SET_MATRIX(0x1F800008);
         pos.vx = C8001F828_PL_POS(0);
@@ -2266,7 +2272,7 @@ void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
         GTE_NOP2();
         GTE_RTV0();
         GTE_STLVNL(0x1F8001B8);
-        if (Scene_work.routine_0)
+        if (Scene_work.event_on_0)
         {
             C8001F828_SCR_7C = 0;
         }
@@ -2276,7 +2282,7 @@ void Map_draw_near_cam(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3)
         }
         C8001F828_SCR_1BC = C8001F828_SCR_1C0 + 0x172;
         Mem_copy_blocks(Fog_clut_tbl, (void *)0x1F800100, 1);
-        Mem_copy_blocks(D_80097C90, (void *)0x1F800120, 1);
+        Mem_copy_blocks(Map_split_index_tbl, (void *)0x1F800120, 1);
         C8001F828_SCR_04 = 0;
         scr->vxy         = 0;
         scr->vz.w        = 0;
@@ -2292,15 +2298,15 @@ void Map_draw(void)
     sint32 otz;
     sint32 i;
 
-    if (D_80098824 != 0)
+    if (Draw_stop != 0)
     {
         return;
     }
     D_80098A08       = 0;
     D_800989AC       = 0;
-    C8001F828_SCR_75 = D_800C0DE6;
+    C8001F828_SCR_75 = Map_draw_mode;
     GTE_SET_MATRIX(0x1F800008);
-    Mem_copy_blocks(D_80097C90, (void *)0x1F8001D0, 1);
+    Mem_copy_blocks(Map_split_index_tbl, (void *)0x1F8001D0, 1);
     C8001F828_TIME_START = VSync(1);
     if (C8001F828_SCR_75 == 1)
     {
@@ -2337,7 +2343,7 @@ void Map_draw(void)
     GTE_NOP2();
     GTE_RTV0();
     GTE_STLVNL(0x1F8001B8);
-    if (Scene_work.routine_0)
+    if (Scene_work.event_on_0)
     {
         C8001F828_SCR_7C = 0;
     }
@@ -2347,7 +2353,7 @@ void Map_draw(void)
     }
     C8001F828_SCR_1BC = C8001F828_SCR_1C0 + 0x172;
     Mem_copy_blocks(Fog_clut_tbl, (void *)0x1F800100, 1);
-    Mem_copy_blocks(D_80097C90, (void *)0x1F800120, 1);
+    Mem_copy_blocks(Map_split_index_tbl, (void *)0x1F800120, 1);
     C8001F828_TIME_START = VSync(1);
     map_cells_mode_draw();
     C8001F828_TIME_B = (VSync(1) - C8001F828_TIME_START) & 0xFFFF;
@@ -2520,24 +2526,24 @@ void map_quad_draw(void *list)
             tex += 2;
             continue;
         }
-        sz1             = face[0];
-        scr->v_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
-        scr->v_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
-        scr->v_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
-        scr->v_98[1].vx = ((sz1 >> 24) << sh) + ox;
-        sz1             = face[1];
-        scr->v_98[1].vy = oy - ((uint8)sz1 << sh);
-        scr->v_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
-        scr->v_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
-        scr->v_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
-        sz1             = face[2];
-        scr->v_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
-        C8001F828_GTE_LDV3C(scr->v_98);
+        sz1                = face[0];
+        scr->vert_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
+        scr->vert_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
+        scr->vert_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
+        scr->vert_98[1].vx = ((sz1 >> 24) << sh) + ox;
+        sz1                = face[1];
+        scr->vert_98[1].vy = oy - ((uint8)sz1 << sh);
+        scr->vert_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
+        scr->vert_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
+        scr->vert_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
+        sz1                = face[2];
+        scr->vert_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
+        C8001F828_GTE_LDV3C(scr->vert_98);
         GTE_NOP2();
         GTE_RTPT();
-        scr->v_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
-        scr->v_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
-        scr->v_98[3].vz = ((sz1 >> 24) << sh) + oz;
+        scr->vert_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
+        scr->vert_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
+        scr->vert_98[3].vz = ((sz1 >> 24) << sh) + oz;
         C8001F828_GTE_NCLIP();
         *(uint32 *)0x1F80014C = flags;
         C8001F828_GTE_STMAC0(&opz);
@@ -2552,7 +2558,7 @@ void map_quad_draw(void *list)
         pk = *(uint32 **)0x1F800070;
         C8001F828_GTE_STSXY3_FT(pk);
         C8001F828_GTE_STSXY3C(scr->xy_60.w);
-        GTE_LDV0(&scr->v_98[3]);
+        GTE_LDV0(&scr->vert_98[3]);
         C8001F828_GTE_RTPS();
         scr->rgbc_54 = (flags & 0x02FFFFFF) | 0x2C000000;
         GTE_STSXY2(&pk[8]);
@@ -3079,24 +3085,24 @@ void map_quad_draw_near(void *list)
             tex += 2;
             continue;
         }
-        sz1             = face[0];
-        scr->v_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
-        scr->v_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
-        scr->v_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
-        scr->v_98[1].vx = ((sz1 >> 24) << sh) + ox;
-        sz1             = face[1];
-        scr->v_98[1].vy = oy - ((uint8)sz1 << sh);
-        scr->v_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
-        scr->v_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
-        scr->v_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
-        sz1             = face[2];
-        scr->v_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
-        C8001F828_GTE_LDV3C(scr->v_98);
+        sz1                = face[0];
+        scr->vert_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
+        scr->vert_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
+        scr->vert_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
+        scr->vert_98[1].vx = ((sz1 >> 24) << sh) + ox;
+        sz1                = face[1];
+        scr->vert_98[1].vy = oy - ((uint8)sz1 << sh);
+        scr->vert_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
+        scr->vert_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
+        scr->vert_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
+        sz1                = face[2];
+        scr->vert_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
+        C8001F828_GTE_LDV3C(scr->vert_98);
         GTE_NOP2();
         GTE_RTPT();
-        scr->v_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
-        scr->v_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
-        scr->v_98[3].vz = ((sz1 >> 24) << sh) + oz;
+        scr->vert_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
+        scr->vert_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
+        scr->vert_98[3].vz = ((sz1 >> 24) << sh) + oz;
         C8001F828_GTE_NCLIP();
         *(uint32 *)0x1F80014C = flags;
         C8001F828_GTE_STMAC0(&opz);
@@ -3111,7 +3117,7 @@ void map_quad_draw_near(void *list)
         pk = *(uint32 **)0x1F800070;
         C8001F828_GTE_STSXY3_FT(pk);
         C8001F828_GTE_STSXY3C(scr->xy_60.w);
-        GTE_LDV0(&scr->v_98[3]);
+        GTE_LDV0(&scr->vert_98[3]);
         C8001F828_GTE_RTPS();
         scr->rgbc_54 = (flags & 0x02FFFFFF) | 0x2C000000;
         GTE_STSXY2(&pk[8]);
@@ -3469,24 +3475,24 @@ void map_quad_draw_twoside(void *list)
             tex += 2;
             continue;
         }
-        sz1             = face[0];
-        scr->v_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
-        scr->v_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
-        scr->v_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
-        scr->v_98[1].vx = ((sz1 >> 24) << sh) + ox;
-        sz1             = face[1];
-        scr->v_98[1].vy = oy - ((uint8)sz1 << sh);
-        scr->v_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
-        scr->v_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
-        scr->v_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
-        sz1             = face[2];
-        scr->v_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
-        C8001F828_GTE_LDV3C(scr->v_98);
+        sz1                = face[0];
+        scr->vert_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
+        scr->vert_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
+        scr->vert_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
+        scr->vert_98[1].vx = ((sz1 >> 24) << sh) + ox;
+        sz1                = face[1];
+        scr->vert_98[1].vy = oy - ((uint8)sz1 << sh);
+        scr->vert_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
+        scr->vert_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
+        scr->vert_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
+        sz1                = face[2];
+        scr->vert_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
+        C8001F828_GTE_LDV3C(scr->vert_98);
         GTE_NOP2();
         GTE_RTPT();
-        scr->v_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
-        scr->v_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
-        scr->v_98[3].vz = ((sz1 >> 24) << sh) + oz;
+        scr->vert_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
+        scr->vert_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
+        scr->vert_98[3].vz = ((sz1 >> 24) << sh) + oz;
         C8001F828_GTE_NCLIP();
         *(uint32 *)0x1F80014C = flags;
         C8001F828_GTE_STMAC0(&opz);
@@ -3501,7 +3507,7 @@ void map_quad_draw_twoside(void *list)
         pk = *(uint32 **)0x1F800070;
         C8001F828_GTE_STSXY3_FT(pk);
         C8001F828_GTE_STSXY3C(scr->xy_60.w);
-        GTE_LDV0(&scr->v_98[3]);
+        GTE_LDV0(&scr->vert_98[3]);
         C8001F828_GTE_RTPS();
         scr->rgbc_54 = (flags & 0x02FFFFFF) | 0x2C000000;
         GTE_STSXY2(&pk[8]);
@@ -4099,24 +4105,24 @@ void map_quad_draw2(void *list)
             tex += 2;
             continue;
         }
-        sz1             = face[0];
-        scr->v_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
-        scr->v_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
-        scr->v_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
-        scr->v_98[1].vx = ((sz1 >> 24) << sh) + ox;
-        sz1             = face[1];
-        scr->v_98[1].vy = oy - ((uint8)sz1 << sh);
-        scr->v_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
-        scr->v_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
-        scr->v_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
-        sz1             = face[2];
-        scr->v_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
-        C8001F828_GTE_LDV3C(scr->v_98);
+        sz1                = face[0];
+        scr->vert_98[0].vx = (((sz1 << 24) >> 24) << sh) + ox;
+        scr->vert_98[0].vy = oy - (((sz1 >> 8) & 0xFF) << sh);
+        scr->vert_98[0].vz = (((sz1 << 8) >> 24) << sh) + oz;
+        scr->vert_98[1].vx = ((sz1 >> 24) << sh) + ox;
+        sz1                = face[1];
+        scr->vert_98[1].vy = oy - ((uint8)sz1 << sh);
+        scr->vert_98[1].vz = (((sz1 << 16) >> 24) << sh) + oz;
+        scr->vert_98[2].vx = (((sz1 << 8) >> 24) << sh) + ox;
+        scr->vert_98[2].vy = oy - (((sz1 >> 24) & 0xFF) << sh);
+        sz1                = face[2];
+        scr->vert_98[2].vz = (((sz1 << 24) >> 24) << sh) + oz;
+        C8001F828_GTE_LDV3C(scr->vert_98);
         GTE_NOP2();
         GTE_RTPT();
-        scr->v_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
-        scr->v_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
-        scr->v_98[3].vz = ((sz1 >> 24) << sh) + oz;
+        scr->vert_98[3].vx = (((sz1 << 16) >> 24) << sh) + ox;
+        scr->vert_98[3].vy = oy - (((sz1 >> 16) & 0xFF) << sh);
+        scr->vert_98[3].vz = ((sz1 >> 24) << sh) + oz;
         C8001F828_GTE_NCLIP();
         *(uint32 *)0x1F80014C = flags;
         C8001F828_GTE_STMAC0(&opz);
@@ -4131,7 +4137,7 @@ void map_quad_draw2(void *list)
         pk = *(uint32 **)0x1F800070;
         C8001F828_GTE_STSXY3_FT(pk);
         C8001F828_GTE_STSXY3C(scr->xy_60.w);
-        GTE_LDV0(&scr->v_98[3]);
+        GTE_LDV0(&scr->vert_98[3]);
         C8001F828_GTE_RTPS();
         scr->rgbc_54 = (flags & 0x02FFFFFF) | 0x2C000000;
         GTE_STSXY2(&pk[8]);
@@ -4301,7 +4307,7 @@ void map_quad_draw2(void *list)
     }
 }
 
-void func_800272C8(void)
+void map_draw_nop_272c8(void)
 {
 }
 
@@ -4353,8 +4359,8 @@ void screen_ripple_draw(sint32 cx, sint32 cy, sint32 r0, sint32 r1)
             p                  = (*(POLY_FT4 **)0x1F800070)++;
             *(uint32 *)&p->tag = 0x09000000;
             *(uint32 *)&p->r0  = 0x2C808080;
-            c                  = D_800BAEB8[i * 4];
-            s                  = D_800BBD00[i * 4];
+            c                  = Cos_tbl_4[i * 4];
+            s                  = Sin_tbl_4[i * 4];
             p->x0              = ((c0 * out_prev) >> 12) + cx;
             p->y0              = ((s0 * out_prev) >> 12) + cy;
             p->x1              = ((c * out_prev) >> 12) + cx;

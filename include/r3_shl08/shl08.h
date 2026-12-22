@@ -7,8 +7,8 @@
 // The homing shot: SHL_WORK's header and model data, a target and a four-point trail.
 typedef struct
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
+    uint8 flags_0;   // 00
+    uint8 work_id_1; // 01
     uint8 reserved02;
     uint8 type_3; // 03: 0x80 set while homing
     uint8 reserved04[2];

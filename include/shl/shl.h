@@ -73,16 +73,16 @@ typedef struct
     uint8 reserved02c[0x28];
     SVECTOR rot; // 54
     uint8 reserved05c[0xA4];
-    uint8 value_100; // 100
+    uint8 upper_frame_no; // 100
     uint8 reserved101[0x1B];
-    uint16 pad_11c; // 11C
+    uint16 pad_cur; // 11C
     uint8 reserved11e[0x1E];
-    uint16 value_13c; // 13C
+    uint16 key_shot_r; // 13C
     uint8 reserved13e[0x32];
-    sint8 state_170; // 170
-    sint8 value_171; // 171
+    sint8 weapon_right_no; // 170
+    sint8 weapon_left_no;  // 171
     uint8 reserved172[2];
-    sint8 value_174; // 174
+    sint8 shot_status_flag; // 174
     uint8 reserved175[0xB3];
     MATRIX mtx_228; // 228
     MATRIX mtx_248; // 248
@@ -94,42 +94,42 @@ typedef struct
     uint8 reserved3d0[0x7C];
     uint8 value_44c; // 44C
     uint8 reserved44d[0xBA];
-    sint8 value_507; // 507
-    sint8 value_508; // 508
+    sint8 weapon_2_repeat_level; // 507
+    sint8 weapon_2_sp_perform;   // 508
     uint8 reserved509[3];
-    sint8 value_50c; // 50C
+    sint8 weapon_3_attack_level; // 50C
     uint8 reserved50d[0xD];
-    sint16 timer_51a; // 51A
-    sint8 value_51c;  // 51C
+    sint16 weapon_4_bullet_left; // 51A
+    sint8 weapon_5_attack_level; // 51C
     uint8 reserved51d;
-    sint8 value_51e; // 51E
+    sint8 weapon_5_dist_level; // 51E
     uint8 reserved51f[5];
-    sint8 value_524; // 524
+    sint8 weapon_6_attack_level; // 524
     uint8 reserved525[3];
-    sint8 value_528; // 528
+    sint8 weapon_6_sp_perform; // 528
     uint8 reserved529[7];
-    sint8 value_530; // 530
+    sint8 weapon_7_sp_perform; // 530
     uint8 reserved531;
-    sint16 timer_532; // 532
-    sint8 value_534;  // 534
+    sint16 weapon_7_bullet_left; // 532
+    sint8 weapon_8_attack_level; // 534
     uint8 reserved535;
-    sint8 value_536; // 536
+    sint8 weapon_8_dist_level; // 536
     uint8 reserved537[5];
-    sint8 value_53c; // 53C
+    sint8 weapon_9_attack_level; // 53C
     uint8 reserved53d;
-    sint8 value_53e; // 53E
+    sint8 weapon_9_dist_level; // 53E
     uint8 reserved53f[5];
-    sint8 value_544; // 544
+    sint8 weapon_10_attack_level; // 544
     uint8 reserved545[7];
-    sint8 value_54c; // 54C
+    sint8 weapon_11_attack_level; // 54C
     uint8 reserved54d[0xB];
-    uint8 value_558; // 558
+    uint8 weapon_12_sp_perform; // 558
     uint8 reserved559;
-    sint16 timer_55a; // 55A
+    sint16 weapon_12_bullet_left; // 55A
     uint8 reserved55c[2];
-    uint8 value_55e; // 55E
+    uint8 weapon_13_dist_level; // 55E
     uint8 reserved55f[3];
-    sint16 timer_562; // 562
+    sint16 weapon_13_bullet_left; // 562
     uint8 reserved564[0x90];
 } SHL_PLAYER;
 
@@ -142,10 +142,10 @@ extern SHL_PLAYER Player_work;
 // One shot object: ROCK_NEO.EXE's generic object layout up to 0x88, then the draw data.
 typedef struct SHL_WORK
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
-    uint8 value_2; // 02
-    uint8 type_3;  // 03: 0x40 set for a shot fired by another object
+    uint8 flags_0;   // 00
+    uint8 work_id_1; // 01
+    uint8 kind_2;    // 02
+    uint8 type_3;    // 03: 0x40 set for a shot fired by another object
     uint8 reserved04[2];
     uint8 flags_6; // 06
     uint8 reserved07;
@@ -184,9 +184,9 @@ typedef struct SHL_WORK
     uint32 col_c0;   // C0
     uint32 col_c4;   // C4: hit accumulator (Set_Atari2, Set_Atari)
     uint32 col_c8;   // C8
-    sint32 value_cc; // CC
-    sint32 value_d0; // D0
-    uint32 value_d4; // D4
+    sint32 timer_cc; // CC
+    sint32 level_d0; // D0
+    uint32 power_d4; // D4
 } SHL_WORK;
 
 typedef void (*SHL_FUNC)(SHL_WORK *wp);
@@ -195,7 +195,7 @@ typedef void (*SHL_FUNC)(SHL_WORK *wp);
 typedef struct
 {
     uint8 reserved00[0x50];
-    sint8 value_50; // 50
+    sint8 stage_no; // 50
 } SHL_GAME;
 
 extern SHL_GAME Game_work;
@@ -212,15 +212,15 @@ typedef struct
 {
     sint8 routine_0; // 00
     uint8 reserved01;
-    uint8 kind_2; // 02
-    uint8 flag_3; // 03
+    uint8 kind_2;    // 02
+    uint8 variant_3; // 03
     uint8 reserved04[4];
     uint8 routine_8; // 08
     uint8 reserved09;
     uint8 index_a; // 0A
     uint8 reserved0b;
     uint8 value_c; // 0C
-    uint8 value_d; // 0D
+    uint8 size_d;  // 0D
     uint8 value_e; // 0E
     uint8 reserved0f[0xD];
     sint16 x_1c; // 1C
@@ -231,8 +231,8 @@ typedef struct
     sint16 vy_32; // 32
     sint16 vz_34; // 34
     uint8 reserved36[2];
-    SVECTOR pos_38;  // 38
-    uint32 value_40; // 40
+    SVECTOR pos_38; // 38
+    uint32 rot_40;  // 40
     uint8 reserved44[4];
 } SHL_FX;
 

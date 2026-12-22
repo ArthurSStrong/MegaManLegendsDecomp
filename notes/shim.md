@@ -206,7 +206,7 @@ Parked (`NON_MATCHING`; the build keeps `INCLUDE_ASM`):
 
 ## Hacks to revisit
 
-- `D_80059B4C` aliases `loading_dr_mode[1]`. The target reaches the second draw mode through a
+- `loading_dr_mode_1` aliases `loading_dr_mode[1]`. The target reaches the second draw mode through a
   separate symbol (a fresh `lui`), but the per-frame code indexes both by `Dbl_buff_idx`. Find a
   non-aliasing shape (perhaps a struct holding the sprites and draw modes); permuter candidate.
 

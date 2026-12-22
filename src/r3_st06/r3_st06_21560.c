@@ -92,7 +92,8 @@ void st06_smoke_plume_main(STAGE_FX *wp)
                     st06_smoke_plume_src_tbl[wp->frame_E].z - (rand() & 0x7F);
                 if (wp->h_26 == 1)
                 {
-                    st06_smoke_plume_puffs[wp->frame_E][i].y = D_8012B984[wp->frame_E];
+                    st06_smoke_plume_puffs[wp->frame_E][i].y =
+                        st06_smoke_plume_alt_y_tbl[wp->frame_E];
                 }
             }
         }

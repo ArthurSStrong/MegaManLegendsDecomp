@@ -11,7 +11,7 @@ typedef struct
     uint16 rand_2;         // 34A: a new random number every frame
     sint16 timer_4;        // 34C
     uint8 reserved06[2];   // 34E
-    sint16 value_8;        // 350
+    sint16 power_8;        // 350
     sint16 damage_A;       // 352: damage taken while stunned
     STCOM_SVECTOR pos_C;   // 354: the hit box's center
     uint32 hit_14;         // 35C: damage in the low 24 bits, kind bits above
@@ -27,7 +27,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 variant_3;                        // 03
     uint8 reserved04[2];                    // 04
@@ -54,11 +54,11 @@ typedef struct
     uint8 reserved68[6];                    // 68
     sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: screen depth?
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x20];                 // 84
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5[7];                    // A5
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -66,7 +66,7 @@ typedef struct
     sint16 life_max_B0;                     // B0
     sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x5C];                 // B4
-    uint8 value_110;                        // 110
+    uint8 mesh_110;                        // 110
     uint8 reserved111[0x47];                // 111
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
@@ -87,7 +87,7 @@ typedef void (*STCOM13_FUNC)(STCOM13_WORK *wp);
 
 extern STCOM13_FUNC stcom13_move_tbl[];  // routine_0 handlers (stcom13_move)
 extern STCOM13_FUNC stcom13_state_tbl[]; // routine_1 handlers (stcom13_move_main)
-extern uint8 stcom13_box[];              // data_78
+extern uint8 stcom13_box[];              // box_78
 extern uint8 stcom13_D_002C[];           // drop times by routine_3 (stcom13_down)
 extern uint8 stcom13_D_0030[4][4];       // joints to drop from, by routine_3
 extern uint8 stcom13_D_0040[];           // joints to drop from when it dies

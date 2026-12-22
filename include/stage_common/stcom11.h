@@ -9,7 +9,7 @@
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 reserved02;                       // 02
     uint8 type_3;                           // 03
     uint8 reserved04[4];                    // 04
@@ -32,7 +32,7 @@ typedef struct
     uint8 reserved5C[8];                    // 5C
     sint16 angle_64;                        // 64
     uint8 reserved66[0x12];                 // 66
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     uint8 reserved7C[0xC];                  // 7C
     STCOM_SPRITE sprite;                    // 88
     uint8 reservedBC[0x50];                 // BC

@@ -74,7 +74,7 @@ case "$target" in
     # (jt_align below); r3_st17_1475C.c and r3_st1e need that padding.
     r3_*)  GFLAGS="-G8"; MASPSX_EXTRA=""; DEFINES="-DTARGET_ASM=\"asm/$target\""
            case $(basename "$src" .c) in r3_st17 | r3_st14 | r3_st02 | r3_st04_5474 | r3_st04_9FA0 | r3_st16 | r3_st1b_603C | r3_st03_C66C | r3_st1a_CBC | r3_st00 | r3_st05_2A920) JT_ALIGN=2 ;; r3_st1d | r3_st1b_E5C | r3_st08) JT_FILE_OFFSET=4 ;;
-               # r3_st0d and r3_st0d_4C9C: D_801000F0 and D_80100118 sit in .rodata in function
+               # r3_st0d and r3_st0d_4C9C: st0d_unit_scale and st0d_orbit_unit_scale sit in .rodata in function
                # order, after jump tables: -G0. r3_st0d.c aligns its tables to 8 bytes within
                # its own .rodata (jtbl_80100054 after a pad word), counting assembly tables.
                r3_st0d) JT_FILE_OFFSET=0; JT_ASM_COUNT=1; GFLAGS="-G0" ;;

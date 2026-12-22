@@ -35,16 +35,16 @@ void pl_init(PL_WORK *pl, sint32 arg)
         PL_AT(pl, 0xC, uint32) = 0;
         PL_AT(pl, 0x8, uint32) = 0;
     }
-    pl->info78               = &D_80097D90;
+    pl->info78               = &Pl_hit_box;
     pl->flags_bd             = 0;
-    pl->value75              = 0;
-    pl->value74              = 0;
-    pl->value77              = 0;
-    pl->value76              = 0;
+    pl->air_flag_old         = 0;
+    pl->air_flag             = 0;
+    pl->ride_flag_old        = 0;
+    pl->ride_flag            = 0;
     PL_AT(pl, 0x184, uint32) = 0;
-    pl->value110             = 0;
-    pl->value111             = 0;
-    pl->value449             = 0;
+    pl->invincible_flag      = 0;
+    pl->invincible_timer     = 0;
+    pl->atari_off_flag       = 0;
     if (pl == &Player_work)
     {
         Player_work.reserved02[0] = 0;
@@ -53,20 +53,20 @@ void pl_init(PL_WORK *pl, sint32 arg)
     {
         pl->reserved02[0] = 1;
     }
-    Pl_key_type_set(pl, (sint8)Game_work.flags_54);
+    Pl_key_type_set(pl, (sint8)Game_work.key_type);
     if (arg == 0)
     {
         pl->life_max             = 0x50;
         pl->life                 = 0x50;
-        pl->reserved16a          = 0;
-        pl->flags16b             = 0;
-        pl->reserved16c[0]       = 0;
+        pl->helmet               = 0;
+        pl->foot_flags           = 0;
+        pl->armor                = 0;
         pl->weapon_right_no      = 0;
         pl->part_index           = 0;
         pl->weapon_left_no       = 0;
-        pl->reserved173          = 1;
+        pl->weapon_left_equip    = 1;
         pl->reserved44C[0]       = 0;
-        pl->reserved44E[0]       = 0;
+        pl->weapon_mode          = 0;
         PL_AT(pl, 0x450, uint32) = 0;
         Mem_clear((uint8 *)pl + 0x454, (uint8 *)pl + 0x458);
         Mem_clear((uint8 *)pl + 0x474, (uint8 *)pl + 0x4B0);
@@ -75,17 +75,17 @@ void pl_init(PL_WORK *pl, sint32 arg)
     else
     {
         pl->life = pl->life_max = PL_AT(save, 0x1CE, uint16);
-        pl->reserved16a                       = save[0x1D4];
-        pl->flags16b                          = save[0x1D5];
-        pl->reserved16c[0]                    = save[0x1D6];
-        pl->weapon_right_no                   = save[0x1D8];
-        pl->weapon_left_no                    = save[0x1D9];
-        pl->part_index                        = save[0x1DA];
-        pl->reserved173                       = save[0x1DB];
-        pl->reserved44C[0]                    = save[0x1DC];
-        pl->reserved44E[0]                    = save[0x1DE];
-        pl->reserved44E[1]                    = save[0x1DF];
-        PL_AT(pl, 0x450, uint32)              = PL_AT(save, 0x208, uint32);
+        pl->helmet               = save[0x1D4];
+        pl->foot_flags           = save[0x1D5];
+        pl->armor                = save[0x1D6];
+        pl->weapon_right_no      = save[0x1D8];
+        pl->weapon_left_no       = save[0x1D9];
+        pl->part_index           = save[0x1DA];
+        pl->weapon_left_equip    = save[0x1DB];
+        pl->reserved44C[0]       = save[0x1DC];
+        pl->weapon_mode          = save[0x1DE];
+        pl->weapon_right_on      = save[0x1DF];
+        PL_AT(pl, 0x450, uint32) = PL_AT(save, 0x208, uint32);
         Mem_copy_blocks(save + 0x20C, (uint8 *)pl + 0x454, 1);
         Mem_copy_blocks(save + 0x1C80, (uint8 *)pl + 0x474, 4);
         Mem_copy_blocks(save + 0x22C, (uint8 *)pl + 0x4F4, 8);
@@ -143,10 +143,10 @@ void Player_move(void)
     {
         if (!(Player_work2.flags_bd & 0x40))
         {
-            Player_work2.pad_cur = D_800C0FE6;
-            Player_work2.pad_trg = D_800C0FEA;
-            Player_work2.pad_rel = D_800C0FEC;
-            Player_work2.pad_rep = D_800C0FEE;
+            Player_work2.pad_cur = Joy3_held;
+            Player_work2.pad_trg = Joy3_pressed;
+            Player_work2.pad_rel = Joy3_released;
+            Player_work2.pad_rep = Joy3_repeat;
         }
         else
         {
@@ -162,19 +162,19 @@ void Player_atari_set(void)
     if ((sint8)Player_work.routine_0 & Player_work.flags06 & 1)
     {
         pl_world_update(&Player_work);
-        if (Player_work.value449 == 0 && Player_work.value110 == 0)
+        if (Player_work.atari_off_flag == 0 && Player_work.invincible_flag == 0)
         {
-            Set_Atari(&Player_work.table3a8[8], 0x20, 0, 0, Player_work.value01,
-                          &Player_work.value188, 0x2000000, 0x800000, 0);
+            Set_Atari(&Player_work.parts_posl[8], 0x20, 0, 0, Player_work.work_id,
+                          &Player_work.hit, 0x2000000, 0x800000, 0);
         }
     }
     if ((sint8)Player_work2.routine_0 & Player_work2.flags06 & 1)
     {
         pl_world_update(&Player_work2);
-        if (Player_work2.value449 == 0 && Player_work2.value110 == 0)
+        if (Player_work2.atari_off_flag == 0 && Player_work2.invincible_flag == 0)
         {
-            Set_Atari(&Player_work2.table3a8[8], 0x20, 0, 0x2000, Player_work2.value01,
-                          &Player_work2.value188, 0x2000000, 0x800000, 0);
+            Set_Atari(&Player_work2.parts_posl[8], 0x20, 0, 0x2000, Player_work2.work_id,
+                          &Player_work2.hit, 0x2000000, 0x800000, 0);
         }
     }
 }
@@ -184,24 +184,24 @@ void pl_move_exec(PL_WORK *pl)
     Pl_move_tbl[pl->kind](pl);
     if (Pl_shot_busy(pl) == 0)
     {
-        pl->value104 = pl->value_ac;
-        pl->value100 = pl->value_a4;
+        pl->upper_seq_no   = pl->seq_no;
+        pl->upper_frame_no = pl->frame_no;
     }
-    if (pl->value104 != pl->value105)
+    if (pl->upper_seq_no != pl->upper_seq_old)
     {
-        Pl_Char_Set_Upper(pl, pl->shot_status_flag & 3, pl->value104, pl->value100);
-        pl->value105 = pl->value104;
+        Pl_Char_Set_Upper(pl, pl->shot_status_flag & 3, pl->upper_seq_no, pl->upper_frame_no);
+        pl->upper_seq_old = pl->upper_seq_no;
     }
     else
     {
-        Pl_Char_Move_Upper(pl, pl->shot_status_flag & 3, pl->value104);
+        Pl_Char_Move_Upper(pl, pl->shot_status_flag & 3, pl->upper_seq_no);
     }
-    if (pl->value_ac != pl->value_ad)
+    if (pl->seq_no != pl->seq_old)
     {
-        Pl_Char_Set(pl, pl->value_ac, pl->value_a4);
+        Pl_Char_Set(pl, pl->seq_no, pl->frame_no);
         return;
     }
-    Pl_Char_Move(pl, pl->value_ac);
+    Pl_Char_Move(pl, pl->seq_no);
 }
 
 void pl_world_update(PL_WORK *pl)
@@ -209,38 +209,38 @@ void pl_world_update(PL_WORK *pl)
     sint32 y;
     sint32 floor;
 
-    if (pl->value74 == 1 && (pl->value7c & 0x2000) && (uint32)(pl->routine_1 - 7) < 2 &&
+    if (pl->air_flag == 1 && (pl->solid_hit & 0x2000) && (uint32)(pl->routine_1 - 7) < 2 &&
         pl->routine_2 < 4)
     {
         pl_anim_set(pl, 0x15, 0, 1);
         pl->routine_2 = 4;
-        pl->value46   = 0;
-        pl->value4e   = 0;
+        pl->spd_y     = 0;
+        pl->add_y     = 0;
     }
-    if ((uint32)(pl->kind - 1) < 2 && pl->value76 != 0)
+    if ((uint32)(pl->kind - 1) < 2 && pl->ride_flag != 0)
     {
-        Ride_carry(pl, pl->value_c0);
+        Ride_carry(pl, pl->ride_obj);
     }
-    if (pl->kind == 3 && pl->value76 != 0)
+    if (pl->kind == 3 && pl->ride_flag != 0)
     {
-        Ride_carry_saved(pl, pl->value_c0);
+        Ride_carry_saved(pl, pl->ride_obj);
     }
     if (Sce_flag_test(0x200) == 0)
     {
         Scr_event_check(pl);
     }
-    if ((uint32)(pl->kind - 1) < 2 && !(*(uint32 *)&pl->value74 & 0xFF00FF))
+    if ((uint32)(pl->kind - 1) < 2 && !(*(uint32 *)&pl->air_flag & 0xFF00FF))
     {
         y     = pl->position.y;
         floor = Scr_height_check(pl) - pl->info78->value0a;
         if (y < floor - 0x20)
         {
-            if (pl->value75 == 0)
+            if (pl->air_flag_old == 0)
             {
                 if (pl->routine_1 == 0xE)
                 {
                     Camera_aim_end();
-                    pl->value108 = 0;
+                    pl->aim_pitch = 0;
                 }
                 if (pl->routine_1 == 3)
                 {
@@ -252,13 +252,13 @@ void pl_world_update(PL_WORK *pl)
                 }
                 pl->routine_1             = 7;
                 *(uint16 *)&pl->routine_2 = 4;
-                pl->value46               = 0;
+                pl->spd_y                 = 0;
                 pl->eyes_168              = 0;
                 pl->mouth_169             = 0;
-                pl->value110              = 1;
-                pl->value111              = 0;
+                pl->invincible_flag       = 1;
+                pl->invincible_timer      = 0;
             }
-            pl->value74 = 1;
+            pl->air_flag = 1;
         }
         else if (pl->position.y < floor)
         {
@@ -268,16 +268,16 @@ void pl_world_update(PL_WORK *pl)
     }
     if (Scr_collision_check(pl) < 0)
     {
-        pl->value48          = 0;
-        pl->value44          = 0;
+        pl->spd_z            = 0;
+        pl->spd_x            = 0;
         pl->position.x       = pl->position_prev.x;
         pl->position.z       = pl->position_prev.z;
         pl->position_fixed.x = pl->position_fixed_prev.x;
         pl->position_fixed.z = pl->position_fixed_prev.z;
-        if (pl->value74 != 0)
+        if (pl->air_flag != 0)
         {
-            pl->value74          = 0;
-            pl->value46          = 0;
+            pl->air_flag         = 0;
+            pl->spd_y            = 0;
             pl->position.y       = pl->position_prev.y;
             pl->position_fixed.y = pl->position_fixed_prev.y;
         }
@@ -299,34 +299,34 @@ void Pl_move_init(PL_WORK *pl)
 {
     *(uint32 *)&pl->kind          = 1;
     pl->value6c                   = 0x3C;
-    pl->value44                   = 0;
-    pl->value46                   = 0;
-    pl->value48                   = 0;
-    pl->value114                  = 0;
-    pl->value116                  = 0;
-    pl->value118                  = 0;
-    pl->value112                  = 0;
-    pl->value113                  = 0;
-    pl->value110                  = 0;
-    pl->value71                   = 0;
-    pl->value73                   = 0;
-    pl->value188                  = 0;
+    pl->spd_x                     = 0;
+    pl->spd_y                     = 0;
+    pl->spd_z                     = 0;
+    pl->rot_ofs_x                 = 0;
+    pl->rot_ofs_y                 = 0;
+    pl->rot_ofs_z                 = 0;
+    pl->move_dir                  = 0;
+    pl->move_dir_old              = 0;
+    pl->invincible_flag           = 0;
+    pl->damage_dir                = 0;
+    pl->damage_sum                = 0;
+    pl->hit                       = 0;
     pl->value18c                  = 0;
     pl->value190                  = 0;
     pl->value194                  = 0;
     pl->eyes_168                  = 0;
     pl->mouth_169                 = 0;
-    pl->value104                  = 0;
-    pl->value_ac                  = 0;
-    pl->value105                  = 0;
-    pl->value_ad                  = 0;
+    pl->upper_seq_no              = 0;
+    pl->seq_no                    = 0;
+    pl->upper_seq_old             = 0;
+    pl->seq_old                   = 0;
     pl->shot_status_flag          = 0;
-    pl->value177                  = 0;
-    pl->value175                  = 7;
-    pl->value108                  = 0;
-    pl->value10a                  = 0;
-    pl->value44b                  = 0;
-    pl->value44a                  = 0;
+    pl->shot_pending              = 0;
+    pl->shot_enable_flag          = 7;
+    pl->aim_pitch                 = 0;
+    pl->aim_rot                   = 0;
+    pl->super_dash_off            = 0;
+    pl->super_dash_timer          = 0;
     *(uint32 *)&pl->table180[0].z = 0;
     pl->flags06 |= 3;
     pl_anim_set(pl, 0, 0, 1);
@@ -334,7 +334,7 @@ void Pl_move_init(PL_WORK *pl)
 }
 
 // Word-sized locals with narrowing casts load life/74/76 straight into a1-a3. The
-// value_ac copy goes through mode, which is assigned again later: a pseudo set twice isn't a
+// seq_no copy goes through mode, which is assigned again later: a pseudo set twice isn't a
 // sched1 "birthing" insn, so its load stays first, as in retail.
 void Pl_move_main(PL_WORK *pl)
 {
@@ -348,14 +348,14 @@ void Pl_move_main(PL_WORK *pl)
     pl->position_prev       = pl->position;
     pl->position_fixed_prev = pl->position_fixed;
     pl->rotation_prev       = pl->rotation;
-    mode                    = pl->value_ac;
-    pl->value_ad            = mode;
+    mode                    = pl->seq_no;
+    pl->seq_old             = mode;
     a1                      = (uint16)pl->life;
-    a2                      = (uint8)pl->value74;
-    a3                      = (uint8)pl->value76;
-    pl->value_b2            = a1;
-    pl->value75             = a2;
-    pl->value77             = a3;
+    a2                      = (uint8)pl->air_flag;
+    a3                      = (uint8)pl->ride_flag;
+    pl->life_old            = a1;
+    pl->air_flag_old        = a2;
+    pl->ride_flag_old       = a3;
     pl->flags_bd &= 0xF7;
     hit = Scr_pos_hit_check(&pl->position, a1, a2, a3);
     if (hit != 0)
@@ -368,21 +368,21 @@ void Pl_move_main(PL_WORK *pl)
     {
         pl->routine_2 = 1;
     }
-    if (pl->value449 == 0)
+    if (pl->atari_off_flag == 0)
     {
-        if (pl->value110 == 0)
+        if (pl->invincible_flag == 0)
         {
             pl->flags06 |= 3;
             pl_damage_check(pl);
         }
-        else if (pl->value110 > 0)
+        else if (pl->invincible_flag > 0)
         {
-            timer = --pl->value111;
+            timer = --pl->invincible_timer;
             if (timer < 0)
             {
-                pl->value71  = 0;
-                pl->value110 = 0;
-                pl->flags06 |= 3;
+                pl->damage_dir      = 0;
+                pl->invincible_flag = 0;
+                pl->flags06        |= 3;
             }
             else if (timer & 2)
             {
@@ -402,8 +402,8 @@ void Pl_move_main(PL_WORK *pl)
     {
         pl->flags06 |= 3;
     }
-    mode         = pl->shot_status_flag & 0xC0;
-    pl->value188 = 0;
+    mode    = pl->shot_status_flag & 0xC0;
+    pl->hit = 0;
     if (mode != 0)
     {
         if (mode == 0x80)
@@ -421,12 +421,12 @@ void Pl_move_main(PL_WORK *pl)
         Pl_r1_tbl[pl->routine_1](pl);
     }
     hit = Scr_collision_check(pl);
-    if (pl->value74 == 1 && (hit & 0x2000) && (uint32)(pl->routine_1 - 7) < 2 && pl->routine_2 < 4)
+    if (pl->air_flag == 1 && (hit & 0x2000) && (uint32)(pl->routine_1 - 7) < 2 && pl->routine_2 < 4)
     {
         pl_anim_set(pl, 0x15, 0, 1);
         pl->routine_2 = 4;
-        pl->value46   = 0;
-        pl->value4e   = 0;
+        pl->spd_y     = 0;
+        pl->add_y     = 0;
     }
     Solid_mover_set(pl);
 }
@@ -436,28 +436,28 @@ void Pl_r1_stand(PL_WORK *pl)
     if (pl->routine_2 == 0)
     {
         pl->routine_2 = 1;
-        pl->value44   = 0;
-        pl->value48   = 0;
+        pl->spd_x     = 0;
+        pl->spd_z     = 0;
         pl->shot_status_flag &= 0xFC;
-        if (!(pl->shot_status_flag & 0xC0) && pl->value177 == 0)
+        if (!(pl->shot_status_flag & 0xC0) && pl->shot_pending == 0)
         {
             Pl00_shot_enable_on(pl);
             pl_anim_set(pl, 0, 0, 0);
         }
         else if (pl->shot_status_flag & 0x40)
         {
-            pl_anim_set(pl, 0x40, pl->value100, 0);
+            pl_anim_set(pl, 0x40, pl->upper_frame_no, 0);
         }
         else
         {
-            pl_anim_set(pl, 0x60, pl->value100, 0);
+            pl_anim_set(pl, 0x60, pl->upper_frame_no, 0);
         }
     }
     else
     {
-        pl->value44d = 0;
-        pl->value_b4 = 0;
-        if (!(pl->shot_status_flag & 0xC0) && pl->value177 == 0)
+        pl->camera_run_flag = 0;
+        pl->turn_speed      = 0;
+        if (!(pl->shot_status_flag & 0xC0) && pl->shot_pending == 0)
         {
             pl_anim_set(pl, 0, 0, 0);
         }
@@ -471,31 +471,31 @@ void Pl_r1_walk(PL_WORK *pl)
     if (pl->routine_2 == 0)
     {
         pl->routine_2 = 1;
-        pl->value48   = 0;
+        pl->spd_z     = 0;
         if (pl->routine_3 == 0)
         {
-            pl->value44 = 0x50;
+            pl->spd_x = 0x50;
         }
         else
         {
-            pl->value44 = -0x50;
+            pl->spd_x = -0x50;
         }
         flags                = pl->shot_status_flag | 4;
         pl->shot_status_flag = flags;
-        if ((flags & 0xC0) || pl->value177 != 0)
+        if ((flags & 0xC0) || pl->shot_pending != 0)
         {
             if (flags & 0x40)
             {
-                pl_anim_set(pl, 0x40, pl->value100, 0);
+                pl_anim_set(pl, 0x40, pl->upper_frame_no, 0);
             }
             else
             {
-                pl_anim_set(pl, 0x60, pl->value100, 0);
+                pl_anim_set(pl, 0x60, pl->upper_frame_no, 0);
             }
             return;
         }
     }
-    if (!(pl->shot_status_flag & 0xC0) && pl->value177 == 0)
+    if (!(pl->shot_status_flag & 0xC0) && pl->shot_pending == 0)
     {
         if (pl->routine_3 == 0)
         {
@@ -507,11 +507,11 @@ void Pl_r1_walk(PL_WORK *pl)
             pl_anim_set(pl, 0xD, 0, 0);
             pl_turn_l1r1(pl, 0x40, 0x40);
         }
-        if (pl->value_a6 & 0x80)
+        if (pl->step_flag & 0x80)
         {
             Sound_call(0x90, 0, 0);
         }
-        Pl_move(pl, pl->value44, 0, 0);
+        Pl_move(pl, pl->spd_x, 0, 0);
     }
 }
 
@@ -523,11 +523,11 @@ void Pl_r1_run(PL_WORK *pl)
     switch (pl->routine_2)
     {
         case 0:
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 0:
-                    pl->value116 = 0;
-                    switch ((sint8)pl->value113)
+                    pl->rot_ofs_y = 0;
+                    switch ((sint8)pl->move_dir_old)
                     {
                         case 0:
                             id = 4;
@@ -547,8 +547,8 @@ void Pl_r1_run(PL_WORK *pl)
                     }
                     break;
                 case 1:
-                    pl->value116 = 0x400;
-                    switch ((sint8)pl->value113)
+                    pl->rot_ofs_y = 0x400;
+                    switch ((sint8)pl->move_dir_old)
                     {
                         case 0:
                             id = 7;
@@ -563,8 +563,8 @@ void Pl_r1_run(PL_WORK *pl)
                     Pl00_shot_enable_off(pl);
                     break;
                 case 2:
-                    pl->value116 = 0x800;
-                    switch ((sint8)pl->value113)
+                    pl->rot_ofs_y = 0x800;
+                    switch ((sint8)pl->move_dir_old)
                     {
                         case 0:
                             id = 9;
@@ -580,8 +580,8 @@ void Pl_r1_run(PL_WORK *pl)
                     break;
                 case 3:
                     // Signed store: through the uint16 field GCC loads 0xFC00 with ori.
-                    *(sint16 *)&pl->value116 = -0x400;
-                    switch ((sint8)pl->value113)
+                    *(sint16 *)&pl->rot_ofs_y = -0x400;
+                    switch ((sint8)pl->move_dir_old)
                     {
                         case 0:
                             id = 5;
@@ -596,26 +596,26 @@ void Pl_r1_run(PL_WORK *pl)
                     Pl00_shot_enable_off(pl);
                     break;
             }
-            pl->value44  = 0x200;
-            pl->value113 = 0;
+            pl->spd_x        = 0x200;
+            pl->move_dir_old = 0;
             pl->routine_2 += 2;
             pl->shot_status_flag |= 4;
             pl_anim_set(pl, id, 0, 1);
-            pl_run_move(pl, (sint8)pl->value112);
+            pl_run_move(pl, (sint8)pl->move_dir);
             break;
         case 1:
-            if (pl->value_a4 == 1)
+            if (pl->frame_no == 1)
             {
                 pl->routine_2++;
             }
             break;
         case 2:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
-                pl->value44d = 1;
+                pl->camera_run_flag = 1;
                 pl->routine_2 += 2;
                 Pl00_shot_enable_on(pl);
-                if ((sint8)pl->value112 != 1)
+                if ((sint8)pl->move_dir != 1)
                 {
                     pl_anim_set(pl, 1, 0, 0);
                 }
@@ -624,25 +624,25 @@ void Pl_r1_run(PL_WORK *pl)
                     pl_anim_set(pl, 1, 9, 0);
                 }
             }
-            pl_run_move(pl, (sint8)pl->value112);
+            pl_run_move(pl, (sint8)pl->move_dir);
             break;
         case 3:
-            if (pl->value_a4 == 5)
+            if (pl->frame_no == 5)
             {
-                pl->value44d = 1;
+                pl->camera_run_flag = 1;
                 pl->routine_2++;
             }
             // fall through
         case 4:
             pl_turn_l1r1(pl, 0x28, 0x28);
-            pl_run_move(pl, (sint8)pl->value112);
-            if (pl->value_a6 & 0x80)
+            pl_run_move(pl, (sint8)pl->move_dir);
+            if (pl->step_flag & 0x80)
             {
                 Sound_call(0x91, 0, 0);
             }
             break;
         case 5:
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 0:
                     pl->routine_1             = 0;
@@ -663,17 +663,17 @@ void Pl_r1_run(PL_WORK *pl)
             }
             *(sint16 *)&pl->reserved4A[2] = 0x30;
             pl->routine_2++;
-            pl_run_move(pl, (sint8)pl->value112);
+            pl_run_move(pl, (sint8)pl->move_dir);
             break;
         case 6:
-            if (pl->value_a6 == 1)
+            if (pl->step_flag == 1)
             {
                 pl->routine_1             = 0;
                 *(uint16 *)&pl->routine_2 = 0;
-                pl->value116              = 0;
-                pl->value112              = 0;
-                pl->value44               = 0;
-                pl->value_b4              = 0;
+                pl->rot_ofs_y             = 0;
+                pl->move_dir              = 0;
+                pl->spd_x                 = 0;
+                pl->turn_speed            = 0;
                 Pl00_shot_enable_on(pl);
                 pl_anim_set(pl, 0, 0, 0);
             }
@@ -696,26 +696,26 @@ void pl_run_move(PL_WORK *pl, sint32 index)
     {
         if ((pad & 0xFFFF) & dir)
         {
-            pl->value48 = -0x140;
+            pl->spd_z = -0x140;
             if ((pad & (pl->key_turn_l | pl->key_turn_r)) == 0)
             {
-                pl->value_b4 = 0x40;
+                pl->turn_speed = 0x40;
             }
         }
         else
         {
-            pl->value48 = 0x140;
+            pl->spd_z = 0x140;
             if ((pad & (pl->key_turn_l | pl->key_turn_r)) == 0)
             {
-                pl->value_b4 = -0x40;
+                pl->turn_speed = -0x40;
             }
         }
     }
     else
     {
-        pl->value48 = 0;
+        pl->spd_z = 0;
     }
-    Pl_move(pl, pl->value44, 0, pl->value48);
+    Pl_move(pl, pl->spd_x, 0, pl->spd_z);
 }
 
 void Pl_r1_super_dash(PL_WORK *pl)
@@ -733,7 +733,7 @@ void Pl_r1_super_dash(PL_WORK *pl)
         case 0:
             pl->shot_status_flag |= 4;
             pl_anim_set(pl, 0x38, 0, 0);
-            pl->value44a++;
+            pl->super_dash_timer++;
             pl->routine_2 += 2;
             break;
         case 1:
@@ -743,8 +743,8 @@ void Pl_r1_super_dash(PL_WORK *pl)
                 if (fx != NULL)
                 {
                     fx->routine_0 = 1;
-                    fx->value02   = 0x89;
-                    fx->value03   = 0;
+                    fx->kind_2    = 0x89;
+                    fx->variant_3 = 0;
                 }
             }
             if (pl->key_turn_r & pad)
@@ -753,25 +753,25 @@ void Pl_r1_super_dash(PL_WORK *pl)
                 if (fx != NULL)
                 {
                     fx->routine_0 = 1;
-                    fx->value02   = 0x89;
-                    fx->value03   = 1;
+                    fx->kind_2    = 0x89;
+                    fx->variant_3 = 1;
                 }
             }
             pl->routine_2++;
             // fall through
         case 2:
-            if (pl->value_a6 == 0)
+            if (pl->step_flag == 0)
             {
-                pl->value44a++;
+                pl->super_dash_timer++;
                 break;
             }
             pl->routine_2 = 3;
-            pl->value44   = 0x340;
+            pl->spd_x     = 0x340;
             // fall through
         case 3:
-            if (pl->value_a7 != -1)
+            if (pl->step_ctl != -1)
             {
-                Pl_move(pl, pl->value44, 0, 0);
+                Pl_move(pl, pl->spd_x, 0, 0);
                 break;
             }
             Sound_call(0x8C, 0, 0);
@@ -782,16 +782,16 @@ void Pl_r1_super_dash(PL_WORK *pl)
             {
                 if (pad & pl->key_forward)
                 {
-                    mode        = pl_turn_l1r1(pl, 0x10, 0x10);
-                    pl->value44 = 0x400;
-                    pl->value48 = 0xC0;
+                    mode      = pl_turn_l1r1(pl, 0x10, 0x10);
+                    pl->spd_x = 0x400;
+                    pl->spd_z = 0xC0;
                 }
                 else
                 {
-                    mode        = pl_turn_l1r1(pl, 0x20, 0x20);
-                    pl->value44 = 0x280;
-                    pl->value48 = 0x140;
-                    fx          = (PL_EFFECT *)Open_EFFECT_WORK();
+                    mode      = pl_turn_l1r1(pl, 0x20, 0x20);
+                    pl->spd_x = 0x280;
+                    pl->spd_z = 0x140;
+                    fx        = (PL_EFFECT *)Open_EFFECT_WORK();
                     if (fx != NULL)
                     {
                         pl_effect_pos_set(pl, fx, 1);
@@ -805,9 +805,9 @@ void Pl_r1_super_dash(PL_WORK *pl)
             }
             else
             {
-                mode        = pl_turn_l1r1(pl, 0x18, 0x18);
-                pl->value44 = 0x340;
-                pl->value48 = 0x100;
+                mode      = pl_turn_l1r1(pl, 0x18, 0x18);
+                pl->spd_x = 0x340;
+                pl->spd_z = 0x100;
             }
             t = (pl->key_run_l | pl->key_run_r) & pad;
             if (t != 0 && t != (pl->key_run_l | pl->key_run_r))
@@ -818,10 +818,10 @@ void Pl_r1_super_dash(PL_WORK *pl)
                     {
                         mode = 1;
                     }
-                    pl->value48 = -pl->value48;
+                    pl->spd_z = -pl->spd_z;
                     if (!((pl->key_turn_l | pl->key_turn_r) & pad))
                     {
-                        pl->value_b4 = 0x40;
+                        pl->turn_speed = 0x40;
                     }
                 }
                 else
@@ -832,13 +832,13 @@ void Pl_r1_super_dash(PL_WORK *pl)
                     }
                     if (!((pl->key_turn_l | pl->key_turn_r) & pad))
                     {
-                        pl->value_b4 = -0x40;
+                        pl->turn_speed = -0x40;
                     }
                 }
             }
             else
             {
-                pl->value48 = 0;
+                pl->spd_z = 0;
             }
             switch (mode)
             {
@@ -861,9 +861,9 @@ void Pl_r1_super_dash(PL_WORK *pl)
                     }
                     break;
             }
-            Pl_move(pl, pl->value44, 0, pl->value48);
-            pl->value44d = 1;
-            if (!(pl->key_dash & pad) || !(pl->flags16b & 2))
+            Pl_move(pl, pl->spd_x, 0, pl->spd_z);
+            pl->camera_run_flag = 1;
+            if (!(pl->key_dash & pad) || !(pl->foot_flags & 2))
             {
                 Sound_call(0x8E, 0, 0);
                 Sound_call(0x8F, 0, 0);
@@ -872,15 +872,15 @@ void Pl_r1_super_dash(PL_WORK *pl)
             }
             break;
         case 5:
-            pl->value44 -= 0x28;
+            pl->spd_x -= 0x28;
             pl_turn_l1r1(pl, 0x20, 0x20);
-            Pl_move(pl, pl->value44, 0, 0);
-            if (pl->value_a7 == -1)
+            Pl_move(pl, pl->spd_x, 0, 0);
+            if (pl->step_ctl == -1)
             {
                 pl->routine_1             = 0;
                 *(uint16 *)&pl->routine_2 = 0;
-                pl->value44               = 0;
-                pl->value44a              = 0;
+                pl->spd_x                 = 0;
+                pl->super_dash_timer      = 0;
             }
             break;
     }
@@ -892,8 +892,8 @@ void Pl_r1_super_dash(PL_WORK *pl)
             if (fx != NULL)
             {
                 fx->routine_0 = 1;
-                fx->value02   = 0x89;
-                fx->value03   = 1;
+                fx->kind_2    = 0x89;
+                fx->variant_3 = 1;
             }
         }
         if (pl->key_turn_l & trig)
@@ -902,8 +902,8 @@ void Pl_r1_super_dash(PL_WORK *pl)
             if (fx != NULL)
             {
                 fx->routine_0 = 1;
-                fx->value02   = 0x89;
-                fx->value03   = 0;
+                fx->kind_2    = 0x89;
+                fx->variant_3 = 0;
             }
         }
     }
@@ -920,8 +920,8 @@ void Pl_r1_turn(PL_WORK *pl)
     if (pl->routine_2 == 0)
     {
         pl->routine_2++;
-        pl->value_b6 = 0;
-        pl->value44d = 0;
+        pl->turn_add        = 0;
+        pl->camera_run_flag = 0;
     }
     arg1 = 2;
     if (pl->key_dash & pad)
@@ -971,38 +971,38 @@ void Pl_r1_quick_turn(PL_WORK *pl)
     switch (pl->routine_2)
     {
         case 0:
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 1:
-                    pl->value10e = -0x80;
-                    pl->value164 = pl->key_run_l;
+                    pl->turn_step      = -0x80;
+                    pl->quick_turn_key = pl->key_run_l;
                     break;
                 case 2:
-                    pl->value10e = 0x100;
-                    pl->value164 = pl->key_back;
+                    pl->turn_step      = 0x100;
+                    pl->quick_turn_key = pl->key_back;
                     break;
                 case 3:
-                    pl->value10e = 0x80;
-                    pl->value164 = pl->key_run_r;
+                    pl->turn_step      = 0x80;
+                    pl->quick_turn_key = pl->key_run_r;
                     break;
             }
             pl->routine_2++;
             // fall through
         case 1:
             pad  = pl->pad_cur;
-            hold = pl->value164;
+            hold = pl->quick_turn_key;
             if (!(pad & hold) ||
                 (pad & (pl->key_forward | pl->key_back | (pl->key_run_l | pl->key_run_r)) & ~hold))
             {
-                pl->value164 = 0;
+                pl->quick_turn_key = 0;
             }
-            pl->rotation.y = (pl->rotation.y + pl->value10e) & 0xFFF;
-            pl->value116   = (pl->value116 + pl->value10e) & 0xFFF;
-            if (pl->value116 == 0)
+            pl->rotation.y = (pl->rotation.y + pl->turn_step) & 0xFFF;
+            pl->rot_ofs_y  = (pl->rot_ofs_y + pl->turn_step) & 0xFFF;
+            if (pl->rot_ofs_y == 0)
             {
-                pl->value112  = 0;
+                pl->move_dir  = 0;
                 pl->routine_1 = 0;
-                if (pl->value164 != 0)
+                if (pl->quick_turn_key != 0)
                 {
                     *(uint16 *)&pl->routine_2 = 0x100;
                 }
@@ -1014,9 +1014,9 @@ void Pl_r1_quick_turn(PL_WORK *pl)
             }
             break;
     }
-    if (!(pl->shot_status_flag & 0xC0) && pl->value177 == 0)
+    if (!(pl->shot_status_flag & 0xC0) && pl->shot_pending == 0)
     {
-        pl->value_b4 = 0;
+        pl->turn_speed = 0;
         pl_anim_set(pl, 0, 0, 0);
     }
 }
@@ -1030,8 +1030,8 @@ void Pl_r1_side_step(PL_WORK *pl)
     pad = pl->pad_cur;
     if (pl->routine_2 == 0)
     {
-        pl->routine_2 = 1;
-        pl->value_b4  = 0;
+        pl->routine_2  = 1;
+        pl->turn_speed = 0;
         pl->shot_status_flag |= 4;
     }
     right = pl->key_step_l;
@@ -1040,21 +1040,21 @@ void Pl_r1_side_step(PL_WORK *pl)
     {
         if (right & pad)
         {
-            pl->value48 = 0x20;
+            pl->spd_z = 0x20;
             pl_anim_set(pl, 0xF, 0, 0);
         }
         else
         {
-            pl->value48 = -0x20;
+            pl->spd_z = -0x20;
             pl_anim_set(pl, 0xE, 0, 0);
         }
     }
     else
     {
-        pl->value48 = 0;
+        pl->spd_z = 0;
     }
-    Pl_move(pl, 0, 0, pl->value48);
-    if (pl->value_a4 == 8)
+    Pl_move(pl, 0, 0, pl->spd_z);
+    if (pl->frame_no == 8)
     {
         Sound_call(0x95, 0, 0);
     }
@@ -1069,29 +1069,29 @@ void Pl_r1_jump(PL_WORK *pl)
     {
         case 0:
             pl->routine_2++;
-            pl->value112 = 0;
-            pl->value116 = 0;
-            pl->value_b4 = 0;
+            pl->move_dir   = 0;
+            pl->rot_ofs_y  = 0;
+            pl->turn_speed = 0;
             if (!(pad & pl->pad_tbl[0].mask_b))
             {
-                pl->value48 = 0;
+                pl->spd_z = 0;
             }
             Pl00_shot_enable_off(pl);
             pl_anim_set(pl, 0x10, 0, 1);
             break;
         case 1:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
-                pl->value74 = 1;
+                pl->air_flag = 1;
                 pl->routine_2++;
-                pl->value_ad = pl->value_ac;
-                if (pl->flags16b & 1)
+                pl->seq_old = pl->seq_no;
+                if (pl->foot_flags & 1)
                 {
-                    pl->value46 = -0x320;
+                    pl->spd_y = -0x320;
                 }
                 else
                 {
-                    pl->value46 = -0x1C0;
+                    pl->spd_y = -0x1C0;
                 }
                 Pl00_shot_enable_on(pl);
                 pl_anim_set(pl, 0x11, 0, 1);
@@ -1100,11 +1100,11 @@ void Pl_r1_jump(PL_WORK *pl)
             }
             break;
         case 2:
-            pl_air_move(pl, (sint8)pl->value112);
+            pl_air_move(pl, (sint8)pl->move_dir);
             if (pad & pl->key_jump)
             {
-                pl->value46 += 0x30;
-                if (pl->value46 >= 0)
+                pl->spd_y += 0x30;
+                if (pl->spd_y >= 0)
                 {
                     pl_anim_set(pl, 0x12, 0, 1);
                     pl->routine_2 += 2;
@@ -1116,15 +1116,15 @@ void Pl_r1_jump(PL_WORK *pl)
             }
             break;
         case 3:
-            pl_air_move(pl, (sint8)pl->value112);
-            if (-pl->value46 > 0x240)
+            pl_air_move(pl, (sint8)pl->move_dir);
+            if (-pl->spd_y > 0x240)
             {
-                pl->value46 += 0x240;
+                pl->spd_y += 0x240;
             }
             else
             {
                 pl_anim_set(pl, 0x12, 0, 1);
-                pl->value46 = 0;
+                pl->spd_y = 0;
                 pl->routine_2 += 2;
             }
             break;
@@ -1133,8 +1133,8 @@ void Pl_r1_jump(PL_WORK *pl)
             pl->routine_2++;
             // fall through
         case 5:
-            pl_air_move(pl, (sint8)pl->value112);
-            pl->value46 += 0x30;
+            pl_air_move(pl, (sint8)pl->move_dir);
+            pl->spd_y += 0x30;
             break;
         case 6:
             break;
@@ -1149,34 +1149,34 @@ void Pl_r1_run_jump(PL_WORK *pl)
     switch (pl->routine_2)
     {
         case 0:
-            pl->value74  = 1;
-            pl->value44d = 1;
+            pl->air_flag        = 1;
+            pl->camera_run_flag = 1;
             pl->routine_2 += 2;
-            pl->value_ad = pl->value_ac;
-            if (pl->flags16b & 1)
+            pl->seq_old = pl->seq_no;
+            if (pl->foot_flags & 1)
             {
-                pl->value46 = -0x320;
+                pl->spd_y = -0x320;
             }
             else
             {
-                pl->value46 = -0x1C0;
+                pl->spd_y = -0x1C0;
             }
-            if (!(pad & pl->pad_tbl[(sint8)pl->value112].mask_b))
+            if (!(pad & pl->pad_tbl[(sint8)pl->move_dir].mask_b))
             {
-                pl->value48 = 0;
+                pl->spd_z = 0;
             }
             Pl00_shot_enable_on(pl);
             pl_anim_set(pl, 0x14, 0, 1);
-            pl_air_move(pl, (sint8)pl->value112);
+            pl_air_move(pl, (sint8)pl->move_dir);
             Sound_call(0x92, 0, 0);
             break;
         case 1:
         case 2:
-            pl_air_move(pl, (sint8)pl->value112);
+            pl_air_move(pl, (sint8)pl->move_dir);
             if (pad & pl->key_jump)
             {
-                pl->value46 += 0x30;
-                if (pl->value46 >= 0)
+                pl->spd_y += 0x30;
+                if (pl->spd_y >= 0)
                 {
                     pl_anim_set(pl, 0x15, 0, 1);
                     pl->routine_2 += 3;
@@ -1188,34 +1188,34 @@ void Pl_r1_run_jump(PL_WORK *pl)
             }
             break;
         case 3:
-            pl_air_move(pl, (sint8)pl->value112);
-            if (-pl->value46 > 0x240)
+            pl_air_move(pl, (sint8)pl->move_dir);
+            if (-pl->spd_y > 0x240)
             {
-                pl->value46 += 0x240;
+                pl->spd_y += 0x240;
             }
             else
             {
                 pl_anim_set(pl, 0x15, 0, 1);
-                pl->value46 = 0;
+                pl->spd_y = 0;
                 pl->routine_2 += 2;
             }
             break;
         case 4:
             pl_anim_set(pl, 0x12, 0, 1);
-            pl->value44 = 0x200;
+            pl->spd_x = 0x200;
             pl->routine_2++;
             // fall through
         case 5:
-            pl_air_move(pl, (sint8)pl->value112);
-            pl->value46 += 0x30;
+            pl_air_move(pl, (sint8)pl->move_dir);
+            pl->spd_y += 0x30;
             break;
         case 6:
-            if (pl->value_a7 != -1)
+            if (pl->step_ctl != -1)
             {
                 break;
             }
             Pl00_shot_enable_off(pl);
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 0:
                     if (!(pad & pl->key_dash))
@@ -1226,12 +1226,12 @@ void Pl_r1_run_jump(PL_WORK *pl)
                         }
                         pl_anim_set(pl, 0x2A, 0, 0);
                     }
-                    else if (pl->value44a > 0x10)
+                    else if (pl->super_dash_timer > 0x10)
                     {
                         pl->routine_1             = 3;
                         *(uint16 *)&pl->routine_2 = 1;
-                        pl->value44               = 0x300;
-                        pl->value48               = 0;
+                        pl->spd_x                 = 0x300;
+                        pl->spd_z                 = 0;
                         pl_anim_set(pl, 0x3B, 0, 0);
                         return;
                     }
@@ -1267,25 +1267,25 @@ void Pl_r1_run_jump(PL_WORK *pl)
                     return;
             }
         land:
-            pl->value44               = 0x200;
+            pl->spd_x                 = 0x200;
             pl->routine_1             = 2;
-            pl->value46               = 0;
+            pl->spd_y                 = 0;
             *(uint16 *)&pl->routine_2 = 2;
             pl_anim_set(pl, 0x17, 0, 0);
             break;
         case 7:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
                 pl->routine_1             = 0;
                 *(uint16 *)&pl->routine_2 = 0;
-                pl->value44               = 0;
-                pl->value48               = 0;
-                pl->value44a              = 0;
+                pl->spd_x                 = 0;
+                pl->spd_z                 = 0;
+                pl->super_dash_timer      = 0;
                 Pl00_shot_enable_on(pl);
                 pl_anim_set(pl, 0, 0, 0);
-                pl->value116 = 0;
-                pl->value112 = 0;
-                pl->value_b4 = 0;
+                pl->rot_ofs_y  = 0;
+                pl->move_dir   = 0;
+                pl->turn_speed = 0;
             }
             break;
     }
@@ -1306,18 +1306,18 @@ void pl_air_move(PL_WORK *pl, sint32 index)
     {
         if (pad & dir)
         {
-            pl->value44 += 0x28;
-            if (pl->value44 > 0x280)
+            pl->spd_x += 0x28;
+            if (pl->spd_x > 0x280)
             {
-                pl->value44 = 0x280;
+                pl->spd_x = 0x280;
             }
         }
         else
         {
-            pl->value44 -= 0x28;
-            if (pl->value44 < -0x280)
+            pl->spd_x -= 0x28;
+            if (pl->spd_x < -0x280)
             {
-                pl->value44 = -0x280;
+                pl->spd_x = -0x280;
             }
         }
     }
@@ -1330,29 +1330,29 @@ void pl_air_move(PL_WORK *pl, sint32 index)
         {
             if (pad & dir)
             {
-                pl->value48 -= 0x20;
-                if (pl->value48 < -0x100)
+                pl->spd_z -= 0x20;
+                if (pl->spd_z < -0x100)
                 {
-                    pl->value48 = -0x100;
+                    pl->spd_z = -0x100;
                 }
             }
             else
             {
-                pl->value48 += 0x20;
-                if (pl->value48 > 0x100)
+                pl->spd_z += 0x20;
+                if (pl->spd_z > 0x100)
                 {
-                    pl->value48 = 0x100;
+                    pl->spd_z = 0x100;
                 }
             }
         }
         else
         {
-            pl->value48 = 0;
+            pl->spd_z = 0;
         }
     }
     pl_turn_l1r1(pl, 4, 0x20);
-    Pl_move(pl, pl->value44, pl->value46, pl->value48);
-    if (pl->value74 == 0)
+    Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
+    if (pl->air_flag == 0)
     {
         if (pl->routine_1 == 7)
         {
@@ -1373,80 +1373,80 @@ void Pl_r1_side_jump(PL_WORK *pl)
     switch (pl->routine_2)
     {
         case 0:
-            pl->value110 = -1;
-            if (pl->value_a7 != -1)
+            pl->invincible_flag = -1;
+            if (pl->step_ctl != -1)
             {
                 return;
             }
-            pl->value74 = 1;
-            pl->value44 = 0;
-            pl->value46 = 0;
+            pl->air_flag = 1;
+            pl->spd_x    = 0;
+            pl->spd_y    = 0;
             pl->routine_2++;
             if (pl->routine_3 != 0)
             {
-                pl->value48 = -0x200;
+                pl->spd_z = -0x200;
                 pl_anim_set(pl, 0x18, 0, 1);
             }
             else
             {
-                pl->value48 = 0x200;
+                pl->spd_z = 0x200;
                 pl_anim_set(pl, 0x19, 0, 1);
             }
             Sound_call(0x92, 0, 0);
             return;
         case 1:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
-                pl->value44 = 0x200;
-                pl->value46 = -0x80;
-                pl->value48 = 0;
+                pl->spd_x = 0x200;
+                pl->spd_y = -0x80;
+                pl->spd_z = 0;
                 pl->routine_2++;
                 if (pl->routine_3 != 0)
                 {
-                    pl->value112 = 3;
+                    pl->move_dir = 3;
                     // Signed store: through the uint16 field GCC loads 0xFC00 with ori.
-                    *(sint16 *)&pl->value116 = -0x400;
+                    *(sint16 *)&pl->rot_ofs_y = -0x400;
                 }
                 else
                 {
-                    pl->value112 = 1;
-                    pl->value116 = 0x400;
+                    pl->move_dir  = 1;
+                    pl->rot_ofs_y = 0x400;
                 }
                 pl_anim_set(pl, 0x1A, 0, 1);
             }
-            pl->value74 = 1;
+            pl->air_flag = 1;
             break;
         case 2:
-            pl->value46 += 0x30;
-            if (pl->value_a7 == -1)
+            pl->spd_y += 0x30;
+            if (pl->step_ctl == -1)
             {
-                pl->value110 = 0;
-                if (pl->value74 != 0)
+                pl->invincible_flag = 0;
+                if (pl->air_flag != 0)
                 {
                     pl->routine_2++;
                     pl_anim_set(pl, 0x1C, 0, 1);
                 }
                 else
                 {
-                    pl->value46 = 0;
+                    pl->spd_y = 0;
                     pl->routine_2 += 2;
                     pl_anim_set(pl, 0x1B, 0, 1);
                 }
             }
             else
             {
-                pl->value74 = 1;
+                pl->air_flag = 1;
             }
             break;
         case 3:
-            pl->value46 += 0x30;
-            if (pl->value74 == 0)
+            pl->spd_y += 0x30;
+            if (pl->air_flag == 0)
             {
-                pl->value46 = 0;
+                pl->spd_y = 0;
                 pl->routine_2++;
-                pl_anim_set(pl, 0x1B, pl->value_a4, 1);
+                pl_anim_set(pl, 0x1B, pl->frame_no, 1);
             }
-            else if (pl->value_a7 == -1)
+            else if (pl->step_ctl == -1)
             {
                 pl_anim_set(pl, 0x12, 0, 1);
                 pl->routine_1 = 7;
@@ -1454,15 +1454,15 @@ void Pl_r1_side_jump(PL_WORK *pl)
             }
             break;
         case 4:
-            if (pl->value_a6 == 1)
+            if (pl->step_flag == 1)
             {
                 if (pl->routine_3 != 0)
                 {
-                    pl->value48 = 0xC0;
+                    pl->spd_z = 0xC0;
                 }
                 else
                 {
-                    pl->value48 = -0xC0;
+                    pl->spd_z = -0xC0;
                 }
                 Sound_call(0x93, 0, 0);
                 pl->routine_1 = 8;
@@ -1471,7 +1471,7 @@ void Pl_r1_side_jump(PL_WORK *pl)
             }
             break;
     }
-    Pl_move(pl, pl->value44, pl->value46, pl->value48);
+    Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
 }
 
 void Pl_r1_area_bounce(PL_WORK *pl)
@@ -1527,16 +1527,16 @@ void Pl_r1_area_bounce(PL_WORK *pl)
             }
             Obj_pos_adj_round(&pl->position_fixed, &pl->position);
             pl_anim_set(pl, 0x12, 0, 0);
-            pl->value48 = 0;
-            pl->value46 = 0;
-            pl->value44 = 0;
+            pl->spd_z = 0;
+            pl->spd_y = 0;
+            pl->spd_x = 0;
             break;
         case 1:
             pl_anim_set(pl, 0x13, 0, 1);
             pl->routine_2++;
             break;
         case 2:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
                 pl->routine_1 = 8;
                 pl->routine_2 = 6;
@@ -1553,28 +1553,28 @@ void Pl_r1_damage(PL_WORK *pl)
             if (pl->routine_3 == 0)
             {
                 pl_anim_set(pl, 0x20, 0, 1);
-                pl->value44 = -0x200;
+                pl->spd_x = -0x200;
             }
             else
             {
                 pl_anim_set(pl, 0x21, 0, 1);
-                pl->value44 = 0x200;
+                pl->spd_x = 0x200;
             }
-            pl->value46   = 0;
-            pl->value48   = 0;
-            pl->eyes_168  = 1;
-            pl->mouth_169 = 1;
-            pl->value44a  = 0;
+            pl->spd_y            = 0;
+            pl->spd_z            = 0;
+            pl->eyes_168         = 1;
+            pl->mouth_169        = 1;
+            pl->super_dash_timer = 0;
             Pl00_shot_enable_off(pl);
-            Pl_move(pl, pl->value44, pl->value46, pl->value48);
+            Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
             Sound_key_off_voice(0x16);
             Sound_call(0x97, 0, 0);
             Camera_view_default();
-            pl->value108 = 0;
+            pl->aim_pitch = 0;
             pl->routine_2++;
             return;
         case 1:
-            if (pl->value_a6 == 1)
+            if (pl->step_flag == 1)
             {
                 pl->routine_2++;
             }
@@ -1582,28 +1582,28 @@ void Pl_r1_damage(PL_WORK *pl)
         case 2:
             if (pl->routine_3 == 0)
             {
-                pl->value44 += 0x40;
+                pl->spd_x += 0x40;
             }
             else
             {
-                pl->value44 -= 0x40;
+                pl->spd_x -= 0x40;
             }
-            if (pl->value44 != 0)
+            if (pl->spd_x != 0)
             {
-                Pl_move(pl, pl->value44, pl->value46, pl->value48);
+                Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
                 return;
             }
-            pl->value44 = 0;
+            pl->spd_x = 0;
             pl->routine_2++;
             return;
         case 3:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
-                pl->routine_1 = 8;
-                pl->routine_2 = 6;
-                pl->value71   = 0;
-                pl->eyes_168  = 0;
-                pl->mouth_169 = 0;
+                pl->routine_1  = 8;
+                pl->routine_2  = 6;
+                pl->damage_dir = 0;
+                pl->eyes_168   = 0;
+                pl->mouth_169  = 0;
             }
             return;
     }
@@ -1616,57 +1616,57 @@ void Pl_r1_down(PL_WORK *pl)
         case 0:
         case 1:
             pl_anim_set(pl, 0x22, pl->routine_2 != 0 ? 6 : 0, 1);
-            pl->value44 = -0x200;
+            pl->spd_x = -0x200;
             Pl00_shot_enable_off(pl);
-            pl->value46   = -0x160;
-            pl->value48   = 0;
-            pl->value74   = 1;
-            pl->value110  = -1;
-            pl->eyes_168  = 1;
-            pl->mouth_169 = 1;
-            pl->value44a  = 0;
-            Pl_move(pl, pl->value44, pl->value46, pl->value48);
+            pl->spd_y            = -0x160;
+            pl->spd_z            = 0;
+            pl->air_flag         = 1;
+            pl->invincible_flag  = -1;
+            pl->eyes_168         = 1;
+            pl->mouth_169        = 1;
+            pl->super_dash_timer = 0;
+            Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
             Sound_key_off_voice(0x16);
             Sound_call(0x98, 0, 0);
             Camera_view_default();
-            pl->value108 = 0;
+            pl->aim_pitch = 0;
             pl->routine_2++;
             return;
         case 2:
-            if (pl->value74 == 0)
+            if (pl->air_flag == 0)
             {
                 pl_anim_set(pl, 0x23, 0, 1);
                 Sound_call(0x99, 0, 0);
                 pl->routine_2++;
                 return;
             }
-            if (pl->value_a6 == 1)
+            if (pl->step_flag == 1)
             {
                 pl->routine_2 += 2;
             }
-            pl->value46 += 0x30;
-            Pl_move(pl, pl->value44, pl->value46, pl->value48);
+            pl->spd_y += 0x30;
+            Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
             return;
         case 3:
-            if (pl->value_a7 != -1)
+            if (pl->step_ctl != -1)
             {
                 return;
             }
             if (pl->life >= 0)
             {
                 pl_anim_set(pl, 0x25, 0, 1);
-                pl->rotation.y -= pl->value116;
-                pl->value112 = 0;
-                pl->value116 = 0;
+                pl->rotation.y -= pl->rot_ofs_y;
+                pl->move_dir  = 0;
+                pl->rot_ofs_y = 0;
                 Camera_cmd_set(D_80097D9C);
                 Gauge_hide();
-                pl->routine_1 = 8;
-                pl->routine_2 = 6;
-                pl->value110  = 1;
-                pl->value71   = 0;
-                pl->eyes_168  = 0;
-                pl->mouth_169 = 0;
-                pl->value111  = 0x30;
+                pl->routine_1        = 8;
+                pl->routine_2        = 6;
+                pl->invincible_flag  = 1;
+                pl->damage_dir       = 0;
+                pl->eyes_168         = 0;
+                pl->mouth_169        = 0;
+                pl->invincible_timer = 0x30;
             }
             else
             {
@@ -1675,10 +1675,10 @@ void Pl_r1_down(PL_WORK *pl)
             }
             return;
         case 4:
-            if (pl->value74 == 0)
+            if (pl->air_flag == 0)
             {
                 pl_anim_set(pl, 0x24, 0, 1);
-                if (Gauge_life_hit_show(8) && (sint8)pl->reserved16a == 0)
+                if (Gauge_life_hit_show(8) && pl->helmet == 0)
                 {
                     pl->life -= 8;
                 }
@@ -1688,30 +1688,30 @@ void Pl_r1_down(PL_WORK *pl)
             }
             else
             {
-                pl->value46 += 0x30;
-                Pl_move(pl, pl->value44, pl->value46, pl->value48);
+                pl->spd_y += 0x30;
+                Pl_move(pl, pl->spd_x, pl->spd_y, pl->spd_z);
             }
             return;
         case 5:
-            if (pl->value_a7 != -1)
+            if (pl->step_ctl != -1)
             {
                 return;
             }
             if (pl->life >= 0)
             {
                 pl_anim_set(pl, 0x29, 0, 1);
-                pl->rotation.y -= pl->value116;
-                pl->value112 = 0;
-                pl->value116 = 0;
+                pl->rotation.y -= pl->rot_ofs_y;
+                pl->move_dir  = 0;
+                pl->rot_ofs_y = 0;
                 Camera_cmd_set(D_80097D9C);
                 Gauge_hide();
-                pl->routine_1 = 8;
-                pl->routine_2 = 6;
-                pl->value110  = 1;
-                pl->value71   = 0;
-                pl->eyes_168  = 0;
-                pl->mouth_169 = 0;
-                pl->value111  = 0x30;
+                pl->routine_1        = 8;
+                pl->routine_2        = 6;
+                pl->invincible_flag  = 1;
+                pl->damage_dir       = 0;
+                pl->eyes_168         = 0;
+                pl->mouth_169        = 0;
+                pl->invincible_timer = 0x30;
             }
             else
             {
@@ -1736,13 +1736,13 @@ void Pl_r1_hang(PL_WORK *pl)
             Pl00_shot_enable_off(pl);
             pl_anim_set(pl, 0x1D, 0, 0);
             Sound_call(0x9F, 0, 0);
-            pl->value44a = 0;
-            pl->value_b4 = 0;
-            pl->value44d = 0;
+            pl->super_dash_timer = 0;
+            pl->turn_speed       = 0;
+            pl->camera_run_flag  = 0;
             pl->routine_2++;
             break;
         case 1:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
                 pl_anim_set(pl, 0x1E, 0, 0);
                 pl->routine_2++;
@@ -1755,7 +1755,7 @@ void Pl_r1_hang(PL_WORK *pl)
                 break;
             }
             pos = pl->position;
-            dir = (pl->rotation.y - (sint16)pl->value116 + 0x200) >> 10;
+            dir = (pl->rotation.y - (sint16)pl->rot_ofs_y + 0x200) >> 10;
             if (dir & 1)
             {
                 if (dir & 2)
@@ -1776,7 +1776,7 @@ void Pl_r1_hang(PL_WORK *pl)
                 pos.z += pl->info78->value4 - 1;
             }
             pos.y -= 0x98;
-            h = Scr_height_calc(&pos, 0, 0, pl->value01) + 0x98;
+            h = Scr_height_calc(&pos, 0, 0, pl->work_id) + 0x98;
             if (PL_ABS(pl->position.y - h) < 0x20)
             {
                 pl->position.y       = h;
@@ -1789,50 +1789,50 @@ void Pl_r1_hang(PL_WORK *pl)
             }
             if (pl->key_forward & pad)
             {
-                pl->value75 = 2;
-                pl->value74 = 2;
-                pl->value76 = 0;
-                pl->value44 = 0;
-                pl->value48 = 0;
+                pl->air_flag_old = 2;
+                pl->air_flag     = 2;
+                pl->ride_flag    = 0;
+                pl->spd_x        = 0;
+                pl->spd_z        = 0;
                 pl->routine_2++;
-                pl->value46 = ((pl->position.y - pl->position_prev.y) << 5) - 0x90;
+                pl->spd_y = ((pl->position.y - pl->position_prev.y) << 5) - 0x90;
                 pl_anim_set(pl, 0x1F, 0, 0);
             }
             break;
         case 3:
-            Pl_move(pl, 0, pl->value46, 0);
-            if (pl->value_a6 == 1)
+            Pl_move(pl, 0, pl->spd_y, 0);
+            if (pl->step_flag == 1)
             {
                 pl->routine_2++;
             }
             break;
         case 4:
-            pl->value44 = 0x50;
-            pl->value46 = -0x1B0;
-            pl->value48 = 0;
-            Pl_move(pl, pl->value44, pl->value46, 0);
+            pl->spd_x = 0x50;
+            pl->spd_y = -0x1B0;
+            pl->spd_z = 0;
+            Pl_move(pl, pl->spd_x, pl->spd_y, 0);
             pl->routine_2++;
             break;
         case 5:
-            pl->value46 += 0x30;
-            Pl_move(pl, pl->value44, pl->value46, 0);
-            if (pl->value74 == 0)
+            pl->spd_y += 0x30;
+            Pl_move(pl, pl->spd_x, pl->spd_y, 0);
+            if (pl->air_flag == 0)
             {
                 pl_anim_set(pl, 0x13, 0, 1);
                 Sound_call(0x93, 0, 0);
                 pl->routine_1 = 8;
                 pl->routine_2 = 6;
             }
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
                 pl_fall_start(pl);
             }
             break;
         case 6:
-            pl->value44 = -0x2A;
-            pl->value46 = 0;
-            pl->value48 = 0;
-            Pl_move(pl, pl->value44, 0, 0);
+            pl->spd_x = -0x2A;
+            pl->spd_y = 0;
+            pl->spd_z = 0;
+            Pl_move(pl, pl->spd_x, 0, 0);
             pl_fall_start(pl);
             break;
     }
@@ -1842,7 +1842,7 @@ void pl_fall_start(PL_WORK *pl)
 {
     pl->routine_1             = 7;
     *(uint16 *)&pl->routine_2 = 4;
-    pl->value74 = pl->value75 = 1;
+    pl->air_flag = pl->air_flag_old = 1;
     Pl00_shot_enable_on(pl);
     pl_anim_set(pl, 0x12, 0, 1);
 }
@@ -1856,23 +1856,23 @@ void Pl_r1_aim(PL_WORK *pl)
     if (pl->routine_2 == 0)
     {
         pl->routine_2 = 1;
-        pl->value44   = 0;
-        pl->value46   = 0;
-        pl->value48   = 0;
-        pl->value108  = 0;
-        pl->value10a  = 0;
-        pl->value10e  = 0;
+        pl->spd_x     = 0;
+        pl->spd_y     = 0;
+        pl->spd_z     = 0;
+        pl->aim_pitch = 0;
+        pl->aim_rot   = 0;
+        pl->turn_step = 0;
     }
     target = (PL_WORK *)Lockon_target;
-    if (target == NULL || !(D_80098B18 & 2) || pl_free_aim_check(pl) != 0)
+    if (target == NULL || !(Gauge_drawn & 2) || pl_free_aim_check(pl) != 0)
     {
         pl_pitch_pad(pl, 2, 0x40);
 #ifdef __wasm32__
-        Camera_height_set(pl->value108);
+        Camera_height_set(pl->aim_pitch);
 #else
-        Camera_height_set(pl->value108, 0x15E);
+        Camera_height_set(pl->aim_pitch, 0x15E);
 #endif
-        pl->value10e = 0;
+        pl->turn_step = 0;
         if (!(pl->shot_status_flag & 0xC0))
         {
             pl_turn_pad(pl, 4, 0x48, 1);
@@ -1883,13 +1883,13 @@ void Pl_r1_aim(PL_WORK *pl)
         }
         else
         {
-            pl->value_b4 = 0;
+            pl->turn_speed = 0;
         }
         return;
     }
-    angle        = Calc_degree_ratan(&pl->position.x, &target->position.x) & 0xFFF;
-    pl->value10a = angle;
-    dir          = pl->rotation.y - angle;
+    angle       = Calc_degree_ratan(&pl->position.x, &target->position.x) & 0xFFF;
+    pl->aim_rot = angle;
+    dir         = pl->rotation.y - angle;
     if (dir > 0x800)
     {
         dir -= 0x1000;
@@ -1907,68 +1907,68 @@ void Pl_r1_aim(PL_WORK *pl)
         pl_turn_to(pl, dir, 0);
     }
     dir = Calc_elevation(&pl->position, &target->position) - 0xC00;
-    if (dir == pl->value108)
+    if (dir == pl->aim_pitch)
     {
-        pl->value10e = 0;
+        pl->turn_step = 0;
     }
-    else if (dir - pl->value108 > 0)
+    else if (dir - pl->aim_pitch > 0)
     {
-        if (pl->value10e < 0)
+        if (pl->turn_step < 0)
         {
-            pl->value10e = 0;
+            pl->turn_step = 0;
         }
         else
         {
-            pl->value10e += 4;
-            if (pl->value10e > 0x40)
+            pl->turn_step += 4;
+            if (pl->turn_step > 0x40)
             {
-                pl->value10e = 0x40;
+                pl->turn_step = 0x40;
             }
         }
-        if (dir - pl->value108 > pl->value10e)
+        if (dir - pl->aim_pitch > pl->turn_step)
         {
-            pl->value108 += pl->value10e;
+            pl->aim_pitch += pl->turn_step;
         }
         else
         {
-            pl->value108 = dir;
+            pl->aim_pitch = dir;
         }
-        if (pl->value108 > 0x1C0)
+        if (pl->aim_pitch > 0x1C0)
         {
-            pl->value108 = 0x1C0;
+            pl->aim_pitch = 0x1C0;
         }
     }
     else
     {
-        if (pl->value10e > 0)
+        if (pl->turn_step > 0)
         {
-            pl->value10e = 0;
+            pl->turn_step = 0;
         }
         else
         {
-            pl->value10e -= 4;
-            if (pl->value10e < -0x40)
+            pl->turn_step -= 4;
+            if (pl->turn_step < -0x40)
             {
-                pl->value10e = -0x40;
+                pl->turn_step = -0x40;
             }
         }
-        if (dir - pl->value108 < pl->value10e)
+        if (dir - pl->aim_pitch < pl->turn_step)
         {
-            pl->value108 += pl->value10e;
+            pl->aim_pitch += pl->turn_step;
         }
         else
         {
-            pl->value108 = dir;
+            pl->aim_pitch = dir;
         }
-        if (pl->value108 < -0x1C0)
+        if (pl->aim_pitch < -0x1C0)
         {
-            pl->value108 = -0x1C0;
+            pl->aim_pitch = -0x1C0;
         }
     }
 #ifdef __wasm32__
-    Camera_height_set(pl->value108);
+    Camera_height_set(pl->aim_pitch);
 #else
-    Camera_height_set(pl->value108, 0x15E);
+    Camera_height_set(pl->aim_pitch, 0x15E);
 #endif
 }
 
@@ -1978,8 +1978,8 @@ void pl_turn_to(PL_WORK *pl, sint32 dir, sint32 arg)
 
     if ((dir < 0 ? -dir : dir) < 0x80)
     {
-        pl->value_b4   = 0;
-        pl->rotation.y = pl->value10a;
+        pl->turn_speed = 0;
+        pl->rotation.y = pl->aim_rot;
         if (arg)
         {
             pl_anim_set(pl, 0, 0, 0);
@@ -1992,12 +1992,12 @@ void pl_turn_to(PL_WORK *pl, sint32 dir, sint32 arg)
         {
             turn = 0x80;
         }
-        pl->value_b4 = turn;
+        pl->turn_speed = turn;
         if (arg)
         {
             pl_anim_set(pl, 0xD, 0, 0);
         }
-        pl->rotation.y += pl->value_b4;
+        pl->rotation.y += pl->turn_speed;
     }
 }
 
@@ -2009,8 +2009,8 @@ sint32 pl_free_aim_check(PL_WORK *pl)
     pad = pl->pad_cur;
     if (PL_GAME_FLAG56 == 0)
     {
-        mode = Game_work.flags_83;
-        if (mode == 0 && (pl->value13e & pad))
+        mode = Game_work.aim_lock;
+        if (mode == 0 && (pl->key_quick_turn & pad))
         {
             return 1;
         }
@@ -2026,7 +2026,7 @@ sint32 pl_free_aim_check(PL_WORK *pl)
     return 1;
 }
 
-void func_8003F288(PL_WORK *pl)
+void Pl_r1_pos_hold(PL_WORK *pl)
 {
     switch (pl->routine_2)
     {
@@ -2038,7 +2038,7 @@ void func_8003F288(PL_WORK *pl)
             pl->position_prev       = pl->position;
             pl->position_fixed_prev = pl->position_fixed;
             pl->rotation_prev       = pl->rotation;
-            pl->value_ad            = pl->value_ac;
+            pl->seq_old             = pl->seq_no;
             pl->position            = pl->position_saved;
             pl->position_fixed      = pl->position_saved_fixed;
             pl->rotation            = pl->rotation_saved;
@@ -2065,7 +2065,7 @@ void Pl_r1_talk(PL_WORK *pl)
             pl->routine_2++;
             break;
         case 3:
-            if (pl->value_a7 == -1)
+            if (pl->step_ctl == -1)
             {
                 pl->routine_1 = 0;
                 pl->routine_2 = 0;
@@ -2083,7 +2083,7 @@ void Pl_r1_vend_insert(PL_WORK *pl)
     }
 }
 
-void func_8003F4E8(PL_WORK *pl)
+void Pl_r1_anim_34(PL_WORK *pl)
 {
     if (pl->routine_2 == 0)
     {
@@ -2092,7 +2092,7 @@ void func_8003F4E8(PL_WORK *pl)
     }
 }
 
-void func_8003F538(PL_WORK *pl)
+void Pl_r1_anim_35(PL_WORK *pl)
 {
     if (pl->routine_2 == 0)
     {
@@ -2119,7 +2119,7 @@ void Pl_r1_stand_check(PL_WORK *pl)
     hold = pl->pad_trg;
     if (pl_aim_start(pl) != 0 || pl_investigate_check(pl) != 0)
     {
-        pl->value44a = 0;
+        pl->super_dash_timer = 0;
         return;
     }
     if (hold & (pl->key_forward | pl->key_back | (pl->key_run_l | pl->key_run_r)))
@@ -2128,16 +2128,16 @@ void Pl_r1_stand_check(PL_WORK *pl)
     }
     if ((pad & (pl->key_jump | (pl->key_forward | pl->key_back | (pl->key_run_l | pl->key_run_r)) |
                 (pl->key_shot_l | pl->key_shot_r) | (pl->key_turn_l | pl->key_turn_r))) ||
-        (pl->value176 & 3))
+        (pl->shot_request & 3))
     {
-        pl->value44a = 0;
+        pl->super_dash_timer = 0;
         if (pl_shot_no_move(pl) != 0 ||
             ((pl_shot_start(pl, 0), pl_jump_start(pl) == 0) &&
              (pl_shot_button_held(pl) != 0 || pl_shot_anim_done(pl) == 0 || pl->routine_3 != 0 ||
               (pl_run_start(pl) == 0 && pl_run_left_start(pl, pl->routine_3) == 0 &&
                pl_run_right_start(pl, pl->routine_3) == 0 &&
                pl_run_back_start(pl, pl->routine_3) == 0)) &&
-             ((pl->shot_status_flag & 0xC0) || pl->value177 != 0 ||
+             ((pl->shot_status_flag & 0xC0) || pl->shot_pending != 0 ||
               (pl_walk_start(pl) == 0 && pl_side_step_start(pl, pl->routine_3) == 0 &&
                pl_walk_back_start(pl, pl->routine_3) == 0))))
         {
@@ -2171,7 +2171,7 @@ void Pl_r1_walk_check(PL_WORK *pl)
         }
         if (pl_jump_start(pl) == 0 && pl_run_start(pl) == 0 && pl_run_back_start(pl, 0) == 0)
         {
-            if ((pl->shot_status_flag & 0xC0) || pl->value177 != 0)
+            if ((pl->shot_status_flag & 0xC0) || pl->shot_pending != 0)
             {
                 goto reset;
             }
@@ -2185,7 +2185,7 @@ void Pl_r1_walk_check(PL_WORK *pl)
                         {
                             pl->routine_1             = 2;
                             *(uint16 *)&pl->routine_2 = 0;
-                            pl->value112              = 0;
+                            pl->move_dir              = 0;
                         }
                     }
                     else
@@ -2199,7 +2199,7 @@ void Pl_r1_walk_check(PL_WORK *pl)
                     {
                         pl->routine_1             = 2;
                         *(uint16 *)&pl->routine_2 = 0;
-                        pl->value112              = 2;
+                        pl->move_dir              = 2;
                     }
                 }
                 else
@@ -2222,7 +2222,7 @@ void Pl_r1_run_check(PL_WORK *pl)
 
     pad  = pl->pad_cur;
     trig = pl->pad_trg;
-    switch ((sint8)pl->value112)
+    switch ((sint8)pl->move_dir)
     {
         case 0:
             if (pad &
@@ -2271,7 +2271,7 @@ void Pl_r1_run_check(PL_WORK *pl)
                 }
                 break;
             }
-            if (Game_work.flags_83 != 0)
+            if (Game_work.aim_lock != 0)
             {
                 break;
             }
@@ -2297,11 +2297,11 @@ void Pl_r1_run_check(PL_WORK *pl)
             {
                 if (trig & pl->key_shot_l)
                 {
-                    pl->value176 = 2;
+                    pl->shot_request = 2;
                 }
                 else
                 {
-                    pl->value176 = 1;
+                    pl->shot_request = 1;
                 }
                 break;
             }
@@ -2318,7 +2318,7 @@ void Pl_r1_run_check(PL_WORK *pl)
                 }
                 break;
             }
-            if (Game_work.flags_83 != 0)
+            if (Game_work.aim_lock != 0)
             {
                 break;
             }
@@ -2349,7 +2349,7 @@ void Pl_r1_run_check(PL_WORK *pl)
             }
             if (pad & pl->key_dash)
             {
-                if (Game_work.flags_83 != 0)
+                if (Game_work.aim_lock != 0)
                 {
                     break;
                 }
@@ -2385,7 +2385,7 @@ void Pl_r1_super_dash_check(PL_WORK *pl)
     pad = pl->pad_cur;
     if (pl->routine_2 < 3 && !(pad & pl->key_dash))
     {
-        pl->value44a = 0;
+        pl->super_dash_timer = 0;
         Sound_call(0x8F, 0, 0);
         if (!pl_jump_start(pl))
         {
@@ -2426,7 +2426,7 @@ void Pl_r1_turn_check(PL_WORK *pl)
             return;
         }
     }
-    if (!(pl->shot_status_flag & 0xC0) && pl->value177 == 0)
+    if (!(pl->shot_status_flag & 0xC0) && pl->shot_pending == 0)
     {
         if (pl_walk_start(pl) != 0 || pl_side_step_start(pl, 0) != 0 ||
             pl_walk_back_start(pl, 0) != 0)
@@ -2472,14 +2472,14 @@ void Pl_r1_jump_check(PL_WORK *pl)
     {
         return;
     }
-    if (pl->value74 == 0 && pl->routine_2 == 1)
+    if (pl->air_flag == 0 && pl->routine_2 == 1)
     {
         if (pl_side_jump_start(pl))
         {
             return;
         }
     }
-    if ((sint8)pl->value112 != 2)
+    if ((sint8)pl->move_dir != 2)
     {
         pl_shot_start(pl, 2);
     }
@@ -2518,10 +2518,10 @@ void Pl_r1_hang_check(PL_WORK *pl)
         {
             pl->routine_1             = 7;
             *(uint16 *)&pl->routine_2 = 4;
-            pl->value74 = pl->value75 = 1;
-            pl->value44               = -0x2A;
-            pl->value46               = 0;
-            pl->value48               = 0;
+            pl->air_flag = pl->air_flag_old = 1;
+            pl->spd_x = -0x2A;
+            pl->spd_y = 0;
+            pl->spd_z = 0;
             Pl00_shot_enable_on(pl);
             pl_anim_set(pl, 0x12, 0, 1);
         }
@@ -2534,16 +2534,16 @@ void Pl_r1_aim_check(PL_WORK *pl)
 
     pad = pl->pad_cur;
     pl_shot_start(pl, 0);
-    if (Game_work.flags_83 != 1 && !(pl->key_aim & pad))
+    if (Game_work.aim_lock != 1 && !(pl->key_aim & pad))
     {
         pl->routine_1             = 0;
         *(uint16 *)&pl->routine_2 = 0;
         Camera_aim_end();
-        pl->value108 = 0;
+        pl->aim_pitch = 0;
     }
 }
 
-void func_80040294(void)
+void Pl_r1_check_nop_15(void)
 {
 }
 
@@ -2555,11 +2555,11 @@ void Pl_r1_vend_insert_check(void)
 {
 }
 
-void func_800402AC(void)
+void Pl_r1_check_nop_18(void)
 {
 }
 
-void func_800402B4(void)
+void Pl_r1_check_nop_19(void)
 {
 }
 
@@ -2613,11 +2613,11 @@ sint32 pl_run_start(PL_WORK *pl)
     {
         if (!(pl->pad_cur & pl->key_dash))
         {
-            tmp                       = pl->value112;
+            tmp                       = pl->move_dir;
             pl->routine_1             = 2;
             *(uint16 *)&pl->routine_2 = 0;
-            pl->value112              = 0;
-            pl->value113              = tmp;
+            pl->move_dir              = 0;
+            pl->move_dir_old          = tmp;
             return 1;
         }
     }
@@ -2651,11 +2651,11 @@ sint32 pl_run_left_start(PL_WORK *pl, sint32 arg)
     {
         if (!(pad & pl->key_dash))
         {
-            tmp                       = pl->value112;
+            tmp                       = pl->move_dir;
             pl->routine_1             = 2;
             *(uint16 *)&pl->routine_2 = 0;
-            pl->value112              = 1;
-            pl->value113              = tmp;
+            pl->move_dir              = 1;
+            pl->move_dir_old          = tmp;
             return 1;
         }
     }
@@ -2689,11 +2689,11 @@ sint32 pl_run_right_start(PL_WORK *pl, sint32 arg)
     {
         if (!(pad & pl->key_dash))
         {
-            tmp                       = pl->value112;
+            tmp                       = pl->move_dir;
             pl->routine_1             = 2;
             *(uint16 *)&pl->routine_2 = 0;
-            pl->value112              = 3;
-            pl->value113              = tmp;
+            pl->move_dir              = 3;
+            pl->move_dir_old          = tmp;
             return 1;
         }
     }
@@ -2717,11 +2717,11 @@ sint32 pl_run_back_start(PL_WORK *pl, sint32 arg)
     {
         if (!(pad & pl->key_dash))
         {
-            tmp                       = pl->value112;
+            tmp                       = pl->move_dir;
             pl->routine_1             = 2;
             *(uint16 *)&pl->routine_2 = 0;
-            pl->value112              = 2;
-            pl->value113              = tmp;
+            pl->move_dir              = 2;
+            pl->move_dir_old          = tmp;
             return 1;
         }
     }
@@ -2733,10 +2733,10 @@ sint32 pl_super_dash_start(PL_WORK *pl)
     uint16 pad;
 
     pad = pl->pad_cur;
-    if ((pad & pl->key_dash) && (pl->flags16b & 2))
+    if ((pad & pl->key_dash) && (pl->foot_flags & 2))
     {
-        pl->value44a++;
-        if (pl->value44a >= 9 && pl->value44b == 0)
+        pl->super_dash_timer++;
+        if (pl->super_dash_timer >= 9 && pl->super_dash_off == 0)
         {
             pl->routine_1             = 3;
             *(uint16 *)&pl->routine_2 = 0;
@@ -2744,7 +2744,7 @@ sint32 pl_super_dash_start(PL_WORK *pl)
         }
         return 0;
     }
-    pl->value44a = 0;
+    pl->super_dash_timer = 0;
     return 0;
 }
 
@@ -2888,7 +2888,7 @@ sint32 pl_hang_start(PL_WORK *pl)
 
     to   = pl->position;
     from = to;
-    if (pl->value74 == 0 || pl->value46 <= 0)
+    if (pl->air_flag == 0 || pl->spd_y <= 0)
     {
         return 0;
     }
@@ -2899,7 +2899,7 @@ sint32 pl_hang_start(PL_WORK *pl)
         return 0;
     }
     off = Scr_wall_dist_check(pl);
-    raw = (pl->rotation.y - (sint16)pl->value116 + 0x200) >> 10;
+    raw = (pl->rotation.y - (sint16)pl->rot_ofs_y + 0x200) >> 10;
     dir = raw & 3;
     if (raw & 1)
     {
@@ -2955,8 +2955,8 @@ sint32 pl_hang_start(PL_WORK *pl)
     }
     from.y -= 0x98;
     to.y -= 0x98;
-    floor = Scr_height_calc(&from, 0, 0, pl->value01);
-    if (floor != Scr_height_calc(&to, 0, 0, pl->value01))
+    floor = Scr_height_calc(&from, 0, 0, pl->work_id);
+    if (floor != Scr_height_calc(&to, 0, 0, pl->work_id))
     {
         return 0;
     }
@@ -2967,8 +2967,8 @@ sint32 pl_hang_start(PL_WORK *pl)
         pl->position.y       = floor + 0x98;
         pl->position_fixed.y = (floor + 0x98) << 16;
         pl->rotation.y       = dir << 10;
-        pl->value116         = 0;
-        pl->value112         = 0;
+        pl->rot_ofs_y        = 0;
+        pl->move_dir         = 0;
         Camera_cmd_set(D_80097D9C);
         pl->routine_1             = 0xD;
         *(uint16 *)&pl->routine_2 = dir << 8;
@@ -2982,7 +2982,7 @@ sint32 pl_aim_start(PL_WORK *pl)
     uint16 pad;
 
     pad = pl->pad_cur;
-    if (Game_work.flags_83 == 1 || (pad & pl->key_aim))
+    if (Game_work.aim_lock == 1 || (pad & pl->key_aim))
     {
         pl->routine_1             = 0xE;
         *(uint16 *)&pl->routine_2 = 0;
@@ -2993,7 +2993,7 @@ sint32 pl_aim_start(PL_WORK *pl)
 
 sint32 pl_quick_turn_start(PL_WORK *pl)
 {
-    if (pl->pad_cur & pl->value13e)
+    if (pl->pad_cur & pl->key_quick_turn)
     {
         pl->routine_1             = 5;
         *(uint16 *)&pl->routine_2 = 0;
@@ -3011,36 +3011,36 @@ sint32 pl_shot_start(PL_WORK *pl, sint32 arg)
 
     dist    = arg;
     pad     = pl->pad_cur;
-    reload2 = D_80089A88[pl->weapon_right_no].reload;
-    reload1 = D_80089A88[pl->weapon_left_no].reload;
+    reload2 = Weapon_reload_tbl[pl->weapon_right_no].reload;
+    reload1 = Weapon_reload_tbl[pl->weapon_left_no].reload;
     if (!(pl->shot_status_flag & 0xC0))
     {
-        if ((pl->value177 == 1 && ((pl->key_shot_l & pad) || (pl->value176 & 3) == 2) &&
-             (pl->value175 & 5) == 5 && pl_shot_mode_set(pl, 0, dist, reload1) != 0) ||
-            (pl->value177 == 2 && ((pl->key_shot_r & pad) || (pl->value176 & 3) == 1) &&
-             (pl->value175 & 3) == 3 && Pl_special_shot_check() != 0 &&
+        if ((pl->shot_pending == 1 && ((pl->key_shot_l & pad) || (pl->shot_request & 3) == 2) &&
+             (pl->shot_enable_flag & 5) == 5 && pl_shot_mode_set(pl, 0, dist, reload1) != 0) ||
+            (pl->shot_pending == 2 && ((pl->key_shot_r & pad) || (pl->shot_request & 3) == 1) &&
+             (pl->shot_enable_flag & 3) == 3 && Pl_special_shot_check() != 0 &&
              pl_shot_mode_set(pl, 2, dist, reload2) != 0))
         {
-            pl->value178 = 1;
-            pl->value177 = 0;
-            pl->value176 = 0;
+            pl->value178     = 1;
+            pl->shot_pending = 0;
+            pl->shot_request = 0;
             return 1;
         }
-        if (((pl->key_shot_l & pad) || (pl->value176 & 3) == 2) &&
-            pl->weapon_data[pl->weapon_left_no].bullet_left > 0 && (pl->value175 & 5) == 5)
+        if (((pl->key_shot_l & pad) || (pl->shot_request & 3) == 2) &&
+            pl->weapon_data[pl->weapon_left_no].bullet_left > 0 && (pl->shot_enable_flag & 5) == 5)
         {
-            pl->value176 = 0;
+            pl->shot_request = 0;
             return pl_shot_mode_set(pl, 4, dist, reload1);
         }
-        if (((pl->key_shot_r & pad) || (pl->value176 & 3) == 1) &&
-            pl->weapon_data[pl->weapon_right_no].bullet_left > 0 && (pl->value175 & 3) == 3 &&
-            Pl_special_shot_check() != 0)
+        if (((pl->key_shot_r & pad) || (pl->shot_request & 3) == 1) &&
+            pl->weapon_data[pl->weapon_right_no].bullet_left > 0 &&
+            (pl->shot_enable_flag & 3) == 3 && Pl_special_shot_check() != 0)
         {
-            pl->value176 = 0;
+            pl->shot_request = 0;
             return pl_shot_mode_set(pl, 6, dist, reload2);
         }
     }
-    pl->value176 = 0;
+    pl->shot_request = 0;
     return 0;
 }
 
@@ -3090,27 +3090,27 @@ void pl_shot_status_set(PL_WORK *pl, sint16 arg)
             return;
         case 4:
             pl->shot_status_flag = -0x7A;
-            pl->value104         = Pl_anim_buster(pl);
+            pl->upper_seq_no     = Pl_anim_buster(pl);
             break;
         case 5:
             pl->shot_status_flag = -0x7E;
-            pl->value104         = Pl_anim_buster(pl);
+            pl->upper_seq_no     = Pl_anim_buster(pl);
             break;
         case 6:
             pl->shot_status_flag = 0x45;
-            pl->value104         = Pl_anim_special(pl);
+            pl->upper_seq_no     = Pl_anim_special(pl);
             break;
         case 7:
             pl->shot_status_flag = 0x41;
-            pl->value104         = Pl_anim_special(pl);
+            pl->upper_seq_no     = Pl_anim_special(pl);
             break;
     }
-    pl->value178 = 0;
-    pl->value105 = 0;
-    pl->value100 = 0;
-    if (!(pl->shot_status_flag & 4) && pl->value_ac == pl->value_ad)
+    pl->value178       = 0;
+    pl->upper_seq_old  = 0;
+    pl->upper_frame_no = 0;
+    if (!(pl->shot_status_flag & 4) && pl->seq_no == pl->seq_old)
     {
-        pl_anim_set(pl, pl->value104, 0, 1);
+        pl_anim_set(pl, pl->upper_seq_no, 0, 1);
     }
 }
 
@@ -3119,8 +3119,9 @@ sint32 pl_shot_anim_done(PL_WORK *pl)
     sint32 type;
 
     type = pl->shot_status_flag & 0xC0;
-    if (type == 0 || (type == 0x40 && pl->value100 > D_80089A84[pl->weapon_right_no * 12]) ||
-        (type == 0x80 && pl->value100 > D_80089A84[pl->weapon_left_no * 12]))
+    if (type == 0 ||
+        (type == 0x40 && pl->upper_frame_no > Weapon_anim_tbl[pl->weapon_right_no * 12]) ||
+        (type == 0x80 && pl->upper_frame_no > Weapon_anim_tbl[pl->weapon_left_no * 12]))
     {
         return 1;
     }
@@ -3132,8 +3133,8 @@ sint32 pl_shot_button_held(PL_WORK *pl)
     uint16 pad;
 
     pad = pl->pad_cur;
-    if (((pad & pl->key_shot_r) && D_80089A88[pl->weapon_right_no].reload == 0) ||
-        ((pad & pl->key_shot_l) && D_80089A88[pl->weapon_left_no].reload == 0))
+    if (((pad & pl->key_shot_r) && Weapon_reload_tbl[pl->weapon_right_no].reload == 0) ||
+        ((pad & pl->key_shot_l) && Weapon_reload_tbl[pl->weapon_left_no].reload == 0))
     {
         return 1;
     }
@@ -3145,8 +3146,8 @@ sint32 pl_shot_no_move(PL_WORK *pl)
     sint32 type;
 
     type = pl->shot_status_flag & 0xC0;
-    if ((type == 0x40 && D_80089A89[pl->weapon_right_no * 12] == 0) ||
-        (type == 0x80 && D_80089A89[pl->weapon_left_no * 12] == 0))
+    if ((type == 0x40 && Weapon_shot_move_ok[pl->weapon_right_no * 12] == 0) ||
+        (type == 0x80 && Weapon_shot_move_ok[pl->weapon_left_no * 12] == 0))
     {
         return 1;
     }
@@ -3158,8 +3159,8 @@ sint32 pl_shot_no_turn(PL_WORK *pl)
     sint32 type;
 
     type = pl->shot_status_flag & 0xC0;
-    if ((type == 0x40 && D_80089A8A[pl->weapon_right_no * 12] == 0) ||
-        (type == 0x80 && D_80089A8A[pl->weapon_left_no * 12] == 0))
+    if ((type == 0x40 && Weapon_shot_turn_ok[pl->weapon_right_no * 12] == 0) ||
+        (type == 0x80 && Weapon_shot_turn_ok[pl->weapon_left_no * 12] == 0))
     {
         return 1;
     }
@@ -3182,7 +3183,7 @@ sint32 pl_investigate_check(PL_WORK *pl)
     uint16 pad;
 
     best_wp = NULL;
-    if (Camera_moving() != 0 || (pl->shot_status_flag & 0xC0) || pl->value177 != 0)
+    if (Camera_moving() != 0 || (pl->shot_status_flag & 0xC0) || pl->shot_pending != 0)
     {
         return 0;
     }
@@ -3193,7 +3194,7 @@ sint32 pl_investigate_check(PL_WORK *pl)
     best                  = 0x7FFF;
     *(sint16 *)0x1F800100 = rsin(pl->rotation.y);
     *(sint16 *)0x1F800102 = rcos(pl->rotation.y);
-    if ((pad & pl->key_check) && pl->value74 == 0)
+    if ((pad & pl->key_check) && pl->air_flag == 0)
     {
         for (p3c0 = Em_work_tbl, i = 0; i < 16; i++, p3c0++)
         {
@@ -3327,22 +3328,22 @@ void pl_damage_check(PL_WORK *pl)
     {
         return;
     }
-    flags  = pl->value188;
+    flags  = pl->hit;
     damage = flags & 0xFFFFFF;
     from   = (PL_SHORT_VECTOR *)&pl->value190;
     if (damage != 0 || (flags & 0x1000000))
     {
         if (flags & 0xFFFFFF)
         {
-            damage -= (damage * (sint8)pl->reserved16c[0]) >> 2;
+            damage -= (damage * pl->armor) >> 2;
             if (damage == 0)
             {
                 damage = 1;
             }
         }
-        if ((sint8)pl->value71 <= 0)
+        if ((sint8)pl->damage_dir <= 0)
         {
-            if ((sint8)pl->value71 == 0)
+            if ((sint8)pl->damage_dir == 0)
             {
                 if (from->pad != 0)
                 {
@@ -3352,27 +3353,27 @@ void pl_damage_check(PL_WORK *pl)
                 {
                     dir = ratan2(from->x, from->z) + 0x800;
                 }
-                pl->value71 =
-                    (((dir - pl->rotation.y + (sint16)pl->value116 + 0x200) & 0xFFF) >> 10) + 1;
+                pl->damage_dir =
+                    (((dir - pl->rotation.y + (sint16)pl->rot_ofs_y + 0x200) & 0xFFF) >> 10) + 1;
             }
-            else if ((pl->value71 & 0x7F) == 1)
+            else if ((pl->damage_dir & 0x7F) == 1)
             {
-                pl->value116 += 0x800;
+                pl->rot_ofs_y += 0x800;
             }
-            switch (pl->value71 & 0x7F)
+            switch (pl->damage_dir & 0x7F)
             {
                 case 2:
-                    pl->value112 = (pl->value112 + 1) & 3;
-                    pl->value116 += 0x400;
+                    pl->move_dir = (pl->move_dir + 1) & 3;
+                    pl->rot_ofs_y += 0x400;
                     break;
                 case 4:
-                    pl->value112 = (pl->value112 - 1) & 3;
-                    pl->value116 -= 0x400;
+                    pl->move_dir = (pl->move_dir - 1) & 3;
+                    pl->rot_ofs_y -= 0x400;
                     break;
             }
         }
         pl->shot_status_flag = 0;
-        pl->value177         = 0;
+        pl->shot_pending     = 0;
         if (flags & 0x1000000)
         {
             Gauge_life_hit_show(damage);
@@ -3396,8 +3397,8 @@ void pl_damage_check(PL_WORK *pl)
             {
                 pl->life -= damage;
             }
-            pl->value73 += damage;
-            if ((sint8)pl->value73 > ((sint8)pl->reserved16a + 1) * 16)
+            pl->damage_sum += damage;
+            if ((sint8)pl->damage_sum > (pl->helmet + 1) * 16)
             {
                 pl->routine_1 = 0xC;
                 pl->routine_2 = 1;
@@ -3420,7 +3421,7 @@ void pl_damage_check(PL_WORK *pl)
             pl_damage_state_set(pl, flags);
         }
         pl->rotation.y = (sint16)(pl->rotation.y - 0x80) + (rand() & 0x100);
-        if ((pl->value71 & 0x7F) == 1)
+        if ((pl->damage_dir & 0x7F) == 1)
         {
             pl->routine_3 = 1;
         }
@@ -3431,10 +3432,10 @@ void pl_damage_check(PL_WORK *pl)
     }
     else if ((uint8)(pl->routine_1 - 0xB) >= 2)
     {
-        pl->value73 -= 4;
-        if ((sint8)pl->value73 < 0)
+        pl->damage_sum -= 4;
+        if ((sint8)pl->damage_sum < 0)
         {
-            pl->value73 = 0;
+            pl->damage_sum = 0;
         }
     }
 }
@@ -3443,7 +3444,7 @@ void pl_damage_state_set(PL_WORK *pl, uint32 flags)
 {
     uint8 state;
 
-    if (pl->value74 != 0 || (flags & 0x41000000) || pl->life <= 0)
+    if (pl->air_flag != 0 || (flags & 0x41000000) || pl->life <= 0)
     {
         state = 0xC;
     }
@@ -3462,10 +3463,10 @@ void pl_damage_state_set(PL_WORK *pl, uint32 flags)
 void Pl_move_dead(PL_WORK *pl)
 {
     pl->rotation_prev = pl->rotation;
-    pl->value_ad      = pl->value_ac;
-    pl->value_b2      = pl->life;
-    pl->value75       = pl->value74;
-    pl->value77       = pl->value76;
+    pl->seq_old       = pl->seq_no;
+    pl->life_old      = pl->life;
+    pl->air_flag_old  = pl->air_flag;
+    pl->ride_flag_old = pl->ride_flag;
     Scr_collision_check(pl);
     pl->position_prev       = pl->position;
     pl->position_fixed_prev = pl->position_fixed;
@@ -3488,7 +3489,7 @@ void Pl_move_demo(PL_WORK *pl)
             pl->position_saved       = pl->position;
             pl->position_saved_fixed = pl->position_fixed;
             pl->rotation_saved       = pl->rotation;
-            pl->value448             = 0xFF;
+            pl->demo_seq_no          = 0xFF;
             // fall through
         case 1:
             Pl00_shot_enable_off(pl);
@@ -3499,27 +3500,27 @@ void Pl_move_demo(PL_WORK *pl)
             pl->position_prev       = pl->position;
             pl->position_fixed_prev = pl->position_fixed;
             pl->rotation_prev       = pl->rotation;
-            pl->value_ad            = pl->value_ac;
+            pl->seq_old             = pl->seq_no;
             pl->position            = pl->position_saved;
             pl->position_fixed      = pl->position_saved_fixed;
             pl->rotation            = pl->rotation_saved;
-            id                      = pl->value448;
+            id                      = pl->demo_seq_no;
             pl->flags_bd &= 0xF7;
             if (id != 0xFF)
             {
-                cur = pl->value_ac;
+                cur = pl->seq_no;
                 if (cur != id)
                 {
                     pl_anim_set(pl, id, 0, 1);
-                    pl->value448 = 0xFF;
+                    pl->demo_seq_no = 0xFF;
                 }
-                else if (pl->value_a7 == -1)
+                else if (pl->step_ctl == -1)
                 {
                     pl_anim_set(pl, cur, 0, 1);
-                    pl->value448 = 0xFF;
+                    pl->demo_seq_no = 0xFF;
                 }
             }
-            if (pl->value_a6 & 0x80)
+            if (pl->step_flag & 0x80)
             {
                 Sound_call(0x90, 0, 0);
             }
@@ -3537,45 +3538,45 @@ void pl_anim_set(PL_WORK *pl, uint8 id, sint16 arg2, uint8 flag)
 {
     if (flag)
     {
-        pl->value_ad = 0xFF;
+        pl->seq_old = 0xFF;
     }
-    else if (id == pl->value_ad)
+    else if (id == pl->seq_old)
     {
         return;
     }
     switch (id)
     {
         case 0xC:
-            if (pl->value_ad == 1)
+            if (pl->seq_old == 1)
             {
-                arg2 = pl->value_a4 * 2 + 4;
+                arg2 = pl->frame_no * 2 + 4;
                 if (arg2 >= 0x20)
                 {
-                    arg2 = pl->value_a4 * 2 - 0x1C;
+                    arg2 = pl->frame_no * 2 - 0x1C;
                 }
             }
             break;
         case 1:
-            if (pl->value_ad == 0xC)
+            if (pl->seq_old == 0xC)
             {
-                arg2 = pl->value_a4 - 4;
+                arg2 = pl->frame_no - 4;
                 if (arg2 < 0)
                 {
-                    arg2 = pl->value_a4 + 0x1C;
+                    arg2 = pl->frame_no + 0x1C;
                 }
                 arg2 = arg2 >> 1;
             }
             break;
     }
-    pl->value_ac = id;
-    pl->value_a4 = arg2;
+    pl->seq_no   = id;
+    pl->frame_no = arg2;
 }
 
 void Pl_move(PL_WORK *pl, sint32 x, sint32 y, sint32 z)
 {
-    pl->rotation.y -= pl->value116;
+    pl->rotation.y -= pl->rot_ofs_y;
     Obj_pos_set((CODE14_WORK *)pl, x, y, z);
-    pl->rotation.y += pl->value116;
+    pl->rotation.y += pl->rot_ofs_y;
 }
 
 void pl_pitch_pad(PL_WORK *pl, sint32 a1, sint32 a2)
@@ -3591,7 +3592,7 @@ void pl_pitch_pad(PL_WORK *pl, sint32 a1, sint32 a2)
     }
     else
     {
-        pl->value10c = 0;
+        pl->pitch_speed = 0;
     }
 }
 
@@ -3599,42 +3600,42 @@ void pl_pitch_accel(PL_WORK *pl, sint32 a1, sint32 a2, uint16 mask)
 {
     if (pl->pad_cur & mask)
     {
-        if (pl->value10c < 0)
+        if (pl->pitch_speed < 0)
         {
-            pl->value10c = 0;
+            pl->pitch_speed = 0;
         }
         else
         {
-            pl->value10c += a1;
-            if (a2 < pl->value10c)
+            pl->pitch_speed += a1;
+            if (a2 < pl->pitch_speed)
             {
-                pl->value10c = a2;
+                pl->pitch_speed = a2;
             }
         }
-        pl->value108 += pl->value10c;
-        if (pl->value108 > 0x200)
+        pl->aim_pitch += pl->pitch_speed;
+        if (pl->aim_pitch > 0x200)
         {
-            pl->value108 = 0x200;
+            pl->aim_pitch = 0x200;
         }
     }
     else
     {
-        if (pl->value10c > 0)
+        if (pl->pitch_speed > 0)
         {
-            pl->value10c = 0;
+            pl->pitch_speed = 0;
         }
         else
         {
-            pl->value10c -= a1;
-            if (pl->value10c < -a2)
+            pl->pitch_speed -= a1;
+            if (pl->pitch_speed < -a2)
             {
-                pl->value10c = -a2;
+                pl->pitch_speed = -a2;
             }
         }
-        pl->value108 += pl->value10c;
-        if (pl->value108 < -0x200)
+        pl->aim_pitch += pl->pitch_speed;
+        if (pl->aim_pitch < -0x200)
         {
-            pl->value108 = -0x200;
+            pl->aim_pitch = -0x200;
         }
     }
 }
@@ -3654,7 +3655,7 @@ sint32 pl_turn_l1r1(PL_WORK *pl, sint32 a1, sint32 a2)
     }
     else
     {
-        pl->value_b4 = 0;
+        pl->turn_speed = 0;
     }
     return result;
 }
@@ -3693,7 +3694,7 @@ sint32 pl_turn_pad(PL_WORK *pl, sint32 a1, sint32 a2, sint32 a3)
         {
             pl_anim_set(pl, 0, 0, 0);
         }
-        pl->value_b4 = 0;
+        pl->turn_speed = 0;
     }
     return result;
 }
@@ -3705,38 +3706,38 @@ sint32 pl_turn_accel(PL_WORK *pl, sint32 a1, sint32 a2, sint32 mask)
     if (pl->pad_cur & mask)
     {
         ret = 1;
-        if (pl->value_b4 < 0)
+        if (pl->turn_speed < 0)
         {
-            pl->value_b4 = 0;
+            pl->turn_speed = 0;
         }
         else
         {
-            pl->value_b4 += a1;
-            if (pl->value_b4 > a2)
+            pl->turn_speed += a1;
+            if (pl->turn_speed > a2)
             {
-                pl->value_b4 = a2;
+                pl->turn_speed = a2;
             }
-            pl->value_b6 = a1;
+            pl->turn_add = a1;
         }
     }
     else
     {
         ret = 2;
-        if (pl->value_b4 > 0)
+        if (pl->turn_speed > 0)
         {
-            pl->value_b4 = 0;
+            pl->turn_speed = 0;
         }
         else
         {
-            pl->value_b4 -= a1;
-            if (pl->value_b4 < -a2)
+            pl->turn_speed -= a1;
+            if (pl->turn_speed < -a2)
             {
-                pl->value_b4 = -a2;
+                pl->turn_speed = -a2;
             }
-            pl->value_b6 = -a1;
+            pl->turn_add = -a1;
         }
     }
-    pl->rotation.y = (pl->rotation.y + pl->value_b4) & 0xFFF;
+    pl->rotation.y = (pl->rotation.y + pl->turn_speed) & 0xFFF;
     return ret;
 }
 
@@ -3744,7 +3745,7 @@ sint32 Player_atari_off(void)
 {
     if (Player_work.life >= 0)
     {
-        Player_work.value449 = 1;
+        Player_work.atari_off_flag = 1;
         return 1;
     }
     return 0;
@@ -3752,7 +3753,7 @@ sint32 Player_atari_off(void)
 
 sint32 Player_control_off(PL_WORK *pl)
 {
-    pl->value449 = -1;
+    pl->atari_off_flag = -1;
     pl->flags_bd |= 0x40;
     if (pl->routine_0 & 1)
     {
@@ -3761,7 +3762,7 @@ sint32 Player_control_off(PL_WORK *pl)
             switch (pl->routine_1)
             {
                 case 14:
-                    if (Game_work.flags_83 != 0)
+                    if (Game_work.aim_lock != 0)
                     {
                         case 0:
                             if (Pl_shot_busy(pl) == 0)
@@ -3782,7 +3783,7 @@ sint32 Player_control_off(PL_WORK *pl)
         }
     }
 reset:
-    pl->value_b4 = 0;
+    pl->turn_speed = 0;
     Sound_key_off_voice(0x16);
     Sound_key_off_voice(0x17);
     return 1;
@@ -3791,16 +3792,16 @@ reset:
 void Player_control_on(PL_WORK *pl)
 {
     Pl_face_set(pl, 0, 0);
-    pl->value449  = 0;
-    pl->value111  = 0;
-    pl->value71   = 0;
-    pl->value73   = 0;
-    pl->value188  = 0;
-    pl->value18c  = 0;
-    pl->value190  = 0;
-    pl->value194  = 0;
-    pl->eyes_168  = 0;
-    pl->mouth_169 = 0;
+    pl->atari_off_flag   = 0;
+    pl->invincible_timer = 0;
+    pl->damage_dir       = 0;
+    pl->damage_sum       = 0;
+    pl->hit              = 0;
+    pl->value18c         = 0;
+    pl->value190         = 0;
+    pl->value194         = 0;
+    pl->eyes_168         = 0;
+    pl->mouth_169        = 0;
     if (pl->routine_0 & 1)
     {
         pl->routine_0 = 3;
@@ -3817,15 +3818,15 @@ void Player_control_on(PL_WORK *pl)
 void Pl00_shot_enable_off(PL_WORK *pl)
 {
     pl->shot_status_flag = 0;
-    pl->value177         = 0;
-    pl->value175 &= ~1;
-    pl->value104 = pl->value_ac;
-    pl->value100 = pl->value_a4;
+    pl->shot_pending     = 0;
+    pl->shot_enable_flag &= ~1;
+    pl->upper_seq_no   = pl->seq_no;
+    pl->upper_frame_no = pl->frame_no;
 }
 
 void Pl00_shot_enable_on(PL_WORK *pl)
 {
-    pl->value175 |= 1;
+    pl->shot_enable_flag |= 1;
 }
 
 sint32 Pl_anim_buster(PL_WORK *pl)
@@ -3844,7 +3845,7 @@ sint32 Pl_anim_buster(PL_WORK *pl)
             break;
         case 2:
         case 8:
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 0:
                     return 0x60 + 1;
@@ -3874,7 +3875,7 @@ sint32 Pl_anim_special(PL_WORK *pl)
             break;
         case 2:
         case 8:
-            switch ((sint8)pl->value112)
+            switch ((sint8)pl->move_dir)
             {
                 case 0:
                     return 0x40 + 1;
@@ -3890,17 +3891,17 @@ sint32 Pl_anim_special(PL_WORK *pl)
 
 void func_800424D4(PL_WORK *pl, PL_CMD *cmd)
 {
-    cmd->value00 = 7;
-    cmd->value02 = 0x80;
-    cmd->value03 = 2;
-    cmd->value38 = pl->table3a8[pl->routine_2 >> 1];
+    cmd->value00   = 7;
+    cmd->kind_2    = 0x80;
+    cmd->variant_3 = 2;
+    cmd->pos_38    = pl->parts_posl[pl->routine_2 >> 1];
 }
 
 void pl_effect_pos_set(PL_WORK *pl, PL_EFFECT *effect, sint32 index)
 {
     effect->routine_0 = 3;
-    effect->value02   = 0x83;
-    effect->value03   = 0;
+    effect->kind_2    = 0x83;
+    effect->variant_3 = 0;
     switch ((sint16)index)
     {
         case 0:

@@ -26,7 +26,7 @@ void st05_pickup_move(ST05_PROP_B *wp)
     {
         wp->position.y -= 0x20;
         wp->position_fixed.y = wp->position.y << 16;
-        Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, &wp->ctl.hit_8, 0x4880000, 0,
+        Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->work_id_1, &wp->ctl.hit_8, 0x4880000, 0,
                       0x80);
         wp->position.y += 0x20;
         wp->position_fixed.y = wp->position.y << 16;
@@ -45,7 +45,7 @@ void st05_pickup_init(ST05_PROP_B *wp)
     wp->velocity.words[1] = 0;
     wp->spin_64.w         = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->rotation.v.x      = 0x400;
     wp->rotation.v.z      = 0;
     wp->flags_0 |= 6;
@@ -59,7 +59,7 @@ void st05_pickup_init(ST05_PROP_B *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
-    wp->data_78               = st05_pickup_box;
+    wp->box_78                = st05_pickup_box;
     wp->value_6E              = 0x400;
     wp->value_10              = 0;
     wp->routine_0             = 1;

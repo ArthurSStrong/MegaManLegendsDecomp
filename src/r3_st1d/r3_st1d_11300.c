@@ -49,8 +49,8 @@ void st1d_stcom19_spawn(void)
     found = 0;
     for (i = 0; st1d_stcom19_spawn_tbl[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == st1d_stcom19_spawn_tbl[i].stage &&
-            Game_work.value_51 == st1d_stcom19_spawn_tbl[i].room)
+        if (Game_work.stage_no == st1d_stcom19_spawn_tbl[i].stage &&
+            Game_work.area_no == st1d_stcom19_spawn_tbl[i].room)
         {
             found = 1;
             list  = st1d_stcom19_spawn_tbl[i].list;
@@ -84,10 +84,10 @@ void st1d_stcom19_spawn(void)
                             wp = Open_WORK_50();
                             if (wp != NULL)
                             {
-                                wp->flags_0 = 5;
-                                wp->kind_2  = 0x34;
-                                wp->value_3 = list[k].spawn_E[i] >> 4;
-                                Model_work_init(wp, &wp->value_3);
+                                wp->flags_0   = 5;
+                                wp->kind_2    = 0x34;
+                                wp->variant_3 = list[k].spawn_E[i] >> 4;
+                                Model_work_init(wp, &wp->variant_3);
                                 wp->dir_C    = list[k].spawn_E[i] & 0xF;
                                 wp->value_D  = count;
                                 pos          = STAGE_CELL_TBL[cell].pos;
@@ -161,7 +161,7 @@ void st1d_w50_35_init(STAGE_OBJ50 *wp)
     wp->flags_0 |= 2;
     if (wp->variant_3 == 0)
     {
-        switch (Game_work.value_51)
+        switch (Game_work.area_no)
         {
             case 0:
             case 3:
@@ -195,7 +195,7 @@ void st1d_w50_35_main(STAGE_OBJ50 *wp)
     flag = 0;
     if (wp->value_E == 0 && Em_work_used == 0 && Work_5A4_used == 0)
     {
-        switch (Game_work.value_51)
+        switch (Game_work.area_no)
         {
             case 0:
                 Sce_flag_on(0x616);
@@ -210,7 +210,7 @@ void st1d_w50_35_main(STAGE_OBJ50 *wp)
     }
     if (wp->variant_3 == 0)
     {
-        switch (Game_work.value_51)
+        switch (Game_work.area_no)
         {
             case 0:
             case 3:
@@ -301,11 +301,11 @@ void st1d_w50_35_state_6(STAGE_OBJ50 *wp)
     {
         STAGE_ENTRY_REQ_PTR->mode     = 1;
         STAGE_ENTRY_REQ_PTR->stage    = 0x1D;
-        STAGE_ENTRY_REQ_PTR->dest_x   = st1d_w50_35_room_dest_tbl[Game_work.value_51].x_0;
-        STAGE_ENTRY_REQ_PTR->dest_y   = st1d_w50_35_room_dest_tbl[Game_work.value_51].y_2;
-        STAGE_ENTRY_REQ_PTR->dest_z   = st1d_w50_35_room_dest_tbl[Game_work.value_51].z_4;
-        STAGE_ENTRY_REQ_PTR->rot      = st1d_w50_35_room_dest_tbl[Game_work.value_51].rot_6;
-        STAGE_ENTRY_REQ_PTR->room     = st1d_w50_35_room_dest_tbl[Game_work.value_51].room_8;
+        STAGE_ENTRY_REQ_PTR->dest_x   = st1d_w50_35_room_dest_tbl[Game_work.area_no].x_0;
+        STAGE_ENTRY_REQ_PTR->dest_y   = st1d_w50_35_room_dest_tbl[Game_work.area_no].y_2;
+        STAGE_ENTRY_REQ_PTR->dest_z   = st1d_w50_35_room_dest_tbl[Game_work.area_no].z_4;
+        STAGE_ENTRY_REQ_PTR->rot      = st1d_w50_35_room_dest_tbl[Game_work.area_no].rot_6;
+        STAGE_ENTRY_REQ_PTR->room     = st1d_w50_35_room_dest_tbl[Game_work.area_no].room_8;
         STAGE_ENTRY_REQ_PTR->fade_out = 0xFF;
         STAGE_ENTRY_REQ_PTR->flags15  = 0;
         STAGE_ENTRY_REQ_PTR->fade_in  = 2;
@@ -365,8 +365,8 @@ void st1d_w50_35_panels_open(void)
     done1 = 0;
     for (i = 0; st1d_w50_35_room_tbl[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == st1d_w50_35_room_tbl[i].stage &&
-            Game_work.value_51 == st1d_w50_35_room_tbl[i].room)
+        if (Game_work.stage_no == st1d_w50_35_room_tbl[i].stage &&
+            Game_work.area_no == st1d_w50_35_room_tbl[i].room)
         {
             list  = st1d_w50_35_room_tbl[i].list;
             found = 1;
@@ -411,11 +411,11 @@ void st1d_w50_35_panels_open(void)
                             wp->kind_2  = 0x35;
                             if (k == 0)
                             {
-                                wp->value_3 = 0;
+                                wp->variant_3 = 0;
                             }
                             else
                             {
-                                wp->value_3 = 2;
+                                wp->variant_3 = 2;
                             }
                             wp->value_D = rec->value_F;
                             Model_work_init(wp, &wp->value_D);
@@ -462,11 +462,11 @@ void st1d_w50_35_panels_open(void)
                                 wp->kind_2  = 0x35;
                                 if (j == 1)
                                 {
-                                    wp->value_3 = 0;
+                                    wp->variant_3 = 0;
                                 }
                                 else
                                 {
-                                    wp->value_3 = 2;
+                                    wp->variant_3 = 2;
                                 }
                                 wp->value_D = rec->value_F;
                                 Model_work_init(wp, &wp->value_D);

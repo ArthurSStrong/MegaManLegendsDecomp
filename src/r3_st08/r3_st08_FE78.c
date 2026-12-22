@@ -100,7 +100,7 @@ void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle)
     ST08_PL->rot_440.x   = 0;
     ST08_PL->rot_440.y   = angle;
     ST08_PL->rot_440.z   = 0;
-    ST08_PL->value_448   = 0;
+    ST08_PL->demo_seq_no = 0;
     ST08_PL->flags_bd |= 0x10;
 }
 
@@ -122,9 +122,9 @@ void st08_w50_33_drops_open(STAGE_OBJ *wp)
             ep->flags_0    = 1;
             ep->kind_2     = 0x26;
             ep->value_C    = drops->kind_4;
-            ep->value_D    = drops->value_5;
-            ep->value_E    = 0;
-            ep->value_F    = wp->value_1;
+            ep->size_D     = drops->value_5;
+            ep->hop_E      = 0;
+            ep->value_F    = wp->work_id_1;
             ep->position.x = drops->x;
             ep->position.z = drops->z;
             if (ep->value_C != 0)
@@ -180,13 +180,13 @@ void st08_prize_set(STAGE_OBJ50 *wp)
 
     if (ST08_GAME_WORD(0x150) == 3)
     {
-        t     = (st08_w50_33_prize_tbl[3].value_4 - ((uint32)wp->value_48 & ~3)) / 15;
-        value = st08_w50_33_prize_tbl[3].value_0;
+        t     = (st08_w50_33_prize_tbl[3].score_4 - ((uint32)wp->value_48 & ~3)) / 15;
+        value = st08_w50_33_prize_tbl[3].prize_0;
         value += t * t;
     }
     else
     {
-        value = st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].value_0;
+        value = st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].prize_0;
     }
     Moji_amount_set(value);
 }
@@ -197,7 +197,7 @@ uint8 st08_w50_33_end_check(STAGE_OBJ50 *wp)
     ST08_SLOT10C *p;
     sint32 i;
 
-    if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].value_4)
+    if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].score_4)
     {
         return 1;
     }
@@ -283,7 +283,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
                 Sound_fade_start(0x40);
                 Moji_task_kill(2);
                 Moji_task_kill(3);
-                if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].value_4)
+                if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].score_4)
                 {
                     MojiTaskExec2(0, 0x20);
                 }
@@ -297,7 +297,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
         case 4:
             if (!(Moji_flag & 0x8000000) && Sound_fade_flags == 0)
             {
-                if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].value_4)
+                if ((uint32)wp->value_48 >= st08_w50_33_prize_tbl[ST08_GAME_WORD(0x150)].score_4)
                 {
                     MojiTaskExec2(0, 0x10);
                     Sound_call(0x22, 1, 0);
@@ -446,7 +446,7 @@ void st08_w50_33_move(STAGE_WORK *wp)
 void st08_w50_39_move(STAGE_OBJ *wp)
 {
     st08_w50_39_tbl[wp->routine_0](wp);
-    wp->value_48.value = 0;
+    wp->vel_z_48.value = 0;
 }
 
 void st08_w50_39_init(STAGE_OBJ50 *wp)

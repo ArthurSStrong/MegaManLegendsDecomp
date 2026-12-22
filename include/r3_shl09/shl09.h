@@ -18,7 +18,7 @@ typedef struct
     sint32 width;
 } SHL09_SIZE;
 
-extern SHL_BOX D_800D96F8;
+extern SHL_BOX shl09_beam_box;
 extern sint32 shl09_shot_flags_tbl[];       // hit flags by Player_work.value_53c
 extern SHL09_SCALE shl09_spark_scale_tbl[]; // type 2 sprite scales
 extern SHL_FUNC shl09_type_tbl[];           // handlers by type_3

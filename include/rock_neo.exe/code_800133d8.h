@@ -16,7 +16,7 @@ typedef struct
     sint16 timer;
     sint16 timer06;
     sint16 index08;
-    uint16 value0a;
+    uint16 routine_a;
     sint8 menu_index;
     uint8 reserved0d;
     uint16 flags_0e;
@@ -43,20 +43,20 @@ typedef struct
 #define CODE800133D8_SCRATCH_MODE (*(uint8 *)0x1F800001)
 
 extern CODE800133D8_STATE Code800133D8_work;
-extern sint32 D_80098810;
-extern sint32 D_80098864;
+extern sint32 Disp_ot_skip; // 1: main skips this frame's DrawOTag
+extern sint32 Prim_buf_mode; // row of Prim_buf_tbl: 0 in play, 1 on full-screen menus
 extern uint32 D_800808A4[];
-extern uint32 D_800808A8[];
-extern uint32 D_800808D0[];
-extern uint32 D_800979DC[];
-extern uint32 D_800979EC[];
+extern uint32 Title_fog_tbl[];
+extern uint32 Title_shade_tbl[];
+extern uint32 Title_camera_pos[];
+extern uint32 Title_camera_target[];
 extern uint32 Ot_buf[][0x1000];
 extern uint32 D_800A4F50[][0x1000];
 extern CODE800133D8_LINK *Disp_env_ptr;
 
 extern CODE800133D8_FUNC Code800133D8_main_tbl[];
-extern sint16 D_80098A70;
-extern uint8 *D_8008CB64[];
+extern sint16 Fade_enable;
+extern uint8 *Moji_mes_options[];
 extern uint32 Moji_flag;
 
 void Title_task(void);
@@ -84,7 +84,7 @@ void Sce_cd_read_wait(sint32 arg);
 void Sound_bgm_tbl_set(void);
 void Message_event_clear(void);
 void Game_logo_init(void);
-void func_80017994(void);
+void Clut_rows_save(void);
 void Work_close_apply(void);
 // Some sound commands use only the ID; other commands consume two payload words.
 #ifdef __wasm32__

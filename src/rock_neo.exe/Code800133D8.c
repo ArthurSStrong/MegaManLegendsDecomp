@@ -11,7 +11,7 @@ void Title_start(void)
     Thread_change(Title_task);
 }
 
-void func_80013418(void)
+void Main_routine_nop(void)
 {
 }
 
@@ -32,13 +32,13 @@ void Title_task(void)
     MojiTaskKill();
     Message_event_clear();
     Game_logo_init();
-    func_80017994();
+    Clut_rows_save();
     while (1)
     {
         if ((sint8)wp->routine_0 == 2 && (Joy1.pressed & 0x4008))
         {
             Sound_call(0x82, 1, 0);
-            if (Fade_busy > 0 || (Fade_busy == 0 && D_80098A70 == 0))
+            if (Fade_busy > 0 || (Fade_busy == 0 && Fade_enable == 0))
             {
                 wp->routine_1 = 1;
             }
@@ -80,19 +80,19 @@ void Title_init(CODE800133D8_STATE *wp)
         case 0:
             if (Fade_busy == 0)
             {
-                D_80098810 = 1;
-                D_80098864 = 0;
+                Disp_ot_skip  = 1;
+                Prim_buf_mode = 0;
                 Work_init_all(1);
                 Draw_dist_far();
                 Draw_list_clear();
-                Fog_room_set(D_800808D0, D_800808A8);
+                Fog_room_set(Title_shade_tbl, Title_fog_tbl);
                 *CODE800133D8_SCRATCH_TABLE = D_800808A4;
                 wp->routine_1++;
             }
             break;
         case 1:
-            D_80098810  = 0;
-            wp->value0a = 0;
+            Disp_ot_skip  = 0;
+            wp->routine_a = 0;
             Title_chr_control(wp);
             Fade_start(2);
             wp->routine_0 = 2;
@@ -148,7 +148,7 @@ void title_obj_update(void)
     Stack_scratch_set();
     Title_chr_control(&Code800133D8_work);
     Em_work_move();
-    Camera_look_at(D_800979DC, D_800979EC);
+    Camera_look_at(Title_camera_pos, Title_camera_target);
     Stack_scratch_restore();
     Em_work_draw();
     index = CODE800133D8_DISPLAY_INDEX;
@@ -210,23 +210,23 @@ void Title_menu(CODE800133D8_STATE *wp)
             if ((Joy1.pressed & 0x80) && wp->menu_index == 3)
             {
                 Sound_call(0x81, 1, 0);
-                if (--gp->option_5b < (gp->flags_1a != 0 ? 0 : 1))
+                if (--gp->difficulty < (gp->flags_1a != 0 ? 0 : 1))
                 {
-                    gp->option_5b = 2;
+                    gp->difficulty = 2;
                 }
             }
             if ((Joy1.pressed & 0x20) && wp->menu_index == 3)
             {
                 Sound_call(0x81, 1, 0);
-                if (++gp->option_5b >= 3)
+                if (++gp->difficulty >= 3)
                 {
                     if (gp->flags_1a != 0)
                     {
-                        gp->option_5b = 0;
+                        gp->difficulty = 0;
                     }
                     else
                     {
-                        gp->option_5b = 1;
+                        gp->difficulty = 1;
                     }
                 }
             }
@@ -252,15 +252,15 @@ void Title_menu(CODE800133D8_STATE *wp)
                         Sound_call(0xA8, 0, 0);
                         break;
                     case 3:
-                        if (++gp->option_5b >= 3)
+                        if (++gp->difficulty >= 3)
                         {
                             if (gp->flags_1a != 0)
                             {
-                                gp->option_5b = 0;
+                                gp->difficulty = 0;
                             }
                             else
                             {
-                                gp->option_5b = 1;
+                                gp->difficulty = 1;
                             }
                         }
                         Sound_call(0x81, 1, 0);
@@ -350,7 +350,7 @@ void Title_option(CODE800133D8_STATE *wp)
             // fall through
         case 1:
             MojiTaskKill();
-            MojiTaskExec(0, D_8008CB64[0], -1);
+            MojiTaskExec(0, Moji_mes_options[0], -1);
             wp->timer = 900;
             wp->routine_1++;
             title_obj_update();
@@ -674,7 +674,7 @@ void title_menu_draw(sint32 arg0)
         ((P_TAG *)prim)->len = 9;
         prim->code           = 0x2C;
         prim->tpage          = GetTPage(0, 0, 0x140, 0x100);
-        clut                 = (Game_work.option_5b + 1) * 2;
+        clut                 = (Game_work.difficulty + 1) * 2;
         clut_x               = clut + 1;
         if (arg0 != 3)
         {
@@ -689,7 +689,7 @@ void title_menu_draw(sint32 arg0)
         prim->g0   = 0x80;
         prim->b0   = 0x80;
         prim->code &= 0xFD;
-        switch (Game_work.option_5b)
+        switch (Game_work.difficulty)
         {
             case 0:
                 prim->x0 = 0x84;

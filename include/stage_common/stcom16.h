@@ -17,7 +17,7 @@ typedef struct
 typedef struct
 {
     uint32 hit_0;   // C4: ground hit flags (Scr_collision_check)
-    uint16 value_4; // C8: the claws' hit kind bits, from the kind's record (value_B, value_C)
+    uint16 power_4; // C8: the claws' hit kind bits, from the kind's record (power_B, power_C)
     uint8 flags_6;  // CA
     uint8 count_7;  // CB: frames chasing the player
 } STCOM16_GROUND;
@@ -50,7 +50,7 @@ typedef struct
     sint8 timer_3E;            // 386
     sint8 timer_3F;            // 387
     uint8 reserved40[0xD];     // 388
-    uint8 value_4D;            // 395
+    uint8 claw_ofs_4D;         // 395
     uint8 reserved4E[0x2A];    // 396
 } STCOM16_CTL;
 
@@ -58,7 +58,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 variant_3;                        // 03: 2 fades in and out
     uint8 reserved04[4];                    // 04
@@ -86,12 +86,12 @@ typedef struct
     sint8 power_73;                         // 73: the hit block's kind bits
     uint8 jump_74;                          // 74: set while it jumps (cleared as a word)
     uint8 reserved75[3];                    // 75
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x22];                 // 84
-    sint8 value_A6;                         // A6: animation frame
-    sint8 flags_A7;                         // A7: -1 when the animation ends
+    sint8 step_flag_A6;                     // A6: animation frame
+    sint8 step_ctl_A7;                      // A7: -1 when the animation ends
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -116,14 +116,14 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;  // times 16
     uint8 limit_9; // damage that stuns it (stun.damage_0)
-    uint8 value_A; // power_73
-    uint8 value_B; // ground.value_4
-    uint8 value_C; // ground.value_4 while it bites
+    uint8 power_A; // power_73
+    uint8 power_B; // ground.power_4
+    uint8 power_C; // ground.power_4 while it bites
 } STCOM16_KIND;
 
 typedef void (*STCOM16_FUNC)(STCOM16_WORK *wp);
 
-extern uint8 stcom16_box[];               // data_78
+extern uint8 stcom16_box[];               // box_78
 extern STCOM16_FUNC stcom16_move_tbl[];   // routine_0 handlers (stcom16_move)
 extern STCOM16_FUNC stcom16_state_tbl[];  // routine_1 handlers (stcom16_move_main)
 extern STCOM16_FUNC stcom16_patrol_tbl[]; // routine_2 handlers (stcom16_patrol)
@@ -134,7 +134,7 @@ extern STCOM16_FUNC stcom16_vanish_tbl[]; // routine_2 handlers (stcom16_vanish)
 
 // ROCK_NEO.EXE.
 extern STCOM16_KIND **Em_param_tbl;
-void func_8003354C(void *wp);
+void Em_work_color_dim(void *wp);
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 sint32 Search_Player(void *track, void *wp);
 sint32 Calc_hit_side(STCOM_SVECTOR *pos, STCOM_SVECTOR *from, sint32 rot, sint32 arg3);

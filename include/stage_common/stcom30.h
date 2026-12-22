@@ -9,9 +9,9 @@ typedef struct
 {
     sint8 flags_0;       // 00: -1 ends the list
     uint8 kind_1;        // 01: pool (0x20, 0x60 or 0xE0)
-    uint8 value_2;       // 02
-    uint8 value_3;       // 03
-    uint8 value_4;       // 04
+    uint8 kind_2;        // 02
+    uint8 variant_3;     // 03
+    uint8 handler_4;     // 04
     uint8 value_5;       // 05
     uint8 reserved06;    // 06
     uint8 rotation_7;    // 07: rotation.y / 16
@@ -69,7 +69,7 @@ typedef struct
     uint8 routine_0;        // 08
     uint8 spawned_9;        // 09: the room's objects are out
     uint8 reserved0A[0x22]; // 0A
-    sint32 flag_2C[3];      // 2C: scene flags, one per switch
+    sint32 sce_flags_2C[3];      // 2C: scene flags, one per switch
     uint8 reserved38[0x18]; // 38
 } STCOM30_WORK;
 

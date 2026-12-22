@@ -11,9 +11,9 @@ void st0a_homing_shot_init(ST0A_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
-    wp->sprite.value_E      = 0x60;
-    wp->sprite.value_F      = 0x20;
-    wp->sprite.value_10     = 8;
+    wp->sprite.u_E          = 0x60;
+    wp->sprite.v_F          = 0x20;
+    wp->sprite.size_10      = 8;
     wp->sprite.mode_0       = 0x3D48002E;
     wp->sprite.color_4.word = 0x2E40E040;
     wp->routine_1           = 0;
@@ -98,13 +98,13 @@ void st0a_homing_shot_fly(ST0A_10C_B *wp)
     {
         target = st0a_homing_shot_aim((ST0A_10C *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
-        wp->sprite.dir_1C    = dir;
-        wp->value_44.half[0] = (dir.x * 25) >> 2;
-        wp->value_44.half[1] = (dir.y * 25) >> 2;
-        wp->value_48.half[0] = (dir.z * 25) >> 2;
-        wp->position_fixed.v.x += wp->value_44.half[0] << 8;
-        wp->position_fixed.v.y += wp->value_44.half[1] << 8;
-        wp->position_fixed.v.z += wp->value_48.half[0] << 8;
+        wp->sprite.dir_1C     = dir;
+        wp->vel_xy_44.half[0] = (dir.x * 25) >> 2;
+        wp->vel_xy_44.half[1] = (dir.y * 25) >> 2;
+        wp->vel_z_48.half[0]  = (dir.z * 25) >> 2;
+        wp->position_fixed.v.x += wp->vel_xy_44.half[0] << 8;
+        wp->position_fixed.v.y += wp->vel_xy_44.half[1] << 8;
+        wp->position_fixed.v.z += wp->vel_z_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
         st0a_homing_shot_trail_draw(wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
@@ -245,7 +245,7 @@ void st0a_homing_shot_charge_draw(ST0A_10C *wp)
         if (t == st0a_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
-            wp->sprite.value_10 += 8;
+            wp->sprite.size_10 += 8;
         }
     }
 }
@@ -400,13 +400,14 @@ void st0a_drone_turn(ST0A_PIECE *wp)
     STCOM_SVECTOR *pos;
 
     pos = &wp->position;
-    wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x40);
+    wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.parts_posl_0_x,
+                           wp->rotation.y & 0xFFF, 0x40);
     if (--wp->timer_B == 0)
     {
         wp->routine_0++;
         wp->timer_B = (rand() & 0x1F) + 0x64;
         wp->rotation.y +=
-            Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x800);
+            Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.parts_posl_0_x, wp->rotation.y & 0xFFF, 0x800);
     }
     if (++wp->routine_2 >= 3)
     {
@@ -425,7 +426,8 @@ void st0a_drone_chase(ST0A_PIECE *wp)
     sint32 range;
 
     pos = &wp->position;
-    wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.value_3A8, wp->rotation.y & 0xFFF, 0x20);
+    wp->rotation.y += Muku(pos, (STCOM_SVECTOR *)&STAGE_PL.parts_posl_0_x,
+                           wp->rotation.y & 0xFFF, 0x20);
     wp->vx = (uint32)(-rsin(wp->rotation.y) * 5) >> 2;
     wp->vy = 0;
     wp->vz = (uint32)(-rcos(wp->rotation.y) * 5) >> 2;
@@ -508,7 +510,7 @@ void st0a_drone_hit_check(ST0A_PIECE *wp)
 // Registers its hit box.
 void st0a_drone_atari_set(ST0A_PIECE *wp)
 {
-    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, &wp->hit_C4, 0x4000005, 0, 0);
+    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->work_id_1, &wp->hit_C4, 0x4000005, 0, 0);
 }
 
 // Leaves an explosion effect at its position.

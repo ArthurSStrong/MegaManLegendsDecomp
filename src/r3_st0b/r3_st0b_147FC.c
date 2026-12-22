@@ -402,7 +402,7 @@ void st0b_wake_move(STAGE_OBJ *wp)
     STAGE_OBJ *owner;
 
     owner = Obj_id_work(wp->u_C.b.byte_C);
-    if (STAGE_GAME.value_50 != 0xD || owner->u_C.b.byte_C != 0)
+    if (STAGE_GAME.stage_no != 0xD || owner->u_C.b.byte_C != 0)
     {
         st0b_wake_variant_tbl[wp->variant_3](wp);
     }
@@ -454,7 +454,7 @@ void st0b_wake_stern(ST0B_FLAMES *wp)
     }
     else if (wp->timer_D == 1)
     {
-        if (owner->value_44.half[0] == 0)
+        if (owner->vel_xy_44.half[0] == 0)
         {
             wp->routine_0++;
             return;
@@ -665,7 +665,7 @@ void st0b_wake_spray(ST0B_FLAMES *wp)
     uint32 i;
     flame = wp->flame_28;
     owner = Obj_id_work(wp->value_C);
-    if (owner->value_44.half[0] == 0)
+    if (owner->vel_xy_44.half[0] == 0)
     {
         wp->routine_0++;
         return;

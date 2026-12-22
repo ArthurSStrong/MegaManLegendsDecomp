@@ -21,14 +21,14 @@ typedef struct
     sint16 rot_goal_18;    // E4: heading to the next waypoint
     sint16 rot_diff_1A;    // E6: |rotation.y - rot_goal_18|, folded to 0..0x800
     sint16 rot_half_1C;    // E8: rot_diff_1A / 2
-    sint16 value_1E;       // EA
+    sint16 speed_1E;       // EA
     uint8 index_20;        // EC: current waypoint in stcom05_waypoint_tbl
     sint8 timer_21;        // ED
     uint8 flags_22;        // EE: one bit per link still not kind 0x33
-    uint8 value_23;        // EF
-    uint8 value_24;        // F0
-    uint8 value_25;        // F1
-    uint8 value_26;        // F2
+    uint8 stop_sound_23;   // EF
+    uint8 warned_24;       // F0: 1 once it has said the player is low on life
+    uint8 hint_shown_25;   // F1: 1 while the hint for a blow from behind is out
+    uint8 hint_no_26;      // F2
 } STCOM05_CTL;
 
 // The 0x10C-byte work slot stcom05 runs on (freed through ROCK_NEO's Close_SHL_WORK).
@@ -60,7 +60,7 @@ typedef struct
     sint16 value_6E;                        // 6E
     uint32 value_70;                        // 70
     uint32 value_74;                        // 74
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x10];                 // 7C
     STCOM_MATRIX matrix;                    // 8C
     STCOM_SVECTOR pos_saved;                // AC
@@ -79,7 +79,7 @@ extern STCOM05_FUNC stcom05_talker_tbl[];    // routine_0 handlers (stcom05_talk
 extern STCOM_SVECTOR stcom05_waypoint_tbl[]; // waypoints (index_20 - 1 is the one behind)
 extern STCOM_SVECTOR stcom05_D_0044[];       // the same waypoints, one ahead
 extern uint8 stcom05_hint_tbl[];             // message numbers by ctl.value_26
-extern uint8 stcom05_box2[];                 // data_78
+extern uint8 stcom05_box2[];                 // box_78
 extern uint8 stcom05_box[];                  // data_10
 
 void stcom05_walker_main(STCOM05_WORK *wp);

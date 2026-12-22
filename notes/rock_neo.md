@@ -15,7 +15,7 @@ Capcom's source files ([rock_neo_files.md](rock_neo_files.md)). In C: the `cd` f
 - **Confirmed:** timestamp `Aug 16 1998 12:31:28`, 3 min 48 s before the shim's `12:35:16`: the same
   build session. The timestamp (`build_timestamp`, 0x800806C8, `"CAPCOM"` on both sides) and
   the string `MEGAMAN LEGENDS MASTER VERSION 1998/5/13` (`version_str`, 0x80080704) are `main`'s
-  `.data`, around the primitive buffer table `D_800806EC`; nothing reads either string.
+  `.data`, around the primitive buffer table `Prim_buf_tbl`; nothing reads either string.
 - **Confirmed: `-G32`** (`gp` = `0x80097864`; the limit is pinned by string literals). How the
   build reproduces it (`-G32` to `cc1` and maspsx, `-G0` to GNU `as`): [toolchain.md](toolchain.md).
 
@@ -307,24 +307,24 @@ loop counter/giv are scheduled differently. Tried: `uint32` field with a cast, `
 Parked: `debug_mem_dump` (`0x80012A5C`, debug dump of 16 eight-byte lines as words/halfwords/bytes
 through `Print`). **The code is byte-identical** (`uint32 mode`: the switch has no lower-bound
 test; addresses as `addr[i * 8 + k]`, since a walking `addr += 8` grows a second pointer giv). Only
-the rodata order differs: its 45-byte format string `D_80010040` comes out of `main.o` ahead of
+the rodata order differs: its 45-byte format string `Exception_fmt_row_bytes` comes out of `main.o` ahead of
 `D_80010000`, which `exception_handler`'s `INCLUDE_ASM` still supplies (`.rodata` 0x800-0x870 = 0x40 +
-0x30). A named `const char D_80010040[]` placed after that stub lands first too. Bank it with
+0x30). A named `const char Exception_fmt_row_bytes[]` placed after that stub lands first too. Bank it with
 `exception_handler`, or once `D_80010000` is defined in C.
 
 Parked: `exception_handler` (`0x8001246C`, the exception handler that `exception_init` installs with
 `OpenEvent`; never returns). It copies the current TCB (`TCB_CURRENT`, the `TCBH` entry that 0x108 points to),
 then each frame prints the exception name (`names[(cause >> 2) & 0xF]`, the initialized local whose
 copy is `D_80010000`), the break code (`*(u32 *)epc >> 6`: 0x1C00 = break 7, divide by zero; 0x1800
-= break 6, overflow), the labels `D_80080730[37]` and the registers. Select on controller 2 cycles
+= break 6, overflow), the labels `Exception_text_tbl[37]` and the registers. Select on controller 2 cycles
 `mode` (0 = registers, 1-3 = `debug_mem_dump` mode - 1); triangle toggles the dump address between
 main RAM and the scratchpad. The NON_MATCHING C is 3 instructions long. Found so far: the label
 table base needs a `DEBUG_TEXT *msg` local set before the loop, the break code and the register
 column are one local (`n`, in `s1`), and `for (i = 0, n = 0; ...)` gives the target's init order.
-Still different: the target keeps `D_800979A4` in `s0` for the last five prints (ours reloads it
+Still different: the target keeps `Exception_fmt_word` in `s0` for the last five prints (ours reloads it
 with `lui`/`addiu` each time; a `char *fmt` local gets hoisted out of the outer loop instead), and it
 schedules the hoisted scratchpad base `lui 0x1F80` ahead of `msg`'s `la`.
-Lead: holding the format in the loop counter (`i = (uint32)D_800979A4;` before the last five
+Lead: holding the format in the loop counter (`i = (uint32)Exception_fmt_word;` before the last five
 prints, passing `(char *)i`) gives the target's exact length (307 instructions) and its `$s0` reuse:
 a variable set in several places gets no constant equivalence, so GCC neither hoists nor
 rematerializes it. A separate `char *fmt` is hoisted. What's left is register allocation: the
@@ -383,7 +383,7 @@ match and from `EFC_MODEL`'s size (0x30); Capcom's offsets for `SHL_WORK` aren't
 The player's shots, pool `Pl_shl_work_tbl[16]` (kind 0x10, `Open_PL_SHL_WORK` / `Close_PL_SHL_WORK`, spawned by `pl_shot_set`),
 have their own struct, `PL_SHL_WORK`: same layout, with the sprite `EFC` and the free block written out, because a
 player's shot keeps its own bytes in both (the flight direction `dir_A4` in the EFC's kind bytes, `tgt_BC` and
-`owner_C4` in the free block). Its `id_2` is byte 0xB of the player's action record (`D_80089A8B`); the handlers are
+`owner_C4` in the free block). Its `id_2` is byte 0xB of the player's action record (`Weapon_shot_kind`); the handlers are
 `Pl_shl_normal_arm` and `Pl_shl_buster` (`pl_shl`, tables `Pl_shl_normal_arm_tbl`/`Pl_shl_buster_tbl`, `PL_SHL_FUNC`).
 
 `SHL_WORK.field_C` stays a byte: `Open_SHL_WORK` clears 0x0C-0x0F with `*(uint32 *)&wp->field_C = 0`, and with a
@@ -411,7 +411,7 @@ player's shot keeps its own bytes in both (the flight direction `dir_A4` in the 
 - `volume_update` and `Sound_seq_stop_all` banked (consolidation pass): the sequence-channel loop is
   `chan = Sound_seq_chan_tbl; for (i = 0; i < 4; chan++, i++)`. The pointer increment must come
   *before* `i++` in the for's step; with `i++, chan++` (or `chan++` at the end of the body) the
-  delay slot after `SsSeqSetVol` gets `i++` instead. `D_80098AFC` is GCC's second giv
+  delay slot after `SsSeqSetVol` gets `i++` instead. `Sound_seq_no` is GCC's second giv
   (`&chan->seq_num`), not a separate array.
 
 `code_80037534` (`src/rock_neo.exe/code_80037534.c`): banked `Player_weapon_attack_calc`, `_80037604`,
@@ -486,8 +486,8 @@ evaluated once and the right side is branchy: all-ternary `ABS` expands the inne
 macros local to the parked block) leaves one extra `move`. The flag test has to be written as sign tests
 (`(sint32)(f[0] << 5) >= 0`); a mask test folds into one `and`/`beq`.
 
-`code_8002E7A8.c` (batch 2): banked `func_800355F0` (view matrix from `Player_work[n]`; `Player_work` is
-now an array, the target indexes it by symbol; `unk56` read as `(uint16)` for `lhu`), `func_80033D80`
+`code_8002E7A8.c` (batch 2): banked `player_view_mtx_get` (view matrix from `Player_work[n]`; `Player_work` is
+now an array, the target indexes it by symbol; `unk56` read as `(uint16)` for `lhu`), `joint_mtx_calc`
 (scratchpad matrix `0x1F8000C0` + `ApplyMatrix`/`RotMatrix`/`MulMatrix`), `Pl_special_shot_check` (counts
 `Pl_shl_work_tbl[n]` by id into `pl_shl_count[16]`; `D_800BFB22` is declared as a second `SHL_WORK` array so
 the access keeps its own `lui`), `Angle_xz_vector`, `Angle_xz_svector` (`catan` of the x/z delta).
@@ -504,11 +504,11 @@ also written as `Scratch_scale_shift`; needs an unused 8-byte local), `Set_Atari
 then copy the vector or the midpoint into `Homing_target_tbl[slot] + 0xBC` for each slot bit of
 `owner->mask_4 & Homing_target_used`; the register match needs a separate `mask` local and `i` used as the
 `owner->mask_4` temp). Parked `fog_room_restore` (`NON_MATCHING`): copies the 0x28-byte block at
-`D_800BC7F8` to `D_8009A350` after `SetFarColor`/`SetFogNear`; the copy is right, but the target keeps
+`Fog_room` to `Fog_cur` after `SetFarColor`/`SetFogNear`; the copy is right, but the target keeps
 `&D_800BC818` in s0 from the start (also the copy end pointer) while ours rebuilds `D_800BC818-0x20`.
 Parked `pl_shot_set` (`NON_MATCHING`; spawns a `SHL_WORK` slot from `PL_WORK`, claims a slot with
 `homing_target_set`): the target computes `pl + sel * 8` at the end of each branch, ours once after the merge.
-`func_80035508` (GTE: projects each claimed slot's position at +0xBC through `Scratch_view_mtx`, then
+`homing_target_project` (GTE: projects each claimed slot's position at +0xBC through `Scratch_view_mtx`, then
 clears it) banked with `psyq/inline_c.h`; its screen XY local is 8 bytes (frame 0x10), and `mask <<= 1`
 sits at the end of the body.
 
@@ -520,11 +520,11 @@ the angle at 0x56, the second takes positions at 0x14 and the angle as the 5th a
 `m[0] = 0x1000` written after `sv.vz`, and each `|=` test written as `(x >= 0 && ...) || (x < 0 && ...)`,
 which gives the shared `ori`; this probably also fixes parked `view_cone_check`. Parked `model_dir_search`
 (`NON_MATCHING`; binds a table entry (kind, id, sub) to an object): only the entry pointer / counter
-registers (a1/a2) are swapped. `func_80035508` stays assembly (GTE, same decision as above).
+registers (a1/a2) are swapped. `homing_target_project` stays assembly (GTE, same decision as above).
 
 `code_8002E7A8.c` (small functions): banked `Obj_id_class`, `Obj_pos_adj_round` (16.16 vector rounded to
 `SVECTOR`), `Calc_degree_ratan` (`ratan2` of the x/z delta + 0x800), `Atari_init`, `Draw_dist_far`
-(scratchpad fog setup, `SetFogNear(D_800BC81C, 0x180)`). Parked `Fog_color_get` (`NON_MATCHING`): copies
+(scratchpad fog setup, `SetFogNear(Fog_room_near, 0x180)`). Parked `Fog_color_get` (`NON_MATCHING`): copies
 `Fog_color..74` into an `SVECTOR`; the target does load/store pair by pair, GCC hoists the later loads
 above the earlier stores (struct, `sint16 *`, `*v++` and `volatile` forms tried).
 Banked `Angle_diff_clamp` (signed angle difference on a 0x1000 circle, clamped to +-limit; `r = limit`
@@ -538,7 +538,7 @@ target order, so the mask words (`Eve_work_used`, `Work_50_used`) may be members
 `Open_SHL_WORK` and `Open_PL_SHL_WORK` are banked: they matched once `field_74` (a `sint8`, read with `lb`
 everywhere) was cleared with one word store over 0x74-0x77, like their other multi-field clears.
 
-Banked `func_80031324` (initialises a child object from slot n of a parent: copies the 32-byte block at
+Banked `obj_part_split` (initialises a child object from slot n of a parent: copies the 32-byte block at
 parent+0x240+n*32, position from parent+0x180+n*8, takes and clears the id at parent+0xF9+n*4; the id
 field is `sint8` so the `-1` store is `li -1`) and `homing_target_set` (claims a free bit of `Homing_target_used`,
 24 slots, records it in owner+4 and stores the value in `Homing_target_tbl[slot]`). Parked (`NON_MATCHING`):
@@ -558,8 +558,8 @@ angle | side << 16; only the prologue order differs).
 (velocity (+0x44..0x4A) toward a target at speed `s`: `d * s << 8 / dist`, time = dist / s; the three stores
 must be written vx, vy, vz, time) and `Vec_turn_toward` (rotates unit vector `a` toward `b`: two
 `OuterProduct12`, a scratchpad-like static matrix, `ApplyMatrix` twice, `VectorNormalS` of the closer result;
-`angle` must be `sint32` and the `>> 16` chained `D_800985FC.vz = D_80098604.vz = ...`, else GCC keeps `limit`
-in an extra s-register). The `D_8009857C`..`D_80098654` statics are now `MATRIX`/`SVECTOR`/`VECTOR` objects.
+`angle` must be `sint32` and the `>> 16` chained `turn_vec_pos.vz = turn_vec_neg.vz = ...`, else GCC keeps `limit`
+in an extra s-register). The `turn_mtx`..`D_80098654` statics are now `MATRIX`/`SVECTOR`/`VECTOR` objects.
 `Player_work.pos` is an `SVECTOR` (the 8-byte copy in `Obj_player_dist_calc` only compiles with the unaligned
 `lwl`/`lwr` per-access form from a struct member, not from a cast pointer). Parked (`NON_MATCHING`):
 `Obj_player_dist_calc` (squared xz distance, `<< 2`, of every object in three pools to each of the two players, -1 when
@@ -568,7 +568,7 @@ next-object pointer first (`a3 = a1 + size`) with the counter increment in the b
 pointer add into the delay slot and the counter to the loop tail; needs an unused 8-byte `SVECTOR` local) and
 `Model_key_unpack` (unpacks 75 twelve-bit values from the 0x20-word block at `0x1F800180` into 25 `SVECTOR`s at
 `0x1F800120`; the code is identical, only the register assignment differs: target d=a1, s=a2, counter=t0, ours
-d=a3, s=t0, counter=a2). `func_80035508` stays assembly (GTE; needs the repo-wide GTE decision above).
+d=a3, s=t0, counter=a2). `homing_target_project` stays assembly (GTE; needs the repo-wide GTE decision above).
 
 `code_8002E7A8.c` (consolidation): the player and every pool slot share one object header (routine_0,
 kind_1, flags at 6, position at 0x14, 16.16 position at 0x1C, angle at 0x56, model data at 0x88/0x90-0xAC,
@@ -589,7 +589,7 @@ their own structs with the same leading layout: `SHL_WORK` (`pos`, `pos_l`, `old
 `WORK_3C0`/`WORK_5A4`/`EVE_WORK` (`pos`) and `PL_WORK` (`pos_1C` -> `pos_l`, `unk56` -> `ang`). Still views:
 `TURN_WORK` (`Pl_pos_set`, only overlay callers; fields beyond MODEL_WORK at 0x428), `VIEW_WORK`
 (position at 0xC4, overlay callers only; SHL_WORK has `owner_C4` there), `CHILD_WORK`
-(`func_80031324` has no callers; `CHILD_PARENT` was merged into `WORK_5A4`, see below; `CHILD_WORK` looks like a MODEL_WORK but writes a halfword at 0xAC, where
+(`obj_part_split` has no callers; `CHILD_PARENT` was merged into `WORK_5A4`, see below; `CHILD_WORK` looks like a MODEL_WORK but writes a halfword at 0xAC, where
 MODEL_WORK has the byte `idx_AC`). `SLOT_ENT`/`SLOT_VAL` merged into one `SLOT_ENT[4]` at `Lockon_probe_tbl`
 (`lockon_search` uses that base; the old labels `D_8009A306`/`310`/`31A`/... are fields of it).
 Retried with the new types (no new matches): `lockon_probe_set` (now two registers from matching),
@@ -597,21 +597,21 @@ Retried with the new types (no new matches): `lockon_probe_set` (now two registe
 
 `code_8005C258.c` (small functions): banked `Automap_update` (calls `automap_visit`, `automap_draw`),
 `Pl_life_full` (`Player_work+0x6E = +0xB0`, then `Gauge_show_release`), `Gauge_boss_set` (arms slot
-`D_800BBE2C`..`E46`), `Gauge_show_hold`, `gauge_life_exec` (dispatch through `Gauge_life_routine_tbl[wp[4]]`).
-Parked `gauge_show` (`NON_MATCHING`): the target loads and stores `D_800BBD85` through one `lui`+`addiu`
-base register (`$v1`), but GCC folds `&D_800BBD85` into `lui`+`%lo` on each access; a pointer local and
-a `volatile` pointer both fold the same way. The store to `D_800BBD81` uses its own `lui`. So `D_800BBD81`, `D_800BBD85`, ... are separate globals,
+`Gauge_boss_active`..`E46`), `Gauge_show_hold`, `gauge_life_exec` (dispatch through `Gauge_life_routine_tbl[wp[4]]`).
+Parked `gauge_show` (`NON_MATCHING`): the target loads and stores `Gauge_life_mode` through one `lui`+`addiu`
+base register (`$v1`), but GCC folds `&Gauge_life_mode` into `lui`+`%lo` on each access; a pointer local and
+a `volatile` pointer both fold the same way. The store to `Gauge_life_timer` uses its own `lui`. So `Gauge_life_timer`, `Gauge_life_mode`, ... are separate globals,
 not fields of one struct (declared in `code_8005C258.h`). `gauge_life_exec`'s `wp` is the 9-byte object at
 `Gauge_work` (byte +4 indexes `Gauge_life_routine_tbl`); it stays `uint8 *` until that object's layout is known.
 
 `code_800456D8.c`: banked `Effect_debris_wait`/`Effect_debris_wait2` (`WORK_48.timer_B` countdown, then `routine_8`
 += 2 / += 1), `Effect_debris_vanish` (`Sound_call2(0xCF, &wp->pos_38)` then `Close_EFFECT_WORK`), `Effect_explosion2`
-(`Effect_explosion2_tbl[wp->routine_8](wp)`). Parked `func_80045FE4` and `func_80046008` (identical, `NON_MATCHING`):
+(`Effect_explosion2_tbl[wp->routine_8](wp)`). Parked `effect_param_select` and `effect_param_select2` (identical, `NON_MATCHING`):
 the target is `Obj_id_class(wp->kind_1)` followed by `move v1,v0`; GCC drops the dead copy for a
 `void` function with a local, and a `return` form emits no move either (also tried `register`).
 Also banked: `Effect_dash_spark`/`Effect_wall_spark` (`Effect_dash_spark_tbl`/`Effect_wall_spark_tbl[wp->routine_8](wp)`), `Entry_walk`
 (`Entry_walk_tbl[wp->flag_4](wp)`), `Effect_dash_spark_end`, `Item_drop_collect` (`WORK_48.flag_3` picks sound 0x9E/0x9D).
-Banked `explosion2_burst_start`: copies `D_8008A6C8..CF` into `WORK_48`. It was parked over the `field_14`
+Banked `explosion2_burst_start`: copies `Explosion2_burst_tbl..CF` into `WORK_48`. It was parked over the `field_14`
 word copy (the target does it third; GCC delayed it to the end), but it matches as written since the
 later `WORK_48` type changes.
 Parked `Effect_explosion2_init` (`NON_MATCHING`, spawn/init of a `WORK_48` by `flag_3`): all instructions match except the
@@ -621,9 +621,9 @@ flat if/else, nested, `goto init`, `sub = flag_3 & 0xF` vs constants.
 Banked: `item_drop_spin` (matrix at `WORK_48+0x18` with diagonal `field_3E`, `RotMatrixY(field_C.angle)`, angle
 += 0x100; chained store `m00 = m11 = m22`), `Effect_debris_shrink`/`Item_drop_shrink` (same matrix with the diagonal
 `pos_38.pad >> 1` for m00/m22; `field_2E += field_34`, `pos_38.vy += field_2E`,
-`field_3E -= D_80097E64/D_80097EE0[field_A] >> 3`, `routine_8++` once `field_2E >= 0`), `svec_distance`
+`field_3E -= Debris_scale_tbl/Item_drop_scale_tbl[field_A] >> 3`, `routine_8++` once `field_2E >= 0`), `svec_distance`
 (distance of two SVECTORs via `SquareRoot0`), `explosion2_burst_step` (steps through the 8-byte records at
-`D_8008A6C8`; separate symbols indexed by `i * 8`). Parked `dash_spark_check` (`NON_MATCHING`; Player_work
+`Explosion2_burst_tbl`; separate symbols indexed by `i * 8`). Parked `dash_spark_check` (`NON_MATCHING`; Player_work
 `unk09 == 3` and `unk11C & unk128/unk12A` pad test, else `routine_8 = 2`; returns 1/0): the target ends the
 two AND tests with `beqz`/`li 1`/`move 0`, GCC emits `sltu` for `hit != 0` (tried nested returns, a `hit`
 local with `goto fail`, and `== 0` forms).
@@ -631,7 +631,7 @@ local with `goto fail`, and `== 0` forms).
 Batch (`item_drop_get`, `_8004602C`, `_80047EC8`): banked `item_drop_get` (proximity test like `debris_touch_check`, then
 calls `Money_add`/`Pl_life_add` with `Item_zenny_tbl`/`Item_life_tbl[Game_work 0x5B][field_A]`; `field_A` is kept in a
 local) and `Item_drop_move` (per-frame draw of the effect: `Item_drop_tbl[routine_8]`, then one `Billboard_alloc` primitive
-filled from the four columns `D_80097EC0/C2/C4/C6`, each its own symbol). Parked `Effect_dash_spark_draw` (`NON_MATCHING`;
+filled from the four columns `Item_drop_glint_uv_tbl/C2/C4/C6`, each its own symbol). Parked `Effect_dash_spark_draw` (`NON_MATCHING`;
 eight spark lines around the player's position at `Player_work+0x400`/`+0x418`): structure matches; the else-branch
 angle `- 0x100 + rand` becomes `li 0xff00; addu` (as in `Effect_dash_spark_init`), the `y - (sin - 0x10)` is folded to
 `y + 0x10 - sin` where the target keeps the `- 0x10` on the sine term, the primitive pointer is copied to `a2`, and one
@@ -639,18 +639,18 @@ angle `- 0x100 + rand` becomes `li 0xff00; addu` (as in `Effect_dash_spark_init`
 
 Batch (`Effect_dash_spark_init`, `_80045BC8`, `_80046F38`, `_80045CE8`, `_800477A0`, `_80046B34`): banked
 `debris_touch_check` (proximity test of the effect at `pos_38` against both players:
-`(uint32)(dx + r + 0x32) <= 2r + 0x64` with `r = D_80097E64[field_A + 6]` as `uint32`; the second player is `Player_work[1]`). Parked, all `NON_MATCHING` with the best attempt kept:
+`(uint32)(dx + r + 0x32) <= 2r + 0x64` with `r = Debris_scale_tbl[field_A + 6]` as `uint32`; the second player is `Player_work[1]`). Parked, all `NON_MATCHING` with the best attempt kept:
 - `Effect_dash_spark_init`: only `- 0x100 + (rand() & 0xFF)` differs (GCC folds it into `ori 0xff00`; the target does `addiu -0x100`
   then `addu`) and one `addu` operand order. The `Player_work` base is hoisted by taking the result of
   `dash_spark_check` in a `uint8` local first, then `pl = Player_work`.
-- `item_drop_color_set` (samples four 32-word tables `D_8008A378` at `(t + 10 * j) & 0x1F` into four rows of five words at
-  `D_8009A6C0`, `t` = scratchpad half-word `0x1F800002`, then copies each word of `D_8008A578[6]` into four words of
-  `D_8009A710[6][4]`): the table reads match as plain 2D indexing; the target keeps `&D_8009A6C0` in a register
+- `item_drop_color_set` (samples four 32-word tables `Item_drop_color_tbl` at `(t + 10 * j) & 0x1F` into four rows of five words at
+  `Item_drop_color`, `t` = scratchpad half-word `0x1F800002`, then copies each word of `Item_drop_energy_color_tbl[6]` into four words of
+  `Item_drop_energy_color[6][4]`): the table reads match as plain 2D indexing; the target keeps `&Item_drop_color` in a register
   (+0x14 per row) for column 0 but reaches columns 1-4 with a `lui` each, and keeps loads and stores strictly
   alternating. Scalar externs for those columns let the scheduler reorder (non-struct stores do not alias the
   array loads); `volatile` made it worse.
 - `debris_spawn` (spawns `count` effects round a circle; `weights` bytes pick one of five tables, `kind` picks a row of
-  `D_8008A2B0`): whole body matches; only the prologue move order (a2, a3, a1 vs a1, a2, a3) differs. What made the
+  `Debris_size_tbl`): whole body matches; only the prologue move order (a2, a3, a1 vs a1, a2, a3) differs. What made the
   body match: `for (...; i++, ang += step)`, signed `switch` value, `(rnd & 3)` written inline (no local), stores
   in the order `field_A`, `field_3E`, `field_C`, `field_C+2`.
 - `Effect_explosion2_size` (per-frame colour/scale fade of a `WORK_48`, `switch (flag_3 & 0xF)` with cases 0/3/default sharing
@@ -667,7 +667,7 @@ the old `BYTES8` type is gone.
 Bouncing-debris routines of `WORK_48` (`code_800456D8.c`): banked `Effect_debris_move` and `Item_drop_fall` (move by
 `field_2C/2E/30`, collide with `Scr_move_check(&pos, &old, 1, HIT_ENT *)`, halve the vertical speed on a floor hit
 (`0x1000`) and restart the matrix with `RotMatrixY(field_C.angle)`). Parked, `NON_MATCHING`: `Item_drop_blink` and
-`Item_drop_wait` (same shape, ground-follow variant; `D_8008A622` is the +0xA halfword of `D_8008A618`'s 12-byte
+`Item_drop_wait` (same shape, ground-follow variant; `D_8008A622` is the +0xA halfword of `Item_drop_hit_box_tbl`'s 12-byte
 records, read through its own symbol). Only a register differs: the target leaves `ground - (D + 1)` in v0 (copy
 of the 8 bytes scheduled between the `D` load and the `addiu 1`); this build puts it in v1. `ground - (D + 1)`
 written inline folds to `(ground - 1) - D`, so a local `h = D + 1` is needed to get the separate `addiu`.
@@ -676,8 +676,8 @@ written inline folds to `(ground - 1) - D`, so a local `h = D + 1` is needed to 
 bit 2 of `routine_0` set, position in `pos_38`; replaces the `(MATRIX *)&field_18` casts and the raw word stores of
 `Effect_explosion2_init`) and `s` (`field_18`, `pos_1C` for the kinds without bit 2, which `shift_effect`/`POS_WORK` moves,
 `field_22..24`, and the debris speed/acceleration `vx_2C..az_36`, which share the bytes of `mtx.t` while the debris
-uses `mtx.m`). `HIT_ENT` (`D_8008A310`, `D_8008A618`) is three (min, max) halfword pairs; `D_8008A622` is written as
-`D_8008A618[i][j].max_A` (same bytes; only the relocation symbol changes). Retried after the change, no new matches:
+uses `mtx.m`). `HIT_ENT` (`Debris_hit_box_tbl`, `Item_drop_hit_box_tbl`) is three (min, max) halfword pairs; `D_8008A622` is written as
+`Item_drop_hit_box_tbl[i][j].max_A` (same bytes; only the relocation symbol changes). Retried after the change, no new matches:
 `Item_drop_wait`/`Item_drop_blink` (5 + 1 cycles: `ground - h` inline, copy order, `>` compare; the limit stays in the
 wrong register), `Effect_explosion2_init` (4: if/else-if with its own call, value local `n` stored per case, a call per case;
 GCC always cross-jumps the identical `sub` stores the target keeps separate), `debris_spawn` (clamp order: worse),
@@ -703,11 +703,11 @@ player's state flag for the slot).
 Batch 3: banked `Pl_shl_normal_arm_init` (frame has 0x18 bytes of unused locals: an `SVECTOR` + `VECTOR`, like
 `Pl_shl_buster_init`'s), `Pl_shl_normal_arm_main` (calls `Obj_id_work` twice: once kept for `unk198`, once for the copy of
 `pos` to `old`), `Pl_shl_buster_init` (launch: direction `(0, 0, -0x1000)` rotated by `Camera_pitch_get()`/`field_64`,
-speed `dir * Buster_speed_tbl[idx[2]] >> 4`, collision box `hit_78 = &D_80097DA0`; `field_88` is stored twice, the
+speed `dir * Buster_speed_tbl[idx[2]] >> 4`, collision box `hit_78 = &Buster_shot_hit_box`; `field_88` is stored twice, the
 constant first; `x_90 = pos.vx = pos_l.vx >> 16` is Capcom's chained form, cf. `efc.model.sv` in
 `EM09_49.C`). `buster_dir_set` is empty but takes `(wp, &m)`: `Pl_shl_buster_init` passes both. `Player_weapon_dist_calc`
 now returns `sint32` (as `Player_weapon_attack_calc`): `Pl_shl_buster_main` compares it without re-extending.
-Parked `Pl_shl_buster_main` (homing flight toward `tgt_BC`, `+0xBC`, the vector `func_80035508` projects): GCC
+Parked `Pl_shl_buster_main` (homing flight toward `tgt_BC`, `+0xBC`, the vector `homing_target_project` projects): GCC
 store-flags the 0/1 argument of `buster_hit_effect` (`id != 0x7FFF`) into `xori`/`sltu` where the target
 branches; if/else, switch, ternary, goto and two calls (not cross-jumped) all tried. The speed multiplies
 also differ by a v0/v1 swap (target loads the table byte before `dir.vx`). The rest, including the
@@ -721,9 +721,9 @@ list at `Solid_mover_ptr` when `routine_0 & 3`, and clears `+0x7C`).
 
 `code_800680BC.c` (event steps): `Event_scene_script` is an event table of 8-byte entries (`u8`, `u8`, `s16` frame,
 step function), installed as `Scene_work+0xA4` by `event_scene_init` (from `Event_scene_main`, a `Event_scene_tbl`
-scene routine called with `&Scene_work`). `Sce_event_update` advances it when `Scene_work.timer_10` reaches the
-entry's frame and resets the timer. Entry bytes 0 and 1 are copied to `Scene_work.ev_08`/`ev_09`;
-`timer_18` restarts when `ev_08` changes and `timer_1C` when either changes. `Sce_event_set(table, arg)`
+scene routine called with `&Scene_work`). `Sce_event_update` advances it when `Scene_work.frame_10` reaches the
+entry's frame and resets the timer. Entry bytes 0 and 1 are copied to `Scene_work.cut_no_8`/`sub_no_9`;
+`cut_frame_18` restarts when `cut_no_8` changes and `sub_frame_1C` when either changes. `Sce_event_set(table, arg)`
 (called only from overlays ST15/ST1B/ST1E) installs a table and sets `D_800BC7F0 = arg`; `Sce_event_timer_clear`
 (many overlays) clears the timers and both bytes. Banked steps `Event_scene_step_9`, `Event_scene_step_10` (calls stage code
 `func_80101D94` at frame 10), `Event_scene_step_11`, `Event_scene_step_12`, `Event_scene_step_18`, `Event_scene_step_20`: at frame 0
@@ -732,7 +732,7 @@ each sets `field_9` (and clears `field_A`) of one of `Scene_work.obj_24[0..2]`. 
 (`Event_scene_slots`, opened by `event_scene_init`) make `[0]` a `WORK_3C0`, `[1]`/`[2]` `WORK_5A4`, `[3]` a `WORK_50`.
 The object must be read into a local of that type: the byte stores alias the array.
 Entries are typed `EVENT_ENT` (`scene.h`); `event_step_call` (0x80068D64) runs the current entry's function
-unless `ev_08` is 0xFF. Also banked: steps `Event_scene_step_2`, `Event_scene_step_6` (sets `obj_24[3]->field_E` and
+unless `cut_no_8` is 0xFF. Also banked: steps `Event_scene_step_2`, `Event_scene_step_6` (sets `obj_24[3]->field_E` and
 `Scene_work.field_64`), `Event_scene_step_7`, and `event_scene_init` (the scene's setup: resets the camera
 with `Sce_camera_start(0, 0, 0)`, installs camera script `Event_scene_camera` in `Sce_camera_work.arg_C0` (a `uint32 *`
 command list stepped by `Sce_camera_script_exec`) and event table `Event_scene_script`, opens the four `SCENE_OBJ_ENT`s of
@@ -754,7 +754,7 @@ Also banked: steps `Event_scene_step_1`, `Event_scene_step_3`, `Event_scene_step
 WORK_5A4 has 24 parts: `slot_F8[24]` (4 bytes), `pos_180[24]` (8 bytes), then 0x300 bytes to `base` at
 0x540, which is `CHILD_PARENT.blk_240` as 24 entries of 0x20. **Merged:** `CHILD_PARENT` was a view of
 WORK_5A4 (the same parts at the same offsets; `blk_240[24]` fills 0x240-0x53F exactly), so
-`func_80031324` takes a `WORK_5A4 *` and WORK_5A4 has `info_88` and `blk_240[24]`.
+`obj_part_split` takes a `WORK_5A4 *` and WORK_5A4 has `info_88` and `blk_240[24]`.
 `screen_tile_draw(r, g, b, abr)` (0x80068120, called by `Event_scene_main`) links a semi-transparent
 320x240 `TILE` and a `DR_MODE` (tpage `abr << 5 | 0xF`) into `Disp_env_ptr->ot[1]`. Each primitive
 takes 0x28 bytes from the scratchpad pointer `Map_prim_ptr` (0x1F800070, Capcom's name), whatever its size.
@@ -772,36 +772,36 @@ the CD (`Cd_subcmd(0, 1, 0)`), restores the player (`Player_control_on`), `Sce_f
 the low bytes of the `uint32` fields with `lbu`), and the stores only match with `Room_entry_mode = 2`
 written first (its constant is loaded before the others; its store stays in place).
 
-`scene.c` (0x8001D928..0x8001F798): banked `sce_work_reset(keep)` (clears `D_800BE438[16]` unless `keep`,
+`scene.c` (0x8001D928..0x8001F798): banked `sce_work_reset(keep)` (clears `Sce_flag_600[16]` unless `keep`,
 then `Scene_work` bytes 0-3 with one word store and `Room_work`/`_9FC`/`_A00`; the clear loop only
 matches as a walking pointer `*p++ = 0`, the indexed loop comes out descending), `Sce_event_start(arg)`
-(unless `Player_work[0].unk6E < 0`: `unk00 = 1`, `unk01 = arg`, clears the event bytes, timers and
-`obj_24[]`; needs a local `sw = &Scene_work` for `unk00` and the `obj_24` loop only, the target's loop base
+(unless `Player_work[0].unk6E < 0`: `event_on_0 = 1`, `event_no_1 = arg`, clears the event bytes, timers and
+`obj_24[]`; needs a local `sw = &Scene_work` for `event_on_0` and the `obj_24` loop only, the target's loop base
 is `sw + 0x3C` with offset 0x24), `Sce_skip_check` (1 if `Joy1` START is pressed and `Game_work.unk05A` or
-scene flag `0x380 + Scene_work.unk01` is set; nested `if`s, a single condition gives `sltu`),
+scene flag `0x380 + Scene_work.event_no_1` is set; nested `if`s, a single condition gives `sltu`),
 `Sce_stage_file_seek` (seeks `Cd_seek_file` to the stage's first file from `Sce_stage_file_tbl[Room_entry_stage]` unless
 `Game_work.unk068` already has it, else to entry `Room_entry_room + 1` unless negative or equal to `unk06A`; one
 call with a `file` local; `Room_entry_room` is read into a local before the first test), `sce_stage_file_reset(n)`
 (halfword copy job `Sce_stage_file_def_tbl[n]`, `HALF_COPY_ENT`). Parked `Sce_event_next` (`NON_MATCHING`; the event-table
 step of `Sce_event_update` without the frame test): only the first four instructions differ. GCC keeps the
-address of `Scene_work.ev_ptr_A4` in a register for the load and the store; the target uses `lui` + `%lo`
+address of `Scene_work.script_A4` in a register for the load and the store; the target uses `lui` + `%lo`
 for each. Experiments: in GCC 2.7 the *first* load/store pair on one constant address in a function gets
 the shared address register (also seen for `Game_work.unk053++` in the banked `Sce_no_advance`, and for
-`unk14++` in a reconstruction of `Sce_event_update`, whose target also avoids it). A dead read of another
-global before it (`dead = Scene_work.timer_10;`) gives the target's code exactly, so the source probably had
+`frame_total_14++` in a reconstruction of `Sce_event_update`, whose target also avoids it). A dead read of another
+global before it (`dead = Scene_work.frame_10;`) gives the target's code exactly, so the source probably had
 some statement that compiled away; an unused `&Scene_work` local, a parameter, `++` forms, a pre-read of
-`ev_08` and a pre-increment inside the condition don't do it. Same probably applies to `Sce_event_update`.
-Update: banked `Sce_event_update` (per-frame tick: `unk14`, `timer_18`, `timer_1C`, `timer_10` `++`, then
-the step when `ev_ptr_A4->frame_2` (not -1) equals `timer_10`) matches with a local
+`cut_no_8` and a pre-increment inside the condition don't do it. Same probably applies to `Sce_event_update`.
+Update: banked `Sce_event_update` (per-frame tick: `frame_total_14`, `cut_frame_18`, `sub_frame_1C`, `frame_10` `++`, then
+the step when `script_A4->frame_2` (not -1) equals `frame_10`) matches with a local
 `SCENE_WORK *sw = &Scene_work` used for every access: the shared address register disappears. Reading
-`Scene_work.ev_ptr_A4` into an `EVENT_ENT *` local moves the shared register onto `ev_ptr_A4` instead.
-The step has to read `sw->ev_ptr_A4->ev_0` after `sw->ev_ptr_A4++` (old pointer + 8), not a stepped local.
+`Scene_work.script_A4` into an `EVENT_ENT *` local moves the shared register onto `script_A4` instead.
+The step has to read `sw->script_A4->ev_0` after `sw->script_A4++` (old pointer + 8), not a stepped local.
 Banked `Sce_event_next` the same way: written exactly as `Sce_event_update`'s step through `sw`, it matches.
 
 Also banked in `scene.c`: `sce_stage_init` (`sce_stage_file_reset(Game_work.unk050)`, then
 `Sce_stage_init_tbl[unk050]()`, `STAGE_FUNC`), `Sce_pl_parts_load` (reloads three files with `Cd_read_comb` when
-they change: `D_80089200[Player_work[0].unk16A]` → `Game_work.file_070`,
-`D_80089204[(sint8)unk16B >> 1]` → `file_072`, and when `tbl_sel >= 2`, `D_80089208[tbl_sel]` →
+they change: `Sce_helmet_file_tbl[Player_work.helmet]` → `Game_work.file_070`,
+`Sce_foot_file_tbl[(sint8)foot_flags >> 1]` → `file_072`, and when `tbl_sel >= 2`, `Sce_weapon_file_tbl[tbl_sel]` →
 `file_074`; the `file` local must be `sint32`, a `sint16` reloads the table for the store),
 `Sce_flag_off` (clears the bit; for flags 0x500-0x51F also removes `flag - 0x4FF` from
 `Player_work[0].ids_454[32]` and `ids_450[3]`; needs `p = Sce_flag; p += flag >> 3;` and `mask`/`bit`
@@ -825,31 +825,31 @@ their own call stacks: `mes_ptr_14`/`call_stk_18`/`call_sp_BE` (text) and `cmd_p
 `call_sp_C0` (commands). Also banked, all matching at once: `Moji_cmd_window_rect`, `Moji_cmd_call` and
 `Moji_text_call` (call into a message of `mes_file_44`, or of `Moji_mes_tbl` when it's NULL), `Moji_cmd_grid_item`,
 `Moji_cmd_list_clear` (fills `Moji_list[0..0x7F]` with 0xFF; GCC reverses the loop), `two_digit_set` (two
-digits from `D_8008D028`, leading 0 replaced by font code 0x4F).
+digits from `Moji_digit_tbl`, leading 0 replaced by font code 0x4F).
 `Moji_cmd_se` zero-extends the id (`andi 0xFFFF`), so `Sound_call`'s `id` is `uint16`, not `sint16`
 (`sound.c` still matches). Parked `Moji_cmd_camera_end` (`NON_MATCHING`; if `flags_0 & 0x10000`, call
 `Camera_return_resume` and clear the bit; then step 1): only the tail differs, the read pointer gets `$v0` where the
 target has `$v1` and `li $v0,1` in the load delay slot. Banked later: the cause was the callee's return
 type (see the `Money_add` paragraph below); `Camera_return_resume` is now declared `sint32`.
 Also banked, matching at once: `Moji_cmd_scroll_item` (the `Moji_cmd_grid_item` twin with flags `0x402800`; sets pool
-byte `D_80098851` to 0xFF), `Moji_cmd_sync` (fails, returns 0, while `Moji_work[arg]` has bit 31 set and
-bit 17 clear), `Moji_cmd_window` and `Moji_cmd_window_close` (call `Moji_window_type_tbl[unk_7C]`, a handler table splat
-split into several labels), `func_80057DF4` (writes the low bytes of `Game_work.unk084[Moji_weapon][2..4]`
+byte `Moji_swap_item` to 0xFF), `Moji_cmd_sync` (fails, returns 0, while `Moji_work[arg]` has bit 31 set and
+bit 17 clear), `Moji_cmd_window` and `Moji_cmd_window_close` (call `Moji_window_type_tbl[win_type_7C]`, a handler table splat
+split into several labels), `Moji_cmd_ranking_name` (writes the low bytes of `Game_work.ranking[Moji_weapon].name`
 into its own command's argument bytes; `sltiu`, so the counter is unsigned) and `Moji_cmd_list_choice`.
 `Moji_cmd_window_close` needs the bit-set path written first.
 Also banked, matching: `Moji_cmd_flag_off` (`Sce_flag_off` of the 16-bit argument), `Moji_cmd_room_branch` and
-`func_8005A598` (pick byte 3 or 4 as a message of `mes_file_44` by `Game_work.unk050/051` equal to bytes
-1/2, or `Game_work.unk060` within [byte 1, byte 2]; 0xFF skips; `cmd_top_48 = cmd_ptr_6C = ...`, chained, so
+`Moji_cmd_light_branch` (pick byte 3 or 4 as a message of `mes_file_44` by `Game_work.unk050/051` equal to bytes
+1/2, or `Game_work.light` within [byte 1, byte 2]; 0xFF skips; `cmd_top_48 = cmd_ptr_6C = ...`, chained, so
 `cmd_ptr_6C` is stored first), `Moji_task_kill` (`MojiTaskKill` for one entry `n`; clears Moji_flag bits
 `0x403E0000` and `0x08000000 >> n`), `Moji_cmd_flag_call`/`Moji_text_flag_call` (command/text twins: push, then call into
-`D_8008BAA4[flag]` if scene flag `flag` is set, else `Moji_mes_empty`; both `get_le16` calls cast to `uint16`). Pool bytes `D_800987F8`, `D_80098850`,
-`D_80098851` are separate commons (`$gp` at an odd address), now tentative in `moji.c`.
+`D_8008BAA4[flag]` if scene flag `flag` is set, else `Moji_mes_empty`; both `get_le16` calls cast to `uint16`). Pool bytes `D_800987F8`, `Moji_shop_kind`,
+`Moji_swap_item` are separate commons (`$gp` at an odd address), now tentative in `moji.c`.
 Banked, matching at once: `Moji_cmd_wait` (wait command: loads `timer_4` (`sint16`, `lh`) from the 16-bit
 argument once, under flags_0 bit `0x01000000`, sets bit `0x10000000`, counts down, steps 3 at 0; returns 0),
 `Moji_cmd_flag_branch` (the `Moji_cmd_room_branch` twin choosing byte 3 or 4 by `Sce_flag_test` of the 16-bit argument),
-`Moji_cmd_shop_check` (`D_80098930 = Moji_list[Moji_list_top + unk_71] + arg`; `D_80098B6C = 1` when scene flag
-0x2EE is clear and `Money_check(-D_8008FD3C[D_80098930])`, i.e. the money can't cover that price; pool
-bytes `D_80098930`/`D_80098B6C` now tentative in `moji.c`).
+`Moji_cmd_shop_check` (`Moji_shop_item = Moji_list[Moji_list_top + unk_71] + arg`; `Moji_shop_can_buy = 1` when scene flag
+0x2EE is clear and `Money_check(-Shop_parts_price_tbl[Moji_shop_item])`, i.e. the money can't cover that price; pool
+bytes `Moji_shop_item`/`Moji_shop_can_buy` now tentative in `moji.c`).
 Parked, then banked: `Moji_cmd_money_add`/`Moji_cmd_money_sub` (`Money_add(±Moji_amount, 0, 0)`, step 1)
 and `Moji_cmd_fill_pay` (`Money_add` of `-(Game_work.unk07D - unk07C) * 10` or of `-money`, then `unk07C =
 unk07D` in each branch (the target duplicates the tail), step 2). Only the tail differs: `cmd_ptr_6C` in `$v0`
@@ -861,8 +861,8 @@ declared `sint32` (no `return`); all four functions match, as do `Money_add`'s o
 tail pattern (`$v0`/`$v1` swap right after a call to a `void` function) elsewhere.
 Banked, matching: `Moji_init` (moji init: `Cd_read_comb(30)` + `Cd_read_sync`, then for each of the 5
 entries clears `flags_0`, `cmd_ptr_6C`, `cmd_top_48` and sets `no_6` to its index (`sint16` counter); clears
-pool words `D_80098B2C` (bytes OR'd in per entry by `Moji_update`, read as bytes at `+1`/`+2` elsewhere),
-`Moji_flag` and `D_80098960` (frame counter bumped by `Moji_update`). Only `cmd_ptr_6C` is stored through a
+pool words `Moji_cursor` (bytes OR'd in per entry by `Moji_update`, read as bytes at `+1`/`+2` elsewhere),
+`Moji_flag` and `Moji_timer` (frame counter bumped by `Moji_update`). Only `cmd_ptr_6C` is stored through a
 `&Moji_work[i]` pointer; the other fields by index), `MojiTaskKill` (ORs and clears every entry's `flags_0`,
 `mes_no_C2 = 0xFF`, XA stop if bit `0x40000` was set, `Moji_flag = 0`; `MOJI_WORK_MAX` = 5),
 `Moji_cmd_full_branch` (byte 1 or 2 as message by `Game_work.unk07D == unk07C`, falls back to `Moji_mes_tbl` without
@@ -884,10 +884,10 @@ after the counter inits), `Moji_text_list_from_flags` (text twin over 64 flags f
 count in pool word `Moji_list_count`, now tentative in `moji.c`; rest of `Moji_list[0..0x7F]` set to 0xFF),
 `Moji_cmd_level_branch` (push, then message byte 2, 3 or 4 of the command by `Weapon_price_tbl[Moji_weapon][n]`: `[0]`
 zero, `[Player_work[0].rec[r].idx[n]]` zero (r = 0, or `Moji_weapon + 1`), or neither; clears/sets `Moji_flag`
-bit `0x20000`). Parked `six_digit_set` (`NON_MATCHING`; six digits of `n` by `D_8008AF24` (100000..1),
-leading zeros as `D_8008AF3C[pad]` until a nonzero digit (flag in `.sbss` `D_800986F0[0]`), terminator
-`D_8008D028[0]` at [6]). Best attempt (index loop, `uint32 i`) is 4 bytes long: the loop end is built as
-`lui/addiu %lo(D_8008AF24+0x18)`, where the target computes `addiu t3,t0,0x18` from the table register.
+bit `0x20000`). Parked `six_digit_set` (`NON_MATCHING`; six digits of `n` by `Moji_num_place_tbl` (100000..1),
+leading zeros as `Moji_num_pad_tbl[pad]` until a nonzero digit (flag in `.sbss` `num_started[0]`), terminator
+`Moji_digit_tbl[0]` at [6]). Best attempt (index loop, `uint32 i`) is 4 bytes long: the loop end is built as
+`lui/addiu %lo(Moji_num_place_tbl+0x18)`, where the target computes `addiu t3,t0,0x18` from the table register.
 Tried: a pointer loop (`for`, gets a pre-test; `do/while`), a local table pointer indexed or walked
 (`*place++` with `dst[i]` gives the right shape but the end from `dst + 6`), walking both pointers, `sint32 i`.
 Banked, matching: the `six_digit_set` text codes `Moji_text_amount` (`Moji_amount`), `Moji_text_money`
@@ -899,10 +899,10 @@ like `Moji_cmd_wait`'s wait, but also `unk_3B++` on the first pass; each frame a
 `sint8`, `lb`); `Moji_window_set` (window state in `unk_7D`: 0 sets flags `0x06000000`, margins
 `unk_B4 = unk_B6 = arg`, `Moji_flag |= 0x200000` and the four `corner_88` points from the margins and
 `unk_7E`/`unk_7F` * 12; 2 sets `0x10000000` and clears `0x06000000`; void, in a data table).
-Parked `Moji_cmd_repair_cost` (`NON_MATCHING`; prints `D_8008AF00[i] - Game_work.unk028[i]` for `i =
-Moji_list[arg] < 4`, else `unk062[9 - i] * D_8008AF00[i] - unk028[9 - i]`, at `cmd + 7`, then calls into
+Parked `Moji_cmd_repair_cost` (`NON_MATCHING`; prints `Moji_repair_cost_tbl[i] - Game_work.unk028[i]` for `i =
+Moji_list[arg] < 4`, else `unk062[9 - i] * Moji_repair_cost_tbl[i] - unk028[9 - i]`, at `cmd + 7`, then calls into
 `Moji_repair_name_tbl[i]`). Only the else branch differs: the target reuses the `i * 4` computed for
-`D_8008AF00[i]`; ours recomputes it (best form `(&arr[9])[-i]`, which at least folds the 9 into the
+`Moji_repair_cost_tbl[i]`; ours recomputes it (best form `(&arr[9])[-i]`, which at least folds the 9 into the
 symbol offset as the target does).
 
 `code_8002D9A0.c`: banked `Model_poly_group_get` (overlay accessor: returns a 16-byte `BLK_ENT` from block
@@ -951,7 +951,7 @@ would put the 16th entry's end at 0x800A4708, over `Cd_cmd_queue` (0x800A3A40). 
 the layout of an older build, not a view of `WORK_5A4`/`WORK_3C0`; the stale object would also
 explain the two functions' `ori` encodings.
 Banked by `tools/twins.py` (byte-identical to a matched function; C copied, build-checked):
-`func_8004E488` (same code as `Moji_cmd_halt`: `return 0;`), `Moji_window_set2` (same code as
+`scr_area_ret0` (same code as `Moji_cmd_halt`: `return 0;`), `Moji_window_set2` (same code as
 `Moji_window_set`), and after the twins run below `Fade_effect_freeze2`, `Moji_window_open_v`, `Card_screen_load`.
 Named `Sce_cd_read_wait` -> `Sce_read_sync`: waits a frame at a time (`Thread_wait(1)`) until
 `Cd_read_sync2()` reports the CD queue empty. Same purpose as `Cd_read_sync`, different code (it calls
@@ -963,7 +963,7 @@ Twins run (one of each all-assembly twin group, then `twins.py --apply`):
 - `title_fade_wait_next` (`code_800133D8`; `routine_1++` of `D_80098AA8` unless `Fade_busy`) and its
   game.c copies `fade_wait_next`/`fade_wait_next2`, the same bytes on `Game_work` (`GAME_WORK.routine_0`/`_1`,
   `Game_task` runs `Game_main_tbl[routine_0]` on it). Written by hand, since the types differ.
-- `Card_screen_save` (`code_8006430C`; runs `Card_sub_tbl[routine_1]` of its module state `D_80098910`,
+- `Card_screen_save` (`code_8006430C`; runs `Card_sub_tbl[routine_1]` of its module state `Card_work`,
   `CODE_8006430C_WORK`); routines 1 and 2 of `Card_screen_tbl` are the same code.
 - `Fade_effect_freeze` (`code_8001786C`, `Fade_effect_step_tbl[0]`): once `Dbl_buff_idx` is 1, zeroes both buffers'
   vertical offsets, clip y and the isbg/dfe flags, `MojiTaskKill`, sets three pool words, calls

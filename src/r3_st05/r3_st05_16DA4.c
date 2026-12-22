@@ -28,7 +28,7 @@ void st05_em24_02_action_2(ST05_ACTOR *wp)
         {
             wp->anim_AC = 8;
         }
-        else if (wp->value_A7 < 0)
+        else if (wp->step_ctl_A7 < 0)
         {
             wp->anim_AC = 0;
         }
@@ -91,7 +91,7 @@ void st05_em26_03_variant_0(ST05_ACTOR *wp)
             if (Message_event[0] == 0)
             {
                 Camera_return_resume();
-                if (D_800987B5 == 0x48)
+                if (Message_event_mes == 0x48)
                 {
                     Sce_flag_off(0x546);
                     Sce_flag_off(0x235);
@@ -123,13 +123,13 @@ void st05_em26_03_model_init(ST05_ACTOR *wp)
     wp->scale.words[0]   = 0x01D701D7;
     wp->scale.words[1]   = 0x1D7;
     wp->scale.v.pad      = 0x4210;
-    wp->data_78          = NULL;
+    wp->box_78           = NULL;
     y                    = Scr_height_check(wp);
     wp->position.y       = y;
     wp->position_fixed.y = y << 16;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->data_10          = st05_em26_03_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
@@ -154,9 +154,9 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st05_stcom04_cam_target.x = wp->value_180.x;
-        st05_stcom04_cam_target.y = wp->value_180.y - 0x20;
-        st05_stcom04_cam_target.z = wp->value_180.z;
+        st05_stcom04_cam_target.x = wp->joint_180.x;
+        st05_stcom04_cam_target.y = wp->joint_180.y - 0x20;
+        st05_stcom04_cam_target.z = wp->joint_180.z;
         Camera_move_set_pause(&st05_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);
@@ -206,10 +206,10 @@ void st05_em28_01_init(ST05_ACTOR *wp)
     fixed                        = wp->position_fixed;
     wp->ctl2.target_C            = wp->position;
     Obj_pos_move(&wp->ctl2.target_C, &fixed, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E              = 0x80;
-    wp->value_B0              = 0x80;
-    wp->value_B2              = 0x80;
-    wp->data_78               = st05_em28_01_box;
+    wp->life_6E               = 0x80;
+    wp->life_max_B0           = 0x80;
+    wp->life_prev_B2          = 0x80;
+    wp->box_78                = st05_em28_01_box;
     wp->data_10               = NULL;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
@@ -229,7 +229,7 @@ void st05_em28_01_main(ST05_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl2.value_2        = rand();
+    wp->ctl2.random_2       = rand();
     st05_em28_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
@@ -277,11 +277,11 @@ void st05_em28_01_action_1(ST05_ACTOR *wp)
             wp->anim_AC = 0x11;
             break;
         case 1:
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->anim_AC = 0;
                 wp->routine_2++;
-                wp->ctl2.timer_4 = (wp->ctl2.value_2 & 0x1F) + 0x10;
+                wp->ctl2.timer_4 = (wp->ctl2.random_2 & 0x1F) + 0x10;
             }
             break;
         case 2:
@@ -301,7 +301,7 @@ void st05_em28_01_action_2(ST05_ACTOR *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (wp->value_A7 >= 0)
+            if (wp->step_ctl_A7 >= 0)
             {
                 break;
             }
@@ -348,7 +348,7 @@ void st05_em28_01_action_3(ST05_ACTOR *wp)
             }
             break;
         case 2:
-            if (wp->value_A6 != 0)
+            if (wp->step_flag_A6 != 0)
             {
                 Sound_call(0x111, 0, 0);
             }
@@ -388,7 +388,7 @@ void st05_em2a_init(ST05_ACTOR *wp)
 {
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
-    wp->data_78          = st05_em2a_box2;
+    wp->box_78           = st05_em2a_box2;
     wp->data_10          = st05_em2a_box;
     wp->position.y       = Scr_height_check(wp);
     wp->scale.words[0]   = 0x02000200;
@@ -525,12 +525,12 @@ void st05_em2a_talk(ST05_ACTOR *wp)
     switch (wp->routine_1)
     {
         case 0:
-            Scene_work.reserved00[1] = 0xFF;
-            Scene_work.reserved00[0] = 1;
+            Scene_work.event_no_1 = 0xFF;
+            Scene_work.event_on_0 = 1;
             pl->flags_0 &= ~2;
-            cam.x = wp->value_180.x;
-            cam.y = wp->value_180.y - 0x20;
-            cam.z = wp->value_180.z;
+            cam.x = wp->joint_180.x;
+            cam.y = wp->joint_180.y - 0x20;
+            cam.z = wp->joint_180.z;
             Camera_move_set_pause(&cam, 0x100, 0x400, Camera_work.height_14 + 0x40);
             wp->routine_1++;
             break;
@@ -551,9 +551,9 @@ void st05_em2a_talk(ST05_ACTOR *wp)
         case 3:
             if (Camera_moving() == 0)
             {
-                Camera_work.flag_2   = D_80138084;
-                Camera_work.flag_3   = D_80138034;
-                Camera_work.value_30 = Camera_work.dist_0C;
+                Camera_work.cur_weight_2 = D_80138084;
+                Camera_work.weight_cut_3 = D_80138034;
+                Camera_work.alt_dist_30  = Camera_work.dist_0C;
                 STAGE_PL.flags_bd &= ~0x20;
                 pl->flags_0 |= 2;
                 wp->routine_0       = 1;
@@ -572,9 +572,9 @@ void st05_em2a_scene_0(STAGE_OBJ *wp)
         case 0:
             if (Player_control_off(&Player_work) != 0)
             {
-                STAGE_PL.routine_0 = 3;
-                STAGE_PL.routine_1 = 0;
-                STAGE_PL.value_448 = 0;
+                STAGE_PL.routine_0   = 3;
+                STAGE_PL.routine_1   = 0;
+                STAGE_PL.demo_seq_no = 0;
                 Sound_fade_start(0x10);
                 Sound_work.volume_6 = 0x64;
                 wp->routine_3++;
@@ -597,12 +597,12 @@ void st05_em2a_scene_1(ST05_ACTOR *wp)
     sint32 angle;
     sint32 back;
 
-    Scene_work.reserved00[1] = 0xFF;
-    Scene_work.reserved00[0] = 1;
-    cam.x                    = (wp->value_180.x + STCOM_PLAYER_WORK_PTR->position.x) >> 1;
-    cam.y                    = ((wp->value_180.y + STCOM_PLAYER_WORK_PTR->position.y) >> 1) - 0x60;
-    cam.z                    = (wp->value_180.z + STCOM_PLAYER_WORK_PTR->position.z) >> 1;
-    angle                    = Calc_degree2(&Player_work.position, &wp->position);
+    Scene_work.event_no_1 = 0xFF;
+    Scene_work.event_on_0 = 1;
+    cam.x                 = (wp->joint_180.x + STCOM_PLAYER_WORK_PTR->position.x) >> 1;
+    cam.y                 = ((wp->joint_180.y + STCOM_PLAYER_WORK_PTR->position.y) >> 1) - 0x60;
+    cam.z                 = (wp->joint_180.z + STCOM_PLAYER_WORK_PTR->position.z) >> 1;
+    angle                 = Calc_degree2(&Player_work.position, &wp->position);
     // One-pass block preserves retail's register allocation and scheduling.
     do
     {
@@ -633,8 +633,8 @@ void st05_em2a_scene_2(ST05_ACTOR *wp)
     if (Camera_moving() == 0 && (uint32)st05_calc_distance(&pl->position, &wp->position) >= 0x80)
     {
         wp->routine_1++;
-        pl->value_448 = 0x82;
-        wp->value_F   = 0;
+        pl->demo_seq_no = 0x82;
+        wp->value_F     = 0;
         EM_Char_Set(wp, st05_em2a_pose_tbl[0].anim_0, 0);
         angle          = Calc_degree2(&pl->position, &wp->position);
         pl->angle_442  = angle;
@@ -659,8 +659,8 @@ void st05_em2a_scene_2(ST05_ACTOR *wp)
         pl->push_428.x += st05_em2a_push_x << 8;
         pl->push_428.z += st05_em2a_push_z << 8;
         Obj_pos_adj_round(&pl->push_428, &pl->push_438);
-        pl->value_448 = 0xD;
-        pl->angle_442 = Calc_degree2(&pl->position, &wp->position);
+        pl->demo_seq_no = 0xD;
+        pl->angle_442   = Calc_degree2(&pl->position, &wp->position);
     }
 }
 
@@ -714,7 +714,7 @@ void st05_em2a_scene_4(ST05_ACTOR *wp)
         case 1:
             if (wp->value_E == 0xC)
             {
-                ST05_PL.value_448 = 0x83;
+                ST05_PL.demo_seq_no = 0x83;
                 wp->timer_C = wp->value_D = 2;
                 wp->value_E               = 0;
                 EM_Char_Set(wp, st05_em2a_pose_tbl[wp->value_D].anim_0, 0);
@@ -1014,7 +1014,8 @@ void st05_plane_move(ST05_PLANE *wp)
         ctl->ground_1C = 1;
     }
     mask = (ctl->flags_0 >> 2) & 0x80;
-    Set_Atari(&wp->value_180, 0xC0, 0, 0x8000, wp->value_1, &ctl->hit_20, ctl->value_10 | 0x5880000,
+    Set_Atari(&wp->joint_180, 0xC0, 0, 0x8000, wp->work_id_1, &ctl->hit_20,
+              ctl->power_10 | 0x5880000,
               0x800000, mask);
     ctl->hit_20 = 0;
 }
@@ -1031,7 +1032,7 @@ void st05_plane_init(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
     ctl->timer_6   = 0;
     ctl->count_8   = 0;
     ctl->roll_C    = -1;
-    ctl->value_10  = Em_param_tbl[wp->kind_2]->life_A[0];
+    ctl->power_10  = Em_param_tbl[wp->kind_2]->life_A[0];
     ctl->hit_20    = 0;
     ctl->rise_14   = 8;
     ctl->value_24  = 0;
@@ -1057,7 +1058,7 @@ void st05_plane_init(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
     wp->turn_64.w        = 0;
     wp->anim_AC          = 0;
     life                 = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->data_78          = st05_plane_box;
+    wp->box_78           = st05_plane_box;
     wp->routine_0        = 1;
     wp->routine_1        = 0;
     wp->routine_2        = 0;
@@ -1095,7 +1096,7 @@ void st05_plane_main(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
             }
             break;
         case 1:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 if (ctl->flags_0 & 4)
                 {
@@ -1113,7 +1114,7 @@ void st05_plane_main(ST05_PLANE *wp, ST05_PLANE_CTL *ctl)
             }
             break;
         case 2:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->anim_AC = 3;
             }
@@ -1863,7 +1864,7 @@ void st05_em05_01_init(ST05_ACTOR *wp)
     wp->scale.words[1]        = 0x200;
     wp->rotation.x            = 0;
     wp->rotation.z            = 0;
-    wp->data_78               = NULL;
+    wp->box_78                = NULL;
     wp->data_10               = NULL;
     wp->velocity.v.x          = 0;
     wp->velocity.v.y          = 0;
@@ -1892,7 +1893,7 @@ void st05_em05_01_init(ST05_ACTOR *wp)
 
 void st05_em05_01_walk(STAGE_OBJ *wp)
 {
-    Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
+    Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
     if (wp->u_C.b.byte_D == 0)
     {
         EM_Char_Move(wp);
@@ -1924,7 +1925,7 @@ void st05_boss_move(ST05_BOSS *wp)
         wp->joint_180[i].pad = 0x4210;
     }
     ctl->random_2 = rand();
-    ctl->dist_E0  = SquareRoot0(wp->value_80);
+    ctl->dist_E0  = SquareRoot0(wp->dist_80);
     st05_boss_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
     {
@@ -1936,7 +1937,7 @@ void st05_boss_move(ST05_BOSS *wp)
     }
     else
     {
-        EM_Char_Set(wp, wp->anim_AC, wp->value_A4);
+        EM_Char_Set(wp, wp->anim_AC, wp->frame_A4);
     }
     if (ctl->flags_0 & 8)
     {
@@ -1952,7 +1953,7 @@ void st05_boss_move(ST05_BOSS *wp)
             break;
         }
     }
-    ctl->value_EC = i;
+    ctl->pl_zone_EC = i;
     for (i = 0; i < 4; i++)
     {
         if ((wp->position.x >> 9) >= st05_boss_zone_tbl[i][0] &&
@@ -1967,7 +1968,7 @@ void st05_boss_move(ST05_BOSS *wp)
     {
         i = 3;
     }
-    ctl->value_ED = i;
+    ctl->spot_next_ED = i;
     if (ctl->flags_0 & 0x100)
     {
         pos = wp->joint_180[0];
@@ -2014,15 +2015,15 @@ void st05_boss_init(ST05_BOSS *wp)
     wp->scale.words[1]       = 0x400;
     ctl->flags_0             = 0x19E;
     *(sint32 *)&ctl->timer_4 = 0;
-    *(sint32 *)&ctl->value_8 = 0;
+    *(sint32 *)&ctl->power_8 = 0;
     for (i = 0; i < 9; i++)
     {
         ctl->hit_10[i].hit_0   = 0;
         ctl->hit_10[i].value_4 = 0;
     }
     Search_Player_Init(ctl->track_A0, 0xA, -0x1F4);
-    wp->value_B2 = wp->value_B0 = wp->value_6E = Work_5A4_param_tbl[wp->kind_2]->life_8 << 6;
-    wp->value_78                               = (sint32)st05_boss_box;
+    wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Work_5A4_param_tbl[wp->kind_2]->life_8 << 6;
+    wp->box_78                               = (sint32)st05_boss_box;
     switch (wp->variant_3)
     {
         case 0:
@@ -2046,12 +2047,12 @@ void st05_boss_init(ST05_BOSS *wp)
     {
         wp->joint_180[i].pad = 0x4210;
     }
-    wp->scale.v.pad = 0;
-    ctl->value_ED   = 1;
-    ctl->value_EE   = 1;
-    ctl->value_EB   = 0;
-    ctl->value_EA   = 0;
-    ctl->timer_4    = 0xF;
+    wp->scale.v.pad   = 0;
+    ctl->spot_next_ED = 1;
+    ctl->spot_no_EE   = 1;
+    ctl->lob_no_EB    = 0;
+    ctl->volley_no_EA = 0;
+    ctl->timer_4      = 0xF;
 }
 
 // Routine 1: keeps the life gauge up when close, takes hits, runs its action
@@ -2106,7 +2107,7 @@ void st05_boss_scene(ST05_BOSS *wp)
             break;
         case 1:
             wp->anim_AC = 0x10;
-            if (wp->value_A4 == 4)
+            if (wp->frame_A4 == 4)
             {
                 ctl->timer_4 = 0x78;
                 ctl->flags_0 &= ~0x10;
@@ -2124,15 +2125,15 @@ void st05_boss_scene(ST05_BOSS *wp)
             }
             if (ctl->timer_4 == 0)
             {
-                wp->value_44.half[1] = -0x1000;
+                wp->vel_xy_44.half[1] = -0x1000;
                 wp->routine_1++;
             }
             wp->rotation.y = (wp->rotation.y + 6) & 0xFFF;
             break;
         case 3:
             wp->anim_AC = 0x11;
-            wp->value_44.half[1] += 0x80;
-            Obj_pos_set(wp, 0, wp->value_44.half[1], 0);
+            wp->vel_xy_44.half[1] += 0x80;
+            Obj_pos_set(wp, 0, wp->vel_xy_44.half[1], 0);
             wp->position_fixed.v.y = wp->position.y << 16;
             if (wp->routine_2 != 0)
             {
@@ -2147,7 +2148,7 @@ void st05_boss_scene(ST05_BOSS *wp)
             wp->position.x         = 0x800;
             wp->position.y         = -1;
             wp->position.z         = 0x2A00;
-            wp->value_44.half[1]   = -0x1400;
+            wp->vel_xy_44.half[1]  = -0x1400;
             wp->anim_prev_AD       = 0;
             wp->rotation.y         = 0;
             wp->routine_1          = 3;
@@ -2161,7 +2162,7 @@ void st05_boss_scene(ST05_BOSS *wp)
             wp->position.y         = -0x2800;
             wp->position.z         = 0x2100;
             wp->anim_prev_AD       = 0;
-            wp->value_44.half[1]   = 0;
+            wp->vel_xy_44.half[1]  = 0;
             wp->routine_1          = 3;
             wp->routine_2          = 1;
             wp->position_fixed.v.x = wp->position.x << 16;
@@ -2173,16 +2174,16 @@ void st05_boss_scene(ST05_BOSS *wp)
             }
             break;
         case 6:
-            wp->value_44.half[1] += 0x80;
-            Obj_pos_set(wp, 0, wp->value_44.half[1], 0);
+            wp->vel_xy_44.half[1] += 0x80;
+            Obj_pos_set(wp, 0, wp->vel_xy_44.half[1], 0);
             if (wp->position.y >= 0)
             {
-                wp->position.y       = -1;
-                wp->value_48.half[0] = 0;
-                wp->value_44.half[1] = 0;
-                wp->value_44.half[0] = 0;
-                wp->anim_AC          = 0x13;
-                wp->routine_1        = 0;
+                wp->position.y        = -1;
+                wp->vel_z_48.half[0]  = 0;
+                wp->vel_xy_44.half[1] = 0;
+                wp->vel_xy_44.half[0] = 0;
+                wp->anim_AC           = 0x13;
+                wp->routine_1         = 0;
                 st05_boss_step_fx(wp);
             }
             wp->position_fixed.v.y = wp->position.y << 16;
@@ -2224,15 +2225,15 @@ void st05_boss_watch(ST05_BOSS *wp)
         case 1:
             wp->routine_2++;
             wp->ctl.timer_4 = 0x96;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             break;
         case 2:
             if (wp->ctl.flags_0 & 0x200)
             {
-                if (wp->ctl.value_ED != 1)
+                if (wp->ctl.spot_next_ED != 1)
                 {
-                    wp->ctl.value_EE = 1;
-                    wp->ctl.flags_0 |= 1;
+                    wp->ctl.spot_no_EE = 1;
+                    wp->ctl.flags_0   |= 1;
                     break;
                 }
             }
@@ -2243,8 +2244,8 @@ void st05_boss_watch(ST05_BOSS *wp)
             }
             else if (--wp->ctl.timer_4 <= 0)
             {
-                wp->ctl.value_EE = 1;
-                wp->ctl.flags_0 |= 1;
+                wp->ctl.spot_no_EE = 1;
+                wp->ctl.flags_0   |= 1;
                 break;
             }
             st05_boss_attack_pick(wp);
@@ -2294,13 +2295,13 @@ void st05_boss_dash(ST05_BOSS *wp)
                               (14 - wp->ctl.timer_4) * wp->ctl.home_B8.pad) /
                              14;
             wp->ctl.timer_4++;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_2++;
                 wp->routine_3   = 0;
                 wp->rotation.y  = wp->ctl.target_C0.pad;
-                wp->ctl.timer_4 = st05_boss_spot_tbl[wp->ctl.value_EE].pad +
-                                  st05_boss_spot_tbl[wp->ctl.value_ED].pad;
+                wp->ctl.timer_4 = st05_boss_spot_tbl[wp->ctl.spot_no_EE].pad +
+                                  st05_boss_spot_tbl[wp->ctl.spot_next_ED].pad;
             }
             break;
         case 1:
@@ -2308,24 +2309,25 @@ void st05_boss_dash(ST05_BOSS *wp)
             {
                 st05_boss_step_fx(wp);
             }
-            wp->value_44.half[0] = 0x400;
+            wp->vel_xy_44.half[0] = 0x400;
             Obj_pos_set(wp, 0x400, 0, 0);
             if (--wp->ctl.timer_4 == 0)
             {
-                wp->value_44.half[0] = 0;
-                wp->position         = st05_boss_spot_tbl[wp->ctl.value_EE];
-                Player_work.value_C4 = pl->position;
-                wp->value_C4         = wp->position;
-                wp->ctl.size_C8.x    = 2;
-                wp->ctl.size_C8.y    = 9;
-                wp->ctl.size_C8.z    = 4;
-                side                 = View_check_center(wp, pl, &wp->ctl.size_C8, &wp->ctl.out_D0);
+                wp->vel_xy_44.half[0] = 0;
+                wp->position          = st05_boss_spot_tbl[wp->ctl.spot_no_EE];
+                Player_work.view_pos  = pl->position;
+                wp->view_pos_C4          = wp->position;
+                wp->ctl.size_C8.x     = 2;
+                wp->ctl.size_C8.y     = 9;
+                wp->ctl.size_C8.z     = 4;
+                side                  = View_check_center(wp, pl, &wp->ctl.size_C8,
+                                                          &wp->ctl.out_D0);
                 angle = (Calc_degree2(&wp->position, &pl->position) + 0x1000) & 0xFFF;
                 if (side & 1)
                 {
                     // The two one-pass loops order the rotation load first and give it
                     // retail's register (loop depth weights its references).
-                    wp->ctl.value_EF = -1;
+                    wp->ctl.turn_sign_EF = -1;
                     do
                     {
                         rot = wp->rotation.y;
@@ -2338,8 +2340,8 @@ void st05_boss_dash(ST05_BOSS *wp)
                 }
                 else
                 {
-                    wp->ctl.value_EF = 1;
-                    diff             = angle - ((uint16)wp->rotation.y - 0x1000);
+                    wp->ctl.turn_sign_EF = 1;
+                    diff                 = angle - ((uint16)wp->rotation.y - 0x1000);
                 }
                 ctl->timer_4 = (diff & 0xFFF) / 64;
                 wp->routine_2++;
@@ -2350,7 +2352,7 @@ void st05_boss_dash(ST05_BOSS *wp)
             {
                 st05_boss_step_fx(wp);
             }
-            wp->rotation.y = (wp->rotation.y + wp->ctl.value_EF * 64) & 0xFFF;
+            wp->rotation.y = (wp->rotation.y + wp->ctl.turn_sign_EF * 64) & 0xFFF;
             if (--wp->ctl.timer_4 <= 0)
             {
                 wp->routine_3 = 0;
@@ -2358,7 +2360,7 @@ void st05_boss_dash(ST05_BOSS *wp)
             }
             break;
         case 3:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->ctl.flags_0 |= 1;
             }
@@ -2401,31 +2403,31 @@ void st05_boss_jump(ST05_BOSS *wp)
         switch (wp->routine_2)
         {
             case 0:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->routine_2++;
                     wp->routine_3 = 0;
                     wp->jump_74   = 1;
-                    if (wp->ctl.value_E8 == 0)
+                    if (wp->ctl.attack_E8 == 0)
                     {
-                        wp->value_44.half[1] = -0x700;
+                        wp->vel_xy_44.half[1] = -0x700;
                     }
                     else
                     {
-                        wp->value_44.half[1] = -0xE00;
+                        wp->vel_xy_44.half[1] = -0xE00;
                     }
                     ctl->timer_4 = 0;
                 }
                 break;
             case 1:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->routine_2++;
                     wp->routine_3 = 0;
                 }
                 break;
             case 3:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->ctl.flags_0 |= 1;
                 }
@@ -2434,7 +2436,7 @@ void st05_boss_jump(ST05_BOSS *wp)
     }
     if (wp->jump_74 != 0)
     {
-        if (ctl->value_E8 == 0)
+        if (ctl->attack_E8 == 0)
         {
             steps = 0x1C;
         }
@@ -2442,8 +2444,8 @@ void st05_boss_jump(ST05_BOSS *wp)
         {
             steps = 0x38;
         }
-        wp->value_44.half[1] += 0x80;
-        Obj_pos_set(wp, 0, wp->value_44.half[1], 0);
+        wp->vel_xy_44.half[1] += 0x80;
+        Obj_pos_set(wp, 0, wp->vel_xy_44.half[1], 0);
         wp->position.x =
             (ctl->timer_4 * ctl->target_C0.x + (steps - ctl->timer_4) * ctl->home_B8.x) / steps;
         wp->position.z =
@@ -2462,16 +2464,16 @@ void st05_boss_jump(ST05_BOSS *wp)
         ctl->timer_4++;
         if (wp->position.y >= 0)
         {
-            wp->position         = ctl->target_C0;
-            wp->position.pad     = 0;
-            wp->rotation.y       = ctl->target_C0.pad;
-            ctl->home_B8         = ctl->target_C0;
-            wp->routine_2        = 3;
-            wp->value_48.half[0] = 0;
-            wp->value_44.half[1] = 0;
-            wp->value_44.half[0] = 0;
-            wp->jump_74          = 0;
-            wp->anim_AC          = 0x13;
+            wp->position          = ctl->target_C0;
+            wp->position.pad      = 0;
+            wp->rotation.y        = ctl->target_C0.pad;
+            ctl->home_B8          = ctl->target_C0;
+            wp->routine_2         = 3;
+            wp->vel_z_48.half[0]  = 0;
+            wp->vel_xy_44.half[1] = 0;
+            wp->vel_xy_44.half[0] = 0;
+            wp->jump_74           = 0;
+            wp->anim_AC           = 0x13;
             Sound_call2(0xCA, &wp->position);
             st05_boss_step_fx(wp);
             Swing_Camera2(0x1E, 0x400, 0x2800, &wp->position);
@@ -2509,52 +2511,52 @@ void st05_boss_volley(ST05_BOSS *wp)
         switch (wp->routine_2)
         {
             case 0:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->routine_2++;
                     wp->routine_3 = 0;
                     if (wp->ctl.random_2 & 1)
                     {
-                        if (wp->ctl.value_EA != 3 && !(wp->ctl.flags_0 & 0x400))
+                        if (wp->ctl.volley_no_EA != 3 && !(wp->ctl.flags_0 & 0x400))
                         {
-                            wp->ctl.value_E8 = 0;
-                            wp->ctl.value_E9 = 8;
+                            wp->ctl.attack_E8   = 0;
+                            wp->ctl.shot_num_E9 = 8;
                         }
                         else
                         {
-                            ctl->value_E8 = 2;
-                            ctl->value_E9 = 0x20;
+                            ctl->attack_E8   = 2;
+                            ctl->shot_num_E9 = 0x20;
                         }
-                        ctl->value_EA = (ctl->value_EA + 1) & 3;
+                        ctl->volley_no_EA = (ctl->volley_no_EA + 1) & 3;
                     }
                     else
                     {
-                        if (wp->ctl.value_EB != 3 && !(wp->ctl.flags_0 & 0x400))
+                        if (wp->ctl.lob_no_EB != 3 && !(wp->ctl.flags_0 & 0x400))
                         {
-                            wp->ctl.value_E8 = 1;
-                            wp->ctl.value_E9 = 4;
+                            wp->ctl.attack_E8   = 1;
+                            wp->ctl.shot_num_E9 = 4;
                         }
                         else
                         {
-                            ctl->value_E8 = 3;
-                            ctl->value_E9 = 8;
+                            ctl->attack_E8   = 3;
+                            ctl->shot_num_E9 = 8;
                         }
-                        ctl->value_EB = (ctl->value_EB + 1) & 3;
+                        ctl->lob_no_EB = (ctl->lob_no_EB + 1) & 3;
                     }
                 }
                 break;
             case 0xFF:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->ctl.flags_0 |= 1;
                 }
                 break;
             default:
-                if (ctl->value_E8 == 2 || wp->value_A7 == -1)
+                if (ctl->attack_E8 == 2 || wp->step_ctl_A7 == -1)
                 {
-                    ctl->value_E6 = 0;
+                    ctl->lob_angle_E6 = 0;
                     st05_boss_shot(wp);
-                    if (wp->routine_2 < ctl->value_E9)
+                    if (wp->routine_2 < ctl->shot_num_E9)
                     {
                         wp->routine_2++;
                     }
@@ -2602,7 +2604,7 @@ void st05_boss_sweep(ST05_BOSS *wp)
         switch (wp->routine_2)
         {
             case 0:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->routine_2++;
                     wp->routine_3   = 0;
@@ -2611,7 +2613,7 @@ void st05_boss_sweep(ST05_BOSS *wp)
                 }
                 break;
             case 0xFF:
-                if (wp->value_A7 == -1)
+                if (wp->step_ctl_A7 == -1)
                 {
                     wp->ctl.flags_0 |= 1;
                 }
@@ -2655,7 +2657,7 @@ void st05_boss_lob(ST05_BOSS *wp)
         switch (wp->routine_2)
         {
             case 0:
-                if (wp->value_A4 == 0x10)
+                if (wp->frame_A4 == 0x10)
                 {
                     wp->routine_2++;
                     wp->ctl.timer_4 = 0;
@@ -2708,20 +2710,20 @@ void st05_boss_spin(ST05_BOSS *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
-                ctl->value_EE = ctl->value_ED;
+                ctl->spot_no_EE = ctl->spot_next_ED;
                 if (!(ctl->flags_0 & 0x400))
                 {
-                    ctl->timer_4  = 0x3C;
-                    ctl->value_E9 = ctl->random_2 & 3;
+                    ctl->timer_4     = 0x3C;
+                    ctl->shot_num_E9 = ctl->random_2 & 3;
                 }
                 else
                 {
-                    ctl->timer_4  = 0x78;
-                    ctl->value_E9 = 0;
+                    ctl->timer_4     = 0x78;
+                    ctl->shot_num_E9 = 0;
                 }
-                wp->value_52  = 0;
+                wp->turn_52   = 0;
                 wp->routine_2 = 1;
                 wp->routine_3 = 0;
             }
@@ -2733,9 +2735,9 @@ void st05_boss_spin(ST05_BOSS *wp)
             }
             if (--ctl->timer_4 == 0)
             {
-                wp->routine_2 = 2;
-                ctl->value_E8 = ctl->random_2 & 1;
-                if (ctl->value_E8 != 0)
+                wp->routine_2  = 2;
+                ctl->attack_E8 = ctl->random_2 & 1;
+                if (ctl->attack_E8 != 0)
                 {
                     ctl->timer_4 = 0x70;
                 }
@@ -2745,11 +2747,11 @@ void st05_boss_spin(ST05_BOSS *wp)
                 }
             }
             if ((st05_boss_turn_to_player(wp, 2, !(ctl->flags_0 & 0x400) ? 8 : 0x10) & 2) &&
-                ctl->value_E9 == 0)
+                ctl->shot_num_E9 == 0)
             {
-                ctl->timer_4  = 0x40;
-                ctl->value_E8 = 0;
-                wp->routine_2 = 4;
+                ctl->timer_4   = 0x40;
+                ctl->attack_E8 = 0;
+                wp->routine_2  = 4;
             }
             break;
         case 2:
@@ -2763,50 +2765,50 @@ void st05_boss_spin(ST05_BOSS *wp)
             }
             if (ctl->timer_4-- == 0)
             {
-                wp->value_44.half[0] = 0;
-                wp->value_52         = 0;
-                wp->routine_2        = 3;
-                wp->routine_3        = 0;
+                wp->vel_xy_44.half[0] = 0;
+                wp->turn_52           = 0;
+                wp->routine_2         = 3;
+                wp->routine_3         = 0;
                 break;
             }
-            if (ctl->value_E8 != 0)
+            if (ctl->attack_E8 != 0)
             {
-                if (wp->value_52 < 0x80)
+                if (wp->turn_52 < 0x80)
                 {
-                    wp->value_52 += 4;
+                    wp->turn_52 += 4;
                 }
                 else
                 {
                     if (!(ctl->flags_0 & 0x200))
                     {
-                        wp->value_44.half[0] = ctl->random_2 & 0x3FF;
+                        wp->vel_xy_44.half[0] = ctl->random_2 & 0x3FF;
                     }
                     else
                     {
-                        wp->value_44.half[0] = 0;
+                        wp->vel_xy_44.half[0] = 0;
                     }
                     if (ctl->timer_4 >= 0x30 && ctl->dist_E0 >= 0x300)
                     {
-                        ctl->value_E6 = 5;
+                        ctl->lob_angle_E6 = 5;
                         st05_boss_shot(wp);
                     }
                 }
             }
             else
             {
-                if (wp->value_52 < 0x40)
+                if (wp->turn_52 < 0x40)
                 {
-                    wp->value_52 += 2;
+                    wp->turn_52 += 2;
                 }
                 else
                 {
                     if (!(ctl->flags_0 & 0x200))
                     {
-                        wp->value_44.half[0] = ctl->random_2 & 0x1FF;
+                        wp->vel_xy_44.half[0] = ctl->random_2 & 0x1FF;
                     }
                     else
                     {
-                        wp->value_44.half[0] = 0;
+                        wp->vel_xy_44.half[0] = 0;
                     }
                     if (ctl->timer_4 >= 0x30 && ctl->timer_4 <= 0x50 && ctl->dist_E0 >= 0x300)
                     {
@@ -2814,11 +2816,11 @@ void st05_boss_spin(ST05_BOSS *wp)
                     }
                 }
             }
-            wp->rotation.y = (wp->rotation.y + wp->value_52) & 0xFFF;
-            Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
+            wp->rotation.y = (wp->rotation.y + wp->turn_52) & 0xFFF;
+            Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
             break;
         case 3:
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 ctl->flags_0 |= 1;
             }
@@ -2838,10 +2840,10 @@ void st05_boss_spin(ST05_BOSS *wp)
             }
             else
             {
-                wp->value_44.half[0] = 0;
-                wp->value_52         = 0;
-                wp->routine_2        = 3;
-                wp->routine_3        = 0;
+                wp->vel_xy_44.half[0] = 0;
+                wp->turn_52           = 0;
+                wp->routine_2         = 3;
+                wp->routine_3         = 0;
             }
             break;
     }
@@ -2856,11 +2858,11 @@ void st05_boss_recoil(ST05_BOSS *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->routine_2        = 1;
-            wp->anim_AC          = 0x20;
-            wp->value_44.half[0] = 0;
-            wp->ctl.timer_4      = 0x1C;
-            wp->ctl.value_8      = 0;
+            wp->routine_2         = 1;
+            wp->anim_AC           = 0x20;
+            wp->vel_xy_44.half[0] = 0;
+            wp->ctl.timer_4       = 0x1C;
+            wp->ctl.power_8       = 0;
             wp->ctl.flags_0 &= ~4;
             // fall through
         case 1:
@@ -2868,7 +2870,7 @@ void st05_boss_recoil(ST05_BOSS *wp)
             {
                 ctl->flags_0 |= 5;
             }
-            Obj_pos_set(wp, wp->value_44.half[0] * 8, 0, 0);
+            Obj_pos_set(wp, wp->vel_xy_44.half[0] * 8, 0, 0);
             Scr_collision_check(wp);
             wp->position.y         = Scr_height_check(wp);
             wp->position_fixed.v.y = wp->position.y << 16;
@@ -2891,7 +2893,7 @@ void st05_boss_die(ST05_BOSS *wp)
     STCOM_EFFECT *fx;
     uint8 joint;
 
-    if (Player_work.value_6E >= 0)
+    if (Player_work.life >= 0)
     {
         Sce_flag_on(0x660);
         Sound_seq_stop_all();
@@ -2923,14 +2925,14 @@ void st05_boss_die(ST05_BOSS *wp)
             }
             if (++wp->routine_3 >= 0x30)
             {
-                wp->routine_3        = 0;
-                wp->value_44.half[1] = 0;
+                wp->routine_3         = 0;
+                wp->vel_xy_44.half[1] = 0;
                 wp->routine_2++;
             }
             break;
         case 2:
-            wp->value_44.half[1] += 0x80;
-            Obj_pos_set(wp, 0, wp->value_44.half[1], 0);
+            wp->vel_xy_44.half[1] += 0x80;
+            Obj_pos_set(wp, 0, wp->vel_xy_44.half[1], 0);
             if (wp->joint_180[0].y >= -0x64)
             {
                 wp->routine_2++;
@@ -2976,10 +2978,10 @@ void st05_boss_shot(ST05_BOSS *wp)
     shot->flags_0 = 3;
     shot->kind_2  = 1;
     shot->value_4 = 0;
-    shot->type_F  = wp->ctl.value_E8 & 1;
+    shot->type_F  = wp->ctl.attack_E8 & 1;
     if (shot->type_F == 0)
     {
-        if (!(wp->ctl.value_E8 & 2))
+        if (!(wp->ctl.attack_E8 & 2))
         {
             spread = (wp->ctl.random_2 & 0x1F) - 0x10;
         }
@@ -2992,19 +2994,19 @@ void st05_boss_shot(ST05_BOSS *wp)
     {
         spread = 0;
     }
-    angle          = spread + 0x800;
-    c              = rcos(wp->rotation.y + angle);
-    s              = rsin(wp->rotation.y + angle);
-    wp->value_C4.x = wp->position.x + ((uint32)(s * ctl->dist_E0) >> 12);
+    angle             = spread + 0x800;
+    c                 = rcos(wp->rotation.y + angle);
+    s                 = rsin(wp->rotation.y + angle);
+    wp->view_pos_C4.x = wp->position.x + ((uint32)(s * ctl->dist_E0) >> 12);
     if (shot->type_F == 1)
     {
-        wp->value_C4.y = pl->joint_3A8[0].y + 0x50;
+        wp->view_pos_C4.y = pl->joint_3A8[0].y + 0x50;
     }
     else
     {
-        wp->value_C4.y = pl->joint_3A8[0].y;
+        wp->view_pos_C4.y = pl->joint_3A8[0].y;
     }
-    wp->value_C4.z = wp->position.z + ((uint32)(c * ctl->dist_E0) >> 12);
+    wp->view_pos_C4.z = wp->position.z + ((uint32)(c * ctl->dist_E0) >> 12);
     if (shot->type_F == 1)
     {
         shot->position_fixed.x = wp->joint_180[0].x + ((s * 3) >> 5);
@@ -3021,20 +3023,20 @@ void st05_boss_shot(ST05_BOSS *wp)
     shot->position_fixed.y <<= 16;
     shot->position_fixed.z <<= 16;
     Obj_pos_adj_round(&shot->position_fixed, &shot->position);
-    pl->value_C4.x = wp->value_C4.x;
-    pl->value_C4.y = wp->value_C4.y;
-    pl->value_C4.z = wp->value_C4.z;
+    pl->view_pos.x = wp->view_pos_C4.x;
+    pl->view_pos.y = wp->view_pos_C4.y;
+    pl->view_pos.z = wp->view_pos_C4.z;
     if (shot->type_F != 0)
     {
-        Obj_arc_vel_set_std(shot, pl, (ctl->value_E8 & 2) ? 0x78 : 0x28, ctl->value_E6 << 9);
+        Obj_arc_vel_set_std(shot, pl, (ctl->attack_E8 & 2) ? 0x78 : 0x28, ctl->lob_angle_E6 << 9);
         Sound_call2(0xCE, &wp->position);
     }
     else
     {
-        Obj_target_vel_set(shot, &pl->value_C4, (ctl->value_E8 & 2) ? 0x80 : 0x60);
+        Obj_target_vel_set(shot, &pl->view_pos, (ctl->attack_E8 & 2) ? 0x80 : 0x60);
         Sound_call2(0xE3, &wp->position);
     }
-    st05_boss_muzzle_fx(shot, ctl->value_E8 & 1);
+    st05_boss_muzzle_fx(shot, ctl->attack_E8 & 1);
 }
 
 // Moves the sweeping blast one step out; it ends past the player or on a wall, and damages map
@@ -3102,10 +3104,10 @@ void st05_boss_lob_shot(ST05_BOSS *wp)
         r                  = wp->ctl.random_2;
         angle              = r & 0xFFF;
         c                  = rcos(angle);
-        wp->value_C4.x =
+        wp->view_pos_C4.x =
             STAGE_PL.position.x + ((rsin(angle) * (((uint16)(r << 2) >> 6) + 0x80)) >> 12);
-        wp->value_C4.y = STAGE_PL.position.y;
-        wp->value_C4.z = STAGE_PL.position.z + ((c * (((uint16)(r << 2) >> 6) + 0x80)) >> 12);
+        wp->view_pos_C4.y = STAGE_PL.position.y;
+        wp->view_pos_C4.z = STAGE_PL.position.z + ((c * (((uint16)(r << 2) >> 6) + 0x80)) >> 12);
         obj->position_fixed.v.x = wp->joint_180[0].x;
         obj->position_fixed.v.y = wp->joint_180[0].y - 0x104;
         obj->position_fixed.v.z = wp->joint_180[0].z;
@@ -3113,9 +3115,9 @@ void st05_boss_lob_shot(ST05_BOSS *wp)
         obj->position_fixed.v.y <<= 16;
         obj->position_fixed.v.z <<= 16;
         Obj_pos_adj_round(&obj->position_fixed.v, &obj->position);
-        STAGE_PL.value_C4.x = wp->value_C4.x;
-        STAGE_PL.value_C4.y = wp->value_C4.y;
-        STAGE_PL.value_C4.z = wp->value_C4.z;
+        STAGE_PL.view_pos.x = wp->view_pos_C4.x;
+        STAGE_PL.view_pos.y = wp->view_pos_C4.y;
+        STAGE_PL.view_pos.z = wp->view_pos_C4.z;
         Obj_arc_vel_set_std(obj, &Player_work, 0x32, 0);
         Sound_call2(0xCE, &wp->position);
     }
@@ -3178,8 +3180,8 @@ sint32 st05_boss_turn_to_player(ST05_BOSS *wp, sint16 width, sint32 turn)
 {
     sint32 side;
 
-    ST05_PL.value_C4  = ST05_PL.joint_3A8[0];
-    wp->value_C4      = wp->joint_180[0];
+    ST05_PL.view_pos  = ST05_PL.joint_3A8[0];
+    wp->view_pos_C4   = wp->joint_180[0];
     wp->ctl.size_C8.y = 9;
     wp->ctl.size_C8.x = width;
     wp->ctl.size_C8.z = 4;
@@ -3213,10 +3215,10 @@ void st05_boss_action_next(ST05_BOSS *wp)
     switch (wp->routine_1)
     {
         case 1:
-            if (ctl->value_ED != ctl->value_EE)
+            if (ctl->spot_next_ED != ctl->spot_no_EE)
             {
-                angle = (ctl->value_ED - ctl->value_EE + 4) << 10;
-                if (ctl->value_EE == 3)
+                angle = (ctl->spot_next_ED - ctl->spot_no_EE + 4) << 10;
+                if (ctl->spot_no_EE == 3)
                 {
                     angle += 0x800;
                 }
@@ -3226,19 +3228,19 @@ void st05_boss_action_next(ST05_BOSS *wp)
                     angle += 0x1000;
                 }
                 ctl->home_B8       = wp->position;
-                ctl->target_C0     = st05_boss_spot_tbl[ctl->value_ED];
+                ctl->target_C0     = st05_boss_spot_tbl[ctl->spot_next_ED];
                 ctl->home_B8.pad   = wp->rotation.y;
                 ctl->target_C0.pad = angle;
-                if (wp->position.x == st05_boss_spot_tbl[ctl->value_ED].x &&
-                    wp->position.z == st05_boss_spot_tbl[ctl->value_ED].z)
+                if (wp->position.x == st05_boss_spot_tbl[ctl->spot_next_ED].x &&
+                    wp->position.z == st05_boss_spot_tbl[ctl->spot_next_ED].z)
                 {
                     wp->routine_1 = 3;
                 }
                 else
                 {
-                    wp->routine_1 = 5;
-                    ctl->value_E8 = 0;
-                    ctl->flags_0 |= 0x40;
+                    wp->routine_1  = 5;
+                    ctl->attack_E8 = 0;
+                    ctl->flags_0  |= 0x40;
                 }
             }
             break;
@@ -3280,23 +3282,23 @@ void st05_boss_action_next(ST05_BOSS *wp)
                 break;
             }
             ctl->home_B8       = wp->position;
-            ctl->target_C0     = st05_boss_spot_tbl[ctl->value_EE];
+            ctl->target_C0     = st05_boss_spot_tbl[ctl->spot_no_EE];
             angle              = Calc_degree2(&ctl->target_C0, &pl->position);
             ctl->home_B8.pad   = wp->rotation.y;
             ctl->target_C0.pad = angle;
-            ctl->value_E8      = 0;
+            ctl->attack_E8     = 0;
             wp->routine_1      = 5;
             break;
         case 10:
             ctl->flags_0 &= ~0x40;
-            if (wp->value_6E <= 0)
+            if (wp->life_6E <= 0)
             {
                 ctl->flags_0 &= ~0x80;
                 wp->routine_1             = 0xB;
                 *(uint16 *)&wp->routine_2 = 0;
                 break;
             }
-            if (ctl->value_ED == ctl->value_EE)
+            if (ctl->spot_next_ED == ctl->spot_no_EE)
             {
                 wp->routine_1             = 1;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -3304,11 +3306,11 @@ void st05_boss_action_next(ST05_BOSS *wp)
                 break;
             }
             ctl->home_B8       = wp->position;
-            ctl->target_C0     = st05_boss_spot_tbl[ctl->value_ED];
+            ctl->target_C0     = st05_boss_spot_tbl[ctl->spot_next_ED];
             angle              = Calc_degree2(&ctl->target_C0, &pl->position);
             ctl->home_B8.pad   = wp->rotation.y;
             ctl->target_C0.pad = angle;
-            ctl->value_E8      = 0;
+            ctl->attack_E8     = 0;
             wp->routine_1      = 5;
             break;
     }
@@ -3326,8 +3328,8 @@ sint32 st05_boss_spot_pick(ST05_BOSS *wp)
 
     found = 0;
     ctl   = &wp->ctl;
-    from  = wp->ctl.value_ED;
-    to    = wp->ctl.value_EC;
+    from  = wp->ctl.spot_next_ED;
+    to    = wp->ctl.pl_zone_EC;
     r     = wp->ctl.random_2 & 3;
     r2    = r;
     switch (from)
@@ -3335,39 +3337,39 @@ sint32 st05_boss_spot_pick(ST05_BOSS *wp)
         case 0:
             if (to == 1 || to == 5 || to == 8 || (to == 4 && r == 0))
             {
-                ctl->value_EE = 1;
-                found         = 1;
+                ctl->spot_no_EE = 1;
+                found           = 1;
             }
             break;
         case 1:
             if (to == 0 || (to == 4 && r == 0))
             {
-                wp->ctl.value_EE = 0;
-                found            = 1;
+                wp->ctl.spot_no_EE = 0;
+                found              = 1;
             }
             else if (to == 2 || (to == 5 && r2 == 0))
             {
-                ctl->value_EE = 2;
-                found         = 1;
+                ctl->spot_no_EE = 2;
+                found           = 1;
             }
             else if (to == 3 || to == 0xE || (to == 8 && r2 == 0))
             {
-                ctl->value_EE = 3;
-                found         = 1;
+                ctl->spot_no_EE = 3;
+                found           = 1;
             }
             break;
         case 2:
             if (to == 1 || to == 4 || to == 8 || (to == 5 && r == 0))
             {
-                ctl->value_EE = 1;
-                found         = 1;
+                ctl->spot_no_EE = 1;
+                found           = 1;
             }
             break;
         case 3:
             if (to == 1 || to == 4 || to == 5 || (to == 8 && r == 0))
             {
-                ctl->value_EE = 1;
-                found         = 1;
+                ctl->spot_no_EE = 1;
+                found           = 1;
             }
             break;
     }
@@ -3392,9 +3394,9 @@ void st05_boss_attack_pick(ST05_BOSS *wp)
     if (wp->routine_1 != 9 && !(st05_boss_turn_to_player(wp, 9, 0) & 2))
     {
         wp->ctl.home_B8           = wp->position;
-        wp->ctl.target_C0         = st05_boss_spot_tbl[wp->ctl.value_EE];
+        wp->ctl.target_C0         = st05_boss_spot_tbl[wp->ctl.spot_no_EE];
         wp->ctl.target_C0.pad     = Calc_degree2(&wp->ctl.target_C0, &pl->position);
-        wp->ctl.value_E8          = 0;
+        wp->ctl.attack_E8         = 0;
         wp->routine_1             = 5;
         *(uint16 *)&wp->routine_2 = 0;
         wp->ctl.home_B8.pad       = wp->rotation.y;
@@ -3408,7 +3410,7 @@ sint32 st05_boss_atari_set(ST05_BOSS *wp)
     sint16 i;
 
     ctl             = &wp->ctl;
-    wp->ctl.value_8 = Work_5A4_param_tbl[wp->kind_2]->life_A[0];
+    wp->ctl.power_8 = Work_5A4_param_tbl[wp->kind_2]->life_A[0];
     for (i = 0; i < 8; i++)
     {
         if (i < 4)
@@ -3419,14 +3421,14 @@ sint32 st05_boss_atari_set(ST05_BOSS *wp)
         {
             ctl->hit_pos_B0 = wp->joint_180[(i - 4) * 3 + 2];
         }
-        Set_Atari(&ctl->hit_pos_B0, 0xC8, 0, 0x8000, wp->value_1, &ctl->hit_10[i],
-                  ctl->value_8 | 0x4880000, 0x800000, 0);
+        Set_Atari(&ctl->hit_pos_B0, 0xC8, 0, 0x8000, wp->work_id_1, &ctl->hit_10[i],
+                  ctl->power_8 | 0x4880000, 0x800000, 0);
     }
     ctl->hit_pos_B0 = wp->joint_180[0];
     ctl->hit_pos_B0.x += rsin(wp->rotation.y + 0x800) >> 5;
     ctl->hit_pos_B0.z += rcos(wp->rotation.y + 0x800) >> 5;
-    Set_Atari(&ctl->hit_pos_B0, 0xC8, 0, 0x8000, wp->value_1, &ctl->hit_10[8],
-              ctl->value_8 | 0x4880000, 0x800000, 0);
+    Set_Atari(&ctl->hit_pos_B0, 0xC8, 0, 0x8000, wp->work_id_1, &ctl->hit_10[8],
+              ctl->power_8 | 0x4880000, 0x800000, 0);
     return 1;
 }
 
@@ -3439,9 +3441,9 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
     sint32 hit;
     sint16 i;
 
-    total        = 0;
-    wp->value_B2 = wp->value_6E;
-    ctl          = &wp->ctl;
+    total            = 0;
+    wp->life_prev_B2 = wp->life_6E;
+    ctl              = &wp->ctl;
     if (wp->routine_1 != 3)
     {
         for (i = 0; i < 4; i++)
@@ -3449,7 +3451,7 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
             hit = ctl->hit_10[i].hit_0 & 0xFFFFFF;
             if (hit != 0 && (ctl->hit_10[i].hit_0 & 0x18000000))
             {
-                wp->value_6E -= hit;
+                wp->life_6E -= hit;
                 wp->joint_180[i * 3 + 1].pad = 0x7FFF;
                 wp->joint_180[i * 3 + 2].pad = 0x7FFF;
                 wp->joint_180[i * 3 + 3].pad = 0x7FFF;
@@ -3469,7 +3471,7 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
             hit = ctl->hit_10[i].hit_0 & 0xFFFFFF;
             if (hit != 0 && (ctl->hit_10[i].hit_0 & 0x18000000))
             {
-                wp->value_6E -= hit;
+                wp->life_6E -= hit;
                 wp->joint_180[(i - 4) * 3 + 1].pad = 0x7FFF;
                 wp->joint_180[(i - 4) * 3 + 2].pad = 0x7FFF;
                 wp->joint_180[(i - 4) * 3 + 3].pad = 0x7FFF;
@@ -3489,7 +3491,7 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
         {
             wp->joint_180[0].pad  = 0x7FFF;
             wp->joint_180[13].pad = 0x7FFF;
-            wp->value_6E -= hit;
+            wp->life_6E -= hit;
             Sound_call2(0xA0, &wp->position);
         }
         if (wp->jump_74 == 1)
@@ -3508,18 +3510,18 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
             }
         }
     }
-    if (wp->value_B2 != wp->value_6E)
+    if (wp->life_prev_B2 != wp->life_6E)
     {
-        if (wp->value_6E <= 0)
+        if (wp->life_6E <= 0)
         {
-            if (ctl->value_ED == 1)
+            if (ctl->spot_next_ED == 1)
             {
                 ctl->flags_0              = (ctl->flags_0 | 4) & ~0x82;
                 wp->routine_1             = 0xB;
                 *(uint16 *)&wp->routine_2 = 0;
                 return 1;
             }
-            wp->value_6E = 1;
+            wp->life_6E = 1;
         }
         if (ctl->flags_0 & 4)
         {
@@ -3531,11 +3533,11 @@ sint32 st05_boss_damage(ST05_BOSS *wp)
                 ctl->timer_A              = 0;
             }
         }
-        if (wp->value_6E <= Work_5A4_param_tbl[wp->kind_2]->life_A[1] << 6)
+        if (wp->life_6E <= Work_5A4_param_tbl[wp->kind_2]->life_A[1] << 6)
         {
             ctl->flags_0 |= 0x200;
         }
-        if (wp->value_6E <= Work_5A4_param_tbl[wp->kind_2]->life_A[2] << 6)
+        if (wp->life_6E <= Work_5A4_param_tbl[wp->kind_2]->life_A[2] << 6)
         {
             ctl->flags_0 |= 0x400;
         }
@@ -3565,7 +3567,7 @@ void st05_w5a4_09_05_init(ST05_HOLDER *wp)
     wp->scale.words[0]     = 0x2000200;
     wp->scale.words[1]     = 0x200;
     wp->scale.v.pad        = 0x4210;
-    wp->value_78           = 0;
+    wp->box_78             = 0;
     wp->data_10            = st05_w5a4_09_05_box;
     wp->position.y         = Scr_height_check(wp);
     wp->position_fixed.v.y = wp->position.y << 16;
@@ -3704,7 +3706,7 @@ void st05_w5a4_09_05_state_2(ST05_HOLDER *wp)
     }
     else
     {
-        EM_Char_Set(wp, wp->anim_AC, wp->value_A4);
+        EM_Char_Set(wp, wp->anim_AC, wp->frame_A4);
     }
 }
 
@@ -3712,7 +3714,7 @@ void st05_w5a4_09_05_state_3(ST05_HOLDER *wp)
 {
     ST05_SPARK *ep;
 
-    if (wp->value_A4 == 4 || wp->value_A4 == 0xA)
+    if (wp->frame_A4 == 4 || wp->frame_A4 == 0xA)
     {
         Sound_call2(0x112, &wp->position);
     }
@@ -3818,8 +3820,8 @@ void st05_w5a4_09_05_talk(ST05_OBJ *wp)
     switch (wp->routine_2)
     {
         case 0:
-            Scene_work.reserved00[1] = 0xFF;
-            Scene_work.reserved00[0] = 1;
+            Scene_work.event_no_1 = 0xFF;
+            Scene_work.event_on_0 = 1;
             pl->flags_0 &= ~2;
             cam.x = wp->joint_180[0].x;
             cam.y = wp->joint_180[0].y + 0x10;
@@ -3840,9 +3842,9 @@ void st05_w5a4_09_05_talk(ST05_OBJ *wp)
             {
                 wp->u_E.b.byte_F = 0;
                 wp->routine_2++;
-                cam.x = st05_em2a_obj->value_180.x;
-                cam.y = st05_em2a_obj->value_180.y;
-                cam.z = st05_em2a_obj->value_180.z;
+                cam.x = st05_em2a_obj->joint_180.x;
+                cam.y = st05_em2a_obj->joint_180.y;
+                cam.z = st05_em2a_obj->joint_180.z;
                 Camera_move_set_pause(&cam, 0x100, 0x400, 0x100);
             }
             break;
@@ -3901,7 +3903,7 @@ void st05_w5a4_09_06_move(ST05_OBJ *wp)
     talk->random_14                   = rand();
     talk->eyes_prev_E                 = talk->eyes_C;
     talk->mouth_prev_12               = talk->mouth_10;
-    D_80137F88                        = D_80137F80;
+    st05_w5a4_09_06_eyes_script_prev  = st05_w5a4_09_06_eyes_script;
     st05_w5a4_09_06_mouth_script_prev = st05_w5a4_09_06_mouth_script;
     st05_w5a4_09_06_tbl[wp->routine_0](wp);
     if (wp->anim_prev_AD != wp->anim_AC)
@@ -3914,7 +3916,7 @@ void st05_w5a4_09_06_move(ST05_OBJ *wp)
     }
     else
     {
-        EM_Char_Set(wp, wp->anim_AC, wp->value_A4);
+        EM_Char_Set(wp, wp->anim_AC, wp->frame_A4);
     }
     if (talk->eyes_prev_E != talk->eyes_C)
     {
@@ -4140,14 +4142,14 @@ void st05_w5a4_09_06_action_1(ST05_OBJ *wp)
                 break;
             case 5:
                 wp->anim_AC                  = 6;
-                wp->part_100[2].value_0      = 0x13;
+                wp->part_100[2].mesh_0       = 0x13;
                 st05_w5a4_09_06_mouth_script = st05_w5a4_09_06_mouth_script_tbl_T[4];
                 talk->mouth_10               = 0xF;
                 talk->eyes_C                 = 9;
                 break;
             case 6:
-                wp->anim_AC             = 7;
-                wp->part_100[2].value_0 = 4;
+                wp->anim_AC            = 7;
+                wp->part_100[2].mesh_0 = 4;
                 break;
             case 8:
                 st05_w5a4_09_06_mouth_script = st05_w5a4_09_06_mouth_script_tbl_T[3];
@@ -4354,7 +4356,7 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
                 wp->scale.words[0]     = 0x2000200;
                 wp->scale.words[1]     = 0x200;
                 wp->scale.v.pad        = 0x4210;
-                wp->value_78           = 0;
+                wp->box_78             = 0;
                 wp->position.y         = wp->position.y + Scr_height_check(wp);
                 wp->position_fixed.v.y = wp->position.y << 16;
                 face->count_15         = 0;
@@ -4365,7 +4367,7 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
             }
             else
             {
-                if (!(wp->value_A4 & 1))
+                if (!(wp->frame_A4 & 1))
                 {
                     st05_w48_0b_open_20268(wp);
                 }
@@ -4381,7 +4383,7 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
             }
             else
             {
-                if (!(wp->value_A4 & 1))
+                if (!(wp->frame_A4 & 1))
                 {
                     st05_w48_0b_open_20268(wp);
                 }
@@ -4403,13 +4405,13 @@ void st05_w5a4_09_07_pose_0(ST05_OBJ *wp, ST05_FACE *face)
                 wp->routine_2++;
                 break;
             }
-            if (wp->value_A4 == 9)
+            if (wp->frame_A4 == 9)
             {
                 st05_w48_0b_open_20348(wp);
             }
             EM_Char_Move(wp);
-            if (Scene_work.reserved00[5] == 4 && Scene_work.u_8.byte[1] == 0 &&
-                Scene_work.value_10 == 1)
+            if (Scene_work.routine_5 == 4 && Scene_work.u_8.b.sub_no == 0 &&
+                Scene_work.frame_10 == 1)
             {
                 wp->routine_1 = 0;
                 wp->routine_2 = 0;
@@ -4428,7 +4430,7 @@ void st05_w5a4_09_07_pose_1(ST05_OBJ *wp, ST05_FACE *face)
     if (wp->routine_1 == 0)
     {
         face->count_15 = 0;
-        face->value_14 = 0;
+        face->loops_14 = 0;
         st05_face_set(&face->face, 0);
         st05_w48_0b_open_20348(wp);
         EM_Char_Set(wp, st05_w5a4_09_07_anim_tbl[wp->routine_0], 0);
@@ -4438,8 +4440,8 @@ void st05_w5a4_09_07_pose_1(ST05_OBJ *wp, ST05_FACE *face)
     {
         EM_Char_Move(wp);
     }
-    if (scene->u_8.byte[1] == 0 &&
-        (scene->value_10 == 0xE || scene->value_10 == 0x18 || scene->value_10 == 0x28))
+    if (scene->u_8.b.sub_no == 0 &&
+        (scene->frame_10 == 0xE || scene->frame_10 == 0x18 || scene->frame_10 == 0x28))
     {
         st05_face_set(&face->face, 1);
         st05_w48_0b_open_20434(wp);
@@ -4479,10 +4481,10 @@ void st05_w5a4_09_07_pose_2(ST05_OBJ *wp, ST05_FACE *face)
 
 void st05_w5a4_09_07_pose_3(ST05_OBJ *wp, STAGE_FACE16 *face)
 {
-    if (STAGE_SCENE_PTR->reserved00[7] == 3)
+    if (STAGE_SCENE_PTR->routine_7 == 3)
     {
         wp->routine_1++;
-        STAGE_SCENE_PTR->reserved00[7]++;
+        STAGE_SCENE_PTR->routine_7++;
     }
     if (wp->routine_1 == 0)
     {
@@ -4491,7 +4493,7 @@ void st05_w5a4_09_07_pose_3(ST05_OBJ *wp, STAGE_FACE16 *face)
     }
     else
     {
-        if (wp->value_A7 == -1)
+        if (wp->step_ctl_A7 == -1)
         {
             wp->routine_1 = 0;
             wp->rotation.y += 0x80;
@@ -4508,28 +4510,28 @@ void st05_w5a4_09_07_pose_4(ST05_OBJ *wp, ST05_FACE *face)
     {
         wp->rotation.y = 0x800;
         EM_Char_Set(wp, st05_w5a4_09_07_anim_tbl[wp->routine_0], 0);
-        face->value_14 = 0;
+        face->loops_14 = 0;
         wp->routine_1++;
     }
     else
     {
-        if ((wp->value_A7 & 0x80) && face->value_14 != 0)
+        if ((wp->step_ctl_A7 & 0x80) && face->loops_14 != 0)
         {
             wp->routine_1 = 0;
             wp->routine_0++;
         }
         else
         {
-            if (wp->value_A7 & 0x80)
+            if (wp->step_ctl_A7 & 0x80)
             {
-                face->value_14++;
+                face->loops_14++;
             }
             wp->position_fixed.v.z += 0x43E1D;
             wp->position.z += 4;
         }
         EM_Char_Move(wp);
     }
-    if (wp->value_A6 != 0)
+    if (wp->step_flag_A6 != 0)
     {
         Sound_call(0x111, 0, 0);
     }
@@ -4546,7 +4548,7 @@ void st05_w5a4_09_07_pose_5(ST05_OBJ *wp, ST05_FACE *face)
     }
     else
     {
-        if (wp->value_A7 == -1)
+        if (wp->step_ctl_A7 == -1)
         {
             wp->routine_1 = 0;
             wp->routine_0++;
@@ -4590,7 +4592,7 @@ void st05_w5a4_09_07_pose_6(ST05_OBJ *wp, ST05_FACE *face)
         wp->routine_1++;
         return;
     }
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         wp->routine_1 = 0;
         wp->routine_0++;
@@ -4609,7 +4611,7 @@ void st05_w5a4_09_07_pose_6(ST05_OBJ *wp, ST05_FACE *face)
             break;
     }
     face->timer_16++;
-    if (face->count_15 < 0xAA && wp->value_A4 == 0xE)
+    if (face->count_15 < 0xAA && wp->frame_A4 == 0xE)
     {
         EM_Char_Set(wp, st05_w5a4_09_07_anim_tbl[wp->routine_0], 0xE);
         face->count_15++;
@@ -4628,7 +4630,7 @@ void st05_w5a4_09_07_pose_7(ST05_OBJ *wp, STAGE_FACE16 *face)
     }
     else
     {
-        if (wp->value_A7 == -1)
+        if (wp->step_ctl_A7 == -1)
         {
             Close_WORK_5A4(wp);
         }

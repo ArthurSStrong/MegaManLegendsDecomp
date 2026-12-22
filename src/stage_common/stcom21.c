@@ -36,7 +36,7 @@ void stcom21_vend_init(STCOM21_WORK *wp)
     wp->speed_4C   = 0;
     wp->routine_1  = 0;
     wp->routine_2  = 0;
-    wp->value_C    = 0;
+    wp->flags_C    = 0;
     wp->value_F    = 0x28;
     wp->routine_0++;
     if (STCOM_STAGE_ROOM == 0x105)
@@ -48,13 +48,13 @@ void stcom21_vend_init(STCOM21_WORK *wp)
         }
         else if (Sce_flag_test(flag + 1))
         {
-            wp->value_C |= 2;
+            wp->flags_C |= 2;
             wp->variant_3 += 4;
             Model_work_init(wp, &wp->variant_3);
         }
         else if (Sce_flag_test(flag + 2))
         {
-            wp->value_C |= 1;
+            wp->flags_C |= 1;
         }
     }
 }
@@ -78,7 +78,7 @@ void stcom21_vend_wait(STCOM21_WORK *wp)
     {
         wp->routine_1 = 3;
         wp->routine_2 = 0x1E;
-        wp->value_C |= 8;
+        wp->flags_C |= 8;
         wp->routine_0++;
     }
 }
@@ -97,11 +97,11 @@ void stcom21_vend_message(STCOM21_WORK *wp)
     {
         case 0:
             Player_work.routine_1 = 0x10;
-            Player_work.value_0a  = 0;
+            Player_work.routine_2 = 0;
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, Moji_mes_tbl[wp->value_B], -1);
+            MojiTaskExec(0, Moji_mes_tbl[wp->mes_no_B], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -115,7 +115,7 @@ void stcom21_vend_message(STCOM21_WORK *wp)
             {
                 Player_work.target_184 = NULL;
                 Player_work.routine_1  = 0;
-                Player_work.value_0a   = 0;
+                Player_work.routine_2  = 0;
                 wp->routine_0          = 1;
                 wp->routine_1          = 0;
                 wp->routine_2          = 0;
@@ -141,11 +141,11 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
     {
         case 0:
             pl->routine_1 = 0x10;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             wp->routine_2++;
             break;
         case 1:
-            MojiTaskExec(0, Moji_mes_tbl[wp->value_B], -1);
+            MojiTaskExec(0, Moji_mes_tbl[wp->mes_no_B], -1);
             wp->routine_2++;
             break;
         case 2:
@@ -176,7 +176,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             break;
         case 4:
             pl->routine_1 = 0x11;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             wp->routine_2++;
             break;
         case 5:
@@ -213,11 +213,11 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 pl->routine_1 = 0x14;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call2(0x13F, &wp->pos_38);
-                Pl_life_add(pl->value_B0, 0);
-                wp->value_C |= 1;
+                Pl_life_add(pl->life_max, 0);
+                wp->flags_C |= 1;
                 stcom21_vend_flag_on(wp->value_D, 2);
                 wp->routine_2++;
             }
@@ -233,7 +233,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             {
                 MojiTaskExec(0, Moji_mes_refreshed, -1);
                 pl->routine_1 = 0x13;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -253,7 +253,7 @@ void stcom21_vend_buy(STCOM21_WORK *wp)
             if (Camera_moving() == 0)
             {
                 pl->routine_1  = 0;
-                pl->value_0a   = 0;
+                pl->routine_2  = 0;
                 pl->target_184 = NULL;
                 wp->routine_0  = 1;
                 wp->routine_1  = 0;
@@ -284,12 +284,12 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             if (Pl_shot_busy(pl) == 0)
             {
                 pl->routine_1 = 0x10;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
         case 1:
-            if (wp->value_C & 2)
+            if (wp->flags_C & 2)
             {
                 wp->routine_2 = 0x1E;
             }
@@ -297,7 +297,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             {
                 stcom21_vend_flag_on(wp->value_D, 1);
                 wp->routine_2 = 0x14;
-                wp->value_C |= 2;
+                wp->flags_C |= 2;
             }
             else
             {
@@ -332,10 +332,10 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 pl->routine_1 = 0x14;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call2(0x13F, &wp->pos_38);
-                Pl_life_add(pl->value_B0, 0);
+                Pl_life_add(pl->life_max, 0);
                 wp->routine_2++;
             }
             break;
@@ -357,7 +357,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             {
                 MojiTaskExec(0, Moji_mes_refreshed, -1);
                 pl->routine_1 = 0x13;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -365,7 +365,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             if (!(Moji_flag & 0x8000000) && STCOM21_PL_A7(pl) < 0)
             {
                 pl->routine_1 = 0x10;
-                pl->value_0a  = 0;
+                pl->routine_2 = 0;
                 wp->routine_2++;
             }
             break;
@@ -380,7 +380,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             Model_work_init(wp, &wp->variant_3);
             STCOM21_IDENTITY(&wp->matrix);
             RotMatrixY((wp->variant_3 & 3) << 10, &wp->matrix.m);
-            wp->value_B = 0;
+            wp->mes_no_B = 0;
             wp->routine_2++;
             Sound_call2(0xA4, &wp->pos_38);
             break;
@@ -409,14 +409,14 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             {
                 wp->value_E--;
             }
-            else if (wp->value_B < 8)
+            else if (wp->mes_no_B < 8)
             {
                 wp->routine_2--;
-                wp->value_B++;
+                wp->mes_no_B++;
             }
             else
             {
-                wp->value_B = 0;
+                wp->mes_no_B = 0;
                 wp->routine_2++;
             }
             break;
@@ -441,12 +441,12 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
                 effect->sprite.position.y = wp->pos_38.y - 0x64;
                 wp->u_44.effect           = effect;
                 wp->flags_0 &= ~2;
-                if (!(wp->value_C & 8))
+                if (!(wp->flags_C & 8))
                 {
                     stcom21_vend_break_count();
                 }
                 Sce_light_add(1);
-                wp->value_C |= 4;
+                wp->flags_C |= 4;
                 stcom21_vend_flag_on(wp->value_D, 0);
                 wp->routine_2++;
             }
@@ -461,10 +461,10 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
         case 40:
             if (Camera_moving() == 0)
             {
-                if (!(wp->value_C & 8))
+                if (!(wp->flags_C & 8))
                 {
                     pl->routine_1  = 0x10;
-                    pl->value_0a   = 2;
+                    pl->routine_2  = 2;
                     pl->target_184 = NULL;
                     pl->flags_bd &= ~0x40;
                 }
@@ -475,7 +475,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
             wp->routine_0 = 1;
             wp->routine_1 = 0;
             wp->routine_2 = 0;
-            if (wp->value_C & 4)
+            if (wp->flags_C & 4)
             {
                 Close_WORK_50(wp);
             }
@@ -489,7 +489,7 @@ void stcom21_vend_hit(STCOM21_WORK *wp)
         wp->routine_0 = 1;
         wp->routine_1 = 0;
         wp->routine_2 = 0;
-        if (wp->value_C & 4)
+        if (wp->flags_C & 4)
         {
             Close_WORK_50(wp);
         }
@@ -510,12 +510,12 @@ sint32 stcom21_vend_talk_check(STCOM21_WORK *wp)
 
     if (Player_work.target_184 == wp)
     {
-        if (wp->value_C & 2)
+        if (wp->flags_C & 2)
         {
             wp->routine_1 = 0;
             message       = 0xCB;
         }
-        else if (wp->value_C & 1)
+        else if (wp->flags_C & 1)
         {
             wp->routine_1 = 1;
             message       = 0xCA;
@@ -525,7 +525,7 @@ sint32 stcom21_vend_talk_check(STCOM21_WORK *wp)
             wp->routine_1 = 2;
             message       = 0xCC;
         }
-        wp->value_B = message;
+        wp->mes_no_B = message;
         return 1;
     }
     return 0;

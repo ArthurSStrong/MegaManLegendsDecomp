@@ -16,7 +16,7 @@
 // Equipping does what Roll's equip does (func_801D952C): +0x172 = id; where weapons are
 // usable, Obj_work_flag_change(8, 0x80) (removes the old weapon's shots before its code goes
 // away), +0x170 = +0x172 and +0x44F = (id > 0). Roll then calls Sce_pl_parts_load, which queues the
-// weapon's ARM file (D_80089208[id]: the projectile code at 0x800D8800 and its data) on the CD.
+// weapon's ARM file (Sce_weapon_file_tbl[id]: the projectile code at 0x800D8800 and its data) on the CD.
 // The pause menu does that itself when it closes: Game_sub_screen state 3 calls Sce_pl_parts_load and
 // state 4 hands the field back only when the CD queue is empty (Cd_read_sync2), so the new
 // weapon's code is in memory before Mega Man can fire it. The page therefore only changes
@@ -35,7 +35,7 @@
 #define FUNC_REFILL          0x80037594u // void Player_weapon_refill(void): fills parts[+0x172]
 #define FUNC_ENERGY_MAX      0x80037604u // sint32 Player_weapon_bullet_calc(PL_WORK *wp, sint32 id)
 #define SCE_FLAG             0x800BE378u // Sce_flag[]
-#define SUB_WORK             0x800A38F0u // D_800A38F0, the sub-screen's state word
+#define SUB_WORK             0x800A38F0u // Sub_screen_work, the sub-screen's state word
 #define FLAG_OWNED           0x4C0       // + id
 
 #define PL_IN_USE    (MODS_PLAYER_WORK + 0x170) // sint8: the special weapon in use

@@ -109,10 +109,10 @@ void stcom40_chest_open(STCOM21_WORK *wp)
         case 0:
             if (Player_control_off(pl))
             {
-                Player_work.routine_0 = 3;
-                Player_work.routine_1 = 0;
-                Player_work.value_448 = 0x30;
-                Player_work.value_C   = 0;
+                Player_work.routine_0   = 3;
+                Player_work.routine_1   = 0;
+                Player_work.demo_seq_no = 0x30;
+                Player_work.value_C     = 0;
                 wp->routine_2++;
             }
             break;
@@ -131,12 +131,12 @@ void stcom40_chest_open(STCOM21_WORK *wp)
                 {
                     zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
                     Moji_param_exec(0, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->flags_C + 0x400);
                 }
                 else if (wp->value_E != -1)
                 {
                     Moji_param_exec(0, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->flags_C + 0x400);
                 }
                 else
                 {
@@ -168,19 +168,19 @@ void stcom40_chest_hit_open(STCOM21_WORK *wp)
             {
                 Sound_call2(0x13C, &wp->pos_38);
             }
-            wp->value_F = (wp->value_B + 0x10) & 0x3F;
+            wp->value_F = (wp->mes_no_B + 0x10) & 0x3F;
             wp->routine_2++;
             // fall through
         case 1:
             wp->routine_2++;
             // fall through
         case 2:
-            if (wp->value_F != wp->value_B)
+            if (wp->value_F != wp->mes_no_B)
             {
                 STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)stcom40_lid_angle_tbl[wp->value_B & 7] >> 2, &wp->matrix.m);
-                RotMatrixY(wp->value_B << 6, &wp->matrix.m);
-                wp->value_B = (wp->value_B + 1) & 0x3F;
+                RotMatrixZ((sint16)stcom40_lid_angle_tbl[wp->mes_no_B & 7] >> 2, &wp->matrix.m);
+                RotMatrixY(wp->mes_no_B << 6, &wp->matrix.m);
+                wp->mes_no_B = (wp->mes_no_B + 1) & 0x3F;
             }
             else if (wp->routine_2 == 2)
             {
@@ -219,7 +219,7 @@ void stcom40_lid_spawn(STCOM21_WORK *wp)
         lid->pos_38     = wp->pos_38;
         lid->pos_38.y   = wp->pos_38.y - 0x50;
         lid->routine_1  = 0;
-        lid->value_B    = 0;
+        lid->mes_no_B   = 0;
         lid->u_44.chest = wp;
         Model_work_init(lid, &lid->variant_3);
         wp->variant_3 = 1;
@@ -233,8 +233,8 @@ void stcom40_lid_spawn(STCOM21_WORK *wp)
 void stcom40_chest_opened(STCOM21_WORK *wp)
 {
     STCOM21_IDENTITY(&wp->matrix);
-    RotMatrixZ((sint16)stcom40_lid_angle_tbl[wp->value_B & 7] >> 2, &wp->matrix.m);
-    RotMatrixY(wp->value_B << 6, &wp->matrix.m);
+    RotMatrixZ((sint16)stcom40_lid_angle_tbl[wp->mes_no_B & 7] >> 2, &wp->matrix.m);
+    RotMatrixY(wp->mes_no_B << 6, &wp->matrix.m);
 }
 
 // The lid: rises, then falls back onto its chest.
@@ -273,16 +273,16 @@ void stcom40_lid(STCOM21_WORK *wp)
                 Model_work_init(chest, &chest->variant_3);
                 STCOM21_IDENTITY(&chest->matrix);
                 RotMatrixX(0, &chest->matrix.m);
-                RotMatrixY(chest->value_B << 6, &chest->matrix.m);
+                RotMatrixY(chest->mes_no_B << 6, &chest->matrix.m);
                 RotMatrixZ(0, &chest->matrix.m);
                 Close_WORK_50(wp);
             }
             else
             {
                 STCOM21_IDENTITY(&wp->matrix);
-                RotMatrixZ((sint16)stcom40_lid_angle_tbl[chest->value_B & 7], &wp->matrix.m);
+                RotMatrixZ((sint16)stcom40_lid_angle_tbl[chest->mes_no_B & 7], &wp->matrix.m);
                 RotMatrixY(wp->value_F << 6, &wp->matrix.m);
-                chest->value_B++;
+                chest->mes_no_B++;
             }
             break;
     }
@@ -298,7 +298,7 @@ uint8 stcom40_chest_item_check(STCOM21_WORK *wp)
     {
         return 0;
     }
-    if ((flag == 0 || Sce_flag_test(flag)) && !Sce_flag_test(wp->value_C + 0x400) &&
+    if ((flag == 0 || Sce_flag_test(flag)) && !Sce_flag_test(wp->flags_C + 0x400) &&
         wp->value_E != -1)
     {
         return 1;
@@ -383,10 +383,10 @@ void stcom40_box_open(STCOM21_WORK *wp)
         case 0:
             if (Player_control_off(pl))
             {
-                Player_work.routine_0 = 3;
-                Player_work.routine_1 = 0;
-                Player_work.value_448 = 0x30;
-                Player_work.value_C   = 0;
+                Player_work.routine_0   = 3;
+                Player_work.routine_1   = 0;
+                Player_work.demo_seq_no = 0x30;
+                Player_work.value_C     = 0;
                 wp->routine_1++;
             }
             break;
@@ -405,12 +405,12 @@ void stcom40_box_open(STCOM21_WORK *wp)
                 {
                     zenny = (((wp->value_D & 0x7F) << 8) | (uint8)wp->value_E) * 10;
                     Moji_param_exec(1, 1, zenny / 10, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->flags_C + 0x400);
                 }
                 else if (wp->value_E != -1)
                 {
                     Moji_param_exec(1, 0, (uint8)wp->value_E, 0);
-                    Sce_flag_on(wp->value_C + 0x400);
+                    Sce_flag_on(wp->flags_C + 0x400);
                 }
                 else
                 {
@@ -453,7 +453,7 @@ void stcom40_box_erase(STCOM21_WORK *wp)
 uint8 stcom40_box_item_check(STCOM21_WORK *wp)
 {
     if ((wp->u_44.flag == 0 || Sce_flag_test(wp->u_44.flag)) &&
-        !Sce_flag_test(wp->value_C + 0x400) && wp->value_E != -1)
+        !Sce_flag_test(wp->flags_C + 0x400) && wp->value_E != -1)
     {
         return 1;
     }

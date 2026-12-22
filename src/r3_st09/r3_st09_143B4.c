@@ -19,19 +19,19 @@ void st09_puncher_arm_init(ST09_PART *wp)
     *(uint32 *)&wp->rotation.z  = 0;
     wp->value_64                = 0;
     wp->value_70                = 0;
-    wp->value_74                = 0;
+    wp->air_word_74             = 0;
     wp->model_88                = ((STAGE_OBJ *)wp->ctl.parent_34)->model_88;
     wp->pos_AC.pad              = wp->index_D;
     wp->ctl.flags_0             = 0x10;
     *(uint32 *)&wp->ctl.timer_4 = 0;
-    *(uint32 *)&wp->ctl.value_8 = 0;
+    *(uint32 *)&wp->ctl.power_8 = 0;
     wp->ctl.hit_14              = 0;
     Search_Player_Reset(wp->ctl.track_24);
     wp->ctl.scale_38.x        = 0x1000;
     wp->ctl.scale_38.y        = 0x1000;
     wp->ctl.scale_38.z        = 0x1000;
     wp->life_6E               = 0x400;
-    wp->data_78               = (uint8 *)st09_puncher_arm_box;
+    wp->box_78                = (uint8 *)st09_puncher_arm_box;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
@@ -83,36 +83,36 @@ void st09_puncher_arm_main(ST09_PART *wp)
     }
     if (!(ctl->flags_0 & 0x10))
     {
-        wp->pos_AC      = wp->position;
-        wp->pos_AC.pad  = wp->index_D;
-        D_8011E988[0].x = wp->rotation.z;
-        D_8011E988[0].y = wp->rotation.x;
-        D_8011E988[0].z = wp->rotation.y;
-        RotMatrix(D_8011E988, &wp->matrix_8C.m);
-        D_8011E990[0].x = 0x200;
-        D_8011E990[0].y = 0x200;
-        D_8011E990[0].z = 0x200;
-        ScaleMatrix(&wp->matrix_8C.m, D_8011E990);
+        wp->pos_AC                    = wp->position;
+        wp->pos_AC.pad                = wp->index_D;
+        st09_puncher_arm_rot_tmp[0].x = wp->rotation.z;
+        st09_puncher_arm_rot_tmp[0].y = wp->rotation.x;
+        st09_puncher_arm_rot_tmp[0].z = wp->rotation.y;
+        RotMatrix(st09_puncher_arm_rot_tmp, &wp->matrix_8C.m);
+        st09_puncher_arm_scale_tmp[0].x = 0x200;
+        st09_puncher_arm_scale_tmp[0].y = 0x200;
+        st09_puncher_arm_scale_tmp[0].z = 0x200;
+        ScaleMatrix(&wp->matrix_8C.m, st09_puncher_arm_scale_tmp);
     }
     if (ctl->flags_0 & 0x40)
     {
-        D_8011E988[0] = wp->position;
-        D_8011E990[0] = wp->position_fixed;
+        st09_puncher_arm_rot_tmp[0]   = wp->position;
+        st09_puncher_arm_scale_tmp[0] = wp->position_fixed;
         Obj_pos_set(wp, 0x1800, 0, 0);
         Model_Shadow_Trans(wp, 0x30, 0x200, 0);
-        wp->position       = D_8011E988[0];
-        wp->position_fixed = D_8011E990[0];
+        wp->position       = st09_puncher_arm_rot_tmp[0];
+        wp->position_fixed = st09_puncher_arm_scale_tmp[0];
     }
     if ((wp->flags_0 & 1) && (ctl->flags_0 & 8))
     {
-        D_8011E988[0] = wp->position;
-        D_8011E990[0] = wp->position_fixed;
+        st09_puncher_arm_rot_tmp[0]   = wp->position;
+        st09_puncher_arm_scale_tmp[0] = wp->position_fixed;
         Obj_pos_set(wp, 0x1800, 0, 0);
         ctl->pos_C         = wp->position;
-        wp->position       = D_8011E988[0];
-        wp->position_fixed = D_8011E990[0];
+        wp->position       = st09_puncher_arm_rot_tmp[0];
+        wp->position_fixed = st09_puncher_arm_scale_tmp[0];
         Set_Atari2(&ctl->pos_C, 0x50, &wp->position, 0x40, 0x200, 0xA000, wp->index_1,
-                   &ctl->hit_14, ctl->value_8 | 0x9880000, 0x800000, 0);
+                   &ctl->hit_14, ctl->power_8 | 0x9880000, 0x800000, 0);
     }
 }
 
@@ -168,7 +168,7 @@ void st09_puncher_arm_fly_off(ST09_PART *wp)
             pl->position_fixed = st09_puncher_arm_pl_fixed;
             pl->rotation.y     = rot;
             ctl->timer_4       = 0x15;
-            ctl->value_8       = 0;
+            ctl->power_8       = 0;
             ctl->flags_0       = (ctl->flags_0 & ~0x10) | 0x40;
             // fall through
         case 1:
@@ -220,7 +220,7 @@ void st09_puncher_arm_drop_off(ST09_PART *wp)
             wp->rotation.y = ctl->parent_34->rotation.y;
             wp->rotation.z = 0xC00;
             ctl->timer_4   = 0x20;
-            ctl->value_8   = 0;
+            ctl->power_8   = 0;
             ctl->flags_0   = (ctl->flags_0 & ~0x10) | 0x40;
             // fall through
         case 1:
@@ -264,7 +264,7 @@ void st09_puncher_arm_stretch(ST09_PART *wp)
         case 0:
             wp->routine_2   = 1;
             ctl->timer_4    = 10;
-            ctl->value_8    = 0;
+            ctl->power_8    = 0;
             ctl->scale_38.x = 0x1000;
             ctl->scale_38.y = 0x1000;
             ctl->scale_38.z = 0x1000;
@@ -317,7 +317,7 @@ void st09_puncher_arm_punch(ST09_PART *wp)
     pl  = &Player_work;
     if (ctl->hit_14 & 0x2000000)
     {
-        ctl->value_8 = 0;
+        ctl->power_8 = 0;
     }
     switch (wp->routine_2)
     {
@@ -337,7 +337,7 @@ void st09_puncher_arm_punch(ST09_PART *wp)
             {
                 wp->routine_2  = 2;
                 wp->velocity.x = 0x100;
-                ctl->value_8   = 0x20;
+                ctl->power_8   = 0x20;
                 ctl->timer_4   = 0x14;
             }
             else
@@ -550,19 +550,19 @@ void st09_shl0b_init(ST09_SLIDER *wp)
 
     variant = 0;
     wp->flags_0 |= 6;
-    wp->pos_AC     = wp->position;
-    wp->rotation.x = 0;
-    wp->rotation.z = 0;
-    wp->value_64   = 0;
-    wp->value_70   = 0;
-    wp->value_74   = 0;
+    wp->pos_AC      = wp->position;
+    wp->rotation.x  = 0;
+    wp->rotation.z  = 0;
+    wp->value_64    = 0;
+    wp->value_70    = 0;
+    wp->air_word_74 = 0;
     Model_work_init(wp, &variant);
     wp->life_6E               = 0x400;
     wp->color_B4              = 0x808080;
     wp->routine_0             = 1;
     wp->ctl.value_0           = 0;
     wp->ctl.angle_C           = 0;
-    wp->data_78               = NULL;
+    wp->box_78                = NULL;
     wp->routine_1             = 0;
     *(uint16 *)&wp->routine_2 = 0;
     wp->hit_BC                = 0;

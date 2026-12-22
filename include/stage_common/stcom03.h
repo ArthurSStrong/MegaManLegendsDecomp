@@ -21,8 +21,8 @@ typedef struct
     uint32 mode_14;         // 14: draw mode word
     uint32 color_18;        // 18: GPU code and RGB
     uint8 reserved1C[6];    // 1C
-    uint8 value_22;         // 22
-    uint8 value_23;         // 23
+    uint8 u_22;             // 22
+    uint8 v_23;             // 23
     sint16 size_24;         // 24
     uint16 step_26;         // 26: added to color_18 each frame
     uint8 reserved28[0x20]; // 28

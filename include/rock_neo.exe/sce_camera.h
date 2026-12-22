@@ -19,7 +19,7 @@ typedef union
 typedef struct
 {
     uint8 reserved00[3];
-    uint8 flag_3;
+    uint8 follow_3;
     uint8 reserved04[4];
     uint8 mode_8;
     uint8 index_9;
@@ -52,9 +52,9 @@ typedef struct
     sint32 off_A4;
     sint32 off_A8;
     uint8 reservedac[4];
-    sint32 value_B0;
-    sint32 value_B4;
-    sint32 value_B8;
+    sint32 ofs_x_B0;
+    sint32 ofs_y_B4;
+    sint32 ofs_z_B8;
     uint8 reservedbc[4];
     uint32 *cmd_C0;
 } SCENE_CAM;

@@ -42,7 +42,7 @@ typedef struct
 typedef void (*ST02_EV_FUNC)(STAGE_EV *wp);
 
 extern ST02_FLAG_EVENT st02_flag_event_tbl[];
-extern uint8 D_800989FC[]; // the room work's routine_4 (Room_work + 4)
+extern uint8 Room_work_1[]; // the room work's routine_4 (Room_work + 4)
 extern uint8 st02_event_shake; // the screen shake: 0 off, 1 vertical, 2 horizontal
 extern uint8 st02_event_tint_on; // nonzero: st02_screen_tile_draw tints the screen
 extern uint8 st02_event_tint_r;
@@ -99,9 +99,9 @@ extern sint16 st02_w5a4_06_04_mouth_timer[];
 extern STAGE_LIP_CUES st02_w5a4_05_04_lip_cues;
 extern STAGE_MOUTH_CUE st02_w5a4_05_04_eyes_cues[];
 extern STAGE_MOUTH_CUE st02_w5a4_05_04_mouth_cues[];
-void func_80100204(void);
+void st02_flag_event_init(void);
 void st02_entry_set(uint8 mode);
-void func_80100204(void);
+void st02_flag_event_init(void);
 void st02_entry_set(uint8 mode);
 void st02_em0a_04_main(STAGE_OBJ *wp);
 void st02_w5a4_05_04_main(STAGE_OBJ *wp);
@@ -210,11 +210,11 @@ typedef struct
 {
     uint8 flags_0;          // 00
     uint8 reserved01[3];    // 01
-    sint32 value_4;         // 04
-    sint32 value_8;         // 08
+    sint32 x_4;         // 04
+    sint32 y_8;         // 08
     uint8 reserved0C[0x14]; // 0C
-    sint16 value_20;        // 20
-    sint16 value_22;        // 22
+    sint16 spd_x_20;        // 20
+    sint16 spd_y_22;        // 22
     uint8 reserved24[0xC];  // 24
     uint8 value_30;         // 30
     uint8 reserved31[7];    // 31
@@ -253,7 +253,7 @@ typedef struct
 extern STAGE_LIP_CUES st02_w5a4_06_04_lip_cues;
 extern STAGE_OBJ *st02_event_fx;
 extern STAGE_MOUTH_CUE st02_w5a4_06_04_eyes_cues[];
-extern STAGE_MOUTH_CUE D_801078D0[];
+extern STAGE_MOUTH_CUE st02_w5a4_06_04_mouth_cues[];
 
 // The smoke column and its puffs (variant_3 0 and 1): the emitter (st02_smoke_column_open)
 // sheds a grey puff every few frames (st02_smoke_column_emit); a puff grows and fades while it

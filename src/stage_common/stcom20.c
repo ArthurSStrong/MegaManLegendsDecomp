@@ -244,7 +244,7 @@ void stcom20_move_main(STCOM20_WORK *wp)
         }
     }
     stcom20_state_tbl[wp->routine_1](wp);
-    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, &ctl->hit_1C, 0x4080000, 0x800000,
+    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->work_id_1, &ctl->hit_1C, 0x4080000, 0x800000,
                   0);
     ctl->hit_1C = 0;
 }

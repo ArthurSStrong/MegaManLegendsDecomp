@@ -9,16 +9,16 @@ void Sub_screen_main(void)
 {
     Sub_screen_back_ground_set();
 #ifdef __wasm32__
-    return Sub_screen_routine_tbl[D_800A38F0.routine_0](&D_800A38F0);
+    return Sub_screen_routine_tbl[Sub_screen_work.routine_0](&Sub_screen_work);
 #else
-    Sub_screen_routine_tbl[D_800A38F0.routine_0](&D_800A38F0);
+    Sub_screen_routine_tbl[Sub_screen_work.routine_0](&Sub_screen_work);
 #endif
 }
 
 sint32 Sub_screen_init(sint32 *wp)
 {
     MojiTaskKill();
-    MojiTaskExec(0, D_8008CB94, -1);
+    MojiTaskExec(0, Moji_mes_sub_screen, -1);
     Game_logo_set(0, 0x20006);
     Sub_screen_basic_param_set();
     *wp = 1;
@@ -90,8 +90,8 @@ sint32 Sub_screen_item(SUB_WORK *wp)
         case 2:
             if (Moji_flag & 0x40000000)
             {
-                wp->reserved4[0] = *(uint8 *)&Moji_flag3;
-                if (wp->reserved4[0] != 0xFF)
+                wp->choice_4 = *(uint8 *)&Moji_flag3;
+                if (wp->choice_4 != 0xFF)
                 {
                     Sound_call(0x82, 1, 0);
                     Moji_flag |= 0x4000;
@@ -112,7 +112,7 @@ sint32 Sub_screen_item(SUB_WORK *wp)
             }
             break;
         case 3:
-            switch (wp->reserved4[0])
+            switch (wp->choice_4)
             {
                 case 0x40:
                     if (Gauge_hold_state() == 0)
@@ -125,8 +125,8 @@ sint32 Sub_screen_item(SUB_WORK *wp)
                     wp->routine_1++;
                     break;
                 case 0x41:
-                    slot = pl->value_172;
-                    if (Weapon_bar_tbl[D_8008DB08[slot]][1]
+                    slot = pl->part_index;
+                    if (Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][1]
                                       [((sint8 *)pl + (slot << 3))[0x4F5]] == 0xFF)
                     {
                         MojiTaskExec(0, (uint8 *)0x801F2000, 0x3B);
@@ -152,7 +152,7 @@ sint32 Sub_screen_item(SUB_WORK *wp)
                     wp->routine_1++;
                     break;
                 default:
-                    if (wp->reserved4[0] < 0x58)
+                    if (wp->choice_4 < 0x58)
                     {
                         MojiTaskExec(0, (uint8 *)0x801F2000, 0x5A);
                     }
@@ -169,27 +169,27 @@ sint32 Sub_screen_item(SUB_WORK *wp)
             {
                 if (!(Moji_flag & 0xFF))
                 {
-                    switch (wp->reserved4[0])
+                    switch (wp->choice_4)
                     {
                         case 0x40:
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x51);
                             Gauge_show_release();
-                            wp->flag_C = 0x540;
+                            wp->sce_flag_C = 0x540;
                             break;
                         case 0x41:
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x53);
                             Player_weapon_refill();
-                            wp->flag_C = 0x541;
+                            wp->sce_flag_C = 0x541;
                             break;
                         case 0x42:
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x55);
                             Pl_invisible_set(0x708);
-                            wp->flag_C = 0x542;
+                            wp->sce_flag_C = 0x542;
                             break;
                         case 0x43:
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x57);
                             Pl_invincible_set(0x384);
-                            wp->flag_C = 0x543;
+                            wp->sce_flag_C = 0x543;
                             break;
                     }
                     wp->routine_1 += 2;
@@ -206,7 +206,7 @@ sint32 Sub_screen_item(SUB_WORK *wp)
             {
                 if (wp->routine_1 == 6)
                 {
-                    Sce_flag_off(wp->flag_C);
+                    Sce_flag_off(wp->sce_flag_C);
                 }
                 Moji_flag &= ~0x4000;
                 wp->routine_1 = 2;
@@ -246,7 +246,7 @@ sint32 Sub_screen_key_item(SUB_SEL *wp)
             if (Moji_flag & 0x40000000)
             {
                 wp->routine_1++;
-                wp->index_4 = D_80098B2E;
+                wp->index_4 = Moji_cursor_2;
             }
             else
             {
@@ -295,7 +295,7 @@ sint32 Sub_screen_key_item(SUB_SEL *wp)
                 case 15:
                 case 16:
                 case 17:
-                    func_8005FFBC(wp);
+                    sub_screen_key_item_info3(wp);
                     break;
             }
             break;
@@ -303,7 +303,7 @@ sint32 Sub_screen_key_item(SUB_SEL *wp)
     return 0;
 }
 
-// Key item 0: asks, then refills life from the stored energy (Game_work value_7C, 16 life per
+// Key item 0: asks, then refills life from the stored energy (Game_work life_refill, 16 life per
 // unit); messages 0x40 (life full) and 0x41 (nothing stored).
 void sub_screen_key_item_refill(SUB_SEL *wp)
 {
@@ -318,7 +318,7 @@ void sub_screen_key_item_refill(SUB_SEL *wp)
                 wp->routine_2 += 2;
                 return;
             }
-            if (SUB_PLAYER_WORK->value_6E == SUB_PLAYER_WORK->value_B0)
+            if (SUB_PLAYER_WORK->life == SUB_PLAYER_WORK->life_max)
             {
                 Sound_call(0x82, 1, 0);
                 msg = 0x40;
@@ -326,7 +326,7 @@ void sub_screen_key_item_refill(SUB_SEL *wp)
                 wp->routine_2 += 2;
                 return;
             }
-            if (SUB_GAME_WORK->value_7C == 0)
+            if (SUB_GAME_WORK->life_refill == 0)
             {
                 Sound_call(0x82, 1, 0);
                 msg = 0x41;
@@ -342,20 +342,20 @@ void sub_screen_key_item_refill(SUB_SEL *wp)
             {
                 if (!(Moji_flag & 0xFF))
                 {
-                    if (SUB_GAME_WORK->value_7C <
-                        ((SUB_PLAYER_WORK->value_B0 - (SUB_PLAYER_WORK->value_6E & 0xF0)) >> 4))
+                    if (SUB_GAME_WORK->life_refill <
+                        ((SUB_PLAYER_WORK->life_max - (SUB_PLAYER_WORK->life & 0xF0)) >> 4))
                     {
                         MojiTaskExec(0, (uint8 *)0x801F2000, 0x44);
-                        SUB_PLAYER_WORK->value_6E =
-                            (SUB_PLAYER_WORK->value_6E & 0xF0) + SUB_GAME_WORK->value_7C * 0x10;
-                        SUB_GAME_WORK->value_7C = 0;
+                        SUB_PLAYER_WORK->life =
+                            (SUB_PLAYER_WORK->life & 0xF0) + SUB_GAME_WORK->life_refill * 0x10;
+                        SUB_GAME_WORK->life_refill = 0;
                     }
                     else
                     {
                         MojiTaskExec(0, (uint8 *)0x801F2000, 0x43);
-                        SUB_GAME_WORK->value_7C -=
-                            (SUB_PLAYER_WORK->value_B0 - (SUB_PLAYER_WORK->value_6E & 0xF0)) >> 4;
-                        SUB_PLAYER_WORK->value_6E = SUB_PLAYER_WORK->value_B0;
+                        SUB_GAME_WORK->life_refill -=
+                            (SUB_PLAYER_WORK->life_max - (SUB_PLAYER_WORK->life & 0xF0)) >> 4;
+                        SUB_PLAYER_WORK->life = SUB_PLAYER_WORK->life_max;
                     }
                 }
                 wp->routine_2++;
@@ -371,19 +371,19 @@ void sub_screen_key_item_refill(SUB_SEL *wp)
     }
 }
 
-// Key items 1-4: asks, then equips or removes the item (Player_work value_16A, flags_16b bits
-// 1 and 0, value_16C).
+// Key items 1-4: asks, then equips or removes the item (Player_work helmet, foot_flags bits 1
+// and 0, armor).
 void sub_screen_key_item_equip(SUB_SEL *wp)
 {
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(D_8008DAF4[wp->index_4] + 0x520) != 0)
+            if (Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x520) != 0)
             {
                 switch (wp->index_4)
                 {
                     case 1:
-                        if (Player_work.value_16A != 0)
+                        if (Player_work.helmet != 0)
                         {
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x33);
                         }
@@ -393,7 +393,7 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                         }
                         break;
                     case 2:
-                        if ((Player_work.flags_16b & 2))
+                        if ((Player_work.foot_flags & 2))
                         {
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x39);
                         }
@@ -403,7 +403,7 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                         }
                         break;
                     case 3:
-                        if ((Player_work.flags_16b & 1))
+                        if ((Player_work.foot_flags & 1))
                         {
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x35);
                         }
@@ -413,7 +413,7 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                         }
                         break;
                     case 4:
-                        if (Player_work.value_16C != 0)
+                        if (Player_work.armor != 0)
                         {
                             MojiTaskExec(0, (uint8 *)0x801F2000, 0x49);
                         }
@@ -437,7 +437,7 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                     switch (wp->index_4)
                     {
                         case 1:
-                            if (Player_work.value_16A != 0)
+                            if (Player_work.helmet != 0)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x3D);
                             }
@@ -445,10 +445,10 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x3C);
                             }
-                            Player_work.value_16A ^= 1;
+                            Player_work.helmet ^= 1;
                             break;
                         case 2:
-                            if ((Player_work.flags_16b & 2))
+                            if ((Player_work.foot_flags & 2))
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x3F);
                             }
@@ -456,10 +456,10 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x3E);
                             }
-                            Player_work.flags_16b ^= 2;
+                            Player_work.foot_flags ^= 2;
                             break;
                         case 3:
-                            if ((Player_work.flags_16b & 1))
+                            if ((Player_work.foot_flags & 1))
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x37);
                             }
@@ -467,19 +467,19 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x36);
                             }
-                            Player_work.flags_16b ^= 1;
+                            Player_work.foot_flags ^= 1;
                             break;
                         case 4:
-                            if (Player_work.value_16C != 0)
+                            if (Player_work.armor != 0)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x4B);
-                                Player_work.value_16C = 0;
+                                Player_work.armor = 0;
                             }
                             else
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x4A);
-                                Player_work.value_16C = Sce_flag_test(0x53A) +
-                                                        Sce_flag_test(0x53B) + Sce_flag_test(0x53C);
+                                Player_work.armor = Sce_flag_test(0x53A) +
+                                                    Sce_flag_test(0x53B) + Sce_flag_test(0x53C);
                             }
                             break;
                     }
@@ -497,14 +497,14 @@ void sub_screen_key_item_equip(SUB_SEL *wp)
     }
 }
 
-void func_8005F9E8(SUB_SEL *wp)
+void sub_screen_key_item2_toggle(SUB_SEL *wp)
 {
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(D_8008DAF4[wp->index_4] + 0x520))
+            if (Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x520))
             {
-                if (Player_work.flags_16b & 2)
+                if (Player_work.foot_flags & 2)
                 {
                     MojiTaskExec(0, (uint8 *)0x801F2000, 0x3F);
                 }
@@ -512,7 +512,7 @@ void func_8005F9E8(SUB_SEL *wp)
                 {
                     MojiTaskExec(0, (uint8 *)0x801F2000, 0x3E);
                 }
-                Player_work.flags_16b ^= 2;
+                Player_work.foot_flags ^= 2;
             }
             else
             {
@@ -536,7 +536,7 @@ void sub_screen_key_item_info(SUB_SEL *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(D_8008DAF4[wp->index_4] + 0x520))
+            if (Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x520))
             {
                 Sound_call(0x82, 1, 0);
                 MojiTaskExec(0, (uint8 *)0x801F2000, wp->arg_5);
@@ -558,7 +558,7 @@ void sub_screen_key_item_info(SUB_SEL *wp)
 }
 
 // Key item 12: if sub_screen_warp_check allows it, fades out and reloads the stage and room
-// it picked (value_79/value_7A).
+// it picked (warp_stage_no/warp_area_no).
 void sub_screen_key_item_warp(SUB_SEL *wp)
 {
     SUB_GAME *gw;
@@ -567,7 +567,7 @@ void sub_screen_key_item_warp(SUB_SEL *wp)
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(D_8008DAF4[wp->index_4] + 0x520) != 0)
+            if (Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x520) != 0)
             {
                 Sound_call(0x82, 1, 0);
                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x4C);
@@ -608,8 +608,8 @@ void sub_screen_key_item_warp(SUB_SEL *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 Map_obj_state_save();
-                gw->value_50 = gw->value_79;
-                gw->value_51 = gw->value_7A;
+                gw->stage_no = gw->warp_stage_no;
+                gw->area_no  = gw->warp_area_no;
                 Fade_start(0x17);
                 Sound_fade_start(0x10);
                 wp->routine_2++;
@@ -629,106 +629,106 @@ void sub_screen_key_item_warp(SUB_SEL *wp)
     }
 }
 
-// Sets the warp target for the current stage (value_50) once its flag is set: 0 = ok,
+// Sets the warp target for the current stage (stage_no) once its flag is set: 0 = ok,
 // 1 = no target in this stage, 2 = not allowed.
 sint32 sub_screen_warp_check(SUB_GAME *gw)
 {
-    if (gw->value_78 == 0)
+    if (gw->warp_flag == 0)
     {
     fail:
         return 2;
     }
-    switch (gw->value_50)
+    switch (gw->stage_no)
     {
         case 3:
         case 27:
-            if (Sce_flag_test(0x318) == 0 || gw->value_51 >= 3)
+            if (Sce_flag_test(0x318) == 0 || gw->area_no >= 3)
             {
                 goto fail;
             }
             if (Sce_flag_test(0x55) != 0)
             {
-                gw->value_79 = 0x1B;
+                gw->warp_stage_no = 0x1B;
             }
             else
             {
-                gw->value_79 = 3;
+                gw->warp_stage_no = 3;
             }
-            gw->value_7A = 1;
+            gw->warp_area_no = 1;
             return 0;
         case 5:
             if (Sce_flag_test(0x319) == 0)
             {
                 goto fail;
             }
-            gw->value_79 = 5;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 5;
+            gw->warp_area_no  = 0;
             return 0;
         case 6:
             if (Sce_flag_test(0x31A) == 0)
             {
                 goto fail;
             }
-            gw->value_79 = 6;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 6;
+            gw->warp_area_no  = 0;
             return 0;
         case 8:
             if (Sce_flag_test(0x31B) == 0)
             {
                 goto fail;
             }
-            if (gw->value_51 >= 3 && gw->value_51 != 5)
+            if (gw->area_no >= 3 && gw->area_no != 5)
             {
                 goto fail;
             }
-            gw->value_79 = 8;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 8;
+            gw->warp_area_no  = 0;
             return 0;
         case 12:
-            if (Sce_flag_test(0x31C) == 0 || gw->value_51 != 0)
+            if (Sce_flag_test(0x31C) == 0 || gw->area_no != 0)
             {
                 goto fail;
             }
-            gw->value_79 = 0xC;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 0xC;
+            gw->warp_area_no  = 0;
             return 0;
         case 15:
             if (Sce_flag_test(0x31A) == 0)
             {
                 goto fail;
             }
-            gw->value_79 = 6;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 6;
+            gw->warp_area_no  = 0;
             return 0;
         case 18:
             if (Sce_flag_test(0x31F) == 0)
             {
                 goto fail;
             }
-            gw->value_79 = 0x12;
-            gw->value_7A = 0;
+            gw->warp_stage_no = 0x12;
+            gw->warp_area_no  = 0;
             return 0;
         case 25:
-            if (Sce_flag_test(0x31D) == 0 || gw->value_51 < 2)
+            if (Sce_flag_test(0x31D) == 0 || gw->area_no < 2)
             {
                 goto fail;
             }
-            gw->value_79 = 0x19;
-            gw->value_7A = 3;
+            gw->warp_stage_no = 0x19;
+            gw->warp_area_no  = 3;
             return 0;
         default:
             return 1;
     }
 }
 
-void func_8005FFBC(SUB_SEL *wp)
+void sub_screen_key_item_info3(SUB_SEL *wp)
 {
     switch (wp->routine_2)
     {
         case 0:
-            if (Sce_flag_test(D_8008DAF4[wp->index_4] + 0x520) ||
-                Sce_flag_test(D_8008DAF4[wp->index_4] + 0x521) ||
-                Sce_flag_test(D_8008DAF4[wp->index_4] + 0x522))
+            if (Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x520) ||
+                Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x521) ||
+                Sce_flag_test(Sub_screen_item_flag_tbl[wp->index_4] + 0x522))
             {
                 Sound_call(0x82, 1, 0);
                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x47);
@@ -828,40 +828,50 @@ void sub_screen_gauge_update(SUB_WORK *wp, sint32 arg)
     step = wp->mode_6;
     if (step != 0)
     {
-        wp->entry[0].src_2 = wp->entry[0].val_1 -
-                             (((wp->entry[0].val_1 - wp->entry[0].dst_0) * (sint8)wp->mode_6) >> 2);
-        wp->entry[0].src_5 = wp->entry[0].val_4 -
-                             (((wp->entry[0].val_4 - wp->entry[0].dst_3) * (sint8)wp->mode_6) >> 2);
-        wp->entry[1].src_2 = wp->entry[1].val_1 -
-                             (((wp->entry[1].val_1 - wp->entry[1].dst_0) * (sint8)wp->mode_6) >> 2);
-        wp->entry[1].src_5 = wp->entry[1].val_4 -
-                             (((wp->entry[1].val_4 - wp->entry[1].dst_3) * (sint8)wp->mode_6) >> 2);
-        wp->entry[2].src_2 = wp->entry[2].val_1 -
-                             (((wp->entry[2].val_1 - wp->entry[2].dst_0) * (sint8)wp->mode_6) >> 2);
-        wp->entry[2].src_5 = wp->entry[2].val_4 -
-                             (((wp->entry[2].val_4 - wp->entry[2].dst_3) * (sint8)wp->mode_6) >> 2);
-        wp->entry[3].src_2 = wp->entry[3].val_1 -
-                             (((wp->entry[3].val_1 - wp->entry[3].dst_0) * (sint8)wp->mode_6) >> 2);
-        wp->entry[3].src_5 = wp->entry[3].val_4 -
-                             (((wp->entry[3].val_4 - wp->entry[3].dst_3) * (sint8)wp->mode_6) >> 2);
-        wp->entry[4].src_2 = wp->entry[4].val_1 -
-                             (((wp->entry[4].val_1 - wp->entry[4].dst_0) * (sint8)wp->mode_6) >> 2);
-        wp->entry[4].src_5 = wp->entry[4].val_4 -
-                             (((wp->entry[4].val_4 - wp->entry[4].dst_3) * (sint8)wp->mode_6) >> 2);
+        wp->entry[0].src_2 = wp->entry[0].goal_1 -
+                             (((wp->entry[0].goal_1 - wp->entry[0].dst_0) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[0].src_5 = wp->entry[0].goal_4 -
+                             (((wp->entry[0].goal_4 - wp->entry[0].dst_3) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[1].src_2 = wp->entry[1].goal_1 -
+                             (((wp->entry[1].goal_1 - wp->entry[1].dst_0) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[1].src_5 = wp->entry[1].goal_4 -
+                             (((wp->entry[1].goal_4 - wp->entry[1].dst_3) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[2].src_2 = wp->entry[2].goal_1 -
+                             (((wp->entry[2].goal_1 - wp->entry[2].dst_0) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[2].src_5 = wp->entry[2].goal_4 -
+                             (((wp->entry[2].goal_4 - wp->entry[2].dst_3) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[3].src_2 = wp->entry[3].goal_1 -
+                             (((wp->entry[3].goal_1 - wp->entry[3].dst_0) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[3].src_5 = wp->entry[3].goal_4 -
+                             (((wp->entry[3].goal_4 - wp->entry[3].dst_3) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[4].src_2 = wp->entry[4].goal_1 -
+                             (((wp->entry[4].goal_1 - wp->entry[4].dst_0) * (sint8)wp->mode_6) >>
+                              2);
+        wp->entry[4].src_5 = wp->entry[4].goal_4 -
+                             (((wp->entry[4].goal_4 - wp->entry[4].dst_3) * (sint8)wp->mode_6) >>
+                              2);
         wp->mode_6--;
     }
     else
     {
-        wp->entry[0].src_2 = wp->entry[0].val_1;
-        wp->entry[0].src_5 = wp->entry[0].val_4;
-        wp->entry[1].src_2 = wp->entry[1].val_1;
-        wp->entry[1].src_5 = wp->entry[1].val_4;
-        wp->entry[2].src_2 = wp->entry[2].val_1;
-        wp->entry[2].src_5 = wp->entry[2].val_4;
-        wp->entry[3].src_2 = wp->entry[3].val_1;
-        wp->entry[3].src_5 = wp->entry[3].val_4;
-        wp->entry[4].src_2 = wp->entry[4].val_1;
-        wp->entry[4].src_5 = wp->entry[4].val_4;
+        wp->entry[0].src_2 = wp->entry[0].goal_1;
+        wp->entry[0].src_5 = wp->entry[0].goal_4;
+        wp->entry[1].src_2 = wp->entry[1].goal_1;
+        wp->entry[1].src_5 = wp->entry[1].goal_4;
+        wp->entry[2].src_2 = wp->entry[2].goal_1;
+        wp->entry[2].src_5 = wp->entry[2].goal_4;
+        wp->entry[3].src_2 = wp->entry[3].goal_1;
+        wp->entry[3].src_5 = wp->entry[3].goal_4;
+        wp->entry[4].src_2 = wp->entry[4].goal_1;
+        wp->entry[4].src_5 = wp->entry[4].goal_4;
     }
     if (arg == 0)
     {
@@ -875,21 +885,21 @@ void sub_screen_gauge_update(SUB_WORK *wp, sint32 arg)
         Sub_screen_gauge_set(0xCB, 0x46, wp->entry[3].src_5, 1);
         return;
     }
-    Sub_screen_gauge_set2(0xA4, 0x9E, wp->entry[0].src_2, wp->entry[0].flag_6);
-    Sub_screen_gauge_set2(0xA4, 0xA8, wp->entry[1].src_2, wp->entry[1].flag_6);
-    Sub_screen_gauge_set2(0xA4, 0xB2, wp->entry[2].src_2, wp->entry[2].flag_6);
-    Sub_screen_gauge_set2(0xA4, 0xBC, wp->entry[3].src_2, wp->entry[3].flag_6);
-    Sub_screen_gauge_set2(0xA4, 0xC6, wp->entry[4].src_2, wp->entry[4].flag_6);
-    if (wp->reserved4[1] != 0)
+    Sub_screen_gauge_set2(0xA4, 0x9E, wp->entry[0].src_2, wp->entry[0].max_6);
+    Sub_screen_gauge_set2(0xA4, 0xA8, wp->entry[1].src_2, wp->entry[1].max_6);
+    Sub_screen_gauge_set2(0xA4, 0xB2, wp->entry[2].src_2, wp->entry[2].max_6);
+    Sub_screen_gauge_set2(0xA4, 0xBC, wp->entry[3].src_2, wp->entry[3].max_6);
+    Sub_screen_gauge_set2(0xA4, 0xC6, wp->entry[4].src_2, wp->entry[4].max_6);
+    if (wp->weapon_no_5 != 0)
     {
-        Sub_screen_status_param_set(wp->reserved4[1]);
+        Sub_screen_status_param_set(wp->weapon_no_5);
     }
 }
 
 void sub_screen_rb_parts_draw(void)
 {
-    Sub_screen_rb_parts_calc(&D_800A38F0);
-    sub_screen_gauge_update(&D_800A38F0, 0);
+    Sub_screen_rb_parts_calc(&Sub_screen_work);
+    sub_screen_gauge_update(&Sub_screen_work, 0);
 }
 
 // Case 2's menu switch sits one loop level deeper in retail (do { } while (0), likely a
@@ -909,7 +919,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
             MojiTaskKill();
             Game_logo_kill(-1);
             Cd_read_comb(0xCD);
-            wp->reserved4[1] = 0;
+            wp->weapon_no_5 = 0;
             wp->routine_1++;
             break;
         case 1:
@@ -918,7 +928,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
                 break;
             }
             Cd_seek_file(0x16);
-            if (pl->value_170 != 0)
+            if (pl->weapon_right_no != 0)
             {
                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x5C);
             }
@@ -929,7 +939,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
             if (!(Moji_flag & 0x04000000))
             {
                 MojiTaskExec(1, (uint8 *)0x801F2000, 0x2F);
-                if (pl->value_172 == 0)
+                if (pl->part_index == 0)
                 {
                     Game_logo_set(0, 0x2001C);
                 }
@@ -953,26 +963,26 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
                             wp->routine_1++;
                             break;
                         case 1:
-                            if (pl->value_172 == 0)
+                            if (pl->part_index == 0)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x61);
                             }
-                            else if (pl->value_44E <= 0)
+                            else if (pl->weapon_mode <= 0)
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x60);
                             }
-                            else if (pl->value_44F == 0)
+                            else if (pl->weapon_right_on == 0)
                             {
-                                Moji_item_set(pl->value_172 + 0x80);
+                                Moji_item_set(pl->part_index + 0x80);
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x5E);
-                                pl->value_44F = 1;
-                                pl->value_170 = pl->value_172;
+                                pl->weapon_right_on = 1;
+                                pl->weapon_right_no = pl->part_index;
                             }
                             else
                             {
                                 MojiTaskExec(0, (uint8 *)0x801F2000, 0x5F);
-                                pl->value_44F = 0;
-                                pl->value_170 = 0;
+                                pl->weapon_right_on = 0;
+                                pl->weapon_right_no = 0;
                             }
                             wp->routine_1 += 3;
                             break;
@@ -993,17 +1003,17 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
             sub_screen_gauge_update(wp, 1);
             break;
         case 3:
-            n                = D_80098B2D;
-            wp->reserved4[0] = n;
-            if ((wp->reserved4[1] = n) != 0)
+            n            = Moji_cursor_1;
+            wp->choice_4 = n;
+            if ((wp->weapon_no_5 = n) != 0)
             {
-                wp->reserved4[1] = n + 1;
+                wp->weapon_no_5 = n + 1;
             }
-            slot = wp->reserved4[1];
-            if (wp->reserved4[0] < 0xD && Sce_flag_test(slot + 0x4C0) != 0)
+            slot = wp->weapon_no_5;
+            if (wp->choice_4 < 0xD && Sce_flag_test(slot + 0x4C0) != 0)
             {
-                Game_logo_set(1, (wp->reserved4[0] + 9) | 0x20000);
-                if (pl->value_172 == slot)
+                Game_logo_set(1, (wp->choice_4 + 9) | 0x20000);
+                if (pl->part_index == slot)
                 {
                     Game_logo_set(0, 0x2001C);
                 }
@@ -1015,7 +1025,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
             }
             else
             {
-                wp->reserved4[1] = 0;
+                wp->weapon_no_5 = 0;
                 Game_logo_set(1, 0x20016);
                 Game_logo_kill(0);
                 Sub_screen_status_calc(wp, -1);
@@ -1026,7 +1036,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
             }
             if (Moji_flag & 0x40000000)
             {
-                if (wp->reserved4[0] == 0xD)
+                if (wp->choice_4 == 0xD)
                 {
                     Sound_call(0x82, 1, 0);
                     wp->routine_1 += 2;
@@ -1034,7 +1044,7 @@ sint32 Sub_screen_weapon(SUB_WORK *wp)
                 else if (Sce_flag_test(slot + 0x4C0) != 0)
                 {
                     Sound_call(0x82, 1, 0);
-                    MojiTaskExec(0, (uint8 *)0x801F2000, wp->reserved4[0] + 0xE4);
+                    MojiTaskExec(0, (uint8 *)0x801F2000, wp->choice_4 + 0xE4);
                     wp->routine_1++;
                 }
                 else
@@ -1095,7 +1105,7 @@ sint32 Sub_screen_option(SUB_WORK *wp)
                 return 0;
             }
             Cd_seek_file(0x16);
-            MojiTaskExec(0, D_8008CB64, -1);
+            MojiTaskExec(0, Moji_mes_options, -1);
             wp->routine_1++;
             break;
         case 2:
@@ -1106,7 +1116,7 @@ sint32 Sub_screen_option(SUB_WORK *wp)
                     Sound_call(0x83, 1, 0);
                 }
                 MojiTaskKill();
-                Pl_key_type_set(&Player_work, Game_work.value_54);
+                Pl_key_type_set(&Player_work, Game_work.key_type);
                 Cd_read_comb(0x16);
                 wp->routine_1++;
             }
@@ -1181,12 +1191,12 @@ sint32 Sub_screen_exit(SUB_PARTS *wp)
     SUB_PLAYER *pl;
 
     pl = &Player_work;
-    if (wp->slot_b != Player_work.value_170 || wp->slot_8 != Player_work.slot.v.half_0 ||
+    if (wp->slot_b != Player_work.weapon_right_no || wp->slot_8 != Player_work.slot.v.half_0 ||
         wp->slot_a != Player_work.slot.v.byte_2)
     {
         Pl00_shot_enable_off(pl);
         Pl00_shot_enable_on(pl);
-        if (wp->slot_b != pl->value_170)
+        if (wp->slot_b != pl->weapon_right_no)
         {
             Obj_work_flag_change(8, 0x80);
         }
@@ -1277,7 +1287,8 @@ void Sub_screen_sort_energy(void)
             if (wp->order[j + 1] != 0)
             {
                 if (wp->order[j] == 0 ||
-                    D_8008FE65[wp->order[j] - 1][0].s < D_8008FE65[wp->order[j + 1] - 1][0].s)
+                    Rock_buster_parts_energy[wp->order[j] - 1][0].s <
+                        Rock_buster_parts_energy[wp->order[j + 1] - 1][0].s)
                 {
                     Sub_screen_sort_sub(wp, j, j + 1);
                 }
@@ -1300,7 +1311,8 @@ void Sub_screen_sort_range(void)
             if (wp->order[j + 1] != 0)
             {
                 if (wp->order[j] == 0 ||
-                    D_8008FE66[wp->order[j] - 1][0].s < D_8008FE66[wp->order[j + 1] - 1][0].s)
+                    Rock_buster_parts_range[wp->order[j] - 1][0].s <
+                        Rock_buster_parts_range[wp->order[j + 1] - 1][0].s)
                 {
                     Sub_screen_sort_sub(wp, j, j + 1);
                 }
@@ -1323,7 +1335,8 @@ void Sub_screen_sort_rapid(void)
             if (wp->order[j + 1] != 0)
             {
                 if (wp->order[j] == 0 ||
-                    D_8008FE67[wp->order[j] - 1][0].s < D_8008FE67[wp->order[j + 1] - 1][0].s)
+                    Rock_buster_parts_rapid[wp->order[j] - 1][0].s <
+                        Rock_buster_parts_rapid[wp->order[j + 1] - 1][0].s)
                 {
                     Sub_screen_sort_sub(wp, j, j + 1);
                 }
@@ -1361,9 +1374,9 @@ void Sub_screen_rb_parts_set(void)
         {
             slot--;
             pl->sum[0].u += Rock_buster_parts_tbl[slot][0].u;
-            pl->sum[1].u += D_8008FE65[slot][0].u;
-            pl->sum[2].u += D_8008FE66[slot][0].u;
-            pl->sum[3].u += D_8008FE67[slot][0].u;
+            pl->sum[1].u += Rock_buster_parts_energy[slot][0].u;
+            pl->sum[2].u += Rock_buster_parts_range[slot][0].u;
+            pl->sum[3].u += Rock_buster_parts_rapid[slot][0].u;
         }
     }
     if (pl->sum[0].s > 7)
@@ -1391,16 +1404,16 @@ void Sub_screen_rb_parts_calc(SUB_WORK *wp)
     sint32 n;
     sint32 slot;
 
-    pl                 = &Player_work;
-    n                  = Sce_flag_test(0x526) ? 3 : 2;
-    wp->entry[0].val_4 = 0;
-    wp->entry[0].val_1 = 0;
-    wp->entry[1].val_4 = 0;
-    wp->entry[1].val_1 = 0;
-    wp->entry[2].val_4 = 0;
-    wp->entry[2].val_1 = 0;
-    wp->entry[3].val_4 = 0;
-    wp->entry[3].val_1 = 0;
+    pl                  = &Player_work;
+    n                   = Sce_flag_test(0x526) ? 3 : 2;
+    wp->entry[0].goal_4 = 0;
+    wp->entry[0].goal_1 = 0;
+    wp->entry[1].goal_4 = 0;
+    wp->entry[1].goal_1 = 0;
+    wp->entry[2].goal_4 = 0;
+    wp->entry[2].goal_1 = 0;
+    wp->entry[3].goal_4 = 0;
+    wp->entry[3].goal_1 = 0;
     if (Moji_flag & 0x8000000)
     {
         for (i = 0; i < n; i++)
@@ -1423,7 +1436,7 @@ void Sub_screen_rb_parts_calc(SUB_WORK *wp)
             {
                 Sub_screen_rb_parts_calc_sub00(wp, slot - 1);
             }
-            if (i != D_80098B2D && slot != 0)
+            if (i != Moji_cursor_1 && slot != 0)
             {
                 Sub_screen_rb_parts_calc_sub01(wp, slot - 1);
             }
@@ -1438,9 +1451,9 @@ void Sub_screen_rb_parts_calc(SUB_WORK *wp)
             {
                 Sub_screen_rb_parts_calc_sub00(wp, slot - 1);
             }
-            if (i == D_80098B2D)
+            if (i == Moji_cursor_1)
             {
-                slot = D_80098B31;
+                slot = Moji_parts_preview;
             }
             if (slot != 0)
             {
@@ -1452,49 +1465,49 @@ void Sub_screen_rb_parts_calc(SUB_WORK *wp)
 
 void Sub_screen_rb_parts_calc_sub00(SUB_WORK *wp, sint32 idx)
 {
-    wp->entry[0].val_1 += Rock_buster_parts_tbl[idx][0].s * 10;
-    wp->entry[1].val_1 += D_8008FE65[idx][0].s * 10;
-    wp->entry[2].val_1 += D_8008FE66[idx][0].s * 10;
-    wp->entry[3].val_1 += D_8008FE67[idx][0].s * 10;
-    if (wp->entry[0].val_1 > 0x46)
+    wp->entry[0].goal_1 += Rock_buster_parts_tbl[idx][0].s * 10;
+    wp->entry[1].goal_1 += Rock_buster_parts_energy[idx][0].s * 10;
+    wp->entry[2].goal_1 += Rock_buster_parts_range[idx][0].s * 10;
+    wp->entry[3].goal_1 += Rock_buster_parts_rapid[idx][0].s * 10;
+    if (wp->entry[0].goal_1 > 0x46)
     {
-        wp->entry[0].val_1 = 0x46;
+        wp->entry[0].goal_1 = 0x46;
     }
-    if (wp->entry[1].val_1 > 0x46)
+    if (wp->entry[1].goal_1 > 0x46)
     {
-        wp->entry[1].val_1 = 0x46;
+        wp->entry[1].goal_1 = 0x46;
     }
-    if (wp->entry[2].val_1 > 0x46)
+    if (wp->entry[2].goal_1 > 0x46)
     {
-        wp->entry[2].val_1 = 0x46;
+        wp->entry[2].goal_1 = 0x46;
     }
-    if (wp->entry[3].val_1 > 0x28)
+    if (wp->entry[3].goal_1 > 0x28)
     {
-        wp->entry[3].val_1 = 0x28;
+        wp->entry[3].goal_1 = 0x28;
     }
 }
 
 void Sub_screen_rb_parts_calc_sub01(SUB_WORK *wp, sint32 idx)
 {
-    wp->entry[0].val_4 += Rock_buster_parts_tbl[idx][0].s * 10;
-    wp->entry[1].val_4 += D_8008FE65[idx][0].s * 10;
-    wp->entry[2].val_4 += D_8008FE66[idx][0].s * 10;
-    wp->entry[3].val_4 += D_8008FE67[idx][0].s * 10;
-    if (wp->entry[0].val_4 > 0x46)
+    wp->entry[0].goal_4 += Rock_buster_parts_tbl[idx][0].s * 10;
+    wp->entry[1].goal_4 += Rock_buster_parts_energy[idx][0].s * 10;
+    wp->entry[2].goal_4 += Rock_buster_parts_range[idx][0].s * 10;
+    wp->entry[3].goal_4 += Rock_buster_parts_rapid[idx][0].s * 10;
+    if (wp->entry[0].goal_4 > 0x46)
     {
-        wp->entry[0].val_4 = 0x46;
+        wp->entry[0].goal_4 = 0x46;
     }
-    if (wp->entry[1].val_4 > 0x46)
+    if (wp->entry[1].goal_4 > 0x46)
     {
-        wp->entry[1].val_4 = 0x46;
+        wp->entry[1].goal_4 = 0x46;
     }
-    if (wp->entry[2].val_4 > 0x46)
+    if (wp->entry[2].goal_4 > 0x46)
     {
-        wp->entry[2].val_4 = 0x46;
+        wp->entry[2].goal_4 = 0x46;
     }
-    if (wp->entry[3].val_4 > 0x28)
+    if (wp->entry[3].goal_4 > 0x28)
     {
-        wp->entry[3].val_4 = 0x28;
+        wp->entry[3].goal_4 = 0x28;
     }
 }
 
@@ -1507,67 +1520,72 @@ void Sub_screen_status_calc(SUB_WORK *arg, sint32 slot)
     pl = &Player_work;
     if (slot < 0)
     {
-        wp->entry[0].flag_6 = 0;
-        wp->entry[0].val_1  = 0;
-        wp->entry[1].flag_6 = 0;
-        wp->entry[1].val_1  = 0;
-        wp->entry[2].flag_6 = 0;
-        wp->entry[2].val_1  = 0;
-        wp->entry[3].flag_6 = 0;
-        wp->entry[3].val_1  = 0;
-        wp->entry[4].flag_6 = 0;
-        wp->entry[4].val_1  = 0;
+        wp->entry[0].max_6  = 0;
+        wp->entry[0].goal_1 = 0;
+        wp->entry[1].max_6  = 0;
+        wp->entry[1].goal_1 = 0;
+        wp->entry[2].max_6  = 0;
+        wp->entry[2].goal_1 = 0;
+        wp->entry[3].max_6  = 0;
+        wp->entry[3].goal_1 = 0;
+        wp->entry[4].max_6  = 0;
+        wp->entry[4].goal_1 = 0;
         return;
     }
-    wp->entry[0].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][0][((sint8 *)pl)[slot * 8 + 0x4F4 + 0]];
-    wp->entry[1].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][1][((sint8 *)pl)[slot * 8 + 0x4F4 + 1]];
-    wp->entry[2].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][2][((sint8 *)pl)[slot * 8 + 0x4F4 + 2]];
-    wp->entry[3].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][3][((sint8 *)pl)[slot * 8 + 0x4F4 + 3]];
-    wp->entry[4].val_1 = Weapon_bar_tbl[D_8008DB08[slot]][4][((sint8 *)pl)[slot * 8 + 0x4F4 + 4]];
-    if (wp->entry[0].val_1 == 0xFF)
+    wp->entry[0].goal_1 =
+        Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][0][((sint8 *)pl)[slot * 8 + 0x4F4 + 0]];
+    wp->entry[1].goal_1 =
+        Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][1][((sint8 *)pl)[slot * 8 + 0x4F4 + 1]];
+    wp->entry[2].goal_1 =
+        Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][2][((sint8 *)pl)[slot * 8 + 0x4F4 + 2]];
+    wp->entry[3].goal_1 =
+        Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][3][((sint8 *)pl)[slot * 8 + 0x4F4 + 3]];
+    wp->entry[4].goal_1 =
+        Weapon_bar_tbl[Weapon_bar_index_tbl[slot]][4][((sint8 *)pl)[slot * 8 + 0x4F4 + 4]];
+    if (wp->entry[0].goal_1 == 0xFF)
     {
-        wp->entry[0].val_1  = 0x58;
-        wp->entry[0].flag_6 = 1;
+        wp->entry[0].goal_1 = 0x58;
+        wp->entry[0].max_6  = 1;
     }
     else
     {
-        wp->entry[0].flag_6 = 0;
+        wp->entry[0].max_6 = 0;
     }
-    if (wp->entry[1].val_1 == 0xFF)
+    if (wp->entry[1].goal_1 == 0xFF)
     {
-        wp->entry[1].val_1  = 0x58;
-        wp->entry[1].flag_6 = 1;
-    }
-    else
-    {
-        wp->entry[1].flag_6 = 0;
-    }
-    if (wp->entry[2].val_1 == 0xFF)
-    {
-        wp->entry[2].val_1  = 0x58;
-        wp->entry[2].flag_6 = 1;
+        wp->entry[1].goal_1 = 0x58;
+        wp->entry[1].max_6  = 1;
     }
     else
     {
-        wp->entry[2].flag_6 = 0;
+        wp->entry[1].max_6 = 0;
     }
-    if (wp->entry[3].val_1 == 0xFF)
+    if (wp->entry[2].goal_1 == 0xFF)
     {
-        wp->entry[3].val_1  = 0x58;
-        wp->entry[3].flag_6 = 1;
-    }
-    else
-    {
-        wp->entry[3].flag_6 = 0;
-    }
-    if (wp->entry[4].val_1 == 0xFF)
-    {
-        wp->entry[4].val_1  = 0x58;
-        wp->entry[4].flag_6 = 1;
+        wp->entry[2].goal_1 = 0x58;
+        wp->entry[2].max_6  = 1;
     }
     else
     {
-        wp->entry[4].flag_6 = 0;
+        wp->entry[2].max_6 = 0;
+    }
+    if (wp->entry[3].goal_1 == 0xFF)
+    {
+        wp->entry[3].goal_1 = 0x58;
+        wp->entry[3].max_6  = 1;
+    }
+    else
+    {
+        wp->entry[3].max_6 = 0;
+    }
+    if (wp->entry[4].goal_1 == 0xFF)
+    {
+        wp->entry[4].goal_1 = 0x58;
+        wp->entry[4].max_6  = 1;
+    }
+    else
+    {
+        wp->entry[4].max_6 = 0;
     }
 }
 
@@ -1691,8 +1709,8 @@ void Sub_screen_basic_param_set(void)
     uint32 uv;
 
     p       = *(SUB_PRIM **)0x1F800070;
-    n       = (Player_work.value_B0 - 1) >> 4;
-    cur     = Player_work.value_6E;
+    n       = (Player_work.life_max - 1) >> 4;
+    cur     = Player_work.life;
     p->tag  = 0x02000000;
     p->rgbc = 0xE100000D;
     p->xy   = 0;
@@ -1723,7 +1741,7 @@ void Sub_screen_basic_param_set(void)
         p->uv_clut = uv;
         p++;
     }
-    p = Sub_screen_basic_param_set_sub(p, 0x2400A4, Game_work.value_1C, 0x306);
+    p = Sub_screen_basic_param_set_sub(p, 0x2400A4, Game_work.money, 0x306);
     p = Sub_screen_basic_param_set_sub(p, 0x240106, Game_work.play_time / 108000, 2);
     p = Sub_screen_basic_param_set_sub(p, 0x24011A, (Game_work.play_time / 1800) % 60, 2);
     *(SUB_PRIM **)0x1F800070 = p;
@@ -1852,32 +1870,32 @@ void Sub_screen_sound_reinit(SUB_SND *wp)
     {
         Sound_call(0x8C, 0, 0);
     }
-    if (wp->value_174 & 0xC0)
+    if (wp->shot_status_flag & 0xC0)
     {
-        if ((wp->value_174 & 0xC0) == 0x40)
+        if ((wp->shot_status_flag & 0xC0) == 0x40)
         {
-            if (wp->value_170 == 4)
+            if (wp->weapon_right_no == 4)
             {
                 if (wp->value_178 == 2)
                 {
                     Sound_call2(0x123, wp->args_3c8);
                 }
             }
-            if (wp->value_170 == 7)
+            if (wp->weapon_right_no == 7)
             {
                 if (wp->value_178 == 2)
                 {
                     Sound_call2(0x12B, wp->args_3c8);
                 }
             }
-            if (wp->value_170 == 0xC)
+            if (wp->weapon_right_no == 0xC)
             {
                 if (wp->value_178 == 2)
                 {
                     Sound_call2(0x134, wp->args_3c8);
                 }
             }
-            if (wp->value_170 == 0xD)
+            if (wp->weapon_right_no == 0xD)
             {
                 if (wp->value_178 == 2)
                 {

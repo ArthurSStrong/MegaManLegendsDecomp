@@ -36,7 +36,7 @@ void stcom22_lift_init(STCOM22_WORK *wp)
     RotMatrixYXZ(&wp->matrix.f.ctl.rot, &wp->matrix.m);
     pl  = STCOM22_PL;
     ctl = &wp->matrix.f.ctl;
-    if (Game_work.value_50 == 0xE)
+    if (Game_work.stage_no == 0xE)
     {
         Model_work_init(wp, NULL);
     }
@@ -45,26 +45,26 @@ void stcom22_lift_init(STCOM22_WORK *wp)
         Model_work_init(wp, (uint8 *)&wp->value_C);
     }
     wp->value_B = wp->value_D;
-    if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
+    if (Game_work.stage_no == 0xE || Game_work.stage_no == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
         wp->model_10 = stcom22_D_000C;
-        if ((wp->value_5 & 0xF) != 0 || *(count = &STCOM22_GAME->value_194) != 0)
+        if ((wp->value_5 & 0xF) != 0 || *(count = &STCOM22_GAME->lift_used) != 0)
         {
             wp->routine_1 = 0;
             wp->routine_2 = 0;
-            if (Game_work.value_50 == 0xE)
+            if (Game_work.stage_no == 0xE)
             {
                 wp->pos_38.y = -0x181;
             }
-            else if (Game_work.value_50 == 0x14)
+            else if (Game_work.stage_no == 0x14)
             {
                 wp->pos_38.y = -1;
             }
-            else if (Game_work.value_50 == 0x13)
+            else if (Game_work.stage_no == 0x13)
             {
                 wp->pos_38.y = -1;
             }
-            wp->value_E = 8;
+            wp->spd_y_E = 8;
         }
         else
         {
@@ -87,15 +87,15 @@ void stcom22_lift_init(STCOM22_WORK *wp)
                 pl->pos_438.x = pl->position.x = wp->pos_38.x;
                 pl->pos_438.y = pl->position.y = wp->pos_38.y;
                 pl->pos_438.z = pl->position.z = wp->pos_38.z;
-                pl->fixed_428.x                = pl->pos_438.x << 16;
-                pl->fixed_428.y                = pl->pos_438.y << 16;
-                pl->fixed_428.z                = pl->pos_438.z << 16;
-                pl->rot_440.x                  = 0;
-                pl->rot_440.z                  = 0;
-                pl->value_448                  = 0;
+                pl->fixed_428.x = pl->pos_438.x << 16;
+                pl->fixed_428.y = pl->pos_438.y << 16;
+                pl->fixed_428.z = pl->pos_438.z << 16;
+                pl->rot_440.x   = 0;
+                pl->rot_440.z   = 0;
+                pl->demo_seq_no = 0;
                 pl->rot_440.y = pl->rotation.y = (ctl->rot.y + 0x800) & 0xFFF;
-                wp->value_E                    = 8;
-                wp->routine_1                  = 2;
+                wp->spd_y_E   = 8;
+                wp->routine_1 = 2;
                 ctl->value = Scr_height_calc(&wp->pos_38, stcom22_D_0000, 0, 0xFFFF);
                 Sound_call2(0x176, &wp->pos_38);
                 *count = 1;
@@ -104,20 +104,20 @@ void stcom22_lift_init(STCOM22_WORK *wp)
             {
                 wp->routine_1 = 0;
                 wp->routine_2 = 0;
-                if (Game_work.value_50 == 0xE)
+                if (Game_work.stage_no == 0xE)
                 {
                     wp->pos_38.y = -0x181;
                 }
-                else if (Game_work.value_50 == 0x14)
+                else if (Game_work.stage_no == 0x14)
                 {
                     wp->pos_38.y = -1;
                 }
-                else if (Game_work.value_50 == 0x13)
+                else if (Game_work.stage_no == 0x13)
                 {
                     wp->pos_38.y = -1;
                 }
-                wp->value_E             = 8;
-                STCOM22_GAME->value_194 = 1;
+                wp->spd_y_E             = 8;
+                STCOM22_GAME->lift_used = 1;
             }
         }
     }
@@ -153,11 +153,11 @@ void stcom22_lift_init(STCOM22_WORK *wp)
             ctl->value = wp->pos_38.y;
             if (wp->value_B == 0)
             {
-                height = STCOM22_GAME->value_196;
+                height = STCOM22_GAME->lift_0_height;
             }
             else
             {
-                height = STCOM22_GAME->value_198;
+                height = STCOM22_GAME->lift_1_height;
             }
             y = height;
             if (y != 0)
@@ -192,7 +192,7 @@ void stcom22_lift_wait(STCOM22_WORK *wp)
 
     pl  = STCOM22_PL;
     ctl = &wp->matrix.f.ctl;
-    if (Game_work.value_50 == 0x13 && Sce_flag_test(0x64B))
+    if (Game_work.stage_no == 0x13 && Sce_flag_test(0x64B))
     {
         return;
     }
@@ -212,7 +212,7 @@ void stcom22_lift_wait(STCOM22_WORK *wp)
             wp->routine_2  = 1;
             pl->target_184 = NULL;
             pl->flags_bd |= 0x40;
-            if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14)
+            if (Game_work.stage_no == 0xE || Game_work.stage_no == 0x14)
             {
                 MojiTaskExec2(0, 0x13);
             }
@@ -237,11 +237,11 @@ void stcom22_lift_wait(STCOM22_WORK *wp)
         {
             return;
         }
-        if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
+        if (Game_work.stage_no == 0xE || Game_work.stage_no == 0x14 || STCOM_STAGE_ROOM == 0x13)
         {
             wp->routine_1 = 1;
             wp->value_D   = -0x61;
-            wp->value_E *= -1;
+            wp->spd_y_E *= -1;
             Sound_call2(0x178, &wp->pos_38);
             return;
         }
@@ -262,19 +262,19 @@ void stcom22_lift_wait(STCOM22_WORK *wp)
                 pl->rot_440.x   = 0;
                 pl->rot_440.y   = pl->rotation.y;
                 pl->rot_440.z   = 0;
-                pl->value_448   = 0;
+                pl->demo_seq_no = 0;
                 if (wp->value_5 & 0xF0)
                 {
                     if (Sce_flag_test(0x6B))
                     {
-                        wp->value_E   = 4;
+                        wp->spd_y_E   = 4;
                         wp->routine_1 = 2;
                         pl->rot_440.y = 0x7FF;
                         Sound_call2(0x176, &wp->pos_38);
                     }
                     else
                     {
-                        wp->value_E = 0xC;
+                        wp->spd_y_E = 0xC;
                         Sce_flag_on(0x6B);
                         MojiTaskExec2(0, 0x13);
                         wp->routine_1 = 5;
@@ -283,14 +283,14 @@ void stcom22_lift_wait(STCOM22_WORK *wp)
                 }
                 else
                 {
-                    wp->value_E   = 0xC;
+                    wp->spd_y_E   = 0xC;
                     wp->routine_1 = 2;
                     Sound_call2(0x176, &wp->pos_38);
                 }
             }
             else
             {
-                wp->value_E   = -0xC;
+                wp->spd_y_E   = -0xC;
                 wp->routine_1 = 1;
                 Sound_call2(0x178, &wp->pos_38);
             }
@@ -308,11 +308,11 @@ void stcom22_lift_move(STCOM22_WORK *wp)
 
     pl = &Player_work;
 
-    if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
+    if (Game_work.stage_no == 0xE || Game_work.stage_no == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
         if (wp->value_D != 0x30)
         {
-            wp->pos_38.y += wp->value_E;
+            wp->pos_38.y += wp->spd_y_E;
             wp->value_D--;
         }
         else
@@ -322,7 +322,7 @@ void stcom22_lift_move(STCOM22_WORK *wp)
         }
         return;
     }
-    wp->pos_38.y += wp->value_E;
+    wp->pos_38.y += wp->spd_y_E;
     if ((wp->value_5 & 0xF0) == 0)
     {
         diff = wp->pos_38.y - wp->matrix.f.ctl.value;
@@ -336,11 +336,11 @@ void stcom22_lift_move(STCOM22_WORK *wp)
             wp->value_5 = (wp->value_5 & 0xF0) | 2;
             if (wp->value_B == 0)
             {
-                STCOM22_GAME->value_196 = wp->pos_38.y;
+                STCOM22_GAME->lift_0_height = wp->pos_38.y;
             }
             else
             {
-                STCOM22_GAME->value_198 = wp->pos_38.y;
+                STCOM22_GAME->lift_1_height = wp->pos_38.y;
             }
         }
     }
@@ -364,10 +364,10 @@ void stcom22_lift_carry(STCOM22_WORK *wp)
 
     pl  = STCOM22_PL;
     ctl = &wp->matrix.f.ctl;
-    if (Game_work.value_50 == 0xE || Game_work.value_50 == 0x14 || STCOM_STAGE_ROOM == 0x13)
+    if (Game_work.stage_no == 0xE || Game_work.stage_no == 0x14 || STCOM_STAGE_ROOM == 0x13)
     {
-        wp->pos_38.y += wp->value_E;
-        pl->pos_438.y += wp->value_E;
+        wp->pos_38.y += wp->spd_y_E;
+        pl->pos_438.y += wp->spd_y_E;
         pl->fixed_428.y = pl->pos_438.y << 16;
         if (wp->pos_38.y >= ctl->value)
         {
@@ -381,8 +381,8 @@ void stcom22_lift_carry(STCOM22_WORK *wp)
     }
     else if ((wp->value_5 & 0xF0) == 0)
     {
-        wp->pos_38.y += wp->value_E;
-        STCOM22_PL->pos_438.y += wp->value_E;
+        wp->pos_38.y += wp->spd_y_E;
+        STCOM22_PL->pos_438.y += wp->spd_y_E;
         STCOM22_PL->fixed_428.y = STCOM22_PL->pos_438.y << 16;
         if (wp->pos_38.y >= wp->matrix.f.ctl.value)
         {
@@ -394,11 +394,11 @@ void stcom22_lift_carry(STCOM22_WORK *wp)
             Sound_call2(0x177, &wp->pos_38);
             if (wp->value_B == 0)
             {
-                STCOM22_GAME->value_196 = 0;
+                STCOM22_GAME->lift_0_height = 0;
             }
             else
             {
-                STCOM22_GAME->value_198 = 0;
+                STCOM22_GAME->lift_1_height = 0;
             }
         }
     }
@@ -406,8 +406,8 @@ void stcom22_lift_carry(STCOM22_WORK *wp)
     {
         if (STCOM22_PL->rotation.y == 0x7FF)
         {
-            wp->pos_38.y += wp->value_E;
-            STCOM22_PL->pos_438.y += wp->value_E;
+            wp->pos_38.y += wp->spd_y_E;
+            STCOM22_PL->pos_438.y += wp->spd_y_E;
             STCOM22_PL->fixed_428.y = STCOM22_PL->pos_438.y << 16;
         }
         diff = wp->pos_38.y - wp->matrix.f.ctl.value;
@@ -431,7 +431,7 @@ void stcom22_lift_exit(STCOM22_WORK *wp)
     entry           = &Room_entry;
     Room_entry_mode = 1;
     Sound_call2(0x179, &wp->pos_38);
-    if (Game_work.value_50 == 0xE)
+    if (Game_work.stage_no == 0xE)
     {
         Room_entry_stage  = 0xC;
         Room_entry_dest_x = 0xBEC;
@@ -440,7 +440,7 @@ void stcom22_lift_exit(STCOM22_WORK *wp)
         Room_entry_dest_z = 0x13FD;
         Room_entry_rot    = 0;
     }
-    else if (Game_work.value_50 == 0x14)
+    else if (Game_work.stage_no == 0x14)
     {
         Room_entry_stage  = 0xB;
         Room_entry_room   = 2;
@@ -489,7 +489,7 @@ void stcom22_lift_carry_start(STCOM22_WORK *wp)
 {
     if (!(Moji_flag & 0x8000000))
     {
-        wp->value_E   = 4;
+        wp->spd_y_E   = 4;
         wp->routine_1 = 2;
         Sound_call2(0x176, &wp->pos_38);
         MojiTaskExec2(0, 0x1B);
@@ -529,7 +529,7 @@ void stcom22_crate_erase(STCOM22_WORK *wp)
 
 void stcom22_crate_wait(STCOM22_WORK *wp)
 {
-    if (Player_work.value_76 != 0 && Player_work.value_C0 == wp)
+    if (Player_work.ride_flag != 0 && Player_work.ride_obj == wp)
     {
         wp->routine_1 = 1;
         wp->variant_3 = 2;
@@ -613,7 +613,7 @@ void stcom22_crate2(STCOM22_WORK *wp)
     stcom22_crate_tbl[wp->routine_0](wp);
 }
 
-void stcom22_func_142C(void)
+void stcom22_move_nop_3(void)
 {
 }
 
@@ -643,7 +643,7 @@ void stcom22_lever_init(STCOM22_WORK *wp)
     wp->color_40  = 0x2C808080;
     wp->value_D   = 0x28;
     wp->routine_1 = 0;
-    wp->value_E   = 0x78;
+    wp->spd_y_E   = 0x78;
     if (wp->value_C == 0)
     {
         pos.x = -0x900;
@@ -710,7 +710,7 @@ void stcom22_lever_pull(STCOM22_WORK *wp)
     }
 }
 
-void stcom22_func_1728(void)
+void stcom22_lever_state_nop_2(void)
 {
 }
 
@@ -719,7 +719,7 @@ void stcom22_lever_erase(STCOM22_WORK *wp)
     Close_WORK_50(wp);
 }
 
-void stcom22_func_1750(void)
+void stcom22_move_nop_5(void)
 {
 }
 
@@ -775,7 +775,7 @@ void stcom22_button_erase(STCOM22_WORK *wp)
     Close_WORK_50(wp);
 }
 
-void stcom22_func_1954(void)
+void stcom22_button_state_nop_0(void)
 {
 }
 
@@ -863,7 +863,7 @@ void stcom22_barrier_init(STCOM22_WORK *wp)
     wp->flags_0 |= 6;
     STCOM22_IDENTITY(&wp->matrix);
     ctl = &wp->matrix.f.ctl;
-    if (Game_work.value_50 == 0xE)
+    if (Game_work.stage_no == 0xE)
     {
         Model_work_init(wp, &wp->variant_3);
     }
@@ -884,12 +884,12 @@ void stcom22_barrier_init(STCOM22_WORK *wp)
         gate->variant_3 = 0;
         gate->value_C   = 0;
         gate->value_D   = 0;
-        gate->value_E   = 0;
+        gate->spd_y_E   = 0;
         gate->value_F   = 0;
         gate->routine_0 = 0;
         gate->routine_1 = 0;
         gate->routine_2 = 0;
-        if (Game_work.value_50 == 0xE)
+        if (Game_work.stage_no == 0xE)
         {
             gate->pos_38.x = 0x4FE;
             gate->pos_38.y = -0x256;
@@ -918,14 +918,14 @@ void stcom22_barrier_main(STCOM22_WORK *wp)
     Set_Atari(&pos, 0x96, 0, 0x8000, wp->index_1, &wp->matrix.f.ctl.rot, 0x4000001, 0, 0x80);
     pl  = &Player_work;
     ctl = &wp->matrix.f.ctl;
-    if (wp->routine_2 == 0 && Sce_flag_test(Game_work.value_50 == 0xE ? 0x608 : 0x605))
+    if (wp->routine_2 == 0 && Sce_flag_test(Game_work.stage_no == 0xE ? 0x608 : 0x605))
     {
         MojiTaskKill();
         MojiTaskExec2(0, 9);
         wp->routine_2 = 1;
         Player_work.flags_bd |= 0x40;
     }
-    flag = Game_work.value_50 == 0xE ? 0x60B : 0x608;
+    flag = Game_work.stage_no == 0xE ? 0x60B : 0x608;
     if (wp->routine_2 == 1 && (sint32)Moji_flag >= 0)
     {
         if (Sce_flag_test(flag))
@@ -945,7 +945,7 @@ void stcom22_barrier_main(STCOM22_WORK *wp)
                 {
                     wp->routine_0 = 2;
                     pl->flags_bd &= ~0x40;
-                    if (Game_work.value_50 == 0xE)
+                    if (Game_work.stage_no == 0xE)
                     {
                         Sce_flag_on(0x1E);
                     }
@@ -961,11 +961,11 @@ void stcom22_barrier_main(STCOM22_WORK *wp)
             {
                 pl->flags_bd &= ~0x40;
                 wp->routine_2 = 0;
-                if (Game_work.value_50 == 0xE)
+                if (Game_work.stage_no == 0xE)
                 {
                     Sce_flag_off(0x608);
                 }
-                else if (Game_work.value_50 == 0x14)
+                else if (Game_work.stage_no == 0x14)
                 {
                     Sce_flag_off(0x605);
                 }
@@ -975,11 +975,11 @@ void stcom22_barrier_main(STCOM22_WORK *wp)
         {
             pl->flags_bd &= ~0x40;
             wp->routine_2 = 0;
-            if (Game_work.value_50 == 0xE)
+            if (Game_work.stage_no == 0xE)
             {
                 Sce_flag_off(0x608);
             }
-            else if (Game_work.value_50 == 0x14)
+            else if (Game_work.stage_no == 0x14)
             {
                 Sce_flag_off(0x605);
             }

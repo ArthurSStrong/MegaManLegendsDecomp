@@ -15,7 +15,7 @@ void st19_twin_gun_move(ST19_OBJ *wp)
     wp->position_fixed_prev = wp->position_fixed.v;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0;
-    wp->value_346           = rand();
+    wp->random_346          = rand();
     if (wp->u_E.b.byte_E == 0)
     {
         for (i = 0; i < 5; i++)
@@ -47,15 +47,15 @@ void st19_twin_gun_init(ST19_OBJ *wp)
     wp->scale.words[1] = 0x200;
     wp->u_64.w[0]      = 0;
     wp->u_70.w[0]      = 0;
-    wp->value_74       = 0;
+    wp->air_word_74    = 0;
     Search_Player_Init(wp->track_300, 0, -0x60);
-    wp->value_330   = 0;
-    wp->value_332   = 0;
-    wp->data_78     = st19_twin_gun_box;
-    wp->u_70.b[3]   = Em_param_tbl[0x41]->value_A;
+    wp->gun_rot_330 = 0;
+    wp->gun_rot_332 = 0;
+    wp->box_78      = st19_twin_gun_box;
+    wp->u_70.b[3]   = Em_param_tbl[0x41]->power_A;
     wp->u_32C.h[0]  = Em_param_tbl[0x41]->life_C * 16;
     wp->u_32C.h[1]  = Em_param_tbl[0x41]->life_C * 16;
-    wp->value_34B   = 0;
+    wp->spray_34B   = 0;
     wp->value_34C   = 0;
     wp->value_2C8   = 0;
     wp->value_2CC   = 0;
@@ -69,13 +69,13 @@ void st19_twin_gun_init(ST19_OBJ *wp)
     wp->anim_AC = 0;
     EM_Char_Set(wp, 0, 0);
     spin->timer_6C = 0x960;
-    spin->value_7C = 0xB4;
+    spin->timer_7C = 0xB4;
     spin->state_81 = 0;
     spin->flags_82 = 0;
     spin->value_6E = 0;
     spin->value_70 = 0;
     spin->value_72 = 0;
-    spin->value_85 = 0;
+    spin->flags_85 = 0;
     for (i = 0; i < 3; i++)
     {
         spin->hit_20[i][0] = 0;
@@ -93,15 +93,15 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     spin = (ST19_SPIN *)&wp->value_2C8;
     if (wp->variant_3 == 0)
     {
-        st19_twin_gun_aim_tbl[wp->value_349](wp);
+        st19_twin_gun_aim_tbl[wp->aim_349](wp);
     }
-    if (!(wp->value_34D & 8))
+    if (!(wp->flags_34D & 8))
     {
         st19_twin_gun_turn_tbl[wp->routine_1](wp);
     }
     if (wp->variant_3 == 0)
     {
-        st19_twin_gun_spray_tbl[wp->value_34B](wp);
+        st19_twin_gun_spray_tbl[wp->spray_34B](wp);
     }
     owner                  = (ST19_OBJ *)Obj_id_work(wp->u_C.b.byte_C);
     wp->position           = ST19_OBJ_JOINT(owner)[0];
@@ -109,26 +109,26 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
     EM_Char_Move2(wp);
-    ST19_SP_ROT[1].x = wp->value_330;
-    ST19_SP_ROT[3].x = wp->value_332;
+    ST19_SP_ROT[1].x = wp->gun_rot_330;
+    ST19_SP_ROT[3].x = wp->gun_rot_332;
     EM_World_Pos_Calc(wp);
     spin->pos_8 = ST19_OBJ_JOINT(wp)[0];
     spin->pos_8.y -= 0xB8;
-    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->value_1, spin->hit_20[0],
+    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->work_id_1, spin->hit_20[0],
                   wp->u_70.b[3] | 0x5080000, 0, 0x80);
     spin->pos_8     = ST19_OBJ_JOINT(wp)[1];
     spin->step_4C.x = spin->pos_8.x << 16;
     spin->step_4C.y = spin->pos_8.y << 16;
     spin->step_4C.z = spin->pos_8.z << 16;
     Obj_pos_move(&spin->pos_8, &spin->step_4C, wp->rotation.y & 0xFFF, 0, 0x3C0, 0x3C0);
-    Set_Atari(&spin->pos_8, 0xB4, 0, 0x8000, wp->value_1, spin->hit_20[0],
+    Set_Atari(&spin->pos_8, 0xB4, 0, 0x8000, wp->work_id_1, spin->hit_20[0],
                   wp->u_70.b[3] | 0x5080000, 0, 0x80);
     spin->pos_8     = ST19_OBJ_JOINT(wp)[3];
     spin->step_4C.x = spin->pos_8.x << 16;
     spin->step_4C.y = spin->pos_8.y << 16;
     spin->step_4C.z = spin->pos_8.z << 16;
     Obj_pos_move(&spin->pos_8, &spin->step_4C, wp->rotation.y & 0xFFF, 0, 0x3C0, -0x3C0);
-    Set_Atari(&spin->pos_8, 0xB4, 0, 0x8000, wp->value_1, spin->hit_20[0],
+    Set_Atari(&spin->pos_8, 0xB4, 0, 0x8000, wp->work_id_1, spin->hit_20[0],
                   wp->u_70.b[3] | 0x5080000, 0, 0x80);
     spin->step_5C.x = 0;
     spin->step_5C.y = 0xC59;
@@ -137,7 +137,7 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     spin->pos_8.x = ST19_OBJ_JOINT(wp)[2].x + spin->step_4C.x;
     spin->pos_8.y = ST19_OBJ_JOINT(wp)[2].y + spin->step_4C.y;
     spin->pos_8.z = ST19_OBJ_JOINT(wp)[2].z + spin->step_4C.z;
-    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->value_1, spin->hit_20[0],
+    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->work_id_1, spin->hit_20[0],
                   wp->u_70.b[3] | 0x5080000, 0, 0x80);
     spin->step_5C.x = 0;
     spin->step_5C.y = 0xC59;
@@ -146,7 +146,7 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     spin->pos_8.x = ST19_OBJ_JOINT(wp)[4].x + spin->step_4C.x;
     spin->pos_8.y = ST19_OBJ_JOINT(wp)[4].y + spin->step_4C.y;
     spin->pos_8.z = ST19_OBJ_JOINT(wp)[4].z + spin->step_4C.z;
-    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->value_1, spin->hit_20[0],
+    Set_Atari(&spin->pos_8, 0x118, 0, 0x8000, wp->work_id_1, spin->hit_20[0],
                   wp->u_70.b[3] | 0x5080000, 0, 0x80);
     spin->wheel_10[0] = ST19_OBJ_JOINT(wp)[1];
     spin->step_4C.x   = spin->wheel_10[0].x << 16;
@@ -155,7 +155,7 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     Obj_pos_move(&spin->wheel_10[0], &spin->step_4C, wp->rotation.y & 0xFFF, 0, -0xD40, -0x698);
     if (spin->life_64[0] >= 0)
     {
-        Set_Atari(&spin->wheel_10[0], 0x8C, 0, 0x8000, wp->value_1, spin->hit_20[1],
+        Set_Atari(&spin->wheel_10[0], 0x8C, 0, 0x8000, wp->work_id_1, spin->hit_20[1],
                       wp->u_70.b[3] | 0x5080000, 0, 0);
     }
     spin->wheel_10[1] = ST19_OBJ_JOINT(wp)[3];
@@ -165,7 +165,7 @@ void st19_twin_gun_main(ST19_OBJ *wp)
     Obj_pos_move(&spin->wheel_10[1], &spin->step_4C, wp->rotation.y & 0xFFF, 0, -0xD40, 0x698);
     if (spin->life_64[1] >= 0)
     {
-        Set_Atari(&spin->wheel_10[1], 0x8C, 0, 0x8000, wp->value_1, spin->hit_20[2],
+        Set_Atari(&spin->wheel_10[1], 0x8C, 0, 0x8000, wp->work_id_1, spin->hit_20[2],
                       wp->u_70.b[3] | 0x5080000, 0, 0);
     }
     for (i = 0; i < 3; i++)
@@ -198,7 +198,7 @@ void st19_twin_gun_fire_homing(ST19_OBJ *wp)
     if (spin->timer_6C == 0)
     {
         idx = 4;
-        spin->value_85 |= 8;
+        spin->flags_85 |= 8;
         if (wp->routine_3 == 0)
         {
             idx = 2;
@@ -222,17 +222,17 @@ void st19_twin_gun_fire_homing(ST19_OBJ *wp)
                     held->handler_4 = 0;
                     held->variant_3 = 0;
                     held->value_D   = 2;
-                    flags           = spin->value_85;
+                    flags           = spin->flags_85;
                     spin->timer_86  = 10;
                     do
                     {
-                        spin->value_85 = flags | 1;
+                        spin->flags_85 = flags | 1;
                     } while (0);
                 }
             }
         } while (0);
 
-        if (spin->value_85 & 1)
+        if (spin->flags_85 & 1)
         {
             if (idx == 2)
             {
@@ -284,13 +284,13 @@ void st19_twin_gun_fire_homing(ST19_OBJ *wp)
                             spin->state_81 = 1;
                             spin->flags_82 = 0;
                             wp->routine_3  = 0;
-                            spin->value_85 &= ~1;
+                            spin->flags_85 &= ~1;
                         }
                         else
                         {
                             wp->routine_3  = 1;
                             spin->timer_86 = 10;
-                            spin->value_85 &= ~1;
+                            spin->flags_85 &= ~1;
                         }
                     }
                     else
@@ -368,17 +368,17 @@ void st19_twin_gun_realign(ST19_FOLLOWER *wp)
 
 void st19_twin_gun_spray_wait(ST19_OBJ *wp)
 {
-    if (wp->value_344 != 0)
+    if (wp->timer_344 != 0)
     {
-        wp->value_344--;
+        wp->timer_344--;
         return;
     }
     if (Player_work.position.y <= wp->position.y)
     {
-        wp->value_344 = 0;
-        wp->value_34B = 1;
-        wp->value_34F = 0;
-        wp->value_34D |= 2;
+        wp->timer_344    = 0;
+        wp->spray_34B    = 1;
+        wp->shell_no_34F = 0;
+        wp->flags_34D |= 2;
     }
 }
 
@@ -394,15 +394,15 @@ void st19_twin_gun_spray(ST19_OBJ *wp)
     uint16 turn;
 
     spin = (ST19_SPIN *)&wp->value_2C8;
-    if (wp->value_34F >= 6)
+    if (wp->shell_no_34F >= 6)
     {
-        idx = wp->value_34F - 6;
+        idx = wp->shell_no_34F - 6;
     }
     else
     {
-        idx = wp->value_34F;
+        idx = wp->shell_no_34F;
     }
-    if (spin->value_7C == 0)
+    if (spin->timer_7C == 0)
     {
         i = 1;
         Sound_call2(0x1B3, &wp->position);
@@ -462,13 +462,13 @@ void st19_twin_gun_spray(ST19_OBJ *wp)
             }
             i--;
         }
-        spin->value_7C = 6;
+        spin->timer_7C = 6;
         spin->count_87++;
     }
-    spin->value_7C--;
+    spin->timer_7C--;
     if (spin->count_87 == 0xC)
     {
-        spin->value_7C = 0xB4;
+        spin->timer_7C = 0xB4;
         spin->value_83 = 0;
     }
 }
@@ -603,7 +603,7 @@ void st19_twin_gun_wreck_start(ST19_OBJ *wp)
     EM_Char_Set(wp, 1, 0);
     wp->routine_1++;
     Sound_call2(0x1B4, &wp->position);
-    if (wp->value_34D & 1)
+    if (wp->flags_34D & 1)
     {
         Close_SHL_WORK((void *)wp->value_310);
     }
@@ -611,10 +611,10 @@ void st19_twin_gun_wreck_start(ST19_OBJ *wp)
 
 void st19_twin_gun_wreck_wait(ST19_OBJ *wp)
 {
-    if (wp->value_A6 & 1)
+    if (wp->step_flag_A6 & 1)
     {
-        wp->value_44.words.integer = 0;
-        wp->value_4C.words.integer = 0x40;
+        wp->vel_xy_44.words.integer = 0;
+        wp->acc_xy_4C.words.integer = 0x40;
         wp->routine_1++;
     }
 }
@@ -623,9 +623,9 @@ void st19_twin_gun_wreck_fall(ST19_OBJ *wp)
 {
     STCOM_SVECTOR *temp_s0;
 
-    Obj_pos_set(wp, 0, wp->value_44.words.integer, 0);
-    wp->value_44.words.integer =
-        (uint16)wp->value_44.words.integer + (uint16)wp->value_4C.words.integer;
+    Obj_pos_set(wp, 0, wp->vel_xy_44.words.integer, 0);
+    wp->vel_xy_44.words.integer =
+        (uint16)wp->vel_xy_44.words.integer + (uint16)wp->acc_xy_4C.words.integer;
     if (Scr_collision_check(wp) & 0x3000)
     {
         temp_s0 = &wp->position;
@@ -645,7 +645,7 @@ void st19_twin_gun_wreck_spark(ST19_SPARKER *wp)
     uint8 joint;
     uint8 idx;
 
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         if (wp->timer_334 == 0)
         {
@@ -819,17 +819,17 @@ void st19_boss_init(ST19_OBJ *wp)
     wp->scale.words[1] = 0x200;
     wp->u_64.w[0]      = 0;
     wp->u_70.w[0]      = 0;
-    wp->value_74       = 0;
-    wp->data_78        = st19_boss_box;
+    wp->air_word_74    = 0;
+    wp->box_78         = st19_boss_box;
     Search_Player_Init(ST19_OBJ_CTL(wp)->track_4C, 0, -0x60);
     ctl           = ST19_OBJ_CTL(wp);
-    wp->u_70.b[3] = Em_param_tbl[wp->kind_2]->value_A;
-    wp->value_B2 = wp->value_B0 = wp->value_6E = Em_param_tbl[wp->kind_2]->value_8 << 6;
-    ctl->life_70[0]                            = Em_param_tbl[wp->kind_2]->value_B << 4;
-    ctl->life_70[1]                            = Em_param_tbl[wp->kind_2]->value_B << 4;
-    wp->routine_0                              = 1;
-    wp->routine_1                              = 0;
-    wp->scale.v.pad                            = 0;
+    wp->u_70.b[3] = Em_param_tbl[wp->kind_2]->power_A;
+    wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = Em_param_tbl[wp->kind_2]->life_8 << 6;
+    ctl->life_70[0] = Em_param_tbl[wp->kind_2]->life_B << 4;
+    ctl->life_70[1] = Em_param_tbl[wp->kind_2]->life_B << 4;
+    wp->routine_0   = 1;
+    wp->routine_1   = 0;
+    wp->scale.v.pad = 0;
     for (i = 0; i < 8; i++)
     {
         wp->pal[i].color = 0x4210;
@@ -848,7 +848,7 @@ void st19_boss_init(ST19_OBJ *wp)
         child->value_4            = 0;
         child->reserved05         = 0;
         child->rotation.y         = wp->rotation.y;
-        child->u_C.b.byte_C       = wp->value_1;
+        child->u_C.b.byte_C       = wp->work_id_1;
         child->u_C.b.byte_D       = 0;
         child->u_E.b.byte_E       = 0;
         child->u_E.b.byte_F       = 0;
@@ -859,17 +859,17 @@ void st19_boss_init(ST19_OBJ *wp)
         child->position_fixed.v.y = child->position.y << 16;
         child->position_fixed.v.z = child->position.z << 16;
     }
-    wp->u_C.b.byte_C   = child->value_1;
-    wp->data_78        = st19_boss_box;
+    wp->u_C.b.byte_C   = child->work_id_1;
+    wp->box_78         = st19_boss_box;
     ctl->timer_7C      = 0x14;
-    ctl->value_80      = 0xC;
-    ctl->value_81      = 8;
+    ctl->turn_80       = 0xC;
+    ctl->turn_frac_81  = 8;
     ctl->turn_68[2]    = 0;
     ctl->turn_68[0]    = 0;
     ctl->turn_68[2]    = 0xF0;
     ctl->turn_68[1]    = 0;
     ctl->gun_7E        = 0;
-    ctl->value_82      = 0;
+    ctl->sound_on_82   = 0;
     ctl->turn_68[3]    = 0;
     ctl->cell_7F       = 0;
     ctl->hit_2C.hit    = 0;
@@ -909,19 +909,19 @@ void st19_boss_main(ST19_TURRET *wp)
         EM_World_Pos_Calc(wp);
         ctl->pos_1C = wp->joint_180[0];
         ctl->pos_1C.y += 0x40;
-        Set_Atari(&ctl->pos_1C, 0xB4, 0, 0x8000, wp->value_1, &ctl->hit_2C,
+        Set_Atari(&ctl->pos_1C, 0xB4, 0, 0x8000, wp->work_id_1, &ctl->hit_2C,
                       wp->hit_kind_73 | 0x5080000, 0, 0);
         ctl->pos_1C = wp->joint_180[1];
         ctl->pos_1C.y += 0x14;
-        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_34[2],
+        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->work_id_1, &ctl->hit_34[2],
                       wp->hit_kind_73 | 0x5080000, 0, 0x80);
         ctl->pos_1C = wp->joint_180[2];
         ctl->pos_1C.y += 0x59;
-        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_34[2],
+        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->work_id_1, &ctl->hit_34[2],
                       wp->hit_kind_73 | 0x5080000, 0, 0x80);
         ctl->pos_1C = wp->joint_180[5];
         ctl->pos_1C.y += 0x59;
-        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->value_1, &ctl->hit_34[2],
+        Set_Atari(&ctl->pos_1C, 0xA0, 0, 0x8000, wp->work_id_1, &ctl->hit_34[2],
                       wp->hit_kind_73 | 0x5080000, 0, 0x80);
         ctl->pos_1C = wp->joint_180[3];
         ctl->pos_1C.y += 0xA0;
@@ -929,7 +929,7 @@ void st19_boss_main(ST19_TURRET *wp)
         ctl->fixed_C.y = ctl->pos_1C.y << 16;
         ctl->fixed_C.z = ctl->pos_1C.z << 16;
         Obj_pos_move(&ctl->pos_1C, &ctl->fixed_C, wp->rotation.y & 0xFFF, 0x2C0, 0, 0);
-        Set_Atari(&ctl->pos_1C, 0xA3, 0, 0x8000, wp->value_1, &ctl->hit_34[2],
+        Set_Atari(&ctl->pos_1C, 0xA3, 0, 0x8000, wp->work_id_1, &ctl->hit_34[2],
                       wp->hit_kind_73 | 0x5080000, 0, 0x80);
         ctl->pos_1C = wp->joint_180[6];
         ctl->pos_1C.y += 0xA0;
@@ -937,28 +937,28 @@ void st19_boss_main(ST19_TURRET *wp)
         ctl->fixed_C.y = ctl->pos_1C.y << 16;
         ctl->fixed_C.z = ctl->pos_1C.z << 16;
         Obj_pos_move(&ctl->pos_1C, &ctl->fixed_C, wp->rotation.y & 0xFFF, 0x2C0, 0, 0);
-        Set_Atari(&ctl->pos_1C, 0xA3, 0, 0x8000, wp->value_1, &ctl->hit_34[2],
+        Set_Atari(&ctl->pos_1C, 0xA3, 0, 0x8000, wp->work_id_1, &ctl->hit_34[2],
                       wp->hit_kind_73 | 0x5080000, 0, 0x80);
         if (ctl->life_70[0] > 0)
         {
             ctl->pos_1C = wp->joint_180[4];
             ctl->pos_1C.y -= 0x20;
-            Set_Atari(&ctl->pos_1C, 0x24, 0, 0x8000, wp->value_1, &ctl->hit_34[0],
+            Set_Atari(&ctl->pos_1C, 0x24, 0, 0x8000, wp->work_id_1, &ctl->hit_34[0],
                           wp->hit_kind_73 | 0x4080000, 0, 0);
         }
         if (ctl->life_70[1] > 0)
         {
             ctl->pos_1C = wp->joint_180[7];
             ctl->pos_1C.y -= 0x20;
-            Set_Atari(&ctl->pos_1C, 0x24, 0, 0x8000, wp->value_1, &ctl->hit_34[1],
+            Set_Atari(&ctl->pos_1C, 0x24, 0, 0x8000, wp->work_id_1, &ctl->hit_34[1],
                           wp->hit_kind_73 | 0x4080000, 0, 0);
         }
-        if ((wp->flags_A6 & 1) || (ctl->flags_7B & 1))
+        if ((wp->step_flag_A6 & 1) || (ctl->flags_7B & 1))
         {
             ctl->flags_7B &= ~2;
             if (ctl->flags_7B & 1)
             {
-                if (Camera_work.flag_7 == 0)
+                if (Camera_work.swing_7 == 0)
                 {
                     Swing_Camera2(0xF, 0x7D0, 0x1388, &wp->position);
                 }
@@ -970,7 +970,7 @@ void st19_boss_main(ST19_TURRET *wp)
             }
             ctl->flags_7B |= 1;
         }
-        if (wp->flags_A6 & 4)
+        if (wp->step_flag_A6 & 4)
         {
             ctl->flags_7B = (ctl->flags_7B & ~1) | 2;
         }
@@ -1106,10 +1106,10 @@ void st19_boss_gun_fire(ST19_TURRET *wp)
         do
         {
             Calc_distance(target, &wp->joint_180[joint]);
-            pl->value_C4.x = pl->position.x;
-            pl->value_C4.y = pl->position.y;
-            pl->value_C4.z = pl->position.z;
-            Obj_target_vel_set(shell, &pl->value_C4, 0x62);
+            pl->view_pos.x = pl->position.x;
+            pl->view_pos.y = pl->position.y;
+            pl->view_pos.z = pl->position.z;
+            Obj_target_vel_set(shell, &pl->view_pos, 0x62);
         } while (0);
     }
     fx = (STAGE_FX *)Open_EFFECT_WORK();
@@ -1174,12 +1174,12 @@ void st19_boss_choose_cell(ST19_TURRET *wp)
         cell = ((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + ((sint32)dir >> 16)];
         if (cell == 0xFF)
         {
-            ctl->rot_24.x = 2;
-            ctl->rot_24.y = 9;
-            ctl->rot_24.z = 2;
-            wp->value_C4  = wp->position;
-            pl->value_C4  = pl->position;
-            hit           = View_check_ang(wp, pl, &ctl->rot_24, &ctl->fixed_C, 0x800);
+            ctl->rot_24.x   = 2;
+            ctl->rot_24.y   = 9;
+            ctl->rot_24.z   = 2;
+            wp->view_pos_C4 = wp->position;
+            pl->view_pos    = pl->position;
+            hit             = View_check_ang(wp, pl, &ctl->rot_24, &ctl->fixed_C, 0x800);
             if (((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + (hit & 1)] == cell)
             {
                 next = ((uint8 *)st19_boss_cell_tbl)[ctl->cell_7F * 4 + 2 + ((hit & 0x10) >> 4)];
@@ -1193,9 +1193,9 @@ void st19_boss_choose_cell(ST19_TURRET *wp)
         {
             next = cell;
         }
-        wp->value_44.half[0] = 0x7C;
-        ctl->value_80        = 0xC;
-        ctl->value_81        = 8;
+        wp->vel_xy_44.half[0] = 0x7C;
+        ctl->turn_80          = 0xC;
+        ctl->turn_frac_81     = 8;
         if (next == 0xFF)
         {
             for (dir = 0; dir < 4;)
@@ -1222,7 +1222,7 @@ void st19_boss_missile(ST19_TURRET *wp)
     sint8 i;
 
     ctl = &wp->ctl;
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         wp->anim_prev_AD = 0xFF;
         wp->anim_AC      = 1;
@@ -1237,7 +1237,7 @@ void st19_boss_missile(ST19_TURRET *wp)
                 shell->variant_3          = 5;
                 shell->flags_0            = 1;
                 shell->kind_2             = 0;
-                shell->target_B8          = &STAGE_PL.value_3A8;
+                shell->target_B8          = &STAGE_PL.parts_posl_0_x;
                 shell->position.x         = wp->joint_180[i * 3 + 2].x;
                 shell->position.y         = wp->joint_180[i * 3 + 2].y - 0x50;
                 shell->position.z         = wp->joint_180[i * 3 + 2].z;
@@ -1282,7 +1282,7 @@ void st19_boss_walk(ST19_MOVER *wp)
 {
     if (wp->flags_363 & 2)
     {
-        Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
+        Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
         wp->target_30C.x = st19_boss_cell_pos_tbl[wp->point_367][0];
         wp->target_30C.z = st19_boss_cell_pos_tbl[wp->point_367][1];
         wp->target_30C.y = wp->position.y;
@@ -1304,13 +1304,13 @@ void st19_boss_walk(ST19_MOVER *wp)
 
 void st19_boss_walk_stop(ST19_OBJ *wp)
 {
-    if (wp->value_A6 & 0x10)
+    if (wp->step_flag_A6 & 0x10)
     {
         wp->anim_AC = 5;
         EM_Char_Set2(wp, 5, 0);
         wp->routine_1++;
     }
-    if (wp->value_A6 & 0x20)
+    if (wp->step_flag_A6 & 0x20)
     {
         wp->anim_AC = 4;
         EM_Char_Set2(wp, 4, 0);
@@ -1329,7 +1329,7 @@ void st19_boss_turn(ST19_MOVER *wp)
         wp->target_30C.x = st19_boss_cell_pos_tbl[ctl->cell_7F][0];
         wp->target_30C.z = st19_boss_cell_pos_tbl[ctl->cell_7F][1];
         wp->target_30C.y = wp->position.y;
-        turn = Muku(&wp->position, &wp->target_30C, wp->rotation.y, ctl->value_80);
+        turn = Muku(&wp->position, &wp->target_30C, wp->rotation.y, ctl->turn_80);
         if (!(ctl->flags_7B & 0x10))
         {
             wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
@@ -1348,32 +1348,32 @@ void st19_boss_turn(ST19_MOVER *wp)
             }
             EM_Char_Set2(wp, wp->anim_AC, 0);
         }
-        if (wp->flags_A6 & 8)
+        if (wp->step_flag_A6 & 8)
         {
             Obj_id_work(wp->u_C.b.byte_C)->u_C.b.byte_D = 4;
         }
-        ctl->value_81 += 8;
-        ctl->value_80 = ctl->value_81 / 10 + 0xC;
-        ctl->value_81 %= 10;
+        ctl->turn_frac_81 += 8;
+        ctl->turn_80 = ctl->turn_frac_81 / 10 + 0xC;
+        ctl->turn_frac_81 %= 10;
         if (turn == 0)
         {
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_1++;
                 ctl->flags_7B = (ctl->flags_7B | 8) & ~0x10;
             }
         }
-        else if (wp->value_A7 == -1)
+        else if (wp->step_ctl_A7 == -1)
         {
             ctl->flags_7B &= ~0x10;
             EM_Char_Set2(wp, wp->anim_AC, 0);
-            ctl->value_80 = 0xC;
-            ctl->value_81 = 8;
+            ctl->turn_80      = 0xC;
+            ctl->turn_frac_81 = 8;
         }
-        else if (wp->flags_A6 & 0x40)
+        else if (wp->step_flag_A6 & 0x40)
         {
-            ctl->value_80 = 0xC;
-            ctl->value_81 = 8;
+            ctl->turn_80      = 0xC;
+            ctl->turn_frac_81 = 8;
             ctl->flags_7B |= 0x10;
         }
     }
@@ -1381,7 +1381,7 @@ void st19_boss_turn(ST19_MOVER *wp)
 
 void st19_boss_turn_end(ST19_OBJ *wp)
 {
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         if (wp->routine_1 == 6)
         {
@@ -1396,7 +1396,7 @@ void st19_boss_turn_end(ST19_OBJ *wp)
 
 void st19_boss_walk_end(ST19_OBJ *wp)
 {
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         wp->routine_1 = 0;
     }
@@ -1410,7 +1410,7 @@ void st19_boss_shell_fire(ST19_TURRET *wp)
     sint8 i;
 
     ctl = &wp->ctl;
-    if (wp->value_A7 == -1)
+    if (wp->step_ctl_A7 == -1)
     {
         wp->routine_1 = 0;
         if (ctl->life_70[2] == 0) // here a timer: frames to the next pair of shells
@@ -1424,7 +1424,7 @@ void st19_boss_shell_fire(ST19_TURRET *wp)
                     shell->variant_3          = 5;
                     shell->flags_0            = 1;
                     shell->kind_2             = 0;
-                    shell->target_B8          = &STAGE_PL.value_3A8;
+                    shell->target_B8          = &STAGE_PL.parts_posl_0_x;
                     shell->position.x         = wp->joint_180[i * 3 + 2].x;
                     shell->position.y         = wp->joint_180[i * 3 + 2].y - 0x50;
                     shell->position.z         = wp->joint_180[i * 3 + 2].z;
@@ -1542,8 +1542,8 @@ void st19_boss_damage(ST19_TURRET *wp)
                     ST19_SPARK_NEW(&wp->joint_180[i * 3 + 4], st19_boss_spark_args.width,
                                    st19_boss_spark_args.type, st19_boss_spark_args.count,
                                    st19_boss_spark_args.rise);
-                wp->part_F8[i * 3 + 4].value_3 = -1;
-                fx                             = Open_EFFECT_WORK();
+                wp->part_F8[i * 3 + 4].hide_3 = -1;
+                fx                            = Open_EFFECT_WORK();
                 if (fx != NULL)
                 {
                     fx->flags_0           = 5;
@@ -1599,28 +1599,28 @@ void st19_boss_wreck_start(STAGE_OBJ *wp)
 
 void st19_boss_wreck_wait(ST19_OBJ *wp)
 {
-    if (wp->value_A6 & 1)
+    if (wp->step_flag_A6 & 1)
     {
-        wp->value_44.words.fraction = 0x4C;
+        wp->vel_xy_44.words.fraction = 0x4C;
         wp->routine_1++;
     }
 }
 
 void st19_boss_wreck_slide(ST19_OBJ *wp)
 {
-    if (wp->value_A7 != -1)
+    if (wp->step_ctl_A7 != -1)
     {
-        if (wp->value_A6 & 2)
+        if (wp->step_flag_A6 & 2)
         {
-            wp->value_44.words.fraction = 0x6C;
+            wp->vel_xy_44.words.fraction = 0x6C;
         }
         Obj_pos_move(&wp->position, &wp->position_fixed.v, (wp->rotation.y + 0x800) & 0xFFF,
-                     (sint32)(sint16)wp->value_44.words.fraction, 0, 0);
+                     (sint32)(sint16)wp->vel_xy_44.words.fraction, 0, 0);
         return;
     }
     wp->routine_1++;
     Gauge_close(wp);
-    wp->value_35E = 0x78;
+    wp->timer_35E = 0x78;
 }
 
 void st19_boss_wreck_spark(ST19_TURRET *wp)
@@ -1631,14 +1631,14 @@ void st19_boss_wreck_spark(ST19_TURRET *wp)
     uint16 idx;
 
     ctl = &wp->ctl;
-    if (wp->value_A7 != -1)
+    if (wp->step_ctl_A7 != -1)
     {
         return;
     }
-    if (ctl->value_82 == 0)
+    if (ctl->sound_on_82 == 0)
     {
         Sound_call2(0x1B5, &wp->position);
-        ctl->value_82 = 1;
+        ctl->sound_on_82 = 1;
     }
     if (ctl->life_70[3] != 0)
     {
@@ -1795,34 +1795,34 @@ void st19_em63_init(ST19_OBJ *wp)
     wp->scale.words[1] = 0x200;
     wp->scale.v.pad    = 0x4210;
     wp->value_35C      = 0;
-    wp->value_35E      = 0;
+    wp->timer_35E      = 0;
     wp->value_360      = 0;
-    wp->value_35D      = 1;
-    wp->value_388      = 0;
+    wp->timer_35D      = 1;
+    wp->hit_388        = 0;
     wp->value_38C      = 0;
     wp->value_37C      = 0x04800000;
-    wp->data_358       = D_80117BF6;
-    wp->data_354       = st19_em63_script_tbl[wp->variant_3];
-    g                  = (ST19_GAME_78 *)&STAGE_GAME.value_78;
+    wp->script_358     = st19_em63_start_script;
+    wp->script_354     = st19_em63_script_tbl[wp->variant_3];
+    g                  = (ST19_GAME_78 *)&STAGE_GAME.warp_flag;
     if (g->value_0 != 0 && g->value_1 == 0x19 && g->value_2 == 3)
     {
         st19_em63_block_check = 1;
     }
-    home->pos_0          = wp->position;
-    home->rot_8          = wp->rotation.y;
-    wp->rotation.x       = 0;
-    wp->rotation.z       = 0;
-    wp->value_44.half[0] = 0;
-    wp->value_48.half[0] = 0;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
-    wp->data_78          = st19_em63_box;
-    wp->value_10         = 0;
-    wp->routine_1        = 0;
-    wp->routine_2        = 0;
-    wp->routine_3        = 0;
-    wp->anim_AC          = 0;
+    home->pos_0           = wp->position;
+    home->rot_8           = wp->rotation.y;
+    wp->rotation.x        = 0;
+    wp->rotation.z        = 0;
+    wp->vel_xy_44.half[0] = 0;
+    wp->vel_z_48.half[0]  = 0;
+    wp->life_6E           = 0;
+    wp->life_max_B0       = 0;
+    wp->life_prev_B2      = 0;
+    wp->box_78            = st19_em63_box;
+    wp->value_10          = 0;
+    wp->routine_1         = 0;
+    wp->routine_2         = 0;
+    wp->routine_3         = 0;
+    wp->anim_AC           = 0;
     wp->routine_0++;
     EM_Char_Set(wp, 0, 0);
     st19_em63_main(wp);
@@ -1838,7 +1838,7 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
     pl   = &Player_work;
     do
     {
-        op = *home->data_10++;
+        op = *home->script_10++;
         if (!(op & 0x80))
         {
             wp->routine_1 = op;
@@ -1846,17 +1846,17 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
         switch (op)
         {
             case 1:
-                wp->anim_AC    = *home->data_10++;
-                home->timer_16 = *home->data_10++ << 4;
+                wp->anim_AC    = *home->script_10++;
+                home->timer_16 = *home->script_10++ << 4;
                 wp->routine_1  = 1;
                 break;
             case 2:
-                if (*home->data_10 != 3 || wp->anim_AC == 0)
+                if (*home->script_10 != 3 || wp->anim_AC == 0)
                 {
-                    wp->anim_AC = *home->data_10;
+                    wp->anim_AC = *home->script_10;
                 }
-                home->data_10 += 2;
-                home->sound_2C  = st19_em63_sound_tbl[home->data_10[-1]];
+                home->script_10 += 2;
+                home->sound_2C  = st19_em63_sound_tbl[home->script_10[-1]];
                 home->frames_30 = 1;
                 wp->routine_1   = 2;
                 home->timer_16  = 0;
@@ -1864,28 +1864,28 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
             case 3:
                 if (st19_em63_in_rect(pl->position, wp->position, 100, 100))
                 {
-                    home->data_10 += 5;
+                    home->script_10 += 5;
                     st19_em63_cmd_read(wp);
                     return;
                 }
-                wp->anim_AC          = *home->data_10++;
-                wp->value_44.half[0] = (sint8)*home->data_10++ << 4;
-                home->x_1C           = home->pos_0.x + ((sint8)*home->data_10++ << 4);
-                home->z_1E           = home->pos_0.z + ((sint8)*home->data_10++ << 4);
-                wp->routine_1        = 3;
+                wp->anim_AC           = *home->script_10++;
+                wp->vel_xy_44.half[0] = (sint8)*home->script_10++ << 4;
+                home->x_1C            = home->pos_0.x + ((sint8)*home->script_10++ << 4);
+                home->z_1E            = home->pos_0.z + ((sint8)*home->script_10++ << 4);
+                wp->routine_1         = 3;
                 break;
             case 9:
-                wp->anim_AC          = *home->data_10++;
-                wp->value_44.half[0] = (sint8)*home->data_10++ << 4;
-                home->x_1C           = pl->position.x + ((sint8)*home->data_10++ << 4);
-                home->z_1E           = pl->position.z + ((sint8)*home->data_10++ << 4);
-                wp->routine_1        = 3;
+                wp->anim_AC           = *home->script_10++;
+                wp->vel_xy_44.half[0] = (sint8)*home->script_10++ << 4;
+                home->x_1C            = pl->position.x + ((sint8)*home->script_10++ << 4);
+                home->z_1E            = pl->position.z + ((sint8)*home->script_10++ << 4);
+                wp->routine_1         = 3;
                 break;
             case 4:
-                wp->anim_AC          = *home->data_10++;
-                wp->value_44.half[0] = (sint8)*home->data_10++ << 4;
-                home->timer_16       = *home->data_10++ << 3;
-                wp->routine_1        = 4;
+                wp->anim_AC           = *home->script_10++;
+                wp->vel_xy_44.half[0] = (sint8)*home->script_10++ << 4;
+                home->timer_16        = *home->script_10++ << 3;
+                wp->routine_1         = 4;
                 break;
             case 5:
                 Sound_call2(0x1AD, &wp->position);
@@ -1898,23 +1898,23 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
                 wp->routine_2 = 0;
                 break;
             case 7:
-                wp->anim_AC   = *home->data_10++;
-                wp->u_64.h[0] = *home->data_10++;
+                wp->anim_AC   = *home->script_10++;
+                wp->u_64.h[0] = *home->script_10++;
                 wp->routine_1 = 7;
                 break;
             case 8:
-                wp->anim_AC          = *home->data_10++;
-                wp->value_44.half[0] = (sint8)*home->data_10++ << 4;
-                home->x_1C           = *home->data_10++ << 3;
-                home->z_1E           = rand() & 0x3F;
-                home->value_20       = rand() & 0x3F;
-                home->sound_2C       = st19_em63_sound_tbl[*home->data_10++];
-                home->frames_30      = 1;
-                wp->routine_1        = 8;
-                wp->routine_2        = 0;
+                wp->anim_AC           = *home->script_10++;
+                wp->vel_xy_44.half[0] = (sint8)*home->script_10++ << 4;
+                home->x_1C            = *home->script_10++ << 3;
+                home->z_1E            = rand() & 0x3F;
+                home->value_20        = rand() & 0x3F;
+                home->sound_2C        = st19_em63_sound_tbl[*home->script_10++];
+                home->frames_30       = 1;
+                wp->routine_1         = 8;
+                wp->routine_2         = 0;
                 break;
             case 0x90:
-                home->data_10 += (sint8)*home->data_10;
+                home->script_10 += (sint8)*home->script_10;
                 break;
             case 0x92:
                 home->hit_kind_34 = 0x4800001;
@@ -1932,11 +1932,11 @@ void st19_em63_cmd_read(ST19_OBJ *wp)
                 wp->rotation.y = (wp->rotation.y + 0x800) & 0xFFF;
                 break;
             case 0x91:
-                home->data_10 = ((uint8 **)home->data_C)[rand() & 3];
+                home->script_10 = ((uint8 **)home->data_C)[rand() & 3];
                 break;
         }
-    } while (!(*home->data_10 & 0x40));
-    home->data_10++;
+    } while (!(*home->script_10 & 0x40));
+    home->script_10++;
     wp->routine_0++;
     st19_em63_main(wp);
 }
@@ -1966,7 +1966,7 @@ void st19_em63_main(ST19_OBJ *wp)
         home->hitpos_38  = *(STCOM_SVECTOR *)&wp->value_180;
         if (home->hit_15 != 0)
         {
-            Set_Atari(&home->hitpos_38, 0x3C, 0, 0x8000, wp->value_1, &home->hit_40,
+            Set_Atari(&home->hitpos_38, 0x3C, 0, 0x8000, wp->work_id_1, &home->hit_40,
                           home->hit_kind_34, 0, 0);
         }
         if (!(home->flags_14 & 2))
@@ -2000,8 +2000,8 @@ void st19_em63_action_1(ST19_OBJ *wp)
 {
     sint16 temp_v0;
 
-    temp_v0       = (uint16)wp->value_35E - 1;
-    wp->value_35E = temp_v0;
+    temp_v0       = (uint16)wp->timer_35E - 1;
+    wp->timer_35E = temp_v0;
     if (!(temp_v0 & 0xFFFF))
     {
         wp->routine_0 = 1;
@@ -2012,12 +2012,12 @@ void st19_em63_action_2(ST19_OBJ *wp)
 {
     uint16 temp_v1;
 
-    temp_v1       = (uint16)wp->value_35E;
-    wp->value_35E = temp_v1 + 1;
+    temp_v1       = (uint16)wp->timer_35E;
+    wp->timer_35E = temp_v1 + 1;
     if (temp_v1 != 0)
     {
         st19_em63_sound_step(wp);
-        if (wp->value_A7 < 0)
+        if (wp->step_ctl_A7 < 0)
         {
             wp->routine_0 = 1;
         }
@@ -2046,7 +2046,7 @@ void st19_em63_action_3(ST19_OBJ *wp)
     wp->position_fixed.v.x = wp->position.x << 16;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
-    Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
+    Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
     if (ST19_ABS(wp->position.x - home->x_1C) <= 0x28 &&
         ST19_ABS(wp->position.z - home->z_1E) <= 0x28)
     {
@@ -2064,8 +2064,8 @@ void st19_em63_action_4(ST19_OBJ *wp)
     wp->position_fixed.v.x = wp->position.x << 16;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
-    Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
-    if (--wp->value_35E == 0)
+    Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
+    if (--wp->timer_35E == 0)
     {
         wp->routine_0 = 1;
     }
@@ -2085,13 +2085,13 @@ void st19_em63_action_5(ST19_OBJ *wp)
     {
         case 0:
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, 0x800);
-            wp->value_44.half[1] = -0x21C;
-            wp->value_48.half[0] = 0x5A;
-            wp->anim_AC          = 5;
+            wp->vel_xy_44.half[1] = -0x21C;
+            wp->vel_z_48.half[0]  = 0x5A;
+            wp->anim_AC           = 5;
             wp->rotation.y += turn;
-            if (wp->value_35D != 0)
+            if (wp->timer_35D != 0)
             {
-                wp->value_35D--;
+                wp->timer_35D--;
             }
             wp->routine_2++;
             break;
@@ -2106,16 +2106,16 @@ void st19_em63_action_5(ST19_OBJ *wp)
             if (wp->position.y >= (sint16)Scr_height_check(wp))
             {
                 wp->anim_AC            = 6;
-                wp->value_48.half[0]   = 0;
-                wp->value_44.half[1]   = 0;
+                wp->vel_z_48.half[0]   = 0;
+                wp->vel_xy_44.half[1]  = 0;
                 wp->position.y         = Scr_height_check(wp);
-                wp->value_35E          = 0x14;
+                wp->timer_35E          = 0x14;
                 wp->position_fixed.v.x = wp->position.x << 16;
                 wp->position_fixed.v.y = wp->position.y << 16;
                 wp->position_fixed.v.z = wp->position.z << 16;
                 wp->routine_2++;
             }
-            Obj_pos_set(wp, -0xA0, wp->value_44.half[1], 0);
+            Obj_pos_set(wp, -0xA0, wp->vel_xy_44.half[1], 0);
             if (wp->position.y >= 0)
             {
                 wp->position.y = -1;
@@ -2123,7 +2123,7 @@ void st19_em63_action_5(ST19_OBJ *wp)
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
-            wp->value_44.half[1] += wp->value_48.half[0];
+            wp->vel_xy_44.half[1] += wp->vel_z_48.half[0];
             break;
         case 3:
             wp->position.y         = Scr_height_check(wp);
@@ -2131,7 +2131,7 @@ void st19_em63_action_5(ST19_OBJ *wp)
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
             Obj_pos_set(wp, -0x20, 0, 0);
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->routine_0 = 1;
             }
@@ -2145,30 +2145,30 @@ void st19_em63_action_6(ST19_OBJ *wp)
     {
         case 0:
             wp->anim_AC            = 9;
-            wp->value_44.half[0]   = 0x1E0;
-            wp->value_44.half[1]   = 0;
+            wp->vel_xy_44.half[0]  = 0x1E0;
+            wp->vel_xy_44.half[1]  = 0;
             wp->position.y         = Scr_height_check(wp);
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
             break;
         case 7:
-            wp->anim_AC          = 0xA;
-            wp->value_44.half[0] = 0x1E0;
-            wp->value_44.half[1] = -0x120;
+            wp->anim_AC           = 0xA;
+            wp->vel_xy_44.half[0] = 0x1E0;
+            wp->vel_xy_44.half[1] = -0x120;
             break;
         case 8:
-            wp->value_44.half[1] = -0x40;
+            wp->vel_xy_44.half[1] = -0x40;
             break;
         case 12:
-            wp->value_44.half[1] = -0xC0;
+            wp->vel_xy_44.half[1] = -0xC0;
             break;
         case 13:
-            wp->value_44.half[1] = 0x170;
+            wp->vel_xy_44.half[1] = 0x170;
             break;
         case 15:
-            wp->value_44.half[1]   = 0;
-            wp->value_44.half[0]   = 0xB0;
+            wp->vel_xy_44.half[1]  = 0;
+            wp->vel_xy_44.half[0]  = 0xB0;
             wp->position.y         = -1;
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->anim_AC            = 0xB;
@@ -2184,7 +2184,7 @@ void st19_em63_action_6(ST19_OBJ *wp)
             break;
     }
     wp->routine_2++;
-    Obj_pos_set(wp, wp->value_44.half[0], wp->value_44.half[1], 0);
+    Obj_pos_set(wp, wp->vel_xy_44.half[0], wp->vel_xy_44.half[1], 0);
 }
 
 void st19_em63_action_7(ST19_OBJ *wp)
@@ -2222,7 +2222,7 @@ void st19_em63_action_8(ST19_OBJ *wp)
     wp->position_fixed.v.x = wp->position.x << 16;
     wp->position_fixed.v.y = wp->position.y << 16;
     wp->position_fixed.v.z = wp->position.z << 16;
-    Obj_pos_set(wp, wp->value_44.half[0], 0, 0);
+    Obj_pos_set(wp, wp->vel_xy_44.half[0], 0, 0);
     st19_em63_sound_step(wp);
     dx = wp->position.x - target.x;
     dz = wp->position.z - target.z;
@@ -2234,9 +2234,9 @@ void st19_em63_action_8(ST19_OBJ *wp)
     if (!st19_em63_in_rect(wp->position, home->pos_0, st19_em63_range_tbl[wp->variant_3][0],
                            st19_em63_range_tbl[wp->variant_3][1]))
     {
-        wp->data_358  = D_80117C64;
-        wp->routine_0 = 1;
-        wp->data_354  = st19_em63_script_tbl[wp->variant_3];
+        wp->script_358 = st19_em63_return_script;
+        wp->routine_0  = 1;
+        wp->script_354 = st19_em63_script_tbl[wp->variant_3];
     }
 }
 
@@ -2245,9 +2245,9 @@ void st19_em63_alert_check(ST19_OBJ *wp)
     ST19_HOME *home;
 
     home = (ST19_HOME *)&wp->reserved348;
-    if (wp->value_388 & 0x08000000)
+    if (wp->hit_388 & 0x08000000)
     {
-        home->data_10 = D_80117C74;
+        home->script_10 = st19_em63_hit_script;
         if (home->hit_15 < 2)
         {
             home->data_C = &st19_em63_script_tbl[wp->variant_3][0x20];
@@ -2276,9 +2276,9 @@ void st19_em63_alert_check(ST19_OBJ *wp)
             home->flags_14 |= 1;
             if (home->hit_15 != 0)
             {
-                home->data_C  = &st19_em63_script_tbl[wp->variant_3][0x10];
-                home->data_10 = st19_em63_alert_script;
-                wp->routine_0 = 1;
+                home->data_C    = &st19_em63_script_tbl[wp->variant_3][0x10];
+                home->script_10 = st19_em63_alert_script;
+                wp->routine_0   = 1;
             }
         }
     }
@@ -2305,17 +2305,17 @@ uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d)
 // without a prototype (ST19_SOUND_CALL2): the shared sint16 prototype would sign-extend the id.
 void st19_em63_sound_step(ST19_OBJ *wp)
 {
-    if (--wp->value_378 == 0)
+    if (--wp->timer_378 == 0)
     {
-        if (wp->value_374[0] != 0)
+        if (wp->sound_ptr_374[0] != 0)
         {
-            ST19_SOUND_CALL2(wp->value_374[0], &wp->position);
+            ST19_SOUND_CALL2(wp->sound_ptr_374[0], &wp->position);
         }
-        wp->value_378 = wp->value_374[1];
-        wp->value_374 += 2;
-        if (wp->value_374[0] == 0xFFFF)
+        wp->timer_378 = wp->sound_ptr_374[1];
+        wp->sound_ptr_374 += 2;
+        if (wp->sound_ptr_374[0] == 0xFFFF)
         {
-            wp->value_374 -= wp->value_374[1] * 2;
+            wp->sound_ptr_374 -= wp->sound_ptr_374[1] * 2;
         }
     }
 }

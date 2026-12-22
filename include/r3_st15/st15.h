@@ -60,7 +60,7 @@ extern STAGE_LIP_CUES st15_w5a4_0b_lip_cues;
 extern STAGE_MOUTH *st15_w5a4_09_eyes_tbl[];
 extern STAGE_MOUTH *st15_w5a4_09_mouth_tbl[];
 extern STAGE_MOUTH *st15_w5a4_0b_eyes_tbl[];
-extern STAGE_MOUTH_CUE D_80102E04[];
+extern STAGE_MOUTH_CUE st15_w5a4_0b_cues[];
 
 void st15_room_reset(void);
 void st15_entry_set(uint8 mode);

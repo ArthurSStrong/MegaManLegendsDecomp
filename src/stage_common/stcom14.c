@@ -40,9 +40,9 @@ void stcom14_emit0(STCOM_EFFECT *wp)
                 puff->sprite.pos_8[1]     = wp->sprite.pos_8[1];
                 puff->sprite.mode_0       = STCOM14_MODE;
                 puff->sprite.color_4.word = STCOM14_COLOR;
-                puff->sprite.value_E      = 0x20;
-                puff->sprite.value_F      = 0;
-                puff->sprite.value_10     = (rand() & 1) + 1;
+                puff->sprite.u_E          = 0x20;
+                puff->sprite.v_F          = 0;
+                puff->sprite.size_10      = (rand() & 1) + 1;
             }
         }
         wp->routine_1 += rand() & 1;
@@ -57,9 +57,9 @@ void stcom14_puff0(STCOM_EFFECT *wp)
 {
     if (wp->timer_E > 0)
     {
-        if (wp->timer_E % 3 == 0 && wp->sprite.value_E < 0x80)
+        if (wp->timer_E % 3 == 0 && wp->sprite.u_E < 0x80)
         {
-            wp->sprite.value_E += 0x20;
+            wp->sprite.u_E += 0x20;
         }
         wp->sprite.pos_8[0] += rand() & 1;
         wp->sprite.pos_8[2] += rand() & 1;
@@ -73,7 +73,7 @@ void stcom14_puff0(STCOM_EFFECT *wp)
         }
         if (!(wp->timer_E & 1))
         {
-            wp->sprite.value_10++;
+            wp->sprite.size_10++;
         }
         wp->sprite.color_4.word -= 0x20202;
         wp->timer_E--;
@@ -106,9 +106,9 @@ void stcom14_emit1(STCOM_EFFECT *wp)
                 puff->sprite.pos_8[1]     = wp->sprite.pos_8[1] + (rand() & 3);
                 puff->sprite.mode_0       = STCOM14_MODE;
                 puff->sprite.color_4.word = STCOM14_COLOR;
-                puff->sprite.value_E      = 0x20;
-                puff->sprite.value_F      = 0;
-                puff->sprite.value_10     = (rand() & 1) + 2;
+                puff->sprite.u_E          = 0x20;
+                puff->sprite.v_F          = 0;
+                puff->sprite.size_10      = (rand() & 1) + 2;
             }
         }
         wp->routine_1 += rand() & 3;
@@ -123,9 +123,9 @@ void stcom14_puff1(STCOM_EFFECT *wp)
 {
     if (wp->timer_E > 0)
     {
-        if (wp->timer_E % 6 == 0 && wp->sprite.value_E < 0x80)
+        if (wp->timer_E % 6 == 0 && wp->sprite.u_E < 0x80)
         {
-            wp->sprite.value_E += 0x20;
+            wp->sprite.u_E += 0x20;
         }
         wp->sprite.pos_8[0] += rand() & 1;
         wp->sprite.pos_8[2] += rand() & 1;
@@ -139,7 +139,7 @@ void stcom14_puff1(STCOM_EFFECT *wp)
         }
         if (!(wp->timer_E & 1))
         {
-            wp->sprite.value_10++;
+            wp->sprite.size_10++;
         }
         wp->sprite.color_4.word -= 0x20202;
         wp->timer_E--;
@@ -173,9 +173,9 @@ void stcom14_emit2(STCOM_EFFECT *wp)
                 puff->sprite.pos_8[1]     = wp->sprite.pos_8[1];
                 puff->sprite.mode_0       = STCOM14_MODE;
                 puff->sprite.color_4.word = STCOM14_COLOR;
-                puff->sprite.value_E      = 0x20;
-                puff->sprite.value_F      = 0;
-                puff->sprite.value_10     = (rand() & 0x3F) + 0xDC;
+                puff->sprite.u_E          = 0x20;
+                puff->sprite.v_F          = 0;
+                puff->sprite.size_10      = (rand() & 0x3F) + 0xDC;
             }
         }
         wp->routine_1 += rand() & 3;
@@ -190,7 +190,7 @@ void stcom14_puff2(STCOM_EFFECT *wp)
         wp->sprite.pos_8[2] -= rand() & 7;
         wp->sprite.pos_8[1] -= 10 + (rand() & 7);
         wp->timer_E--;
-        wp->sprite.value_10 += 2;
+        wp->sprite.size_10 += 2;
         wp->sprite.color_4.word -= 0x10101;
     }
     else
@@ -222,9 +222,9 @@ void stcom14_emit3(STCOM_EFFECT *wp)
                 puff->sprite.pos_8[1]     = wp->sprite.pos_8[1];
                 puff->sprite.mode_0       = STCOM14_MODE;
                 puff->sprite.color_4.word = STCOM14_COLOR;
-                puff->sprite.value_E      = 0x20;
-                puff->sprite.value_F      = 0;
-                puff->sprite.value_10     = (rand() & 0x1F) + 0xA0;
+                puff->sprite.u_E          = 0x20;
+                puff->sprite.v_F          = 0;
+                puff->sprite.size_10      = (rand() & 0x1F) + 0xA0;
             }
         }
         wp->routine_1 += rand() & 1;
@@ -243,7 +243,7 @@ void stcom14_puff3(STCOM_EFFECT *wp)
         wp->sprite.pos_8[2] -= rand() & 3;
         wp->sprite.pos_8[1] -= wp->value_F + (rand() & 3);
         wp->timer_E--;
-        wp->sprite.value_10 += 2;
+        wp->sprite.size_10 += 2;
         wp->sprite.color_4.word -= 0x10101;
     }
     else

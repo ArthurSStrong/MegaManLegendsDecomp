@@ -43,6 +43,6 @@ typedef struct
 } THREAD_WORK;
 
 extern THREAD_WORK *Thread_current;
-extern THREAD_FUNC D_80080870[THREAD_VECTOR_COUNT];
+extern THREAD_FUNC Thread_vec_tbl[THREAD_VECTOR_COUNT];
 
 #endif // THREAD_H

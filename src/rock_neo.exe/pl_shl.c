@@ -3,7 +3,7 @@
 
 sint32 Pl_shot_busy(CODE43_FLAGS *wp)
 {
-    if ((wp->flags_174 & 0xC0) || wp->value_177)
+    if ((wp->flags_174 & 0xC0) || wp->shot_pending)
     {
         return 1;
     }
@@ -76,7 +76,7 @@ void Pl_shl_normal_arm_init(CODE43_WORK *wp)
     target->state_198 = 0;
     Homing_target_clear(wp->bit_d);
     wp->timer_b = 0xB;
-    wp->word_c4 = 0;
+    wp->col_c4  = 0;
     wp->word_c8 = 0;
     wp->ptr_78  = 0;
     wp->routine_8++;
@@ -134,12 +134,12 @@ void normal_arm_atari_set(CODE43_WORK *wp)
         if (id)
         {
             Set_Atari2(&wp->pos_14, 0x20, &wp->pos_2c, 0x20, 0x200, 0x6000, wp->value_1,
-                       &wp->word_c4, 0x28000008, 0, 0x80);
+                       &wp->col_c4, 0x28000008, 0, 0x80);
         }
         else
         {
             Set_Atari2(&wp->pos_14, 0x20, &wp->pos_2c, 0x20, 0x200, 0x4000, wp->value_1,
-                       &wp->word_c4, 0x28000008, 0, 0x80);
+                       &wp->col_c4, 0x28000008, 0, 0x80);
         }
     }
     else
@@ -148,12 +148,12 @@ void normal_arm_atari_set(CODE43_WORK *wp)
         if (id)
         {
             Set_Atari2(&wp->pos_14, 0x20, &wp->pos_2c, 0x20, 0x200, 0x6000, wp->value_1,
-                       &wp->word_c4, 0x28000008, 0, 0x80);
+                       &wp->col_c4, 0x28000008, 0, 0x80);
         }
         else
         {
             Set_Atari2(&wp->pos_14, 0x20, &wp->pos_2c, 0x20, 0x200, 0x4000, wp->value_1,
-                       &wp->word_c4, 0x28000008, 0, 0x80);
+                       &wp->col_c4, 0x28000008, 0, 0x80);
         }
     }
     wp->pos_2c = wp->pos_14;
@@ -166,12 +166,12 @@ void normal_arm_hit_effect(CODE43_WORK *wp)
     fx = Open_EFFECT_WORK();
     if (fx)
     {
-        fx->flags_0 = 1;
-        fx->kind_2  = 0x84;
-        fx->value_3 = 0;
-        fx->x_1c    = wp->pos_14.x;
-        fx->y_1e    = wp->pos_14.y;
-        fx->z_20    = wp->pos_14.z;
+        fx->flags_0   = 1;
+        fx->kind_2    = 0x84;
+        fx->variant_3 = 0;
+        fx->x_1c      = wp->pos_14.x;
+        fx->y_1e      = wp->pos_14.y;
+        fx->z_20      = wp->pos_14.z;
     }
 }
 
@@ -192,9 +192,9 @@ void Pl_shl_buster_init(CODE43_WORK *wp)
     wp->flags_0 |= 0x2A;
     wp->flags_6 |= 0x20;
     Gauge_buster_recharge_reset();
-    wp->word_c4 = 0;
+    wp->col_c4  = 0;
     wp->word_c8 = 0;
-    wp->ptr_78  = D_80097DA0;
+    wp->ptr_78  = Buster_shot_hit_box;
     rot.vx      = Camera_pitch_get();
     rot.vy      = wp->angle_64 & 0xFFF;
     rot.vz      = 0;
@@ -215,19 +215,19 @@ void Pl_shl_buster_init(CODE43_WORK *wp)
     wp->value_4e = 0;
     wp->value_50 = 0;
     wp->word_88  = 0x3D48002E; // overwritten below; retail stores both
-    word         = D_80097DAC[Player_work[0].speed_idx_4fc];
+    word         = Buster_shot_sprite_tbl[Player_work[0].speed_idx_4fc];
     wp->x_90 = wp->pos_14.x = wp->pos_1c.h.x_1e;
     wp->word_8c             = 0x2E808080;
     wp->y_92 = wp->pos_14.y = wp->pos_1c.h.y_22;
     wp->z_94 = wp->pos_14.z = wp->pos_1c.h.z_26;
-    wp->word_88             = word;
-    wp->vec_34              = wp->pos_1c.v;
-    wp->pos_2c              = wp->pos_14;
-    wp->value_96            = 0xC0;
-    wp->value_97            = 0x60;
-    wp->value_98            = Buster_size_tbl[Player_work[0].speed_idx_4fc];
-    wp->value_7c            = 0;
-    wp->timer_b             = 0;
+    wp->word_88  = word;
+    wp->vec_34   = wp->pos_1c.v;
+    wp->pos_2c   = wp->pos_14;
+    wp->value_96 = 0xC0;
+    wp->value_97 = 0x60;
+    wp->size_98  = Buster_size_tbl[Player_work[0].speed_idx_4fc];
+    wp->value_7c = 0;
+    wp->timer_b  = 0;
     buster_dir_set(wp, &mtx);
     wp->routine_9 = 0;
     wp->routine_8++;
@@ -239,10 +239,10 @@ void Pl_shl_buster_init(CODE43_WORK *wp)
     {
         wp->pos_2c.pad = wp->pos_14.pad = 0x4208;
     }
-    if (wp->value_3 >= 0x80 && (wp->target.w.w_bc | wp->target.w.w_c0) == 0)
+    if (wp->variant_3 >= 0x80 && (wp->target.w.w_bc | wp->target.w.w_c0) == 0)
     {
         Homing_target_clear(wp->bit_d);
-        wp->value_3 = 0;
+        wp->variant_3 = 0;
     }
     buster_atari_set(wp);
     Sound_call2(0x9A, &wp->pos_14);
@@ -272,7 +272,7 @@ void Pl_shl_buster_main(CODE43_WORK *wp)
             buster_hit_effect(wp, 1);
         }
         Close_PL_SHL_WORK(wp);
-        if (wp->value_3 >= 0x80)
+        if (wp->variant_3 >= 0x80)
         {
             Homing_target_clear(wp->bit_d);
         }
@@ -285,7 +285,7 @@ void Pl_shl_buster_main(CODE43_WORK *wp)
         timer      = wp->timer_b++;
         if (timer < Player_weapon_dist_calc(Player_work, 1))
         {
-            if (wp->value_3 >= 0x80)
+            if (wp->variant_3 >= 0x80)
             {
                 if (wp->target.w.w_bc | wp->target.w.w_c0)
                 {
@@ -313,7 +313,7 @@ void Pl_shl_buster_main(CODE43_WORK *wp)
                     {
                         Vec_turn_toward(&step, &dir, &wp->pos_a4, 0x47, 0xFFF604C);
                         Homing_target_clear(wp->bit_d);
-                        wp->value_3 = 0;
+                        wp->variant_3 = 0;
                     }
                     wp->pos_a4 = step;
                     speed      = Buster_speed_tbl[Player_work[0].speed_idx_4fe];
@@ -324,7 +324,7 @@ void Pl_shl_buster_main(CODE43_WORK *wp)
                 else
                 {
                     Homing_target_clear(wp->bit_d);
-                    wp->value_3 = 0;
+                    wp->variant_3 = 0;
                 }
             }
             wp->pos_1c.v.vx += wp->vel_44 << 8;
@@ -338,7 +338,7 @@ void Pl_shl_buster_main(CODE43_WORK *wp)
         }
     }
     Close_PL_SHL_WORK(wp);
-    if (wp->value_3 >= 0x80)
+    if (wp->variant_3 >= 0x80)
     {
         Homing_target_clear(wp->bit_d);
     }
@@ -360,13 +360,13 @@ void buster_hit_effect(CODE43_WORK *wp, sint32 value)
     fx = Open_EFFECT_WORK();
     if (fx)
     {
-        fx->flags_0 = 9;
-        fx->kind_2  = 0x82;
-        fx->x_1c    = wp->pos_14.x;
-        fx->y_1e    = wp->pos_14.y;
-        fx->z_20    = wp->pos_14.z;
-        fx->value_3 = 1;
-        fx->value_c = value;
+        fx->flags_0   = 9;
+        fx->kind_2    = 0x82;
+        fx->x_1c      = wp->pos_14.x;
+        fx->y_1e      = wp->pos_14.y;
+        fx->z_20      = wp->pos_14.z;
+        fx->variant_3 = 1;
+        fx->value_c   = value;
     }
 }
 
@@ -375,16 +375,16 @@ void buster_atari_set(CODE43_WORK *wp)
     sint32 size;
     sint32 flags;
 
-    size  = wp->value_98;
+    size  = wp->size_98;
     flags = Player_weapon_attack_calc(Player_work, 1);
     if (wp->index_c)
     {
         Set_Atari2(&wp->pos_14, size, &wp->pos_2c, size, 0x200, 0x6000, wp->value_1,
-                   &wp->word_c4, flags | 0x08000000, 0, 0x80);
+                   &wp->col_c4, flags | 0x08000000, 0, 0x80);
     }
     else
     {
         Set_Atari2(&wp->pos_14, size, &wp->pos_2c, size, 0x200, 0x4000, wp->value_1,
-                   &wp->word_c4, flags | 0x08000000, 0, 0x80);
+                   &wp->col_c4, flags | 0x08000000, 0, 0x80);
     }
 }

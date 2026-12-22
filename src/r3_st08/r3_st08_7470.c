@@ -56,13 +56,13 @@ void st08_em13_02_model_init(STAGE_ACTOR *wp)
     wp->scale.words[0]   = 0x2000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     y                    = Scr_height_check(wp);
     wp->position.y       = y;
     wp->position_fixed.y = y << 16;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     EM_Char_Set(wp, 2, 0);
     wp->routine_2 = 0;
 }
@@ -119,11 +119,11 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
             }
             break;
         case 2:
-            pl->value_448   = 0x30;
+            pl->demo_seq_no = 0x30;
             pl->pos_438.x   = 0x64;
             pl->pos_438.y   = -1;
             pl->pos_438.z   = -0xDE;
-            pl->value_442   = 0x800;
+            pl->rot_saved_y = 0x800;
             pl->fixed_428.x = pl->pos_438.x << 16;
             pl->fixed_428.y = pl->pos_438.y << 16;
             pl->fixed_428.z = pl->pos_438.z << 16;
@@ -138,10 +138,10 @@ void st08_em1b_01_init(STAGE_ACTOR *wp)
             }
             break;
         case 4:
-            turn           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
-            wp->rotation.y = (wp->rotation.y + turn) & 0xFFF;
-            pl_turn        = Muku(&pl->position, &wp->position, pl->rotation.y, wp->turn_64);
-            pl->value_442  = (pl->rotation.y + pl_turn) & 0xFFF;
+            turn            = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            wp->rotation.y  = (wp->rotation.y + turn) & 0xFFF;
+            pl_turn         = Muku(&pl->position, &wp->position, pl->rotation.y, wp->turn_64);
+            pl->rot_saved_y = (pl->rotation.y + pl_turn) & 0xFFF;
             if (turn + pl_turn == 0)
             {
                 MojiTaskExec2(0, 0x2A);
@@ -211,13 +211,13 @@ void st08_em1b_01_model_init(STAGE_ACTOR *wp)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     temp_v0              = Scr_height_check(wp);
     wp->position.y       = temp_v0;
     wp->position_fixed.y = temp_v0 << 0x10;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     EM_Char_Set(wp, 0, 0);
     wp->routine_2 = 0;
 }

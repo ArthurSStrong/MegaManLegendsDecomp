@@ -19,8 +19,8 @@ void clut_dirty_copy(void)
 // once per frame from the main loop.
 void Clut_buf_upload(void)
 {
-    LoadImage(&D_80097A28, (u_long *)Clut_buf_work);
-    LoadImage(&D_80097A30, (u_long *)&Clut_buf_work[0x1000]);
+    LoadImage(&Clut_buf_rect_0, (u_long *)Clut_buf_work);
+    LoadImage(&Clut_buf_rect_1, (u_long *)&Clut_buf_work[0x1000]);
 }
 
 // Sets the semi-transparency bit on every non-zero colour of the CLUT buffer, and makes
@@ -52,11 +52,11 @@ void Clut_buf_stp_set(void)
     }
 }
 
-void func_80017994(void)
+void Clut_rows_save(void)
 {
-    Mem_copy_blocks(Clut_buf, D_80098B70, 8);
-    Mem_copy_blocks(Clut_buf + 0x80, D_80098B70 + 0x100, 8);
-    Mem_copy_blocks(Clut_buf + 0x980, D_80098B70 + 0x200, 8);
+    Mem_copy_blocks(Clut_buf, Clut_rows_save_buf, 8);
+    Mem_copy_blocks(Clut_buf + 0x80, Clut_rows_save_buf + 0x100, 8);
+    Mem_copy_blocks(Clut_buf + 0x980, Clut_rows_save_buf + 0x200, 8);
 }
 
 void Clut_light_apply(void)
@@ -67,12 +67,13 @@ void Clut_light_apply(void)
     uint32 stp;
     sint32 timer;
 
-    timer = Game_work.timer60;
+    timer = Game_work.light;
     for (i = 0; i < 2; i++)
     {
         for (j = 0; j < 128;)
         {
-            color = D_8008F168[(D_80097A3A[i].value << 8) + (j + D_80097A38[i].value)];
+            color = D_8008F168[(Clut_light_row_tbl[i].value << 8) +
+                               (j + Clut_light_x_tbl[i].value)];
             r     = color & 31;
             g     = (color >> 5) & 31;
             b     = (color >> 10) & 31;
@@ -105,7 +106,8 @@ void Clut_light_apply(void)
                 }
                 color = stp | (b << 10) | (g << 5) | r;
             }
-            D_8008F168[0x2000 + (j++ + D_80097A38[i].value) + (D_80097A3A[i].value << 8)] = color;
+            D_8008F168[0x2000 + (j++ + Clut_light_x_tbl[i].value) +
+                       (Clut_light_row_tbl[i].value << 8)] = color;
         }
     }
 }
@@ -118,10 +120,10 @@ void Fade_draw(void)
 {
     if (CODE178_FADE_WORK.enabled != 0)
     {
-        setRGB0(&D_80098A28[CODE800133D8_DISPLAY_INDEX], CODE178_FADE_WORK.value,
+        setRGB0(&Fade_tile[CODE800133D8_DISPLAY_INDEX], CODE178_FADE_WORK.value,
                 CODE178_FADE_WORK.value, CODE178_FADE_WORK.value);
-        addPrim(&Disp_env_ptr->tag74, &D_80098A28[CODE800133D8_DISPLAY_INDEX]);
-        addPrim(&Disp_env_ptr->tag74, &D_80098A10[CODE800133D8_DISPLAY_INDEX]);
+        addPrim(&Disp_env_ptr->tag74, &Fade_tile[CODE800133D8_DISPLAY_INDEX]);
+        addPrim(&Disp_env_ptr->tag74, &Fade_tile_mode[CODE800133D8_DISPLAY_INDEX]);
     }
 }
 
@@ -146,8 +148,8 @@ void Fade_start(sint32 arg)
             case 10:
             case 11:
                 CODE178_FADE_WORK.routine_0 = 0;
-                CODE178_FADE_WORK.terminate = D_80097A44[arg >> 3];
-                CODE178_FADE_WORK.step      = D_80097A48[arg & 3];
+                CODE178_FADE_WORK.terminate = Fade_busy_tbl[arg >> 3];
+                CODE178_FADE_WORK.step      = Fade_step_tbl[arg & 3];
                 break;
             case 5:
             case 6:
@@ -156,8 +158,8 @@ void Fade_start(sint32 arg)
             case 14:
             case 15:
                 CODE178_FADE_WORK.routine_0 = 1;
-                CODE178_FADE_WORK.terminate = D_80097A44[arg >> 3];
-                CODE178_FADE_WORK.step      = D_80097A48[arg & 3];
+                CODE178_FADE_WORK.terminate = Fade_busy_tbl[arg >> 3];
+                CODE178_FADE_WORK.step      = Fade_step_tbl[arg & 3];
                 break;
             case 16:
             case 17:
@@ -220,14 +222,14 @@ void Fade_start(sint32 arg)
         }
         for (i = 0; i < 2; i++)
         {
-            setlen(&D_80098A28[i], 3);
-            setcode(&D_80098A28[i], 0x62);
-            tile    = &D_80098A28[i];
+            setlen(&Fade_tile[i], 3);
+            setcode(&Fade_tile[i], 0x62);
+            tile    = &Fade_tile[i];
             tile->w = 320;
             tile->x = 0;
             tile->y = 0;
             tile->h = 240;
-            SetDrawMode(&D_80098A10[i], 0, 0,
+            SetDrawMode(&Fade_tile_mode[i], 0, 0,
                         GetTPage(2, 2 - (CODE178_FADE_WORK.routine_0 & 1), 0, 0), NULL);
         }
         Thread_open(2, fade_thread);
@@ -246,13 +248,13 @@ void Fade_color_task(void)
     wp = (CODE178_FADE *)&Fade_work;
     if (Fade_busy > 0)
     {
-        D_80098A69 = 0;
-        D_80098A76 = 255;
+        Fade_routine_1 = 0;
+        Fade_level     = 255;
     }
     else
     {
-        D_80098A69 = 1;
-        D_80098A76 = 0;
+        Fade_routine_1 = 1;
+        Fade_level     = 0;
     }
     wp->flags04 = 0;
     wp->enabled = 1;
@@ -300,14 +302,14 @@ void Fade_effect_task(void)
 {
     while (1)
     {
-        Fade_effect_step_tbl[Fade_effect_seq_tbl[D_80098A69][D_80098A6A]]();
+        Fade_effect_step_tbl[Fade_effect_seq_tbl[Fade_routine_1][Fade_routine_2]]();
         Thread_wait(1);
     }
 }
 
 void Fade_effect_freeze(void)
 {
-    switch (D_80098A6B)
+    switch (Fade_routine_3)
     {
         case 0:
             if (CODE800133D8_DISPLAY_INDEX != 0)
@@ -323,16 +325,16 @@ void Fade_effect_freeze(void)
                 Disp_env[1].draw.isbg   = 0;
                 Disp_env[1].draw.dfe    = 0;
                 MojiTaskKill();
-                D_80098810 = 1;
-                D_80098824 = 1;
-                D_80098864 = 1;
-                D_80098A6B++;
+                Disp_ot_skip  = 1;
+                Draw_stop     = 1;
+                Prim_buf_mode = 1;
+                Fade_routine_3++;
                 screen_tile_uv_set();
             }
             break;
         case 1:
-            D_80098A6B = 0;
-            D_80098A6A++;
+            Fade_routine_3 = 0;
+            Fade_routine_2++;
             break;
     }
 }
@@ -340,7 +342,7 @@ void Fade_effect_freeze(void)
 // Same code as Fade_effect_freeze.
 void Fade_effect_freeze2(void)
 {
-    switch (D_80098A6B)
+    switch (Fade_routine_3)
     {
         case 0:
             if (CODE800133D8_DISPLAY_INDEX != 0)
@@ -356,34 +358,34 @@ void Fade_effect_freeze2(void)
                 Disp_env[1].draw.isbg   = 0;
                 Disp_env[1].draw.dfe    = 0;
                 MojiTaskKill();
-                D_80098810 = 1;
-                D_80098824 = 1;
-                D_80098864 = 1;
-                D_80098A6B++;
+                Disp_ot_skip  = 1;
+                Draw_stop     = 1;
+                Prim_buf_mode = 1;
+                Fade_routine_3++;
                 screen_tile_uv_set();
             }
             break;
         case 1:
-            D_80098A6B = 0;
-            D_80098A6A++;
+            Fade_routine_3 = 0;
+            Fade_routine_2++;
             break;
     }
 }
 
 void Fade_effect_unfreeze(void)
 {
-    switch (D_80098A6B)
+    switch (Fade_routine_3)
     {
         case 0:
             if (CODE800133D8_DISPLAY_INDEX == 0)
             {
-                if (D_80098824 != 0)
+                if (Draw_stop != 0)
                 {
-                    D_80098824 = 0;
-                    D_80098864 = 0;
+                    Draw_stop     = 0;
+                    Prim_buf_mode = 0;
                 }
             }
-            else if (D_80098824 == 0)
+            else if (Draw_stop == 0)
             {
                 Disp_env[0].draw.ofs[1] = 0;
                 Disp_env[0].draw.clip.y = 0;
@@ -397,34 +399,34 @@ void Fade_effect_unfreeze(void)
                 Disp_env[1].draw.isbg   = 1;
                 Disp_env[1].draw.dtd    = 0;
                 Disp_env[1].draw.dfe    = 1;
-                D_80098810              = 0;
-                D_80098824              = 0;
-                D_80098864              = 0;
-                D_80098A6B++;
+                Disp_ot_skip            = 0;
+                Draw_stop               = 0;
+                Prim_buf_mode           = 0;
+                Fade_routine_3++;
             }
             break;
         case 1:
-            D_80098810 = 0;
-            Fade_busy  = 0;
+            Disp_ot_skip = 0;
+            Fade_busy    = 0;
             Thread_exit();
             break;
     }
 }
 
-// Same as Fade_effect_unfreeze, but leaves D_80098864 set; pairs with Fade_effect_freeze2.
+// Same as Fade_effect_unfreeze, but leaves Prim_buf_mode set; pairs with Fade_effect_freeze2.
 void Fade_effect_unfreeze2(void)
 {
-    switch (D_80098A6B)
+    switch (Fade_routine_3)
     {
         case 0:
             if (CODE800133D8_DISPLAY_INDEX == 0)
             {
-                if (D_80098824 != 0)
+                if (Draw_stop != 0)
                 {
-                    D_80098824 = 0;
+                    Draw_stop = 0;
                 }
             }
-            else if (D_80098824 == 0)
+            else if (Draw_stop == 0)
             {
                 Disp_env[0].draw.ofs[1] = 0;
                 Disp_env[0].draw.clip.y = 0;
@@ -438,15 +440,15 @@ void Fade_effect_unfreeze2(void)
                 Disp_env[1].draw.isbg   = 1;
                 Disp_env[1].draw.dtd    = 0;
                 Disp_env[1].draw.dfe    = 1;
-                D_80098810              = 0;
-                D_80098824              = 0;
+                Disp_ot_skip            = 0;
+                Draw_stop               = 0;
 
-                D_80098A6B++;
+                Fade_routine_3++;
             }
             break;
         case 1:
-            D_80098810 = 0;
-            Fade_busy  = 0;
+            Disp_ot_skip = 0;
+            Fade_busy    = 0;
             Thread_exit();
             break;
     }
@@ -463,19 +465,19 @@ void Fade_effect_spin_zoom(void)
     sint32 mode;
     sint32 scale;
 
-    D_80098810 = 0;
-    prims      = D_80098E70[CODE800133D8_DISPLAY_INDEX];
-    frame      = D_80098A6C;
-    mode       = D_80098A6B;
+    Disp_ot_skip = 0;
+    prims        = Screen_tile_prim[CODE800133D8_DISPLAY_INDEX];
+    frame        = Fade_timer;
+    mode         = Fade_routine_3;
     if ((frame & 3) == 0)
     {
-        color = D_80097A60[mode][0];
+        color = Fade_spin_rgb_tbl[mode][0];
     }
     else
     {
-        color = D_80097A60[mode][1];
+        color = Fade_spin_rgb_tbl[mode][1];
     }
-    tpage = D_80097A78[mode];
+    tpage = Fade_spin_tpage_tbl[mode];
     scale = frame * 200 + 256;
     if (mode == 1)
     {
@@ -492,23 +494,23 @@ void Fade_effect_spin_zoom(void)
         *(uint32 *)&p->r0 = color;
         p->tpage          = (p->tpage & 0x7F) | tpage;
         p->clut           = GetClut(0, 0x1F0);
-        p->x0             = D_80099190[CODE178_QUAD_CORNER(i, 0)].value;
-        p->y0             = D_80099192[CODE178_QUAD_CORNER(i, 0)].value;
-        p->x1             = D_80099190[CODE178_QUAD_CORNER(i, 1)].value;
-        p->y1             = D_80099192[CODE178_QUAD_CORNER(i, 1)].value;
-        p->x2             = D_80099190[CODE178_QUAD_CORNER(i, 2)].value;
-        p->y2             = D_80099192[CODE178_QUAD_CORNER(i, 2)].value;
-        p->x3             = D_80099190[CODE178_QUAD_CORNER(i, 3)].value;
-        p->y3             = D_80099192[CODE178_QUAD_CORNER(i, 3)].value;
+        p->x0             = Screen_grid_x[CODE178_QUAD_CORNER(i, 0)].value;
+        p->y0             = Screen_grid_y[CODE178_QUAD_CORNER(i, 0)].value;
+        p->x1             = Screen_grid_x[CODE178_QUAD_CORNER(i, 1)].value;
+        p->y1             = Screen_grid_y[CODE178_QUAD_CORNER(i, 1)].value;
+        p->x2             = Screen_grid_x[CODE178_QUAD_CORNER(i, 2)].value;
+        p->y2             = Screen_grid_y[CODE178_QUAD_CORNER(i, 2)].value;
+        p->x3             = Screen_grid_x[CODE178_QUAD_CORNER(i, 3)].value;
+        p->y3             = Screen_grid_y[CODE178_QUAD_CORNER(i, 3)].value;
         addPrim(&Disp_env_ptr->tag78, p);
     }
-    if (++D_80098A6C >= 64)
+    if (++Fade_timer >= 64)
     {
-        D_80098A70 = 1;
-        Fade_work  = 0;
-        D_80098A6B = 0;
-        D_80098A76 = 255;
-        D_80098A6A++;
+        Fade_enable    = 1;
+        Fade_work      = 0;
+        Fade_routine_3 = 0;
+        Fade_level     = 255;
+        Fade_routine_2++;
     }
 }
 
@@ -529,43 +531,43 @@ void Fade_effect_disc_open(void)
         case 0:
             for (i = 0; i < 32; i++)
             {
-                D_80099AD8[i].value = rcos(i << 7);
-                D_80099ADA[i].value = rsin(i << 7);
+                Fade_circle_x[i].value = rcos(i << 7);
+                Fade_circle_y[i].value = rsin(i << 7);
             }
             for (j = 0; j < 2; j++)
             {
                 for (i = 0; i < 32; i++)
                 {
-                    g4                 = &D_800991D8[j][i];
+                    g4                 = &Fade_shade_prim[j][i];
                     g4->tag            = 0x08000000;
                     *(uint32 *)&g4->r0 = 0x3AFFFFFF;
                     *(uint32 *)&g4->r1 = 0xFFFFFF;
                     *(uint32 *)&g4->r2 = 0;
                     *(uint32 *)&g4->r3 = 0;
                 }
-                SetDrawMode(&D_80098160[j], 1, 1, 0x140, NULL);
+                SetDrawMode(&Fade_shade_mode[j], 1, 1, 0x140, NULL);
             }
             CODE178_FADE_WORK.routine_3++;
             break;
         case 1:
-            D_80098810 = 0;
-            j          = CODE178_FADE_WORK.flags04 * 4;
-            link       = Disp_env_ptr;
+            Disp_ot_skip = 0;
+            j            = CODE178_FADE_WORK.flags04 * 4;
+            link         = Disp_env_ptr;
             for (i = 0; i < 32; i++)
             {
                 index = CODE800133D8_DISPLAY_INDEX;
-                p     = D_800991D8[index] + i;
+                p     = Fade_shade_prim[index] + i;
                 p->x0 = 160;
                 p->y0 = 120;
                 p->x1 = 160;
                 p->y1 = 120;
-                p->x2 = ((D_80099AD8[i].value * j) >> 12) + 160;
-                p->y2 = ((D_80099ADA[i].value * j) >> 12) + 120;
-                p->x3 = ((D_80099AD8[(i + 1) & 0x1F].value * j) >> 12) + 160;
-                p->y3 = ((D_80099ADA[(i + 1) & 0x1F].value * j) >> 12) + 120;
+                p->x2 = ((Fade_circle_x[i].value * j) >> 12) + 160;
+                p->y2 = ((Fade_circle_y[i].value * j) >> 12) + 120;
+                p->x3 = ((Fade_circle_x[(i + 1) & 0x1F].value * j) >> 12) + 160;
+                p->y3 = ((Fade_circle_y[(i + 1) & 0x1F].value * j) >> 12) + 120;
                 addPrim(&link->tag78, p);
             }
-            addPrim(&Disp_env_ptr->tag78, &D_80098160[index]);
+            addPrim(&Disp_env_ptr->tag78, &Fade_shade_mode[index]);
             if (++CODE178_FADE_WORK.flags04 >= 64)
             {
                 CODE178_FADE_WORK.enabled   = 1;
@@ -598,44 +600,44 @@ void Fade_effect_iris_close(void)
         case 0:
             for (i = 0; i < 32; i++)
             {
-                D_80099AD8[i].value = rcos(i << 7);
-                D_80099ADA[i].value = rsin(i << 7);
+                Fade_circle_x[i].value = rcos(i << 7);
+                Fade_circle_y[i].value = rsin(i << 7);
             }
             for (j = 0; j < 2; j++)
             {
                 for (i = 0; i < 32; i++)
                 {
-                    g4                             = &D_800991D8[j][i];
+                    g4                             = &Fade_shade_prim[j][i];
                     *(uint32 *)g4                  = 0x08000000;
                     ((CODE178_G4_WORDS *)g4)->rgb0 = 0x3A000000;
                     ((CODE178_G4_WORDS *)g4)->rgb1 = 0;
                     ((CODE178_G4_WORDS *)g4)->rgb2 = 0xFFFFFF;
                     ((CODE178_G4_WORDS *)g4)->rgb3 = 0xFFFFFF;
                 }
-                SetDrawMode(&D_80098160[j], 1, 1, 0x140, NULL);
+                SetDrawMode(&Fade_shade_mode[j], 1, 1, 0x140, NULL);
             }
             CODE178_FADE_WORK.flags04 = 60;
             CODE178_FADE_WORK.routine_3++;
             break;
         case 1:
-            D_80098810 = 0;
-            j          = CODE178_FADE_WORK.flags04 * 4;
-            link       = Disp_env_ptr;
+            Disp_ot_skip = 0;
+            j            = CODE178_FADE_WORK.flags04 * 4;
+            link         = Disp_env_ptr;
             for (i = 0; i < 32; i++)
             {
                 index = CODE800133D8_DISPLAY_INDEX;
-                p     = &D_800991D8[index][i];
-                p->x0 = ((D_80099AD8[i].value * j) >> 12) + 160;
-                p->y0 = ((D_80099ADA[i].value * j) >> 12) + 120;
-                p->x1 = ((D_80099AD8[(i + 1) & 0x1F].value * j) >> 12) + 160;
-                p->y1 = ((D_80099ADA[(i + 1) & 0x1F].value * j) >> 12) + 120;
-                p->x2 = ((D_80099AD8[i].value * 105) >> 11) + 160;
-                p->y2 = ((D_80099ADA[i].value * 105) >> 11) + 120;
-                p->x3 = ((D_80099AD8[(i + 1) & 0x1F].value * 105) >> 11) + 160;
-                p->y3 = ((D_80099ADA[(i + 1) & 0x1F].value * 105) >> 11) + 120;
+                p     = &Fade_shade_prim[index][i];
+                p->x0 = ((Fade_circle_x[i].value * j) >> 12) + 160;
+                p->y0 = ((Fade_circle_y[i].value * j) >> 12) + 120;
+                p->x1 = ((Fade_circle_x[(i + 1) & 0x1F].value * j) >> 12) + 160;
+                p->y1 = ((Fade_circle_y[(i + 1) & 0x1F].value * j) >> 12) + 120;
+                p->x2 = ((Fade_circle_x[i].value * 105) >> 11) + 160;
+                p->y2 = ((Fade_circle_y[i].value * 105) >> 11) + 120;
+                p->x3 = ((Fade_circle_x[(i + 1) & 0x1F].value * 105) >> 11) + 160;
+                p->y3 = ((Fade_circle_y[(i + 1) & 0x1F].value * 105) >> 11) + 120;
                 addPrim(&link->tag78, p);
             }
-            addPrim(&Disp_env_ptr->tag78, &D_80098160[index]);
+            addPrim(&Disp_env_ptr->tag78, &Fade_shade_mode[index]);
             if (--CODE178_FADE_WORK.flags04 == 0)
             {
                 CODE178_FADE_WORK.flags04 = 5;
@@ -656,18 +658,18 @@ void Fade_effect_iris_close(void)
             for (i = 0, ot = Disp_env_ptr; i < 32; i++)
             {
                 index = CODE800133D8_DISPLAY_INDEX;
-                p     = &D_800991D8[index][i];
-                p->x0 = ((D_80099AD8[i].value * j) >> 12) + 160;
-                p->y0 = ((D_80099ADA[i].value * j) >> 12) + 120;
-                p->x1 = ((D_80099AD8[(i + 1) & 0x1F].value * j) >> 12) + 160;
-                p->y1 = ((D_80099ADA[(i + 1) & 0x1F].value * j) >> 12) + 120;
-                p->x2 = ((D_80099AD8[i].value * outer) >> 12) + 160;
-                p->y2 = ((D_80099ADA[i].value * outer) >> 12) + 120;
-                p->x3 = ((D_80099AD8[(i + 1) & 0x1F].value * outer) >> 12) + 160;
-                p->y3 = ((D_80099ADA[(i + 1) & 0x1F].value * outer) >> 12) + 120;
+                p     = &Fade_shade_prim[index][i];
+                p->x0 = ((Fade_circle_x[i].value * j) >> 12) + 160;
+                p->y0 = ((Fade_circle_y[i].value * j) >> 12) + 120;
+                p->x1 = ((Fade_circle_x[(i + 1) & 0x1F].value * j) >> 12) + 160;
+                p->y1 = ((Fade_circle_y[(i + 1) & 0x1F].value * j) >> 12) + 120;
+                p->x2 = ((Fade_circle_x[i].value * outer) >> 12) + 160;
+                p->y2 = ((Fade_circle_y[i].value * outer) >> 12) + 120;
+                p->x3 = ((Fade_circle_x[(i + 1) & 0x1F].value * outer) >> 12) + 160;
+                p->y3 = ((Fade_circle_y[(i + 1) & 0x1F].value * outer) >> 12) + 120;
                 addPrim(&ot->tag78, p);
             }
-            addPrim(&Disp_env_ptr->tag78, &D_80098160[index]);
+            addPrim(&Disp_env_ptr->tag78, &Fade_shade_mode[index]);
             break;
     }
 }
@@ -691,34 +693,34 @@ void Fade_effect_shutter_close(void)
             {
                 for (j = 0; j < 2; j++)
                 {
-                    g4                 = &D_800991D8[i][j];
+                    g4                 = &Fade_shade_prim[i][j];
                     g4->tag            = 0x08000000;
                     *(uint32 *)&g4->r0 = 0x3A000000;
                     *(uint32 *)&g4->r1 = 0;
                     *(uint32 *)&g4->r2 = 0x00303030;
                     *(uint32 *)&g4->r3 = 0x00303030;
                 }
-                SetDrawMode(&D_80098160[i], 1, 1, 0x140, NULL);
+                SetDrawMode(&Fade_shade_mode[i], 1, 1, 0x140, NULL);
             }
             CODE178_FADE_WORK.flags04 = 60;
             CODE178_FADE_WORK.routine_3++;
             break;
         case 1:
-            index      = CODE800133D8_DISPLAY_INDEX;
-            link       = Disp_env_ptr;
-            D_80098810 = 0;
-            p          = &D_800991D8[index][0];
-            i          = (60 - CODE178_FADE_WORK.flags04) * 3;
-            p->x0      = 0;
-            p->y0      = i;
-            p->x1      = 320;
-            p->y1      = i;
-            p->x2      = 0;
-            p->y2      = 0;
-            p->x3      = 320;
-            p->y3      = 0;
+            index        = CODE800133D8_DISPLAY_INDEX;
+            link         = Disp_env_ptr;
+            Disp_ot_skip = 0;
+            p            = &Fade_shade_prim[index][0];
+            i            = (60 - CODE178_FADE_WORK.flags04) * 3;
+            p->x0        = 0;
+            p->y0        = i;
+            p->x1        = 320;
+            p->y1        = i;
+            p->x2        = 0;
+            p->y2        = 0;
+            p->x3        = 320;
+            p->y3        = 0;
             addPrim(&link->tag78, p);
-            p     = &D_800991D8[index][1];
+            p     = &Fade_shade_prim[index][1];
             p->y0 = 240 - i;
             p->y1 = 240 - i;
             p->x0 = 0;
@@ -728,7 +730,7 @@ void Fade_effect_shutter_close(void)
             p->x3 = 320;
             p->y3 = 240;
             addPrim(&link->tag78, p);
-            addPrim(&link->tag78, &D_80098160[index]);
+            addPrim(&link->tag78, &Fade_shade_mode[index]);
             if (--CODE178_FADE_WORK.flags04 == 0)
             {
                 CODE178_FADE_WORK.enabled   = 1;
@@ -754,12 +756,12 @@ void Fade_effect_darken(void)
         case 0:
             for (i = 0; i < 2; i++)
             {
-                tile                 = &D_80098178[i];
+                tile                 = &Fade_dark_tile[i];
                 tile->tag            = 0x03000000;
                 *(uint32 *)&tile->r0 = 0x62080808;
                 *(uint32 *)&tile->x  = 0;
                 *(uint32 *)&tile->w  = 0x00F00140;
-                SetDrawMode(&D_80098160[i], 1, 1, 0x140, NULL);
+                SetDrawMode(&Fade_shade_mode[i], 1, 1, 0x140, NULL);
             }
             CODE178_FADE_WORK.flags04 = 63;
             CODE178_FADE_WORK.routine_3++;
@@ -767,9 +769,9 @@ void Fade_effect_darken(void)
         case 1:
             index = CODE800133D8_DISPLAY_INDEX;
             link  = Disp_env_ptr;
-            addPrim(&link->tag78, &D_80098178[index]);
-            addPrim(&link->tag78, &D_80098160[index]);
-            D_80098810 = 0;
+            addPrim(&link->tag78, &Fade_dark_tile[index]);
+            addPrim(&link->tag78, &Fade_shade_mode[index]);
+            Disp_ot_skip = 0;
             if (--CODE178_FADE_WORK.flags04 == 0)
             {
                 CODE178_FADE_WORK.enabled   = 1;
@@ -792,7 +794,7 @@ void screen_tile_uv_set(void)
     {
         for (j = 0; j < 10; j++)
         {
-            p = &D_80098E70[i][j];
+            p = &Screen_tile_prim[i][j];
             if (j < 5)
             {
                 v    = 0;
@@ -838,11 +840,11 @@ void screen_grid_rotate(sint16 x, sint16 y, sint16 angle, sint16 scale)
 
     for (i = 0; i < 18; i++)
     {
-        dx                  = D_8008214C[i].value - x;
-        dy                  = D_8008214E[i].value - y;
-        trig                = rcos(angle);
-        D_80099190[i].value = x + ((scale * ((dx * trig - dy * rsin(angle)) >> 8)) >> 16);
-        trig2               = rsin(angle);
-        D_80099192[i].value = y + ((scale * ((dx * trig2 + dy * rcos(angle)) >> 8)) >> 16);
+        dx                     = Screen_grid_src_x[i].value - x;
+        dy                     = Screen_grid_src_y[i].value - y;
+        trig                   = rcos(angle);
+        Screen_grid_x[i].value = x + ((scale * ((dx * trig - dy * rsin(angle)) >> 8)) >> 16);
+        trig2                  = rsin(angle);
+        Screen_grid_y[i].value = y + ((scale * ((dx * trig2 + dy * rcos(angle)) >> 8)) >> 16);
     }
 }

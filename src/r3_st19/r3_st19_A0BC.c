@@ -11,9 +11,9 @@ void st19_homing_shot_init(ST19_10C_B *wp)
 {
     wp->routine_0           = 1;
     wp->routine_3           = 0x18;
-    wp->sprite.value_E      = 0x60;
-    wp->sprite.value_F      = 0x20;
-    wp->sprite.value_10     = 8;
+    wp->sprite.u_E          = 0x60;
+    wp->sprite.v_F          = 0x20;
+    wp->sprite.size_10      = 8;
     wp->sprite.mode_0       = 0x3D48002E;
     wp->sprite.color_4.word = 0x2E40E040;
     wp->routine_1           = 0;
@@ -98,13 +98,13 @@ void st19_homing_shot_fly(ST19_10C_B *wp)
     {
         target = st19_homing_shot_aim((ST19_10C_C *)wp);
         Vec_turn_toward(&dir, &target, &wp->sprite.dir_1C, 0x32, 0xFFFB10B);
-        wp->sprite.dir_1C    = dir;
-        wp->value_44.half[0] = (dir.x * 25) >> 2;
-        wp->value_44.half[1] = (dir.y * 25) >> 2;
-        wp->value_48.half[0] = (dir.z * 25) >> 2;
-        wp->position_fixed.v.x += wp->value_44.half[0] << 8;
-        wp->position_fixed.v.y += wp->value_44.half[1] << 8;
-        wp->position_fixed.v.z += wp->value_48.half[0] << 8;
+        wp->sprite.dir_1C     = dir;
+        wp->vel_xy_44.half[0] = (dir.x * 25) >> 2;
+        wp->vel_xy_44.half[1] = (dir.y * 25) >> 2;
+        wp->vel_z_48.half[0]  = (dir.z * 25) >> 2;
+        wp->position_fixed.v.x += wp->vel_xy_44.half[0] << 8;
+        wp->position_fixed.v.y += wp->vel_xy_44.half[1] << 8;
+        wp->position_fixed.v.z += wp->vel_z_48.half[0] << 8;
         Obj_pos_adj_round(&wp->position_fixed.v, &wp->position);
         st19_homing_shot_trail_draw((ST19_TRAIL_B *)wp);
         wp->trail_D4[5]     = wp->trail_D4[4];
@@ -245,7 +245,7 @@ void st19_homing_shot_charge_draw(ST19_10C_C *wp)
         if (t == st19_homing_shot_spark_tbl[i].start_0 + 0x10)
         {
             wp->routine_3--;
-            wp->sprite.value_10 += 8;
+            wp->sprite.size_10 += 8;
         }
     }
 }

@@ -30,7 +30,7 @@ void st1a_w50_31_main_variant_0(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 0x19 && scene->value_10 == 5)
+            if (scene->u_8.b.sub_no == 0x19 && scene->frame_10 == 5)
             {
                 wp->routine_1++;
             }
@@ -52,7 +52,7 @@ void st1a_w50_31_main_variant_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 4 && scene->value_10 == 0x55)
+            if (scene->u_8.b.sub_no == 4 && scene->frame_10 == 0x55)
             {
                 wp->routine_1++;
             }
@@ -99,7 +99,7 @@ void st1a_door_init(STAGE_OBJ *wp)
 
 void st1a_locked_door_0_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     if (Sce_flag_test(0x5A))
     {
         Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[0]), 0x10060200);
@@ -116,7 +116,7 @@ void st1a_locked_door_0_init(STAGE_OBJ *wp)
 
 void st1a_locked_door_1_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     if (Sce_flag_test(0x5B))
     {
         Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[1]), 0x10060200);
@@ -133,7 +133,7 @@ void st1a_locked_door_1_init(STAGE_OBJ *wp)
 
 void st1a_locked_door_2_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     if (Sce_flag_test(0x5C))
     {
         Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[2]), 0x10060200);
@@ -150,7 +150,7 @@ void st1a_locked_door_2_init(STAGE_OBJ *wp)
 
 void st1a_auto_door_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     st1a_door_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
@@ -160,7 +160,7 @@ void st1a_auto_door_init(STAGE_OBJ *wp)
 
 void st1a_event_door_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     if (Sce_flag_test(0x56))
     {
         Map_obj_model_swap(Scr_cell_get(&st1a_door_cell_tbl[4]), 0x10060100);
@@ -192,7 +192,7 @@ void st1a_door_part_init(ST1A_FX *wp)
 
 void st1a_scene_door_init(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     st1a_door_setup(wp);
     wp->u_C.b.byte_C = 2;
     wp->u_E.b.byte_F = 0;
@@ -486,7 +486,7 @@ void st1a_scene_door(STAGE_FX *wp)
     switch (wp->routine_1)
     {
         case 0:
-            if (STAGE_SCENE_BYTE(9) == 0x21 && Scene_work.value_10 == 0)
+            if (STAGE_SCENE_BYTE(9) == 0x21 && Scene_work.frame_10 == 0)
             {
                 wp->routine_1++;
             }
@@ -627,7 +627,7 @@ void st1a_w50_37_init(STAGE_OBJ *wp)
 
 void st1a_w50_37_init_variant_0(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     st1a_w50_37_setup(wp);
     wp->u_C.b.byte_C = 0;
     wp->u_C.b.byte_D = 0;
@@ -691,7 +691,7 @@ void st1a_w50_37_init_variant_3(STAGE_OBJ *wp)
     wp->kind_2                  = 0x37;
     wp->variant_3               = 3;
     wp->position_fixed_prev.pad = 0x2C808080;
-    wp->value_48.value          = 0;
+    wp->vel_z_48.value          = 0;
     wp->routine_0               = 1;
     wp->routine_1               = 0;
     wp->routine_2               = 0;
@@ -780,13 +780,13 @@ void st1a_w50_37_main_variant_0(STAGE_EV *wp)
             if ((pl->rotation.y & 0xFFF) > 0x800)
             {
                 Pl_demo_pad[0] = 0;
-                pl->flags_bd |= 0x10;
-                pl->pos_438   = pl->position;
-                pl->fixed_428 = pl->position_fixed;
-                pl->value_442 = 0x800;
-                pl->value_440 = 0;
-                pl->value_444 = 0;
-                wp->routine_1 = 8;
+                pl->flags_bd   |= 0x10;
+                pl->pos_438     = pl->position;
+                pl->fixed_428   = pl->position_fixed;
+                pl->rot_saved_y = 0x800;
+                pl->rot_saved_x = 0;
+                pl->rot_saved_z = 0;
+                wp->routine_1   = 8;
             }
             else
             {
@@ -797,13 +797,13 @@ void st1a_w50_37_main_variant_0(STAGE_EV *wp)
             if ((pl->rotation.y & 0xFFF) < 0x800)
             {
                 Pl_demo_pad[0] = 0;
-                pl->flags_bd |= 0x10;
-                pl->pos_438   = pl->position;
-                pl->fixed_428 = pl->position_fixed;
-                pl->value_442 = 0x800;
-                pl->value_440 = 0;
-                pl->value_444 = 0;
-                wp->routine_1 = 8;
+                pl->flags_bd   |= 0x10;
+                pl->pos_438     = pl->position;
+                pl->fixed_428   = pl->position_fixed;
+                pl->rot_saved_y = 0x800;
+                pl->rot_saved_x = 0;
+                pl->rot_saved_z = 0;
+                wp->routine_1   = 8;
             }
             else
             {
@@ -815,7 +815,7 @@ void st1a_w50_37_main_variant_0(STAGE_EV *wp)
             wp->routine_1++;
             // fall through
         case 9:
-            Pl_demo_pad[0] = pl->value_124;
+            Pl_demo_pad[0] = pl->key_forward;
             if (pl->position.z > 0x300)
             {
                 Pl_demo_pad[0] = 0;
@@ -858,14 +858,14 @@ void st1a_w50_37_main_variant_1(ST1A_FOLLOWER *wp)
 
 void st1a_w50_37_main_variant_2(STAGE_OBJ *wp)
 {
-    wp->value_48.value = (wp->value_48.value + 8) & 0xFFF;
+    wp->vel_z_48.value = (wp->vel_z_48.value + 8) & 0xFFF;
 }
 
 void st1a_w50_37_main_variant_3(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     child        = wp->child_44;
-    wp->child_48 = child->value_48.value;
+    wp->child_48 = child->vel_z_48.value;
 }
 
 void st1a_obj_nop_27f14(void)
@@ -1054,7 +1054,7 @@ void st1a_w50_3b_main_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
     switch (wp->routine_2)
     {
         case 0:
-            if (scene->u_8.byte[1] == 0xF && scene->value_10 == 0x258)
+            if (scene->u_8.b.sub_no == 0xF && scene->frame_10 == 0x258)
             {
                 wp->frame_E = 0;
                 wp->value_C = -1;
@@ -1063,7 +1063,7 @@ void st1a_w50_3b_main_1(STAGE_FX *wp, STAGE_SCENE_WORK *scene)
             }
             break;
         case 1:
-            if (scene->value_10 == 0x268)
+            if (scene->frame_10 == 0x268)
             {
                 wp->value_C = 0;
                 wp->routine_2++;

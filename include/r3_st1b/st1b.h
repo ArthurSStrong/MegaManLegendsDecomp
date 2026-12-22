@@ -28,7 +28,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 value_4;                          // 04
@@ -52,26 +52,26 @@ typedef struct
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 turn_64;                         // 64
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x28];                 // 7C
-    uint8 value_A4;                         // A4
+    uint8 frame_A4;                         // A4
     uint8 reservedA5;                       // A5
-    sint8 value_A6;                         // A6
-    sint8 value_A7;                         // A7
+    sint8 step_flag_A6;                     // A6
+    sint8 step_ctl_A7;                      // A7
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0x10];                 // B4
-    STCOM_SVECTOR value_C4;                 // C4
+    STCOM_SVECTOR view_pos_C4;              // C4
     uint8 reservedCC[0x8C];                 // CC
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180: the talk camera's point
+    STCOM_SVECTOR joint_180;                // 180: the talk camera's point
     uint8 reserved188[0x1C0];               // 188
     ST1B_ACTOR_CTL ctl;                     // 348
     ST1B_ACTOR_CTL ctl2;                    // 368
@@ -129,17 +129,17 @@ typedef struct ST1B_STCOM01_WORK
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 rot_goal_64;                     // 64: angle the slot turns toward
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    uint32 value_78;                        // 78
+    uint32 box_78;                          // 78
     uint8 reserved7C[0x2B];                 // 7C
-    sint8 state_A7;                         // A7: negative ends routine_2's step
+    sint8 step_ctl_A7;                      // A7: negative ends routine_2's step
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC: animation (stcom01_walk_anim picks it)
     uint8 anim_prev_AD;                     // AD
     uint8 reservedAE[2];                    // AE
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x1E8];               // 160
@@ -246,17 +246,17 @@ struct ST1B_VIEW
     STCOM_FIXED_VECTOR position_fixed;      // 1C
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    sint16 value_44;                        // 44
+    sint16 vel_x_44;                        // 44
     uint8 reserved46[0x2];                  // 46
-    sint16 value_48;                        // 48
+    sint16 vel_z_48;                        // 48
     uint8 reserved4A[0xA];                  // 4A
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     sint16 value_64;                        // 64
     uint8 reserved66[0x8];                  // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[0x8];                  // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x1C];                 // 7C
     sint32 value_98;                        // 98
     uint8 reserved9C[0x8];                  // 9C
@@ -314,7 +314,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 reserved04[4];                    // 04
@@ -332,7 +332,7 @@ typedef struct
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
     uint8 reserved64[0x43];                 // 64
-    sint8 value_A7;                         // A7: negative at the end of the animation
+    sint8 step_ctl_A7;                      // A7: negative at the end of the animation
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -393,7 +393,7 @@ extern uint8 st1b_room_list_1204[];
 extern uint8 st1b_event_camera[];
 extern STAGE_SCRIPT_ENTRY st1b_event_slot_tbl[];
 extern STAGE_ROOM_FUNC st1b_event_script[];
-extern uint8 D_8010E91C[];
+extern uint8 st1b_w5a4_06_01_wait_tbl[];
 extern uint8 st1b_room2_script_4_list;
 extern uint8 st1b_room6_script_list;
 extern STAGE_OBJ_FUNC st1b_w5a4_06_01_tbl[];

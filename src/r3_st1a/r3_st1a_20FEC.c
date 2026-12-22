@@ -14,7 +14,7 @@ void st1a_shl30_init(ST1A_PIECES *wp)
     wp->routine_1 = 0;
     wp->routine_2 = 0;
     wp->routine_3 = 0;
-    wp->value_F   = 0;
+    wp->num_F     = 0;
     wp->flags_0 |= 0x46;
     st1a_shl30_aim(wp);
     wp->color_B4 = 0x02202020;
@@ -23,7 +23,7 @@ void st1a_shl30_init(ST1A_PIECES *wp)
     {
         ((uint32 *)wp->piece_CC)[i] = 0;
     }
-    wp->value_78 = (sint32)st1a_shl30_box;
+    wp->box_78 = (sint32)st1a_shl30_box;
     st1a_shl30_atari_set(wp);
 }
 
@@ -32,8 +32,8 @@ void st1a_shl30_main(ST1A_PIECES *wp)
     sint32 v;
     sint8 f;
 
-    f           = wp->value_F;
-    wp->value_F = (f < 0x40) ? f + 8 : 0x40;
+    f         = wp->num_F;
+    wp->num_F = (f < 0x40) ? f + 8 : 0x40;
     if (wp->value_E != 0)
     {
         Close_SHL_WORK(wp);
@@ -42,7 +42,7 @@ void st1a_shl30_main(ST1A_PIECES *wp)
     v = st1a_shl30_wall_check(wp);
     if (v != 0)
     {
-        wp->value_F = v;
+        wp->num_F = v;
     }
     if (st1a_shl30_hit_check(wp))
     {
@@ -102,7 +102,7 @@ void st1a_shl30_aim(ST1A_PIECES *wp)
     wp->velocity.y                     = (uint32)(v.y * 47) >> 1;
     wp->velocity.z                     = (uint32)(v.z * 47) >> 1;
     v.x = v.y = 0x1400;
-    v.z       = wp->value_F << 6;
+    v.z       = wp->num_F << 6;
     ScaleMatrix(&wp->matrix_8C.m, &v);
 }
 
@@ -117,7 +117,7 @@ void st1a_shl30_atari_set(ST1A_PIECES *wp)
     step.x = wp->velocity.x << 8;
     step.y = wp->velocity.y << 8;
     step.z = wp->velocity.z << 8;
-    for (i = 0; i < wp->value_F / 8; i++)
+    for (i = 0; i < wp->num_F / 8; i++)
     {
         n      = i * 8 + 6;
         pos.x  = (wp->position_fixed.v.x + step.x * n) >> 16;
@@ -127,14 +127,14 @@ void st1a_shl30_atari_set(ST1A_PIECES *wp)
         prev.x = (wp->position_fixed.v.x + step.x * n) >> 16;
         prev.y = (wp->position_fixed.v.y + step.y * n) >> 16;
         prev.z = (wp->position_fixed.v.z + step.z * n) >> 16;
-        Set_Atari2(&pos, 0x48, &prev, 0x48, 0x200, 0xA000, wp->value_1,
+        Set_Atari2(&pos, 0x48, &prev, 0x48, 0x200, 0xA000, wp->work_id_1,
                    (uint32 *)wp->piece_CC + i, 0x9000030, 0, 0x80);
         (wp->piece_CC + i)->words[0] = 0;
         (wp->piece_CC + i)->words[1] = 0;
     }
-    if ((wp->value_F & 7) && i < 8)
+    if ((wp->num_F & 7) && i < 8)
     {
-        n      = i * 8 + wp->value_F % 8;
+        n      = i * 8 + wp->num_F % 8;
         pos.x  = (wp->position_fixed.v.x + step.x * n) >> 16;
         pos.y  = (wp->position_fixed.v.y + step.y * n) >> 16;
         pos.z  = (wp->position_fixed.v.z + step.z * n) >> 16;
@@ -142,7 +142,7 @@ void st1a_shl30_atari_set(ST1A_PIECES *wp)
         prev.x = (wp->position_fixed.v.x + step.x * n) >> 16;
         prev.y = (wp->position_fixed.v.y + step.y * n) >> 16;
         prev.z = (wp->position_fixed.v.z + step.z * n) >> 16;
-        Set_Atari2(&pos, 0x48, &prev, 0x48, 0x200, 0xA000, wp->value_1,
+        Set_Atari2(&pos, 0x48, &prev, 0x48, 0x200, 0xA000, wp->work_id_1,
                    (uint32 *)wp->piece_CC + i, 0x9000030, 0, 0x80);
         (wp->piece_CC + i)->words[0] = 0;
         (wp->piece_CC + i)->words[1] = 0;
@@ -160,7 +160,7 @@ sint32 st1a_shl30_wall_check(ST1A_PIECES *wp)
     step.x = wp->velocity.x << 8;
     step.y = wp->velocity.y << 8;
     step.z = wp->velocity.z << 8;
-    for (i = 0; i < wp->value_F; i++)
+    for (i = 0; i < wp->num_F; i++)
     {
         pos.x  = (wp->position_fixed.v.x + step.x * (uint8)(i + 1)) >> 16;
         pos.y  = (wp->position_fixed.v.y + step.y * (uint8)(i + 1)) >> 16;
@@ -191,7 +191,7 @@ sint32 st1a_shl30_hit_check(ST1A_PIECES *wp)
     uint8 i;
 
     i = 0;
-    while (i < wp->value_F / 8)
+    while (i < wp->num_F / 8)
     {
         if ((wp->piece_CC + i)->words[0] & 0xFF000000)
         {
@@ -221,7 +221,7 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
 
     if (wp->variant_3 < 2)
     {
-        wp->data_78  = st1a_shl32_box;
+        wp->box_78   = st1a_shl32_box;
         wp->value_BC = 0;
         wp->value_C0 = 0;
         wp->hit_C4   = 0;
@@ -275,7 +275,7 @@ void st1a_shl32_init(ST1A_DEBRIS *wp)
         wp->velocity.x          = (wp->velocity.x * st1a_shl32_speed_scale[0]) >> 8;
         wp->velocity.y          = 0;
         wp->velocity.z          = (wp->velocity.z * st1a_shl32_speed_scale[0]) >> 8;
-        wp->data_78             = st1a_shl32_box;
+        wp->box_78              = st1a_shl32_box;
         wp->accel.x             = 0;
         wp->accel.y             = 0;
         wp->accel.z             = 0;
@@ -357,7 +357,7 @@ void st1a_shl32_fall(ST1A_DEBRIS *wp)
     if (wp->variant_3 != 0)
     {
         top = 0x800;
-        if (STAGE_GAME.value_5B >= 2)
+        if (STAGE_GAME.difficulty >= 2)
         {
             top = 0x900;
         }
@@ -438,7 +438,7 @@ void st1a_shl32_shrink(ST1A_DEBRIS *wp)
 
 void st1a_shl32_atari_set(ST1A_DEBRIS *wp)
 {
-    Set_Atari(&wp->position, 0x40, 0, 0xA000, wp->value_1, &wp->hit_C4, 0x4000040, 0, 0x80);
+    Set_Atari(&wp->position, 0x40, 0, 0xA000, wp->work_id_1, &wp->hit_C4, 0x4000040, 0, 0x80);
     wp->hit_C4 = 0;
 }
 
@@ -539,7 +539,7 @@ void st1a_shl33_init(ST1A_DART *wp)
         wp->value_BC[1] = 0;
         wp->value_BC[2] = 0;
         wp->value_BC[3] = 0;
-        wp->data_78     = st1a_shl33_box;
+        wp->box_78      = st1a_shl33_box;
         wp->flags_0 |= 6;
         wp->dir_CC = wp->velocity;
         Model_work_init(wp, &wp->variant_3);
@@ -590,9 +590,9 @@ void st1a_shl33_charge(ST1A_DART *wp)
         wp->fire_C    = 0;
         wp->routine_2 = 0;
         wp->routine_0 = 5;
-        v.x           = STAGE_PL.value_3A8 - wp->position.x;
-        v.y           = STAGE_PL.value_3AA - wp->position.y;
-        v.z           = STAGE_PL.value_3AC - wp->position.z;
+        v.x           = STAGE_PL.parts_posl_0_x - wp->position.x;
+        v.y           = STAGE_PL.parts_posl_0_y - wp->position.y;
+        v.z           = STAGE_PL.parts_posl_0_z - wp->position.z;
         VectorNormalS(&v, &wp->velocity);
         wp->dir_CC     = wp->velocity;
         dir            = wp->dir_CC;
@@ -738,7 +738,7 @@ void st1a_shl33_burst(ST1A_10C *wp)
             count = 3;
             angle = ratan2(Player_work.position.x - wp->position.x,
                            Player_work.position.z - wp->position.z);
-            if (STAGE_GAME.value_5B >= 2)
+            if (STAGE_GAME.difficulty >= 2)
             {
                 count = 5;
             }
@@ -768,17 +768,17 @@ void st1a_shl33_burst(ST1A_10C *wp)
 
 void st1a_shl33_atari_set(ST1A_10C *wp)
 {
-    if (STAGE_GAME.value_5B >= 2)
+    if (STAGE_GAME.difficulty >= 2)
     {
-        Set_Atari(&wp->position, wp->position_AC.pad / 2, 0, 0xA000, wp->value_1, &wp->value_C4,
+        Set_Atari(&wp->position, wp->position_AC.pad / 2, 0, 0xA000, wp->work_id_1, &wp->hit_C4,
                       0x040A0060, 0, 0x80);
     }
     else
     {
-        Set_Atari(&wp->position, wp->position_AC.pad / 2, 0, 0xA000, wp->value_1, &wp->value_C4,
+        Set_Atari(&wp->position, wp->position_AC.pad / 2, 0, 0xA000, wp->work_id_1, &wp->hit_C4,
                       0x040A0040, 0, 0x80);
     }
-    wp->value_C4 = 0;
+    wp->hit_C4 = 0;
 }
 
 // Same code as st1a_explosion_open. Not referenced.
@@ -910,7 +910,7 @@ void st1a_shl34_init(ST1A_COPY *wp)
     wp->flags_0 |= 0x26;
     wp->value_64                = 0;
     wp->model_88                = wp->ctl.owner_34->model_88;
-    wp->position_AC.pad         = wp->value_D;
+    wp->position_AC.pad         = wp->part_no_D;
     wp->ctl.flags_0             = 0x50;
     wp->ctl.scale_38            = 0x1000;
     *(sint32 *)&wp->ctl.timer_4 = 0;
@@ -919,7 +919,7 @@ void st1a_shl34_init(ST1A_COPY *wp)
     wp->ctl.scale_3C            = 0x1000;
     wp->ctl.scale_40            = 0x1000;
     wp->life_6E                 = 0x400;
-    wp->data_78                 = st1a_shl34_box;
+    wp->box_78                  = st1a_shl34_box;
     wp->routine_0               = 1;
     wp->routine_1               = 0;
     wp->color_B4                = 0x808080;
@@ -943,7 +943,7 @@ void st1a_shl34_main(ST1A_COPY *wp)
     {
         if (flags & 0x10)
         {
-            wp->position           = ctl->owner_34->part_180[wp->value_D];
+            wp->position           = ctl->owner_34->part_180[wp->part_no_D];
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->position_fixed.v.y = wp->position.y << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
@@ -970,8 +970,8 @@ void st1a_shl34_main(ST1A_COPY *wp)
         }
         else
         {
-            wp->position.x         = ctl->owner_34->part_180[wp->value_D].x;
-            wp->position.z         = ctl->owner_34->part_180[wp->value_D].z;
+            wp->position.x         = ctl->owner_34->part_180[wp->part_no_D].x;
+            wp->position.z         = ctl->owner_34->part_180[wp->part_no_D].z;
             wp->position_fixed.v.x = wp->position.x << 16;
             wp->position_fixed.v.z = wp->position.z << 16;
         }
@@ -983,7 +983,7 @@ void st1a_shl34_main(ST1A_COPY *wp)
         ctl->flags_0 &= ~0x10;
         wp->position.y -= 0x400;
         wp->position_fixed.v.y = wp->position.y << 16;
-        ctl->value_48          = ST1A_ABS(ctl->owner_34->part_180[6].y - 0x400);
+        ctl->height_48         = ST1A_ABS(ctl->owner_34->part_180[6].y - 0x400);
     }
     if (ctl->owner_34->flags_F & 0x40)
     {
@@ -991,13 +991,13 @@ void st1a_shl34_main(ST1A_COPY *wp)
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~0x10;
     }
-    if ((ctl->owner_34->flags_E & 2) && wp->value_D < 7)
+    if ((ctl->owner_34->flags_E & 2) && wp->part_no_D < 7)
     {
         wp->routine_1             = 3;
         *(uint16 *)&wp->routine_2 = 0;
         ctl->flags_0 &= ~0x50;
     }
-    if ((ctl->owner_34->flags_E & 1) && wp->value_D >= 8)
+    if ((ctl->owner_34->flags_E & 1) && wp->part_no_D >= 8)
     {
         wp->routine_1             = 3;
         *(uint16 *)&wp->routine_2 = 0;
@@ -1006,10 +1006,10 @@ void st1a_shl34_main(ST1A_COPY *wp)
     st1a_shl34_action_tbl[wp->routine_1](wp);
     if (ctl->flags_0 & 0x40)
     {
-        wp->matrix_8C = ctl->owner_34->matrix_240[wp->value_D];
+        wp->matrix_8C = ctl->owner_34->matrix_240[wp->part_no_D];
     }
     wp->position_AC     = wp->position;
-    wp->position_AC.pad = wp->value_D;
+    wp->position_AC.pad = wp->part_no_D;
     if (ctl->flags_0 & 1)
     {
         wp->routine_1             = 0;
@@ -1053,7 +1053,7 @@ void st1a_shl34_appear(ST1A_COPY *wp)
             wp->routine_2++;
             // fall through
         case 1:
-            ctl->value_48 -= wp->speed_46;
+            ctl->height_48 -= wp->speed_46;
             if (wp->color_B4 < 0x2E808080)
             {
                 wp->color_B4 += 0x80808;
@@ -1076,13 +1076,13 @@ void st1a_shl34_appear(ST1A_COPY *wp)
                 fx->sprite.position.z += (rand() & 0xFF) - 0x80;
             }
             ctl->timer_4++;
-            if (ctl->value_48 < 0)
+            if (ctl->height_48 < 0)
             {
                 if (!(ctl->owner_34->flags_F & 0x20))
                 {
                     ctl->owner_34->flags_F |= 0x20;
                     Swing_Camera2(0x10, 0x400, 0x2000, &wp->position);
-                    if (wp->value_D == 5)
+                    if (wp->part_no_D == 5)
                     {
                         fx = Open_EFFECT_WORK();
                         if (fx != NULL)
@@ -1111,7 +1111,7 @@ void st1a_shl34_appear(ST1A_COPY *wp)
             if (--ctl->timer_4 < 0)
             {
                 wp->routine_2++;
-                wp->speed_46 = (ctl->owner_34->part_180[wp->value_D].y - wp->position.y) / 60;
+                wp->speed_46 = (ctl->owner_34->part_180[wp->part_no_D].y - wp->position.y) / 60;
                 ctl->timer_4 = 0x3C;
                 ctl->owner_34->flags_F |= 0x10;
             }
@@ -1119,7 +1119,7 @@ void st1a_shl34_appear(ST1A_COPY *wp)
         case 3:
             if (--ctl->timer_4 < 0)
             {
-                wp->position.y         = ctl->owner_34->part_180[wp->value_D].y;
+                wp->position.y         = ctl->owner_34->part_180[wp->part_no_D].y;
                 wp->position_fixed.v.y = wp->position.y << 16;
                 ctl->flags_0 |= 0x11;
             }
@@ -1168,7 +1168,7 @@ void st1a_shl34_drop(ST1A_COPY *wp)
             }
             else
             {
-                wp->position.y         = ctl->owner_34->part_180[wp->value_D].y;
+                wp->position.y         = ctl->owner_34->part_180[wp->part_no_D].y;
                 wp->position_fixed.v.y = wp->position.y << 16;
                 ctl->flags_0 |= 0x11;
                 ctl->owner_34->flags_F |= 0x10;
@@ -1219,7 +1219,7 @@ void st1a_shl34_dash(ST1A_COPY *wp)
             {
                 wp->flags_0 |= 2;
                 wp->routine_2++;
-                wp->position = ctl->owner_34->part_180[wp->value_D];
+                wp->position = ctl->owner_34->part_180[wp->part_no_D];
                 wp->position_fixed.v.x <<= 16;
                 wp->position_fixed.v.y <<= 16;
                 wp->position_fixed.v.z <<= 16;
@@ -1229,7 +1229,7 @@ void st1a_shl34_dash(ST1A_COPY *wp)
             break;
         case 4:
             wp->color_B4 += 0x101010;
-            wp->position = ctl->owner_34->part_180[wp->value_D];
+            wp->position = ctl->owner_34->part_180[wp->part_no_D];
             wp->position_fixed.v.x <<= 16;
             wp->position_fixed.v.y <<= 16;
             wp->position_fixed.v.z <<= 16;
@@ -1253,7 +1253,7 @@ void st1a_shl35_move(STAGE_PROP *wp)
         Model_work_init(wp, &wp->variant_3);
         wp->kind_2   = 0x35;
         wp->color_B4 = 0x808080;
-        wp->data_78  = NULL;
+        wp->box_78   = NULL;
         wp->routine_0++;
     }
     wp->position_fixed.x = wp->position.x << 16;

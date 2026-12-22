@@ -23,51 +23,51 @@ void st04_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    Map_layer_set(st04_room_layer_tbl[Game_work.value_51]);
-    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.value_51].z0;
+    Map_layer_set(st04_room_layer_tbl[Game_work.area_no]);
+    STAGE_MAP_WORK_PTR->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
     STAGE_MAP_WORK_PTR->x1    = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
     STAGE_MAP_WORK_PTR->z1    = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                     = STAGE_MAP_TBL[Game_work.value_51].cells;
+    cells                     = STAGE_MAP_TBL[Game_work.area_no].cells;
     pl                        = ST04_PL;
     STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
     STAGE_MAP_WORK_PTR->cells = cells;
-    if (Game_work.value_51 == 0)
+    if (Game_work.area_no == 0)
     {
         if (Sce_flag_test(6) && !Sce_flag_test(0x2C))
         {
-            D_8010AABB = 1;
+            st04_room0_exit1_room = 1;
         }
         else
         {
-            D_8010AABB = 0;
+            st04_room0_exit1_room = 0;
         }
-        if (STAGE_GAME_VALUE_52 < 7)
+        if (STAGE_GAME_SCE_NO < 7)
         {
-            D_8010AAA2 = 3;
+            st04_room0_exit0_stage = 3;
         }
         else
         {
-            D_8010AAA2 = 0x1B;
+            st04_room0_exit0_stage = 0x1B;
         }
     }
     pl->value_44E             = 0;
-    spawn                     = st04_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = st04_room_exit_tbl[Game_work.value_51];
+    spawn                     = st04_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->exits = st04_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st04_room_shade_tbl[st04_room_shade_idx[Game_work.value_51]],
-                 st04_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st04_room_shade_tbl[st04_room_shade_idx[Game_work.area_no]],
+                 st04_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st04_room_reset();
 }
 
-// Locks the exits for Game_work.value_52 and resets the room script's routines.
+// Locks the exits for Game_work.sce_no and resets the room script's routines.
 void st04_room_reset(void)
 {
-    Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[STAGE_GAME_VALUE_52]);
-    if (STAGE_GAME_VALUE_52 == 0)
+    Sce_exit_lock_list(st04_exit_lock_ids, st04_exit_lock_tbl[STAGE_GAME_SCE_NO]);
+    if (STAGE_GAME_SCE_NO == 0)
     {
         if (Sce_flag_test(2))
         {
@@ -86,11 +86,11 @@ void st04_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st04_first_script_tbl[Game_work.value_51](&Room_work);
+        st04_first_script_tbl[Game_work.area_no](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st04_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+        st04_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
     }
 }
 
@@ -145,11 +145,11 @@ void st04_room0_script_0(STAGE_ROOM *wp)
                 stcom36_objs_open(2);
                 if (!Sce_flag_test(0x20))
                 {
-                    lead         = Sce_slot_open_keep(&st04_room0_slots[0]);
-                    ep           = Sce_slot_open_keep(&st04_room0_slots[1]);
-                    ep->value_C4 = lead->position;
-                    ep           = Sce_slot_open_keep(&st04_room0_slots[2]);
-                    ep->value_C4 = lead->position;
+                    lead        = Sce_slot_open_keep(&st04_room0_slots[0]);
+                    ep          = Sce_slot_open_keep(&st04_room0_slots[1]);
+                    ep->goal_C4 = lead->position;
+                    ep          = Sce_slot_open_keep(&st04_room0_slots[2]);
+                    ep->goal_C4 = lead->position;
                     Sce_slot_open_keep(&st04_room0_slots[3]);
                     wp->routine_4 = 10;
                 }
@@ -179,10 +179,10 @@ void st04_room0_script_0(STAGE_ROOM *wp)
         case 11:
             if (Player_control_off(&Player_work))
             {
-                Player_work.routine_0 = 3;
-                Player_work.routine_1 = 0;
-                Player_work.value_448 = 0x30;
-                Player_work.value_C   = 0;
+                Player_work.routine_0   = 3;
+                Player_work.routine_1   = 0;
+                Player_work.demo_seq_no = 0x30;
+                Player_work.value_C     = 0;
                 if (wp->routine_5 == 0)
                 {
                     Sce_flag_on(0x60F);
@@ -880,12 +880,12 @@ void st04_event_09_step_0(STAGE_ROOM *wp)
         Sce_script_timer_clear();
         Sce_camera_start(0, 0, 0);
         Sce_camera_work.cmd_C0 = st04_event_09_camera_0;
-        wp->tbl_A4             = st04_event_09_script_0;
+        wp->script_A4          = st04_event_09_script_0;
         wp->routine_6++;
     }
-    if (*(uint8 *)wp->tbl_A4 != 0xFF)
+    if (*(uint8 *)wp->script_A4 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -902,7 +902,7 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
                 Sce_script_timer_clear();
                 Sce_camera_start(0, 0, 0);
                 Sce_camera_work.cmd_C0 = st04_event_09_camera_1;
-                wp->tbl_A4             = st04_event_09_script_1;
+                wp->script_A4          = st04_event_09_script_1;
                 STAGE_PL.routine_0     = 3;
                 STAGE_PL.routine_1     = 1;
                 STAGE_PL.fixed_428.x   = -0x20 << 16;
@@ -910,11 +910,11 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
                 STAGE_PL.fixed_428.z   = 0x130 << 16;
                 STAGE_PL.flags_bd |= 0x10;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-                STAGE_PL.value_440 = 0;
-                STAGE_PL.value_442 = 0;
-                STAGE_PL.value_444 = 0;
-                STAGE_PL.value_448 = 0x30;
-                wp->timer_C        = 10;
+                STAGE_PL.rot_saved_x = 0;
+                STAGE_PL.rot_saved_y = 0;
+                STAGE_PL.rot_saved_z = 0;
+                STAGE_PL.demo_seq_no = 0x30;
+                wp->timer_C          = 10;
                 wp->routine_6++;
                 MojiTaskExec2(1, 0);
             }
@@ -922,7 +922,7 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
         case 1:
             if (--wp->timer_C < 0)
             {
-                STAGE_PL.value_448 = 0x32;
+                STAGE_PL.demo_seq_no = 0x32;
                 wp->routine_6++;
             }
             if (!(Moji_flag & 0x80000000))
@@ -933,7 +933,7 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
             }
             break;
         case 2:
-            if (STAGE_PL.flags_A7 < 0)
+            if (STAGE_PL.step_ctl < 0)
             {
                 wp->timer_C = (rand() & 0x1F) + 0x10;
                 wp->routine_6--;
@@ -946,8 +946,8 @@ void st04_event_09_step_1(STAGE_ROOM *wp)
             }
             break;
     }
-    if (wp->routine_6 != 0 && *(uint8 *)wp->tbl_A4 != 0xFF)
+    if (wp->routine_6 != 0 && *(uint8 *)wp->script_A4 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }

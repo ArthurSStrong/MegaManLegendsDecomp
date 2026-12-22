@@ -18,10 +18,10 @@ typedef struct
     uint32 param[3];
 } C8001F828_LIST;
 
-extern uint8 D_800BEAD8[];
-extern uint8 *D_8009893C;
-extern uint8 D_800987DC;
-extern uint8 D_800BEF88[];
+extern uint8 Print_buf[];
+extern uint8 *Print_ptr;
+extern uint8 Print_page_cur;
+extern uint8 Print_buf_end[];
 
 // Scrolling-layer record; position words at +4 and +8 are wrapped into [0, wrap << 21)
 typedef struct
@@ -76,7 +76,7 @@ typedef struct
 #define C8001F828_BUF_A  ((void *)0x8015BC00)
 #define C8001F828_BUF_B  ((void *)0x8015BD00)
 
-extern uint8 D_80097C64[];
+extern uint8 Print_digit_tbl[];
 
 #define C8001F828_S16(a)   (*(sint16 *)(a))
 #define C8001F828_U16(a)   (*(uint16 *)(a))
@@ -98,8 +98,8 @@ typedef struct
     sint32 y_14;
     C8001F828_XY xy_18;
     C8001F828_XY xy_1c;
-    uint16 w20;
-    uint16 w22;
+    uint16 spd_x_20;
+    uint16 spd_y_22;
     uint16 w24;
     uint16 w26;
     uint16 w28;
@@ -151,8 +151,8 @@ typedef struct
 } C8001F828_MODEL;
 
 extern C8001F828_MODEL Map_layer_tbl[11];
-extern sint32 D_80098970;
-extern sint32 D_80098A78;
+extern sint32 Map_layer_timer;
+extern sint32 Map_layer_parallax;
 extern sint8 Room_entry_mode;
 
 // Short vector as stored on the stack before a GTE load (vx, vy, vz, pad)
@@ -227,7 +227,7 @@ typedef struct
     uint8 reserved4c[4];
     uint32 uv_50[2];
     uint8 reserved58[0x18];
-    C8001F828_SVEC v_70[4];
+    C8001F828_SVEC vert_70[4];
     uint32 clut_90;
     uint32 tpage_94;
 } C8001F828_TILE_WORK;
@@ -245,8 +245,8 @@ typedef struct
 #define C8001F828_TR_B       ((sint32 *)0x1F800030)
 #define C8001F828_SCR_130(i) (*(sint32 *)(0x1F800130 + (i) * 4))
 
-extern uint32 D_8009886C;
-extern uint32 D_800BBE50[];
+extern uint32 Map_near_num;
+extern uint32 Map_near_list[]; // near tiles to draw: x, y, tile id
 typedef struct
 {
     C8001F828_MODEL_HDR *hdr;
@@ -272,13 +272,13 @@ typedef struct
     uint32 layer[8];
 } C8001F828_OT;
 
-extern sint16 D_800BAEB8[];
-extern sint16 D_800BBD00[];
+extern sint16 Cos_tbl_4[];
+extern sint16 Sin_tbl_4[];
 extern C8001F828_OT *Disp_env_ptr;
 sint32 rsin(sint32 angle);
 void screen_ripple_draw(sint32 cx, sint32 cy, sint32 r0, sint32 r1);
-extern sint32 D_80098824;
-extern sint32 D_800D9BD8;
+extern sint32 Draw_stop; // 1: the map, the works and the debug text are not drawn
+extern sint32 Time_layer_start;
 sint32 SquareRoot0(sint32 v);
 sint32 ratan2(sint32 x, sint32 y);
 sint32 VSync(sint32 mode);
@@ -288,8 +288,8 @@ uint32 *quad_split2(void);
 uint32 *quad_split3(void);
 extern uint32 Map_shade_tbl[];
 uint32 *quad_split(void);
-extern sint32 D_80097C78[];
-extern sint32 D_80097C84[];
+extern sint32 Map_depth_max_tbl[];
+extern sint32 Map_depth_max_tbl2[];
 sint32 rcos(sint32 angle);
 void Mem_mask_clear(uint32 a, uint32 b);
 void map_tile_window(void);
@@ -348,7 +348,7 @@ typedef struct
     } xy_60;
     uint32 uv_88[2];
     uint8 reserved90[8];
-    C8001F828_SVEC v_98[4];
+    C8001F828_SVEC vert_98[4];
 } C8001F828_QUAD_WORK;
 #define C8001F828_QUAD_PTR ((C8001F828_QUAD_WORK *)0x1F800100)
 // Normal clip and single-vertex transform with their two-nop interlock
@@ -393,20 +393,22 @@ void map_quad_draw_near(void *p);
 
 // Small data ($gp-addressed in retail; still defined in generated assembly)
 extern sint32 D_80097C3C;
-extern sint16 D_80098208, D_8009820A, D_8009820C, D_8009820E;
-extern sint16 D_80098212, D_80098236, D_8009824C, D_8009825A, D_80098276;
-extern sint16 D_8009827C, D_8009827E, D_8009828C, D_8009828E;
-extern sint16 D_800982FA, D_800982FC, D_800982FE;
-extern sint16 D_800981D0, D_800981D2, D_800981E2;
-extern sint16 D_800981BC, D_800981BE, D_800981C0, D_800981C2;
-extern sint16 D_800981EE, D_800981F2, D_8009823A, D_8009823E, D_80098240;
+extern sint16 Sce_st07_area5_file, Sce_st07_area6_file, Sce_st07_area7_file, Sce_st07_area8_file;
+extern sint16 Sce_st08_area0_file, Sce_st0A_area0_file, Sce_st0C_file;
+extern sint16 Sce_st0D_area0_file, Sce_st0F_area2_file;
+extern sint16 Sce_st10_file, Sce_st10_area0_file, Sce_st11_file, Sce_st11_area0_file;
+extern sint16 Sce_st1B_area0_file, Sce_st1B_area1_file, Sce_st1B_area2_file;
+extern sint16 Sce_st04_file, Sce_st04_area0_file, Sce_st05_area0_file;
+extern sint16 Sce_st03_file, Sce_st03_area0_file, Sce_st03_area1_file, Sce_st03_area2_file;
+extern sint16 Sce_st06_area0_file, Sce_st06_area2_file;
+extern sint16 Sce_st0B_area0_file, Sce_st0B_area2_file, Sce_st0B_area3_file;
 
 // Player position halfwords (+0x14..+0x18); scene.h's Player_work view leaves them reserved
 #define C8001F828_PL_POS(i) (*(uint16 *)((uint8 *)&Player_work + 0x14 + (i) * 2))
 #define C8001F828_SCR_7C    (*(sint32 *)0x1F80007C)
 #define C8001F828_SCR_1C0   (*(sint32 *)0x1F8001C0)
-extern uint16 D_800C0DE6;
-extern uint8 D_80097C90[];
+extern uint16 Map_draw_mode;
+extern uint8 Map_split_index_tbl[];
 // 32-byte block copy inside the hand-written asm_fastmem.s (0x800176DC, not in the registry yet)
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 
@@ -444,10 +446,10 @@ typedef struct
 
 #define C8001F828_PRIM_PTR (*(uint8 **)0x1F800070)
 extern uint32 Moji_flag;
-extern uint8 D_80089888[];
-extern uint16 D_80097C44[];
-extern sint8 D_80097C40;
-extern sint8 D_80098340, D_80098344, D_80098348, D_8009834C;
+extern uint8 Print_rainbow_tbl[];
+extern uint16 Print_clut_tbl[];
+extern sint8 print_page_timer;
+extern sint8 print_rainbow, print_rainbow_color, print_rainbow_timer, print_rainbow_start;
 
 // Camera setup; Map_draw_near_cam passes its own four arguments through unchanged
 void Camera_set(CAM_VEC *vec, sint32 arg1, sint32 arg2, sint32 arg3);

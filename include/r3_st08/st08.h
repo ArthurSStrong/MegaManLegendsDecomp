@@ -13,8 +13,8 @@ typedef void (*ST08_FX_ARG_FUNC)(STAGE_FX *wp, sint32 arg);
 
 typedef struct
 {
-    sint32 value_0;
-    sint32 value_4;
+    sint32 prize_0;
+    sint32 score_4;
 } ST08_PAIR;
 
 // A 0x24-byte event slot (freed through Close_EVE_WORK) with a key at +0x20.
@@ -24,16 +24,16 @@ typedef struct
     uint8 reserved01[7];   // 01
     uint8 routine_0;       // 08
     uint8 reserved09[0xB]; // 09
-    uint8 value_14;        // 14
-    uint8 value_15;        // 15
-    uint8 value_16;        // 16
-    uint8 value_17;        // 17
-    uint8 value_18;        // 18
-    uint8 value_19;        // 19
-    uint8 value_1A;        // 1A
-    uint8 value_1B;        // 1B
-    uint8 value_1C;        // 1C
-    uint8 value_1D;        // 1D
+    uint8 step_14;         // 14
+    uint8 step_15;         // 15
+    uint8 step_16;         // 16
+    uint8 step_17;         // 17
+    uint8 step_18;         // 18
+    uint8 timer_19;        // 19
+    uint8 timer_1A;        // 1A
+    uint8 timer_1B;        // 1B
+    uint8 timer_1C;        // 1C
+    uint8 timer_1D;        // 1D
     uint8 reserved1E[2];   // 1E
     uint32 key_20;         // 20
 } ST08_EV;
@@ -229,9 +229,9 @@ extern STAGE_ROOM_FUNC *st08_room_script_tbl[];
 // st08_eve0f_init, reads five rows; the last three fall past the table.
 extern uint8 st08_eve12_timer_0;
 extern uint8 st08_eve12_timer_1[];
-extern uint8 D_801184F9[];
-extern uint8 D_80118533[];
-extern uint8 D_8011856D[];
+extern uint8 st08_eve12_timer_2[];
+extern uint8 st08_eve12_timer_3[];
+extern uint8 st08_eve12_timer_4[];
 
 // An event picked by a scene flag (st08_room3_script, st08_room4_script): the first set flag
 // starts its event; flag 0xFFFF ends the list.
@@ -257,27 +257,27 @@ typedef struct
     uint8 reserved5C[0x61];       // 5C
     uint8 flags_bd;               // BD
     uint8 reservedBE[0x6E];       // BE
-    uint16 key_12C;               // 12C: pad bits of the player's controls
-    uint16 key_12E;               // 12E
+    uint16 key_run_l;             // 12C: pad bits of the player's controls
+    uint16 key_run_r;             // 12E
     uint8 reserved130[4];         // 130
-    uint16 key_134;               // 134
+    uint16 key_dash;              // 134
     uint8 reserved136[4];         // 136
-    uint16 key_13A;               // 13A
-    uint16 key_13C;               // 13C
+    uint16 key_shot_l;            // 13A
+    uint16 key_shot_r;            // 13C
     uint8 reserved13E[0x2D];      // 13E
     uint8 flags_16B;              // 16B
     uint8 reserved16C[4];         // 16C
-    uint8 value_170;              // 170
-    uint8 value_171;              // 171
+    uint8 weapon_right_no;        // 170
+    uint8 weapon_left_no;         // 171
     uint8 reserved172[0x2B6];     // 172
     STCOM_FIXED_VECTOR fixed_428; // 428
     STCOM_SVECTOR pos_438;        // 438
     STCOM_SVECTOR rot_440;        // 440
-    uint8 value_448;              // 448
+    uint8 demo_seq_no;            // 448
     uint8 reserved449[2];         // 449
-    uint8 value_44B;              // 44B
+    uint8 super_dash_off;         // 44B
     uint8 reserved44C[2];         // 44C
-    sint8 value_44E;              // 44E
+    sint8 weapon_mode;            // 44E
 } ST08_PL_WORK;
 
 #define ST08_PL ((ST08_PL_WORK *)&Player_work)
@@ -317,10 +317,10 @@ extern STCOM_SVECTOR st08_room_swap_cell;
 typedef struct
 {
     uint16 flags_0;      // 0
-    uint16 value_2;      // 2
+    uint16 angle_2;      // 2
     sint16 timer_4;      // 4
     uint8 reserved06[2]; // 6
-    sint32 value_8;      // 8: hit result bits
+    sint32 hit_8;        // 8: hit result bits
 } ST08_HIT;
 
 // A 0x3C0-byte work slot as this stage's villagers use it (r3_st08_55A4.c): STAGE_ACTOR with the
@@ -328,7 +328,7 @@ typedef struct
 typedef struct
 {
     sint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 reserved04[4];                    // 04
@@ -352,8 +352,8 @@ typedef struct
     sint32 turn_64;                         // 64
     uint8 reserved68[8];                    // 68
     sint32 value_70;                        // 70
-    sint32 value_74;                        // 74
-    void *data_78;                          // 78
+    sint32 air_word_74;                     // 74
+    void *box_78;                           // 78
     uint8 reserved7C[0xDC];                 // 7C
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x1E8];               // 160
@@ -396,7 +396,7 @@ uint8 st08_w50_33_end_check(STAGE_OBJ50 *wp);
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03
     uint8 reserved04[4];                    // 04
@@ -405,8 +405,8 @@ typedef struct
     uint8 routine_2;                        // 0A
     uint8 routine_3;                        // 0B
     sint8 value_C;                          // 0C
-    sint8 value_D;                          // 0D
-    sint8 value_E;                          // 0E
+    sint8 size_D;                           // 0D
+    sint8 hop_E;                            // 0E
     sint8 value_F;                          // 0F
     void *data_10;                          // 10
     STCOM_SVECTOR position;                 // 14
@@ -414,9 +414,9 @@ typedef struct
     STCOM_SVECTOR position_prev;            // 2C
     STCOM_FIXED_VECTOR position_fixed_prev; // 34
     STCOM_SVECTOR_W velocity;               // 44
-    sint16 value_4C;                        // 4C
-    sint16 value_4E;                        // 4E
-    sint16 value_50;                        // 50
+    sint16 acc_x_4C;                        // 4C
+    sint16 acc_y_4E;                        // 4E
+    sint16 acc_z_50;                        // 50
     uint8 reserved52[2];                    // 52
     STCOM_SVECTOR_W rotation;               // 54
     STCOM_SVECTOR rotation_prev;            // 5C
@@ -424,8 +424,8 @@ typedef struct
     uint8 reserved68[6];                    // 68
     sint16 value_6E;                        // 6E
     sint32 value_70;                        // 70
-    sint32 value_74;                        // 74
-    void *data_78;                          // 78
+    sint32 air_word_74;                     // 74
+    void *box_78;                           // 78
     uint8 reserved7C[0x10];                 // 7C
     STCOM_MATRIX matrix;                    // 8C
     STCOM_SVECTOR pos_AC;                   // AC
@@ -433,7 +433,7 @@ typedef struct
     uint8 reservedB8[4];                    // B8
     sint32 hit_BC;                          // BC: hit result bits
     uint8 reservedC0[4];                    // C0
-    STCOM_SVECTOR value_C4;                 // C4: a point it is pushed away from
+    STCOM_SVECTOR push_pos_C4;              // C4: a point it is pushed away from
     sint32 speed_CC;                        // CC
     uint8 reservedD0[0x3C];                 // D0
 } ST08_10C;
@@ -523,8 +523,8 @@ typedef struct
     uint8 reserved00[4]; // 00
     uint8 value_4;       // 04: 5 while the game runs
     uint8 reserved05[5]; // 05
-    uint8 value_A;       // 0A: the score
-    uint8 value_B;       // 0B: added to the score per hit
+    uint8 score_A;       // 0A: the score
+    uint8 score_add_B;   // 0B: added to the score per hit
     uint32 flags_C;      // 0C
 } ST08_SCENE_WORK;
 

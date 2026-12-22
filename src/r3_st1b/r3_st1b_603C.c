@@ -212,13 +212,13 @@ void st1b_em25_05_init(ST1B_ACTOR *wp)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     y                    = Scr_height_check(wp);
     wp->position.y       = y;
     wp->position_fixed.y = y << 16;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     EM_Char_Set(wp, 0, 0);
     wp->routine_0 = 1;
     wp->routine_1 = 0;
@@ -245,10 +245,10 @@ void st1b_em25_05_main(ST1B_ACTOR *wp)
         case 1:
             if (Fade_busy == 0)
             {
-                pl->value_448 = 0x30;
-                cam.x         = wp->value_180.x;
-                cam.y         = wp->value_180.y - 0x20;
-                cam.z         = wp->value_180.z;
+                pl->demo_seq_no = 0x30;
+                cam.x           = wp->joint_180.x;
+                cam.y           = wp->joint_180.y - 0x20;
+                cam.z           = wp->joint_180.z;
                 Camera_move_set_pause(
                     &cam, 0x100, Calc_degree2(&pl->position, &wp->position) + 0x800,
                     Camera_work.height_14);
@@ -257,10 +257,10 @@ void st1b_em25_05_main(ST1B_ACTOR *wp)
             }
             break;
         case 2:
-            step           = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
-            pl_step        = Muku(&pl->position, &wp->position, pl->rotation.y, wp->turn_64);
-            wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
-            pl->value_442  = (pl->value_442 + pl_step) & 0xFFF;
+            step            = Muku(&wp->position, &pl->position, wp->rotation.y, wp->turn_64);
+            pl_step         = Muku(&pl->position, &wp->position, pl->rotation.y, wp->turn_64);
+            wp->rotation.y  = (wp->rotation.y + step) & 0xFFF;
+            pl->rot_saved_y = (pl->rot_saved_y + pl_step) & 0xFFF;
             if (step + pl_step == 0 && !Camera_moving())
             {
                 MojiTaskExec2(0, 0x35);
@@ -491,11 +491,11 @@ void st1b_em39_01_init(ST1B_VIEW *wp)
     wp->value_158        = 0x02000200;
     wp->u_15C.w[0]       = 0x200;
     wp->u_15C.h[1]       = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     temp_v0              = Scr_height_check(wp);
     wp->position.y       = temp_v0;
     wp->position_fixed.y = temp_v0 << 0x10;
-    wp->value_6E         = 0;
+    wp->life_6E          = 0;
     wp->vec_AC.z         = 0;
     wp->vec_AC.pad       = 0;
     wp->value_10         = (sint32)st1b_em39_01_box;
@@ -522,9 +522,9 @@ sint32 st1b_stcom04_talk_check(ST1B_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st1b_stcom04_cam_target.x = wp->value_180.x;
-        st1b_stcom04_cam_target.y = wp->value_180.y - 0x20;
-        st1b_stcom04_cam_target.z = wp->value_180.z;
+        st1b_stcom04_cam_target.x = wp->joint_180.x;
+        st1b_stcom04_cam_target.y = wp->joint_180.y - 0x20;
+        st1b_stcom04_cam_target.z = wp->joint_180.z;
         Camera_move_set_pause(&st1b_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);

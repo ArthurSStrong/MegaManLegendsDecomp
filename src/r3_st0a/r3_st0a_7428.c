@@ -22,7 +22,7 @@ void st0a_em0b_move(ST0A_VIEW *wp)
             wp->routine_0++;
             break;
         case 1:
-            if (Scene_work.u_8.byte[1] == 4)
+            if (Scene_work.u_8.b.sub_no == 4)
             {
                 wp->u_44.h[0] = 6;
                 wp->u_44.h[1] = 0xC;
@@ -30,7 +30,7 @@ void st0a_em0b_move(ST0A_VIEW *wp)
             }
             break;
         case 2:
-            if (Scene_work.value_10 == 0x96)
+            if (Scene_work.frame_10 == 0x96)
             {
                 wp->routine_0++;
             }

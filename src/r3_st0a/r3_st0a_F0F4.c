@@ -34,7 +34,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->scale.words[1] = 0x140;
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 1;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->anim_prev_AD   = 0xFF;
             st0a_face_set(wp, face, 0);
             wp->routine_1 = 0;
@@ -44,9 +44,9 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             break;
         case 1:
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 2)
+            if (scene->u_8.b.sub_no == 2)
             {
-                switch (scene->value_10)
+                switch (scene->frame_10)
                 {
                     case 10:
                         st0a_face_set(wp, face, 1);
@@ -61,11 +61,11 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             }
             break;
         case 2:
-            if (wp->value_A7 != -1 && wp->value_A4 >= 0x25)
+            if (wp->step_ctl_A7 != -1 && wp->frame_A4 >= 0x25)
             {
                 Obj_pos_set(wp, 0x48, 0, 0);
             }
-            if (scene->u_8.byte[1] == 3 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 3 && scene->frame_10 == 1)
             {
                 st0a_face_set(wp, face, 4);
                 wp->routine_0++;
@@ -77,7 +77,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             break;
         case 4:
             Obj_pos_set(wp, 0x40, 0, 0);
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_0++;
             }
@@ -87,9 +87,9 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             break;
         case 6:
-            if (scene->u_8.byte[1] == 4)
+            if (scene->u_8.b.sub_no == 4)
             {
-                switch (scene->value_10)
+                switch (scene->frame_10)
                 {
                     case 0x3C:
                         st0a_face_set(wp, face, 3);
@@ -109,11 +109,11 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             break;
         case 8:
-            if (scene->u_8.byte[1] == 4 && scene->value_10 == 0x96)
+            if (scene->u_8.b.sub_no == 4 && scene->frame_10 == 0x96)
             {
                 st0a_face_set(wp, face, 6);
             }
-            else if (scene->u_8.byte[1] == 5 && scene->value_10 == 1)
+            else if (scene->u_8.b.sub_no == 5 && scene->frame_10 == 1)
             {
                 st0a_face_set(wp, face, 8);
                 wp->routine_0++;
@@ -122,18 +122,18 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
         case 9:
             wp->anim_AC      = 4;
             wp->anim_prev_AD = 0xFF;
-            if (scene->u_8.byte[1] == 5 && scene->value_10 == 0x6E)
+            if (scene->u_8.b.sub_no == 5 && scene->frame_10 == 0x6E)
             {
                 wp->routine_0++;
             }
             break;
         case 10:
-            if (scene->value_10 == 0x78)
+            if (scene->frame_10 == 0x78)
             {
                 st0a_face_set(wp, face, 7);
             }
             Obj_pos_set(wp, 0xA0, 0, 0);
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 st0a_face_set(wp, face, 8);
                 wp->routine_0++;
@@ -144,7 +144,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             break;
         case 12:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 1)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 1)
             {
                 wp->anim_AC = 5;
                 st0a_face_set(wp, face, 0xA);
@@ -153,7 +153,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             break;
         case 13:
             wp->anim_prev_AD = 0xFF;
-            switch (scene->value_10)
+            switch (scene->frame_10)
             {
                 case 0xA:
                 case 0x6E:
@@ -174,11 +174,11 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             }
             break;
         case 14:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x168)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x168)
             {
                 st0a_face_set(wp, face, 0xA);
             }
-            else if (scene->u_8.byte[1] == 7 && scene->value_10 == 0xA)
+            else if (scene->u_8.b.sub_no == 7 && scene->frame_10 == 0xA)
             {
                 wp->routine_0++;
             }
@@ -188,7 +188,7 @@ void st0a_w5a4_0b_variant_0(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             break;
         case 16:
-            if (wp->value_A4 >= 0x12)
+            if (wp->frame_A4 >= 0x12)
             {
                 wp->rotation.y += 0x14;
                 Obj_pos_set(wp, -0xA0, 0, 0);
@@ -212,7 +212,7 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->scale.words[1] = 0x200;
             wp->scale.v.pad    = 0x4210;
             wp->anim_AC        = 0x10;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->anim_prev_AD   = 0xFF;
             st0a_face_set(wp, face, 1);
             st0a_w5a4_0b_smoke_open(wp, (ST0A_GRID_HOLDER *)face);
@@ -222,9 +222,9 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             break;
         case 1:
-            if (scene->u_8.byte[1] == 0)
+            if (scene->u_8.b.sub_no == 0)
             {
-                switch (scene->value_10)
+                switch (scene->frame_10)
                 {
                     case 0x2D:
                     case 0x5F:
@@ -236,7 +236,7 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
                         break;
                 }
             }
-            else if (scene->u_8.byte[1] == 1 && scene->reserved00[7] == 1)
+            else if (scene->u_8.b.sub_no == 1 && scene->routine_7 == 1)
             {
                 st0a_face_set(wp, face, 0);
                 face->timer_0 = 0;
@@ -248,7 +248,7 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
             wp->routine_0++;
             // fall through
         case 3:
-            if (scene->reserved00[7] == 2)
+            if (scene->routine_7 == 2)
             {
                 wp->routine_0++;
             }
@@ -261,14 +261,14 @@ void st0a_w5a4_0b_variant_1(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *
         case 5:
             if (face->timer_0 >= 0x1F)
             {
-                scene->reserved00[7] = 3;
+                scene->routine_7 = 3;
             }
             face->timer_0++;
-            if (wp->value_A7 == -1)
+            if (wp->step_ctl_A7 == -1)
             {
                 wp->routine_0++;
             }
-            if (wp->value_A4 >= 0x10)
+            if (wp->frame_A4 >= 0x10)
             {
                 Obj_pos_set(wp, -0x37, 0, 0);
             }

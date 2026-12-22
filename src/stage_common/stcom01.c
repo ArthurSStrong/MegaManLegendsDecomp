@@ -60,21 +60,21 @@ void stcom01_move_init(STCOM01_WORK *wp)
     {
         ctl->range_20 = 5000;
     }
-    ctl->pos_C     = wp->position;
-    ctl->value_A   = wp->rotation.y;
-    wp->data_10    = stcom01_box;
-    wp->rotation.x = 0;
-    wp->rotation.z = 0;
-    wp->velocity.x = 0;
-    wp->velocity.z = 0;
-    wp->value_6E   = 0;
-    wp->value_B0   = 0;
-    wp->value_B2   = 0;
-    wp->value_78   = 0;
-    wp->routine_0  = 1;
-    wp->routine_2  = 0;
-    wp->routine_3  = 0;
-    wp->routine_1  = wp->param_D & 7;
+    ctl->pos_C       = wp->position;
+    ctl->rot_home_A  = wp->rotation.y;
+    wp->data_10      = stcom01_box;
+    wp->rotation.x   = 0;
+    wp->rotation.z   = 0;
+    wp->velocity.x   = 0;
+    wp->velocity.z   = 0;
+    wp->life_6E      = 0;
+    wp->life_max_B0  = 0;
+    wp->life_prev_B2 = 0;
+    wp->box_78       = 0;
+    wp->routine_0    = 1;
+    wp->routine_2    = 0;
+    wp->routine_3    = 0;
+    wp->routine_1    = wp->param_D & 7;
     EM_Char_Set(wp, 0, 0);
     stcom01_move_main(wp);
 }
@@ -169,7 +169,7 @@ void stcom01_stand_act(STCOM01_WORK *wp)
 
     if (wp->ctl.timer == 0 || --wp->ctl.timer == 0)
     {
-        if (wp->state_A7 < 0)
+        if (wp->step_ctl_A7 < 0)
         {
             if (wp->kind_2 == 0x49)
             {
@@ -186,7 +186,7 @@ void stcom01_stand_act(STCOM01_WORK *wp)
 
 void stcom01_stand_act_end(STCOM01_WORK *wp)
 {
-    if (wp->state_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->routine_2 = 0;
     }
@@ -199,8 +199,8 @@ void stcom01_move_pace(STCOM01_WORK *wp)
 
 void stcom01_pace_init(STCOM01_WORK *wp)
 {
-    wp->ctl.value_14 = 0;
-    wp->ctl.value_16 = wp->ctl.value_1E = wp->param_E * 8;
+    wp->ctl.back_14  = 0;
+    wp->ctl.value_16 = wp->ctl.walk_len_1E = wp->param_E * 8;
     wp->velocity.x                      = stcom01_speed(wp, 1);
     wp->velocity.y                      = 0;
     wp->velocity.z                      = 0;
@@ -229,19 +229,19 @@ void stcom01_pace_choose(STCOM01_WORK *wp)
             wp->anim_AC = stcom01_stand_anim(wp->kind_2);
             break;
         default:
-            if (ctl->value_16 == ctl->value_1E)
+            if (ctl->value_16 == ctl->walk_len_1E)
             {
                 step = 0xFF;
                 break;
             }
             wp->anim_AC = stcom01_walk_anim(wp->kind_2);
-            if (ctl->value_14 != 0)
+            if (ctl->back_14 != 0)
             {
-                wp->rot_goal_64 = ctl->value_A;
+                wp->rot_goal_64 = ctl->rot_home_A;
             }
             else
             {
-                wp->rot_goal_64 = (ctl->value_A + 0x800) & 0xFFF;
+                wp->rot_goal_64 = (ctl->rot_home_A + 0x800) & 0xFFF;
             }
             tbl = stcom01_D_0668;
             break;
@@ -258,7 +258,7 @@ void stcom01_pace_walk(STCOM01_WORK *wp)
     Obj_pos_set(wp, wp->velocity.x, 0, 0);
     if (--wp->ctl.value_16 == 0)
     {
-        if (wp->ctl.value_14 != 0)
+        if (wp->ctl.back_14 != 0)
         {
             wp->rot_goal_64 = (wp->param_F & 0xF) << 8;
         }
@@ -296,8 +296,8 @@ void stcom01_pace_turn(STCOM01_WORK *wp)
     if (step == 0)
     {
         wp->routine_2    = 1;
-        wp->ctl.value_14 = 1 - wp->ctl.value_14;
-        wp->ctl.value_16 = wp->ctl.value_1E - wp->ctl.value_16;
+        wp->ctl.back_14  = 1 - wp->ctl.back_14;
+        wp->ctl.value_16 = wp->ctl.walk_len_1E - wp->ctl.value_16;
     }
     wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
 }
@@ -331,7 +331,7 @@ void stcom01_pace_end_act(STCOM01_WORK *wp)
     STCOM01_CTL *ctl;
 
     ctl = &wp->ctl;
-    if (wp->state_A7 < 0 && wp->kind_2 != 0x49)
+    if (wp->step_ctl_A7 < 0 && wp->kind_2 != 0x49)
     {
         wp->anim_AC = stcom01_stand_anim(wp->kind_2);
     }
@@ -347,15 +347,15 @@ void stcom01_pace_end_act(STCOM01_WORK *wp)
             wp->anim_AC = stcom01_walk_anim(wp->kind_2);
             wp->routine_2++;
         }
-        if (ctl->value_14 != 0)
+        if (ctl->back_14 != 0)
         {
-            wp->rot_goal_64 = ctl->value_A;
+            wp->rot_goal_64 = ctl->rot_home_A;
         }
         else
         {
-            wp->rot_goal_64 = (ctl->value_A + 0x800) & 0xFFF;
+            wp->rot_goal_64 = (ctl->rot_home_A + 0x800) & 0xFFF;
         }
-        ctl->value_16 = ctl->value_1E;
+        ctl->value_16 = ctl->walk_len_1E;
     }
 }
 
@@ -368,15 +368,15 @@ void stcom01_pace_end_return(STCOM01_WORK *wp)
     if (step == 0)
     {
         wp->routine_2 = 1;
-        if (wp->ctl.value_14 != 0)
+        if (wp->ctl.back_14 != 0)
         {
             wp->position         = wp->ctl.pos_C;
             wp->position_fixed.x = wp->position.x << 16;
             wp->position_fixed.y = wp->position.y << 16;
             wp->position_fixed.z = wp->position.z << 16;
-            wp->rotation.y       = wp->ctl.value_A;
+            wp->rotation.y       = wp->ctl.rot_home_A;
         }
-        wp->ctl.value_14 = 1 - wp->ctl.value_14;
+        wp->ctl.back_14 = 1 - wp->ctl.back_14;
     }
 }
 
@@ -386,7 +386,7 @@ void stcom01_pace_player_wait(STCOM01_WORK *wp)
     {
         if (stcom01_player_near(wp, 0x40, 0x64))
         {
-            if (wp->ctl.value_16 >= wp->ctl.value_1E - 5)
+            if (wp->ctl.value_16 >= wp->ctl.walk_len_1E - 5)
             {
                 wp->ctl.timer = 0x3C;
             }
@@ -406,7 +406,7 @@ void stcom01_pace_player_wait(STCOM01_WORK *wp)
 
 void stcom01_pace_end_anim(STCOM01_WORK *wp)
 {
-    if (wp->state_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->routine_2 = 8;
         wp->anim_AC   = stcom01_walk_anim(wp->kind_2);
@@ -421,13 +421,13 @@ void stcom01_move_lap(STCOM01_WORK *wp)
 
 void stcom01_lap_init(STCOM01_WORK *wp)
 {
-    wp->ctl.value_14 = 0;
-    wp->ctl.value_16 = 0;
-    wp->ctl.value_1A = 0;
-    wp->velocity.y   = 0;
-    wp->velocity.z   = 0;
-    wp->ctl.value_1E = wp->param_E * 8;
-    wp->ctl.value_18 = wp->ctl.value_1E;
+    wp->ctl.back_14     = 0;
+    wp->ctl.value_16    = 0;
+    wp->ctl.value_1A    = 0;
+    wp->velocity.y      = 0;
+    wp->velocity.z      = 0;
+    wp->ctl.walk_len_1E = wp->param_E * 8;
+    wp->ctl.value_18    = wp->ctl.walk_len_1E;
     wp->routine_2++;
 }
 
@@ -468,8 +468,8 @@ void stcom01_lap_choose(STCOM01_WORK *wp)
             break;
         case 2:
             tbl += 32;
-            wp->anim_AC   = stcom01_walk_anim(wp->kind_2);
-            ctl->value_1C = (wp->rotation.y + 0x800) & 0xFFF;
+            wp->anim_AC      = stcom01_walk_anim(wp->kind_2);
+            ctl->rot_goal_1C = (wp->rotation.y + 0x800) & 0xFFF;
             wp->routine_2 += 4;
             break;
     }
@@ -481,17 +481,17 @@ void stcom01_lap_walk(STCOM01_WORK *wp)
     STCOM01_CTL *ctl;
 
     ctl = &wp->ctl;
-    if (ctl->value_1A == 0 && ctl->value_14 == 0 && ctl->value_18 == ctl->value_1E)
+    if (ctl->value_1A == 0 && ctl->back_14 == 0 && ctl->value_18 == ctl->walk_len_1E)
     {
-        wp->rotation.y       = ctl->value_A;
+        wp->rotation.y       = ctl->rot_home_A;
         wp->position         = ctl->pos_C;
         wp->position_fixed.x = wp->position.x << 16;
         wp->position_fixed.y = wp->position.y << 16;
         wp->position_fixed.z = wp->position.z << 16;
     }
-    else if (ctl->value_1A != 0 && ctl->value_14 == 0 && ctl->value_18 == 1)
+    else if (ctl->value_1A != 0 && ctl->back_14 == 0 && ctl->value_18 == 1)
     {
-        wp->rotation.y       = (ctl->value_A + 0x800) & 0xFFF;
+        wp->rotation.y       = (ctl->rot_home_A + 0x800) & 0xFFF;
         wp->position         = ctl->pos_C;
         wp->position_fixed.x = wp->position.x << 16;
         wp->position_fixed.y = wp->position.y << 16;
@@ -529,8 +529,8 @@ void stcom01_lap_arc(STCOM01_WORK *wp)
     }
     if (step == 0)
     {
-        ctl->value_14 = 1 - ctl->value_14;
-        ctl->value_18 = ctl->value_1E;
+        ctl->back_14  = 1 - ctl->back_14;
+        ctl->value_18 = ctl->walk_len_1E;
         ctl->value_16 = 1 - ctl->value_16;
         wp->routine_2 = 1;
     }
@@ -561,16 +561,16 @@ void stcom01_lap_turn(STCOM01_WORK *wp)
 {
     sint16 step;
 
-    step = Muku_angle(wp->ctl.value_1C, wp->rotation.y, wp->ctl.timer);
+    step = Muku_angle(wp->ctl.rot_goal_1C, wp->rotation.y, wp->ctl.timer);
     if (step == 0)
     {
         if (wp->ctl.value_16 != 0)
         {
-            wp->ctl.value_14 = 1 - wp->ctl.value_14;
+            wp->ctl.back_14 = 1 - wp->ctl.back_14;
         }
         wp->routine_2    = 1;
         wp->ctl.value_1A = 1 - wp->ctl.value_1A;
-        wp->ctl.value_18 = wp->ctl.value_1E - wp->ctl.value_18 + 1;
+        wp->ctl.value_18 = wp->ctl.walk_len_1E - wp->ctl.value_18 + 1;
     }
     wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
 }
@@ -581,10 +581,10 @@ void stcom01_lap_player_wait(STCOM01_WORK *wp)
     {
         if (stcom01_player_near(wp, 0x40, 0x64))
         {
-            wp->anim_AC      = stcom01_walk_anim(wp->kind_2);
-            wp->ctl.timer    = 0x64;
-            wp->routine_2    = 5;
-            wp->ctl.value_1C = (wp->rotation.y + 0x800) & 0xFFF;
+            wp->anim_AC         = stcom01_walk_anim(wp->kind_2);
+            wp->ctl.timer       = 0x64;
+            wp->routine_2       = 5;
+            wp->ctl.rot_goal_1C = (wp->rotation.y + 0x800) & 0xFFF;
         }
         else
         {
@@ -604,7 +604,7 @@ void stcom01_wander_init(STCOM01_WORK *wp)
     wp->velocity.x   = stcom01_speed(wp, 1);
     wp->velocity.y   = 0;
     wp->velocity.z   = 0;
-    wp->ctl.value_14 = wp->param_E * 16;
+    wp->ctl.back_14  = wp->param_E * 16;
     wp->ctl.value_16 = wp->param_F * 16;
     wp->routine_2++;
 }
@@ -651,9 +651,9 @@ void stcom01_wander_choose(STCOM01_WORK *wp)
             wp->anim_AC = stcom01_stand_anim(wp->kind_2);
             break;
         case 2:
-            dx = wp->position.x - ctl->pos_C.x + (ctl->value_14 >> 1);
+            dx = wp->position.x - ctl->pos_C.x + (ctl->back_14 >> 1);
             dz = wp->position.z - ctl->pos_C.z + (ctl->value_16 >> 1);
-            if (dx < ctl->value_14 && dz < ctl->value_16)
+            if (dx < ctl->back_14 && dz < ctl->value_16)
             {
                 wp->velocity.x = stcom01_speed(wp, 1);
                 wp->anim_AC    = 2;
@@ -664,9 +664,9 @@ void stcom01_wander_choose(STCOM01_WORK *wp)
             }
             break;
         default:
-            wp->rot_goal_64 = rand() & 0xFFF;
-            wp->anim_AC     = stcom01_walk_anim(wp->kind_2);
-            ctl->value_1E   = 1;
+            wp->rot_goal_64  = rand() & 0xFFF;
+            wp->anim_AC      = stcom01_walk_anim(wp->kind_2);
+            ctl->walk_len_1E = 1;
             break;
     }
     ctl->timer = wait_tbl[rand() & 0xF];
@@ -694,36 +694,36 @@ void stcom01_wander_walk(STCOM01_WORK *wp)
         return;
     }
     Obj_pos_set(wp, wp->velocity.x, 0, 0);
-    if (ctl->pos_C.x + ctl->value_14 < wp->position.x)
+    if (ctl->pos_C.x + ctl->back_14 < wp->position.x)
     {
-        wp->position.x  = ctl->pos_C.x + ctl->value_14;
-        wp->routine_2   = 5;
-        ctl->value_1E   = 2;
-        wp->rot_goal_64 = 0x1000 - wp->rotation.y;
+        wp->position.x   = ctl->pos_C.x + ctl->back_14;
+        wp->routine_2    = 5;
+        ctl->walk_len_1E = 2;
+        wp->rot_goal_64  = 0x1000 - wp->rotation.y;
         ctl->timer += 10;
     }
-    else if (wp->position.x < ctl->pos_C.x - ctl->value_14)
+    else if (wp->position.x < ctl->pos_C.x - ctl->back_14)
     {
-        wp->position.x  = ctl->pos_C.x - ctl->value_14;
-        wp->routine_2   = 5;
-        ctl->value_1E   = 2;
-        wp->rot_goal_64 = 0x1000 - wp->rotation.y;
+        wp->position.x   = ctl->pos_C.x - ctl->back_14;
+        wp->routine_2    = 5;
+        ctl->walk_len_1E = 2;
+        wp->rot_goal_64  = 0x1000 - wp->rotation.y;
         ctl->timer += 10;
     }
     if (ctl->pos_C.z + ctl->value_16 < wp->position.z)
     {
-        wp->position.z  = ctl->pos_C.z + ctl->value_16;
-        wp->routine_2   = 5;
-        wp->rot_goal_64 = (0x800 - wp->rotation.y) & 0xFFF;
-        ctl->value_1E   = 2;
+        wp->position.z   = ctl->pos_C.z + ctl->value_16;
+        wp->routine_2    = 5;
+        wp->rot_goal_64  = (0x800 - wp->rotation.y) & 0xFFF;
+        ctl->walk_len_1E = 2;
         ctl->timer += 10;
     }
     else if (wp->position.z < ctl->pos_C.z - ctl->value_16)
     {
-        wp->position.z  = ctl->pos_C.z - ctl->value_16;
-        wp->routine_2   = 5;
-        wp->rot_goal_64 = (0x800 - wp->rotation.y) & 0xFFF;
-        ctl->value_1E   = 2;
+        wp->position.z   = ctl->pos_C.z - ctl->value_16;
+        wp->routine_2    = 5;
+        wp->rot_goal_64  = (0x800 - wp->rotation.y) & 0xFFF;
+        ctl->walk_len_1E = 2;
         ctl->timer += 10;
     }
     wp->position_fixed.x = wp->position.x << 16;
@@ -770,17 +770,17 @@ void stcom01_wander_turn(STCOM01_WORK *wp)
     step = Muku_angle(wp->rot_goal_64, wp->rotation.y, 0x40);
     if (step == 0)
     {
-        wp->routine_2 = wp->ctl.value_1E;
+        wp->routine_2 = wp->ctl.walk_len_1E;
     }
     wp->rotation.y = (wp->rotation.y + step) & 0xFFF;
 }
 
 void stcom01_wander_avoid(STCOM01_WORK *wp)
 {
-    wp->rot_goal_64  = (wp->rotation.y + 0x800) & 0xFFF;
-    wp->anim_AC      = stcom01_walk_anim(wp->kind_2);
-    wp->ctl.value_1E = 1;
-    wp->routine_2    = 5;
+    wp->rot_goal_64     = (wp->rotation.y + 0x800) & 0xFFF;
+    wp->anim_AC         = stcom01_walk_anim(wp->kind_2);
+    wp->ctl.walk_len_1E = 1;
+    wp->routine_2       = 5;
 }
 
 void stcom01_move_talk(STCOM01_WORK *wp)
@@ -794,9 +794,9 @@ void stcom01_talk_start(STCOM01_WORK *wp)
 
     ctl = &wp->ctl;
     ctl->routine++;
-    ctl->value_4 = wp->rotation.y;
-    ctl->value_2 = wp->anim_AC;
-    wp->anim_AC  = stcom01_stand_anim(wp->kind_2);
+    ctl->rot_goal_4 = wp->rotation.y;
+    ctl->anim_old_2 = wp->anim_AC;
+    wp->anim_AC     = stcom01_stand_anim(wp->kind_2);
     ctl->turn = STCOM_ABS(Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x800)) >> 3;
     Message_event_set(&wp->position, 0, 0, wp->param_C);
 }
@@ -832,7 +832,7 @@ void stcom01_talk_act(STCOM01_WORK *wp)
     wp->rotation.y = (wp->rotation.y +
                       Muku(&wp->position, &Player_work.position, wp->rotation.y, wp->ctl.turn)) &
                      0xFFF;
-    if (wp->state_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC = stcom01_stand_anim(wp->kind_2);
         wp->ctl.routine--;
@@ -848,7 +848,7 @@ void stcom01_talk_act(STCOM01_WORK *wp)
 // Whether the talk cut into a walking step (it then skips turning back).
 uint8 stcom01_was_walking(STCOM01_WORK *wp)
 {
-    switch (wp->ctl.value_2)
+    switch (wp->ctl.anim_old_2)
     {
         case 1:
             switch (wp->routine_2)
@@ -877,10 +877,10 @@ void stcom01_talk_end(STCOM01_WORK *wp)
     sint16 step;
 
     ctl  = &wp->ctl;
-    step = Muku_angle(ctl->value_4, wp->rotation.y, ctl->turn);
+    step = Muku_angle(ctl->rot_goal_4, wp->rotation.y, ctl->turn);
     if (step == 0 || (wp->param_D & 0x80) || stcom01_was_walking(wp))
     {
-        wp->anim_AC = ctl->value_2;
+        wp->anim_AC = ctl->anim_old_2;
         ctl->flags |= 2;
         wp->routine_1 = wp->param_D & 7;
     }
@@ -902,9 +902,9 @@ void stcom01_talk2_start(STCOM01_WORK *wp)
 
     ctl = &wp->ctl;
     ctl->routine++;
-    ctl->value_4 = wp->rotation.y;
-    ctl->value_2 = wp->anim_AC;
-    wp->anim_AC  = stcom01_stand_anim(wp->kind_2);
+    ctl->rot_goal_4 = wp->rotation.y;
+    ctl->anim_old_2 = wp->anim_AC;
+    wp->anim_AC     = stcom01_stand_anim(wp->kind_2);
     ctl->turn = STCOM_ABS(Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x800)) >> 3;
     Message_event_set(&wp->position, 0, 0, wp->param_C);
 }
@@ -943,10 +943,10 @@ void stcom01_talk2_end(STCOM01_WORK *wp)
     sint16 step;
 
     ctl  = &wp->ctl;
-    step = Muku_angle(ctl->value_4, wp->rotation.y, ctl->turn);
+    step = Muku_angle(ctl->rot_goal_4, wp->rotation.y, ctl->turn);
     if (step == 0 || (wp->param_D & 0x80) || stcom01_was_walking(wp))
     {
-        wp->anim_AC = ctl->value_2;
+        wp->anim_AC = ctl->anim_old_2;
         ctl->flags |= 2;
         wp->routine_1 = wp->param_D & 7;
     }
@@ -968,10 +968,10 @@ void stcom01_talk_look_start(STCOM01_WORK *wp)
     STCOM01_CTL *ctl;
     uint8 param;
 
-    ctl          = &wp->ctl;
-    ctl->value_4 = wp->rotation.y;
-    ctl->value_2 = wp->anim_AC;
-    pl           = &Player_work;
+    ctl             = &wp->ctl;
+    ctl->rot_goal_4 = wp->rotation.y;
+    ctl->anim_old_2 = wp->anim_AC;
+    pl              = &Player_work;
     if (stcom01_player_near(wp, 0xFA, 0xC8))
     {
         wp->anim_AC = stcom01_stand_anim(wp->kind_2);
@@ -1018,10 +1018,10 @@ void stcom01_talk_look_wait(STCOM01_WORK *wp)
 
 void stcom01_talk_look_end(STCOM01_WORK *wp)
 {
-    if (wp->state_A7 < 0)
+    if (wp->step_ctl_A7 < 0)
     {
         wp->anim_AC = stcom01_stand_anim(wp->kind_2);
-        wp->anim_AC = wp->ctl.value_2;
+        wp->anim_AC = wp->ctl.anim_old_2;
         wp->ctl.flags |= 2;
         wp->routine_1 = wp->param_D & 7;
     }
@@ -1040,12 +1040,12 @@ void stcom01_talk_cam_start(STCOM01_WORK *wp)
     STCOM_FIXED_VECTOR v;
     STCOM_SVECTOR pos;
 
-    ctl           = &wp->ctl;
-    ctl->value_4  = wp->rotation.y;
-    ctl->value_2  = wp->anim_AC;
-    pl            = &Player_work;
-    pl->routine_1 = 0x10;
-    pl->value_0a  = 0;
+    ctl             = &wp->ctl;
+    ctl->rot_goal_4 = wp->rotation.y;
+    ctl->anim_old_2 = wp->anim_AC;
+    pl              = &Player_work;
+    pl->routine_1   = 0x10;
+    pl->routine_2   = 0;
     pl->flags_0 &= ~2;
     pos = wp->position;
     v.x = wp->position.x;
@@ -1108,15 +1108,15 @@ void stcom01_talk_cam_end(STCOM01_WORK *wp)
     sint16 step;
 
     pl   = &Player_work;
-    step = Muku_angle(wp->ctl.value_4, wp->rotation.y, wp->ctl.turn);
+    step = Muku_angle(wp->ctl.rot_goal_4, wp->rotation.y, wp->ctl.turn);
     if (step == 0 || (wp->param_D & 0x80))
     {
         if (Camera_moving() == 0)
         {
             pl->routine_1 = 0;
-            pl->value_0a  = 0;
+            pl->routine_2 = 0;
             pl->flags_0 |= 2;
-            wp->anim_AC = wp->ctl.value_2;
+            wp->anim_AC = wp->ctl.anim_old_2;
             wp->ctl.flags |= 2;
             wp->routine_1 = wp->param_D & 7;
         }
@@ -1137,9 +1137,9 @@ void stcom01_talk_pose_start(STCOM01_WORK *wp)
 
     ctl = &wp->ctl;
     ctl->routine++;
-    ctl->value_4 = wp->rotation.y;
-    ctl->value_2 = wp->anim_AC;
-    wp->anim_AC  = 8;
+    ctl->rot_goal_4 = wp->rotation.y;
+    ctl->anim_old_2 = wp->anim_AC;
+    wp->anim_AC     = 8;
     ctl->turn = STCOM_ABS(Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x800)) >> 3;
     Message_event_set(&wp->position, 0, 0, wp->param_C);
 }
@@ -1161,11 +1161,11 @@ void stcom01_talk_pose_end(STCOM01_WORK *wp)
 {
     sint16 step;
 
-    step = Muku_angle(wp->ctl.value_4, wp->rotation.y, wp->ctl.turn);
-    if (wp->state_A7 < 0 && step == 0)
+    step = Muku_angle(wp->ctl.rot_goal_4, wp->rotation.y, wp->ctl.turn);
+    if (wp->step_ctl_A7 < 0 && step == 0)
     {
         wp->anim_AC = stcom01_stand_anim(wp->kind_2);
-        wp->anim_AC = wp->ctl.value_2;
+        wp->anim_AC = wp->ctl.anim_old_2;
         wp->ctl.flags |= 2;
         wp->routine_1 = wp->param_D & 7;
     }

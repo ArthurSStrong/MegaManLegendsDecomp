@@ -106,7 +106,7 @@ void st00_stcom19_wait_open(STAGE_PANEL_WORK *wp)
         Sce_flag_on(0x7B2);
         Sound_call2(0x105, &wp->pos_38);
     }
-    if ((sint8)wp->value_D == 4 && wp->value_3 != 0 && Sce_flag_test(0x7E1) != 0)
+    if ((sint8)wp->value_D == 4 && wp->variant_3 != 0 && Sce_flag_test(0x7E1) != 0)
     {
         p                                = *(uint32 **)STAGE_PACKET_PTR;
         Billboard_queue[Billboard_count] = p;
@@ -206,8 +206,8 @@ void st00_stcom19_close(STAGE_PANEL_WORK *wp)
 
 void st00_stcom19_cell_block(ST00_10C *wp)
 {
-    ST00_SLOTS[wp->value_44].value_0 = wp->value_2C;
-    wp->routine_0                    = 0;
+    ST00_SLOTS[wp->slot_44].value_0 = wp->value_2C;
+    wp->routine_0                   = 0;
 }
 
 void st00_w50_02_move(STAGE_OBJ *wp)
@@ -303,13 +303,13 @@ void st00_w50_03_init(ST00_MATRIX_OBJ *wp)
 
 void st00_w50_03_variant_0_0_action_0(STAGE_OBJ *wp)
 {
-    wp->value_44.value = 0;
+    wp->vel_xy_44.value = 0;
     wp->routine_2++;
 }
 
 void st00_w50_03_variant_0_0_action_1(STAGE_OBJ *wp)
 {
-    wp->value_44.value += 0x91A2B;
+    wp->vel_xy_44.value += 0x91A2B;
 }
 
 void st00_w50_03_variant_0_0(ST00_LOWER *wp)
@@ -430,7 +430,7 @@ void st00_w50_03_variant_1_2_action_0(ST00_FX *wp)
 
 void st00_w50_03_variant_1_2_action_1(STAGE_OBJ *wp)
 {
-    wp->value_44.value += 0x1999A;
+    wp->vel_xy_44.value += 0x1999A;
 }
 
 void st00_w50_03_variant_1_2(ST00_LOWER *wp)
@@ -610,8 +610,8 @@ void st00_obj_nop_135dc(void)
 
 void st00_w50_03_variant_3_1_0(STAGE_OBJ *wp)
 {
-    wp->u_C.b.byte_C   = 0x12;
-    wp->value_44.value = 0;
+    wp->u_C.b.byte_C    = 0x12;
+    wp->vel_xy_44.value = 0;
     wp->routine_2++;
 }
 
@@ -919,7 +919,7 @@ void st00_crate_main(ST00_BOX_B *wp)
     {
         wp->color_40 = 0x808080;
     }
-    wp->matrix.f.ctl.value_2 = rand();
+    wp->matrix.f.ctl.random_2 = rand();
     if (wp->matrix.f.ctl.flags_0 & 2)
     {
         st00_crate_damage(wp);
@@ -934,8 +934,9 @@ void st00_crate_main(ST00_BOX_B *wp)
         if ((wp->flags_0 & 1) && (wp->matrix.f.ctl.flags_0 & 4))
         {
             wp->pos_38.y -= 0x80;
-            Set_Atari(&wp->pos_38, 0xA0, 0, D_8011CB00[wp->variant_3 >> 4], wp->index_1,
-                      &wp->matrix.f.ctl.hit_4, D_8011CAF8[wp->variant_3 >> 4], 0, 0x80);
+            Set_Atari(&wp->pos_38, 0xA0, 0, st00_crate_atari_group_tbl[wp->variant_3 >> 4],
+                      wp->index_1, &wp->matrix.f.ctl.hit_4,
+                      st00_crate_atari_flags_tbl[wp->variant_3 >> 4], 0, 0x80);
             wp->pos_38.y += 0x80;
         }
     }
@@ -990,14 +991,14 @@ void st00_crate_break(ST00_BOX_B *wp)
                 if ((wp->variant_3 & 0xF) == 1)
                 {
                     Obj_item_drop_n(wp, &wp->pos_38, 2);
-                    Sce_flag_on(wp->flag_46);
+                    Sce_flag_on(wp->sce_flag_46);
                     break;
                 }
                 if ((wp->variant_3 & 0xF) == 2)
                 {
-                    Sce_flag_on(wp->flag_46);
+                    Sce_flag_on(wp->sce_flag_46);
                 }
-                Obj_item_drop_n(wp, &wp->pos_38, ctl->value_2 & 1);
+                Obj_item_drop_n(wp, &wp->pos_38, ctl->random_2 & 1);
                 break;
             }
             wp->color_40 -= 0x202020;
@@ -1071,7 +1072,7 @@ void st00_trigger_main(STAGE_MATRIX_OBJ *wp)
 {
     ST00_BOX *box;
 
-    box          = st00_trigger_room_tbl[STAGE_GAME.value_51];
+    box          = st00_trigger_room_tbl[STAGE_GAME.area_no];
     wp->pos_38.x = STAGE_PL.position.x >> 9;
     wp->pos_38.y = STAGE_PL.position.z >> 9;
     while (box->kind_0 != -1)
@@ -1113,7 +1114,7 @@ void st00_trigger_kind_1(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1143,7 +1144,7 @@ void st00_trigger_kind_2(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                 }
                 break;
             case 1:
@@ -1167,7 +1168,7 @@ void st00_trigger_kind_3(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                 }
                 break;
             case 1:
@@ -1195,11 +1196,11 @@ void st00_trigger_kind_4(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                     box->state_8 = 1;
                     if (((STAGE_PL.rotation.y - 0x200) & 0xFFF) < 0x400)
                     {
-                        MojiTaskExec2(0, box->value_1);
+                        MojiTaskExec2(0, box->mes_no_1);
                     }
                     else
                     {
-                        MojiTaskExec2(0, box->value_1 + 1);
+                        MojiTaskExec2(0, box->mes_no_1 + 1);
                     }
                     pl->flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
@@ -1256,7 +1257,7 @@ void st00_trigger_kind_6(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                     Sce_flag_on(0x615);
                     if (!Sce_flag_test(0x622))
                     {
-                        MojiTaskExec2(0, box->value_1);
+                        MojiTaskExec2(0, box->mes_no_1);
                     }
                 }
                 break;
@@ -1280,7 +1281,7 @@ void st00_trigger_kind_6(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                         box->state_8 = 2;
                         if (!Sce_flag_test(0x622))
                         {
-                            MojiTaskExec2(0, box->value_1 + 1);
+                            MojiTaskExec2(0, box->mes_no_1 + 1);
                         }
                         Sce_flag_on(0x61F);
                     }
@@ -1306,7 +1307,7 @@ void st00_trigger_kind_7(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1336,7 +1337,7 @@ void st00_trigger_kind_8(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1368,7 +1369,7 @@ void st00_trigger_kind_9(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                     if (box->timer_C >= 0x5A)
                     {
                         box->state_8 = 1;
-                        MojiTaskExec2(0, box->value_1);
+                        MojiTaskExec2(0, box->mes_no_1);
                         STAGE_PL.flags_bd |= 0x40;
                         Obj_work_flag_change(0x27E, 1);
                         wp->flags_0 |= 1;
@@ -1407,7 +1408,7 @@ void st00_trigger_kind_10(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     Sce_flag_on(0x618);
                     Sce_flag_on(0x60B);
                     STAGE_PL.flags_bd |= 0x40;
@@ -1446,7 +1447,7 @@ void st00_trigger_kind_11(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (y == func_80048E6C_int(&Player_work))
                 {
                     box->state_8 = 2;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                 }
                 break;
             case 2:
@@ -1473,7 +1474,7 @@ void st00_trigger_kind_12(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1508,11 +1509,11 @@ void st00_trigger_kind_13(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                     box->state_8 = 1;
                     if (Sce_flag_test(0x61B))
                     {
-                        MojiTaskExec2(0, box->value_1);
+                        MojiTaskExec2(0, box->mes_no_1);
                     }
                     else
                     {
-                        MojiTaskExec2(0, box->value_1 + 1);
+                        MojiTaskExec2(0, box->mes_no_1 + 1);
                     }
                     pl->flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
@@ -1542,7 +1543,7 @@ void st00_trigger_kind_14(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (Sce_flag_test(0x60E))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1572,7 +1573,7 @@ void st00_trigger_kind_15(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (st00_trigger_inside_check(wp, box))
                 {
                     box->state_8 = 1;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     STAGE_PL.flags_bd |= 0x40;
                     Obj_work_flag_change(0x27E, 1);
                     wp->flags_0 |= 1;
@@ -1614,7 +1615,7 @@ void st00_trigger_kind_16(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 {
                     box->state_8 = 2;
                     Obj_work_flag_change(0x20, 1);
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                 }
                 break;
             case 2:
@@ -1662,7 +1663,7 @@ void st00_trigger_kind_17(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                 if (Fade_busy == 0)
                 {
                     box->state_8 = 3;
-                    MojiTaskExec2(0, box->value_1);
+                    MojiTaskExec2(0, box->mes_no_1);
                     Obj_work_flag_change(0x2FF, 5);
                 }
                 break;
@@ -1673,7 +1674,7 @@ void st00_trigger_kind_17(STAGE_MATRIX_OBJ *wp, ST00_BOX *box)
                     id           = Moji_flag + 1;
                     Cd_read_comb(st00_trigger_comb_tbl[id]);
                     Cd_read_sync();
-                    pl->value_170 = id;
+                    pl->weapon_right_no = id;
                     Obj_work_flag_change(0x2FF, 10);
                     Fade_start(2);
                 }
@@ -1712,14 +1713,14 @@ void st00_w50_07_init(STAGE_PANEL_WORK *wp)
         return;
     }
     wp->flags_0 |= 6;
-    Model_work_init(wp, &wp->value_3);
+    Model_work_init(wp, &wp->variant_3);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
     wp->matrix.words[3] = 0;
     wp->matrix.words[4] = 0x1000;
     wp->color_40        = 0x808080;
-    if (wp->value_3 != 0)
+    if (wp->variant_3 != 0)
     {
         wp->routine_0 = 5;
     }
@@ -1741,7 +1742,7 @@ void st00_w50_07_main(ST00_10C *wp)
         wp->routine_3 = 8;
         wp->routine_0++;
         Sound_call2(0x119, &wp->value_38);
-        ST00_SLOTS[wp->value_44].value_0 = wp->value_30;
+        ST00_SLOTS[wp->slot_44].value_0 = wp->value_30;
     }
 }
 
@@ -1903,7 +1904,7 @@ void st00_w50_08_init(ST00_POOL *wp)
         }
         wp->routine_0 = 5;
         wp->flags_0 |= 0x40;
-        wp->value_A = 0;
+        wp->uv_frame_A = 0;
         if (wp->variant_3 & 0x4F)
         {
             wp->cell_44            = Scr_cell_get(&wp->pos_38);
@@ -1913,8 +1914,8 @@ void st00_w50_08_init(ST00_POOL *wp)
     }
     else
     {
-        wp->routine_0 = 1;
-        wp->value_A   = 0x64;
+        wp->routine_0  = 1;
+        wp->uv_frame_A = 0x64;
     }
     wp->count_48 = (rand() & 7) * 3;
 }
@@ -2074,12 +2075,12 @@ void st00_w50_08_state_5(ST00_POOL *wp)
 
     if (wp->variant_3 == 0xA0)
     {
-        wp->value_A += 2;
-        if ((uint8)wp->value_A >= 0x40)
+        wp->uv_frame_A += 2;
+        if ((uint8)wp->uv_frame_A >= 0x40)
         {
-            wp->value_A = 0;
+            wp->uv_frame_A = 0;
         }
-        anim = (uint8)wp->value_A;
+        anim = (uint8)wp->uv_frame_A;
         for (i = 0; i < 16; i++)
         {
             uv      = st00_w50_08_uv_tbl[i];
@@ -2312,9 +2313,9 @@ void st00_w48_02_variant_0(STCOM_EFFECT *wp)
             ep->sprite.mode_0 = 0x3D48002E;
         }
         ep->sprite.color_4.word = 0x2E000000;
-        ep->sprite.value_E      = 0xA0;
-        ep->sprite.value_F      = 0x60;
-        ep->sprite.value_10     = 3;
+        ep->sprite.u_E          = 0xA0;
+        ep->sprite.v_F          = 0x60;
+        ep->sprite.size_10      = 3;
         ep->timer_B             = 0x18;
     }
     wp->timer_B++;

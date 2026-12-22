@@ -11,7 +11,7 @@ void st06_eve07_init(STAGE_OBJ *wp)
     uint32 temp_v0;
 
     temp_v0                = Stage_hed_model_get(0x200000);
-    D_8012BB18             = 0;
+    st06_eve07_frame       = 0;
     wp->position_fixed.v.x = (sint32)temp_v0;
     wp->routine_0++;
 }
@@ -24,7 +24,7 @@ void st06_eve07_main(ST06_EVENT *wp)
     sint16 wrap;
 
     wrap = 0;
-    D_8012BB18++;
+    st06_eve07_frame++;
     unpack = Model_poly_group_get(wp->slot_1C, 0, 2);
     for (i = 0; i < 8; i++)
     {
@@ -248,7 +248,7 @@ void st06_eve08_effects_set(sint32 level)
         st06_eve08_effects[5]->value_F = 1;
         for (i = 0; i < 6; i++)
         {
-            st06_eve08_effects[i]->sprite.value_12 = 1;
+            st06_eve08_effects[i]->sprite.rot_12 = 1;
         }
     }
 }

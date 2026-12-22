@@ -8,7 +8,7 @@ void shl06_move(SHL_WORK *wp)
     Solid_mover_set(wp);
 }
 
-// Routine 0: launches the shot and its spread (value_528: 0, 2 or 4 more).
+// Routine 0: launches the shot and its spread (weapon_6_sp_perform: 0, 2 or 4 more).
 void shl06_init(SHL_WORK *wp)
 {
     SVECTOR dir;
@@ -32,7 +32,7 @@ void shl06_init(SHL_WORK *wp)
         shl06_shot_copy(wp, np);
         shl06_shot_launch(np, rot.vx, wp->rot_y - 0x80 + (rand() & 0x1F));
     }
-    if (Player_work.value_528 > 0)
+    if (Player_work.weapon_6_sp_perform > 0)
     {
         np = Open_PL_SHL_WORK();
         if (np)
@@ -46,7 +46,7 @@ void shl06_init(SHL_WORK *wp)
             shl06_shot_copy(wp, np);
             shl06_shot_launch(np, rot.vx, wp->rot_y - 0x100 + (rand() & 0x1F));
         }
-        if (Player_work.value_528 >= 2)
+        if (Player_work.weapon_6_sp_perform >= 2)
         {
             np = Open_PL_SHL_WORK();
             if (np)
@@ -114,13 +114,13 @@ void shl06_explosion_set(SHL_WORK *wp)
     {
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
-        level         = Player_work.value_524;
+        fx->variant_3 = 2;
+        level         = Player_work.weapon_6_attack_level;
         if (level >= 3)
         {
             level = 2;
         }
-        fx->value_d = level;
+        fx->size_d  = level;
         fx->value_e = 1;
         fx->pos_38  = wp->pos;
     }
@@ -140,7 +140,7 @@ void shl06_smoke_set(SHL_WORK *wp)
     {
         fx->routine_0 = 1;
         fx->kind_2    = 0x83;
-        fx->flag_3    = 1;
+        fx->variant_3 = 1;
         fx->x_1c      = wp->pos.vx;
         fx->y_1e      = wp->pos.vy;
         fx->z_20      = wp->pos.vz;
@@ -155,12 +155,12 @@ void shl06_atari_set(SHL_WORK *wp)
     flags = Player_weapon_attack_calc(&Player_work, 6);
     if (wp->index_c)
     {
-        Set_Atari2(&wp->pos, 0x20, &wp->old_pos, 0x20, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, 0x20, &wp->old_pos, 0x20, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&wp->pos, 0x20, &wp->old_pos, 0x20, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, 0x20, &wp->old_pos, 0x20, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
 }
@@ -169,7 +169,7 @@ void shl06_atari_set(SHL_WORK *wp)
 void shl06_shot_copy(SHL_WORK *wp, SHL_WORK *np)
 {
     np->flags_0 = 1;
-    np->value_2 = wp->value_2;
+    np->kind_2  = wp->kind_2;
     np->index_c = wp->index_c;
     np->pos     = wp->pos;
     np->fpos    = wp->fpos;

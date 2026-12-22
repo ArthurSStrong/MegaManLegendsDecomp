@@ -41,7 +41,7 @@ void shl07_main(SHL_WORK *wp)
     p    = tp->pos;
     r    = Player_weapon_dist_calc(&Player_work, 7);
     r2   = r * 2;
-    push = shl07_push_tbl[Player_work.value_530];
+    push = shl07_push_tbl[Player_work.weapon_7_sp_perform];
     for (i = 0; i < 64; i++)
     {
         fx = &Effect_work_tbl[i];
@@ -76,7 +76,7 @@ void shl07_main(SHL_WORK *wp)
             fx->pos_38.vx += (d.vx * push) >> 12;
             fx->pos_38.vz += (d.vz * push) >> 12;
             tmp = fx->pos_38;
-            Scr_move_check(&tmp, &old, 1, &D_8008A310[fx->index_a]);
+            Scr_move_check(&tmp, &old, 1, &Debris_hit_box_tbl[fx->index_a]);
             fx->pos_38.vx = tmp.vx;
             fx->pos_38.vy = tmp.vy;
             fx->pos_38.vz = tmp.vz;
@@ -89,20 +89,20 @@ void shl07_main(SHL_WORK *wp)
             break;
         }
     }
-    if (tp->state_170 == 7)
+    if (tp->weapon_right_no == 7)
     {
-        if (tp->timer_532 == 0)
+        if (tp->weapon_7_bullet_left == 0)
         {
             Sound_call(0x12C, 0, 0);
             Close_PL_SHL_WORK(wp);
         }
         else
         {
-            if (tp->timer_532 != 0x7FFF)
+            if (tp->weapon_7_bullet_left != 0x7FFF)
             {
-                tp->timer_532--;
+                tp->weapon_7_bullet_left--;
             }
-            if (tp->value_100 > D_80089ADA)
+            if (tp->upper_frame_no > Weapon_7_anim_end)
             {
                 Sound_call(0x12C, 0, 0);
                 Close_PL_SHL_WORK(wp);

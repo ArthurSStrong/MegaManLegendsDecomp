@@ -28,7 +28,7 @@ typedef struct
     uint16 rand_2;           // 32A: a new random number every frame
     sint16 timer_4;          // 32C
     sint16 level_6;          // 32E: row of the kind's table (Em_param_tbl)
-    uint16 value_8;          // 330: or'd into the hit block's kind bits
+    uint16 power_8;          // 330: or'd into the hit block's kind bits
     sint16 timer_A;          // 332
     STCOM_SVECTOR pos_C;     // 334: the hit box's center
     uint32 hit_14;           // 33C: damage in the low 24 bits, kind bits above
@@ -38,7 +38,7 @@ typedef struct
     sint16 timer_34;         // 35C
     sint16 timer_36;         // 35E
     sint16 timer_38;         // 360: frames before it bursts (flags_0 0x40)
-    uint16 flag_3A;          // 362: scene flag (from position.pad)
+    uint16 sce_flag_3A;          // 362: scene flag (from position.pad)
     uint8 *steps_3C;         // 364: frames per hop (stcom15_hop_tbl, stcom15_fall_hop_tbl)
     STCOM_EFFECT *effect_40; // 368
     sint16 turn_44;          // 36C
@@ -51,7 +51,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02: index into Em_param_tbl
     uint8 variant_3;                        // 03: flags
     uint8 reserved04[4];                    // 04
@@ -77,11 +77,11 @@ typedef struct
     uint8 reserved68[6];                    // 68
     sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: screen depth?
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x22];                 // 84
-    sint8 value_A6;                         // A6: animation frame
+    sint8 step_flag_A6;                     // A6: animation frame
     uint8 reservedA7[5];                    // A7
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -102,9 +102,9 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;  // times 16
     uint8 limit_9; // damage that knocks it back (timer_A)
-    uint8 value_A; // value_8 while it charges (stcom15_ram)
-    uint8 value_B; // value_8 while it hops (stcom15_knock_fwd)
-    uint8 value_C; // timer_34 after it shoots (stcom15_shoot)
+    uint8 power_A; // power_8 while it charges (stcom15_ram)
+    uint8 power_B; // power_8 while it hops (stcom15_knock_fwd)
+    uint8 wait_C;  // timer_34 after it shoots (stcom15_shoot)
     uint8 reserved0D[2];
     uint8 track_F;
 } STCOM15_LEVEL;
@@ -113,7 +113,7 @@ typedef void (*STCOM15_FUNC)(STCOM15_WORK *wp);
 
 extern STCOM15_FUNC stcom15_move_tbl[];  // routine_0 handlers (stcom15_move)
 extern STCOM15_FUNC stcom15_state_tbl[]; // routine_1 handlers (stcom15_move_main)
-extern uint8 stcom15_box[];              // data_78
+extern uint8 stcom15_box[];              // box_78
 extern uint8 stcom15_back_hop_tbl[];     // frames per hop (stcom15_knock_back)
 extern uint8 stcom15_hop_tbl[];          // frames per hop (stcom15_knock_fwd)
 extern uint8 stcom15_fall_hop_tbl[];     // frames per hop (stcom15_knock_fwd, variant_3 0x40)

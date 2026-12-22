@@ -378,7 +378,7 @@ void st03_event_60_pl_pose_0(ST03_PL *wp)
             wp->value_D++;
             break;
         case 2:
-            if (scene->u_8.byte[1] == 3)
+            if (scene->u_8.b.sub_no == 3)
             {
                 wp->value_D++;
             }
@@ -421,7 +421,7 @@ void st03_event_60_step_0(STAGE_ROOM *wp)
 {
     Sce_camera_start(0, 0, 0);
     Sce_camera_work.cmd_C0 = st03_event_60_camera;
-    wp->tbl_A4             = st03_event_60_script;
+    wp->script_A4          = st03_event_60_script;
     STAGE_PL.routine_0     = 3;
     STAGE_PL.routine_1     = 0;
     STAGE_PL.value_C       = 0;
@@ -429,9 +429,9 @@ void st03_event_60_step_0(STAGE_ROOM *wp)
 
 void st03_event_step_call_4b40(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -447,7 +447,7 @@ void st03_event_60_run(STAGE_ROOM_WORK *wp)
             }
             break;
         case 1:
-            if (*(uint8 *)wp->tbl_A4 == 0xFF)
+            if (*(uint8 *)wp->script_A4 == 0xFF)
             {
                 wp->routine_4++;
             }
@@ -477,8 +477,8 @@ void st03_event_60_run(STAGE_ROOM_WORK *wp)
             break;
         case 0xB:
             Player_control_on(&Player_work);
-            Game_work.value_81 = 1;
-            wp->flags_0        = 0;
+            Game_work.mode_request = 1;
+            wp->flags_0            = 0;
             Sce_flag_on(0x45);
             break;
     }
@@ -517,14 +517,14 @@ void st03_event_61_pl_pose_0(ST03_PL *wp)
             wp->value_D++;
             // fall through
         case 2:
-            if (scene->u_8.byte[1] == 1)
+            if (scene->u_8.b.sub_no == 1)
             {
                 MojiTaskExec2(0, 0xB3);
                 wp->value_D++;
             }
             break;
         case 4:
-            if (scene->u_8.byte[1] == 5)
+            if (scene->u_8.b.sub_no == 5)
             {
                 wp->rot_440.y = (wp->rot_440.y + Muku(&wp->position,
                                                       &((STAGE_OBJ *)STAGE_SCENE_OBJ(0))->position,
@@ -534,7 +534,7 @@ void st03_event_61_pl_pose_0(ST03_PL *wp)
             }
             break;
         case 5:
-            if (scene->u_8.byte[1] == 6)
+            if (scene->u_8.b.sub_no == 6)
             {
                 MojiTaskExec2(0, 0xB8);
                 wp->value_D++;
@@ -563,7 +563,7 @@ void st03_event_61_step_0(STAGE_ROOM *wp)
     STAGE_OBJ *slot;
     Sce_camera_start(0, 0, 0);
     Sce_camera_work.cmd_C0 = st03_event_61_camera;
-    wp->tbl_A4             = st03_event_61_script;
+    wp->script_A4          = st03_event_61_script;
     slot                   = Sce_slot_open(&st03_event_61_slots[0]);
     slot->flags_6 &= ~0x20;
     Sce_slot_open(&st03_event_61_slots[1]);
@@ -574,9 +574,9 @@ void st03_event_61_step_0(STAGE_ROOM *wp)
 
 void st03_event_step_call_4fb4(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -596,7 +596,7 @@ void st03_event_61_run(STAGE_ROOM_WORK *wp)
             }
             break;
         case 1:
-            if (*(uint8 *)wp->tbl_A4 == 0xFF)
+            if (*(uint8 *)wp->script_A4 == 0xFF)
             {
                 wp->routine_4++;
             }
@@ -672,7 +672,8 @@ void st03_bomber_move(STAGE_STCOM15_WORK_348 *wp)
     {
         ctl->pos_C = wp->position;
         ctl->pos_C.y -= 0x28;
-        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->value_1, &ctl->hit_14, ctl->value_8 | 0x4000000,
+        Set_Atari(&ctl->pos_C, 0x28, 0, 0x8000, wp->work_id_1, &ctl->hit_14,
+                  ctl->power_8 | 0x4000000,
                   0x800000, 0x80);
     }
     ctl->hit_14 = 0;
@@ -698,16 +699,16 @@ void st03_bomber_init(ST03_ACTOR *wp)
     wp->scale.words[1]       = 0x200;
     ctl->flags_0             = 0xE;
     *(uint32 *)&ctl->timer_4 = 0;
-    *(uint32 *)&ctl->value_8 = 0;
+    *(uint32 *)&ctl->power_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
     Search_Player_Init(ctl->track_24, 0, -0x60);
-    ctl->range_34 = 0x7FFFFFFF;
-    life          = Em_param_tbl[wp->kind_2]->life_8;
-    wp->value_78  = 0;
-    wp->value_6E  = life;
-    wp->value_B0  = life;
-    wp->value_B2  = life;
+    ctl->range_34    = 0x7FFFFFFF;
+    life             = Em_param_tbl[wp->kind_2]->life_8;
+    wp->box_78       = 0;
+    wp->life_6E      = life;
+    wp->life_max_B0  = life;
+    wp->life_prev_B2 = life;
     if ((wp->variant_3 & 0xF0) != 0x50)
     {
         wp->position.y       = Scr_height_check(wp);
@@ -802,7 +803,7 @@ void st03_bomber_main(ST03_ACTOR *wp)
             case 9:
             case 10:
             case 11:
-                if (wp->value_6E > 0)
+                if (wp->life_6E > 0)
                 {
                     wp->spin_66   = 0x80;
                     wp->routine_1 = 5;
@@ -885,7 +886,7 @@ void st03_bomber_dying(ST03_ACTOR *wp)
             wp->routine_2   = 1;
             wp->ctl.timer_4 = 0x40;
             wp->accel_4C.y  = 0x40;
-            wp->ctl.value_6 = 0;
+            wp->ctl.blink_6 = 0;
             wp->timer_C     = 0;
             wp->anim_AC     = 0;
             wp->accel_4C.x  = 0x30;
@@ -899,16 +900,16 @@ void st03_bomber_dying(ST03_ACTOR *wp)
                 }
                 ep->flags_0 = 3;
                 ep->kind_2  = 0x83;
-                ep->x_1C    = wp->value_180[i].x;
-                ep->y_1E    = wp->value_180[i].y;
-                ep->z_20    = wp->value_180[i].z;
+                ep->x_1C    = wp->joint_180[i].x;
+                ep->y_1E    = wp->joint_180[i].y;
+                ep->z_20    = wp->joint_180[i].z;
             }
             wp->value_FB  = -1;
             wp->value_103 = -1;
             wp->value_107 = -1;
-            wp->value_10B = -1;
-            wp->value_10F = -1;
-            Obj_item_drop(wp, wp->value_180);
+            wp->hide_10B  = -1;
+            wp->hide_10F  = -1;
+            Obj_item_drop(wp, wp->joint_180);
             // fall through
         case 1:
             t            = (uint16)ctl->timer_4 - 1;
@@ -924,8 +925,8 @@ void st03_bomber_dying(ST03_ACTOR *wp)
             // fall through
         case 2:
             wp->flags_0 |= 2;
-            ctl->value_6 = (ctl->value_6 + 1) & 3;
-            if (wp->value_6E <= 0 && ctl->value_6 == 0)
+            ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+            if (wp->life_6E <= 0 && ctl->blink_6 == 0)
             {
                 wp->flags_0 &= ~2;
             }
@@ -1100,7 +1101,7 @@ void st03_bomber_approach(ST03_ACTOR *wp)
                 break;
             }
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
-            if (STCOM_ABS(turn) < 0x10 && wp->value_80 < ctl->range_34)
+            if (STCOM_ABS(turn) < 0x10 && wp->dist_80 < ctl->range_34)
             {
                 if (wp->timer_C != 0)
                 {
@@ -1167,7 +1168,7 @@ void st03_bomber_chase(ST03_ACTOR *wp)
             }
             turn = Muku(&wp->position, &pl->position, wp->rotation.y, wp->spin_66);
             turn = STCOM_ABS(turn);
-            if (turn < 0x10 && wp->value_80 < ctl->range_34)
+            if (turn < 0x10 && wp->dist_80 < ctl->range_34)
             {
                 if (wp->timer_C != 0)
                 {
@@ -1199,7 +1200,7 @@ void st03_bomber_chase(ST03_ACTOR *wp)
             {
                 wp->rotation.y = (wp->rotation.y + 0x800) & 0xFFF;
             }
-            else if (!(ctl->value_2 & 0x1FF))
+            else if (!(ctl->random_2 & 0x1FF))
             {
                 wp->routine_1             = 0xA;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -1218,7 +1219,7 @@ void st03_bomber_spin(ST03_ACTOR *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if (--ctl->timer_4 < 0)
@@ -1244,7 +1245,7 @@ void st03_bomber_turn(ST03_ACTOR *wp)
         case 0:
             wp->anim_AC     = 1;
             wp->routine_2   = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if (wp->variant_3 < 2 && wp->timer_C == 0)
@@ -1278,7 +1279,7 @@ void st03_bomber_throw(ST03_ACTOR *wp)
             wp->ctl.timer_4 = 15;
             wp->anim_AC     = 0x30;
             wp->routine_2   = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if (--ctl->timer_4 >= 0)
@@ -1310,7 +1311,7 @@ void st03_bomber_leap(ST03_ACTOR *wp)
     ctl = &wp->ctl;
     if (wp->ctl.hit_14 & 0x2000000)
     {
-        wp->ctl.value_8 = 0;
+        wp->ctl.power_8 = 0;
     }
     switch (wp->routine_2)
     {
@@ -1328,7 +1329,7 @@ void st03_bomber_leap(ST03_ACTOR *wp)
             wp->anim_AC      = 0x18;
             wp->velocity.v.x = 0xF;
             ctl->timer_4     = 0xF;
-            ctl->value_8     = Em_param_tbl[wp->kind_2]->value_A;
+            ctl->power_8     = Em_param_tbl[wp->kind_2]->power_A;
             // fall through
         case 2:
             ctl->timer_4--;
@@ -1348,7 +1349,7 @@ void st03_bomber_leap(ST03_ACTOR *wp)
                 if (hit & 0x1000)
                 {
                     ctl->timer_4  = 0xF;
-                    ctl->value_8  = 0;
+                    ctl->power_8  = 0;
                     wp->anim_AC   = 0x17;
                     wp->routine_2 = 3;
                 }
@@ -1395,16 +1396,16 @@ void st03_bomber_flinch(ST03_ACTOR *wp)
             wp->ctl.timer_4 = 10;
             wp->routine_2   = 1;
             wp->anim_AC     = 0x20;
-            wp->ctl.value_8 = 0;
-            wp->value_110   = 7;
+            wp->ctl.power_8 = 0;
+            wp->mesh_110    = 7;
             wp->ctl.flags_0 &= ~8;
             // fall through
         case 1:
             if (--ctl->timer_4 < 0)
             {
-                ctl->timer_4  = 10;
-                wp->anim_AC   = 8;
-                wp->value_110 = 6;
+                ctl->timer_4 = 10;
+                wp->anim_AC  = 8;
+                wp->mesh_110 = 6;
             }
             // fall through
         case 2:
@@ -1426,13 +1427,13 @@ void st03_bomber_knock_fwd(ST03_ACTOR *wp)
     switch (wp->routine_2)
     {
         case 0:
-            wp->ctl.value_8  = 0;
+            wp->ctl.power_8  = 0;
             wp->ctl.timer_4  = 4;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x21;
             wp->velocity.v.x = 0xD;
             wp->velocity.v.y = -0x18;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->ctl.flags_0 &= ~8;
             wp->rotation.y &= 0xFFF;
             if (wp->timer_C != 0)
@@ -1483,14 +1484,14 @@ void st03_bomber_knock_fwd(ST03_ACTOR *wp)
             if (--wp->ctl.timer_4 < 0)
             {
                 wp->ctl.flags_0 |= 1;
-                wp->value_110 = 6;
+                wp->mesh_110 = 6;
                 wp->ctl.flags_0 |= 8;
             }
             break;
     }
     wp->flags_0 |= 2;
-    ctl->value_6 = (ctl->value_6 + 1) & 3;
-    if (wp->value_6E <= 0 && ctl->value_6 == 0)
+    ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+    if (wp->life_6E <= 0 && ctl->blink_6 == 0)
     {
         wp->flags_0 &= ~2;
     }
@@ -1507,14 +1508,14 @@ void st03_bomber_knock_back(ST03_ACTOR *wp)
     {
         case 0:
             ctl->timer_4 = 4;
-            ctl->value_6 = 0;
-            ctl->value_8 = 0;
+            ctl->blink_6 = 0;
+            ctl->power_8 = 0;
             ctl->flags_0 &= ~8;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x25;
             wp->velocity.v.x = -0xB;
             wp->velocity.v.y = -0x18;
-            wp->value_110    = 7;
+            wp->mesh_110     = 7;
             wp->rotation.y &= 0xFFF;
             if (wp->timer_C != 0)
             {
@@ -1573,14 +1574,14 @@ void st03_bomber_knock_back(ST03_ACTOR *wp)
             if (--ctl->timer_4 < 0)
             {
                 ctl->flags_0 |= 1;
-                wp->value_110 = 6;
+                wp->mesh_110  = 6;
                 ctl->flags_0 |= 8;
             }
             break;
     }
     wp->flags_0 |= 2;
-    ctl->value_6 = (ctl->value_6 + 1) & 3;
-    if (wp->value_6E <= 0 && ctl->value_6 == 0)
+    ctl->blink_6 = (ctl->blink_6 + 1) & 3;
+    if (wp->life_6E <= 0 && ctl->blink_6 == 0)
     {
         wp->flags_0 &= ~2;
     }
@@ -1597,7 +1598,7 @@ void st03_bomber_fall(ST03_ACTOR *wp)
     {
         case 0:
             ctl->timer_4     = 5;
-            ctl->value_8     = 0;
+            ctl->power_8     = 0;
             wp->routine_2    = 1;
             wp->anim_AC      = 0x10;
             wp->velocity.v.x = 8;
@@ -1643,7 +1644,7 @@ void st03_bomber_fall(ST03_ACTOR *wp)
                 }
                 if (hit & 0x1000)
                 {
-                    if (!(ctl->value_2 & 0xF))
+                    if (!(ctl->random_2 & 0xF))
                     {
                         ctl->timer_4  = 0xE;
                         wp->routine_2 = 4;
@@ -1656,7 +1657,7 @@ void st03_bomber_fall(ST03_ACTOR *wp)
                             ctl->other_38->value_A0  = 0x10;
                             wp->timer_C              = 0;
                         }
-                        wp->value_110 = 7;
+                        wp->mesh_110 = 7;
                     }
                     else
                     {
@@ -1672,7 +1673,7 @@ void st03_bomber_fall(ST03_ACTOR *wp)
             {
                 break;
             }
-            wp->value_110 = 6;
+            wp->mesh_110  = 6;
             ctl->timer_4  = 0x26;
             wp->routine_2 = 5;
             wp->anim_AC   = 0x28;
@@ -1696,7 +1697,7 @@ void st03_bomber_idle(ST03_ACTOR *wp)
         case 0:
             wp->ctl.timer_4 = 14;
             wp->routine_2   = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->anim_AC     = 0xC;
             // fall through
         case 1:
@@ -1704,7 +1705,7 @@ void st03_bomber_idle(ST03_ACTOR *wp)
             {
                 break;
             }
-            ctl->timer_4  = (ctl->value_2 & 0x1F) + 8;
+            ctl->timer_4  = (ctl->random_2 & 0x1F) + 8;
             wp->routine_2 = 2;
             wp->anim_AC   = 0xD;
             // fall through
@@ -1749,10 +1750,10 @@ void st03_bomber_pop(ST03_ACTOR *wp)
             wp->routine_2 = 2;
             wp->anim_AC   = 0x11;
             wp->flags_0 |= 2;
-            ctl->timer_4  = 8;
-            ctl->value_8  = 0;
-            wp->value_10B = -1;
-            wp->value_10F = -1;
+            ctl->timer_4 = 8;
+            ctl->power_8 = 0;
+            wp->hide_10B = -1;
+            wp->hide_10F = -1;
             // fall through
         case 2:
             if (--ctl->timer_4 < 0)
@@ -1810,9 +1811,9 @@ void st03_bomber_pop_throw(ST03_ACTOR *wp)
             wp->anim_AC                 = 0x30;
             wp->ctl.timer_4             = 0xF;
             wp->routine_2               = 1;
-            wp->ctl.value_8             = 0;
-            wp->value_10B               = -1;
-            wp->value_10F               = -1;
+            wp->ctl.power_8             = 0;
+            wp->hide_10B                = -1;
+            wp->hide_10F                = -1;
             wp->flags_0 |= 2;
             // fall through
         case 1:
@@ -1877,11 +1878,11 @@ void st03_bomber_pop_pass(ST03_ACTOR *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 0x30;
-            wp->value_10B   = -1;
-            wp->value_10F   = -1;
+            wp->hide_10B    = -1;
+            wp->hide_10F    = -1;
             wp->ctl.timer_4 = 0xF;
             wp->value_D     = 0;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->flags_0 |= 2;
             held->routine_1             = 5;
             *(uint16 *)&held->routine_2 = 0;
@@ -1890,7 +1891,7 @@ void st03_bomber_pop_pass(ST03_ACTOR *wp)
             if (--ctl->timer_4 >= 0)
             {
                 wp->rotation.y =
-                    (wp->rotation.y + Muku(&wp->position, &D_801380A0[wp->value_E]->position,
+                    (wp->rotation.y + Muku(&wp->position, &Mixer_ptr[wp->value_E]->position,
                                            wp->rotation.y, 0x40)) &
                     0xFFF;
                 wp->position.y -= 4;
@@ -1904,15 +1905,15 @@ void st03_bomber_pop_pass(ST03_ACTOR *wp)
                 held->rotation.y       = wp->rotation.y;
                 break;
             }
-            wp->routine_2                     = 2;
-            wp->timer_C                       = 0;
-            ctl->timer_4                      = 8;
-            held->routine_1                   = 2;
-            *(uint16 *)&held->routine_2       = 0;
-            D_801380A0[wp->value_E]->value_C4 = D_801380A0[wp->value_E]->value_180[0];
-            D_801380A0[wp->value_E]->value_C4.y -= 0x140;
-            Obj_arc_vel_set_std(held, D_801380A0[wp->value_E], 0x18, 0);
-            D_801380A0[D_801380A0[wp->value_E]->value_D]->value_F &= ~0x40;
+            wp->routine_2                       = 2;
+            wp->timer_C                         = 0;
+            ctl->timer_4                        = 8;
+            held->routine_1                     = 2;
+            *(uint16 *)&held->routine_2         = 0;
+            Mixer_ptr[wp->value_E]->view_pos_C4 = Mixer_ptr[wp->value_E]->joint_180[0];
+            Mixer_ptr[wp->value_E]->view_pos_C4.y -= 0x140;
+            Obj_arc_vel_set_std(held, Mixer_ptr[wp->value_E], 0x18, 0);
+            Mixer_ptr[Mixer_ptr[wp->value_E]->value_D]->value_F &= ~0x40;
             // fall through
         case 2:
             if (--ctl->timer_4 >= 0)
@@ -1957,7 +1958,7 @@ sint32 st03_bomber_walk_choose(ST03_ACTOR *wp)
     for (i = 0; i < 6; i++)
     {
         sum += *tbl;
-        if ((wp->ctl.value_2 & 0xF) < sum)
+        if ((wp->ctl.random_2 & 0xF) < sum)
         {
             break;
         }
@@ -2011,7 +2012,7 @@ sint32 st03_bomber_damage(ST03_ACTOR *wp)
     {
         return 1;
     }
-    if (wp->value_6E <= 0)
+    if (wp->life_6E <= 0)
     {
         wp->ctl.flags_0 = (wp->ctl.flags_0 & ~4) | 8;
         damage          = Em_param_tbl[wp->kind_2]->limit_9;

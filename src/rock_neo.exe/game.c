@@ -28,11 +28,11 @@ void Game_init(GAME_WORK *wp)
     mode               = wp->flags_82 & 1;
     wp->work04.value04 = 0;
     wp->work08.value08 = 0;
-    wp->value68        = -1;
-    wp->value6a        = -1;
+    wp->stage_file     = -1;
+    wp->room_file      = -1;
     wp->value6c        = -1;
-    wp->flags_81       = 0;
-    wp->flags_83       = 0;
+    wp->mode_request   = 0;
+    wp->aim_lock       = 0;
     Room_entry_mode    = 0;
     Work_init_all(1);
     if (mode == 0)
@@ -71,7 +71,7 @@ void Game_stage_load(GAME_WORK *wp)
     {
         case 0:
             Sce_flag_on(0x527);
-            if (!(wp->flags_82 & 1) && wp->option_5b == 0)
+            if (!(wp->flags_82 & 1) && wp->difficulty == 0)
             {
                 Sce_flag_on(0x510);
                 Sce_flag_on(0x522);
@@ -147,7 +147,7 @@ void Game_play(GAME_WORK *wp)
                     wp->routine_1++;
                 }
                 game_update();
-                Camera_work.vec_A8 = Camera_work.pos_98;
+                Camera_work.pos_prev_A8 = Camera_work.pos_98;
                 Sound_bgm_start();
             }
             break;
@@ -196,9 +196,9 @@ void Game_play(GAME_WORK *wp)
                     *(uint32 *)&wp->routine_0 = 4;
                     break;
                 }
-                if ((Joy1.pressed & 1) && wp->flags_83 == 0)
+                if ((Joy1.pressed & 1) && wp->aim_lock == 0)
                 {
-                    if (D_80098004 != 0)
+                    if (Automap_flag != 0)
                     {
                         *(uint32 *)&wp->routine_0 = 7;
                         break;
@@ -211,17 +211,17 @@ void Game_play(GAME_WORK *wp)
                 }
             }
             game_update();
-            if (wp->flags_81 != 0)
+            if (wp->mode_request != 0)
             {
-                if (wp->flags_81 == 1)
+                if (wp->mode_request == 1)
                 {
                     *(uint32 *)&wp->routine_0 = 5;
                 }
-                if (wp->flags_81 == 2)
+                if (wp->mode_request == 2)
                 {
                     *(uint32 *)&wp->routine_0 = 6;
                 }
-                wp->flags_81 = 0;
+                wp->mode_request = 0;
             }
             break;
         case 3:
@@ -238,9 +238,9 @@ void Game_play(GAME_WORK *wp)
             }
             else
             {
-                player->value110 = 0;
-                player->value111 = 0;
-                player->flags06 |= 3;
+                player->invincible_flag  = 0;
+                player->invincible_timer = 0;
+                player->flags06         |= 3;
                 wp->routine_1 += 2;
             }
             Fade_start(entry->fade_out);
@@ -331,7 +331,7 @@ void player_entry_set(PL_WORK *wp, ROOM_ENTRY *entry, sint32 reset)
     wp->rotation.y = wp->rotation_prev.y = entry->rot;
     if (reset)
     {
-        wp->value74 = wp->value75 = 0;
+        wp->air_flag = wp->air_flag_old = 0;
     }
     if (wp->kind == 3)
     {
@@ -351,8 +351,8 @@ void Game_sub_screen(GAME_WORK *wp)
         case 0:
             if (CODE800133D8_DISPLAY_INDEX != 0)
             {
-                D_80098810 = 1;
-                D_80098864 = 1;
+                Disp_ot_skip  = 1;
+                Prim_buf_mode = 1;
                 MojiTaskKill();
                 Game_logo_init();
                 Sound_key_off_voice(0x10);
@@ -363,7 +363,7 @@ void Game_sub_screen(GAME_WORK *wp)
             }
             break;
         case 1:
-            D_80098810 = 0;
+            Disp_ot_skip = 0;
             Sub_screen_open();
             Cd_subcmd(0, 1, 0);
             wp->routine_1++;
@@ -372,15 +372,15 @@ void Game_sub_screen(GAME_WORK *wp)
             wp->routine_1 += Sub_screen_main();
             break;
         case 3:
-            D_80098810 = 1;
-            D_80098864 = 0;
+            Disp_ot_skip  = 1;
+            Prim_buf_mode = 0;
             Sce_pl_parts_load();
             wp->routine_1++;
             break;
         case 4:
             if (Cd_read_sync2() == 0)
             {
-                D_80098810 = 0;
+                Disp_ot_skip = 0;
                 Sub_screen_sound_reinit(player);
                 player->flags_bd &= 0xBF;
                 MojiTaskKill();
@@ -423,7 +423,7 @@ void Game_support(GAME_WORK *wp)
             game_update();
             break;
         case 1:
-            if (D_80098810 == 0)
+            if (Disp_ot_skip == 0)
             {
                 game_update();
             }
@@ -522,17 +522,17 @@ void support_warp_set(sint32 mode)
 {
     if (mode == 2)
     {
-        Room_entry_mode    = 3;
-        Room_entry_stage   = 24;
-        Room_entry_dest_y  = -1;
-        Room_entry_fade_in = 255;
-        Game_work.flags_79 = 27;
-        Room_entry_room    = 0;
-        Room_entry_dest_x  = 0;
-        Room_entry_dest_z  = 0;
-        Room_entry_rot     = 0;
-        Room_entry_flags   = 0;
-        Game_work.flags_7a = 1;
+        Room_entry_mode         = 3;
+        Room_entry_stage        = 24;
+        Room_entry_dest_y       = -1;
+        Room_entry_fade_in      = 255;
+        Game_work.warp_stage_no = 27;
+        Room_entry_room         = 0;
+        Room_entry_dest_x       = 0;
+        Room_entry_dest_z       = 0;
+        Room_entry_rot          = 0;
+        Room_entry_flags        = 0;
+        Game_work.warp_area_no  = 1;
     }
 }
 
@@ -652,7 +652,7 @@ void Game_over(GAME_WORK *wp)
             goto wait;
         case 2:
             GAME_SCRATCH_MODE = 2;
-            D_80098A70        = 0;
+            Fade_enable       = 0;
             MojiTaskKill();
             Message_event_clear();
             Game_logo_init();
@@ -723,7 +723,7 @@ void Game_over2(GAME_WORK *wp)
             goto wait;
         case 2:
             GAME_SCRATCH_MODE = 2;
-            D_80098A70        = 0;
+            Fade_enable       = 0;
             MojiTaskKill();
             Message_event_clear();
             Game_logo_init();
@@ -781,7 +781,7 @@ void play_time_count(void)
 
 void soft_reset_check(void)
 {
-    if ((sint8)Game_work.routine_0 >= 3 && (sint8)Game_work.routine_0 != 6 && D_80098910 == 0)
+    if ((sint8)Game_work.routine_0 >= 3 && (sint8)Game_work.routine_0 != 6 && Card_work == 0)
     {
         if ((Joy1.held & 9) == 9)
         {
@@ -795,7 +795,7 @@ void soft_reset_check(void)
                 Sound_se_stop_all();
                 Sound_seq_stop_all();
                 Cd_subcmd(0, 1, 0);
-                D_80098A70 = 0;
+                Fade_enable = 0;
                 Fade_start(8);
                 Sce_flag_off(0x1FE);
                 *(uint16 *)&Code800133D8_work.routine_0 = 1;

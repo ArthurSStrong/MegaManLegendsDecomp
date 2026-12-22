@@ -34,7 +34,7 @@ typedef struct
     uint8 id_1;
     uint8 kind_2;
     uint8 value_3;
-    uint8 value_4;
+    uint8 handler_4;
     uint8 reserved05;
     uint8 flags_6;
     uint8 reserved07;
@@ -76,19 +76,20 @@ typedef struct
 // Local views: only the fields the scene helpers touch.
 typedef struct
 {
-    uint8 routine_0;
-    uint8 routine_1;
+    uint8 event_on_0; // 1 while an event runs (Sce_event_start)
+    uint8 event_no_1; // the event; its scene flag is 0x380 + this (Sce_skip_check)
     uint8 routine_2;
     uint8 routine_3;
     SCENE_CMD *cmds_4;
-    uint8 flag_8;
-    uint8 flag_9;
-    uint8 reserved0a[2];
+    uint8 cut_no_8; // script[0] of the line playing
+    uint8 sub_no_9; // script[1]: part of the cut
+    uint8 work_A;   // the event's own; often 1 = end now, 0x80 = no skipping
+    uint8 work_B;   // the event's own
     uint32 work_C;
-    uint32 work_10;
-    uint32 work_14;
-    uint32 work_18;
-    uint32 work_1C;
+    uint32 frame_10;       // frames since the script line began (Sce_script_update)
+    uint32 frame_total_14; // frames since the scene began
+    uint32 cut_frame_18;   // frames since cut_no_8 changed
+    uint32 sub_frame_1C;   // frames since cut_no_8 or sub_no_9 changed
     uint8 reserved20[4];
     SCENE_SLOT *slot_24[32];
     uint8 *script_A4;
@@ -104,17 +105,17 @@ typedef struct
     uint8 reserved54[6];
     sint8 option_5A;
     uint8 reserved5b[5];
-    sint16 value_60;
-    uint16 value_62;
+    sint16 light;
+    uint16 room_loads;
     uint8 flag_64;
     uint8 flag_65;
     uint8 reserved66[2];
-    sint16 value_68;
-    sint16 value_6A;
+    sint16 stage_file;
+    sint16 room_file;
     uint8 reserved6c[4];
-    sint16 value_70;
-    sint16 value_72;
-    sint16 value_74;
+    sint16 helmet_file;
+    sint16 foot_file;
+    sint16 weapon_file;
     uint8 reserved76[0xC];
     uint8 flags_82;
 } SCENE_GAME_VIEW;
@@ -129,12 +130,12 @@ typedef struct
 typedef struct
 {
     uint8 reserved00[0x6E];
-    sint16 value_6E;
+    sint16 life;
     uint8 reserved70[0x16A - 0x70];
-    sint8 value_16A;
-    uint8 value_16B;
+    sint8 helmet;
+    uint8 foot_flags;
     uint8 reserved16c[6];
-    sint8 value_172;
+    sint8 part_index;
     uint8 reserved173[0x450 - 0x173];
     uint8 slots_450[3];
     uint8 reserved453;
@@ -150,13 +151,13 @@ extern SCENE_PLAYER_VIEW Player_work;
 extern uint8 Sce_flag[];
 extern SCENE_FUNC Sce_stage_init_tbl[];
 extern uint8 Sound_fade_flags;
-extern uint8 D_80098AB8;
-extern uint32 D_800988E8;
-extern uint32 D_800ACDBC[];
-extern uint32 D_800BE438[];
+extern uint8 Cd_drive_status;
+extern uint32 Sce_slot_flag;
+extern uint32 Sce_slot_ptr_31[];
+extern uint32 Sce_flag_600[];
 extern uint32 Room_work;
-extern uint32 D_800989FC;
-extern uint32 D_80098A00;
+extern uint32 Room_work_1;
+extern uint32 Room_work_2;
 
 extern uint16 Sce_light_tbl[];
 void Sce_flag_on(uint32 flag);
@@ -168,8 +169,8 @@ void Clut_light_apply(sint32 arg, sint16 *value);
 #endif
 void Work_stage_close(void);
 void Cd_read_comb(sint32 arg);
-extern SCENE_SLOT *D_800ACD40[];
-extern SCENE_FUNC D_80088FA8[];
+extern SCENE_SLOT *Sce_slot_ptr_tbl[];
+extern SCENE_FUNC Sce_stage_script_tbl[];
 extern SCENE_WORK_FUNC Event_scene_tbl[]; // by scene number: the overlays' stNN_event_SS_run
 extern sint8 Room_entry_mode;
 extern uint8 Room_entry_stage;
@@ -178,11 +179,11 @@ extern sint16 *Sce_stage_file_tbl[];
 extern SCENE_COPY Sce_stage_file_def_tbl[];
 void Swing_Camera(sint32 arg);
 void Cd_seek_file(sint32 index);
-extern sint32 D_800891F0[];
+extern sint32 Quad_angle_tbl[];
 sint32 catan(sint32 x);
-extern sint16 D_80089200[];
-extern sint16 D_80089204[];
-extern sint16 D_80089208[];
+extern sint16 Sce_helmet_file_tbl[];
+extern sint16 Sce_foot_file_tbl[];
+extern sint16 Sce_weapon_file_tbl[];
 SCENE_SLOT *Sce_slot_open(SCENE_CMD *cmd);
 uint32 Sce_flag_test(uint32 flag);
 void sce_stage_file_reset(sint32 arg);
@@ -208,8 +209,8 @@ uint32 Obj_id_class(uint8 id);
 void Close_EM_WORK(SCENE_SLOT *slot);
 
 extern uint16 Sce_stage_reverb_tbl[];
-extern SCENE_FUNC D_80089714[];
-extern SCENE_FUNC D_80089790[];
+extern SCENE_FUNC Sce_slot_tbl_set_tbl[];
+extern SCENE_FUNC Sce_room_init_tbl[];
 void sce_stage_init(void);
 void Sound_reverb_set(uint16 arg);
 void Mem_clear(void *a, void *b);
@@ -217,10 +218,10 @@ void sce_work_reset(sint32 arg);
 void Light_stage_init(void);
 void Map_obj_state_load(void);
 void Clut_buf_stp_set(void);
-extern uint8 *D_80098B60;
-extern uint8 D_800B6130[];
-void func_80067E18(void);
-void func_80067E4C(void);
+extern uint8 *Half_ptr;
+extern uint8 Save_sce_flag[];
+void Sce_flag_580_init(void);
+void Sce_flag_4C0_on(void);
 // Hand-written block copy entry inside func_80017618 (not yet in the registry).
 void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void Draw_dist_far(void);

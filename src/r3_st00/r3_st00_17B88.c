@@ -41,7 +41,7 @@ void st00_jet_flame_charge_init(STAGE_FX *wp)
 
     wp->frame_E = 0;
     wp->flags_0 |= 2;
-    if (Game_work.value_50 == 0x16)
+    if (Game_work.stage_no == 0x16)
     {
         wp->mode_14 = 0x3CC80027;
     }
@@ -134,7 +134,7 @@ void st00_jet_flame_charge(STAGE_FX *wp)
 void st00_jet_flame_burn_init(STAGE_FX *wp)
 {
     wp->flags_0 |= 2;
-    if (Game_work.value_50 == 0x16)
+    if (Game_work.stage_no == 0x16)
     {
         wp->mode_14 = 0x3CC80027;
     }
@@ -247,7 +247,7 @@ void st00_jet_flame_blast_main(STAGE_FX *wp)
         ep->timer_D   = 1;
         ep->frame_E   = 0;
         ep->type_F    = 0;
-        if (Game_work.value_50 == 0x16)
+        if (Game_work.stage_no == 0x16)
         {
             ep->mode_14 = 0x3CC80027;
         }
@@ -273,7 +273,7 @@ void st00_jet_flame_blast_main(STAGE_FX *wp)
         ep->timer_D   = 1;
         ep->frame_E   = 1;
         ep->type_F    = 0;
-        if (Game_work.value_50 == 0x16)
+        if (Game_work.stage_no == 0x16)
         {
             ep->mode_14 = 0x3CC80027;
         }
@@ -395,8 +395,8 @@ void st00_w48_09_open(STCOM_SVECTOR *pos, sint32 a1, sint32 a2)
         fx->x_28.value = pos->x << 16;
         fx->y_2C.value = pos->y << 16;
         fx->z_30.value = pos->z << 16;
-        fx->value_38   = a1;
-        fx->value_3A   = a2;
+        fx->rot_x_38   = a1;
+        fx->rot_y_3A   = a2;
     }
 }
 
@@ -430,8 +430,8 @@ void st00_w48_09_puff(ST00_POINT_FX *wp)
         ((sint32 *)&m)[5] = 0;
         ((sint32 *)&m)[6] = 0;
         ((sint32 *)&m)[7] = 0;
-        RotMatrixX(wp->value_38, &m);
-        RotMatrixY(wp->value_3A, &m);
+        RotMatrixX(wp->rot_x_38, &m);
+        RotMatrixY(wp->rot_y_3A, &m);
         ApplyMatrixLV(&m, &v, &move);
         wp->x_28.value += move.x;
         wp->y_2C.value += move.y;
@@ -463,11 +463,11 @@ void st00_w48_09_emitter(ST00_POINT_FX *wp)
             {
                 wp->routine_1++;
             }
-            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->rot_x_38, wp->rot_y_3A, wp, step);
             break;
         case 1:
-            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
-            st00_w48_09_puff_open(&pos, wp->value_38, wp->value_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->rot_x_38, wp->rot_y_3A, wp, step);
+            st00_w48_09_puff_open(&pos, wp->rot_x_38, wp->rot_y_3A, wp, step);
             wp->value_E++;
             wp->speed_34.value += 0x10000;
             if (wp->value_E == 0x1E)

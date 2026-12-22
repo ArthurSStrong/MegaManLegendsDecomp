@@ -1,8 +1,8 @@
 #ifndef CD_LOCAL_H
 #define CD_LOCAL_H
 
-// rock_neo.exe-specific: CD variables with no name yet. Included at the end of cd.h.
-// The slus_006.03 counterparts (shim names in comments) are in include/slus_006.03/cd_local.h.
+// rock_neo.exe-specific: the CD module's own variables. Included at the end of cd.h.
+// The slus_006.03 counterparts are in include/slus_006.03/cd_local.h.
 
 #include "common.h"
 #include "psyq/libcd.h"
@@ -30,19 +30,19 @@ typedef struct
     uint32 arg[3];
 } CD_CMD_RAW;
 
-extern uint8 Cd_play_mode;         // D_80059BC9
-extern uint8 Cd_muted;         // D_80059BCA
-extern sint32 Cd_ring_write;        // D_80059C00
-extern sint32 Cd_head_state;        // D_80059C24
-extern uint8 D_80098AA0;         // D_80059C48
-extern uint8 Cd_xa_state;         // D_80059C74
+extern uint8 Cd_play_mode;
+extern uint8 Cd_muted;
+extern sint32 Cd_ring_write;
+extern sint32 Cd_head_state;
+extern uint8 D_80098AA0; // D_80059C48
+extern uint8 Cd_xa_state;
 extern CD_CMD_FUNC cd_subcmd_tbl[]; // run by cd_cmd_subcmd, indexed by the command's arg2
 
 // Read setup and callbacks; widths verified against the read-ready handlers.
 extern uint8 *Cd_read_buf;                      // next destination byte
-extern CdlLOC D_80098814;                      // requested sector in BCD
-extern sint32 D_8009881C;                      // bytes remaining
-extern sint32 D_80098A7C;                      // next expected absolute sector
+extern CdlLOC Cd_load_loc;                      // requested sector in BCD
+extern sint32 Cd_load_left;                      // bytes remaining
+extern sint32 Cd_load_sector;                      // next expected absolute sector
 extern uint8 Cd_ring_ready[CD_READ_BUFFER_COUNT]; // ten sector-buffer occupancy flags
 
 extern uint8 Cd_ring_buf[]; // sector header scratch and buffered sector data
@@ -50,15 +50,15 @@ extern uint8 Cd_ring_buf[]; // sector header scratch and buffered sector data
 // Packed playback references and command-dispatch state.
 extern uint32 Cd_xa_end_sector;   // playback end sector
 extern uint32 Cd_xa_id;   // packed reference retained for repeat playback
-extern uint32 D_800989BC;   // saved command argument 2
+extern uint32 Cd_xa_offset;   // saved command argument 2
 extern uint32 Cd_xa_flags;   // saved final command word, including repeat bit
 extern uint32 Cd_xa_sector;   // current playback sector
-extern uint8 D_80098A9D[3]; // absolute M:S:F bytes at Cd_result + 5
+extern uint8 Cd_result_loc[3]; // absolute M:S:F bytes at Cd_result + 5
 extern CD_CMD_FUNC cd_cmd_tbl[];
 
 // Unknown
 extern uint16 Cd_mute_save;
-extern uint8 D_80098AB8;
+extern uint8 Cd_drive_status;
 extern sint32 *Cd_xa_file_tbl[16]; // file index tables, by the top nibble of Cd_xa_seek_id's arg
 extern CD_POS **Cd_xa_track_tbl[16]; // matching sector offset tables
 
@@ -138,11 +138,11 @@ typedef struct
 } CD_ASSET_WORK;
 
 extern sint32 Cd_ring_read; // current sector buffer
-extern sint32 D_80098A54; // type of the record being loaded
-extern CD_ASSET_WORK D_800C5604;
+extern sint32 Cd_asset_type; // type of the record being loaded
+extern CD_ASSET_WORK Cd_asset_work;
 
 #define CD_SECTOR_BUF(i) (&Cd_ring_buf[(i) << 11]) // sector buffer i (0x800 bytes)
-extern RECT D_8009BE48[];
+extern RECT Cd_asset_rect[];
 extern uint16 Clut_buf[];     // CLUT rows the CD loads (VRAM rows 0xF0-0xFF, 0x1F0-0x1FF)
 extern uint32 Clut_buf_dirty; // Clut_buf rows the CD wrote, one bit per row
 

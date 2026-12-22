@@ -7,7 +7,8 @@ void st06_boat_move(ST06_BOAT *wp)
 {
     wp->color_B4 = 0x808080;
     st06_boat_tbl[wp->routine_0](wp, &wp->ctl_CC);
-    Set_Atari(&wp->position, 0x200, 0, 0x8000, wp->value_1, &wp->ctl_CC.hit_10, 0x4880000, 0, 0x80);
+    Set_Atari(&wp->position, 0x200, 0, 0x8000, wp->work_id_1, &wp->ctl_CC.hit_10, 0x4880000, 0,
+              0x80);
     wp->ctl_CC.hit_10 = 0;
 }
 
@@ -31,7 +32,7 @@ void st06_boat_wait(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->position_AC = wp->position;
             Model_work_init(wp, NULL);
             wp->color_B4     = 0x808080;
-            wp->data_78      = st06_boat_box;
+            wp->box_78       = st06_boat_box;
             wp->sway_D       = 0;
             wp->timer_C      = 0;
             ctl->flags_0     = 1;
@@ -47,7 +48,7 @@ void st06_boat_wait(ST06_BOAT *wp, ST06_BOAT_CTL *ctl)
             wp->rotation_prev       = wp->rotation;
             wp->position.y          = ((Sin_tbl[ctl->wave_4] * 16) >> 12) - 0x610;
             ctl->wave_4             = (ctl->wave_4 + 1) & 0x3F;
-            if (STAGE_SCENE_PTR->reserved00[0] == 0)
+            if (STAGE_SCENE_PTR->event_on_0 == 0)
             {
                 wp->routine_1 = 0;
                 wp->routine_2 = 0;
@@ -280,7 +281,7 @@ void st06_shl10_init(ST06_10C *wp)
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
     wp->color_B4 = 0x808080;
-    wp->value_78 = 0;
+    wp->box_78   = 0;
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);
     wp->routine_0++;
     ScaleMatrix(&wp->matrix_8C.m, &st06_shl10_scale);

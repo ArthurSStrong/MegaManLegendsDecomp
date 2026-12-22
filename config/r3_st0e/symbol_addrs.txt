@@ -135,20 +135,20 @@ stcom22_crate_erase = 0x8010AD84; // type:func
 stcom22_crate_wait = 0x8010ADA4; // type:func
 stcom22_crate_break = 0x8010AE2C; // type:func
 stcom22_crate2 = 0x8010B164; // type:func
-stcom22_func_142C = 0x8010B1A0; // type:func
+stcom22_move_nop_3 = 0x8010B1A0; // type:func
 stcom22_lever = 0x8010B1A8; // type:func
 stcom22_lever_init = 0x8010B21C; // type:func
 stcom22_lever_main = 0x8010B2FC; // type:func
 stcom22_lever_wait = 0x8010B338; // type:func
 stcom22_lever_pull = 0x8010B468; // type:func
-stcom22_func_1728 = 0x8010B49C; // type:func
+stcom22_lever_state_nop_2 = 0x8010B49C; // type:func
 stcom22_lever_erase = 0x8010B4A4; // type:func
-stcom22_func_1750 = 0x8010B4C4; // type:func
+stcom22_move_nop_5 = 0x8010B4C4; // type:func
 stcom22_button = 0x8010B4CC; // type:func
 stcom22_button_init = 0x8010B554; // type:func
 stcom22_button_main = 0x8010B5D8; // type:func
 stcom22_button_erase = 0x8010B6A8; // type:func
-stcom22_func_1954 = 0x8010B6C8; // type:func
+stcom22_button_state_nop_0 = 0x8010B6C8; // type:func
 stcom22_button_press = 0x8010B6D0; // type:func
 stcom22_button_wait = 0x8010B7A0; // type:func
 stcom22_barrier = 0x8010B810; // type:func
@@ -224,9 +224,9 @@ stcom34_D_0002 = 0x80110C02;
 stcom34_D_0004 = 0x80110C04;
 stcom34_move_tbl = 0x80110C10;
 // stcom39 (src/stage_common/stcom39.c): this stage's copy, under the shared names.
-stcom39_func_0000 = 0x8010859C; // type:func
-stcom39_func_0008 = 0x801085A4; // type:func
-stcom39_func_0010 = 0x801085AC; // type:func
+stcom39_nop_0 = 0x8010859C; // type:func
+stcom39_nop_1 = 0x801085A4; // type:func
+stcom39_nop_2 = 0x801085AC; // type:func
 
 // Named after exact twins (tools/propagate_names.py).
 st0e_slot_tbl_set = 0x8010010C; // type:func

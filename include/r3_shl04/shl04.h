@@ -11,8 +11,8 @@ typedef struct
     SVECTOR pos_20; // 20
 } SHL04_MODEL;
 
-extern SHL04_MODEL *D_800DD600;
-extern uint8 D_80089AB6;
+extern SHL04_MODEL *Pl_model_joint_ptr;
+extern uint8 Weapon_4_anim_end; // Weapon_anim_end of weapon 4
 
 extern SHL_FUNC shl04_move_tbl[]; // routine_0 handlers
 

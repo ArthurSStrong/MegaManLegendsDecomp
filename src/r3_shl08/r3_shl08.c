@@ -108,7 +108,7 @@ void shl08_main(SHL08_WORK *wp)
                 wp->type_3 = 0;
             }
         }
-        speed = shl08_speed_tbl[Player_work.value_536];
+        speed = shl08_speed_tbl[Player_work.weapon_8_dist_level];
         wp->fpos.w.x += (wp->vel.vx * speed) << 4;
         wp->fpos.w.y += (wp->vel.vy * speed) << 4;
         wp->fpos.w.z += (wp->vel.vz * speed) << 4;
@@ -141,12 +141,12 @@ void shl08_atari_set(SHL08_WORK *wp)
     p.vz  = wp->old_pos.vz;
     if (wp->index_c)
     {
-        Set_Atari2(&wp->pos, 0x30, &p, 0x30, 0x200, 0x6000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, 0x30, &p, 0x30, 0x200, 0x6000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
     else
     {
-        Set_Atari2(&wp->pos, 0x30, &p, 0x30, 0x200, 0x4000, wp->value_1, &wp->col_c4,
+        Set_Atari2(&wp->pos, 0x30, &p, 0x30, 0x200, 0x4000, wp->work_id_1, &wp->col_c4,
                    flags | 0x88000000, 0, 0x80);
     }
 }
@@ -161,8 +161,8 @@ void shl08_explosion_set(SHL08_WORK *wp)
     {
         fx->routine_0 = 5;
         fx->kind_2    = 0x80;
-        fx->flag_3    = 2;
-        fx->value_d   = shl08_explosion_size_tbl[Player_work.value_534];
+        fx->variant_3 = 2;
+        fx->size_d    = shl08_explosion_size_tbl[Player_work.weapon_8_attack_level];
         fx->value_e   = 1;
         fx->pos_38.vx = wp->pos.vx;
         fx->pos_38.vy = wp->pos.vy;

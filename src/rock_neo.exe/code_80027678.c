@@ -3,7 +3,7 @@
 #include "psyq/libgpu.h"
 
 // Small data reached through $gp
-sint32 D_80098550;
+sint32 pl_body_ot_base;
 sint32 D_80098554;
 
 void Work_draw_all(void)
@@ -11,35 +11,35 @@ void Work_draw_all(void)
     C80027678_UPD *wp;
     sint32 unused[2]; // unused (frame size)
 
-    if (D_80098824 == 0)
+    if (Draw_stop == 0)
     {
         wp = &Player_work;
         if ((wp->flags & Player_work.mask & 2) &&
-            pl_body_ot_set(wp, D_8009BF88 + (C80027678_SCRATCH_00 << 11)) != 0)
+            pl_body_ot_set(wp, Pl_body_ot + (C80027678_SCRATCH_00 << 11)) != 0)
         {
-            pl_body_draw(wp, D_8009BF88 + (C80027678_SCRATCH_00 << 11));
+            pl_body_draw(wp, Pl_body_ot + (C80027678_SCRATCH_00 << 11));
         }
         wp = &Player_work2;
         if ((wp->flags & Player_work2.mask & 2) &&
-            pl_body_ot_set(wp, D_8009AE48 + (C80027678_SCRATCH_00 << 11)) != 0)
+            pl_body_ot_set(wp, Pl_body_ot2 + (C80027678_SCRATCH_00 << 11)) != 0)
         {
-            pl_body_draw(wp, D_8009AE48 + (C80027678_SCRATCH_00 << 11));
+            pl_body_draw(wp, Pl_body_ot2 + (C80027678_SCRATCH_00 << 11));
         }
         C80027678_VSYNC_MARK = VSync(1);
         shl_work_draw();
-        D_800D9BF0           = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_shl_draw        = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
         C80027678_VSYNC_MARK = VSync(1);
         effect_work_draw();
-        D_800D9BF4           = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_effect_draw     = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
         C80027678_VSYNC_MARK = VSync(1);
         work_50_draw();
-        D_800D9BF8           = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_work_50_draw    = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
         C80027678_VSYNC_MARK = VSync(1);
         shadow_draw_all();
-        D_800D9BEC           = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_shadow_draw     = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
         C80027678_VSYNC_MARK = VSync(1);
         billboard_list_draw();
-        D_800D9BE8 = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_billboard_draw = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
     }
 }
 
@@ -69,22 +69,22 @@ void pl_body_draw(void *work, void *arg)
     }
     for (i = 0, k = 0; i < 5; i++)
     {
-        n                  = D_80089928[pose][i];
-        C80027678_MESH_PTR = D_800898EC[pose][i];
+        n                  = Pl_body_count_tbl[pose][i];
+        C80027678_MESH_PTR = Pl_body_mesh_tbl[pose][i];
         for (j = 0; j < n; j++)
         {
             C80027678_GTE_SET_ROT(C80027678_ROT_A);
-            C80027678_GTE_LDCLMV(wp->mats[D_80089938[k]]);
+            C80027678_GTE_LDCLMV(wp->mats[Pl_body_joint_tbl[k]]);
             C80027678_GTE_RTIR();
             C80027678_GTE_STCLMV(C80027678_MAT_C);
-            C80027678_GTE_LDCLMV((uint8 *)wp->mats[D_80089938[k]] + 2);
+            C80027678_GTE_LDCLMV((uint8 *)wp->mats[Pl_body_joint_tbl[k]] + 2);
             C80027678_GTE_RTIR();
             C80027678_GTE_STCLMV(C80027678_MAT_C + 2);
-            C80027678_GTE_LDCLMV((uint8 *)wp->mats[D_80089938[k]] + 4);
+            C80027678_GTE_LDCLMV((uint8 *)wp->mats[Pl_body_joint_tbl[k]] + 4);
             C80027678_GTE_RTIR();
             C80027678_GTE_STCLMV(C80027678_MAT_C + 4);
             C80027678_GTE_SET_ROT(C80027678_ROT_A);
-            GTE_LDV0(wp->offsets[D_80089938[k]]);
+            GTE_LDV0(wp->offsets[Pl_body_joint_tbl[k]]);
             C80027678_GTE_RTV0();
             GTE_STLVNL(v);
             C80027678_TRANS_C[0] = C80027678_TRANS_A[0] + v[0];
@@ -153,9 +153,9 @@ void pl_mesh_tri_draw(uint32 *prim, uint32 *ot, uint8 **verts)
             C80027678_GTE_AVSZ3();
             prim[3] = (prim[3] & clut_mask) | *e0;
             GTE_SWC2(7, &otz);
-            prim[0]              = code | ot[otz - D_80098550];
-            ot[otz - D_80098550] = (uint32)prim & mask;
-            prim[1]              = clut;
+            prim[0]                   = code | ot[otz - pl_body_ot_base];
+            ot[otz - pl_body_ot_base] = (uint32)prim & mask;
+            prim[1]                   = clut;
         }
         face += 0x11;
         prim += 0x11;
@@ -214,9 +214,9 @@ void pl_mesh_quad_draw(uint32 *prim, uint32 *ot, uint8 **verts)
             C80027678_GTE_AVSZ4();
             prim[3] = (prim[3] & 0xFFF8FFFF) | C80027678_SCRATCH_E0;
             GTE_SWC2(7, &otz);
-            prim[0]              = code | ot[otz - D_80098550];
-            ot[otz - D_80098550] = (uint32)prim & mask;
-            prim[1]              = clut;
+            prim[0]                   = code | ot[otz - pl_body_ot_base];
+            ot[otz - pl_body_ot_base] = (uint32)prim & mask;
+            prim[1]                   = clut;
         }
         face += 0x15;
         prim += 0x15;
@@ -272,11 +272,11 @@ sint32 pl_body_ot_set(void *work, void *arg)
     {
         return 0;
     }
-    lo         = ((z - 0x100) >> 1 << 1) + 2;
-    hi         = (z + 0xFF) >> 1 << 1;
-    end        = hi + 2;
-    z          = z - 0x100;
-    D_80098550 = z;
+    lo              = ((z - 0x100) >> 1 << 1) + 2;
+    hi              = (z + 0xFF) >> 1 << 1;
+    end             = hi + 2;
+    z               = z - 0x100;
+    pl_body_ot_base = z;
     if (lo >= 0)
     {
         addPrims(&Ot_buf[C80027678_SCRATCH_00][lo >> 1], ot + lo - z - 1, ot);
@@ -543,7 +543,7 @@ void Em_work_draw(void)
     C80027678_REC5A4 *a;
     C80027678_REC3C0 *b;
 
-    if (D_80098824 == 0)
+    if (Draw_stop == 0)
     {
         C80027678_VSYNC_MARK = VSync(1);
         i                    = 4;
@@ -563,7 +563,7 @@ void Em_work_draw(void)
                 Obj_parts_draw2(a);
             }
         }
-        D_800D9BFC           = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_parts_draw      = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
         C80027678_VSYNC_MARK = VSync(1);
         i                    = 16;
         while (i != 0)
@@ -582,7 +582,7 @@ void Em_work_draw(void)
                 Obj_parts_draw2(b);
             }
         }
-        D_800D9C00 = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
+        Time_parts_draw2 = (VSync(1) - C80027678_VSYNC_MARK) & 0xFFFF;
     }
 }
 
@@ -994,7 +994,7 @@ void Obj_sprite_draw(C80027678_SPRITE *obj, uint32 flags)
     p[8] = ((sxy[2].y * 2 - sxy[0].y) << 16) | (uint16)(sxy[2].x * 2 - sxy[0].x);
 }
 
-void func_8002A158(void)
+void obj_draw_nop_a158(void)
 {
 }
 
@@ -1216,7 +1216,7 @@ void obj_model_lod_draw(C80027678_LOD *lod, uint32 color, uint32 flags)
     }
 }
 
-void func_8002AB68(void)
+void obj_draw_nop_ab68(void)
 {
 }
 
@@ -1833,7 +1833,7 @@ void Pos_Shadow_Trans(C80027678_SRC *p, sint32 a1, sint32 a2, sint32 a3)
     }
 }
 
-// One variable holds the f6 word and then the D_800ACE08 width (retail reuses a1 for both).
+// One variable holds the f6 word and then the Shadow_queue_size width (retail reuses a1 for both).
 void shadow_draw_all(void)
 {
     sint32 i;
@@ -1848,9 +1848,10 @@ void shadow_draw_all(void)
         w                  = Shadow_queue[i].f6;
         rx                 = (w & 0xF000) >> 6;
         ry                 = w & 0xFFF;
-        w                  = D_800ACE08[i].v;
+        w                  = Shadow_queue_size[i].v;
         Shadow_queue[i].f6 = w >> 14;
-        shadow_draw((C80027678_SHADOW *)&Shadow_queue[i], w & 0x3FFF, rx, ry, D_800ACE0A[i].v);
+        shadow_draw((C80027678_SHADOW *)&Shadow_queue[i], w & 0x3FFF, rx, ry,
+                    Shadow_queue_dist[i].v);
     }
     Shadow_count = 0;
 }
@@ -2050,7 +2051,7 @@ uint8 *Model_vertex_get(C80027678_TBL *tbl, uint32 id)
     return *(uint8 **)(tbl->block[id >> 24] + ((id >> 8) & 0xFF) * 20 + 0x24) + (id & 0xFF) * 8;
 }
 
-void func_8002D318(void)
+void model_nop_d318(void)
 {
 }
 

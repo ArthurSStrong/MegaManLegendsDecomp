@@ -23,11 +23,11 @@ uint32_t Stage_hed_model_get(uint32_t key);                                  // 
 int16_t half_get(uint8_t *p);                                     // scene.c (file static)
 void Vsync_handler(void);                                              // main.c
 void main_task(void);                                              // main.c
-void func_80017684(void *src, void *dst, int32_t count);               // asm_fastmem (native C)
-void func_800177CC(void *start, void *end);                            // asm_fastmem (native C)
+void Mem_copy_words(void *src, void *dst, int32_t count);               // asm_fastmem (native C)
+void Mem_clear(void *start, void *end);                            // asm_fastmem (native C)
 
 // Retail data, reached through the absolute symbols from gen_link.py.
-extern int32_t D_800891F0[4];
+extern int32_t Quad_angle_tbl[4];
 extern uint32_t D_8013A004;
 extern uint8_t Sce_flag[];
 extern uint32_t Thread_change_entry;   // main.c defines it ($gp tentative definition): placed data
@@ -117,9 +117,9 @@ static void test_fastmem(void)
     a[1] = 2;
     a[2] = 3;
     b[3] = 0x77;
-    func_80017684(a, b, 3);
+    Mem_copy_words(a, b, 3);
     CHECK(b[0] == 1 && b[1] == 2 && b[2] == 3 && b[3] == 0x77, "word copy of 3 words");
-    func_800177CC(&b[0], &b[2]);
+    Mem_clear(&b[0], &b[2]);
     CHECK(b[0] == 0 && b[1] == 0 && b[2] == 0 && b[3] == 0x77, "zero fill, end included");
 }
 
@@ -133,12 +133,12 @@ static void test_retail_data(const char *exe)
     int i;
     int32_t e, s, w, n;
 
-    printf("-- Sce_point_angle (angle from two points; retail table D_800891F0 + catan)\n");
+    printf("-- Sce_point_angle (angle from two points; retail table Quad_angle_tbl + catan)\n");
     for (i = 0; i < 4; i++)
     {
         uint32_t want = file_word(exe, 0x800891F0 + 4 * i);
-        CHECK((uint32_t)D_800891F0[i] == want, "D_800891F0[%d] = 0x%X (file: 0x%X)", i,
-              (uint32_t)D_800891F0[i], want);
+        CHECK((uint32_t)Quad_angle_tbl[i] == want, "Quad_angle_tbl[%d] = 0x%X (file: 0x%X)", i,
+              (uint32_t)Quad_angle_tbl[i], want);
     }
     e = Sce_point_angle(0, 0, 100, 0);
     s = Sce_point_angle(0, 0, 0, 100);
@@ -243,7 +243,7 @@ static void test_placement(void)
     CHECK(lookup(0x11) == 0xAA, "call through the literal retail address 0x8003AC24");
     *(volatile uint16_t *)0x80098198 = 0;
     CHECK(half_get(bytes) == 0x1234 && *(volatile uint16_t *)0x80098198 == 0x1234,
-          "file static D_80098198 (scene.c) lives at its retail address: 0x%04X",
+          "file static half_buf (scene.c) lives at its retail address: 0x%04X",
           *(volatile uint16_t *)0x80098198);
 }
 

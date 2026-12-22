@@ -2,7 +2,7 @@
 #include "code_80048620.h"
 
 // Small data reached through $gp
-PL_FIXED_VECTOR D_80098AC0;
+PL_FIXED_VECTOR solid_floor_pos;
 
 // Entry_walk_tbl (run by Entry_walk): the player walks out through the entry request's first
 // spot (Room_entry.from), the screen fades, and the player walks in at the second (.dest).
@@ -21,8 +21,8 @@ void Entry_walk_start(CODE486_TASK *task)
         case 1:
             if (Player_control_off(&Player_work) != 0)
             {
-                Sce_camera_work.cmd_C0 = D_8008A9D4[entry->rot_from >> 10];
-                task->value_a4         = D_8008A9F4;
+                Sce_camera_work.cmd_C0 = Entry_walk_cam_out_tbl[entry->rot_from >> 10];
+                task->value_a4         = Entry_walk_script;
                 task->value0c          = 0;
                 task->routine_1        = 0;
                 task->routine_0++;
@@ -49,7 +49,7 @@ void Entry_walk_main(CODE486_TASK *task)
             pl->position_saved.z       = entry->from.v.z + ((rcos(entry->rot_from) << 6) >> 12);
             pl->rotation_saved.x       = 0;
             pl->rotation_saved.z       = 0;
-            pl->value448               = 0x30;
+            pl->demo_seq_no            = 0x30;
             pl->position_saved_fixed.x = pl->position_saved.x << 16;
             pl->position_saved_fixed.y = pl->position_saved.y << 16;
             pl->position_saved_fixed.z = pl->position_saved.z << 16;
@@ -60,7 +60,7 @@ void Entry_walk_main(CODE486_TASK *task)
             if (Sce_flag_test(0x7B2) == 0)
             {
                 pl->routine_1++;
-                task->value0a = 0;
+                task->routine_a = 0;
                 task->routine_1++;
             }
             break;
@@ -89,7 +89,7 @@ void Entry_walk_main(CODE486_TASK *task)
         case 8:
             if (Room_entry_mode == 0)
             {
-                Sce_camera_work.cmd_C0 = D_8008A9E4[entry->rot >> 10];
+                Sce_camera_work.cmd_C0 = Entry_walk_cam_in_tbl[entry->rot >> 10];
                 Sce_camera_start(entry->dest.v.x, entry->dest.v.y, entry->dest.v.z);
                 pl->kind                   = 3;
                 pl->routine_1              = 1;
@@ -98,7 +98,7 @@ void Entry_walk_main(CODE486_TASK *task)
                 pl->position_saved.z       = entry->dest.v.z + ((rcos(entry->rot) << 6) >> 12);
                 pl->rotation_saved.x       = 0;
                 pl->rotation_saved.z       = 0;
-                pl->value448               = 0x30;
+                pl->demo_seq_no            = 0x30;
                 pl->position_saved_fixed.x = pl->position_saved.x << 16;
                 pl->position_saved_fixed.y = pl->position_saved.y << 16;
                 pl->position_saved_fixed.z = pl->position_saved.z << 16;
@@ -158,33 +158,33 @@ void entry_walk_forward(CODE486_TASK *task)
 
     pl             = &Player_work;
     Pl_demo_pad[0] = 0;
-    switch (task->value0a)
+    switch (task->routine_a)
     {
         case 0:
-            task->value0b = D_8008AA04[CODE486_GAME_BYTE50];
+            task->value0b = Entry_walk_time_tbl[CODE486_GAME_BYTE50];
             Player_work.flags_bd |= 0x20;
-            task->value0a++;
+            task->routine_a++;
             // fall through
         case 1:
             Pl_demo_pad[0] = pl->key_forward;
             if (task->value10 >= 0x25)
             {
                 task->routine_1++;
-                task->value0a++;
+                task->routine_a++;
                 Pl_demo_pad[0] = 0;
                 pl->flags_bd   = (pl->flags_bd & 0xDF) | 0x40;
             }
             break;
         case 2:
             Player_work.flags_bd |= 0x20;
-            task->value0a++;
+            task->routine_a++;
             // fall through
         case 3:
             Pl_demo_pad[0] = pl->key_forward;
             if (task->value0b < task->value10)
             {
                 task->routine_1++;
-                task->value0a++;
+                task->routine_a++;
                 Pl_demo_pad[0] = 0;
                 pl->flags_bd   = (pl->flags_bd & 0xDF) | 0x40;
             }
@@ -192,7 +192,7 @@ void entry_walk_forward(CODE486_TASK *task)
     }
 }
 
-void func_80048BE4(void)
+void Entry_walk_nop(void)
 {
 }
 
@@ -268,7 +268,7 @@ sint32 Scr_cell_attr(PL_SHORT_VECTOR *pos)
 sint32 Scr_height_check(PL_WORK *pl)
 {
     return Scr_height_calc(&pl->position, pl->info78, pl->position.y - pl->position_prev.y,
-                           pl->value01);
+                           pl->work_id);
 }
 
 // The do/while (0) levels below are loop-depth wrappers: they only raise register
@@ -473,7 +473,7 @@ sint16 Scr_point_height(PL_SHORT_VECTOR *pos)
 
 sint32 Scr_ground_check(PL_WORK *pl)
 {
-    return scr_ground_calc(&pl->position, pl->info78, pl->value01);
+    return scr_ground_calc(&pl->position, pl->info78, pl->work_id);
 }
 
 // The hit loop is a do/while (retail has no zero-count test); the 0x12C/0x12E offsets are
@@ -574,16 +574,16 @@ sint32 Scr_wall_dist_check(PL_WORK *pl)
 {
     sint32 turn;
 
-    if (Obj_id_class(pl->value01) != 0)
+    if (Obj_id_class(pl->work_id) != 0)
     {
         turn = 0;
     }
     else
     {
-        turn = (sint16)pl->value116;
+        turn = (sint16)pl->rot_ofs_y;
     }
     return scr_wall_dist_calc(&pl->position, pl->info78,
-                              ((pl->rotation.y - turn + 0x200) >> 10) & 3, pl->value01);
+                              ((pl->rotation.y - turn + 0x200) >> 10) & 3, pl->work_id);
 }
 
 // Nearest wall in one of four directions.
@@ -751,7 +751,7 @@ sint32 scr_wall_dist_calc(PL_SHORT_VECTOR *pos, PL_HEIGHT_INFO *info, sint32 dir
 
 sint32 Scr_line_check(PL_WORK *pl)
 {
-    return Scr_line_calc(&pl->position, &pl->position_prev, pl->info78, pl->value01);
+    return Scr_line_calc(&pl->position, &pl->position_prev, pl->info78, pl->work_id);
 }
 
 // The cell count goes straight to n, the z test uses ABS_NEG (retail lays it out differently
@@ -1326,7 +1326,7 @@ sint32 Scr_pos_hit_check(PL_SHORT_VECTOR *pos, uint16 a1, uint8 a2, uint8 a3)
                         box[4] = org.y + hit->y0;
                         box[5] = org.y + hit->y1;
                         scr_box_hit(box, hit->kind);
-                        if ((hit->pad & 0x4000) && Player_work.value74 == 0 && CODE486_SP_FE != 0)
+                        if ((hit->pad & 0x4000) && Player_work.air_flag == 0 && CODE486_SP_FE != 0)
                         {
                             return CODE486_SP_FE;
                         }
@@ -1429,8 +1429,8 @@ sint32 Scr_collision_check(PL_WORK *wp)
     sint32 slide;
 
     scr_box_set((sint32 *)wp->info78);
-    slide  = (Obj_id_class(wp->value01) == 0) << 15;
-    result = scr_collision_calc(&wp->position, &wp->position_prev, wp->value74, slide);
+    slide  = (Obj_id_class(wp->work_id) == 0) << 15;
+    result = scr_collision_calc(&wp->position, &wp->position_prev, wp->air_flag, slide);
     if (result != 0)
     {
         if (result > 0)
@@ -1450,23 +1450,23 @@ sint32 Scr_collision_check(PL_WORK *wp)
                 wp->position.y       = CODE486_SP_POS_C0->y;
                 wp->position_fixed.y = CODE486_SP_POS_C0->y << 16;
             }
-            if (wp->value74 != 2)
+            if (wp->air_flag != 2)
             {
-                wp->value74 = *(uint8 *)0x1F8000F6;
+                wp->air_flag = *(uint8 *)0x1F8000F6;
             }
         }
         else if (slide != 0)
         {
-            wp->value48          = 0;
-            wp->value44          = 0;
+            wp->spd_z            = 0;
+            wp->spd_x            = 0;
             wp->position.x       = wp->position_prev.x;
             wp->position.z       = wp->position_prev.z;
             wp->position_fixed.x = wp->position_fixed_prev.x;
             wp->position_fixed.z = wp->position_fixed_prev.z;
-            if (wp->value74 != 0)
+            if (wp->air_flag != 0)
             {
-                wp->value74          = 0;
-                wp->value46          = 0;
+                wp->air_flag         = 0;
+                wp->spd_y            = 0;
                 wp->position.y       = wp->position_prev.y;
                 wp->position_fixed.y = wp->position_fixed_prev.y;
             }
@@ -2556,7 +2556,7 @@ sint32 Scr_area_box_test(uint16 *rect)
     return 0;
 }
 
-sint32 func_8004E488(void)
+sint32 scr_area_ret0(void)
 {
     return 0;
 }
@@ -3719,7 +3719,7 @@ sint32 Scr_event_check(PL_WORK *pl)
         return 0;
     }
     obj = NULL;
-    if (!(pl->value01 & 0xF0))
+    if (!(pl->work_id & 0xF0))
     {
         obj = pl;
         if ((sint8)obj->flags_bd != 0)
@@ -3868,7 +3868,7 @@ sint32 Scr_event_check(PL_WORK *pl)
             }
             break;
         case 0x10:
-            if (pl->value74 != 0)
+            if (pl->air_flag != 0)
             {
                 return kind;
             }
@@ -3930,31 +3930,31 @@ sint32 Scr_event_check(PL_WORK *pl)
         case 0x2D:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0, 0, D_8008AA6C[flags & 0xF]);
+                Message_event_set(0, 0, 0, Scr_mes_2C_tbl[flags & 0xF]);
             }
             break;
         case 0x2F:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0, 0, D_8008AA44[flags & 0xF]);
+                Message_event_set(0, 0, 0, Scr_mes_2F_tbl[flags & 0xF]);
             }
             break;
         case 0x38:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0, 0, D_8008AA60[flags & 0xF]);
+                Message_event_set(0, 0, 0, Scr_mes_38_tbl[flags & 0xF]);
             }
             break;
         case 0x3B:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0, 0, D_8008AA68[flags & 0xF]);
+                Message_event_set(0, 0, 0, Scr_mes_3B_tbl[flags & 0xF]);
             }
             break;
         case 0x44:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0, 0, D_8008AA50[flags & 0xF]);
+                Message_event_set(0, 0, 0, Scr_mes_44_tbl[flags & 0xF]);
             }
             break;
         case 0x50:
@@ -4038,7 +4038,7 @@ sint32 Scr_event_check(PL_WORK *pl)
         case 0x60:
             if (scr_check_press(obj) != 0)
             {
-                Message_event_set(0, 0x10, 0, D_8008AA70[flags & 0xF]);
+                Message_event_set(0, 0x10, 0, Scr_mes_60_tbl[flags & 0xF]);
             }
             break;
     }
@@ -4301,10 +4301,10 @@ void Solid_set(PL_WORK *obj, sint32 arg1, sint32 arg2, uint32 arg3)
 {
     if (obj->routine_0 & 3)
     {
-        Solid_ptr->obj.pl = obj;
-        Solid_ptr->value4 = arg1;
-        Solid_ptr->value6 = arg2;
-        Solid_ptr->value8 = arg3;
+        Solid_ptr->obj.pl  = obj;
+        Solid_ptr->kind_4  = arg1;
+        Solid_ptr->index_6 = arg2;
+        Solid_ptr->value8  = arg3;
         Solid_ptr++;
     }
 }
@@ -4319,10 +4319,10 @@ void Solid_mover_set(PL_WORK *obj)
         *list           = obj;
         Solid_mover_ptr = list + 1;
     }
-    obj->value7c = 0;
+    obj->solid_hit = 0;
 }
 
-// D_8009A770 is a stand-in solid inside D_8009A710, reached here through its own symbol.
+// Solid_prop is the solid work of a map prop: its position, areas and box are copied in per check.
 void Solid_check(void)
 {
     PL_WORK **pp;
@@ -4344,8 +4344,8 @@ void Solid_check(void)
             result = 0;
             if (req->obj.pl != *pp)
             {
-                kind  = req->value4;
-                index = req->value6;
+                kind  = req->kind_4;
+                index = req->index_6;
                 value = req->value8;
                 switch (kind)
                 {
@@ -4365,46 +4365,46 @@ void Solid_check(void)
                         break;
                     case 4:
                     case 6:
-                        D_8009A770.position.x = D_8009A770.position_prev.x = req->obj.prop->x;
-                        D_8009A770.position.y = D_8009A770.position_prev.y = req->obj.prop->y;
-                        D_8009A770.position.z = D_8009A770.position_prev.z = req->obj.prop->z;
-                        D_8009A770.position_fixed.x = D_8009A770.position_fixed_prev.x =
-                            D_8009A770.position.x << 16;
-                        D_8009A770.position_fixed.y = D_8009A770.position_fixed_prev.y =
-                            D_8009A770.position.y << 16;
-                        D_8009A770.position_fixed.z = D_8009A770.position_fixed_prev.z =
-                            D_8009A770.position.z << 16;
-                        D_8009A770.rot.vx  = 0;
-                        D_8009A770.rot.vy  = 0;
-                        D_8009A770.rot.vz  = 0;
-                        D_8009A770.value44 = 0;
-                        D_8009A770.value46 = 0;
-                        D_8009A770.value48 = 0;
-                        D_8009A770.areas   = req->obj.prop->areas;
-                        D_8009A770.info78  = req->obj.prop->info;
-                        result             = solid_hit((sint32)&D_8009A770, *pp, -1, 1);
+                        Solid_prop.position.x = Solid_prop.position_prev.x = req->obj.prop->x;
+                        Solid_prop.position.y = Solid_prop.position_prev.y = req->obj.prop->y;
+                        Solid_prop.position.z = Solid_prop.position_prev.z = req->obj.prop->z;
+                        Solid_prop.position_fixed.x = Solid_prop.position_fixed_prev.x =
+                            Solid_prop.position.x << 16;
+                        Solid_prop.position_fixed.y = Solid_prop.position_fixed_prev.y =
+                            Solid_prop.position.y << 16;
+                        Solid_prop.position_fixed.z = Solid_prop.position_fixed_prev.z =
+                            Solid_prop.position.z << 16;
+                        Solid_prop.rot.vx  = 0;
+                        Solid_prop.rot.vy  = 0;
+                        Solid_prop.rot.vz  = 0;
+                        Solid_prop.value44 = 0;
+                        Solid_prop.value46 = 0;
+                        Solid_prop.value48 = 0;
+                        Solid_prop.areas   = req->obj.prop->areas;
+                        Solid_prop.info78  = req->obj.prop->info;
+                        result             = solid_hit((sint32)&Solid_prop, *pp, -1, 1);
                         break;
                     case 5:
                     case 7:
-                        D_8009A770.position.x = D_8009A770.position_prev.x = req->obj.prop->x;
-                        D_8009A770.position.y = D_8009A770.position_prev.y = req->obj.prop->y;
-                        D_8009A770.position.z = D_8009A770.position_prev.z = req->obj.prop->z;
-                        D_8009A770.position_fixed.x = D_8009A770.position_fixed_prev.x =
-                            D_8009A770.position.x << 16;
-                        D_8009A770.position_fixed.y = D_8009A770.position_fixed_prev.y =
-                            D_8009A770.position.y << 16;
-                        D_8009A770.position_fixed.z = D_8009A770.position_fixed_prev.z =
-                            D_8009A770.position.z << 16;
-                        D_8009A770.rot.vx  = 0;
-                        D_8009A770.rot.vy  = 0;
-                        D_8009A770.rot.vz  = 0;
-                        D_8009A770.value44 = 0;
-                        D_8009A770.value46 = 0;
-                        D_8009A770.value48 = 0;
-                        D_8009A770.areas   = req->obj.prop->areas;
-                        D_8009A770.info78  = req->obj.prop->info;
+                        Solid_prop.position.x = Solid_prop.position_prev.x = req->obj.prop->x;
+                        Solid_prop.position.y = Solid_prop.position_prev.y = req->obj.prop->y;
+                        Solid_prop.position.z = Solid_prop.position_prev.z = req->obj.prop->z;
+                        Solid_prop.position_fixed.x = Solid_prop.position_fixed_prev.x =
+                            Solid_prop.position.x << 16;
+                        Solid_prop.position_fixed.y = Solid_prop.position_fixed_prev.y =
+                            Solid_prop.position.y << 16;
+                        Solid_prop.position_fixed.z = Solid_prop.position_fixed_prev.z =
+                            Solid_prop.position.z << 16;
+                        Solid_prop.rot.vx  = 0;
+                        Solid_prop.rot.vy  = 0;
+                        Solid_prop.rot.vz  = 0;
+                        Solid_prop.value44 = 0;
+                        Solid_prop.value46 = 0;
+                        Solid_prop.value48 = 0;
+                        Solid_prop.areas   = req->obj.prop->areas;
+                        Solid_prop.info78  = req->obj.prop->info;
                         result =
-                            solid_ride_hit((sint32)&D_8009A770, *pp, req->obj.pl, -1, value, 1);
+                            solid_ride_hit((sint32)&Solid_prop, *pp, req->obj.pl, -1, value, 1);
                         break;
                 }
                 if (result != 0)
@@ -4421,7 +4421,7 @@ void Solid_check(void)
         }
         if (result != 0)
         {
-            (*pp)->value7c = result;
+            (*pp)->solid_hit = result;
             if (++count < 9)
             {
                 continue;
@@ -4434,8 +4434,8 @@ void Solid_check(void)
     Solid_mover_ptr = Solid_mover_tbl;
 }
 
-// A mover against a solid it can stand on: pushes it out, and lands it on the top (value76,
-// value_c0) or carries it along with the solid's motion.
+// A mover against a solid it can stand on: pushes it out, and lands it on the top (ride_flag,
+// ride_obj) or carries it along with the solid's motion.
 sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint32 value8,
                       sint32 flag)
 {
@@ -4456,13 +4456,13 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
     sint32 lim;
     PL_SHORT_VECTOR unused; // unused; gives retail's frame size
 
-    old74 = pl->value74;
+    old74 = pl->air_flag;
     solid_pos_get((PL_WORK *)key, &now, &prev, index);
     scr_box_set((sint32 *)pl->info78);
-    slide = (Obj_id_class(pl->value01) == 0) << 15;
+    slide = (Obj_id_class(pl->work_id) == 0) << 15;
     if (solid_floor_find(pl, key, &now, flag, slide) == 0)
     {
-        if (pl->value76 != 0 && (uint32)obj == pl->value_c0)
+        if (pl->ride_flag != 0 && (uint32)obj == pl->ride_obj)
         {
             push.x = CODE486_SOLID_AT(key)->value44;
             push.y = CODE486_SOLID_AT(key)->value46;
@@ -4472,11 +4472,11 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
                 rot.vx = CODE486_SOLID_AT(key)->rot.vx - pl->rotation.x;
                 rot.vy = CODE486_SOLID_AT(key)->rot.vy - pl->rotation.y;
                 rot.vz = CODE486_SOLID_AT(key)->rot.vz - pl->rotation.z;
-                if (pl->value01 == 0)
+                if (pl->work_id == 0)
                 {
-                    rot.vx += pl->value114;
-                    rot.vy += pl->value116;
-                    rot.vz += pl->value118;
+                    rot.vx += pl->rot_ofs_x;
+                    rot.vy += pl->rot_ofs_y;
+                    rot.vz += pl->rot_ofs_z;
                 }
                 RotMatrixYXZ(&rot, &mtx);
                 zero.x = 0;
@@ -4484,29 +4484,29 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
                 zero.z = 0;
                 Calc_rotate_about(&mtx, &push, &zero);
             }
-            else if (pl->value01 == 0)
+            else if (pl->work_id == 0)
             {
-                rot.vx = pl->value114;
-                rot.vy = pl->value116;
-                rot.vz = pl->value118;
+                rot.vx = pl->rot_ofs_x;
+                rot.vy = pl->rot_ofs_y;
+                rot.vz = pl->rot_ofs_z;
                 RotMatrixYXZ(&rot, &mtx);
                 zero.x = 0;
                 zero.y = 0;
                 zero.z = 0;
                 Calc_rotate_about(&mtx, &push, &zero);
             }
-            pl->value44 += push.x;
-            pl->value48 += push.z;
-            if (pl->value74 != 0)
+            pl->spd_x += push.x;
+            pl->spd_z += push.z;
+            if (pl->air_flag != 0)
             {
-                pl->value46 += push.y;
+                pl->spd_y += push.y;
             }
             else
             {
-                pl->value46 += push.y - 0x200;
+                pl->spd_y += push.y - 0x200;
             }
-            pl->value76  = 0;
-            pl->value_c0 = 0;
+            pl->ride_flag = 0;
+            pl->ride_obj  = 0;
             return 0x4000;
         }
         return 0;
@@ -4519,8 +4519,8 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
     delta.x       = now.x - prev.x;
     delta.y       = now.y - prev.y;
     delta.z       = now.z - prev.z;
-    CODE486_SP_F6 = pl->value74;
-    CODE486_SP_F7 = pl->value76;
+    CODE486_SP_F6 = pl->air_flag;
+    CODE486_SP_F7 = pl->ride_flag;
     solid_prev_follow(key, pl, &now, &prev, &cur, &old);
     result = solid_shape_check(key, &now, &cur, &old, flag, slide);
     if (result > 0)
@@ -4547,11 +4547,11 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
             if (move.z >= 0 ? move.z < lim : -move.z < lim)
             {
             hit:
-                if (pl->value01 == 0 && CODE486_SP_F7 == 0)
+                if (pl->work_id == 0 && CODE486_SP_F7 == 0)
                 {
-                    pl->value188 = (pl->value188 + (value8 & 0xFF)) | (value8 & ~0xFF);
-                    pl->value71  = (((((CODE486_SOLID_AT(key)->rot.vy - pl->rotation.y +
-                                       (sint16)pl->value116) &
+                    pl->hit        = (pl->hit + (value8 & 0xFF)) | (value8 & ~0xFF);
+                    pl->damage_dir = (((((CODE486_SOLID_AT(key)->rot.vy - pl->rotation.y +
+                                       (sint16)pl->rot_ofs_y) &
                                       0xFFF) +
                                      0x200) >>
                                     10) &
@@ -4563,9 +4563,9 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
         }
         if (CODE486_SP_F6 == 0 && CODE486_SP_F7 != 0)
         {
-            pl->value74  = CODE486_SP_F6;
-            pl->value76  = CODE486_SP_F7;
-            pl->value_c0 = (uint32)obj;
+            pl->air_flag  = CODE486_SP_F6;
+            pl->ride_flag = CODE486_SP_F7;
+            pl->ride_obj  = (uint32)obj;
         }
     }
     else if (result < 0)
@@ -4577,11 +4577,12 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
     if (solid_floor_find(pl, key, &now, flag, slide) != 0)
     {
         y = pl->position_fixed.y;
-        if (D_80098AC0.y - 0x40000 < y && y < D_80098AC0.y + 0x200000 && pl->value74 == 0)
+        if (solid_floor_pos.y - 0x40000 < y && y < solid_floor_pos.y + 0x200000 &&
+            pl->air_flag == 0)
         {
-            pl->position_fixed.y = D_80098AC0.y;
-            pl->value76          = 1;
-            pl->value_c0         = (uint32)obj;
+            pl->position_fixed.y = solid_floor_pos.y;
+            pl->ride_flag        = 1;
+            pl->ride_obj         = (uint32)obj;
         }
         else
         {
@@ -4591,11 +4592,11 @@ sint32 solid_ride_hit(sint32 key, PL_WORK *pl, PL_WORK *obj, sint32 index, uint3
     else
     {
         pl->position_fixed.y = cur.y;
-        if (pl->value76 != 0)
+        if (pl->ride_flag != 0)
         {
-            pl->value74  = old74;
-            pl->value76  = 0;
-            pl->value_c0 = 0;
+            pl->air_flag  = old74;
+            pl->ride_flag = 0;
+            pl->ride_obj  = 0;
         }
     }
     Obj_pos_adj_round(&pl->position_fixed, &pl->position);
@@ -4658,7 +4659,7 @@ void ride_clear_one(sint32 key, CODE486_LINK *pl)
     }
 }
 
-// D_80098AC0 is a 16-byte vector reached through $gp (the file is built with -G32, see
+// solid_floor_pos is a 16-byte vector reached through $gp (the file is built with -G32, see
 // tools/cc.sh). The box corners sit one do/while (0) level deeper (see Scr_pos_hit_check): GCC
 // weights references by loop depth, and only this ranks the area giv above hit and count.
 // The solid is reached through key at each use (a separate pointer local reorders the
@@ -4676,15 +4677,15 @@ sint32 solid_floor_find(PL_WORK *pl, sint32 key, PL_FIXED_VECTOR *pos, sint32 ke
     best = 0x7FFF;
     if (keep == 0)
     {
-        D_80098AC0.x = pl->position_fixed.x;
-        D_80098AC0.y = pl->position_fixed.y;
-        D_80098AC0.z = pl->position_fixed.z;
-        rot.vx       = -CODE486_SOLID_AT(key)->rot.vx;
-        rot.vy       = -CODE486_SOLID_AT(key)->rot.vy;
-        rot.vz       = -CODE486_SOLID_AT(key)->rot.vz;
+        solid_floor_pos.x = pl->position_fixed.x;
+        solid_floor_pos.y = pl->position_fixed.y;
+        solid_floor_pos.z = pl->position_fixed.z;
+        rot.vx            = -CODE486_SOLID_AT(key)->rot.vx;
+        rot.vy            = -CODE486_SOLID_AT(key)->rot.vy;
+        rot.vz            = -CODE486_SOLID_AT(key)->rot.vz;
         RotMatrix(&rot, &mtx);
-        Calc_rotate_about(&mtx, &D_80098AC0, pos);
-        Obj_pos_adj_round(&D_80098AC0, CODE486_SP_POS_C0);
+        Calc_rotate_about(&mtx, &solid_floor_pos, pos);
+        Obj_pos_adj_round(&solid_floor_pos, CODE486_SP_POS_C0);
     }
     else
     {
@@ -4723,14 +4724,14 @@ sint32 solid_floor_find(PL_WORK *pl, sint32 key, PL_FIXED_VECTOR *pos, sint32 ke
     {
         return 0;
     }
-    D_80098AC0.y = best << 16;
+    solid_floor_pos.y = best << 16;
     if (keep == 0)
     {
         rot.vx = -rot.vx;
         rot.vy = -rot.vy;
         rot.vz = -rot.vz;
         RotMatrixYXZ(&rot, &mtx);
-        Calc_rotate_about(&mtx, &D_80098AC0, pos);
+        Calc_rotate_about(&mtx, &solid_floor_pos, pos);
     }
     return 1;
 }
@@ -4751,7 +4752,7 @@ sint32 solid_hit(sint32 arg0, PL_WORK *pl, sint32 index, sint32 arg3)
     solid_pos_get((PL_WORK *)arg0, &now, &prev, index);
     result = 0;
     scr_box_set((sint32 *)pl->info78);
-    slide = (Obj_id_class(pl->value01) == 0) << 15;
+    slide = (Obj_id_class(pl->work_id) == 0) << 15;
     if (solid_floor_find(pl, arg0, &now, arg3, slide) != 0)
     {
         cur = pl->position_fixed;

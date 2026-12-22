@@ -32,24 +32,24 @@ typedef struct MEM_WORK
     sint32 timer_10;
 } MEM_WORK;
 
-// Saved record (16 bytes): an id, two values from a defaults table, and a cleared word.
+// Ranking record (16 bytes): the points or time and the holder's three letters (as uint16s).
 typedef struct
 {
-    sint32 id;
-    sint32 value_4;
-    sint32 value_8;
+    sint32 score;
+    sint32 name_4;
+    sint32 name_8;
     sint32 value_c;
 } MEM_RECORD;
 
-// Default values for a record (value_4, value_8).
+// The default names of the ranking records (name_4, name_8).
 typedef struct
 {
-    sint32 value_4;
-    sint32 value_8;
+    sint32 name_4;
+    sint32 name_8;
 } MEM_RECORD_INIT;
 
 // Word view of a record: the defaults are copied as words (retail walks a pointer per
-// word), while id and value_c are written as fields.
+// word), while score and value_c are written as fields.
 #define MEM_WORDS(x) ((sint32 *)&(x))
 
 // Local view of Game_work: only the fields this file touches.
@@ -67,20 +67,20 @@ typedef struct
     uint8 reserved52[8];
     uint8 flag_5a;
     uint8 reserved5b[5];
-    sint16 value_60;
-    sint16 value_62;
-    uint32 word_64;
+    sint16 light;
+    sint16 room_loads;
+    uint32 repair_state;
     uint8 reserved68[0x10];
-    uint8 flags_78;
-    sint8 flags_79;
-    sint8 flags_7a;
+    uint8 warp_flag;
+    sint8 warp_stage_no;
+    sint8 warp_area_no;
     uint8 flags_7b;
     uint8 flags_7c;
     uint8 flags_7d;
     uint8 reserved7e[4];
     sint8 flags_82;
     uint8 reserved83;
-    MEM_RECORD records_84[15];
+    MEM_RECORD ranking[15];
 } MEM_GAME_VIEW;
 
 typedef sint32 (*MEM_FUNC)(MEM_WORK *wp);
@@ -143,32 +143,35 @@ extern MEM_GAME_VIEW Game_work;
 extern uint8 Room_entry_fade_in;
 // The memory card work (MEM_WORK, 0x14 bytes) starts here; retail reaches its first
 // halfword through $gp, so this file owns it as a small object.
-extern uint16 D_80098910;
-extern sint16 D_80098912;
-extern sint8 D_80098914;
-extern uint16 D_80098918[2];
+extern uint16 Card_work;        // nonzero while the screen runs
+extern sint16 Card_work_save;   // arg_2: 0 to load, else to save
+extern sint8 Card_work_mode;    // mode_4, the index into Card_screen_tbl
+extern uint16 Card_work_pad[2]; // pad 1: held, pressed
 extern MEM_FUNC Card_screen_tbl[];
 extern MEM_FUNC Card_sub_tbl[];
-extern char *D_8008FA5C[];
-extern sint32 D_800BE428;
-extern sint32 D_800BE42C;
-extern sint32 D_800BE430;
-extern sint32 D_800BE434;
+extern char *Card_path_tbl[]; // "bu00:" and "bu10:", by port
+// Words of Sce_flag (flags 0x580-0x5FF), set for a new game by Sce_flag_580_init.
+extern sint32 Sce_flag_580;
+extern sint32 Sce_flag_5A0;
+extern sint32 Sce_flag_5C0;
+extern sint32 Sce_flag_5E0;
 
-extern uint8 D_8009AB30[];
-extern uint8 D_8009AB31;
-extern uint8 D_8008F9BC[];
-extern uint8 D_8008FA3C[];
+// The sector card_new_clear writes over the card's block 0, and its second byte.
+extern uint8 Card_clear_buf[];
+extern uint8 Card_clear_buf_1;
+// The save file's icon: 0x80 bytes of 4-bit pixels and its CLUT.
+extern uint8 Card_icon_pixel[];
+extern uint8 Card_icon_clut[];
 
 // Memory card event descriptors (small data owned by this file in retail).
-extern sint32 D_80098708;
-extern sint32 D_8009870C;
-extern sint32 D_80098710;
-extern sint32 D_80098714;
-extern sint32 D_80098718;
-extern sint32 D_8009871C;
-extern sint32 D_80098720;
-extern sint32 D_80098724;
+extern sint32 card_sw_ev_ioe;
+extern sint32 card_sw_ev_error;
+extern sint32 card_sw_ev_timeout;
+extern sint32 card_sw_ev_new;
+extern sint32 card_hw_ev_ioe;
+extern sint32 card_hw_ev_error;
+extern sint32 card_hw_ev_timeout;
+extern sint32 card_hw_ev_new;
 
 long TestEvent(long event);
 void func_8007FC88(long val);
@@ -188,43 +191,43 @@ sint32 save_image_sum_check(void);
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);
 extern uint32 Moji_flag;
 // Message script pointers for the memory card screens.
-extern uint8 *D_8008CAD8;
-extern uint8 *D_8008CADC;
-extern uint8 *D_8008CAEC;
-extern uint8 *D_8008CAF0;
-extern uint8 *D_8008CAF4;
-extern uint8 *D_8008CAF8[];
-extern uint8 *D_8008CB04;
-extern uint8 *D_8008CB00;
-extern uint8 *D_8008CB08;
-extern uint8 *D_8008CB20;
-extern uint8 *D_8008CB24;
-extern uint8 *D_8008CB28;
-extern uint8 *D_8008CB2C;
-extern uint8 *D_8008CB30;
-extern uint8 *D_8008CB34;
-extern uint8 *D_8008CB38;
-extern uint8 *D_8008CB4C;
-extern uint8 *D_8008CB50;
-extern uint8 *D_8008CB54;
-extern uint8 *D_8008CB58;
-extern uint8 *D_8008CB10;
-extern uint8 *D_8008CB14;
-extern uint8 *D_8008CB18;
-extern uint8 *D_8008CB1C;
-extern uint8 *D_8008CB5C;
-extern uint8 *D_8008CB40;
-extern uint8 *D_8008CB44;
-extern uint8 *D_8008CB48;
-extern uint8 D_80098A48;
-extern uint8 D_80097FAC[];
-extern uint8 D_80097FC0[];
-extern char *D_800980AC[];
-extern sint16 D_80098728;
-extern uint8 D_80098A04;
-// Digit glyph codes, and the glyph slots of the play-time text they fill.
-extern uint16 D_80098124[];
-extern uint16 D_8008FA84[];
+extern uint8 *Card_mes_no_data;
+extern uint8 *Card_mes_load_full;
+extern uint8 *Card_mes_save_title;
+extern uint8 *Card_mes_save_port;
+extern uint8 *Card_mes_save_port_sel;
+extern uint8 *Card_mes_port_tbl[];
+extern uint8 *Card_mes_no_card;
+extern uint8 *Card_mes_checking;
+extern uint8 *Card_mes_save_full;
+extern uint8 *Card_mes_file_list;
+extern uint8 *Card_mes_file;
+extern uint8 *Card_mes_save_ask;
+extern uint8 *Card_mes_saving;
+extern uint8 *Card_mes_save_ok;
+extern uint8 *Card_mes_save_error;
+extern uint8 *Card_mes_bad_data;
+extern uint8 *Card_mes_load_ask;
+extern uint8 *Card_mes_loading;
+extern uint8 *Card_mes_load_ok;
+extern uint8 *Card_mes_load_error;
+extern uint8 *Card_mes_format_ask;
+extern uint8 *Card_mes_formatting;
+extern uint8 *Card_mes_format_ok;
+extern uint8 *Card_mes_format_error;
+extern uint8 *Card_mes_unformatted;
+extern uint8 *Card_mes_load_title;
+extern uint8 *Card_mes_load_port;
+extern uint8 *Card_mes_load_port_sel;
+extern uint8 Card_port;             // the port picked (0 or 1)
+extern uint8 Card_label_no_data[];  // place name shown for a missing file
+extern uint8 Card_label_bad_data[]; // place name shown for an unreadable file
+extern char *Card_file_name_tbl[];  // the five save files' names
+extern sint16 card_format_choice;   // the answer to Card_mes_format_ask (0: yes)
+extern uint8 Card_file_no;          // the save file picked (0-4)
+// Shift-JIS digits, and the end of Card_title they fill: the file number, then the play time.
+extern uint16 Sjis_digit_tbl[];
+extern uint16 Card_title_no[];
 struct DIRENTRY *firstfile(char *name, struct DIRENTRY *dir);
 struct DIRENTRY *nextfile(struct DIRENTRY *dir);
 sint32 _card_info(sint32 chan);
@@ -253,12 +256,12 @@ typedef struct
 {
     uint8 reserved00[0x100];
     uint8 index_100;
-    uint8 data_101[8];
-    uint8 byte_109;
+    uint8 time_text_101[8];
+    uint8 status_109;
     uint8 reserved10A[0x76];
 } MEM_SLOT;
 
-extern MEM_SLOT D_800BAF38[5];
+extern MEM_SLOT Card_slot_tbl[5]; // the start of each save file
 // Save image buffer (0x1F00 bytes): the CD sector buffer, declared as bytes as in
 // cd_local.h and viewed here as a slot header and as words.
 extern uint8 Cd_ring_buf[];
@@ -285,31 +288,33 @@ extern uint8 Cd_ring_buf[];
             sum[2] += w ^ (save[(seed)] + i);                                                      \
         }                                                                                          \
     }
-extern uint8 *D_8008D168[];
-extern uint8 *D_8008D184[];
-extern uint8 D_8008CE94[][13];
-extern uint8 D_8008D029[];
-extern uint8 D_80097FFC[];
-extern uint8 D_8008FA64[];
-extern uint8 D_8008D028[];
-extern uint8 D_80097FF4;
-extern uint8 D_80097FF5;
-extern uint8 D_80097FF7;
-extern uint8 D_80097FF8;
-extern uint8 D_80097FFA;
-extern uint8 D_80097FFB;
-extern uint8 D_80097FD4;
-extern uint8 D_80097FD5;
-extern uint8 D_80097FD7;
-extern uint8 D_80097FD8;
-extern uint8 D_80097FDA;
-extern uint8 D_80097FDB;
-extern sint8 D_80098800;
-extern sint8 D_80098801;
-extern sint8 D_80098802;
-extern sint8 D_80098803;
-extern sint8 D_80098804;
-extern sint8 D_80098805;
+// Where the file messages hold each file's place name and play time ([5]: Card_mes_file).
+extern uint8 *Card_label_place_tbl[];
+extern uint8 *Card_label_time_tbl[];
+extern uint8 Stage_name_tbl[][13];  // place names in the message font, by stage
+extern uint8 Card_file_no_tbl[];    // font digits from 1 on (Moji_digit_tbl + 1)
+extern uint8 Card_label_no_time[];  // the play time shown for a missing file
+extern uint8 Card_title[];          // the save file's Shift-JIS title
+extern uint8 Moji_digit_tbl[];      // the message font's digits
+// The texts "hh:mm:ss" (each starts at its label), and the play time's digits as numbers.
+extern uint8 Clear_time_label;
+extern uint8 Clear_time_hour_1;
+extern uint8 Clear_time_min_10;
+extern uint8 Clear_time_min_1;
+extern uint8 Clear_time_sec_10;
+extern uint8 Clear_time_sec_1;
+extern uint8 Play_time_label;
+extern uint8 Play_time_hour_1;
+extern uint8 Play_time_min_10;
+extern uint8 Play_time_min_1;
+extern uint8 Play_time_sec_10;
+extern uint8 Play_time_sec_1;
+extern sint8 Play_time_num_hour_10;
+extern sint8 Play_time_num_hour_1;
+extern sint8 Play_time_num_min_10;
+extern sint8 Play_time_num_min_1;
+extern sint8 Play_time_num_sec_10;
+extern sint8 Play_time_num_sec_1;
 typedef struct
 {
     uint8 b[8];
@@ -318,7 +323,7 @@ typedef struct
 typedef struct
 {
     uint8 reserved000[0x101];
-    uint8 data_101[8];
+    uint8 time_text_101[8];
     uint8 reserved109[0x1F];
     uint32 gw_10;
     uint32 gw_14;
@@ -372,7 +377,8 @@ typedef struct
 #define MEM_H(p, off) (*(uint16 *)((uint8 *)(p) + (off)))
 #define MEM_W(p, off) (*(uint32 *)((uint8 *)(p) + (off)))
 
-extern uint8 D_800B5EB0;
+// Save_*: fields of the save image (MEM_IMAGE in Cd_ring_buf), read back by Game_work_load.
+extern uint8 Save_label_stage; // the stage whose name the file list shows
 extern uint8 Sce_flag[];
 extern uint32 Map_obj_state[][0x80];
 extern sint32 Automap_visited[0x280];
@@ -380,48 +386,48 @@ void card_header_set(uint8 *buf, uint8 *src);
 void save_title_set(void);
 void Map_obj_state_save(void);
 extern uint32 D_800B5ED8;
-extern uint32 D_800B5EDC;
-extern uint16 D_800B5EE0;
-extern uint16 D_800B5EE2;
-extern uint32 D_800B5F30;
-extern uint32 D_800B5F34;
+extern uint32 Save_clear_time; // play time when the game was last cleared
+extern uint16 Save_clear_count; // times cleared
+extern uint16 Save_fast_clear; // 1 once cleared within 3 hours or on hard
+extern uint32 Save_play_time;
+extern uint32 Save_money;
 extern uint32 D_800B5F38;
 extern uint32 D_800B5F3C;
 extern uint32 D_800B5F40;
-extern uint32 D_800B7AB0;
-extern uint32 D_800B7AB4;
-extern uint32 D_800B7AB8;
-extern uint32 D_800B7ABC;
-extern uint32 D_800B7AC0;
-extern uint32 D_800B7AC4;
+extern uint32 Save_repair_paid_0;
+extern uint32 Save_repair_paid_1;
+extern uint32 Save_repair_paid_2;
+extern uint32 Save_repair_paid_3;
+extern uint32 Save_repair_paid_4;
+extern uint32 Save_repair_paid_5;
 extern uint16 D_800B7AC8;
 extern uint16 D_800B7ACA;
 extern uint16 D_800B7ACC;
 extern uint16 D_800B7ACE;
 extern uint16 D_800B7AD0;
 extern uint16 D_800B7AD2;
-extern uint16 D_800B5F80;
-extern uint16 D_800B5F82;
-extern uint16 D_800B5F78;
-extern uint32 D_800B5F90;
-extern uint8 D_800B5F44;
-extern uint8 D_800B5F45;
-extern uint8 D_800B5F46;
-extern uint8 D_800B5F47;
-extern uint8 D_800B5F48;
-extern uint8 D_800B5F49;
-extern uint8 D_800B5F4A;
-extern uint8 D_800B5F4C;
-extern uint8 D_800B5F4D;
-extern uint8 D_800B5F4E;
-extern uint8 D_800B5F4F;
-extern uint8 D_800B5FB0;
-extern uint8 D_800B5FB1;
-extern uint8 D_800B5FB4;
-extern uint8 D_800B5FB5;
-extern uint8 D_800B5FB6;
+extern uint16 Save_light; // value_60 (Sce_light_add)
+extern uint16 Save_room_loads; // counts Sce_stage_load calls
+extern uint16 Save_pl_rot;
+extern uint32 Save_repair_state; // word_64: repair flags and counters
+extern uint8 Save_stage_no;
+extern uint8 Save_area_no;
+extern uint8 Save_sce_no;
+extern uint8 Save_sce_next; // flags_53: the scenario number for the next room
+extern uint8 Save_key_type;
+extern uint8 Save_view_type;
+extern uint8 Save_lock_off;
+extern uint8 Save_sound_mono;
+extern uint8 Save_automap_off;
+extern uint8 Save_skip_on; // flag_5a: scenes can be skipped
+extern uint8 Save_difficulty;
+extern uint8 Save_life_stock; // flags_7c: energy stored in key item 0
+extern uint8 Save_life_stock_max;
+extern uint8 Save_support_on; // the support car is parked in Save_support_stage/_room
+extern uint8 Save_support_stage;
+extern uint8 Save_support_room;
 extern uint8 D_800B5FB7;
-extern MEM_BYTES8 D_800B5F70;
+extern MEM_BYTES8 Save_pl_position;
 extern MEM_BYTES8 Room_entry_dest_x;
 extern uint8 Room_entry_stage;
 extern uint8 Room_entry_room;
@@ -429,28 +435,30 @@ extern uint8 Room_entry_flags;
 extern sint16 Room_entry_rot;
 #define MEM_GWB(off) (*((uint8 *)&Game_work + (off)))
 sint32 card_sw_event_wait(void);
-extern sint32 D_8008FF64[9];
-extern MEM_RECORD_INIT D_8008D034[9];
-extern sint32 D_8009813C[3];
-extern sint32 D_80098148[3];
-extern MEM_RECORD_INIT D_8008D07C[6];
-extern MEM_RECORD D_800B7AF0[15];
+// Default rankings, three entries each: ST05's three races (times), ST08's shooting game
+// (scores) and rock game (times), and the names kept with them.
+extern sint32 Ranking_race_time_tbl[9];
+extern MEM_RECORD_INIT Ranking_race_name_tbl[9];
+extern sint32 Ranking_shooting_score_tbl[3];
+extern sint32 Ranking_rock_time_tbl[3];
+extern MEM_RECORD_INIT Ranking_game_name_tbl[6];
+extern MEM_RECORD Save_ranking_tbl[15];
 // Hand-written 16-byte block copy in asm_fastmem.s.
 void Mem_copy_blocks16(void *src, void *dst, sint32 count);
-// Entry tables chosen by stage (CODE456_ENTRY * in code_800456d8.h, which this file
+// Entry tables chosen by difficulty (CODE456_ENTRY * in code_800456d8.h, which this file
 // can't include: its Game_work type differs).
 extern void **Em_param_tbl;
 extern void **Work_5A4_param_tbl;
 extern void **Shl_param_tbl;
 extern void **Work_50_param_tbl;
-extern void *D_8008EDC4[];
-extern void *D_8008EF64[];
-extern void *D_8008EFC4[];
-extern void *D_8008F048[];
-extern void *D_8008F060[];
-extern void *D_8008F200[];
-extern void *D_8008F260[];
-extern void *D_8008F2E4[];
+extern void *Em_param_normal_tbl[];
+extern void *Work_5A4_param_normal_tbl[];
+extern void *Shl_param_normal_tbl[];
+extern void *Work_50_param_normal_tbl[];
+extern void *Em_param_hard_tbl[];
+extern void *Work_5A4_param_hard_tbl[];
+extern void *Shl_param_hard_tbl[];
+extern void *Work_50_param_hard_tbl[];
 sint32 card_check(sint32 port);
 sint32 card_info_get(sint32 port);
 sint32 card_format(sint32 port);

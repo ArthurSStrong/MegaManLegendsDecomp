@@ -46,7 +46,7 @@ typedef struct
     uint8 reserved54[4]; // 54
     uint8 node_58;       // 58: the view's value_438, an index into st1d_w5a4_14_node_tbl
     uint8 child_59;      // 59: the view's value_439
-    uint8 partner_5A;    // 5A: the view's value_43A
+    uint8 partner_5A;    // 5A: the view's partner_id_43A
     uint8 routine_5B;    // 5B: the view's value_43B
     uint8 limit_5C;      // 5C
 } ST1D_SPARK;
@@ -79,7 +79,7 @@ typedef struct
     uint8 track_18[0x48]; // 360
     sint32 ground_60;     // 3A8: Scr_collision_check's result
     sint16 angle_64;      // 3AC: the rotation.y to turn back to
-    uint16 value_66;      // 3AE: damage taken since the last stun
+    uint16 stagger_66;    // 3AE: damage taken since the last stun
     uint8 reserved68[2];  // 3B0
     uint16 rand_6A;       // 3B2
     uint8 flags_6C;       // 3B4
@@ -130,7 +130,7 @@ typedef struct
     ST1D_HIT hit_18[4];       // 320
     STCOM_SVECTOR offset_38;  // 340
     uint8 reserved40[2];      // 348
-    uint16 value_42;          // 34A
+    uint16 stagger_42;        // 34A
     uint8 reserved44[2];      // 34C
     uint16 rand_46;           // 34E
     sint8 timer_48;           // 350
@@ -141,7 +141,7 @@ typedef struct
 typedef struct
 {
     uint8 flags_0;                          // 00
-    uint8 value_1;                          // 01
+    uint8 work_id_1;                        // 01
     uint8 kind_2;                           // 02
     uint8 variant_3;                        // 03: the bone it hangs from
     uint8 reserved04[4];                    // 04
@@ -166,7 +166,7 @@ typedef struct
     uint8 reserved70[3];                    // 70
     sint8 power_73;                         // 73
     uint8 reserved74[4];                    // 74
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x30];                 // 7C
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -263,7 +263,7 @@ typedef void (*ST1D_VIEW_FUNC)(ST1D_VIEW *wp);
 struct ST1D_VIEW
 {
     sint8 flags_0;                          // 0
-    uint8 value_1;                          // 1
+    uint8 work_id_1;                        // 1
     uint8 kind_2;                           // 2
     uint8 variant_3;                        // 3
     uint8 value_4;                          // 4
@@ -272,7 +272,7 @@ struct ST1D_VIEW
     uint8 routine_1;                        // 9
     uint8 routine_2;                        // A
     uint8 routine_3;                        // B
-    sint8 value_C;                          // C
+    sint8 flags_C;                          // C
     sint8 value_D;                          // D
     sint8 value_E;                          // E
     sint8 value_F;                          // F
@@ -293,7 +293,7 @@ struct ST1D_VIEW
         sint32 w[1];
     } u_48;                      // 48
     uint8 reserved4C[0x2];       // 4C
-    uint16 value_4E;             // 4E
+    uint16 acc_y_4E;             // 4E
     uint8 reserved50[0x4];       // 50
     STCOM_SVECTOR rotation;      // 54
     STCOM_SVECTOR rotation_prev; // 5C
@@ -304,7 +304,7 @@ struct ST1D_VIEW
         sint32 w[1];
     } u_64;                // 64
     uint8 reserved68[0x6]; // 68
-    sint16 value_6E;       // 6E
+    sint16 life_6E;        // 6E
     union
     {
         sint8 b[4];
@@ -315,20 +315,20 @@ struct ST1D_VIEW
         uint8 b[4];
         sint32 w[1];
     } u_74;                 // 74
-    uint8 *data_78;         // 78
+    uint8 *box_78;          // 78
     uint8 reserved7C[0x4];  // 7C
-    sint32 value_80;        // 80
+    sint32 dist_80;         // 80
     uint8 reserved84[0x20]; // 84
-    uint8 value_A4;         // A4
+    uint8 frame_A4;         // A4
     uint8 reservedA5[0x1];  // A5
-    sint8 value_A6;         // A6
-    sint8 value_A7;         // A7
+    sint8 step_flag_A6;     // A6
+    sint8 step_ctl_A7;      // A7
     uint8 reservedA8[0x4];  // A8
-    uint8 value_AC;         // AC
-    uint8 value_AD;         // AD
+    uint8 anim_AC;          // AC
+    uint8 anim_prev_AD;     // AD
     uint8 reservedAE[0x2];  // AE
-    sint16 value_B0;        // B0
-    sint16 value_B2;        // B2
+    sint16 life_max_B0;     // B0
+    sint16 life_prev_B2;    // B2
     uint8 reservedB4[0x10]; // B4
     sint32 value_C4;        // C4
     sint16 value_C8;        // C8
@@ -357,25 +357,25 @@ struct ST1D_VIEW
     uint16 value_1A2;         // 1A2
     uint16 value_1A4;         // 1A4
     uint8 reserved1A6[0x12];  // 1A6
-    uint16 value_1B8;         // 1B8
-    uint16 value_1BA;         // 1BA
-    uint16 value_1BC;         // 1BC
+    uint16 joint_x_1B8;       // 1B8
+    uint16 joint_y_1BA;       // 1BA
+    uint16 joint_z_1BC;       // 1BC
     uint8 reserved1BE[0x1A];  // 1BE
-    sint16 value_1D8;         // 1D8
+    sint16 timer_1D8;         // 1D8
     uint8 reserved1DA[0x2];   // 1DA
-    sint8 value_1DC;          // 1DC
+    sint8 timer_1DC;          // 1DC
     uint8 value_1DD;          // 1DD
     uint8 value_1DE;          // 1DE
     uint8 reserved1DF[0x1];   // 1DF
-    uint16 value_1E0;         // 1E0
-    uint16 value_1E2;         // 1E2
-    uint16 value_1E4;         // 1E4
+    uint16 joint_x_1E0;       // 1E0
+    uint16 joint_y_1E2;       // 1E2
+    uint16 joint_z_1E4;       // 1E4
     uint8 reserved1E6[0x13A]; // 1E6
     sint32 value_320;         // 320
     uint8 reserved324[0x4];   // 324
     STAGE_ACTOR_EXT ext;      // 328
     uint8 reserved3C0[0x38];  // 3C0
-    sint32 value_3F8;         // 3F8
+    sint32 hit_3F8;           // 3F8
     uint8 reserved3FC[0x4];   // 3FC
     union
     {
@@ -383,25 +383,25 @@ struct ST1D_VIEW
         sint32 w[1];
     } u_400;                  // 400
     uint8 reserved404[0x4];   // 404
-    sint32 value_408;         // 408
+    sint32 hit_408;           // 408
     uint8 reserved40C[0x4];   // 40C
-    sint32 value_410;         // 410
+    sint32 hit_410;           // 410
     uint8 reserved414[0xC];   // 414
-    uint16 value_420;         // 420
+    uint16 center_x_420;      // 420
     sint16 value_422;         // 422
-    uint16 value_424;         // 424
-    uint16 value_426;         // 426
-    sint16 value_428;         // 428
-    sint16 value_42A;         // 42A
-    sint16 value_42C;         // 42C
+    uint16 center_z_424;      // 424
+    uint16 spin_426;          // 426
+    sint16 orbit_rot_428;     // 428
+    sint16 radius_42A;        // 42A
+    sint16 timer_42C;         // 42C
     sint16 value_42E;         // 42E
-    sint16 value_430;         // 430
-    sint16 value_432;         // 432
-    uint16 value_434;         // 434
+    sint16 timer_430;         // 430
+    sint16 random_432;        // 432
+    uint16 stagger_434;       // 434
     uint8 reserved436[0x2];   // 436
-    uint8 value_438;          // 438
-    uint8 value_439;          // 439
-    uint8 value_43A;          // 43A
+    uint8 node_no_438;        // 438
+    uint8 child_id_439;       // 439
+    uint8 partner_id_43A;     // 43A
     uint8 value_43B;          // 43B
     uint8 value_43C;          // 43C
     uint8 reserved43D[0x167]; // 43D
@@ -414,7 +414,7 @@ typedef struct
     sint16 z;       // 2
     uint16 value_4; // 4
     uint16 value_6; // 6
-    uint8 value_8;  // 8
+    uint8 kind_8;   // 8
     uint8 value_9;  // 9
 } ST1D_POS_REC;
 
@@ -569,7 +569,7 @@ void st1d_gunner_back_off(ST1D_VIEW *wp);
 typedef struct
 {
     uint8 reserved00[0xF];
-    uint8 value_F; // 0F
+    uint8 track_F; // 0F
 } ST1D_KIND;
 
 STAGE_OBJ *Obj_id_work(sint32 id);

@@ -56,7 +56,7 @@ void st13_eve18_action_0(STAGE_OBJ *wp)
     {
         Sound_call(0x32, 0, 0);
         Sce_flag_on(0x64B);
-        func_8005D4D4();
+        Gauge_life_alert();
         STAGE_PL.routine_0 = 3;
         STAGE_PL.routine_1 = 1;
         STAGE_PL.flags_bd |= 0x10;
@@ -65,11 +65,11 @@ void st13_eve18_action_0(STAGE_OBJ *wp)
         STAGE_PL.pos_438.z   = STAGE_PL.position.z;
         STAGE_PL.fixed_428.x = STAGE_PL.position.x << 16;
         STAGE_PL.fixed_428.y = STAGE_PL.position.y << 16;
-        STAGE_PL.value_448   = 0;
+        STAGE_PL.demo_seq_no = 0;
         STAGE_PL.fixed_428.z = STAGE_PL.position.z << 16;
-        STAGE_PL.value_440   = STAGE_PL.rotation.x;
-        STAGE_PL.value_442   = STAGE_PL.rotation.y;
-        STAGE_PL.value_444   = STAGE_PL.rotation.z;
+        STAGE_PL.rot_saved_x = STAGE_PL.rotation.x;
+        STAGE_PL.rot_saved_y = STAGE_PL.rotation.y;
+        STAGE_PL.rot_saved_z = STAGE_PL.rotation.z;
         MojiTaskExec2(0, 0x14);
         wp->routine_1++;
     }

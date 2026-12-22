@@ -22,8 +22,8 @@ void st1a_room_init(void)
     STAGE_PL_VIEW *pl;
 
     mw = STAGE_MAP_WORK_PTR;
-    Map_layer_set(st1a_room_layer_tbl[Game_work.value_51]);
-    room      = Game_work.value_51;
+    Map_layer_set(st1a_room_layer_tbl[Game_work.area_no]);
+    room      = Game_work.area_no;
     mw->w     = STAGE_MAP_TBL[room].w;
     mw->h     = STAGE_MAP_TBL[room].h;
     mw->x0    = STAGE_MAP_TBL[room].x0;
@@ -40,37 +40,37 @@ void st1a_room_init(void)
         case 0xF:
             if (STAGE_SCENE_BYTE(0) != 0 && STAGE_SCENE_BYTE(1) != 0)
             {
-                pl->value_44E = -1;
-                pl->value_170 = 0;
-                pl->value_171 = 1;
+                pl->weapon_mode     = -1;
+                pl->weapon_right_no = 0;
+                pl->weapon_left_no  = 1;
                 Pl00_shot_enable_off(pl);
                 Pl00_shot_enable_on(pl);
                 break;
             }
             // fall through
         default:
-            pl->value_44E = 1;
+            pl->weapon_mode = 1;
             break;
     }
-    spawns                    = st1a_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = st1a_room_exit_tbl[Game_work.value_51];
+    spawns                    = st1a_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->exits = st1a_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawns, Room_entry_flags);
-    Fog_room_set(st1a_room_shade_tbl[st1a_room_shade_idx[Game_work.value_51]],
-                 st1a_room_fog_tbl[Game_work.value_51]);
-    Automap_room_set(st1a_room_automap_tbl[Game_work.value_51]);
+    Fog_room_set(st1a_room_shade_tbl[st1a_room_shade_idx[Game_work.area_no]],
+                 st1a_room_fog_tbl[Game_work.area_no]);
+    Automap_room_set(st1a_room_automap_tbl[Game_work.area_no]);
     st1a_room_reset();
 }
 
 // Resets the room script's routines.
 void st1a_room_reset(void)
 {
-    D_800989FC = 0;
+    Room_work_1 = 0;
 }
 
 // Runs the current room's script.
 void st1a_room_script(void)
 {
-    st1a_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st1a_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 void st1a_room0_script_0(STAGE_ROOM *wp)
@@ -83,7 +83,7 @@ void st1a_room0_script_0(STAGE_ROOM *wp)
     switch (wp->routine_4)
     {
         case 0:
-            if (Game_work.value_52 == 8)
+            if (Game_work.sce_no == 8)
             {
                 wp->routine_4 = 1;
             }

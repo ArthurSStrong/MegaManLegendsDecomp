@@ -22,8 +22,8 @@ void st19_room_init(void)
     STAGE_PL_VIEW *pl;
 
     mw  = STAGE_MAP_WORK_PTR;
-    map = &STAGE_MAP_TBL[Game_work.value_51];
-    Map_layer_set(st19_room_layer_tbl[Game_work.value_51]);
+    map = &STAGE_MAP_TBL[Game_work.area_no];
+    Map_layer_set(st19_room_layer_tbl[Game_work.area_no]);
     mw->w     = map->w;
     mw->h     = map->h;
     mw->x0    = map->x0;
@@ -33,23 +33,23 @@ void st19_room_init(void)
     mw->cells = map->cells;
     mw->info  = STAGE_CELL_INFO;
     pl        = &STAGE_PL;
-    switch (Game_work.value_51)
+    switch (Game_work.area_no)
     {
         case 0:
-            STAGE_PL.value_44E = 1;
+            STAGE_PL.weapon_mode = 1;
             break;
         case 3:
             Sce_flag_on(0x31D);
             // fall through
         default:
-            pl->value_44E = 0;
+            pl->weapon_mode = 0;
             break;
     }
-    spawns                    = st19_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->exits = st19_room_exit_tbl[Game_work.value_51];
+    spawns                    = st19_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->exits = st19_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawns, Room_entry_flags);
-    Fog_room_set(st19_room_shade_tbl[st19_room_shade_idx[Game_work.value_51]],
-                 st19_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st19_room_shade_tbl[st19_room_shade_idx[Game_work.area_no]],
+                 st19_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st19_room_reset();
 }
@@ -58,14 +58,14 @@ void st19_room_init(void)
 void st19_room_reset(void)
 {
     Sce_slot_list_clear();
-    Sce_exit_lock_list(st19_exit_lock_ids, st19_exit_lock_tbl[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st19_exit_lock_ids, st19_exit_lock_tbl[STAGE_GAME_SCE_NO]);
     *(uint32 *)&Room_work.routine_4 = 0;
 }
 
 // Runs the current room's script.
 void st19_room_script(void)
 {
-    st19_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+    st19_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
 }
 
 void st19_room0_script_0(STAGE_ROOM *wp)

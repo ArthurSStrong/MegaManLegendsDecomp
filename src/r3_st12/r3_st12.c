@@ -15,24 +15,24 @@ void st12_slot_tbl_set(void)
 // Sets up the current room: models, map, spawns.
 void st12_room_init(void)
 {
-    Map_layer_set(st12_room_layer_tbl[Game_work.value_51]);
-    STAGE_MAP_AREA_SP.w  = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_AREA_SP.h  = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_AREA_SP.x0 = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_AREA_SP.z0 = STAGE_MAP_TBL[Game_work.value_51].z0;
+    Map_layer_set(st12_room_layer_tbl[Game_work.area_no]);
+    STAGE_MAP_AREA_SP.w  = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_AREA_SP.h  = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_AREA_SP.x0 = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_AREA_SP.z0 = STAGE_MAP_TBL[Game_work.area_no].z0;
     STAGE_MAP_AREA_SP.x1 = STAGE_MAP_AREA_SP.x0 + STAGE_MAP_AREA_SP.w;
     STAGE_MAP_AREA_SP.z1 = STAGE_MAP_AREA_SP.z0 + STAGE_MAP_AREA_SP.h;
     STAGE_MAP_INFO       = STAGE_CELL_INFO;
-    STAGE_MAP_CELLS      = STAGE_MAP_TBL[Game_work.value_51].cells;
-    if (Game_work.value_51 == 0)
+    STAGE_MAP_CELLS      = STAGE_MAP_TBL[Game_work.area_no].cells;
+    if (Game_work.area_no == 0)
     {
         Sce_flag_on(0x31F);
     }
     STAGE_PL_BYTE(0x44E) = 0;
-    STAGE_MAP_EXITS      = st12_room_exit_tbl[Game_work.value_51];
-    Obj_spawn_list(st12_room_spawn_tbl[Game_work.value_51], Room_entry_flags);
-    Fog_room_set(st12_room_shade_tbl[st12_room_shade_idx[Game_work.value_51]],
-                 st12_room_fog_tbl[Game_work.value_51]);
+    STAGE_MAP_EXITS      = st12_room_exit_tbl[Game_work.area_no];
+    Obj_spawn_list(st12_room_spawn_tbl[Game_work.area_no], Room_entry_flags);
+    Fog_room_set(st12_room_shade_tbl[st12_room_shade_idx[Game_work.area_no]],
+                 st12_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st12_room_reset();
 }
@@ -48,11 +48,11 @@ void st12_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st12_first_script_tbl[Game_work.value_51](&Room_work);
+        st12_first_script_tbl[Game_work.area_no](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st12_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+        st12_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
     }
 }
 
@@ -142,10 +142,10 @@ void st12_room0_script_10(STAGE_ROOM_WORK *wp)
 }
 
 // Until scene flag 0x1FF is set: opens an extra slot, except when scene flag 0x238 is set or
-// when flag 0x21 is set without 0x6A at Game_work.value_52 7; then sets 0x1FF.
+// when flag 0x21 is set without 0x6A at Game_work.sce_no 7; then sets 0x1FF.
 sint32 st12_first_script(void)
 {
-    if (!Sce_flag_test(0x21) || Sce_flag_test(0x6A) || STAGE_GAME_VALUE_52 != 7)
+    if (!Sce_flag_test(0x21) || Sce_flag_test(0x6A) || STAGE_GAME_SCE_NO != 7)
     {
         if (!Sce_flag_test(0x238))
         {
@@ -347,7 +347,7 @@ void st12_event_init(STAGE_ROOM *wp)
 
     Sce_camera_start(0, 0, 0);
     Sce_camera_work.cmd_C0 = st12_event_camera;
-    wp->tbl_A4             = st12_event_script;
+    wp->script_A4          = st12_event_script;
     for (i = 0; i < 0xC; i++)
     {
         Sce_slot_open(&st12_event_slot_tbl[i]);
@@ -356,9 +356,9 @@ void st12_event_init(STAGE_ROOM *wp)
 
 void st12_event_step_call(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -408,7 +408,7 @@ void st12_event_run(STAGE_ROOM *wp)
             wp->routine_4++;
             // fall through
         case 6:
-            if (Fade_busy == 0 && (*(uint8 *)wp->tbl_A4 == 0xFF || Sce_skip_check() != 0))
+            if (Fade_busy == 0 && (*(uint8 *)wp->script_A4 == 0xFF || Sce_skip_check() != 0))
             {
                 Fade_start(10);
                 wp->routine_4 = 10;
@@ -436,9 +436,9 @@ void st12_event_run(STAGE_ROOM *wp)
                 pl->fixed_428.z     = 0xBF << 16;
                 pl->flags_0 |= 3;
                 Obj_pos_adj_round(&pl->fixed_428, &pl->pos_438);
-                pl->value_440 = 0;
-                pl->value_442 = 0x804;
-                pl->value_444 = 0;
+                pl->rot_saved_x = 0;
+                pl->rot_saved_y = 0x804;
+                pl->rot_saved_z = 0;
                 Cd_subcmd(0, 1, 0);
                 Player_control_on(&Player_work);
             }

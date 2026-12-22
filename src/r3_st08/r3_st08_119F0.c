@@ -14,12 +14,12 @@ void st08_eve0f_init(ST08_EV *wp)
         Close_EVE_WORK(wp);
         return;
     }
-    wp->value_14 = wp->value_16 = wp->value_17 = wp->value_18 = wp->value_15 = 0;
-    wp->value_19                                                             = st08_eve0f_timer_0;
-    wp->value_1A = st08_eve0f_timer_1[wp->value_15 * 2];
-    wp->value_1B = st08_eve0f_timer_2[wp->value_16 * 2];
-    wp->value_1C = st08_eve0f_timer_3[wp->value_17 * 2];
-    wp->value_1D = st08_eve0f_timer_4[wp->value_18 * 2];
+    wp->step_14 = wp->step_16 = wp->step_17 = wp->step_18 = wp->step_15 = 0;
+    wp->timer_19                                                             = st08_eve0f_timer_0;
+    wp->timer_1A = st08_eve0f_timer_1[wp->step_15 * 2];
+    wp->timer_1B = st08_eve0f_timer_2[wp->step_16 * 2];
+    wp->timer_1C = st08_eve0f_timer_3[wp->step_17 * 2];
+    wp->timer_1D = st08_eve0f_timer_4[wp->step_18 * 2];
     wp->routine_0++;
 }
 
@@ -70,9 +70,9 @@ void st08_eve12_init(ST08_EV1C *wp)
     wp->value_14 = wp->value_16 = wp->value_17 = wp->value_18 = wp->value_15 = 0;
     wp->value_16                                                             = st08_eve12_timer_0;
     wp->value_17 = st08_eve12_timer_1[wp->value_15 * 2];
-    wp->value_18 = D_801184F9[wp->value_16 * 2];
-    wp->value_19 = D_80118533[wp->value_17 * 2];
-    wp->value_1A = D_8011856D[wp->value_18 * 2];
+    wp->value_18 = st08_eve12_timer_2[wp->value_16 * 2];
+    wp->value_19 = st08_eve12_timer_3[wp->value_17 * 2];
+    wp->value_1A = st08_eve12_timer_4[wp->value_18 * 2];
     wp->routine_0++;
 }
 

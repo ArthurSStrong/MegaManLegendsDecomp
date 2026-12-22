@@ -80,7 +80,7 @@ void Map_obj_state_load(void)
                 {
                     map = NULL; // dead: map is set before use
                 }
-                keys[i][j][k] = Stage_hed_model_get(D_80089F24[i][j][k]);
+                keys[i][j][k] = Stage_hed_model_get(Map_obj_key_tbl[i][j][k]);
             }
         }
     }
@@ -242,7 +242,7 @@ void Map_obj_state_reset(sint32 mode)
     }
     else
     {
-        Mem_copy_blocks(D_800B6230, Map_obj_state, 0x70);
+        Mem_copy_blocks(Save_map_obj_state, Map_obj_state, 0x70);
     }
 }
 
@@ -398,9 +398,10 @@ void map_obj_repair_load(void)
         if ((sint8)Game_work[0x50] == 5 && Game_work[0x64] != 0)
         {
             Game_work[0x64] = 0;
-            map_obj_group_state_set((uint32 *)(Game_work + 0x34), 0xC8, D_80089F64, 5, 0x240);
+            map_obj_group_state_set((uint32 *)(Game_work + 0x34), 0xC8, Map_obj_st05_group_key,
+                                    5, 0x240);
             i    = 1;
-            key  = D_80089F68;
+            key  = Map_obj_st05_all_key;
             left = C8003AC24_GAME32(0x38) / 150;
             for (; i < 0x800; i++)
             {
@@ -439,11 +440,14 @@ void map_obj_repair_load(void)
         if ((sint8)Game_work[0x50] == 6 && Game_work[0x65] != 0)
         {
             Game_work[0x65] = 0;
-            map_obj_group7_state_set((uint32 *)(Game_work + 0x28), 0x1F4, D_80089F6C, 6);
-            map_obj_group_state_set((uint32 *)(Game_work + 0x2C), 0xC8, D_80089F70, 6, 0x23E);
-            map_obj_group_state_set((uint32 *)(Game_work + 0x30), 0xFA, D_80089F74, 6, 0x23F);
+            map_obj_group7_state_set((uint32 *)(Game_work + 0x28), 0x1F4, Map_obj_st06_group_key_0,
+                                     6);
+            map_obj_group_state_set((uint32 *)(Game_work + 0x2C), 0xC8, Map_obj_st06_group_key_1,
+                                    6, 0x23E);
+            map_obj_group_state_set((uint32 *)(Game_work + 0x30), 0xFA, Map_obj_st06_group_key_2,
+                                    6, 0x23F);
             i    = 1;
-            key  = D_80089F78;
+            key  = Map_obj_st06_all_key;
             left = C8003AC24_GAME32(0x3C) / 180;
             for (; i < 0x800; i++)
             {
@@ -636,7 +640,7 @@ void map_obj_group7_state_set(uint32 *remain, uint32 amount, uint32 key, sint32 
     }
     for (i = 0; i < 7; i++)
     {
-        map_obj_state_set(6, tmp[i], D_80097D74[state][i]);
+        map_obj_state_set(6, tmp[i], Map_obj_st06_state_tbl[state][i]);
     }
     if (state < 3)
     {
@@ -657,15 +661,15 @@ void map_obj_repair_save(void)
     {
         if ((sint8)*rp == 5)
         {
-            map_obj_key_alive_clear((uint32 *)(rp - 0x1C), D_80089F7C);
-            map_obj_key_count(rp + 0x16, D_80089F80, 0x8FFF0000);
+            map_obj_key_alive_clear((uint32 *)(rp - 0x1C), Map_obj_st05_alive_key);
+            map_obj_key_count(rp + 0x16, Map_obj_st05_count_key, 0x8FFF0000);
         }
         if ((sint8)*rp == 6)
         {
-            map_obj_key_alive_clear((uint32 *)(rp - 0x28), D_80089F84);
-            map_obj_key_alive_clear((uint32 *)(rp - 0x24), D_80089F88);
-            map_obj_key_alive_clear((uint32 *)(rp - 0x20), D_80089F8C);
-            map_obj_key_count(rp + 0x17, D_80089F90, 0x8FFF0000);
+            map_obj_key_alive_clear((uint32 *)(rp - 0x28), Map_obj_st06_alive_key_0);
+            map_obj_key_alive_clear((uint32 *)(rp - 0x24), Map_obj_st06_alive_key_1);
+            map_obj_key_alive_clear((uint32 *)(rp - 0x20), Map_obj_st06_alive_key_2);
+            map_obj_key_count(rp + 0x17, Map_obj_st06_count_key, 0x8FFF0000);
         }
     }
 }
@@ -727,6 +731,6 @@ void map_obj_key_count(uint8 *count, uint32 a1, uint32 a2)
     }
 }
 
-void func_8003BE38(void)
+void map_obj_nop_be38(void)
 {
 }

@@ -43,18 +43,18 @@ struct ST0F_OBJ
     uint8 reserved4C[8];                    // 4C
     STCOM_SVECTOR rotation;                 // 54
     STCOM_SVECTOR rotation_prev;            // 5C
-    sint16 value_64;                        // 64
+    sint16 turn_64;                         // 64
     uint8 reserved66[8];                    // 66
-    sint16 value_6E;                        // 6E
+    sint16 life_6E;                         // 6E
     uint8 reserved70[8];                    // 70
-    sint32 value_78;                        // 78
+    sint32 box_78;                          // 78
     uint8 reserved7C[0x34];                 // 7C
-    sint16 value_B0;                        // B0
-    sint16 value_B2;                        // B2
+    sint16 life_max_B0;                     // B0
+    sint16 life_prev_B2;                    // B2
     uint8 reservedB4[0xA4];                 // B4
     STCOM_SVECTOR_W scale;                  // 158: x, y, z and a color in pad
     uint8 reserved160[0x20];                // 160
-    STCOM_SVECTOR value_180;                // 180
+    STCOM_SVECTOR joint_180;                // 180
     uint8 reserved188[0x1C0];               // 188
     ST0F_CTL ctl;                           // 348
 };
@@ -157,8 +157,8 @@ sint16 Scr_height_check(void *wp);
 void Sce_flag_off(sint32 flag);
 extern ST0F_OBJ_FUNC st0f_em13_03_tbl[];
 extern ST0F_OBJ_FUNC st0f_em26_02_variant_tbl[];
-uint8 func_80104798(void);
-uint8 func_801047D8(void);
+uint8 st0f_st06_building_check(void);
+uint8 st0f_st05_building_check(void);
 void st0f_room_reset(void);
 sint32 st0f_em13_03_msg_get(void);
 sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);

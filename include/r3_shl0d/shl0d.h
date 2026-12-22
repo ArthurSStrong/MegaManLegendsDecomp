@@ -10,7 +10,7 @@ typedef struct
     uint8 value_bc;  // BC
     uint8 len_bd;    // BD: length in segments, eight per hit record
     sint8 value_be;  // BE
-    sint8 value_bf;  // BF: speed
+    sint8 speed_bf;  // BF: speed
     sint32 size_c0;  // C0
     uint32 flags_c4; // C4
     sint32 scale_c8; // C8
@@ -21,8 +21,8 @@ typedef struct
 // The beam object: SHL_WORK's header and model data, with the beam data from 0xBC.
 typedef struct
 {
-    uint8 flags_0; // 00
-    uint8 value_1; // 01
+    uint8 flags_0;   // 00
+    uint8 work_id_1; // 01
     uint8 reserved02[4];
     uint8 flags_6; // 06
     uint8 reserved07;
@@ -52,8 +52,8 @@ typedef struct
 
 typedef void (*SHL0D_FUNC)(SHL0D_WORK *wp);
 
-extern uint8 D_800D9258[];  // beam value_bf by level
-extern uint8 D_800D9260[];  // beam value_be by level
+extern uint8 shl0d_beam_speed_tbl[];  // beam speed by level
+extern uint8 shl0d_beam_len_tbl[];  // beam length scale by level
 extern sint32 shl0d_beam_size_tbl[]; // beam size by level
 extern sint32 shl0d_beam_scale_tbl[]; // beam scale by level
 extern SHL_BOX shl0d_box;

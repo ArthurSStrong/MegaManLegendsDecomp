@@ -19,29 +19,24 @@ void Sound_call(sint16 id, uint32 arg1, uint32 arg2);
 typedef struct
 {
     uint8 unk00[2]; // 0x00: never accessed
-    uint16 flags;   // 0x02: bit 0 = mono (see Cd_set_volume); bit 15 set by Cd_stop/cd_subcmd_mute.
-    //       lhu/andi 0x8000 in sound_volume_update, B644/B6FC/B89C/B7B4/CB7C, Cd_set_volume
-    sint16 unk04; // 0x04: lh (sound_volume_update, master volume factor); init in Sound_init
-    sint16 unk06; // 0x06: lh (sound_volume_update, serial volume factor); also read as lhu / saved and
-                  //       cleared by cd_subcmd_mute (D_800AD146); init in Sound_init
-    sint16 unk08; // 0x08: lh (sound_pan_calc); init 0x40 in Sound_init
-    sint16 unk0A; // 0x0A: lh (sound_volume_update); init 0x64 in Sound_init
-    sint16
-        unk0C; // 0x0C: lh; &unk0C passed to sound_fade_step (read/written as 16-bit) by sound_volume_update
-    sint16
-        unk0E; // 0x0E: lh; &unk0E passed to sound_fade_step by sound_volume_update; also written by cd_cmd_xa_play
-    sint16 unk10; // 0x10: lh (sound_pan_calc); &unk10 passed to sound_fade_step by sound_volume_update
-    sint16
-        unk12; // 0x12: lh; &unk12 passed to sound_fade_step; set to 0x7F by Sound_seq_play/Sound_sep_play
-    CdlATV atv;  // 0x14: CD audio volume (val0..val3, bytes), applied with CdMix; Cd_set_volume
-    sint8 unk18; // 0x18: lb/lbu (sound_volume_update, compared with unk19); init in Sound_init
-    sint8 unk19; // 0x19: lb/sb (sound_volume_update, copy of unk18); cleared in Sound_init
-    uint8 unk1A; // 0x1A: lbu/sb (sound_volume_update reverb state 0/1); cleared in Sound_init
-    uint8 unk1B; // 0x1B: lbu/sb (sound_volume_update countdown, set to 0x1E)
-    uint8
-        *unk1C; // 0x1C: lw (sound_volume_update: pointer to 3-byte reverb entries); set by Sound_init
-                //       (&D_800821F8) and Sound_reverb_set
-    uint8 *unk20; // 0x20: lw/sw (sound_volume_update: last applied unk1C); cleared in Sound_init
+    uint16 flags;   // 0x02: bit 0 = mono (Cd_set_volume), bit 15 = CD off (Cd_stop, cd_subcmd_mute)
+    // Volumes (0-0x7F), each scaled by its fade below (sound_volume_update).
+    sint16 master_vol_04; // 0x04: SsSetMVol
+    sint16 cd_vol_06;     // 0x06: SsSetSerialVol; cd_subcmd_mute saves and clears it
+    sint16 se_vol_08;     // 0x08: sound effects (sound_pan_calc)
+    sint16 seq_vol_0A;    // 0x0A: music sequences
+    // Fades, stepped by sound_fade_step (Sound_fade_flags).
+    sint16 master_fade_0C;  // 0x0C
+    sint16 cd_fade_0E;      // 0x0E: also set by cd_cmd_xa_play
+    sint16 se_fade_10;      // 0x10
+    sint16 seq_fade_12;     // 0x12: Sound_seq_play and Sound_sep_play reset it
+    CdlATV atv;             // 0x14: CD audio volume, applied with CdMix (Cd_set_volume)
+    sint8 voice_num_18;     // 0x18: voices to reserve (SsSetReservedVoice)
+    sint8 voice_num_set_19; // 0x19: the count last applied
+    uint8 reverb_step_1A;   // 0x1A: reverb change: 0 idle, 1 waiting to set the depth
+    uint8 reverb_timer_1B;  // 0x1B: that wait, from 30 frames
+    uint8 *reverb_1C;       // 0x1C: reverb asked for: type, volume, depth (Sound_reverb_set)
+    uint8 *reverb_set_20;   // 0x20: reverb last applied
 } SOUND_WORK;
 
 extern SOUND_WORK Sound_work; // 0x800AD140
@@ -65,7 +60,8 @@ typedef struct
 typedef struct
 {
     uint8 id;
-    uint8 reserved01[7];
+    uint8 seq_num; // the sequences in the file (SsSepOpen)
+    uint8 reserved02[6];
 } SOUND_ENTRY; // 8-byte stride
 
 typedef void (*SOUND_FUNC)(sint32 arg);
@@ -81,18 +77,18 @@ typedef struct
 #define GAME_WORK_SLOTS ((SOUND_ENTRY *)((uint8 *)&Game_work + 0x1BA))
 extern SOUND_CALL Billboard_queue[];
 
-extern uint32 D_800821F8[];
-extern sint16 D_80082274;
-extern sint16 D_80082278;
-extern sint16 D_80082218;
-extern sint16 D_800822D6;
-extern uint16 D_800822A6[]; // table of 6 ends here; no symbol at its base 0x800822A0
-#define D_800822A0 (D_800822A6 - 5)
-extern uint16 D_800822B0[]; // table of 5 ends here; no symbol at its base 0x800822A8
-#define D_800822A8 (D_800822B0 - 4)
-extern uint16 D_800822F2;
-extern uint16 D_800822F4;
-extern SOUND_ENTRY D_80098AD0[];
+extern uint32 Sound_reverb_tbl[];
+extern sint16 Bgm_st0A_area0;
+extern sint16 Bgm_st0C_area0;
+extern sint16 Bgm_st03_area6;
+extern sint16 Bgm_st13_area11;
+extern uint16 Bgm_st10_area5[]; // last entry of the table of 6 (Bgm_set_st10 indexes from here)
+#define BGM_ST10_TBL (Bgm_st10_area5 - 5)
+extern uint16 Bgm_st11_area4[]; // last entry of the table of 5 (Bgm_set_st11)
+#define BGM_ST11_TBL (Bgm_st11_area4 - 4)
+extern uint16 Bgm_st1A_area1;
+extern uint16 Bgm_st1A_area2;
+extern SOUND_ENTRY Sound_seq_data_tbl[];
 extern SOUND_CALL *Sound_call_ptr;
 extern uint32 Sound_flags;
 extern SOUND_FUNC Bgm_set_tbl[];
@@ -128,7 +124,7 @@ typedef struct
 
 extern SOUND_PLAYER *p_Player_work;
 #define SOUND_DIST_TBL ((sint16 *)((uint8 *)&Game_work + 0x1E0))
-extern uint8 D_80098B48[];
+extern uint8 Sound_voice_prio[]; // priority of the sound on each voice
 extern sint32 SpuGetKeyStatus(uint32 voice_bit);
 extern sint32 SquareRoot0(sint32 v);
 typedef void (*SOUND_CALL_FUNC)(SOUND_CALL *call);
@@ -144,19 +140,19 @@ typedef struct
 #define SOUND_TONE_BASE       0x8014B820
 extern SOUND_INFO Sound_info_tbl[];
 extern SOUND_CALL_FUNC Sound_play_tbl[];
-extern uint8 D_80098AFD[][8];
+extern uint8 Sound_seq_end[][8]; // 1 when the slot's sequence has ended
 extern void sound_volume_update(void);
 extern sint32 Sce_flag_test(sint32 flag);
 extern sint16 SsIsEos(sint16 vab_id, sint16 prog);
-extern sint16 D_8008222A[];
-#define D_80082224 (D_8008222A - 5)
-extern sint16 D_8008222C;
+extern sint16 Bgm_st04_area5[];
+#define BGM_ST04_TBL (Bgm_st04_area5 - 5)
+extern sint16 Bgm_st05_area0;
 extern uint8 Sound_fade_speed;
-extern sint16 D_80098AF8[][4];
-extern sint8 D_80098AFA[][8];
-extern uint8 D_80098AFC[][8];
-extern sint32 D_80082C70[];
-extern sint32 D_80082CA0[];
+extern sint16 Sound_seq_handle[][4];
+extern sint8 Sound_seq_kind[][8];
+extern uint8 Sound_seq_no[][8];
+extern sint32 Sound_pitch_up_tbl[];
+extern sint32 Sound_pitch_down_tbl[];
 extern sint32 sound_pitch_calc(sint32 n);
 extern void func_80070114(sint32 arg);
 extern void func_8007013C(sint32 arg0, sint32 arg1);
@@ -202,7 +198,7 @@ extern void sound_pan_calc(SOUND_POS *pos, uint32 pan, uint16 *left, uint16 *rig
 extern void SpuSetKeyOnWithAttr(SOUND_VOICE_ATTR *attr);
 extern sint32 SsUtGetVagAddr(sint16 vab, sint16 vag);
 
-extern uint16 D_80082314[];
+extern uint16 Bgm_st1D_tbl[];
 
 // Local view of PsyQ's SpuEnv
 typedef struct
@@ -212,13 +208,13 @@ typedef struct
 } SOUND_SPU_ENV;
 
 extern void func_8006B594(void);
-extern uint8 D_800C1010[];
+extern uint8 Sound_seq_table_buf[];
 extern void SsSetTableSize(void *table, sint32 s_max, sint32 t_max);
 extern void SsSetTickMode(sint32 mode);
 extern void SsStart(void);
 extern void SpuSetEnv(SOUND_SPU_ENV *env);
 
-// Local view of the 8-byte entries of D_80098AF8
+// Local view of the 8-byte entries of Sound_seq_handle
 typedef struct
 {
     sint16 seq;   // 0x00: SsSeq access number, -1 if closed
@@ -228,8 +224,8 @@ typedef struct
     uint8 flag_5; // 0x05
     sint16 id;    // 0x06: sound call id
 } SOUND_SEQ;
-#define SOUND_SEQ_TBL ((SOUND_SEQ *)D_80098AF8)
-extern sint32 D_80098AD4[][2];
+#define SOUND_SEQ_TBL ((SOUND_SEQ *)Sound_seq_handle)
+extern sint32 Sound_seq_data_addr[][2];
 extern sint16 SsSepOpen(sint32 addr, sint16 vab, uint8 seq_num);
 extern void SsSepPlay(sint16 seq, uint8 sep, sint32 mode, sint32 loop);
 extern sint32 sound_seq_find(sint32 id);

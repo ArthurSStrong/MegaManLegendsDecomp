@@ -60,11 +60,11 @@ sint32 Map_screen_task(void)
         case 1:
             if (Map_screen_work.mode_4 == 0)
             {
-                Cd_read_comb(D_8008DB28[Map_screen_work.cursor_5]);
+                Cd_read_comb(Map_screen_file_tbl[Map_screen_work.cursor_5]);
             }
             else
             {
-                Cd_read_comb(D_8008DB2C[Map_screen_work.cursor_5]);
+                Cd_read_comb(Map_screen_file_tbl2[Map_screen_work.cursor_5]);
             }
             wp->routine_0++;
             break;
@@ -136,8 +136,8 @@ void map_cursor_set(void)
             n = gw->stage_no;
             break;
     }
-    x                        = D_8008DB34[n].x;
-    y                        = D_8008DB34[n].y;
+    x                        = Map_screen_stage_pos_tbl[n].x;
+    y                        = Map_screen_stage_pos_tbl[n].y;
     p                        = *CODE800133D8_PACKET_PTR;
     *CODE800133D8_PACKET_PTR = p + 1;
     u                        = (MAP_SCREEN_FRAME & 7) << 4;

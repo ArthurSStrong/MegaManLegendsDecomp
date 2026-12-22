@@ -25,10 +25,10 @@ typedef struct
     uint8 reserved6[2];
 } MAP_SCREEN_WORK;
 
-extern MAP_POS D_8008DB34[];
+extern MAP_POS Map_screen_stage_pos_tbl[];
 extern MAP_SCREEN_WORK Map_screen_work;
-extern sint16 D_8008DB28[];
-extern sint16 D_8008DB2C[];
+extern sint16 Map_screen_file_tbl[];
+extern sint16 Map_screen_file_tbl2[];
 
 void map_screen_set(void);
 void map_cursor_set(void);

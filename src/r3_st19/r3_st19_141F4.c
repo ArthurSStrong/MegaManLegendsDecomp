@@ -15,118 +15,118 @@ void st19_w5a4_09_42_move(STAGE_OBJ *wp)
     if (wp->routine_0 == 0)
     {
         Model_work_init(wp, NULL);
-        wp->scale.words[0] = 0x02000200;
-        wp->scale.words[1] = 0x200;
-        wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
-        wp->anim_AC        = 0;
-        wp->anim_prev_AD   = 0xFF;
-        face->value_2      = 0;
-        face->timer_0      = 0;
+        wp->scale.words[0]  = 0x02000200;
+        wp->scale.words[1]  = 0x200;
+        wp->scale.v.pad     = 0x4210;
+        wp->box_78          = 0;
+        wp->anim_AC         = 0;
+        wp->anim_prev_AD    = 0xFF;
+        face->start_frame_2 = 0;
+        face->timer_0       = 0;
         st19_face_eyes_set_14668(wp, face, 0);
         st19_face_mouth_set_14690(wp, face, 0);
         wp->routine_0++;
     }
     st19_w5a4_09_42_main(wp);
-    switch (Scene_work.u_8.byte[0])
+    switch (Scene_work.u_8.b.cut_no)
     {
         case 0:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_14690(wp, face, 0);
                 st19_face_eyes_set_14668(wp, face, 0);
             }
             break;
         case 7:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_14668(wp, face, 1);
             }
-            if (scene->value_10 == 0x14)
+            if (scene->frame_10 == 0x14)
             {
                 st19_face_mouth_set_14690(wp, face, 1);
                 st19_face_eyes_set_14668(wp, face, 2);
             }
             break;
         case 9:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_14668(wp, face, 3);
             }
-            if (scene->value_10 == 0x18)
+            if (scene->frame_10 == 0x18)
             {
                 st19_face_eyes_set_14668(wp, face, 4);
             }
-            if (scene->value_10 == 0x20)
+            if (scene->frame_10 == 0x20)
             {
                 st19_face_eyes_set_14668(wp, face, 0xC);
             }
             break;
         case 11:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_14690(wp, face, 3);
                 st19_face_eyes_set_14668(wp, face, 5);
             }
-            if (scene->value_10 == 0x14)
+            if (scene->frame_10 == 0x14)
             {
                 st19_face_eyes_set_14668(wp, face, 5);
             }
-            if (scene->value_10 == 0x32)
+            if (scene->frame_10 == 0x32)
             {
                 st19_face_eyes_set_14668(wp, face, 5);
             }
             break;
         case 12:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_14668(wp, face, 5);
                 st19_face_mouth_set_14690(wp, face, 3);
             }
-            if (scene->value_10 == 0x32)
+            if (scene->frame_10 == 0x32)
             {
                 st19_face_eyes_set_14668(wp, face, 5);
             }
-            if (scene->value_10 == 0x8C)
+            if (scene->frame_10 == 0x8C)
             {
                 st19_face_eyes_set_14668(wp, face, 7);
             }
             break;
         case 14:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_14668(wp, face, 8);
                 st19_face_mouth_set_14690(wp, face, 4);
             }
-            if (scene->value_10 == 0xA)
+            if (scene->frame_10 == 0xA)
             {
                 st19_face_eyes_set_14668(wp, face, 9);
                 st19_face_mouth_set_14690(wp, face, 5);
             }
             break;
         case 16:
-            if (scene->value_10 == 0xA)
+            if (scene->frame_10 == 0xA)
             {
                 st19_face_eyes_set_14668(wp, face, 0xA);
                 st19_face_mouth_set_14690(wp, face, 2);
             }
-            if (scene->value_10 == 0x29)
+            if (scene->frame_10 == 0x29)
             {
                 st19_face_eyes_set_14668(wp, face, 0xA);
                 st19_face_mouth_set_14690(wp, face, 2);
             }
-            if (scene->value_10 == 0x32)
+            if (scene->frame_10 == 0x32)
             {
                 st19_face_eyes_set_14668(wp, face, 0xA);
             }
-            if (scene->value_10 == 0x46)
+            if (scene->frame_10 == 0x46)
             {
                 st19_face_eyes_set_14668(wp, face, 0xA);
                 st19_face_mouth_set_14690(wp, face, 7);
             }
             break;
         case 17:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_14668(wp, face, 0xB);
                 st19_face_mouth_set_14690(wp, face, 6);
@@ -329,7 +329,7 @@ void st19_w5a4_0a_42_move(STAGE_OBJ *wp)
         wp->scale.words[0] = 0x02000200;
         wp->scale.words[1] = 0x200;
         wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
+        wp->box_78         = 0;
         wp->anim_AC        = 0;
         wp->anim_prev_AD   = 0xFF;
         wp->routine_0++;
@@ -742,227 +742,227 @@ void st19_w5a4_0b_42_move(STAGE_OBJ *wp)
     if (wp->routine_0 == 0)
     {
         Model_work_init(wp, NULL);
-        wp->scale.words[0] = 0x02000200;
-        wp->scale.words[1] = 0x200;
-        wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
-        wp->anim_AC        = 0;
-        wp->anim_prev_AD   = 0xFF;
-        face->value_2      = 0;
-        face->timer_0      = 0;
+        wp->scale.words[0]  = 0x02000200;
+        wp->scale.words[1]  = 0x200;
+        wp->scale.v.pad     = 0x4210;
+        wp->box_78          = 0;
+        wp->anim_AC         = 0;
+        wp->anim_prev_AD    = 0xFF;
+        face->start_frame_2 = 0;
+        face->timer_0       = 0;
         st19_face_eyes_set_16060(wp, face, 0);
         st19_face_mouth_set_16038(wp, face, 0x1B);
         wp->routine_0++;
     }
     st19_w5a4_0b_42_main(wp);
-    switch (Scene_work.u_8.byte[0])
+    switch (Scene_work.u_8.b.cut_no)
     {
         case 0:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_16060(wp, face, 0);
             }
-            if (scene->value_10 == 0x32)
+            if (scene->frame_10 == 0x32)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x46)
+            if (scene->frame_10 == 0x46)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x5A)
+            if (scene->frame_10 == 0x5A)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x6E)
+            if (scene->frame_10 == 0x6E)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x82)
+            if (scene->frame_10 == 0x82)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x96)
+            if (scene->frame_10 == 0x96)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0xD2)
+            if (scene->frame_10 == 0xD2)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0xE6)
+            if (scene->frame_10 == 0xE6)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0xFA)
+            if (scene->frame_10 == 0xFA)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
             break;
         case 1:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0xA)
+            if (scene->frame_10 == 0xA)
             {
                 st19_face_mouth_set_16038(wp, face, 0);
             }
-            if (scene->value_10 == 0x1E)
+            if (scene->frame_10 == 0x1E)
             {
                 st19_face_mouth_set_16038(wp, face, 1);
                 st19_face_eyes_set_16060(wp, face, 2);
             }
             break;
         case 3:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_16060(wp, face, 3);
                 st19_face_mouth_set_16038(wp, face, 2);
             }
             break;
         case 4:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_16038(wp, face, 2);
                 st19_face_eyes_set_16060(wp, face, 3);
             }
-            if (scene->value_10 == 0xA)
+            if (scene->frame_10 == 0xA)
             {
                 st19_face_mouth_set_16038(wp, face, 3);
             }
-            if (scene->value_10 == 0x14)
+            if (scene->frame_10 == 0x14)
             {
                 st19_face_mouth_set_16038(wp, face, 4);
                 st19_face_eyes_set_16060(wp, face, 4);
             }
             break;
         case 6:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_16060(wp, face, 5);
             }
-            if (scene->value_10 == 0x14)
+            if (scene->frame_10 == 0x14)
             {
                 st19_face_mouth_set_16038(wp, face, 6);
             }
-            if (scene->value_10 == 0x3C)
+            if (scene->frame_10 == 0x3C)
             {
                 st19_face_mouth_set_16038(wp, face, 0x11);
             }
-            if (scene->value_10 == 0x5A)
+            if (scene->frame_10 == 0x5A)
             {
                 st19_face_mouth_set_16038(wp, face, 0x11);
             }
-            if (scene->value_10 == 0xC8)
+            if (scene->frame_10 == 0xC8)
             {
                 st19_face_mouth_set_16038(wp, face, 0x12);
             }
-            if (scene->value_10 == 0x118)
+            if (scene->frame_10 == 0x118)
             {
                 st19_face_mouth_set_16038(wp, face, 0x12);
             }
-            if (scene->value_10 == 0x145)
+            if (scene->frame_10 == 0x145)
             {
                 st19_face_mouth_set_16038(wp, face, 0x13);
             }
-            if (scene->value_10 == 0x186)
+            if (scene->frame_10 == 0x186)
             {
                 st19_face_mouth_set_16038(wp, face, 0x14);
             }
             break;
         case 7:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_16060(wp, face, 3);
             }
-            if (scene->value_10 == 5)
+            if (scene->frame_10 == 5)
             {
                 st19_face_mouth_set_16038(wp, face, 2);
             }
             break;
         case 8:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_eyes_set_16060(wp, face, 6);
             }
-            if (scene->value_10 == 5)
+            if (scene->frame_10 == 5)
             {
                 st19_face_mouth_set_16038(wp, face, 7);
             }
-            if (scene->value_10 == 0x14)
+            if (scene->frame_10 == 0x14)
             {
                 st19_face_mouth_set_16038(wp, face, 8);
             }
-            if (scene->value_10 == 0x46)
+            if (scene->frame_10 == 0x46)
             {
                 st19_face_mouth_set_16038(wp, face, 0x15);
             }
-            if (scene->value_10 == 0xAA)
+            if (scene->frame_10 == 0xAA)
             {
                 st19_face_mouth_set_16038(wp, face, 0x16);
             }
-            if (scene->value_10 == 0xFA)
+            if (scene->frame_10 == 0xFA)
             {
                 st19_face_mouth_set_16038(wp, face, 0x17);
             }
-            if (scene->value_10 == 0x12C)
+            if (scene->frame_10 == 0x12C)
             {
                 st19_face_mouth_set_16038(wp, face, 0x17);
             }
-            if (scene->value_10 == 0x17C)
+            if (scene->frame_10 == 0x17C)
             {
                 st19_face_mouth_set_16038(wp, face, 0x18);
             }
             break;
         case 9:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_16038(wp, face, 9);
                 st19_face_eyes_set_16060(wp, face, 7);
             }
-            if (scene->value_10 == 0xA)
+            if (scene->frame_10 == 0xA)
             {
                 st19_face_mouth_set_16038(wp, face, 0xA);
             }
-            if (scene->value_10 == 0x20)
+            if (scene->frame_10 == 0x20)
             {
                 st19_face_mouth_set_16038(wp, face, 0xC);
                 st19_face_eyes_set_16060(wp, face, 8);
             }
-            if (scene->value_10 == 0x32)
+            if (scene->frame_10 == 0x32)
             {
                 st19_face_mouth_set_16038(wp, face, 0xD);
                 st19_face_eyes_set_16060(wp, face, 9);
             }
             break;
         case 15:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_16038(wp, face, 0xC);
                 st19_face_eyes_set_16060(wp, face, 7);
             }
-            if (scene->value_10 == 0x28)
+            if (scene->frame_10 == 0x28)
             {
                 st19_face_mouth_set_16038(wp, face, 0xE);
                 st19_face_eyes_set_16060(wp, face, 0xA);
             }
-            if (scene->value_10 == 0x46)
+            if (scene->frame_10 == 0x46)
             {
                 st19_face_mouth_set_16038(wp, face, 0xE);
             }
-            if (scene->value_10 == 0x6E)
+            if (scene->frame_10 == 0x6E)
             {
                 st19_face_mouth_set_16038(wp, face, 0x1A);
             }
             break;
         case 17:
-            if (scene->value_10 == 1)
+            if (scene->frame_10 == 1)
             {
                 st19_face_mouth_set_16038(wp, face, 0xF);
                 st19_face_eyes_set_16060(wp, face, 0xB);
             }
-            if (scene->value_10 == 0xE6)
+            if (scene->frame_10 == 0xE6)
             {
                 st19_face_mouth_set_16038(wp, face, 5);
             }

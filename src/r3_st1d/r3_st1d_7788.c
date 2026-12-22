@@ -9,7 +9,7 @@ void st1d_gunner_base_move(ST1D_VIEW *wp)
     sint16 rot;
 
     ext                     = &wp->ext;
-    wp->value_AD            = wp->value_AC;
+    wp->anim_prev_AD        = wp->anim_AC;
     wp->position_prev       = wp->position;
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
@@ -25,8 +25,8 @@ void st1d_gunner_base_move(ST1D_VIEW *wp)
     if ((wp->flags_0 & 1) && (ext->flags_0 & 4))
     {
         ext->pos_C = wp->vec_180[1];
-        Set_Atari(&ext->pos_C, 0x50, 0, 0x8000, wp->value_1, &ext->value_14,
-                      ext->value_8 | 0x4880000, 0x800000, 0);
+        Set_Atari(&ext->pos_C, 0x50, 0, 0x8000, wp->work_id_1, &ext->hit_14,
+                      ext->power_8 | 0x4880000, 0x800000, 0);
     }
     if ((wp->flags_0 & 1) && !((uint8)wp->value_F & 0x40))
     {
@@ -58,7 +58,7 @@ void st1d_gunner_base_move(ST1D_VIEW *wp)
             wp->rotation.y                          = rot;
         }
     }
-    ext->value_14 = 0;
+    ext->hit_14 = 0;
 }
 
 void st1d_gunner_base_init(ST1D_VIEW *wp)
@@ -97,13 +97,13 @@ void st1d_gunner_base_init(ST1D_VIEW *wp)
                 return;
             }
         }
-        wp->value_D = ((STAGE_OBJ *)ext->u_58.obj)->value_1;
-        wp->value_E = ((STAGE_OBJ *)ext->u_5C.p)->value_1;
+        wp->value_D = ((STAGE_OBJ *)ext->u_58.obj)->work_id_1;
+        wp->value_E = ((STAGE_OBJ *)ext->u_5C.p)->work_id_1;
         obj         = Open_EM_WORK();
         ext->u_4C.p = obj;
         if (obj != NULL)
         {
-            rec                                         = &st1d_gunner_base_spawn_tbl[wp->value_C];
+            rec                                         = &st1d_gunner_base_spawn_tbl[wp->flags_C];
             ((STAGE_OBJ *)ext->u_4C.p)->flags_0         = rec->flags_0;
             ((STAGE_OBJ *)ext->u_4C.p)->kind_2          = rec->kind_2;
             ((STAGE_OBJ *)ext->u_4C.p)->variant_3       = rec->variant_3;
@@ -127,7 +127,7 @@ void st1d_gunner_base_init(ST1D_VIEW *wp)
                 rec->rotation_7 << 4;
             ((STAGE_OBJ *)ext->u_4C.p)->rotation.z = ((STAGE_OBJ *)ext->u_4C.p)->rotation_prev.z =
                 0;
-            ((STAGE_OBJ *)ext->u_4C.p)->u_C.b.byte_D = wp->value_1;
+            ((STAGE_OBJ *)ext->u_4C.p)->u_C.b.byte_D = wp->work_id_1;
         }
         else
         {
@@ -156,15 +156,15 @@ void st1d_gunner_base_init(ST1D_VIEW *wp)
     ext->u_44.fx[1]          = NULL;
     ext->flags_0             = 6;
     *(sint32 *)&ext->u_4     = 0;
-    *(sint32 *)&ext->value_8 = 0;
-    ext->value_14            = 0;
+    *(sint32 *)&ext->power_8 = 0;
+    ext->hit_14              = 0;
     ext->value_18            = 0;
     ext->u_24.w[1]           = 0;
     life                     = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->data_78              = st1d_gunner_base_box;
-    wp->value_6E             = life;
-    wp->value_B0             = life;
-    wp->value_B2             = life;
+    wp->box_78               = st1d_gunner_base_box;
+    wp->life_6E              = life;
+    wp->life_max_B0          = life;
+    wp->life_prev_B2         = life;
     ground                   = Scr_height_check(wp);
     wp->position.y           = ground;
     wp->position_fixed.y     = ground << 16;
@@ -190,10 +190,10 @@ void st1d_gunner_base_main(ST1D_VIEW *wp)
         st1d_gunner_base_damage(wp);
     }
     st1d_gunner_base_action_tbl[wp->routine_1](wp);
-    temp_v0 = wp->ext.value_A;
+    temp_v0 = wp->ext.timer_A;
     if (temp_v0 != 0)
     {
-        wp->ext.value_A = temp_v0 - 1;
+        wp->ext.timer_A = temp_v0 - 1;
     }
     if (!(wp->ext.flags_0 & 8))
     {
@@ -221,7 +221,7 @@ void st1d_gunner_base_spin(ST1D_VIEW *wp)
 {
     sint16 temp_v0;
 
-    wp->ext.value_8      = 0;
+    wp->ext.power_8      = 0;
     wp->ext.u_44.h[1]    = (wp->ext.u_44.h[1] + 0x40) & 0xFFF;
     temp_v0              = Scr_height_check(wp);
     wp->position.y       = temp_v0;
@@ -236,7 +236,7 @@ void st1d_gunner_base_fire(ST1D_VIEW *wp)
     sint16 y;
 
     ext             = &wp->ext;
-    wp->ext.value_8 = 0;
+    wp->ext.power_8 = 0;
     switch (wp->routine_2)
     {
         case 0:
@@ -289,7 +289,7 @@ void st1d_gunner_base_die(ST1D_VIEW *wp)
         case 0:
             wp->routine_2 = 1;
             wp->u_44.h[1] = -30;
-            wp->value_4E  = 3;
+            wp->acc_y_4E  = 3;
             effect        = Open_EFFECT_WORK();
             if (effect != NULL)
             {
@@ -299,7 +299,7 @@ void st1d_gunner_base_die(ST1D_VIEW *wp)
                 effect->sprite.position = wp->vec_180[0];
             }
             wp->value_FB     = -1;
-            wp->ext.value_8  = 0;
+            wp->ext.power_8  = 0;
             wp->ext.u_4.h[0] = 10;
             wp->ext.flags_0  = (wp->ext.flags_0 & ~4) | 8;
             // fall through
@@ -330,7 +330,7 @@ void st1d_gunner_base_die(ST1D_VIEW *wp)
             else
             {
                 Obj_pos_set(wp, 0, wp->u_44.h[1] << 4, 0);
-                wp->u_44.h[1] += wp->value_4E;
+                wp->u_44.h[1] += wp->acc_y_4E;
                 Scr_collision_check(wp);
                 break;
             }
@@ -357,14 +357,14 @@ sint32 st1d_gunner_base_damage(ST1D_VIEW *wp)
 {
     sint32 damage;
 
-    damage = wp->ext.value_14 & 0xFFFFFF;
+    damage = wp->ext.hit_14 & 0xFFFFFF;
     if (damage)
     {
-        if (wp->ext.value_14 & 0x38000000)
+        if (wp->ext.hit_14 & 0x38000000)
         {
-            wp->value_B2 = wp->value_6E;
-            wp->value_6E -= damage;
-            if (wp->value_6E <= 0)
+            wp->life_prev_B2 = wp->life_6E;
+            wp->life_6E -= damage;
+            if (wp->life_6E <= 0)
             {
                 wp->routine_1             = 1;
                 *(uint16 *)&wp->routine_2 = 0;

@@ -47,7 +47,7 @@ void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
         m.words[3] = 0;
         m.words[4] = 0x1000;
         // The assignment keeps 0x800 with the side term (retail adds it before the sum).
-        RotMatrixY((wp->dir_C << 10) + (side = (wp->value_3 << 11) + 0x800), &m.m);
+        RotMatrixY((wp->dir_C << 10) + (side = (wp->variant_3 << 11) + 0x800), &m.m);
         ApplyMatrix(&m.m, &edge, &out);
         edge.x = out.x += wp->pos_38.x;
         edge.y = out.y += wp->pos_38.y;
@@ -82,7 +82,7 @@ void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
 void st09_stcom19_move_init_1864c(STAGE_PANEL_WORK *wp)
 {
     wp->flags_0 |= 6;
-    Model_work_init(wp, &wp->value_3);
+    Model_work_init(wp, &wp->variant_3);
     wp->matrix.words[0] = 0x1000;
     wp->matrix.words[1] = 0;
     wp->matrix.words[2] = 0x1000;
@@ -117,7 +117,7 @@ void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
         Sce_flag_on(0x7B2);
         Sound_call2(0x105, &wp->pos_38);
     }
-    if ((sint8)wp->value_D == 4 && wp->value_3 != 0 && Sce_flag_test(0x7E1) != 0)
+    if ((sint8)wp->value_D == 4 && wp->variant_3 != 0 && Sce_flag_test(0x7E1) != 0)
     {
         p                                = *ST09_PACKET_PTR;
         Billboard_queue[Billboard_count] = p;
@@ -255,9 +255,9 @@ void st09_crate_init(ST09_BOX *wp)
     {
         wp->life_44 = 0xA0;
     }
-    wp->flag_46  = wp->pos_38.pad;
-    ctl->hit_4   = 0;
-    ctl->value_8 = 0;
+    wp->sce_flag_46 = wp->pos_38.pad;
+    ctl->hit_4      = 0;
+    ctl->value_8    = 0;
     st09_crate_main(wp);
 }
 
@@ -267,7 +267,7 @@ void st09_crate_main(ST09_BOX *wp)
     {
         wp->color_40 = 0x808080;
     }
-    wp->matrix.f.ctl.value_2 = rand();
+    wp->matrix.f.ctl.random_2 = rand();
     if (wp->matrix.f.ctl.flags_0 & 2)
     {
         st09_crate_damage(wp);
@@ -282,8 +282,9 @@ void st09_crate_main(ST09_BOX *wp)
         if ((wp->flags_0 & 1) && (wp->matrix.f.ctl.flags_0 & 4))
         {
             wp->pos_38.y -= 0x80;
-            Set_Atari(&wp->pos_38, 0xA0, 0, D_8011E4F4[wp->variant_3 >> 4], wp->index_1,
-                      &wp->matrix.f.ctl.hit_4, D_8011E4EC[wp->variant_3 >> 4], 0, 0x80);
+            Set_Atari(&wp->pos_38, 0xA0, 0, st09_crate_atari_group_tbl[wp->variant_3 >> 4],
+                      wp->index_1, &wp->matrix.f.ctl.hit_4,
+                      st09_crate_atari_flags_tbl[wp->variant_3 >> 4], 0, 0x80);
             wp->pos_38.y += 0x80;
         }
     }
@@ -338,14 +339,14 @@ void st09_crate_break(ST09_BOX *wp)
                 if ((wp->variant_3 & 0xF) == 1)
                 {
                     Obj_item_drop_n(wp, &wp->pos_38, 2);
-                    Sce_flag_on(wp->flag_46);
+                    Sce_flag_on(wp->sce_flag_46);
                     break;
                 }
                 if ((wp->variant_3 & 0xF) == 2)
                 {
-                    Sce_flag_on(wp->flag_46);
+                    Sce_flag_on(wp->sce_flag_46);
                 }
-                Obj_item_drop_n(wp, &wp->pos_38, ctl->value_2 & 1);
+                Obj_item_drop_n(wp, &wp->pos_38, ctl->random_2 & 1);
                 break;
             }
             wp->color_40 -= 0x202020;
@@ -403,7 +404,7 @@ void st09_stcom19_move(STAGE_PANEL_WORK *wp)
     STCOM_FIXED_VECTOR a;
     STCOM_FIXED_VECTOR b;
     STAGE_PANEL_MATRIX m;
-    if (wp->value_3 == 0xFF)
+    if (wp->variant_3 == 0xFF)
     {
         st09_stcom19_spawn();
         Close_WORK_50(wp);
@@ -420,7 +421,7 @@ void st09_stcom19_move(STAGE_PANEL_WORK *wp)
         m.words[2] = 0x1000;
         m.words[3] = 0;
         m.words[4] = 0x1000;
-        RotMatrixY((wp->dir_C << 10) + 0x800 + (wp->value_3 << 11), &m.m);
+        RotMatrixY((wp->dir_C << 10) + 0x800 + (wp->variant_3 << 11), &m.m);
         ApplyMatrix(&m.m, &edge, &out);
         edge.x = out.x += wp->pos_38.x;
         edge.y = out.y += wp->pos_38.y;
@@ -578,8 +579,8 @@ void st09_stcom19_spawn(void)
     found = 0;
     for (i = 0; st09_stcom19_spawn_tbl[i].stage != 0xFF; i++)
     {
-        if (Game_work.value_50 == st09_stcom19_spawn_tbl[i].stage &&
-            Game_work.value_51 == st09_stcom19_spawn_tbl[i].room)
+        if (Game_work.stage_no == st09_stcom19_spawn_tbl[i].stage &&
+            Game_work.area_no == st09_stcom19_spawn_tbl[i].room)
         {
             found = 1;
             list  = st09_stcom19_spawn_tbl[i].list;
@@ -613,18 +614,18 @@ void st09_stcom19_spawn(void)
                             wp = Open_WORK_50();
                             if (wp != NULL)
                             {
-                                wp->flags_0 = 5;
-                                wp->kind_2  = 0x21;
-                                wp->value_3 = i;
-                                Model_work_init(wp, &wp->value_3);
+                                wp->flags_0   = 5;
+                                wp->kind_2    = 0x21;
+                                wp->variant_3 = i;
+                                Model_work_init(wp, &wp->variant_3);
                                 wp->dir_C    = list[k].spawn_E[i];
                                 wp->value_D  = count;
                                 pos          = STAGE_CELL_TBL[cell].pos;
                                 wp->pos_38.x =
-                                    st09_stcom19_spawn_offset_tbl[wp->dir_C][wp->value_3].x +
+                                    st09_stcom19_spawn_offset_tbl[wp->dir_C][wp->variant_3].x +
                                     (STAGE_CELL_TBL[cell].pos.x + list[k].x_8);
                                 wp->pos_38.z =
-                                    st09_stcom19_spawn_offset_tbl[wp->dir_C][wp->value_3].z +
+                                    st09_stcom19_spawn_offset_tbl[wp->dir_C][wp->variant_3].z +
                                     (STAGE_CELL_TBL[cell].pos.z + list[k].z_C);
                                 wp->pos_38.y        = STAGE_CELL_TBL[cell].pos.y + list[k].y_A;
                                 wp->matrix.words[0] = 0x1000;

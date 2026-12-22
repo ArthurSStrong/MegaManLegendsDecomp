@@ -2,22 +2,22 @@
 #include "code_8006430c.h"
 
 // Small data reached through $gp
-sint32 D_80098708;
-sint32 D_8009870C;
-sint32 D_80098710;
-sint32 D_80098714;
-sint32 D_80098718;
-sint32 D_8009871C;
-sint32 D_80098720;
-sint32 D_80098724;
-sint16 D_80098728;
-uint16 D_80098910;
+sint32 card_sw_ev_ioe;
+sint32 card_sw_ev_error;
+sint32 card_sw_ev_timeout;
+sint32 card_sw_ev_new;
+sint32 card_hw_ev_ioe;
+sint32 card_hw_ev_error;
+sint32 card_hw_ev_timeout;
+sint32 card_hw_ev_new;
+sint16 card_format_choice;
+uint16 Card_work;
 void **Em_param_tbl;
 void **Work_5A4_param_tbl;
 void **Shl_param_tbl;
 void **Work_50_param_tbl;
-uint8 D_80098A04;
-uint8 D_80098A48;
+uint8 Card_file_no;
+uint8 Card_port;
 
 // Status-screen icon sprites. `id` as a sint32 loaded with a (sint16) cast gives retail's early
 // sll 16; storing the first packet's 0x02000000 tag before its draw-mode word fixes the
@@ -33,7 +33,7 @@ uint8 D_80098A48;
 // and no instructions, so reload gives it an unused 8-byte stack slot. Declared between the
 // parameter and `head`, that slot is retail's gap: set 0x10, id 0x18, head 0x20 (reload hands
 // out slots in pseudo-number order). Found by decomp-permuter with --stack-diffs.
-void func_8006430C(CODE643_ICON_SET *set)
+void Game_logo_draw_icons(CODE643_ICON_SET *set)
 {
     CODE643_ICON *icon;
     CODE643_PRIM *prim;
@@ -160,16 +160,16 @@ void func_8006430C(CODE643_ICON_SET *set)
                 switch (kind)
                 {
                     case 9:
-                        value = *(sint8 *)&Player_work.reserved16a;
+                        value = Player_work.helmet;
                         break;
                     case 10:
-                        value = Player_work.flags16b & 2;
+                        value = Player_work.foot_flags & 2;
                         break;
                     case 11:
-                        value = Player_work.flags16b & 1;
+                        value = Player_work.foot_flags & 1;
                         break;
                     case 12:
-                        value = (sint8)Player_work.reserved16c[0];
+                        value = Player_work.armor;
                         break;
                 }
                 if (first != 0 && value != 0)
@@ -190,40 +190,40 @@ void Param_tbl_select(void)
 {
     if ((sint8)MEM_GWB(0x5B) == 2)
     {
-        Em_param_tbl       = D_8008F060;
-        Work_5A4_param_tbl = D_8008F200;
-        Shl_param_tbl      = D_8008F260;
-        Work_50_param_tbl  = D_8008F2E4;
+        Em_param_tbl       = Em_param_hard_tbl;
+        Work_5A4_param_tbl = Work_5A4_param_hard_tbl;
+        Shl_param_tbl      = Shl_param_hard_tbl;
+        Work_50_param_tbl  = Work_50_param_hard_tbl;
     }
     else
     {
-        Em_param_tbl       = D_8008EDC4;
-        Work_5A4_param_tbl = D_8008EF64;
-        Shl_param_tbl      = D_8008EFC4;
-        Work_50_param_tbl  = D_8008F048;
+        Em_param_tbl       = Em_param_normal_tbl;
+        Work_5A4_param_tbl = Work_5A4_param_normal_tbl;
+        Shl_param_tbl      = Shl_param_normal_tbl;
+        Work_50_param_tbl  = Work_50_param_normal_tbl;
     }
 }
 
 void Card_init(void)
 {
     func_8007FF70();
-    D_80098708 = OpenEvent(SW_CARD, EV_SP_IOE, EV_MD_NOINTR, NULL);
-    D_8009870C = OpenEvent(SW_CARD, EV_SP_ERROR, EV_MD_NOINTR, NULL);
-    D_80098710 = OpenEvent(SW_CARD, EV_SP_TIMOUT, EV_MD_NOINTR, NULL);
-    D_80098714 = OpenEvent(SW_CARD, EV_SP_NEW, EV_MD_NOINTR, NULL);
-    D_80098718 = OpenEvent(HW_CARD, EV_SP_IOE, EV_MD_NOINTR, NULL);
-    D_8009871C = OpenEvent(HW_CARD, EV_SP_ERROR, EV_MD_NOINTR, NULL);
-    D_80098720 = OpenEvent(HW_CARD, EV_SP_TIMOUT, EV_MD_NOINTR, NULL);
-    D_80098724 = OpenEvent(HW_CARD, EV_SP_NEW, EV_MD_NOINTR, NULL);
+    card_sw_ev_ioe     = OpenEvent(SW_CARD, EV_SP_IOE, EV_MD_NOINTR, NULL);
+    card_sw_ev_error   = OpenEvent(SW_CARD, EV_SP_ERROR, EV_MD_NOINTR, NULL);
+    card_sw_ev_timeout = OpenEvent(SW_CARD, EV_SP_TIMOUT, EV_MD_NOINTR, NULL);
+    card_sw_ev_new     = OpenEvent(SW_CARD, EV_SP_NEW, EV_MD_NOINTR, NULL);
+    card_hw_ev_ioe     = OpenEvent(HW_CARD, EV_SP_IOE, EV_MD_NOINTR, NULL);
+    card_hw_ev_error   = OpenEvent(HW_CARD, EV_SP_ERROR, EV_MD_NOINTR, NULL);
+    card_hw_ev_timeout = OpenEvent(HW_CARD, EV_SP_TIMOUT, EV_MD_NOINTR, NULL);
+    card_hw_ev_new     = OpenEvent(HW_CARD, EV_SP_NEW, EV_MD_NOINTR, NULL);
     func_8007FF80();
-    EnableEvent(D_80098708);
-    EnableEvent(D_8009870C);
-    EnableEvent(D_80098710);
-    EnableEvent(D_80098714);
-    EnableEvent(D_80098718);
-    EnableEvent(D_8009871C);
-    EnableEvent(D_80098720);
-    EnableEvent(D_80098724);
+    EnableEvent(card_sw_ev_ioe);
+    EnableEvent(card_sw_ev_error);
+    EnableEvent(card_sw_ev_timeout);
+    EnableEvent(card_sw_ev_new);
+    EnableEvent(card_hw_ev_ioe);
+    EnableEvent(card_hw_ev_error);
+    EnableEvent(card_hw_ev_timeout);
+    EnableEvent(card_hw_ev_new);
     func_8007FC88(1);
     func_8007FCE0();
     _bu_init();
@@ -233,19 +233,19 @@ sint32 card_sw_event_wait(void)
 {
     for (;;)
     {
-        if (TestEvent(D_80098708) != 0)
+        if (TestEvent(card_sw_ev_ioe) != 0)
         {
             return 0;
         }
-        if (TestEvent(D_80098710) != 0)
+        if (TestEvent(card_sw_ev_timeout) != 0)
         {
             return 1;
         }
-        if (TestEvent(D_80098714) != 0)
+        if (TestEvent(card_sw_ev_new) != 0)
         {
             return 2;
         }
-        if (TestEvent(D_8009870C) != 0)
+        if (TestEvent(card_sw_ev_error) != 0)
         {
             return 3;
         }
@@ -256,19 +256,19 @@ sint32 card_hw_event_wait(void)
 {
     for (;;)
     {
-        if (TestEvent(D_80098718) != 0)
+        if (TestEvent(card_hw_ev_ioe) != 0)
         {
             return 0;
         }
-        if (TestEvent(D_80098720) != 0)
+        if (TestEvent(card_hw_ev_timeout) != 0)
         {
             return 1;
         }
-        if (TestEvent(D_8009871C) != 0)
+        if (TestEvent(card_hw_ev_error) != 0)
         {
             return 2;
         }
-        if (TestEvent(D_80098724) != 0)
+        if (TestEvent(card_hw_ev_new) != 0)
         {
             return 3;
         }
@@ -277,18 +277,18 @@ sint32 card_hw_event_wait(void)
 
 void card_sw_event_clear(void)
 {
-    TestEvent(D_80098708);
-    TestEvent(D_80098710);
-    TestEvent(D_8009870C);
-    TestEvent(D_80098714);
+    TestEvent(card_sw_ev_ioe);
+    TestEvent(card_sw_ev_timeout);
+    TestEvent(card_sw_ev_error);
+    TestEvent(card_sw_ev_new);
 }
 
 void card_hw_event_clear(void)
 {
-    TestEvent(D_80098718);
-    TestEvent(D_80098720);
-    TestEvent(D_8009871C);
-    TestEvent(D_80098724);
+    TestEvent(card_hw_ev_ioe);
+    TestEvent(card_hw_ev_timeout);
+    TestEvent(card_hw_ev_error);
+    TestEvent(card_hw_ev_new);
 }
 
 sint32 card_check(sint32 port)
@@ -416,13 +416,13 @@ void card_header_set(uint8 *buf, uint8 *src)
     {
         *dst++ = 0;
     }
-    tbl  = D_8008F9BC;
+    tbl  = Card_icon_pixel;
     dst2 = buf + 0x80;
     for (i = 0; i < 0x80; i++)
     {
         *dst2++ = *tbl++;
     }
-    tbl  = D_8008FA3C;
+    tbl  = Card_icon_clut;
     dst2 = buf + 0x60;
     for (i = 0; i < 0x20; i++)
     {
@@ -445,7 +445,7 @@ sint32 card_file_write(sint32 port, char *name, void *buf, uint32 size)
     }
     blocks      = (size + 0x1FFF) >> 13;
     free_blocks = card_free_blocks(port);
-    strcpy(path, D_8008FA5C[port]);
+    strcpy(path, Card_path_tbl[port]);
     strcat(path, name);
     fd = open(path, 2);
     if (fd == -1)
@@ -492,7 +492,7 @@ sint32 card_file_read(sint32 port, char *name, void *buf, uint32 size)
     }
     blocks      = (size + 0x1FFF) >> 13;
     free_blocks = card_free_blocks(port);
-    strcpy(path, D_8008FA5C[port]);
+    strcpy(path, Card_path_tbl[port]);
     strcat(path, name);
     fd = open(path, 1);
     if (fd == -1)
@@ -520,23 +520,23 @@ sint32 card_format(sint32 port)
     {
         return -1;
     }
-    format(D_8008FA5C[port]);
+    format(Card_path_tbl[port]);
     return -(card_check(port) == 1);
 }
 
 sint32 card_new_clear(sint32 arg)
 {
-    D_8009AB31    = 0xFF;
-    D_8009AB30[0] = 0xFF;
+    Card_clear_buf_1  = 0xFF;
+    Card_clear_buf[0] = 0xFF;
     card_hw_event_clear();
     _new_card();
     if (arg == 0)
     {
-        _card_write(0, 0, D_8009AB30);
+        _card_write(0, 0, Card_clear_buf);
     }
     else
     {
-        _card_write(0x10, 0, D_8009AB30);
+        _card_write(0x10, 0, Card_clear_buf);
     }
     return card_hw_event_wait() == 0;
 }
@@ -552,11 +552,11 @@ void save_image_make(void)
     gw = &Game_work;
     save_title_set();
     save = (MEM_IMAGE *)Cd_ring_buf;
-    card_header_set(Cd_ring_buf, D_8008FA64);
-    D_800B5EB0 = MEM_GWB(0x50);
+    card_header_set(Cd_ring_buf, Card_title);
+    Save_label_stage = MEM_GWB(0x50);
     for (i = 0; i < 8; i++)
     {
-        save->data_101[i] = (&D_80097FD4)[i];
+        save->time_text_101[i] = (&Play_time_label)[i];
     }
     Map_obj_state_save();
     save->gw_10       = MEM_W(gw, 0x10);
@@ -584,15 +584,15 @@ void save_image_make(void)
     save->gw_50[1]    = MEM_B(gw, 0x51);
     save->gw_50[2]    = MEM_B(gw, 0x52);
     save->gw_50[3]    = MEM_B(gw, 0x53);
-    save->gw_60       = gw->value_60;
+    save->gw_60       = gw->light;
     save->gw_78[0]    = MEM_B(gw, 0x78);
     save->gw_78[1]    = MEM_B(gw, 0x79);
     save->gw_78[2]    = MEM_B(gw, 0x7A);
     save->gw_78[3]    = MEM_B(gw, 0x7B);
     save->gw_7c[0]    = gw->flags_7c;
     save->gw_7c[1]    = gw->flags_7d;
-    save->gw_62       = gw->value_62;
-    save->gw_64       = gw->word_64;
+    save->gw_62       = gw->room_loads;
+    save->gw_64       = gw->repair_state;
     save->gw_54[0]    = MEM_B(gw, 0x54);
     save->gw_54[1]    = MEM_B(gw, 0x55);
     save->gw_54[2]    = MEM_B(gw, 0x56);
@@ -621,7 +621,7 @@ void save_image_make(void)
     Mem_copy_blocks(Sce_flag, save->sce_flag, 8);
     Mem_copy_blocks(Map_obj_state, save->block_480, 0x70);
     Mem_copy_blocks(Automap_visited, save->block_1280, 0x50);
-    Mem_copy_blocks16(gw->records_84, save->records, 15);
+    Mem_copy_blocks16(gw->ranking, save->records, 15);
 }
 
 void save_image_sum_set(void)
@@ -678,19 +678,19 @@ void save_image_sum_set(void)
 void Game_work_load(void)
 {
     *(uint32 *)((uint8 *)&Game_work + 0x10) = D_800B5ED8;
-    *(uint32 *)((uint8 *)&Game_work + 0x14) = D_800B5EDC;
-    *(uint16 *)((uint8 *)&Game_work + 0x18) = D_800B5EE0;
-    *(uint16 *)((uint8 *)&Game_work + 0x1A) = D_800B5EE2;
-    Game_work.play_time                     = D_800B5F30;
-    Game_work.words_1c[0]                   = D_800B5F34;
+    *(uint32 *)((uint8 *)&Game_work + 0x14) = Save_clear_time;
+    *(uint16 *)((uint8 *)&Game_work + 0x18) = Save_clear_count;
+    *(uint16 *)((uint8 *)&Game_work + 0x1A) = Save_fast_clear;
+    Game_work.play_time                     = Save_play_time;
+    Game_work.words_1c[0]                   = Save_money;
     Game_work.words_1c[1]                   = D_800B5F38;
     Game_work.words_1c[2]                   = D_800B5F3C;
-    Game_work.words_1c[3]                   = D_800B7AB0;
-    Game_work.words_1c[4]                   = D_800B7AB4;
-    Game_work.words_1c[5]                   = D_800B7AB8;
-    Game_work.words_1c[6]                   = D_800B7ABC;
-    Game_work.words_1c[7]                   = D_800B7AC0;
-    Game_work.words_1c[8]                   = D_800B7AC4;
+    Game_work.words_1c[3]                   = Save_repair_paid_0;
+    Game_work.words_1c[4]                   = Save_repair_paid_1;
+    Game_work.words_1c[5]                   = Save_repair_paid_2;
+    Game_work.words_1c[6]                   = Save_repair_paid_3;
+    Game_work.words_1c[7]                   = Save_repair_paid_4;
+    Game_work.words_1c[8]                   = Save_repair_paid_5;
     Game_work.halves_40[0]                  = D_800B7AC8;
     Game_work.halves_40[1]                  = D_800B7ACA;
     Game_work.halves_40[2]                  = D_800B7ACC;
@@ -698,21 +698,21 @@ void Game_work_load(void)
     Game_work.halves_40[4]                  = D_800B7AD0;
     Game_work.halves_40[5]                  = D_800B7AD2;
     Game_work.word_4c                       = D_800B5F40;
-    Room_entry_stage                        = D_800B5F44;
-    MEM_GWB(0x50)                           = D_800B5F44;
-    Room_entry_room                         = D_800B5F45;
-    MEM_GWB(0x51)                           = D_800B5F45;
-    MEM_GWB(0x52)                           = D_800B5F46;
-    MEM_GWB(0x53)                           = D_800B5F47;
-    Game_work.value_60                      = D_800B5F80;
-    MEM_GWB(0x78)                           = D_800B5FB4;
-    MEM_GWB(0x79)                           = D_800B5FB5;
-    MEM_GWB(0x7A)                           = D_800B5FB6;
+    Room_entry_stage                        = Save_stage_no;
+    MEM_GWB(0x50)                           = Save_stage_no;
+    Room_entry_room                         = Save_area_no;
+    MEM_GWB(0x51)                           = Save_area_no;
+    MEM_GWB(0x52)                           = Save_sce_no;
+    MEM_GWB(0x53)                           = Save_sce_next;
+    Game_work.light                         = Save_light;
+    MEM_GWB(0x78)                           = Save_support_on;
+    MEM_GWB(0x79)                           = Save_support_stage;
+    MEM_GWB(0x7A)                           = Save_support_room;
     MEM_GWB(0x7B)                           = D_800B5FB7;
-    Game_work.flags_7c                      = D_800B5FB0;
-    Game_work.flags_7d                      = D_800B5FB1;
-    Game_work.value_62                      = D_800B5F82;
-    Game_work.word_64                       = D_800B5F90;
+    Game_work.flags_7c                      = Save_life_stock;
+    Game_work.flags_7d                      = Save_life_stock_max;
+    Game_work.room_loads                    = Save_room_loads;
+    Game_work.repair_state                  = Save_repair_state;
     *(uint16 *)((uint8 *)&Game_work + 0x64) = 0;
     if (MEM_GWB(0x66) >= 0x18)
     {
@@ -722,17 +722,17 @@ void Game_work_load(void)
     {
         MEM_GWB(0x67) = 0;
     }
-    Room_entry_dest_x  = D_800B5F70;
+    Room_entry_dest_x  = Save_pl_position;
     Room_entry_fade_in = 2;
     Room_entry_flags   = 0;
-    MEM_GWB(0x54)      = D_800B5F48;
-    MEM_GWB(0x55)      = D_800B5F49;
-    MEM_GWB(0x56)      = D_800B5F4A;
-    MEM_GWB(0x58)      = D_800B5F4C;
-    MEM_GWB(0x59)      = D_800B5F4D;
-    MEM_GWB(0x5A)      = D_800B5F4E;
-    MEM_GWB(0x5B)      = D_800B5F4F;
-    Room_entry_rot     = D_800B5F78;
+    MEM_GWB(0x54)      = Save_key_type;
+    MEM_GWB(0x55)      = Save_view_type;
+    MEM_GWB(0x56)      = Save_lock_off;
+    MEM_GWB(0x58)      = Save_sound_mono;
+    MEM_GWB(0x59)      = Save_automap_off;
+    MEM_GWB(0x5A)      = Save_skip_on;
+    MEM_GWB(0x5B)      = Save_difficulty;
+    Room_entry_rot     = Save_pl_rot;
 }
 
 sint32 save_image_sum_check(void)
@@ -851,35 +851,35 @@ void Game_work_new(void)
     sint32 flags;
     ROOM_ENTRY *ep;
 
-    flags                  = Game_work.flags_82;
-    ep                     = &Room_entry;
-    Game_work.value_60     = 0x80;
-    Game_work.flags_79     = -1;
-    Game_work.flags_7a     = -1;
-    Game_work.flag_5a      = 1;
-    Game_work.play_time    = 0;
-    Game_work.words_1c[0]  = 0;
-    Game_work.words_1c[1]  = 0;
-    Game_work.words_1c[2]  = 0;
-    Game_work.words_1c[3]  = 0;
-    Game_work.words_1c[4]  = 0;
-    Game_work.words_1c[5]  = 0;
-    Game_work.words_1c[6]  = 0;
-    Game_work.words_1c[7]  = 0;
-    Game_work.words_1c[8]  = 0;
-    Game_work.halves_40[0] = 0;
-    Game_work.halves_40[1] = 0;
-    Game_work.halves_40[2] = 0;
-    Game_work.halves_40[3] = 0;
-    Game_work.halves_40[4] = 0;
-    Game_work.halves_40[5] = 0;
-    Game_work.word_4c      = 0;
-    Game_work.flags_78     = 0;
-    Game_work.flags_7b     = 0;
-    Game_work.flags_7c     = 0;
-    Game_work.flags_7d     = 0;
-    Game_work.value_62     = 0;
-    Game_work.word_64      = 0;
+    flags                   = Game_work.flags_82;
+    ep                      = &Room_entry;
+    Game_work.light         = 0x80;
+    Game_work.warp_stage_no = -1;
+    Game_work.warp_area_no  = -1;
+    Game_work.flag_5a       = 1;
+    Game_work.play_time     = 0;
+    Game_work.words_1c[0]   = 0;
+    Game_work.words_1c[1]   = 0;
+    Game_work.words_1c[2]   = 0;
+    Game_work.words_1c[3]   = 0;
+    Game_work.words_1c[4]   = 0;
+    Game_work.words_1c[5]   = 0;
+    Game_work.words_1c[6]   = 0;
+    Game_work.words_1c[7]   = 0;
+    Game_work.words_1c[8]   = 0;
+    Game_work.halves_40[0]  = 0;
+    Game_work.halves_40[1]  = 0;
+    Game_work.halves_40[2]  = 0;
+    Game_work.halves_40[3]  = 0;
+    Game_work.halves_40[4]  = 0;
+    Game_work.halves_40[5]  = 0;
+    Game_work.word_4c       = 0;
+    Game_work.warp_flag     = 0;
+    Game_work.flags_7b      = 0;
+    Game_work.flags_7c      = 0;
+    Game_work.flags_7d      = 0;
+    Game_work.room_loads    = 0;
+    Game_work.repair_state  = 0;
     if (flags & 0x80)
     {
         Room_entry_fade_in = 0xFF;
@@ -897,18 +897,18 @@ void Game_work_new(void)
 
 void Card_screen_init(void)
 {
-    D_80098910             = 0;
-    *(uint32 *)&D_80098914 = 0;
+    Card_work                  = 0;
+    *(uint32 *)&Card_work_mode = 0;
 }
 
 // Returns the screen handler's result (1 once the screen is done): the in-game save screen
 // (game.c, r3_sup) adds it to its routine.
 sint32 Card_screen_exec(sint16 arg)
 {
-    D_80098912    = arg;
-    D_80098918[1] = Joy1.pressed;
-    D_80098918[0] = Joy1.held;
-    return Card_screen_tbl[D_80098914]((MEM_WORK *)&D_80098910);
+    Card_work_save   = arg;
+    Card_work_pad[1] = Joy1.pressed;
+    Card_work_pad[0] = Joy1.held;
+    return Card_screen_tbl[Card_work_mode]((MEM_WORK *)&Card_work);
 }
 
 sint32 Card_screen_start(MEM_WORK *wp)
@@ -957,7 +957,7 @@ sint32 Card_screen_end(MEM_WORK *wp)
 }
 
 // A sint16 choice gives retail's two copies of Moji_flag & 0xFF (one for the switch, one for
-// the D_80098A48 store); uint8 gives one, sint32 none.
+// the Card_port store); uint8 gives one, sint32 none.
 sint32 Card_port_select(MEM_WORK *wp)
 {
     sint16 choice;
@@ -968,15 +968,15 @@ sint32 Card_port_select(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
-                MojiTaskExec(1, D_8008CAF0, -1);
-                MojiTaskExec(2, D_8008CAF4, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
+                MojiTaskExec(1, Card_mes_save_port, -1);
+                MojiTaskExec(2, Card_mes_save_port_sel, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
-                MojiTaskExec(1, D_8008CB44, -1);
-                MojiTaskExec(2, D_8008CB48, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
+                MojiTaskExec(1, Card_mes_load_port, -1);
+                MojiTaskExec(2, Card_mes_load_port_sel, -1);
             }
             wp->step_6++;
             // fall through
@@ -990,7 +990,7 @@ sint32 Card_port_select(MEM_WORK *wp)
                     case 1:
                         wp->sub_5              = 1;
                         *(uint16 *)&wp->step_6 = 0;
-                        D_80098A48             = choice;
+                        Card_port              = choice;
                         break;
                     case 2:
                         wp->mode_4 = 3;
@@ -1016,14 +1016,14 @@ sint32 Card_files_read(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
             }
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
-            MojiTaskExec(2, D_8008CB00, -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
+            MojiTaskExec(2, Card_mes_checking, -1);
             wp->timer_0c = 0xF;
             wp->step_6++;
             card_slots_init();
@@ -1037,23 +1037,23 @@ sint32 Card_files_read(MEM_WORK *wp)
             ok    = 0;
             for (i = 0; i < 5; i++)
             {
-                slot = &D_800BAF38[i];
-                switch ((sint16)card_file_read(D_80098A48, D_800980AC[i], slot, 0x180))
+                slot = &Card_slot_tbl[i];
+                switch ((sint16)card_file_read(Card_port, Card_file_name_tbl[i], slot, 0x180))
                 {
                     case -1:
-                        slot->byte_109 = 1;
+                        slot->status_109 = 1;
                         ok++;
                         break;
                     case 0:
                         for (j = 0; j < 13; j++)
                         {
-                            D_8008D168[i][j] = D_8008CE94[slot->index_100][j];
+                            Card_label_place_tbl[i][j] = Stage_name_tbl[slot->index_100][j];
                         }
                         for (j = 0; j < 8; j++)
                         {
-                            D_8008D184[i][j] = slot->data_101[j];
+                            Card_label_time_tbl[i][j] = slot->time_text_101[j];
                         }
-                        slot->byte_109 = 0;
+                        slot->status_109 = 0;
                         break;
                     case 1:
                         wp->sub_5              = 2;
@@ -1068,26 +1068,28 @@ sint32 Card_files_read(MEM_WORK *wp)
                         }
                         for (j = 0; j < 13; j++)
                         {
-                            D_8008D168[i][j] = D_80097FAC[j];
+                            Card_label_place_tbl[i][j] = Card_label_no_data[j];
                         }
                         for (j = 0; j < 8; j++)
                         {
-                            D_8008D184[i][j] = slot->data_101[j] = D_80097FFC[j];
+                            Card_label_time_tbl[i][j] =
+                                slot->time_text_101[j] = Card_label_no_time[j];
                         }
-                        slot->byte_109  = 2;
-                        slot->index_100 = 0;
+                        slot->status_109 = 2;
+                        slot->index_100  = 0;
                         break;
                     default:
                         for (j = 0; j < 13; j++)
                         {
-                            D_8008D168[i][j] = D_80097FC0[j];
+                            Card_label_place_tbl[i][j] = Card_label_bad_data[j];
                         }
                         for (j = 0; j < 8; j++)
                         {
-                            D_8008D184[i][j] = slot->data_101[j] = D_80097FFC[j];
+                            Card_label_time_tbl[i][j] =
+                                slot->time_text_101[j] = Card_label_no_time[j];
                         }
-                        wp->step_7     = 1;
-                        slot->byte_109 = 3;
+                        wp->step_7       = 1;
+                        slot->status_109 = 3;
                         break;
                     case 4:
                         wp->sub_5              = 4;
@@ -1106,7 +1108,7 @@ sint32 Card_files_read(MEM_WORK *wp)
         case 2:
             if (wp->step_7 != 0)
             {
-                MojiTaskExec(2, D_8008CB38, -1);
+                MojiTaskExec(2, Card_mes_bad_data, -1);
                 wp->step_6++;
                 break;
             }
@@ -1134,14 +1136,14 @@ sint32 Card_no_card(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
             }
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
-            MojiTaskExec(2, D_8008CB04, -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
+            MojiTaskExec(2, Card_mes_no_card, -1);
             wp->step_6++;
             break;
         case 1:
@@ -1165,15 +1167,15 @@ sint32 Card_full(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
-                MojiTaskExec(2, D_8008CB08, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
+                MojiTaskExec(2, Card_mes_save_full, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
-                MojiTaskExec(2, D_8008CADC, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
+                MojiTaskExec(2, Card_mes_load_full, -1);
             }
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
             wp->step_6++;
             break;
         case 1:
@@ -1193,17 +1195,17 @@ sint32 Card_format_ask(MEM_WORK *wp)
     {
         case 0:
             MojiTaskKill();
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
-                MojiTaskExec(2, D_8008CB10, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
+                MojiTaskExec(2, Card_mes_format_ask, -1);
                 wp->step_6++;
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
-                MojiTaskExec(2, D_8008CB5C, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
+                MojiTaskExec(2, Card_mes_unformatted, -1);
                 wp->step_6 = 5;
             }
             wp->timer_10 = 0x1E;
@@ -1211,14 +1213,14 @@ sint32 Card_format_ask(MEM_WORK *wp)
         case 1:
             if (Moji_flag & 0x40000000)
             {
-                D_80098728 = Moji_flag & 0xFF;
-                if (D_80098728 != 0)
+                card_format_choice = Moji_flag & 0xFF;
+                if (card_format_choice != 0)
                 {
                     wp->sub_5              = 0;
                     *(uint16 *)&wp->step_6 = 0;
                     break;
                 }
-                MojiTaskExec(2, D_8008CB14, -1);
+                MojiTaskExec(2, Card_mes_formatting, -1);
                 wp->timer_0c = 0xF;
                 wp->step_6++;
             }
@@ -1229,7 +1231,7 @@ sint32 Card_format_ask(MEM_WORK *wp)
             else
             {
                 wp->timer_10 = 0x1E;
-                if (card_info_get(D_80098A48) == 0)
+                if (card_info_get(Card_port) == 0)
                 {
                     wp->sub_5              = 2;
                     *(uint16 *)&wp->step_6 = 0;
@@ -1239,15 +1241,15 @@ sint32 Card_format_ask(MEM_WORK *wp)
         case 2:
             if (--wp->timer_0c == 0)
             {
-                wp->step_6 += 2 + card_format(D_80098A48);
+                wp->step_6 += 2 + card_format(Card_port);
             }
             break;
         case 3:
-            MojiTaskExec(2, D_8008CB1C, -1);
+            MojiTaskExec(2, Card_mes_format_error, -1);
             wp->step_6 += 2;
             break;
         case 4:
-            MojiTaskExec(2, D_8008CB18, -1);
+            MojiTaskExec(2, Card_mes_format_ok, -1);
             wp->step_6++;
             break;
         case 5:
@@ -1282,21 +1284,21 @@ sint32 Card_file_select(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
             }
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
-            MojiTaskExec(2, D_8008CB20, -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
+            MojiTaskExec(2, Card_mes_file_list, -1);
             wp->timer_10 = 0x1E;
             wp->step_6++;
             break;
         case 1:
             if (Moji_flag & 0x60000000)
             {
-                D_80098A04 = Moji_flag;
+                Card_file_no = Moji_flag;
                 if ((Moji_flag & 0xFF) == 5)
                 {
                     wp->sub_5              = 0;
@@ -1304,27 +1306,27 @@ sint32 Card_file_select(MEM_WORK *wp)
                     Sound_call(0x83, 1, 0);
                     break;
                 }
-                slot = &D_800BAF38[Moji_flag & 0xFF];
-                if ((wp->mode_4 == 2 && slot->byte_109 == 0) ||
-                    (wp->mode_4 == 1 && slot->byte_109 < 3))
+                slot = &Card_slot_tbl[Moji_flag & 0xFF];
+                if ((wp->mode_4 == 2 && slot->status_109 == 0) ||
+                    (wp->mode_4 == 1 && slot->status_109 < 3))
                 {
                     for (j = 0; j < 13; j++)
                     {
-                        D_8008D168[5][j] = D_8008CE94[slot->index_100][j];
+                        Card_label_place_tbl[5][j] = Stage_name_tbl[slot->index_100][j];
                     }
                     for (j = 0; j < 8; j++)
                     {
-                        D_8008D184[5][j] = slot->data_101[j];
+                        Card_label_time_tbl[5][j] = slot->time_text_101[j];
                     }
-                    D_8008D168[5][-2] = D_8008D029[D_80098A04];
-                    MojiTaskExec(2, D_8008CB24, -1);
+                    Card_label_place_tbl[5][-2] = Card_file_no_tbl[Card_file_no];
+                    MojiTaskExec(2, Card_mes_file, -1);
                     if (wp->mode_4 == 1)
                     {
-                        MojiTaskExec(3, D_8008CB28, -1);
+                        MojiTaskExec(3, Card_mes_save_ask, -1);
                     }
                     else
                     {
-                        MojiTaskExec(3, D_8008CB4C, -1);
+                        MojiTaskExec(3, Card_mes_load_ask, -1);
                     }
                     wp->step_6++;
                     Sound_call(0x82, 1, 0);
@@ -1342,7 +1344,7 @@ sint32 Card_file_select(MEM_WORK *wp)
             else
             {
                 wp->timer_10 = 0x1E;
-                if (card_info_get(D_80098A48) == 0)
+                if (card_info_get(Card_port) == 0)
                 {
                     wp->sub_5              = 2;
                     *(uint16 *)&wp->step_6 = 0;
@@ -1361,12 +1363,12 @@ sint32 Card_file_select(MEM_WORK *wp)
                 {
                     if (wp->mode_4 == 1)
                     {
-                        MojiTaskExec(3, D_8008CB2C, -1);
+                        MojiTaskExec(3, Card_mes_saving, -1);
                         wp->step_6++;
                     }
                     else
                     {
-                        MojiTaskExec(3, D_8008CB50, -1);
+                        MojiTaskExec(3, Card_mes_loading, -1);
                         wp->step_6 = 10;
                     }
                     wp->timer_0c = 0xF;
@@ -1379,7 +1381,7 @@ sint32 Card_file_select(MEM_WORK *wp)
             else
             {
                 wp->timer_10 = 0x1E;
-                if (card_info_get(D_80098A48) == 0)
+                if (card_info_get(Card_port) == 0)
                 {
                     wp->sub_5              = 2;
                     *(uint16 *)&wp->step_6 = 0;
@@ -1394,19 +1396,20 @@ sint32 Card_file_select(MEM_WORK *wp)
             save_image_make();
             save_image_sum_set();
             slot = &MEM_SAVE;
-            switch ((sint16)card_file_write(D_80098A48, D_800980AC[D_80098A04], slot, 0x1F00))
+            switch ((sint16)card_file_write(Card_port, Card_file_name_tbl[Card_file_no], slot,
+                                            0x1F00))
             {
                 case 0:
                     for (j = 0; j < 13; j++)
                     {
-                        D_8008D168[5][j] = D_8008CE94[slot->index_100][j];
+                        Card_label_place_tbl[5][j] = Stage_name_tbl[slot->index_100][j];
                     }
                     for (j = 0; j < 8; j++)
                     {
-                        D_8008D184[5][j] = slot->data_101[j];
+                        Card_label_time_tbl[5][j] = slot->time_text_101[j];
                     }
                     wp->step_6++;
-                    MojiTaskExec(3, D_8008CB30, -1);
+                    MojiTaskExec(3, Card_mes_save_ok, -1);
                     break;
                 case 1:
                     wp->sub_5              = 2;
@@ -1422,7 +1425,7 @@ sint32 Card_file_select(MEM_WORK *wp)
                     return 0;
                 case -1:
                 default:
-                    MojiTaskExec(3, D_8008CB34, -1);
+                    MojiTaskExec(3, Card_mes_save_error, -1);
                     wp->step_6++;
                     break;
             }
@@ -1439,7 +1442,7 @@ sint32 Card_file_select(MEM_WORK *wp)
             {
                 break;
             }
-            r = card_file_read(D_80098A48, D_800980AC[D_80098A04], &MEM_SAVE, 0x1F00);
+            r = card_file_read(Card_port, Card_file_name_tbl[Card_file_no], &MEM_SAVE, 0x1F00);
             if (r == 0)
             {
                 r = save_image_sum_check();
@@ -1448,7 +1451,7 @@ sint32 Card_file_select(MEM_WORK *wp)
             {
                 case 0:
                     wp->step_6++;
-                    MojiTaskExec(3, D_8008CB54, -1);
+                    MojiTaskExec(3, Card_mes_load_ok, -1);
                     break;
                 case 1:
                     wp->sub_5              = 2;
@@ -1457,7 +1460,7 @@ sint32 Card_file_select(MEM_WORK *wp)
                 case -1:
                 case 2:
                 default:
-                    MojiTaskExec(3, D_8008CB58, -1);
+                    MojiTaskExec(3, Card_mes_load_error, -1);
                     wp->step_6 = 4;
                     break;
                 case 4:
@@ -1487,14 +1490,14 @@ sint32 Card_no_data(MEM_WORK *wp)
             MojiTaskKill();
             if (wp->mode_4 == 1)
             {
-                MojiTaskExec(0, D_8008CAEC, -1);
+                MojiTaskExec(0, Card_mes_save_title, -1);
             }
             else
             {
-                MojiTaskExec(0, D_8008CB40, -1);
+                MojiTaskExec(0, Card_mes_load_title, -1);
             }
-            MojiTaskExec(1, D_8008CAF8[D_80098A48], -1);
-            MojiTaskExec(2, D_8008CAD8, -1);
+            MojiTaskExec(1, Card_mes_port_tbl[Card_port], -1);
+            MojiTaskExec(2, Card_mes_no_data, -1);
             wp->step_6++;
             break;
         case 1:
@@ -1519,25 +1522,25 @@ void card_slots_init(void)
 
     for (i = 0; i < 5; i++)
     {
-        slot = &D_800BAF38[i];
-        card_header_set((uint8 *)slot, D_8008FA64);
-        slot->byte_109  = 0;
-        slot->index_100 = 0;
+        slot = &Card_slot_tbl[i];
+        card_header_set((uint8 *)slot, Card_title);
+        slot->status_109 = 0;
+        slot->index_100  = 0;
         for (j = 0; j < 13; j++)
         {
-            D_8008D168[i][j] = D_8008CE94[slot->index_100][j];
+            Card_label_place_tbl[i][j] = Stage_name_tbl[slot->index_100][j];
         }
         j = 0;
         do
         {
             sp  = (uint8 *)slot + j;
-            v   = D_80097FFC[j];
-            dst = D_8008D184[i] + j;
+            v   = Card_label_no_time[j];
+            dst = Card_label_time_tbl[i] + j;
             j++;
             sp[0x101] = v;
             *dst      = v;
         } while (j < 8);
-        D_8008D168[i][-2] = D_8008D029[i];
+        Card_label_place_tbl[i][-2] = Card_file_no_tbl[i];
     }
 }
 
@@ -1549,73 +1552,73 @@ void Play_time_label_set(void)
     uint32 hour;
     uint32 digit;
 
-    sec        = Game_work.play_time / 30;
-    min        = sec / 60;
-    digit      = sec % 10;
-    D_80097FDB = D_8008D028[digit];
-    D_80098805 = digit;
-    digit      = (sec % 60) / 10;
-    D_80097FDA = D_8008D028[digit];
-    D_80098804 = digit;
-    hour       = min / 60;
-    digit      = min % 10;
-    D_80097FD8 = D_8008D028[digit];
-    D_80098803 = digit;
-    digit      = (min % 60) / 10;
-    D_80097FD7 = D_8008D028[digit];
-    D_80098802 = digit;
-    digit      = hour % 10;
-    D_80097FD5 = D_8008D028[digit];
-    D_80098801 = digit;
-    digit      = (hour % 100) / 10;
-    D_80097FD4 = D_8008D028[digit];
-    D_80098800 = digit;
+    sec                   = Game_work.play_time / 30;
+    min                   = sec / 60;
+    digit                 = sec % 10;
+    Play_time_sec_1       = Moji_digit_tbl[digit];
+    Play_time_num_sec_1   = digit;
+    digit                 = (sec % 60) / 10;
+    Play_time_sec_10      = Moji_digit_tbl[digit];
+    Play_time_num_sec_10  = digit;
+    hour                  = min / 60;
+    digit                 = min % 10;
+    Play_time_min_1       = Moji_digit_tbl[digit];
+    Play_time_num_min_1   = digit;
+    digit                 = (min % 60) / 10;
+    Play_time_min_10      = Moji_digit_tbl[digit];
+    Play_time_num_min_10  = digit;
+    digit                 = hour % 10;
+    Play_time_hour_1      = Moji_digit_tbl[digit];
+    Play_time_num_hour_1  = digit;
+    digit                 = (hour % 100) / 10;
+    Play_time_label       = Moji_digit_tbl[digit];
+    Play_time_num_hour_10 = digit;
 }
 
-void func_80067B7C(void)
+void Clear_time_label_set(void)
 {
     uint32 sec;
     uint32 min;
     uint32 hour;
     uint32 digit;
 
-    sec        = Game_work.timer_14 / 30;
-    min        = sec / 60;
-    digit      = sec % 10;
-    D_80097FFB = D_8008D028[digit];
-    digit      = (sec % 60) / 10;
-    D_80097FFA = D_8008D028[digit];
-    hour       = min / 60;
-    digit      = min % 10;
-    D_80097FF8 = D_8008D028[digit];
-    digit      = (min % 60) / 10;
-    D_80097FF7 = D_8008D028[digit];
-    digit      = hour % 10;
-    D_80097FF5 = D_8008D028[digit];
-    digit      = (hour % 100) / 10;
-    D_80097FF4 = D_8008D028[digit];
+    sec               = Game_work.timer_14 / 30;
+    min               = sec / 60;
+    digit             = sec % 10;
+    Clear_time_sec_1  = Moji_digit_tbl[digit];
+    digit             = (sec % 60) / 10;
+    Clear_time_sec_10 = Moji_digit_tbl[digit];
+    hour              = min / 60;
+    digit             = min % 10;
+    Clear_time_min_1  = Moji_digit_tbl[digit];
+    digit             = (min % 60) / 10;
+    Clear_time_min_10 = Moji_digit_tbl[digit];
+    digit             = hour % 10;
+    Clear_time_hour_1 = Moji_digit_tbl[digit];
+    digit             = (hour % 100) / 10;
+    Clear_time_label  = Moji_digit_tbl[digit];
 }
 
 void save_title_set(void)
 {
-    D_8008FA84[0] = D_80098124[D_80098A04 + 1];
-    D_8008FA84[9] = D_80098124[(uint8)D_80098805];
-    D_8008FA84[8] = D_80098124[(uint8)D_80098804];
-    D_8008FA84[6] = D_80098124[(uint8)D_80098803];
-    D_8008FA84[5] = D_80098124[(uint8)D_80098802];
-    D_8008FA84[3] = D_80098124[(uint8)D_80098801];
-    D_8008FA84[2] = D_80098124[(uint8)D_80098800];
+    Card_title_no[0] = Sjis_digit_tbl[Card_file_no + 1];
+    Card_title_no[9] = Sjis_digit_tbl[(uint8)Play_time_num_sec_1];
+    Card_title_no[8] = Sjis_digit_tbl[(uint8)Play_time_num_sec_10];
+    Card_title_no[6] = Sjis_digit_tbl[(uint8)Play_time_num_min_1];
+    Card_title_no[5] = Sjis_digit_tbl[(uint8)Play_time_num_min_10];
+    Card_title_no[3] = Sjis_digit_tbl[(uint8)Play_time_num_hour_1];
+    Card_title_no[2] = Sjis_digit_tbl[(uint8)Play_time_num_hour_10];
 }
 
-void func_80067E18(void)
+void Sce_flag_580_init(void)
 {
-    D_800BE428 = 0x3F00;
-    D_800BE42C = 0x18;
-    D_800BE430 = 0x80;
-    D_800BE434 = 0;
+    Sce_flag_580 = 0x3F00;
+    Sce_flag_5A0 = 0x18;
+    Sce_flag_5C0 = 0x80;
+    Sce_flag_5E0 = 0;
 }
 
-void func_80067E4C(void)
+void Sce_flag_4C0_on(void)
 {
     Sce_flag_on(0x4C0);
 }
@@ -1628,25 +1631,25 @@ void Records_init(sint32 load)
     {
         for (i = 0; i < 9; i++)
         {
-            Game_work.records_84[i].id            = D_8008FF64[i];
-            MEM_WORDS(Game_work.records_84[i])[1] = MEM_WORDS(D_8008D034[i])[0];
-            MEM_WORDS(Game_work.records_84[i])[2] = MEM_WORDS(D_8008D034[i])[1];
-            Game_work.records_84[i].value_c       = 0;
+            Game_work.ranking[i].score         = Ranking_race_time_tbl[i];
+            MEM_WORDS(Game_work.ranking[i])[1] = MEM_WORDS(Ranking_race_name_tbl[i])[0];
+            MEM_WORDS(Game_work.ranking[i])[2] = MEM_WORDS(Ranking_race_name_tbl[i])[1];
+            Game_work.ranking[i].value_c       = 0;
         }
         for (i = 0; i < 3; i++)
         {
-            Game_work.records_84[i + 9].id             = D_8009813C[i];
-            Game_work.records_84[i + 12].id            = D_80098148[i];
-            MEM_WORDS(Game_work.records_84[i + 9])[1]  = MEM_WORDS(D_8008D07C[i])[0];
-            MEM_WORDS(Game_work.records_84[i + 9])[2]  = MEM_WORDS(D_8008D07C[i])[1];
-            MEM_WORDS(Game_work.records_84[i + 12])[1] = MEM_WORDS(D_8008D07C[i + 3])[0];
-            MEM_WORDS(Game_work.records_84[i + 12])[2] = MEM_WORDS(D_8008D07C[i + 3])[1];
-            Game_work.records_84[i + 9].value_c        = 0;
-            Game_work.records_84[i + 12].value_c       = 0;
+            Game_work.ranking[i + 9].score          = Ranking_shooting_score_tbl[i];
+            Game_work.ranking[i + 12].score         = Ranking_rock_time_tbl[i];
+            MEM_WORDS(Game_work.ranking[i + 9])[1]  = MEM_WORDS(Ranking_game_name_tbl[i])[0];
+            MEM_WORDS(Game_work.ranking[i + 9])[2]  = MEM_WORDS(Ranking_game_name_tbl[i])[1];
+            MEM_WORDS(Game_work.ranking[i + 12])[1] = MEM_WORDS(Ranking_game_name_tbl[i + 3])[0];
+            MEM_WORDS(Game_work.ranking[i + 12])[2] = MEM_WORDS(Ranking_game_name_tbl[i + 3])[1];
+            Game_work.ranking[i + 9].value_c        = 0;
+            Game_work.ranking[i + 12].value_c       = 0;
         }
     }
     else
     {
-        Mem_copy_blocks16(D_800B7AF0, Game_work.records_84, 15);
+        Mem_copy_blocks16(Save_ranking_tbl, Game_work.ranking, 15);
     }
 }

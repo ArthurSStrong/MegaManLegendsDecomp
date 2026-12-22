@@ -34,10 +34,10 @@ void st04_em00_01_init(ST04_ACTOR *wp)
     wp->rotation.z            = 0;
     wp->velocity.words[0]     = 0;
     wp->velocity.words[1]     = 0;
-    wp->value_6E              = 0;
-    wp->value_B0              = 0;
-    wp->value_B2              = 0;
-    wp->value_78              = 0;
+    wp->life_6E               = 0;
+    wp->life_max_B0           = 0;
+    wp->life_prev_B2          = 0;
+    wp->box_78                = 0;
     wp->data_10               = NULL;
     wp->routine_0             = 1;
     wp->routine_1             = 0;
@@ -54,7 +54,7 @@ void st04_em00_01_main(ST04_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl2.value_2        = rand();
+    wp->ctl2.random_2       = rand();
     st04_em00_01_action_tbl[wp->routine_1](wp);
     if (wp->ctl2.flags_0 & 1)
     {
@@ -109,11 +109,11 @@ void st04_em00_01_action_0(ST04_ACTOR *wp)
             }
             break;
     }
-    if (wp->value_A6 == 1)
+    if (wp->step_flag_A6 == 1)
     {
         Sound_call(0x112, 0, 0);
     }
-    if (Player_work.flags_71 < 0 && !(ctl->flags_0 & 2))
+    if (Player_work.damage_dir < 0 && !(ctl->flags_0 & 2))
     {
         ctl->flags_0 |= 2;
         MojiTaskExec2(0, 0);
@@ -198,13 +198,13 @@ void st04_em09_02_init(ST04_ACTOR *wp)
     wp->scale.words[0]   = 0x02000200;
     wp->scale.words[1]   = 0x200;
     wp->scale.v.pad      = 0x4210;
-    wp->value_78         = 0;
+    wp->box_78           = 0;
     temp_v0              = Scr_height_check(wp);
     wp->position.y       = temp_v0;
     wp->position_fixed.y = temp_v0 << 0x10;
-    wp->value_6E         = 0;
-    wp->value_B0         = 0;
-    wp->value_B2         = 0;
+    wp->life_6E          = 0;
+    wp->life_max_B0      = 0;
+    wp->life_prev_B2     = 0;
     wp->data_10          = st04_em09_02_box;
     EM_Char_Set(wp, 0, 0);
     wp->routine_1 = 0;
@@ -229,9 +229,9 @@ sint32 st04_stcom04_talk_check(ST04_ACTOR *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st04_stcom04_cam_target.x = wp->value_180.x;
-        st04_stcom04_cam_target.y = wp->value_180.y - 0x20;
-        st04_stcom04_cam_target.z = wp->value_180.z;
+        st04_stcom04_cam_target.x = wp->joint_180.x;
+        st04_stcom04_cam_target.y = wp->joint_180.y - 0x20;
+        st04_stcom04_cam_target.z = wp->joint_180.z;
         Camera_move_set_pause(&st04_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);
@@ -245,7 +245,7 @@ sint32 st04_em09_02_msg_get(void)
     sint32 script;
 
     script = 0;
-    switch (STAGE_GAME_VALUE_52)
+    switch (STAGE_GAME_SCE_NO)
     {
         case 0:
             if (!Sce_flag_test(0x20))

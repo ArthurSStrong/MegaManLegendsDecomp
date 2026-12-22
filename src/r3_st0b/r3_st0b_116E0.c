@@ -19,7 +19,7 @@ void st0b_shl10_init(ST0B_10C_E *wp)
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
     wp->color_B4 = 0x808080;
-    wp->value_78 = 0;
+    wp->box_78   = 0;
     STAGE_MATRIX_IDENTITY(wp->matrix_8C.w);
     wp->routine_0++;
     ScaleMatrix(&wp->matrix_8C.m, &st0b_shl10_scale);
@@ -86,7 +86,7 @@ void st0b_scene_boat_init(ST0B_ACTOR_B *wp, uint16 *bob)
     STAGE_FX *fx;
 
     wp->flags_0 = (uint8)wp->flags_0 | 6;
-    if (STAGE_GAME.value_50 == 0xD)
+    if (STAGE_GAME.stage_no == 0xD)
     {
         Model_work_init2(wp, 0);
     }
@@ -107,7 +107,7 @@ void st0b_scene_boat_init(ST0B_ACTOR_B *wp, uint16 *bob)
         fx->flags_0   = 1;
         fx->kind_2    = 0x15;
         fx->variant_3 = 0;
-        fx->value_C   = wp->value_1;
+        fx->value_C   = wp->work_id_1;
         fx->timer_D   = 0;
         fx->flags_6 |= 0x20;
     }
@@ -117,7 +117,7 @@ void st0b_scene_boat_init(ST0B_ACTOR_B *wp, uint16 *bob)
         fx->flags_0   = 1;
         fx->kind_2    = 0x15;
         fx->variant_3 = 1;
-        fx->value_C   = wp->value_1;
+        fx->value_C   = wp->work_id_1;
         fx->flags_6 |= 0x20;
     }
     wp->routine_0++;
@@ -148,11 +148,11 @@ void st0b_scene_boat_main(ST0B_ACTOR_C *wp, uint16 *bob)
             {
                 wp->velocity.v.x += 8;
             }
-            if ((uint32)(scene->value_10 - 0x14) < 0x64)
+            if ((uint32)(scene->frame_10 - 0x14) < 0x64)
             {
                 wp->rotation.y += 8;
             }
-            else if (scene->value_10 == 0x78)
+            else if (scene->frame_10 == 0x78)
             {
                 wp->routine_1++;
             }
@@ -224,7 +224,7 @@ void st0b_ferry_init(ST0B_FERRY *wp, ST0B_PATH_B *path)
         fx->flags_0   = 1;
         fx->kind_2    = 0x15;
         fx->variant_3 = 0;
-        fx->value_C   = wp->value_1;
+        fx->value_C   = wp->work_id_1;
         fx->timer_D   = 0;
         fx->flags_6 |= 0x20;
     }
@@ -234,7 +234,7 @@ void st0b_ferry_init(ST0B_FERRY *wp, ST0B_PATH_B *path)
         fx->flags_0   = 1;
         fx->kind_2    = 0x15;
         fx->variant_3 = 1;
-        fx->value_C   = wp->value_1;
+        fx->value_C   = wp->work_id_1;
         fx->flags_6 |= 0x20;
     }
     origin[1]     = &wp->position;
@@ -245,7 +245,7 @@ void st0b_ferry_init(ST0B_FERRY *wp, ST0B_PATH_B *path)
 }
 
 // Routine 1: moves along its steps like st0d_ferry_main; near st0b_ferry_switch_pos it switches to
-// st0b_ferry_steps, and hits on it take Game_work value_5C down (the grid is flagged at half).
+// st0b_ferry_steps, and hits on it take Game_work.ship_life down (the grid is flagged at half).
 void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
 {
     sint32 dx;
@@ -329,12 +329,12 @@ void st0b_ferry_main(ST0B_FERRY *wp, ST0B_PATH_D *path)
     if (damage != 0 && STAGE_GAME.value_174 == 0)
     {
         Swing_Camera2(0x1E, 0x400, 0x2800, &wp->position);
-        STAGE_GAME.value_5C -= damage;
-        if (STAGE_GAME.value_5C < 0)
+        STAGE_GAME.ship_life -= damage;
+        if (STAGE_GAME.ship_life < 0)
         {
-            STAGE_GAME.value_5C = 0;
+            STAGE_GAME.ship_life = 0;
         }
-        if ((sint16)STAGE_GAME.value_5E / 2 >= STAGE_GAME.value_5C)
+        if ((sint16)STAGE_GAME.ship_life_max / 2 >= STAGE_GAME.ship_life)
         {
             path->grid_28->u_C.flags |= 1;
         }
@@ -375,8 +375,8 @@ void st0b_ferry_atari_set(ST0B_FERRY *wp, ST0B_PATH_C *path)
         path->box_38 = wp->position;
         path->box_30 = path->box_38;
         path->box_38.y -= 0x280;
-        Set_Atari(&path->box_30, 0x100, 0, 0, wp->value_1, &wp->hit_BC, 0x2000000, 0, 0);
-        Set_Atari(&path->box_38, 0x60, 0, 0, wp->value_1, &wp->hit_C4, 0x2000000, 0, 0);
+        Set_Atari(&path->box_30, 0x100, 0, 0, wp->work_id_1, &wp->hit_BC, 0x2000000, 0, 0);
+        Set_Atari(&path->box_38, 0x60, 0, 0, wp->work_id_1, &wp->hit_C4, 0x2000000, 0, 0);
     }
 }
 
@@ -406,7 +406,7 @@ void st0b_sign_move(STAGE_PROP *wp, uint16 *bob)
 void st0b_sign_init(ST0B_ACTOR *wp, uint16 *bob)
 {
     wp->flags_0 = (uint8)wp->flags_0 | 6;
-    if (STAGE_GAME.value_50 == 0xD)
+    if (STAGE_GAME.stage_no == 0xD)
     {
         Model_work_init2(wp, 0);
     }
@@ -601,14 +601,14 @@ void st0b_torpedo_init(ST0B_TRAIL5 *wp)
 {
     STCOM_FIXED_VECTOR unused;
 
-    wp->data_78             = st0b_torpedo_box;
+    wp->box_78              = st0b_torpedo_box;
     wp->sprite.mode_0       = 0x3DC8002A;
     wp->sprite.color_4.word = 0x2E808080;
     wp->flags_0 |= 2;
     wp->position_fixed.v.x  = wp->position.x << 16;
     wp->position_fixed.v.y  = wp->position.y << 16;
     wp->position_fixed.v.z  = wp->position.z << 16;
-    wp->value_C4            = 0;
+    wp->hit_C4              = 0;
     wp->value_C8            = 0;
     wp->sprite.pos_8[0]     = wp->position.x;
     wp->sprite.pos_8[1]     = wp->position.y;
@@ -620,9 +620,9 @@ void st0b_torpedo_init(ST0B_TRAIL5 *wp)
     wp->trail_CC[2].v       = wp->trail_CC[1].v;
     wp->trail_CC[3].v       = wp->trail_CC[2].v;
     wp->trail_CC[4].v       = wp->trail_CC[3].v;
-    wp->sprite.value_E      = st0b_torpedo_trail_uv_tbl[0].u;
-    wp->sprite.value_F      = st0b_torpedo_trail_uv_tbl[0].v;
-    wp->sprite.value_10     = 100;
+    wp->sprite.u_E          = st0b_torpedo_trail_uv_tbl[0].u;
+    wp->sprite.v_F          = st0b_torpedo_trail_uv_tbl[0].v;
+    wp->sprite.size_10      = 100;
     wp->speed_44[0]         = (uint32)(-rsin(wp->rotation.y) * 5) >> 1;
     wp->speed_44[1]         = 0;
     wp->speed_44[2]         = (uint32)(-rcos(wp->rotation.y) * 5) >> 1;
@@ -677,8 +677,8 @@ void st0b_torpedo_hit_check(ST0B_10C *wp)
 {
     STCOM_FIXED_VECTOR unused;
 
-    if ((wp->value_C4 & 0x1A000000) || Scr_height_calc(&wp->position, NULL, 0, 0xFFFF) < -0x10 ||
-        wp->value_7C != 0 || (uint32)wp->value_80 <= 0xFFFF)
+    if ((wp->hit_C4 & 0x1A000000) || Scr_height_calc(&wp->position, NULL, 0, 0xFFFF) < -0x10 ||
+        wp->value_7C != 0 || (uint32)wp->dist_80 <= 0xFFFF)
     {
         st0b_torpedo_explode((STAGE_OBJ *)wp);
         Close_SHL_WORK(wp);
@@ -694,8 +694,8 @@ void st0b_torpedo_hit_check(ST0B_10C *wp)
 // Registers its hit box.
 void st0b_torpedo_atari_set(ST0B_10C *wp)
 {
-    Set_Atari(&wp->position, 0x64, 0, 0x8000, wp->value_1, &wp->value_C4,
-              Shl_param_tbl[wp->kind_2]->value_9 | 0x4000000, 0, 0);
+    Set_Atari(&wp->position, 0x64, 0, 0x8000, wp->work_id_1, &wp->hit_C4,
+              Shl_param_tbl[wp->kind_2]->power_9 | 0x4000000, 0, 0);
 }
 
 // Blows up in a splash with drops.

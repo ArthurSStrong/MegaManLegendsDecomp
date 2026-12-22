@@ -51,23 +51,23 @@ void stcom05_walker_init(STCOM05_WORK *wp)
     wp->accel_4C          = 2;
     Model_work_init(wp, NULL);
     wp->ctl.index_20 = 1;
-    wp->ctl.value_1E = 0x140;
+    wp->ctl.speed_1E = 0x140;
     RotMatrixYXZ(&wp->rotation, &wp->matrix);
     scale.x = 0x200;
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(&wp->matrix, &scale);
-    wp->value_6E     = 0x400;
-    wp->data_78      = stcom05_box2;
-    wp->data_10      = stcom05_box;
-    wp->routine_0    = 1;
-    wp->routine_1    = 0;
-    wp->color_B4     = 0x808080;
-    wp->ctl.flags_22 = 0xF;
-    wp->ctl.value_23 = 0;
-    wp->ctl.value_24 = 0;
-    wp->ctl.value_25 = 0;
-    wp->ctl.value_26 = 0;
+    wp->value_6E          = 0x400;
+    wp->box_78            = stcom05_box2;
+    wp->data_10           = stcom05_box;
+    wp->routine_0         = 1;
+    wp->routine_1         = 0;
+    wp->color_B4          = 0x808080;
+    wp->ctl.flags_22      = 0xF;
+    wp->ctl.stop_sound_23 = 0;
+    wp->ctl.warned_24     = 0;
+    wp->ctl.hint_shown_25 = 0;
+    wp->ctl.hint_no_26    = 0;
     stcom05_walker_main(wp);
 }
 
@@ -84,23 +84,23 @@ void stcom05_walker_main(STCOM05_WORK *wp)
     }
     stcom05_guard_check(wp);
     stcom05_route_tbl[wp->routine_1](wp);
-    if (ctl->value_24 == 0 && Player_work.value_6E < Player_work.value_B0 / 2 &&
+    if (ctl->warned_24 == 0 && Player_work.life < Player_work.life_max / 2 &&
         !(Moji_flag & 0x8000000))
     {
         MojiTaskExec2(0, 0x15);
-        ctl->value_24 = 1;
+        ctl->warned_24 = 1;
     }
-    if (ctl->value_25 != 0 && pl->flags_71 >= 0)
+    if (ctl->hint_shown_25 != 0 && pl->damage_dir >= 0)
     {
-        ctl->value_25 = 0;
+        ctl->hint_shown_25 = 0;
     }
-    if (pl->flags_71 < 0 && ctl->value_25 == 0 && !(Moji_flag & 0x8000000))
+    if (pl->damage_dir < 0 && ctl->hint_shown_25 == 0 && !(Moji_flag & 0x8000000))
     {
-        MojiTaskExec2(0, stcom05_hint_tbl[ctl->value_26]);
-        ctl->value_25 = 1;
-        if (ctl->value_26 != 2)
+        MojiTaskExec2(0, stcom05_hint_tbl[ctl->hint_no_26]);
+        ctl->hint_shown_25 = 1;
+        if (ctl->hint_no_26 != 2)
         {
-            ctl->value_26++;
+            ctl->hint_no_26++;
         }
     }
     if (pl->target_184 == wp)
@@ -135,18 +135,18 @@ void stcom05_walker_warp(STCOM05_WORK *wp)
     }
     else if (wp->routine_1 == 1)
     {
-        Room_entry_mode     = 1;
-        Room_entry_stage    = 3;
-        Room_entry_dest_x   = -0xCA0;
-        Room_entry_dest_y   = -1;
-        Room_entry_dest_z   = 0x600;
-        Room_entry_rot      = 0xC00;
-        Room_entry_fade_out = 0xFF;
-        Room_entry_room     = 1;
-        Room_entry_flags    = 0;
-        Room_entry_fade_in  = 2;
-        Game_work.value_79  = 3;
-        Game_work.value_7A  = 1;
+        Room_entry_mode         = 1;
+        Room_entry_stage        = 3;
+        Room_entry_dest_x       = -0xCA0;
+        Room_entry_dest_y       = -1;
+        Room_entry_dest_z       = 0x600;
+        Room_entry_rot          = 0xC00;
+        Room_entry_fade_out     = 0xFF;
+        Room_entry_room         = 1;
+        Room_entry_flags        = 0;
+        Room_entry_fade_in      = 2;
+        Game_work.warp_stage_no = 3;
+        Game_work.warp_area_no  = 1;
         wp->routine_1++;
     }
     else if (Room_entry_mode == 2 && Fade_busy == 0)
@@ -168,7 +168,7 @@ void stcom05_route_walk(STCOM05_WORK *wp)
 {
     sint32 diff;
 
-    if (wp->velocity.v.x != wp->ctl.value_1E)
+    if (wp->velocity.v.x != wp->ctl.speed_1E)
     {
         wp->velocity.v.x += wp->accel_4C;
     }
@@ -322,10 +322,10 @@ void stcom05_route_stop(STCOM05_WORK *wp)
             }
             else
             {
-                if (ctl->value_23 == 0)
+                if (ctl->stop_sound_23 == 0)
                 {
                     Sound_call2(0x17D, &wp->position);
-                    ctl->value_23 = 1;
+                    ctl->stop_sound_23 = 1;
                 }
                 wp->velocity.v.x = 0;
             }
@@ -336,7 +336,7 @@ void stcom05_route_stop(STCOM05_WORK *wp)
                 {
                     Sound_call2(0x17C, &wp->position);
                 }
-                ctl->value_23 = 0;
+                ctl->stop_sound_23 = 0;
                 stcom05_route_start(wp);
                 wp->routine_2 = 0;
             }
@@ -348,10 +348,10 @@ void stcom05_route_stop(STCOM05_WORK *wp)
             }
             else
             {
-                if (ctl->value_23 == 0)
+                if (ctl->stop_sound_23 == 0)
                 {
                     Sound_call2(0x17D, &wp->position);
-                    ctl->value_23 = 1;
+                    ctl->stop_sound_23 = 1;
                 }
                 wp->velocity.v.x = 0;
             }
@@ -362,7 +362,7 @@ void stcom05_route_stop(STCOM05_WORK *wp)
                 {
                     Sound_call2(0x17C, &wp->position);
                 }
-                ctl->value_23 = 0;
+                ctl->stop_sound_23 = 0;
                 stcom05_route_start(wp);
                 wp->routine_2 = 0;
             }
@@ -374,10 +374,10 @@ void stcom05_route_stop(STCOM05_WORK *wp)
             }
             else
             {
-                if (ctl->value_23 == 0)
+                if (ctl->stop_sound_23 == 0)
                 {
                     Sound_call2(0x17D, &wp->position);
-                    ctl->value_23 = 1;
+                    ctl->stop_sound_23 = 1;
                 }
                 wp->velocity.v.x = 0;
             }
@@ -388,7 +388,7 @@ void stcom05_route_stop(STCOM05_WORK *wp)
                 {
                     Sound_call2(0x17C, &wp->position);
                 }
-                ctl->value_23 = 0;
+                ctl->stop_sound_23 = 0;
                 stcom05_route_start(wp);
                 wp->routine_2 = 0;
                 Cd_xa_seek_id(0x140009);
@@ -397,10 +397,10 @@ void stcom05_route_stop(STCOM05_WORK *wp)
         case 12:
             if (wp->routine_2 == 0)
             {
-                if (ctl->value_23 == 0)
+                if (ctl->stop_sound_23 == 0)
                 {
                     Sound_call2(0x17D, &wp->position);
-                    ctl->value_23 = 1;
+                    ctl->stop_sound_23 = 1;
                 }
                 if (Moji_flag & 0x8000000)
                 {
@@ -443,13 +443,13 @@ void stcom05_route_stop(STCOM05_WORK *wp)
             }
             else
             {
-                wp->index_3        = 1;
-                wp->velocity.v.x   = 0;
-                wp->routine_0      = 0;
-                wp->routine_1      = 0;
-                wp->routine_2      = 0;
-                Game_work.value_79 = 12;
-                Game_work.value_7A = 0;
+                wp->index_3             = 1;
+                wp->velocity.v.x        = 0;
+                wp->routine_0           = 0;
+                wp->routine_1           = 0;
+                wp->routine_2           = 0;
+                Game_work.warp_stage_no = 12;
+                Game_work.warp_area_no  = 0;
             }
             break;
         default:
@@ -486,7 +486,7 @@ void stcom05_route_reverse(STCOM05_WORK *wp)
             Calc_distance(&wp->position, &stcom05_D_0044[ctl->index_20 - 1]);
         wp->routine_1    = 3;
         ctl->timer_21    = 0x3C;
-        ctl->value_1E    = 0x400;
+        ctl->speed_1E    = 0x400;
         wp->velocity.v.x = 0;
     }
 }
@@ -565,7 +565,7 @@ void stcom05_talker_init(STCOM05_WORK *wp)
     wp->value_74          = 0;
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
-    wp->data_78 = stcom05_box2;
+    wp->box_78  = stcom05_box2;
     wp->data_10 = stcom05_box;
     if (wp->param_D != 0)
     {
@@ -581,7 +581,7 @@ void stcom05_talker_init(STCOM05_WORK *wp)
 
 void stcom05_talker_check(STCOM05_WORK *wp)
 {
-    if (Game_work.value_50 == 0x1B)
+    if (Game_work.stage_no == 0x1B)
     {
         if (wp->routine_2 == 0)
         {
@@ -602,8 +602,8 @@ void stcom05_talker_check(STCOM05_WORK *wp)
         {
             if ((Moji_flag & 0xFF) == 0)
             {
-                Game_work.value_81 = 1;
-                wp->routine_2      = 0;
+                Game_work.mode_request = 1;
+                wp->routine_2          = 0;
             }
             else if ((Moji_flag & 0xFF) == 1)
             {
@@ -617,7 +617,7 @@ void stcom05_talker_check(STCOM05_WORK *wp)
         if ((((STCOM_PLAYER_WORK_PTR->rotation.y & 0xFFF) - (wp->rotation.y & 0xFFF) + 0x180) &
              0xFFF) < 0x300)
         {
-            Game_work.value_81 = 1;
+            Game_work.mode_request = 1;
         }
     }
 }

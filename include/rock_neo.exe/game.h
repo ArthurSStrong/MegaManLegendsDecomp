@@ -59,28 +59,28 @@ typedef struct
     uint8 area_no;
     uint8 sce_no; // scenario number (Capcom: sce_no)
     uint8 flags_53;
-    uint8 flags_54;
+    uint8 key_type; // the control layout (Pl_key_type_set)
     uint8 flags_55;
     uint8 reserved56[2];
     uint8 flags_58;
     uint8 flags_59;
     uint8 reserved5a;
-    sint8 option_5b;
+    sint8 difficulty; // 0 easy, 1 normal, 2 hard (Param_tbl_select)
     uint8 reserved5c[4];
-    sint16 timer60;
+    sint16 light; // Rock's shade, 0-0xFF, darkened by bad deeds (Clut_light_apply)
     uint8 reserved62[6];
-    sint16 value68;
-    sint16 value6a;
+    sint16 stage_file; // CD files already loaded, -1 none
+    sint16 room_file;
     sint16 value6c;
     uint8 reserved6e[2];
-    sint16 value70[4];
+    sint16 parts_file[4]; // helmet, feet, weapon (Sce_pl_parts_load)
     uint8 reserved78;
-    uint8 flags_79;
-    uint8 flags_7a;
+    uint8 warp_stage_no;
+    uint8 warp_area_no;
     uint8 reserved7b[6];
-    sint8 flags_81;
+    sint8 mode_request;
     sint8 flags_82;
-    uint8 flags_83;
+    uint8 aim_lock;
     uint8 reserved84[0xF0];
     uint32 slots[16];
     uint8 reserved1b4[4];
@@ -93,7 +93,7 @@ typedef struct
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 id2; // Capcom: id2, the second index into Enemy_move_ptr
@@ -106,7 +106,7 @@ typedef void (*GAME_FUNC_3C0)(GAME_WORK_3C0 *wp);
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 id2;
@@ -119,7 +119,7 @@ typedef void (*GAME_FUNC_5A4)(GAME_WORK_5A4 *wp);
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 routine;
@@ -135,7 +135,7 @@ typedef sint32 (*GAME_FUNC_10C_RET)(GAME_WORK_10C *wp);
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 routine;
@@ -148,7 +148,7 @@ typedef void (*GAME_FUNC_48)(GAME_WORK_48 *wp);
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 routine;
@@ -161,7 +161,7 @@ typedef void (*GAME_FUNC_24)(GAME_WORK_24 *wp);
 typedef struct
 {
     sint8 flags;
-    uint8 reserved01;
+    uint8 work_id_1;
     uint8 kind;
     uint8 reserved03;
     uint8 routine;
@@ -188,7 +188,7 @@ typedef struct
     sint16 x, y, z;
 } GAME_DELTA;
 
-extern sint32 D_80098004;
+extern sint32 Automap_flag; // bit 0: mark visited cells, bit 1: draw the map
 extern uint8 Scene_work;
 extern GAME_WORK_3C0 Em_work_tbl[16];
 extern GAME_WORK_3C0 *Em_work_cur;
@@ -210,7 +210,7 @@ extern GAME_FUNC Game_main_tbl[];
 extern GAME_WORK Game_work;
 extern sint16 Fade_busy;
 extern uint8 Sound_fade_flags;
-extern uint16 D_80098910;
+extern uint16 Card_work;
 extern sint16 Room_entry_dest_x;
 extern sint16 Room_entry_dest_y;
 extern sint16 Room_entry_dest_z;

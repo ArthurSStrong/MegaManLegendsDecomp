@@ -32,7 +32,7 @@ void st08_shl2f_init(ST08_10C *wp)
     wp->velocity.words[1] = 0;
     wp->turn_64           = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->rotation.v.x      = 0;
     wp->rotation.v.z      = 0;
     wp->flags_0 |= 6;
@@ -46,7 +46,7 @@ void st08_shl2f_init(ST08_10C *wp)
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
     wp->value_6E = 0x400;
-    wp->data_78  = st08_shl2f_box;
+    wp->box_78   = st08_shl2f_box;
     wp->data_10  = NULL;
     wp->color_B4 = 0x808080;
     wp->routine_0++;

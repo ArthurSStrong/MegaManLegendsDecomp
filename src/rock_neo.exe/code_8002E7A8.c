@@ -7,30 +7,30 @@ void Sound_call(sint16 id, uint32 arg1, uint32 arg2);
 #endif
 
 // Small data reached through $gp
-sint32 D_80097CFC;
-uint8 D_80097D02;
-uint8 D_80097D03;
+sint32 pl_joint_scale;
+uint8 atari_pair_2;
+uint8 atari_pair_3;
 sint32 Lockon_target;
 uint32 Lockon_probe_count, Lockon_id, Lockon_timer;
 MATRIX *Matrix_stack_ptr;
 // Small data only addressed here, never loaded: owning them makes GCC rebuild each address per use
-PL_HEIGHT_INFO D_80097D0C;
-PL_HEIGHT_INFO D_80097D18;
+PL_HEIGHT_INFO track_hit_box;
+PL_HEIGHT_INFO lockon_hit_box;
 
 // Work area of the turn-toward helper (Vec_turn_toward), reached through $gp. Only
-// D_8009857C, D_800985FC..D_80098604 and D_8009860C..D_8009864C (except D_8009862C) are
+// turn_mtx, turn_vec_pos..turn_vec_neg and turn_dir..turn_side (except D_8009862C) are
 // referenced in retail; the others fill the layout between them.
-static MATRIX D_8009857C;
+static MATRIX turn_mtx;
 static MATRIX D_8009859C;
 static MATRIX D_800985BC;
 static MATRIX D_800985DC;
-static SVECTOR D_800985FC;
-static SVECTOR D_80098604;
-static VEC32_PAD_WORK D_8009860C;
-static VEC32_PAD_WORK D_8009861C;
+static SVECTOR turn_vec_pos;
+static SVECTOR turn_vec_neg;
+static VEC32_PAD_WORK turn_dir;
+static VEC32_PAD_WORK turn_target;
 static VEC32_PAD_WORK D_8009862C;
-static VEC32_PAD_WORK D_8009863C;
-static VEC32_PAD_WORK D_8009864C;
+static VEC32_PAD_WORK turn_axis;
+static VEC32_PAD_WORK turn_side;
 
 void Work_init_all(sint32 mode)
 {
@@ -52,7 +52,7 @@ void Work_init_all(sint32 mode)
     Pl_shl_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
-        Pl_shl_work_tbl[i].reserved01 = id | i;
+        Pl_shl_work_tbl[i].work_id_1 = id | i;
     }
     id = 0x20;
     Mem_clear(Em_work_tbl, (uint8 *)Em_work_tbl + 0x3BFC);
@@ -60,7 +60,7 @@ void Work_init_all(sint32 mode)
     Em_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
-        Em_work_tbl[i].reserved01 = id | i;
+        Em_work_tbl[i].work_id_1 = id | i;
     }
     id = 0x40;
     Mem_clear(Work_5A4_tbl, (uint8 *)Work_5A4_tbl + 0x168C);
@@ -68,7 +68,7 @@ void Work_init_all(sint32 mode)
     Work_5A4_closing = 0;
     for (i = 0; i < 4; i++)
     {
-        Work_5A4_tbl[i].reserved01 = id | i;
+        Work_5A4_tbl[i].work_id_1 = id | i;
     }
     id = 0x60;
     Mem_clear(Shl_work_tbl, (uint8 *)Shl_work_tbl + 0x217C);
@@ -76,17 +76,17 @@ void Work_init_all(sint32 mode)
     Shl_work_closing = 0;
     for (i = 0; i < 32; i++)
     {
-        Shl_work_tbl[i].reserved01 = id | i;
+        Shl_work_tbl[i].work_id_1 = id | i;
     }
     id = 0x80;
     Mem_clear(Effect_work_tbl, (uint8 *)Effect_work_tbl + 0x11FC);
     Effect_work_used = 0;
-    D_8009883C = 0;
+    Effect_work_used_2 = 0;
     Effect_work_closing = 0;
-    D_800988CC = 0;
+    Effect_work_closing_2 = 0;
     for (i = 0; i < 64; i++)
     {
-        Effect_work_tbl[i].reserved01 = id | i;
+        Effect_work_tbl[i].work_id_1 = id | i;
     }
     id = 0xC0;
     Mem_clear(Eve_work_tbl, (uint8 *)Eve_work_tbl + 0x23C);
@@ -94,7 +94,7 @@ void Work_init_all(sint32 mode)
     Eve_work_closing = 0;
     for (i = 0; i < 16; i++)
     {
-        Eve_work_tbl[i].reserved01 = id | i;
+        Eve_work_tbl[i].work_id_1 = id | i;
     }
     id = 0xE0;
     Mem_clear(Work_50_tbl, (uint8 *)Work_50_tbl + 0x9FC);
@@ -102,7 +102,7 @@ void Work_init_all(sint32 mode)
     Work_50_closing = 0;
     for (i = 0; i < 32; i++)
     {
-        Work_50_tbl[i].reserved01 = id | i;
+        Work_50_tbl[i].work_id_1 = id | i;
     }
     Mem_clear(Map_layer_tbl, Map_layer_tbl + 0x264);
     Mem_clear((void *)0x8015BC00, (void *)0x8015BFFC);
@@ -139,7 +139,7 @@ void Obj_spawn_list(SPAWN_ENTRY *e, sint32 spawn_player)
                     pl->pos_2c                  = *(SVECTOR *)&e->x_c;
                     pl->pos_14                  = pl->pos_2c;
                     pl->rot_54.vx = pl->rot_5c.vx = 0;
-                    pl->rot_54.vy = pl->rot_5c.vy = e->byte_7 << 4;
+                    pl->rot_54.vy = pl->rot_5c.vy = e->rot_7 << 4;
                     pl->rot_54.vz = pl->rot_5c.vz = 0;
                 }
                 break;
@@ -171,7 +171,7 @@ void Obj_spawn_list(SPAWN_ENTRY *e, sint32 spawn_player)
                         o->pos_2c                 = *(SVECTOR *)&e->x_c;
                         o->pos_14                 = o->pos_2c;
                         o->rot_54.vx = o->rot_5c.vx = 0;
-                        o->rot_54.vy = o->rot_5c.vy = e->byte_7 << 4;
+                        o->rot_54.vy = o->rot_5c.vy = e->rot_7 << 4;
                         o->rot_54.vz = o->rot_5c.vz = 0;
                     }
                 }
@@ -448,19 +448,19 @@ void obj_work_mask_set(BYTE_WORK *wp, uint32 flags)
 {
     if (flags & 1)
     {
-        wp->byte_6 ^= 1;
+        wp->flags_6 ^= 1;
     }
     if (flags & 4)
     {
-        wp->byte_6 ^= 2;
+        wp->flags_6 ^= 2;
     }
     if (flags & 2)
     {
-        wp->byte_6 |= 1;
+        wp->flags_6 |= 1;
     }
     if (flags & 8)
     {
-        wp->byte_6 |= 2;
+        wp->flags_6 |= 2;
     }
 }
 
@@ -1373,7 +1373,7 @@ sint32 Calc_elevation(SVECTOR *a, SVECTOR *b)
     return (0x1000 - ratan2(SquareRoot0(dx * dx + dz * dz), b->vy - a->vy)) & 0xFFF;
 }
 
-void func_80031324(SPAWN_OWNER *owner, SPAWN_CHILD *child, sint16 index)
+void obj_part_split(SPAWN_OWNER *owner, SPAWN_CHILD *child, sint16 index)
 {
     sint32 next;
 
@@ -1687,20 +1687,20 @@ void Work_close_apply(void)
     uint32 g;
     uint32 h;
 
-    a          = Pl_shl_work_closing;
-    b          = Em_work_closing;
-    c          = Work_5A4_closing;
-    d          = Shl_work_closing;
-    e          = Effect_work_closing;
-    f          = D_800988CC;
-    g          = Eve_work_closing;
-    h          = Work_50_closing;
+    a = Pl_shl_work_closing;
+    b = Em_work_closing;
+    c = Work_5A4_closing;
+    d = Shl_work_closing;
+    e = Effect_work_closing;
+    f = Effect_work_closing_2;
+    g = Eve_work_closing;
+    h = Work_50_closing;
     Pl_shl_work_closing = 0;
     Em_work_closing = 0;
     Work_5A4_closing = 0;
     Shl_work_closing = 0;
     Effect_work_closing = 0;
-    D_800988CC = 0;
+    Effect_work_closing_2 = 0;
     Eve_work_closing = 0;
     Work_50_closing = 0;
     Pl_shl_work_used &= ~a;
@@ -1708,7 +1708,7 @@ void Work_close_apply(void)
     Work_5A4_used &= ~c;
     Shl_work_used &= ~d;
     Effect_work_used &= ~e;
-    D_8009883C &= ~f;
+    Effect_work_used_2 &= ~f;
     Eve_work_used &= ~g;
     Work_50_used &= ~h;
 }
@@ -1860,7 +1860,7 @@ sint32 Calc_hit_side(SHORT3_WORK *a, SHORT3_WORK *b, sint16 angle, uint16 mode)
     result = 0;
     if (!(((uint16 *)b)[3] & 1))
     {
-        t = Calc_degree2(b, &D_80097CF4);
+        t = Calc_degree2(b, &Vec_zero);
     }
     else
     {
@@ -2178,7 +2178,7 @@ void Pl_World_Pos_Calc(void *arg)
     RotMatrix(&vec, (MATRIX *)0x1F8000C0);
     first       = JOINT_SRC_A;
     wp->mtx_1a8 = *(MATRIX *)0x1F8000C0;
-    dst         = D_800DD600;
+    dst         = Pl_model_joint_ptr;
     matrix_push((MATRIX *)0x1F8000C0);
     pl_joint_calc(wp, 0, JOINT_SRC_A + 1, JOINT_SRC_A);
     pl_joint_calc(wp, 8, JOINT_SRC_A + 9, dst + 8);
@@ -2464,7 +2464,7 @@ void pl_joint_calc(JOINT_WORK *wp, sint32 index, void *src, SVECTOR *dst)
     wp->pos_3a8[index].vy = (JOINT_SCR_MTX->t[1] + v.vy * 7 + 4) >> 3;
     wp->pos_3a8[index].vz = (JOINT_SCR_MTX->t[2] + v.vz * 7 + 4) >> 3;
     wp->mats_1c8[index]   = *JOINT_SCR_MTX;
-    s                     = D_80097CFC << FOG_MODE;
+    s                     = pl_joint_scale << FOG_MODE;
     scale.x               = s;
     scale.y               = s;
     scale.z               = s;
@@ -2507,7 +2507,7 @@ void EM_World_Pos_Calc_YXZ(void *wp)
     EM_World_Pos_Calc_Mtx(wp, &m);
 }
 
-void func_80033500(uint8 *wp)
+void Work_5A4_color_dim(uint8 *wp)
 {
     sint32 i;
 
@@ -2523,7 +2523,7 @@ void func_80033500(uint8 *wp)
     wp[6] |= 0x40;
 }
 
-void func_8003354C(uint8 *wp)
+void Em_work_color_dim(uint8 *wp)
 {
     sint32 i;
 
@@ -2719,7 +2719,7 @@ void Model_key_unpack(void *arg)
     ((USVECTOR *)0x1F800120)->vz = (sint32)(((USVECTOR *)0x1F800120)->vz << 20) >> 20;
 }
 
-void func_80033D80(MATRIX *src, MATRIX *dst, SVECTOR *rot, SVECTOR *vec)
+void joint_mtx_calc(MATRIX *src, MATRIX *dst, SVECTOR *rot, SVECTOR *vec)
 {
     MATRIX *tmp = (MATRIX *)0x1F8000C0;
     sint32 v[4];
@@ -2759,40 +2759,40 @@ SVECTOR *Vec_turn_toward(SVECTOR *out, SVECTOR *a, SVECTOR *b, sint32 len, uint3
     }
     else
     {
-        D_8009857C.m[0][2] = b->vx;
-        D_8009857C.m[1][2] = b->vy;
-        D_8009857C.m[2][2] = b->vz;
-        D_8009860C.x       = a->vx;
-        D_8009860C.y       = a->vy;
-        D_8009860C.z       = a->vz;
-        D_8009861C.x       = b->vx;
-        D_8009861C.y       = b->vy;
-        D_8009861C.z       = b->vz;
-        OuterProduct12(&D_8009860C, &D_8009861C, &D_8009863C);
-        OuterProduct12(&D_8009861C, &D_8009863C, &D_8009864C);
-        D_800985FC.vx = len;
-        D_80098604.vx = -len;
-        D_800985FC.vy = D_80098604.vy = 0;
-        D_800985FC.vz = D_80098604.vz = limit >> 16;
-        D_8009857C.m[0][1]            = D_8009863C.x;
-        D_8009857C.m[1][1]            = D_8009863C.y;
-        D_8009857C.m[2][1]            = D_8009863C.z;
-        D_8009857C.m[0][0]            = D_8009864C.x;
-        D_8009857C.m[1][0]            = D_8009864C.y;
-        D_8009857C.m[2][0]            = D_8009864C.z;
-        ApplyMatrix(&D_8009857C, &D_800985FC, &D_8009860C.x);
-        d0 = a->vx * D_8009860C.x + a->vy * D_8009860C.y + a->vz * D_8009860C.z;
-        ApplyMatrix(&D_8009857C, &D_80098604, &D_8009861C.x);
-        d1 = a->vx * D_8009861C.x + a->vy * D_8009861C.y + a->vz * D_8009861C.z;
+        turn_mtx.m[0][2] = b->vx;
+        turn_mtx.m[1][2] = b->vy;
+        turn_mtx.m[2][2] = b->vz;
+        turn_dir.x       = a->vx;
+        turn_dir.y       = a->vy;
+        turn_dir.z       = a->vz;
+        turn_target.x    = b->vx;
+        turn_target.y    = b->vy;
+        turn_target.z    = b->vz;
+        OuterProduct12(&turn_dir, &turn_target, &turn_axis);
+        OuterProduct12(&turn_target, &turn_axis, &turn_side);
+        turn_vec_pos.vx = len;
+        turn_vec_neg.vx = -len;
+        turn_vec_pos.vy = turn_vec_neg.vy = 0;
+        turn_vec_pos.vz = turn_vec_neg.vz = limit >> 16;
+        turn_mtx.m[0][1] = turn_axis.x;
+        turn_mtx.m[1][1] = turn_axis.y;
+        turn_mtx.m[2][1] = turn_axis.z;
+        turn_mtx.m[0][0] = turn_side.x;
+        turn_mtx.m[1][0] = turn_side.y;
+        turn_mtx.m[2][0] = turn_side.z;
+        ApplyMatrix(&turn_mtx, &turn_vec_pos, &turn_dir.x);
+        d0 = a->vx * turn_dir.x + a->vy * turn_dir.y + a->vz * turn_dir.z;
+        ApplyMatrix(&turn_mtx, &turn_vec_neg, &turn_target.x);
+        d1 = a->vx * turn_target.x + a->vy * turn_target.y + a->vz * turn_target.z;
         if (d1 < d0)
         {
-            VectorNormalS((VEC32_WORK *)&D_8009860C, &D_800985FC);
+            VectorNormalS((VEC32_WORK *)&turn_dir, &turn_vec_pos);
         }
         else
         {
-            VectorNormalS((VEC32_WORK *)&D_8009861C, &D_800985FC);
+            VectorNormalS((VEC32_WORK *)&turn_target, &turn_vec_pos);
         }
-        *out = D_800985FC;
+        *out = turn_vec_pos;
     }
     return out;
 }
@@ -2815,7 +2815,7 @@ sint32 Set_Atari(void *pos, sint32 half, sint32 arg2, sint32 arg3, sint32 id, vo
     entry            = &Atari_queue[n];
     entry->pos.u     = *(POS4_WORK *)pos;
     entry->pos.u.pad = ((uint32)half >> 2) | arg2 | arg3;
-    entry->word_8    = (id << 24) | ((sint32)tbl & 0x7FFFFF) | arg7;
+    entry->id_tbl_8  = (id << 24) | ((sint32)tbl & 0x7FFFFF) | arg7;
     Atari_flags[n]   = flags;
     i                = ((MASK_WORK *)tbl)->mask_4;
     bits             = i & Homing_target_used;
@@ -2860,13 +2860,13 @@ sint32 Set_Atari2(POS4_WORK *a, uint32 size_a, POS4_WORK *b, uint32 size_b, sint
     entry->pos.u     = *a;
     word             = (id << 24) | ((sint32)tbl & 0x7FFFFF) | arg9;
     entry->pos.u.pad = (size_a >> 2) | arg5 | arg6;
-    entry->word_8    = word;
+    entry->id_tbl_8  = word;
     Atari_flags[n]   = flags;
     n++;
     entry            = &Atari_queue[n];
     entry->pos.u     = *b;
     entry->pos.u.pad = (size_b >> 2) | arg5 | arg6;
-    entry->word_8    = word;
+    entry->id_tbl_8  = word;
     Atari_flags[n]   = flags;
     i                = tbl->mask_4; // the counter variable briefly holds the old mask
     bits             = i & Homing_target_used;
@@ -2911,8 +2911,8 @@ void Atari_check(void)
     {
         for (j = i + 1; j < n; j++)
         {
-            if (((D_80097D00[QUEUE_PAD(i) >> 13] << (QUEUE_PAD(j) >> 13)) & 0x80) &&
-                ((Atari_queue[i].word_8 ^ Atari_queue[j].word_8) & mask))
+            if (((Atari_pair_tbl[QUEUE_PAD(i) >> 13] << (QUEUE_PAD(j) >> 13)) & 0x80) &&
+                ((Atari_queue[i].id_tbl_8 ^ Atari_queue[j].id_tbl_8) & mask))
             {
                 atari_pair_check(&i, &j);
             }
@@ -3007,7 +3007,7 @@ void atari_pair_check(uint32 *pi, uint32 *pj)
             {
                 continue;
             }
-            word  = Atari_queue[*pi].word_8;
+            word  = Atari_queue[*pi].id_tbl_8;
             other = Atari_flags[*pj];
             m     = (HIT_OWNER *)(word & 0x7FFFFF);
             flags = m->flags_0;
@@ -3040,7 +3040,7 @@ void atari_pair_check(uint32 *pi, uint32 *pj)
                     }
                 }
             } while (0);
-            word  = Atari_queue[*pj].word_8;
+            word  = Atari_queue[*pj].id_tbl_8;
             other = Atari_flags[*pi];
             m     = (HIT_OWNER *)(word & 0x7FFFFF);
             flags = m->flags_0;
@@ -3097,7 +3097,7 @@ void pl_shot_aim(void)
     sint32 best_xb;
     uint8 mask;
 
-    func_80035508();
+    homing_target_project();
     n = Atari_count;
     if (Player_work.weapon_right_no == 8)
     {
@@ -3120,11 +3120,11 @@ void pl_shot_aim(void)
         GTE_SET_MATRIX(0x1F800008);
         if (i != 0)
         {
-            mask = D_80097D03;
+            mask = atari_pair_3;
         }
         else
         {
-            mask = D_80097D02;
+            mask = atari_pair_2;
         }
         GTE_LDV0(&Player_slots[i].pos_14);
         GTE_NOP2();
@@ -3148,7 +3148,7 @@ void pl_shot_aim(void)
             {
                 c = Atari_queue[j].pos.s;
             }
-            if (((MASK_WORK *)(Atari_queue[j].word_8 & 0x7FFFFF))->mask_4 & 0x80)
+            if (((MASK_WORK *)(Atari_queue[j].id_tbl_8 & 0x7FFFFF))->mask_4 & 0x80)
             {
                 continue;
             }
@@ -3237,7 +3237,7 @@ void Homing_target_clear(sint32 bit)
     Homing_target_used &= ~(0x80000000 >> bit);
 }
 
-void func_80035508(void)
+void homing_target_project(void)
 {
     sint16 sxy[2];
     sint32 z;
@@ -3267,7 +3267,7 @@ void func_80035508(void)
     }
 }
 
-MATRIX *func_800355F0(MATRIX *out, sint32 index, sint32 angle)
+MATRIX *player_view_mtx_get(MATRIX *out, sint32 index, sint32 angle)
 {
     SVECTOR rot;
     sint32 v[4];
@@ -3298,22 +3298,22 @@ void pl_shot_set(sint32 a0, sint32 a1, OWNER35_WORK *owner, sint32 index, sint32
     fx = Open_PL_SHL_WORK();
     if (fx != NULL)
     {
-        fx->flag_3 = 0;
+        fx->variant_3 = 0;
         if (index >= 0)
         {
             slot = homing_target_set((SPAWN_TARGET *)fx,
-                                     (MASK_WORK *)(D_800A2F50[index * 3] & 0x7FFFFF));
+                                     (MASK_WORK *)(Atari_queue_obj[index * 3] & 0x7FFFFF));
             fx->id_d = slot;
             if ((sint8)slot >= 0)
             {
-                fx->flag_3 = 0x80;
+                fx->variant_3 = 0x80;
             }
         }
         fx->flags_0 = 1;
         if (flag != 0)
         {
             id         = owner->idx_170;
-            fx->kind_2 = D_80089A8B[id * 12];
+            fx->kind_2 = Weapon_shot_kind[id * 12];
             fx->x_14   = owner->pos_3c8[0];
             fx->y_16   = owner->pos_3c8[1];
             fx->z_18   = owner->pos_3c8[2];
@@ -3325,7 +3325,7 @@ void pl_shot_set(sint32 a0, sint32 a1, OWNER35_WORK *owner, sint32 index, sint32
         else
         {
             id         = owner->idx_171;
-            fx->kind_2 = D_80089A8B[id * 12];
+            fx->kind_2 = Weapon_shot_kind[id * 12];
             fx->x_14   = owner->pos_3e0[0];
             fx->y_16   = owner->pos_3e0[1];
             fx->z_18   = owner->pos_3e0[2];
@@ -3343,7 +3343,7 @@ void pl_shot_set(sint32 a0, sint32 a1, OWNER35_WORK *owner, sint32 index, sint32
     }
 }
 
-void func_800358E8(void)
+void atari_nop_58e8(void)
 {
 }
 
@@ -3376,11 +3376,11 @@ sint32 lockon_search(void *arg)
     best   = -1;
     if (side)
     {
-        mask = D_80097D03;
+        mask = atari_pair_3;
     }
     else
     {
-        mask = D_80097D02;
+        mask = atari_pair_2;
     }
     pos = pl->pos_14;
     for (i = 0; i < n; i++)
@@ -3389,7 +3389,7 @@ sint32 lockon_search(void *arg)
         {
             continue;
         }
-        w     = Atari_queue[i].word_8;
+        w     = Atari_queue[i].id_tbl_8;
         flags = ((MASK_WORK *)(w & 0x7FFFFF))->mask_4;
         if (flags & 0x80)
         {
@@ -3432,8 +3432,8 @@ sint32 lockon_search(void *arg)
         }
         if (!(flags & (side + 1)))
         {
-            lockon_probe_set(Atari_queue[i].word_8 >> 24,
-                             (MASK_WORK *)(Atari_queue[i].word_8 & 0x7FFFFF));
+            lockon_probe_set(Atari_queue[i].id_tbl_8 >> 24,
+                             (MASK_WORK *)(Atari_queue[i].id_tbl_8 & 0x7FFFFF));
         }
         else if (d < best_d)
         {
@@ -3447,7 +3447,7 @@ sint32 lockon_search(void *arg)
     }
     if (best >= 0)
     {
-        kind = Atari_queue[best].word_8 >> 24;
+        kind = Atari_queue[best].id_tbl_8 >> 24;
         if (kind < 0x80)
         {
             if (Lockon_timer == 0)
@@ -3468,7 +3468,7 @@ sint32 lockon_search(void *arg)
     return 0;
 }
 
-void *func_80035C90(SEEK_PLAYER *pl, sint32 arc, uint32 max_dist, sint32 min_dot)
+void *search_front_obj(SEEK_PLAYER *pl, sint32 arc, uint32 max_dist, sint32 min_dot)
 {
     SVECTOR unused0[5]; // unused locals the retail frame reserves
     SVECTOR pos;
@@ -3660,9 +3660,9 @@ void Search_Player_Reset(BYTE_WORK *wp)
 
 void Search_Player_Init(BYTE_WORK *wp, uint8 arg1, uint32 arg2)
 {
-    wp->byte_6 = arg1;
-    wp->byte_F = arg2 >> 4;
-    wp->byte_7 = 0;
+    wp->flags_6 = arg1;
+    wp->byte_F  = arg2 >> 4;
+    wp->byte_7  = 0;
 }
 
 // Returns the tracker's result: stage callers test it.
@@ -3672,7 +3672,8 @@ sint32 Search_Player(TRACK_WORK *a0, ANGLE_WORK *a1)
 }
 
 // Homing tracker update. The failure paths share one block (the fail label at the top), state 0
-// breaks to the common return 0, and D_80097D0C is file-owned small data (see lockon_probe_move).
+// breaks to the common return 0, and track_hit_box is file-owned small data (see
+// lockon_probe_move).
 sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
 {
     SHORT3_WORK range;
@@ -3680,7 +3681,7 @@ sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
     PL_SHORT_VECTOR pl;
     VEC32_WORK delta;
 
-    if (tg->dist_80 >= (uint32)(D_800899AC[t->kind].range << 20))
+    if (tg->dist_80 >= (uint32)(Track_param_tbl[t->kind].range << 20))
     {
     fail:
         t->state = 0;
@@ -3706,7 +3707,7 @@ sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
             t->vel.x = Player_work.position.x - t->x;
             t->vel.y = Player_work.position.y - t->y;
             t->vel.z = Player_work.position.z - t->z;
-            t->timer = D_800899AC[t->kind].start;
+            t->timer = Track_param_tbl[t->kind].start;
             break;
         case 1:
             pl      = Player_work.position;
@@ -3739,14 +3740,14 @@ sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
             t->x     = dir.vx + range.x;
             t->y     = dir.vy + range.y;
             t->z     = dir.vz + range.z;
-            if (Scr_line_calc(t, t, &D_80097D0C, 0xFFFF) != 0)
+            if (Scr_line_calc(t, t, &track_hit_box, 0xFFFF) != 0)
             {
                 goto fail;
             }
             dir.vx += range.x >> 1;
             dir.vy += range.y >> 1;
             dir.vz += range.z >> 1;
-            if (Scr_line_calc(&dir, &dir, &D_80097D0C, 0xFFFF) != 0)
+            if (Scr_line_calc(&dir, &dir, &track_hit_box, 0xFFFF) != 0)
             {
                 goto fail;
             }
@@ -3771,7 +3772,7 @@ sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
                 Sound_call(0x9C, 0, 0);
             }
             t->state = 2;
-            t->timer = D_800899AC[t->kind].hold;
+            t->timer = Track_param_tbl[t->kind].hold;
             return Pl_invisible_get() < 1;
         case 2:
             if (Pl_invisible_get() > 0)
@@ -3797,7 +3798,7 @@ sint32 Search_Player_Ang(TRACK_WORK *t, TRACK_TARGET *tg, sint32 angle)
                 }
                 return 1;
             }
-            t->timer = D_800899AC[t->kind].hold;
+            t->timer = Track_param_tbl[t->kind].hold;
             return 1;
     }
     return 0;
@@ -3808,7 +3809,7 @@ void Draw_dist_far(void)
     FOG_MODE = 0;
     FOG_A    = 0xE00;
     FOG_B    = 0xE00;
-    SetFogNear(D_800BC81C, 0x180);
+    SetFogNear(Fog_room_near, 0x180);
 }
 
 void Draw_dist_mid(void)
@@ -3818,10 +3819,10 @@ void Draw_dist_mid(void)
     FOG_MODE = 1;
     FOG_A    = 0x680;
     FOG_B    = 0x680;
-    near     = D_800BC81C << 1;
+    near     = Fog_room_near << 1;
     if (near >= 0x3333)
     {
-        near = D_800BC81C;
+        near = Fog_room_near;
     }
     SetFogNear(near, 0x180);
 }
@@ -3833,10 +3834,10 @@ void Draw_dist_near(void)
     FOG_MODE = 2;
     FOG_A    = 0x300;
     FOG_B    = 0x300;
-    near     = D_800BC81C << 2;
+    near     = Fog_room_near << 2;
     if (near >= 0x3333)
     {
-        near = D_800BC81C;
+        near = Fog_room_near;
     }
     SetFogNear(near, 0x180);
 }
@@ -3866,9 +3867,9 @@ void Fog_color_get(sint16 *out)
 
 void fog_room_restore(void)
 {
-    SetFarColor(D_800BC7F8.b[0x20], D_800BC7F8.b[0x21], D_800BC7F8.b[0x22]);
-    SetFogNear(*(uint16 *)&D_800BC7F8.b[0x24], 0x180);
-    D_8009A350 = D_800BC7F8;
+    SetFarColor(Fog_room.b[0x20], Fog_room.b[0x21], Fog_room.b[0x22]);
+    SetFogNear(*(uint16 *)&Fog_room.b[0x24], 0x180);
+    Fog_cur = Fog_room;
 }
 
 void lockon_probe_set(uint8 kind, MASK_WORK *target)
@@ -3904,7 +3905,7 @@ void lockon_probe_set(uint8 kind, MASK_WORK *target)
     }
 }
 
-// D_80097D18 is this file's small data (tentative definition above): GCC treats its address
+// lockon_hit_box is this file's small data (tentative definition above): GCC treats its address
 // as cheap and rebuilds it before each Scr_line_calc call, as retail does.
 sint32 lockon_probe_move(TRACK_SLOT *t)
 {
@@ -3998,14 +3999,14 @@ sint32 lockon_probe_move(TRACK_SLOT *t)
             t->x     = dir.vx + range.vx;
             t->y     = dir.vy + range.vy;
             t->z     = dir.vz + range.vz;
-            if (Scr_line_calc(t, t, &D_80097D18, 0xFFFF))
+            if (Scr_line_calc(t, t, &lockon_hit_box, 0xFFFF))
             {
                 goto fail;
             }
             dir.vx += range.vx >> 1;
             dir.vy += range.vy >> 1;
             dir.vz += range.vz >> 1;
-            if (Scr_line_calc(&dir, &dir, &D_80097D18, 0xFFFF))
+            if (Scr_line_calc(&dir, &dir, &lockon_hit_box, 0xFFFF))
             {
                 goto fail;
             }
@@ -4044,8 +4045,8 @@ void Fog_room_set(uint32 *blocks, uint32 *arg1)
     FOGSAVE_WORK *fog = (FOGSAVE_WORK *)arg1;
 
     Mem_copy_blocks(blocks, Map_shade_tbl, 8);
-    D_800BC7F8 = *fog;
-    D_8009A350 = D_800BC7F8;
+    Fog_room = *fog;
+    Fog_cur  = Fog_room;
     SetFarColor(fog->b[0x20], fog->b[0x21], fog->b[0x22]);
     SetFogNear(*(uint16 *)&fog->b[0x24], 0x180);
     *(FOGSAVE_WORK *)Fog_clut_tbl = *fog;

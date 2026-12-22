@@ -19,31 +19,31 @@ void st0f_room_init(void)
     void *spawn;
     sint16 *cells;
 
-    STAGE_MAP_WORK_PTR->w      = STAGE_MAP_TBL[Game_work.value_51].w;
-    STAGE_MAP_WORK_PTR->h      = STAGE_MAP_TBL[Game_work.value_51].h;
-    STAGE_MAP_WORK_PTR->x0     = STAGE_MAP_TBL[Game_work.value_51].x0;
-    STAGE_MAP_WORK_PTR->z0     = STAGE_MAP_TBL[Game_work.value_51].z0;
-    STAGE_MAP_WORK_PTR->x1     = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
-    STAGE_MAP_WORK_PTR->z1     = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
-    cells                = STAGE_MAP_TBL[Game_work.value_51].cells;
+    STAGE_MAP_WORK_PTR->w  = STAGE_MAP_TBL[Game_work.area_no].w;
+    STAGE_MAP_WORK_PTR->h  = STAGE_MAP_TBL[Game_work.area_no].h;
+    STAGE_MAP_WORK_PTR->x0 = STAGE_MAP_TBL[Game_work.area_no].x0;
+    STAGE_MAP_WORK_PTR->z0 = STAGE_MAP_TBL[Game_work.area_no].z0;
+    STAGE_MAP_WORK_PTR->x1 = STAGE_MAP_WORK_PTR->x0 + STAGE_MAP_WORK_PTR->w;
+    STAGE_MAP_WORK_PTR->z1 = STAGE_MAP_WORK_PTR->z0 + STAGE_MAP_WORK_PTR->h;
+    cells                = STAGE_MAP_TBL[Game_work.area_no].cells;
     STAGE_PL_BYTE(0x44E) = 0;
-    spawn                = st0f_room_spawn_tbl[Game_work.value_51];
-    STAGE_MAP_WORK_PTR->info   = STAGE_CELL_INFO;
-    STAGE_MAP_WORK_PTR->cells  = cells;
-    STAGE_MAP_WORK_PTR->exits  = st0f_room_exit_tbl[Game_work.value_51];
+    spawn                = st0f_room_spawn_tbl[Game_work.area_no];
+    STAGE_MAP_WORK_PTR->info  = STAGE_CELL_INFO;
+    STAGE_MAP_WORK_PTR->cells = cells;
+    STAGE_MAP_WORK_PTR->exits = st0f_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawn, Room_entry_flags);
-    Fog_room_set(st0f_room_shade_tbl[st0f_room_shade_idx[Game_work.value_51]],
-                 st0f_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st0f_room_shade_tbl[st0f_room_shade_idx[Game_work.area_no]],
+                 st0f_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
     st0f_room_reset();
 }
 
-// Clears the room's slot list, locks the exits for Game_work.value_52 and resets the room script's
+// Clears the room's slot list, locks the exits for Game_work.sce_no and resets the room script's
 // routines.
 void st0f_room_reset(void)
 {
     Sce_slot_list_clear();
-    Sce_exit_lock_list(st0f_exit_lock_ids, st0f_exit_lock_tbl[STAGE_GAME_VALUE_52]);
+    Sce_exit_lock_list(st0f_exit_lock_ids, st0f_exit_lock_tbl[STAGE_GAME_SCE_NO]);
     *(uint32 *)&Room_work.routine_4 = 0;
 }
 
@@ -52,11 +52,11 @@ void st0f_room_script(void)
 {
     if (!Sce_flag_test(0x1FF))
     {
-        st0f_first_script_tbl[Game_work.value_51](&Room_work);
+        st0f_first_script_tbl[Game_work.area_no](&Room_work);
     }
     if (Sce_flag_test(0x1FF))
     {
-        st0f_room_script_tbl[STAGE_GAME_VALUE_52][Game_work.value_51](&Room_work);
+        st0f_room_script_tbl[STAGE_GAME_SCE_NO][Game_work.area_no](&Room_work);
     }
 }
 
@@ -464,7 +464,7 @@ sint32 st0f_room1_first_script(STAGE_ROOM_WORK *wp)
     switch (wp->routine_4)
     {
         case 0:
-            if (STAGE_GAME_VALUE_52 >= 2)
+            if (STAGE_GAME_SCE_NO >= 2)
             {
                 slot = Sce_slot_open_keep(st0f_room1_slots_1);
                 wp->routine_4++;

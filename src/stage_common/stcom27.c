@@ -30,17 +30,17 @@ void stcom27_move_init(STCOM27_WORK *wp)
     wp->flags_0 |= 2;
     Model_work_init(wp, NULL);
     Search_Player_Init(wp->ctl.track_0, 4, -0x60);
-    wp->data_78 = stcom27_box;
+    wp->box_78  = stcom27_box;
     wp->life_6E = wp->life_max_B0 = Em_param_tbl[wp->kind_2]->life_8 << 4;
-    wp->jump_74                   = 0;
-    wp->damage_B2                 = 0;
-    wp->ctl.sees_10               = 0;
-    wp->ctl.flags_14              = 0;
-    wp->ctl.hit_20                = 0;
-    wp->ctl.value_24              = 0;
-    wp->ctl.kind_30               = Em_param_tbl[wp->kind_2]->value_B | 0x1000000;
-    wp->ctl.timer_34              = 0x100;
-    wp->ctl.timer_36              = 0x40;
+    wp->jump_74      = 0;
+    wp->damage_B2    = 0;
+    wp->ctl.sees_10  = 0;
+    wp->ctl.flags_14 = 0;
+    wp->ctl.hit_20   = 0;
+    wp->ctl.value_24 = 0;
+    wp->ctl.kind_30  = Em_param_tbl[wp->kind_2]->power_B | 0x1000000;
+    wp->ctl.timer_34 = 0x100;
+    wp->ctl.timer_36 = 0x40;
     EM_Char_Set(wp, 0, 0);
     wp->routine_0 = 1;
     wp->routine_1 = 0;
@@ -153,7 +153,7 @@ void stcom27_damage(STCOM27_WORK *wp)
         wp->anim_AC       = 3;
         wp->damage_B2     = 0;
         wp->ctl.damage_3E = 0;
-        wp->ctl.kind_30   = Em_param_tbl[wp->kind_2]->value_B | 0x1000000;
+        wp->ctl.kind_30   = Em_param_tbl[wp->kind_2]->power_B | 0x1000000;
         stcom27_knock_start(wp);
         wp->routine_1 = 6;
         wp->routine_2 = 0;
@@ -306,7 +306,7 @@ void stcom27_chase(STCOM27_WORK *wp)
     Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
     if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed,
                  Player_work.rotation.y, 0x800) != 0 &&
-        wp->value_80 <= 1000000)
+        wp->dist_80 <= 1000000)
     {
         wp->ctl.timer_38 = 0x10;
         wp->anim_AC      = 2;
@@ -345,7 +345,7 @@ void stcom27_charge_aim(STCOM27_WORK *wp)
         wp->velocity.x   = 0x200;
         wp->velocity.y   = 0;
         wp->accel.y      = 0;
-        wp->ctl.kind_30  = Em_param_tbl[wp->kind_2]->value_A | 0x1000000;
+        wp->ctl.kind_30  = Em_param_tbl[wp->kind_2]->power_A | 0x1000000;
         wp->routine_2++;
     }
 }
@@ -387,7 +387,7 @@ void stcom27_charge_run(STCOM27_WORK *wp)
     if (stop)
     {
         wp->anim_AC   = 0;
-        ctl->kind_30  = Em_param_tbl[wp->kind_2]->value_B | 0x1000000;
+        ctl->kind_30  = Em_param_tbl[wp->kind_2]->power_B | 0x1000000;
         ctl->timer_38 = 0x30;
         wp->routine_2++;
         return;
@@ -497,7 +497,7 @@ void stcom27_air_move(STCOM27_WORK *wp)
 }
 
 // routine_1 7, down: nothing to do (stcom27_damage takes the hits).
-void stcom27_func_0E2C(void)
+void stcom27_state_nop_7(void)
 {
 }
 

@@ -61,10 +61,10 @@ void stcom29_scene(STCOM29_WORK *wp)
         case 0:
             if (Player_control_off(pl) != 0)
             {
-                pl->routine_0 = 3;
-                pl->routine_1 = 0;
-                pl->value_448 = 0x30;
-                pl->value_C   = 0;
+                pl->routine_0   = 3;
+                pl->routine_1   = 0;
+                pl->demo_seq_no = 0x30;
+                pl->value_C     = 0;
                 wp->routine_1++;
             }
             break;
@@ -141,11 +141,11 @@ void stcom29_anim_step(STCOM29_WORK *wp)
     Quad_uv_set(unpack.c, 0, uv.w);
 }
 
-// Starts the scene's message: 0x22 unless stcom29_func_055C passes, else 1 the first time
+// Starts the scene's message: 0x22 unless stcom29_town_whole_check passes, else 1 the first time
 // (setting its scene flags) and 2 after.
 void stcom29_scene_message(void)
 {
-    if (stcom29_func_055C())
+    if (stcom29_town_whole_check())
     {
         if (Sce_flag_test(0x235) == 0)
         {
@@ -155,7 +155,7 @@ void stcom29_scene_message(void)
             Sce_flag_on(0x7E7);
             Sce_flag_on(0x235);
             Sce_flag_on(0x212);
-            Game_work.value_78 = 0;
+            Game_work.warp_flag = 0;
             return;
         }
         Message_event_set(NULL, 2, 0, 2);
@@ -166,9 +166,10 @@ void stcom29_scene_message(void)
     }
 }
 
-uint8 stcom29_func_055C(void)
+// 1 after the ST19 boss (flag 0x52), with item flag 0x522 and two of ST06's buildings whole.
+uint8 stcom29_town_whole_check(void)
 {
-    if (Game_work.value_50 == 0x13)
+    if (Game_work.stage_no == 0x13)
     {
         return 0;
     }
@@ -283,22 +284,22 @@ void stcom29_heal(STCOM29_WORK *wp)
             }
             break;
         case 1:
-            pl->value_448 = 0x30;
+            pl->demo_seq_no = 0x30;
             wp->routine_1++;
             break;
         case 2:
             if (!(Moji_flag & 0x8000000))
             {
-                pl->value_448 = 0x36;
+                pl->demo_seq_no = 0x36;
                 MojiTaskExec(0, Moji_mes_drink_sip, -1);
                 Sound_call(0x13F, 0, 0);
                 wp->routine_1++;
             }
             break;
         case 3:
-            if (pl->flags_A7 < 0)
+            if (pl->step_ctl < 0)
             {
-                Pl_life_add(pl->value_B0, 0);
+                Pl_life_add(pl->life_max, 0);
                 wp->routine_1++;
             }
             break;
@@ -306,12 +307,12 @@ void stcom29_heal(STCOM29_WORK *wp)
             if (!(Moji_flag & 0x8000000))
             {
                 MojiTaskExec(0, Moji_mes_refreshed, -1);
-                pl->value_448 = 0x35;
+                pl->demo_seq_no = 0x35;
                 wp->routine_1++;
             }
             break;
         case 5:
-            if (!(Moji_flag & 0x8000000) && pl->flags_A7 < 0)
+            if (!(Moji_flag & 0x8000000) && pl->step_ctl < 0)
             {
                 wp->routine_1++;
             }

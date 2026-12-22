@@ -39,10 +39,10 @@ void st0e_shl1b_init(ST0E_VIEW *wp)
     scale.z = 0x1000;
     ScaleMatrix(m, &scale);
     wp->routine_0      = 1;
-    wp->value_B4       = 0x808080;
-    wp->value_78       = 0;
-    wp->u_70.b[3]      = Shl_param_tbl[wp->kind_2]->value_A;
-    wp->value_6E       = Shl_param_tbl[wp->kind_2]->life_8;
+    wp->color_B4       = 0x808080;
+    wp->box_78         = 0;
+    wp->u_70.b[3]      = Shl_param_tbl[wp->kind_2]->power_A;
+    wp->damage_6E      = Shl_param_tbl[wp->kind_2]->life_8;
     wp->hit_CC.flags_8 = 0;
 }
 
@@ -131,10 +131,10 @@ void st0e_shl1c_variant_3_init(ST0E_VIEW *wp)
     scale.y = 0x1000;
     scale.z = 0x1000;
     ScaleMatrix(m, &scale);
-    wp->value_B4  = 0x808080;
+    wp->color_B4  = 0x808080;
     wp->routine_0 = 1;
-    wp->value_6E  = 1;
-    wp->value_78  = 0;
+    wp->damage_6E = 1;
+    wp->box_78    = 0;
     wp->value_FB  = 1;
     hit           = &wp->hit_CC;
     if (wp->rotation.y == 0)
@@ -172,8 +172,8 @@ void st0e_shl1c_variant_3_main(ST0E_VIEW *wp)
                                         0) >>
                   16))
             {
-                wp->value_6E -= damage;
-                if (wp->value_6E <= 0)
+                wp->damage_6E -= damage;
+                if (wp->damage_6E <= 0)
                 {
                     wp->routine_1 = 1;
                     wp->u_4C.h[0] = 0;
@@ -184,13 +184,13 @@ void st0e_shl1c_variant_3_main(ST0E_VIEW *wp)
                     {
                         if (wp->rotation.x > wp->rotation_prev.x && wp->rotation_prev.x >= 0x1000)
                         {
-                            wp->value_F4  = 0;
-                            wp->routine_2 = 1;
+                            wp->swing_peak_F4 = 0;
+                            wp->routine_2     = 1;
                             wp->u_4C.h[0] += 5;
                         }
                         else
                         {
-                            ctl->value_2E       = 0;
+                            ctl->swing_back_2E  = 0;
                             wp->u_4C.h[0]       = 5;
                             ctl->value_28       = 0;
                             wp->rotation.x      = 0;
@@ -202,7 +202,7 @@ void st0e_shl1c_variant_3_main(ST0E_VIEW *wp)
                     {
                         wp->value_FA        = 0;
                         wp->u_4C.h[0]       = 5;
-                        wp->value_F4        = 0;
+                        wp->swing_peak_F4   = 0;
                         wp->rotation.x      = 0;
                         wp->rotation_prev.x = 0;
                         wp->routine_2       = 0;
@@ -295,28 +295,28 @@ void st0e_shl1c_variant_3_action_2(ST0E_VIEW *wp)
     {
         if (wp->rotation.x == 0)
         {
-            ctl->value_2E ^= 1;
-            if (abs(wp->u_4C.h[0] - wp->value_F4) < 3)
+            ctl->swing_back_2E ^= 1;
+            if (abs(wp->u_4C.h[0] - wp->swing_peak_F4) < 3)
             {
                 wp->rotation.x = 0;
                 wp->routine_1  = 0;
                 return;
             }
-            wp->value_F4 = wp->u_4C.h[0];
+            wp->swing_peak_F4 = wp->u_4C.h[0];
         }
     }
     else if (abs(wp->rotation_prev.x - wp->rotation.x) > 0x800)
     {
-        ctl->value_2E ^= 1;
-        if (abs(wp->u_4C.h[0] - wp->value_F4) < 3)
+        ctl->swing_back_2E ^= 1;
+        if (abs(wp->u_4C.h[0] - wp->swing_peak_F4) < 3)
         {
             wp->rotation.x = 0;
             wp->routine_1  = 0;
             return;
         }
-        wp->value_F4 = wp->u_4C.h[0];
+        wp->swing_peak_F4 = wp->u_4C.h[0];
     }
-    if (ctl->value_2E != 0)
+    if (ctl->swing_back_2E != 0)
     {
         wp->u_4C.h[0]--;
     }
@@ -345,11 +345,11 @@ void st0e_shl1c_variant_4_init(ST0E_10C *wp)
     wp->position_AC = wp->position;
     wp->rotation.x  = 0;
     wp->rotation.z  = 0;
-    wp->value_44    = 0;
-    wp->value_48    = 0;
+    wp->vel_xy_44   = 0;
+    wp->vel_z_48    = 0;
     wp->value_64    = 0;
     wp->value_70    = 0;
-    wp->value_74    = 0;
+    wp->air_word_74 = 0;
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->variant_3);
     wp->routine_0 = 1;

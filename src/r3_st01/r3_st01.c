@@ -19,27 +19,27 @@ void st01_room_init(void)
     void *spawns;
 
     mw = STAGE_MAP_WORK_PTR;
-    Map_layer_set(st01_room_layer_tbl[Game_work.value_51]);
-    spawns    = st01_room_spawn_tbl[Game_work.value_51];
-    mw->w     = STAGE_MAP_TBL[Game_work.value_51].w;
-    mw->h     = STAGE_MAP_TBL[Game_work.value_51].h;
-    mw->x0    = STAGE_MAP_TBL[Game_work.value_51].x0;
-    mw->z0    = STAGE_MAP_TBL[Game_work.value_51].z0;
+    Map_layer_set(st01_room_layer_tbl[Game_work.area_no]);
+    spawns    = st01_room_spawn_tbl[Game_work.area_no];
+    mw->w     = STAGE_MAP_TBL[Game_work.area_no].w;
+    mw->h     = STAGE_MAP_TBL[Game_work.area_no].h;
+    mw->x0    = STAGE_MAP_TBL[Game_work.area_no].x0;
+    mw->z0    = STAGE_MAP_TBL[Game_work.area_no].z0;
     mw->x1    = mw->x0 + mw->w;
     mw->z1    = mw->z0 + mw->h;
-    mw->cells = STAGE_MAP_TBL[Game_work.value_51].cells;
+    mw->cells = STAGE_MAP_TBL[Game_work.area_no].cells;
     mw->info  = STAGE_CELL_INFO;
-    mw->exits = st01_room_exit_tbl[Game_work.value_51];
+    mw->exits = st01_room_exit_tbl[Game_work.area_no];
     Obj_spawn_list(spawns, Room_entry_flags);
-    Fog_room_set(st01_room_shade_tbl[st01_room_shade_idx[Game_work.value_51]],
-                 st01_room_fog_tbl[Game_work.value_51]);
+    Fog_room_set(st01_room_shade_tbl[st01_room_shade_idx[Game_work.area_no]],
+                 st01_room_fog_tbl[Game_work.area_no]);
     Automap_room_set(0);
 }
 
 // Runs the current room's script.
 void st01_room_script(void)
 {
-    st01_room_script_tbl[Game_work.value_51](&Room_work);
+    st01_room_script_tbl[Game_work.area_no](&Room_work);
 }
 
 // Room 0: fades and starts scene event 0x47.
@@ -85,17 +85,17 @@ void st01_nop(void)
 }
 
 // The event's step routine (st01_event_step_call): at frame 0 moves two models down and starts
-// the child object; from frame 0x898 counts D_800BBA9C[0] down to -11.
+// the child object; from frame 0x898 counts Map_layer_0_x[0] down to -11.
 void st01_event_step(STAGE_ROOM_WORK *wp)
 {
     STAGE_WORK *child;
 
     if (wp->frame_10 == 0)
     {
-        D_800BBA9C[0] = 0x82;
+        Map_layer_0_x[0] = 0x82;
         Map_layer_tbl[0].flags_0 &= 0xFD;
-        STAGE_MODEL_TBL[2].value_20 -= 0x38;
-        STAGE_MODEL_TBL[1].value_20 -= 0x10;
+        STAGE_MODEL_TBL[2].spd_x_20 -= 0x38;
+        STAGE_MODEL_TBL[1].spd_x_20 -= 0x10;
         child            = wp->child_24;
         child->routine_1 = 1;
         child->routine_2 = 0;
@@ -110,7 +110,7 @@ void st01_event_step(STAGE_ROOM_WORK *wp)
         if (--wp->timer_C == 0)
         {
             wp->timer_C = 3;
-            if (--D_800BBA9C[0] == -0xB)
+            if (--Map_layer_0_x[0] == -0xB)
             {
                 wp->routine_6++;
             }
@@ -126,15 +126,15 @@ void st01_event_init(STAGE_ROOM_WORK *wp)
     Sce_camera_start(0, 0, 0);
     entry                  = st01_event_slot_tbl;
     Sce_camera_work.cmd_C0 = st01_event_camera;
-    wp->tbl_A4             = st01_event_script;
+    wp->script_A4          = st01_event_script;
     Sce_slot_open(entry);
 }
 
 void st01_event_step_call(STAGE_ROOM_WORK *wp)
 {
-    if (wp->routine_8 != 0xFF)
+    if (wp->cut_no_8 != 0xFF)
     {
-        wp->tbl_A4[1](wp);
+        wp->script_A4[1](wp);
     }
 }
 
@@ -175,7 +175,7 @@ void st01_event_run(STAGE_ROOM_WORK *wp)
             wp->routine_4++;
             // fall through
         case 5:
-            if (Fade_busy == 0 && (*(uint8 *)wp->tbl_A4 == 0xFF || Sce_skip_check() != 0))
+            if (Fade_busy == 0 && (*(uint8 *)wp->script_A4 == 0xFF || Sce_skip_check() != 0))
             {
                 Fade_start(10);
                 wp->routine_4 = 10;
@@ -261,7 +261,7 @@ void st01_em0a_47_move(STAGE_WORK *wp)
         wp->scale.words[1] = 0x20;
         wp->scale.v.pad    = 0x4210;
         wp->rot_y_56       = 0x400;
-        wp->value_78       = 0;
+        wp->box_78         = 0;
         wp->value_10       = 0;
         wp->flags_0 |= 2;
         wp->routine_0++;

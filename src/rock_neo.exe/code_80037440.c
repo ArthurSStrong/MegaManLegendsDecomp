@@ -208,11 +208,11 @@ void map_obj_debris(sint32 mode, sint32 count, uint16 index)
             fx = (CODE374_FX *)Open_EFFECT_WORK();
             if (fx != NULL)
             {
-                fx->kind_0  = 5;
-                fx->value_2 = 0x80;
-                fx->value_3 = 2;
-                r           = rand();
-                a           = i * step1 - (r & 0x1F);
+                fx->flags_0   = 5;
+                fx->kind_2    = 0x80;
+                fx->variant_3 = 2;
+                r             = rand();
+                a             = i * step1 - (r & 0x1F);
                 if (n1 == 1)
                 {
                     radius = 0;
@@ -231,11 +231,11 @@ void map_obj_debris(sint32 mode, sint32 count, uint16 index)
             fx = (CODE374_FX *)Open_EFFECT_WORK();
             if (fx != NULL)
             {
-                fx->value_2 = 0x83;
-                fx->kind_0  = 1;
-                fx->value_3 = 2;
-                r           = rand();
-                a           = i * step2 - (r & 0x1F);
+                fx->kind_2    = 0x83;
+                fx->flags_0   = 1;
+                fx->variant_3 = 2;
+                r             = rand();
+                a             = i * step2 - (r & 0x1F);
                 if (n2 == 1)
                 {
                     radius = 0;

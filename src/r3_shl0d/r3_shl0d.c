@@ -24,10 +24,10 @@ void shl0d_init(SHL0D_WORK *wp)
     wp->value_f   = 0;
     wp->flags_0 |= 6;
     wp->flags_6 |= 0x20;
-    level             = Player_work.value_55e;
+    level             = Player_work.weapon_13_dist_level;
     wp->beam.len_bd   = 8;
-    wp->beam.value_be = D_800D9260[level];
-    wp->beam.value_bf = D_800D9258[level];
+    wp->beam.value_be = shl0d_beam_len_tbl[level];
+    wp->beam.speed_bf = shl0d_beam_speed_tbl[level];
     wp->beam.size_c0  = shl0d_beam_size_tbl[level];
     wp->beam.flags_c4 = Player_weapon_attack_calc(&Player_work, 0xD);
     wp->beam.scale_c8 = shl0d_beam_scale_tbl[level];
@@ -71,16 +71,16 @@ void shl0d_main(SHL0D_WORK *wp)
     {
         wp->color_b4 = 0x02808080;
     }
-    if (Player_work.timer_562 == 0)
+    if (Player_work.weapon_13_bullet_left == 0)
     {
     end:
         Sound_call2(0x137, &wp->pos);
         Close_PL_SHL_WORK(wp);
         return;
     }
-    if (Player_work.timer_562 != 0x7FFF)
+    if (Player_work.weapon_13_bullet_left != 0x7FFF)
     {
-        Player_work.timer_562--;
+        Player_work.weapon_13_bullet_left--;
     }
     shl0d_beam_aim(wp);
     shl0d_beam_atari_set(wp);
@@ -88,7 +88,7 @@ void shl0d_main(SHL0D_WORK *wp)
 
 uint8 shl0d_fire_released(SHL0D_WORK *wp)
 {
-    if ((PLAYER_WORK_PTR->pad_11c & PLAYER_WORK_PTR->value_13c) && Pl_shot_busy(&Player_work))
+    if ((PLAYER_WORK_PTR->pad_cur & PLAYER_WORK_PTR->key_shot_r) && Pl_shot_busy(&Player_work))
     {
         return 0;
     }
@@ -123,11 +123,11 @@ void shl0d_beam_aim(SHL0D_WORK *wp)
     wp->pos_ac.vx = wp->pos.vx = wp->fpos.h.x;
     wp->pos_ac.vy = wp->pos.vy = wp->fpos.h.y;
     wp->pos_ac.vz = wp->pos.vz = wp->fpos.h.z;
-    wp->old_fpos               = wp->fpos;
-    wp->old_pos                = wp->pos;
-    wp->vx                     = (v.vx * wp->beam.value_bf) >> 4;
-    wp->vy                     = (v.vy * wp->beam.value_bf) >> 4;
-    wp->vz                     = (v.vz * wp->beam.value_bf) >> 4;
+    wp->old_fpos = wp->fpos;
+    wp->old_pos  = wp->pos;
+    wp->vx       = (v.vx * wp->beam.speed_bf) >> 4;
+    wp->vy       = (v.vy * wp->beam.speed_bf) >> 4;
+    wp->vz       = (v.vz * wp->beam.speed_bf) >> 4;
     v.vx = v.vy = wp->beam.scale_c8;
     v.vz        = wp->beam.value_be * wp->beam.len_bd;
     ScaleMatrix(&wp->mtx_8c, &v);
@@ -162,7 +162,7 @@ void shl0d_beam_atari_set(SHL0D_WORK *wp)
         b.vx = (wp->fpos.w.x + step.vx * (uint8)m) >> 16;
         b.vy = (wp->fpos.w.y + step.vy * (uint8)m) >> 16;
         b.vz = (wp->fpos.w.z + step.vz * (uint8)m) >> 16;
-        Set_Atari2(&a, bp->size_c0, &b, bp->size_c0, 0x200, 0x4000, wp->value_1, &wp->beam.hit[i],
+        Set_Atari2(&a, bp->size_c0, &b, bp->size_c0, 0x200, 0x4000, wp->work_id_1, &wp->beam.hit[i],
                    bp->flags_c4 | 0x8000000, 0, 0x80);
         wp->beam.hit[i * 2]     = 0;
         wp->beam.hit[i * 2 + 1] = 0;
@@ -178,7 +178,7 @@ void shl0d_beam_atari_set(SHL0D_WORK *wp)
         b.vx = (wp->fpos.w.x + step.vx * (uint8)(k & 0xF8)) >> 16;
         b.vy = (wp->fpos.w.y + step.vy * (uint8)(k & 0xF8)) >> 16;
         b.vz = (wp->fpos.w.z + step.vz * (uint8)(k & 0xF8)) >> 16;
-        Set_Atari2(&a, bp->size_c0, &b, bp->size_c0, 0x200, 0x4000, wp->value_1, &wp->beam.hit[i],
+        Set_Atari2(&a, bp->size_c0, &b, bp->size_c0, 0x200, 0x4000, wp->work_id_1, &wp->beam.hit[i],
                    bp->flags_c4 | 0x8000000, 0, 0x80);
         wp->beam.hit[i * 2]     = 0;
         wp->beam.hit[i * 2 + 1] = 0;
@@ -217,7 +217,7 @@ sint32 shl0d_beam_wall_check(SHL0D_WORK *wp)
                 {
                     fx->routine_0 = 1;
                     fx->kind_2    = 0x8A;
-                    fx->flag_3    = 1;
+                    fx->variant_3 = 1;
                     fx->x_1c      = b.vx;
                     fx->y_1e      = b.vy;
                     fx->z_20      = b.vz;

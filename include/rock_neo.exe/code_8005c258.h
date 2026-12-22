@@ -50,7 +50,7 @@ typedef struct
 } CODE5C_SPRITE;
 
 // Effect slot (0x24 bytes). Gauge_work holds five of them; the banked helpers above
-// still reach slot 0's bytes through separate symbols (D_800BBD81, D_800BBD84, ...).
+// still reach slot 0's bytes through separate symbols (Gauge_life_timer, Gauge_life_show, ...).
 typedef struct
 {
     sint8 active_00;
@@ -59,8 +59,8 @@ typedef struct
     sint8 timer_09;
     uint8 reserved0A[2];
     uint8 byte_0C;
-    uint8 byte_0D;
-    uint8 byte_0E;
+    uint8 state_0D;
+    uint8 slide_0E;
     uint8 reserved0F;
     sint32 word_10;
     sint16 x_14;
@@ -123,73 +123,73 @@ extern CODE5C_FUNC Gauge_life_routine_tbl[];
 extern CODE5C_FUNC Gauge_weapon_routine_tbl[];
 extern CODE5C_FUNC Gauge_enemy_routine_tbl[];
 
-extern uint32 D_800A38F0;
+extern uint32 Sub_screen_work;
 extern uint8 D_800A38F8;
 extern uint8 D_800A38F9;
 extern uint8 D_800A38FA;
-extern uint8 D_800A38FB;
-extern uint8 D_800BBD81;
-extern uint8 D_800BBD82;
-extern uint8 D_800BBD83;
-extern uint8 D_800BBD84[];
-extern uint8 D_800BBD85;
-extern uint16 D_800BBD90;
+extern uint8 Sub_screen_weapon_save;
+extern uint8 Gauge_life_timer;
+extern uint8 Gauge_life_idle;
+extern uint8 Gauge_life_still;
+extern uint8 Gauge_life_show[]; // [0] alert sprite, [1] mode, [3] hold on
+extern uint8 Gauge_life_mode;
+extern uint16 Gauge_life_count;
 extern sint16 Pl_invincible_timer;
 extern sint16 Pl_invisible_timer;
-extern uint8 D_800BBDAB;
-extern CODE5C_WORD_BYTE D_800BBE2C;
+extern uint8 Gauge_buster_count;
+extern CODE5C_WORD_BYTE Gauge_boss_active;
 extern uint32 D_800BBE30;
 extern uint32 D_800BBE34;
-extern CODE5C_WORD_BYTE D_800BBE38;
-extern uint8 D_800BBE39;
+extern CODE5C_WORD_BYTE Gauge_boss_shift;
+extern uint8 Gauge_boss_offset_on;
 extern uint32 D_800BBE3C;
 extern uint32 D_800BBE40;
-extern CODE5C_WORD_HALF D_800BBE44;
-extern sint16 D_800BBE46;
+extern CODE5C_WORD_HALF Gauge_boss_x;
+extern sint16 Gauge_boss_y;
 extern uint32 D_800BBE48;
 
-extern uint8 D_800B7030;
+extern uint8 Save_automap; // the save image's copy of Automap_visited
 extern CODE5C_ROOM Automap_room_tbl[];
 // Map view clip rectangles, one per display buffer.
-extern RECT D_80098050[];
-extern sint32 D_80098008;
-extern sint32 D_80098014;
-extern sint32 D_80098018;
-extern sint32 D_80098034;
-extern sint32 D_8009800C;
-extern sint32 D_8009801C;
+extern RECT Automap_draw_area[];
+extern sint32 gauge_scene_prev;
+extern sint32 automap_x;
+extern sint32 automap_y;
+extern sint32 automap_cell_size; // pixels per cell
+extern sint32 gauge_slide_step; // 0/1 slide out, 2 out, 3/4 slide in, 5 in place
+extern sint32 gauge_slide_on; // 1 while the gauges are moved off
 extern sint16 Automap_scroll_x;
 extern sint16 Automap_scroll_y;
-extern sint32 D_8009878C;
-extern sint32 D_80098794;
-extern sint32 D_8009882C;
+extern sint32 automap_cell_tbl; // the room's cell type map
+extern sint32 automap_room_no; // entry of Automap_room_tbl
+extern sint32 automap_visited_ptr; // the room's visited bits (0 = visited)
 extern sint32 Gauge_count;
-extern sint32 D_80098B18;
+extern sint32 Gauge_drawn; // gauges drawn this frame: 1 life, 2 weapon, 4 enemy or boss
 extern CODE5C_SPRITE Hud_sprite_tbl[5];
-extern CODE5C_SPRITE D_8008D688[][5];
-extern CODE5C_SPRITE D_8008D37C[][5];
-extern CODE5C_SPRITE D_8008D570[];
-extern CODE5C_SPRITE D_8008D5E8;
-extern CODE5C_SPRITE D_8008D5FC;
-extern uint8 D_8008D7C8[];
-extern uint8 D_80098020[];
-extern uint8 D_8009802C[];
-extern CODE5C_SPRITE D_8008D610;
-extern CODE5C_SPRITE D_8008D624;
-extern CODE5C_SPRITE D_8008D638[2];
-extern CODE5C_SPRITE D_8008D660;
-extern CODE5C_SPRITE D_8008D674;
+extern CODE5C_SPRITE Gauge_enemy_sprite_tbl[][5];
+extern CODE5C_SPRITE Gauge_life_sprite_tbl[][5];
+extern CODE5C_SPRITE Gauge_life_alert_sprite_tbl[];
+extern CODE5C_SPRITE Gauge_life_cell_sprite;
+extern CODE5C_SPRITE Gauge_life_rest_sprite;
+extern uint8 Gauge_life_open_anim[];
+extern uint8 Gauge_life_alert_anim[];
+extern uint8 Gauge_life_close_anim[];
+extern CODE5C_SPRITE Gauge_weapon_base_sprite;
+extern CODE5C_SPRITE Gauge_weapon_top_sprite;
+extern CODE5C_SPRITE Gauge_weapon_fill_sprite[2];
+extern CODE5C_SPRITE Gauge_weapon_frame_sprite;
+extern CODE5C_SPRITE Gauge_weapon_inf_sprite;
 // Per-weapon gauge record (12 bytes); only the shift byte is read here.
 typedef struct
 {
     uint8 shift;
     uint8 reserved01[11];
 } CODE5C_GAUGE;
-extern CODE5C_GAUGE D_80089A8C[];
+extern CODE5C_GAUGE Weapon_gauge_shift[]; // Weapon_anim_tbl + 8: gauge units per bullet, as a shift
 extern CODE5C_SLOT Gauge_work[5];
 // The boss gauge slot (top of the screen; Gauge_boss_set) after the five 0x24-byte slots
-// (0x20 bytes; the banked helpers reach its words as D_800BBE2C...D_800BBE48).
-#define CODE5C_GAUGE_SLOT (*(CODE5C_SLOT *)&D_800BBE2C)
+// (0x20 bytes; the banked helpers reach its words as Gauge_boss_active...D_800BBE48).
+#define CODE5C_GAUGE_SLOT (*(CODE5C_SLOT *)&Gauge_boss_active)
 // Word views of POLY_G4 and POLY_FT4 (colour, position and texture words written whole).
 typedef struct
 {
@@ -220,10 +220,10 @@ typedef struct
 
 // Next free primitive, in the scratchpad.
 #define CODE5C_PRIM(type) (*(type **)0x1F800070)
-extern sint32 D_80098010;
-extern CODE5C_OFS9 D_80098038; // {-1, 0, 1, -1, 0, 1, -1, 0, 1}
-extern CODE5C_OFS9 D_80098044; // {-1, -1, -1, 0, 0, 0, 1, 1, 1}
-extern uint8 D_800BBD9C;
+extern sint32 gauge_slide_timer;
+extern CODE5C_OFS9 Automap_near_x_tbl; // {-1, 0, 1, -1, 0, 1, -1, 0, 1}
+extern CODE5C_OFS9 Automap_near_z_tbl; // {-1, -1, -1, 0, 0, 0, 1, 1, 1}
+extern uint8 Gauge_weapon_active;
 extern sint32 Automap_visited[0x280];
 
 sint32 Player_weapon_bullet_calc(PL_WORK *wp, sint32 index);

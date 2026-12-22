@@ -34,11 +34,11 @@ void st10_talker_init(ST10_ACTOR *wp)
     fixed                    = wp->position_fixed;
     ctl->target_C            = wp->position;
     Obj_pos_move(&ctl->target_C, &fixed, wp->rotation.y, 0x100, 0, 0);
-    wp->value_6E              = 0x80;
-    wp->value_B0              = 0x80;
-    wp->value_B2              = 0x80;
+    wp->life_6E               = 0x80;
+    wp->life_max_B0           = 0x80;
+    wp->life_prev_B2          = 0x80;
     wp->data_10               = st10_talker_box;
-    wp->value_78              = 0;
+    wp->box_78                = 0;
     wp->velocity.v.x          = 0;
     wp->velocity.v.y          = 0;
     wp->velocity.v.z          = 0;
@@ -57,7 +57,7 @@ void st10_talker_main(ST10_ACTOR *wp)
     wp->position_fixed_prev = wp->position_fixed;
     wp->rotation_prev       = wp->rotation;
     wp->scale.v.pad         = 0x4210;
-    wp->ctl.value_2         = rand();
+    wp->ctl.random_2        = rand();
     ctl                     = &wp->ctl;
     if (wp->ctl.flags_0 & 2)
     {
@@ -159,7 +159,7 @@ void st10_talker_face_player(ST10_ACTOR *wp)
             }
             turn >>= 3;
             wp->turn_64  = turn;
-            ctl->timer_4 = (ctl->value_2 & 0x3F) + 8;
+            ctl->timer_4 = (ctl->random_2 & 0x3F) + 8;
             break;
         case 1:
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &pl->position,
@@ -170,7 +170,7 @@ void st10_talker_face_player(ST10_ACTOR *wp)
                 wp->anim_AC = 8;
                 wp->routine_2++;
             }
-            if (Scene_work.reserved00[0] == 0)
+            if (Scene_work.event_on_0 == 0)
             {
                 wp->ctl.flags_0 |= 1;
             }
@@ -179,13 +179,13 @@ void st10_talker_face_player(ST10_ACTOR *wp)
             wp->rotation.y = (wp->rotation.y + Muku(&wp->position, &pl->position,
                                                              wp->rotation.y, wp->turn_64)) &
                              0xFFF;
-            if (wp->value_A7 < 0)
+            if (wp->step_ctl_A7 < 0)
             {
                 wp->anim_AC = 0;
                 wp->routine_2--;
-                wp->ctl.timer_4 = (wp->ctl.value_2 & 0x3F) + 8;
+                wp->ctl.timer_4 = (wp->ctl.random_2 & 0x3F) + 8;
             }
-            if (Scene_work.reserved00[0] == 0)
+            if (Scene_work.event_on_0 == 0)
             {
                 wp->ctl.flags_0 |= 1;
             }
@@ -204,7 +204,7 @@ sint32 st10_talker_talk_check(ST10_ACTOR *wp)
         *(uint16 *)&target->routine_2 = 0;
         target->ctl.flags_0 &= ~2;
         STAGE_PL.target_184 = NULL;
-        if (STAGE_GAME.value_50 == 4)
+        if (STAGE_GAME.stage_no == 4)
         {
             Sce_event_start(9);
             ST10_SCENE_BYTE_4 = 1;

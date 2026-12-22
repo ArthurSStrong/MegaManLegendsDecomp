@@ -5,32 +5,32 @@
 #include "code_80037440.h"
 
 // Small data reached through $gp
-sint32 D_80098004;
-sint32 D_80098008;
-sint32 D_8009800C;
-sint32 D_80098010;
-sint32 D_80098014;
-sint32 D_80098018;
-sint32 D_8009801C;
-sint32 D_80098034;
+sint32 Automap_flag;
+sint32 gauge_scene_prev;
+sint32 gauge_slide_step;
+sint32 gauge_slide_timer;
+sint32 automap_x;
+sint32 automap_y;
+sint32 gauge_slide_on;
+sint32 automap_cell_size;
 sint16 Automap_scroll_x;
 sint16 Automap_scroll_y;
-sint32 D_8009878C;
-sint32 D_80098794;
-sint32 D_8009882C;
+sint32 automap_cell_tbl;
+sint32 automap_room_no;
+sint32 automap_visited_ptr;
 sint32 Gauge_count;
-sint32 D_80098B18;
+sint32 Gauge_drawn;
 
 void Gauge_init(void)
 {
     Mem_clear(Gauge_work, (uint8 *)Gauge_work + 0xD4);
     Gauge_work[0].active_00 = 3;
-    D_800BBD9C              = 3;
+    Gauge_weapon_active     = 3;
     Gauge_count             = 0;
-    D_8009800C              = 5;
+    gauge_slide_step        = 5;
     Scene_work              = 0;
-    D_80098008              = 0;
-    D_8009801C              = 0;
+    gauge_scene_prev        = 0;
+    gauge_slide_on          = 0;
 }
 
 void Gauge_update(void)
@@ -47,113 +47,113 @@ void Gauge_update(void)
     {
         Pl_invisible_timer--;
     }
-    D_80098B18 = 0;
-    if (D_80098008 != Scene_work)
+    Gauge_drawn = 0;
+    if (gauge_scene_prev != Scene_work)
     {
-        if (D_80098008 != 0)
+        if (gauge_scene_prev != 0)
         {
-            D_8009800C = 3;
+            gauge_slide_step = 3;
         }
         else
         {
-            D_8009800C = 0;
+            gauge_slide_step = 0;
         }
     }
-    D_80098008 = Scene_work;
-    switch (D_8009800C)
+    gauge_scene_prev = Scene_work;
+    switch (gauge_slide_step)
     {
         case 0:
         default:
-            D_80098010                = 10;
-            D_8009800C                = 1;
-            Gauge_work[0].byte_0E     = 1;
-            Gauge_work[1].byte_0E     = 1;
-            Gauge_work[2].byte_0E     = 1;
-            Gauge_work[3].byte_0E     = 1;
-            Gauge_work[4].byte_0E     = 1;
-            CODE5C_GAUGE_SLOT.byte_0E = 1;
-            Gauge_work[0].x_14        = 8;
-            Gauge_work[0].y_16        = 0x88;
-            Gauge_work[1].x_14        = 0x118;
-            Gauge_work[1].y_16        = 0xBE;
-            Gauge_work[2].x_14        = 0x120;
-            Gauge_work[3].x_14        = 0x120;
-            Gauge_work[2].y_16        = 0x10;
-            Gauge_work[3].y_16        = 0x10;
-            Gauge_work[4].y_16        = 0x10;
-            CODE5C_GAUGE_SLOT.y_16    = 0x18;
-            Gauge_work[4].x_14        = 0x120;
-            CODE5C_GAUGE_SLOT.x_14    = 0;
-            D_80098014                = 8;
-            D_80098018                = 0x60;
-            D_8009801C                = 1;
+            gauge_slide_timer          = 10;
+            gauge_slide_step           = 1;
+            Gauge_work[0].slide_0E     = 1;
+            Gauge_work[1].slide_0E     = 1;
+            Gauge_work[2].slide_0E     = 1;
+            Gauge_work[3].slide_0E     = 1;
+            Gauge_work[4].slide_0E     = 1;
+            CODE5C_GAUGE_SLOT.slide_0E = 1;
+            Gauge_work[0].x_14         = 8;
+            Gauge_work[0].y_16         = 0x88;
+            Gauge_work[1].x_14         = 0x118;
+            Gauge_work[1].y_16         = 0xBE;
+            Gauge_work[2].x_14         = 0x120;
+            Gauge_work[3].x_14         = 0x120;
+            Gauge_work[2].y_16         = 0x10;
+            Gauge_work[3].y_16         = 0x10;
+            Gauge_work[4].y_16         = 0x10;
+            CODE5C_GAUGE_SLOT.y_16     = 0x18;
+            Gauge_work[4].x_14         = 0x120;
+            CODE5C_GAUGE_SLOT.x_14     = 0;
+            automap_x                  = 8;
+            automap_y                  = 0x60;
+            gauge_slide_on             = 1;
             break;
         case 1:
-            if (D_80098010-- != 0)
+            if (gauge_slide_timer-- != 0)
             {
-                off                    = (10 - D_80098010) * 8;
+                off                    = (10 - gauge_slide_timer) * 8;
                 Gauge_work[0].x_14     = 8 - off;
                 Gauge_work[1].x_14     = off + 0x118;
                 Gauge_work[2].x_14     = off + 0x120;
                 Gauge_work[3].x_14     = off + 0x120;
                 Gauge_work[4].x_14     = off + 0x120;
                 CODE5C_GAUGE_SLOT.x_14 = -off;
-                D_80098014             = 8 - off;
+                automap_x              = 8 - off;
             }
             else
             {
-                D_8009800C = 2;
+                gauge_slide_step = 2;
             }
             break;
         case 3:
-            D_80098010                = 10;
-            off                       = 0x50;
-            D_8009800C                = 4;
-            Gauge_work[0].byte_0E     = 1;
-            Gauge_work[1].byte_0E     = 1;
-            Gauge_work[2].byte_0E     = 1;
-            Gauge_work[3].byte_0E     = 1;
-            Gauge_work[4].byte_0E     = 1;
-            CODE5C_GAUGE_SLOT.byte_0E = 1;
-            Gauge_work[0].x_14        = 8 - off;
-            Gauge_work[0].y_16        = 0x88;
-            Gauge_work[1].x_14        = off + 0x118;
-            Gauge_work[1].y_16        = 0xBE;
-            Gauge_work[2].x_14        = off + 0x120;
-            Gauge_work[2].y_16        = 0x10;
-            Gauge_work[3].x_14        = off + 0x120;
-            Gauge_work[3].y_16        = 0x10;
-            Gauge_work[4].y_16        = 0x10;
-            Gauge_work[4].x_14        = off + 0x120;
-            CODE5C_GAUGE_SLOT.x_14    = -off;
-            CODE5C_GAUGE_SLOT.y_16    = 0x18;
-            D_80098014                = 8 - off;
+            gauge_slide_timer          = 10;
+            off                        = 0x50;
+            gauge_slide_step           = 4;
+            Gauge_work[0].slide_0E     = 1;
+            Gauge_work[1].slide_0E     = 1;
+            Gauge_work[2].slide_0E     = 1;
+            Gauge_work[3].slide_0E     = 1;
+            Gauge_work[4].slide_0E     = 1;
+            CODE5C_GAUGE_SLOT.slide_0E = 1;
+            Gauge_work[0].x_14         = 8 - off;
+            Gauge_work[0].y_16         = 0x88;
+            Gauge_work[1].x_14         = off + 0x118;
+            Gauge_work[1].y_16         = 0xBE;
+            Gauge_work[2].x_14         = off + 0x120;
+            Gauge_work[2].y_16         = 0x10;
+            Gauge_work[3].x_14         = off + 0x120;
+            Gauge_work[3].y_16         = 0x10;
+            Gauge_work[4].y_16         = 0x10;
+            Gauge_work[4].x_14         = off + 0x120;
+            CODE5C_GAUGE_SLOT.x_14     = -off;
+            CODE5C_GAUGE_SLOT.y_16     = 0x18;
+            automap_x                  = 8 - off;
             break;
         case 4:
-            if (D_80098010-- != 0)
+            if (gauge_slide_timer-- != 0)
             {
-                off                    = D_80098010 * 8;
+                off                    = gauge_slide_timer * 8;
                 Gauge_work[0].x_14     = 8 - off;
                 Gauge_work[1].x_14     = off + 0x118;
                 Gauge_work[2].x_14     = off + 0x120;
                 Gauge_work[3].x_14     = off + 0x120;
                 Gauge_work[4].x_14     = off + 0x120;
                 CODE5C_GAUGE_SLOT.x_14 = -off;
-                D_80098014             = 8 - off;
+                automap_x              = 8 - off;
             }
             else
             {
-                D_8009800C = 5;
+                gauge_slide_step = 5;
             }
             break;
         case 5:
-            Gauge_work[0].byte_0E     = 0;
-            Gauge_work[1].byte_0E     = 0;
-            Gauge_work[2].byte_0E     = 0;
-            Gauge_work[3].byte_0E     = 0;
-            Gauge_work[4].byte_0E     = 0;
-            CODE5C_GAUGE_SLOT.byte_0E = 0;
-            D_8009801C                = 0;
+            Gauge_work[0].slide_0E     = 0;
+            Gauge_work[1].slide_0E     = 0;
+            Gauge_work[2].slide_0E     = 0;
+            Gauge_work[3].slide_0E     = 0;
+            Gauge_work[4].slide_0E     = 0;
+            CODE5C_GAUGE_SLOT.slide_0E = 0;
+            gauge_slide_on             = 0;
             break;
         case 2:
             return;
@@ -228,11 +228,11 @@ void Gauge_life_watch(CODE5C_WATCH *wp)
     }
 }
 
-void func_8005C858(void)
+void Gauge_life_nop_1(void)
 {
 }
 
-void func_8005C860(void)
+void Gauge_life_nop_2(void)
 {
 }
 
@@ -278,7 +278,7 @@ void gauge_enemy_exec(CODE5C_WORK *wp)
     Gauge_enemy_routine_tbl[wp->routine_4](wp);
 }
 
-void func_8005C9B4(void)
+void Gauge_enemy_nop_0(void)
 {
 }
 
@@ -293,8 +293,8 @@ void gauge_life_draw(CODE5C_SLOT *wp)
     uint32 n;
     uint32 i;
 
-    D_80098B18 |= 1;
-    if (wp->byte_0E != 0)
+    Gauge_drawn |= 1;
+    if (wp->slide_0E != 0)
     {
         x = wp->x_14;
         y = wp->y_16;
@@ -310,13 +310,13 @@ void gauge_life_draw(CODE5C_SLOT *wp)
     }
     if (wp->byte_0C != 0)
     {
-        hud_sprite_draw(&D_8008D570[D_80098020[wp->anim_08]], x, y, 0);
+        hud_sprite_draw(&Gauge_life_alert_sprite_tbl[Gauge_life_alert_anim[wp->anim_08]], x, y, 0);
     }
     if (wp->byte_0C == 1)
     {
         wp->byte_0C = 0;
     }
-    switch (wp->byte_0D)
+    switch (wp->state_0D)
     {
         case 0:
             face = 0;
@@ -325,17 +325,17 @@ void gauge_life_draw(CODE5C_SLOT *wp)
             face = 4;
             break;
         case 2:
-            face = D_8008D7C8[wp->timer_09];
+            face = Gauge_life_open_anim[wp->timer_09];
             if (--wp->timer_09 == 0)
             {
-                wp->byte_0D = 1;
+                wp->state_0D = 1;
             }
             break;
         case 3:
-            face = D_8009802C[wp->timer_09];
+            face = Gauge_life_close_anim[wp->timer_09];
             if (--wp->timer_09 == 0)
             {
-                wp->byte_0D = 0;
+                wp->state_0D = 0;
             }
             break;
         default:
@@ -343,10 +343,11 @@ void gauge_life_draw(CODE5C_SLOT *wp)
             break;
     }
     len = (Player_work.life_max >> 4) * 5 - 10;
-    hud_sprite_draw(&D_8008D37C[face][0], x, y - len, 0);
-    hud_sprite_draw(&D_8008D37C[face][2], x, y, 0);
-    hud_sprite_draw(&D_8008D37C[face][1], x, y - len, D_8008D37C[face][1].width | (len << 8));
-    hud_sprite_draw(&D_8008D37C[face][3], x, y, 0);
+    hud_sprite_draw(&Gauge_life_sprite_tbl[face][0], x, y - len, 0);
+    hud_sprite_draw(&Gauge_life_sprite_tbl[face][2], x, y, 0);
+    hud_sprite_draw(&Gauge_life_sprite_tbl[face][1], x, y - len,
+                    Gauge_life_sprite_tbl[face][1].width | (len << 8));
+    hud_sprite_draw(&Gauge_life_sprite_tbl[face][3], x, y, 0);
     hp = Player_work.life;
     if (hp > 0)
     {
@@ -354,14 +355,14 @@ void gauge_life_draw(CODE5C_SLOT *wp)
         rest = hp - (n << 4);
         for (i = 0; i < n; i++)
         {
-            hud_sprite_draw(&D_8008D5E8, x, y - i * 5, 0);
+            hud_sprite_draw(&Gauge_life_cell_sprite, x, y - i * 5, 0);
         }
         if (rest != 0)
         {
-            hud_sprite_draw(&D_8008D5FC, x, y - n * 5, 0);
+            hud_sprite_draw(&Gauge_life_rest_sprite, x, y - n * 5, 0);
         }
     }
-    hud_sprite_draw(&D_8008D37C[face][4], x, y - len, ((len + 0x10) << 8) | 0x10);
+    hud_sprite_draw(&Gauge_life_sprite_tbl[face][4], x, y - len, ((len + 0x10) << 8) | 0x10);
 }
 
 // FAKE MATCH: one dead conditional store (`level = 0`), kept only for register allocation.
@@ -383,9 +384,9 @@ void gauge_weapon_draw(CODE5C_SLOT *wp)
     CODE374_VALUES **tbl;
     sint32 lim;
 
-    D_80098B18 |= 2;
+    Gauge_drawn |= 2;
     pl = &Player_work;
-    if (wp->byte_0E != 0)
+    if (wp->slide_0E != 0)
     {
         x = wp->x_14;
         y = wp->y_16;
@@ -396,37 +397,38 @@ void gauge_weapon_draw(CODE5C_SLOT *wp)
         y = 0xBE;
     }
     dy = 0;
-    if (wp->byte_0D != 0)
+    if (wp->state_0D != 0)
     {
         dy = wp->y_1A;
     }
-    hud_sprite_draw(&D_8008D610, x, y, 0);
+    hud_sprite_draw(&Gauge_weapon_base_sprite, x, y, 0);
     tbl = Weapon_param_tbl;
     lim = 0x7FFF;
     if (x != 0x118)
     {
         level = 0; // dead store; see above
     }
-    shift = D_80089A8C[pl->weapon_right_no].shift;
+    shift = Weapon_gauge_shift[pl->weapon_right_no].shift;
     level = pl->weapon_data[pl->weapon_right_no].bullet_left - 1;
     max   = tbl[pl->weapon_right_no][pl->weapon_data[pl->weapon_right_no].bullet_level].value1;
     fill  = ((level + ((1 << shift) >> 16)) << 16) >> shift;
     if (max == lim)
     {
-        hud_sprite_draw(&D_8008D674, x, y + dy, 0);
+        hud_sprite_draw(&Gauge_weapon_inf_sprite, x, y + dy, 0);
     }
     else
     {
         max = (max << 16) >> shift;
         if (fill != 0)
         {
-            hud_sprite_draw(&D_8008D638[0], x, y + dy - fill + 1,
-                            D_8008D638[0].width | ((fill - 1) << 8));
-            hud_sprite_draw(&D_8008D638[1], x, y + dy - fill, 0);
+            hud_sprite_draw(&Gauge_weapon_fill_sprite[0], x, y + dy - fill + 1,
+                            Gauge_weapon_fill_sprite[0].width | ((fill - 1) << 8));
+            hud_sprite_draw(&Gauge_weapon_fill_sprite[1], x, y + dy - fill, 0);
         }
-        hud_sprite_draw(&D_8008D660, x, y + dy - max, D_8008D660.width | (max << 8));
+        hud_sprite_draw(&Gauge_weapon_frame_sprite, x, y + dy - max,
+                        Gauge_weapon_frame_sprite.width | (max << 8));
     }
-    hud_sprite_draw(&D_8008D624, x, y + dy - max, 0);
+    hud_sprite_draw(&Gauge_weapon_top_sprite, x, y + dy - max, 0);
 }
 
 void gauge_enemy_draw(CODE5C_SLOT *wp)
@@ -439,7 +441,7 @@ void gauge_enemy_draw(CODE5C_SLOT *wp)
     sint32 x;
     sint32 y;
 
-    D_80098B18 |= 4;
+    Gauge_drawn |= 4;
     shift = wp->byte_0C >> 4;
     mask  = (1 << shift) - 1;
     if (wp->owner_20->life > 0)
@@ -452,7 +454,7 @@ void gauge_enemy_draw(CODE5C_SLOT *wp)
     }
     full = wp->owner_20->life_max >> shift;
     set  = wp->byte_0C & 0xF;
-    if (wp->byte_0E != 0)
+    if (wp->slide_0E != 0)
     {
         x = wp->x_14;
         y = wp->y_16;
@@ -462,21 +464,22 @@ void gauge_enemy_draw(CODE5C_SLOT *wp)
         x = 0x120;
         y = 0x10;
     }
-    if (wp->byte_0D != 0)
+    if (wp->state_0D != 0)
     {
         x += wp->x_18;
         y += wp->y_1A;
     }
-    hud_sprite_draw(&D_8008D688[set][0], x, y, 0);
-    hud_sprite_draw(&D_8008D688[set][1], x - full, y, 0);
+    hud_sprite_draw(&Gauge_enemy_sprite_tbl[set][0], x, y, 0);
+    hud_sprite_draw(&Gauge_enemy_sprite_tbl[set][1], x - full, y, 0);
     if (len > 0)
     {
-        hud_sprite_draw_color(&D_8008D688[set][3], x - len + 1, y,
-                              (D_8008D688[set][3].height << 8) | len, wp->word_10);
-        hud_sprite_draw_color(&D_8008D688[set][4], x - len, y, (D_8008D688[set][4].height << 8) | 1,
-                              wp->word_10);
+        hud_sprite_draw_color(&Gauge_enemy_sprite_tbl[set][3], x - len + 1, y,
+                              (Gauge_enemy_sprite_tbl[set][3].height << 8) | len, wp->word_10);
+        hud_sprite_draw_color(&Gauge_enemy_sprite_tbl[set][4], x - len, y,
+                              (Gauge_enemy_sprite_tbl[set][4].height << 8) | 1, wp->word_10);
     }
-    hud_sprite_draw(&D_8008D688[set][2], x - full, y, (D_8008D688[set][2].height << 8) | full);
+    hud_sprite_draw(&Gauge_enemy_sprite_tbl[set][2], x - full, y,
+                    (Gauge_enemy_sprite_tbl[set][2].height << 8) | full);
 }
 
 void gauge_boss_draw(CODE5C_SLOT *wp)
@@ -488,7 +491,7 @@ void gauge_boss_draw(CODE5C_SLOT *wp)
     sint32 x;
     sint32 y;
 
-    D_80098B18 |= 4;
+    Gauge_drawn |= 4;
     shift = wp->byte_0C;
     mask  = (1 << shift) - 1;
     if (*(sint16 *)((uint8 *)&Game_work + 0x5C) > 0)
@@ -500,7 +503,7 @@ void gauge_boss_draw(CODE5C_SLOT *wp)
         len = 0;
     }
     full = *(sint16 *)((uint8 *)&Game_work + 0x5E) >> shift;
-    if (wp->byte_0E != 0)
+    if (wp->slide_0E != 0)
     {
         x = wp->x_14;
         y = wp->y_16;
@@ -510,7 +513,7 @@ void gauge_boss_draw(CODE5C_SLOT *wp)
         x = 0;
         y = 0x18;
     }
-    if (wp->byte_0D != 0)
+    if (wp->state_0D != 0)
     {
         x += wp->x_18;
         y += wp->y_1A;
@@ -629,38 +632,38 @@ void hud_sprite_draw_color(CODE5C_SPRITE *spr, sint16 x, sint16 y, uint16 size, 
 
 void Gauge_life_keep(void)
 {
-    D_800BBD84[0] = 1;
+    Gauge_life_show[0] = 1;
 }
 
 // Sets the life gauge's extra animated sprite to stay on (1 shows it for one frame,
 // 0 hides it); called while an enemy chases the player.
-void func_8005D4D4(void)
+void Gauge_life_alert(void)
 {
-    D_800BBD84[0] = 2;
+    Gauge_life_show[0] = 2;
 }
 
 void Gauge_life_auto_hide(void)
 {
-    D_800BBD84[0] = 0;
+    Gauge_life_show[0] = 0;
 }
 
 void gauge_show(void)
 {
-    if (D_800BBD84[1] == 0)
+    if (Gauge_life_show[1] == 0)
     {
-        D_800BBD84[1] = 2;
-        D_800BBD81    = 0x1C;
+        Gauge_life_show[1] = 2;
+        Gauge_life_timer   = 0x1C;
     }
 }
 
 void Gauge_hide(void)
 {
-    if (D_800BBD84[3] != 1)
+    if (Gauge_life_show[3] != 1)
     {
-        if ((uint8)(D_800BBD85 - 1) < 2)
+        if ((uint8)(Gauge_life_mode - 1) < 2)
         {
-            D_800BBD85 = 3;
-            D_800BBD81 = 6;
+            Gauge_life_mode  = 3;
+            Gauge_life_timer = 6;
         }
     }
 }
@@ -688,7 +691,7 @@ found:
     Gauge_work[i + 2].owner_20  = owner;
     Gauge_work[i + 2].active_00 = 3;
     Gauge_work[i + 2].byte_0C   = kind;
-    Gauge_work[i + 2].byte_0D   = 1;
+    Gauge_work[i + 2].state_0D  = 1;
 }
 
 // word_10 is indexed from slot 2 (retail recomputes i * 0x24 for it instead of reusing the
@@ -714,7 +717,7 @@ found:
     Gauge_work[i + 2].x_18      = x;
     Gauge_work[i + 2].y_1A      = y;
     Gauge_work[i + 2].active_00 = 3;
-    Gauge_work[i + 2].byte_0D   = 1;
+    Gauge_work[i + 2].state_0D  = 1;
     Gauge_work[i + 2].byte_0C   = kind;
     (&Gauge_work[2])[i].word_10 = value;
     Gauge_work[i + 2].owner_20  = owner;
@@ -766,23 +769,23 @@ void Gauge_clear(void)
 
 void Gauge_boss_set(sint16 arg0, sint16 arg1, uint8 arg2)
 {
-    D_800BBE2C.byte = 3;
-    D_800BBE44.half = arg0;
-    D_800BBE46      = arg1;
-    D_800BBE38.byte = arg2;
-    D_800BBE39      = 1;
+    Gauge_boss_active.byte = 3;
+    Gauge_boss_x.half      = arg0;
+    Gauge_boss_y           = arg1;
+    Gauge_boss_shift.byte  = arg2;
+    Gauge_boss_offset_on   = 1;
 }
 
 void Gauge_boss_clear(void)
 {
-    D_800BBE2C.word = 0;
-    D_800BBE30      = 0;
-    D_800BBE34      = 0;
-    D_800BBE38.word = 0;
-    D_800BBE3C      = 0;
-    D_800BBE40      = 0;
-    D_800BBE44.word = 0;
-    D_800BBE48      = 0;
+    Gauge_boss_active.word = 0;
+    D_800BBE30             = 0;
+    D_800BBE34             = 0;
+    Gauge_boss_shift.word  = 0;
+    D_800BBE3C             = 0;
+    D_800BBE40             = 0;
+    Gauge_boss_x.word      = 0;
+    D_800BBE48             = 0;
 }
 
 sint32 Gauge_life_hit_show(sint32 arg0)
@@ -792,7 +795,7 @@ sint32 Gauge_life_hit_show(sint32 arg0)
     fail:
         return 0;
     }
-    switch (D_800BBD85)
+    switch (Gauge_life_mode)
     {
         case 0:
         case 3:
@@ -801,9 +804,9 @@ sint32 Gauge_life_hit_show(sint32 arg0)
                 goto fail;
             }
             gauge_show();
-            D_800BBD82 = 0;
-            D_800BBD83 = 0;
-            D_800BBD90 = 0;
+            Gauge_life_idle  = 0;
+            Gauge_life_still = 0;
+            Gauge_life_count = 0;
             break;
     }
     return 1;
@@ -815,40 +818,40 @@ uint8 Gauge_hold_get(void)
     {
         return 0;
     }
-    return D_800BBD84[3];
+    return Gauge_life_show[3];
 }
 
 sint32 Gauge_hold_state(void)
 {
-    return D_800BBD84[3];
+    return Gauge_life_show[3];
 }
 
-void func_8005D96C(void)
+void gauge_nop_d96c(void)
 {
 }
 
-void func_8005D974(void)
+void gauge_nop_d974(void)
 {
 }
 
 // Restarts the buster refill counter (Gauge_work[1].count_0F) after a shot.
 void Gauge_buster_recharge_reset(void)
 {
-    D_800BBDAB = 0;
+    Gauge_buster_count = 0;
 }
 
 void Gauge_show_hold(void)
 {
     if (Pl_invincible_timer <= 0)
     {
-        D_800BBD84[3] = 1;
+        Gauge_life_show[3] = 1;
         gauge_show();
     }
 }
 
 void Gauge_show_release(void)
 {
-    D_800BBD84[3] = 0;
+    Gauge_life_show[3] = 0;
     Gauge_hide();
 }
 
@@ -860,14 +863,14 @@ void Pl_life_full(void)
 
 sint32 Gauge_hold_end(sint32 arg0)
 {
-    if (arg0 != 0 && D_800BBD84[3] != 0)
+    if (arg0 != 0 && Gauge_life_show[3] != 0)
     {
-        D_800BBD84[3] = 0;
-        D_800BBD85    = 3;
-        D_800BBD81    = 6;
+        Gauge_life_show[3] = 0;
+        Gauge_life_mode    = 3;
+        Gauge_life_timer   = 6;
         return 0;
     }
-    return D_800BBD84[3] == 0;
+    return Gauge_life_show[3] == 0;
 }
 
 sint32 Pl_life_refill(sint32 arg0)
@@ -929,7 +932,7 @@ void Automap_reset(sint32 arg0)
     }
     else
     {
-        Mem_copy_blocks(&D_800B7030, Automap_visited, 0x50);
+        Mem_copy_blocks(&Save_automap, Automap_visited, 0x50);
     }
 }
 
@@ -937,7 +940,7 @@ void Automap_room_set(sint32 arg0)
 {
     sint32 i;
 
-    D_80098004 = 0;
+    Automap_flag = 0;
     if (arg0 != 0)
     {
         for (i = 0; i < 0x40; i++)
@@ -949,10 +952,10 @@ void Automap_room_set(sint32 arg0)
             if (Automap_room_tbl[i].stage == Game_work.stage_no &&
                 Automap_room_tbl[i].room == (sint8)Game_work.area_no)
             {
-                D_80098004 = 3;
-                D_8009878C = arg0;
-                D_80098794 = i;
-                D_8009882C = Automap_room_tbl[i].value;
+                Automap_flag        = 3;
+                automap_cell_tbl    = arg0;
+                automap_room_no     = i;
+                automap_visited_ptr = Automap_room_tbl[i].value;
                 return;
             }
         }
@@ -979,21 +982,21 @@ void automap_visit(void)
     sint32 i;
     uint8 *map;
 
-    dx = D_80098038;
-    dz = D_80098044;
-    if (D_80098004 & 1)
+    dx = Automap_near_x_tbl;
+    dz = Automap_near_z_tbl;
+    if (Automap_flag & 1)
     {
-        width  = Automap_room_tbl[D_80098794].width;
-        px     = (-Automap_room_tbl[D_80098794].x + Player_work.position.x) >> 9;
-        height = Automap_room_tbl[D_80098794].height;
-        pz     = (-Automap_room_tbl[D_80098794].z + Player_work.position.z) >> 9;
+        width  = Automap_room_tbl[automap_room_no].width;
+        px     = (-Automap_room_tbl[automap_room_no].x + Player_work.position.x) >> 9;
+        height = Automap_room_tbl[automap_room_no].height;
+        pz     = (-Automap_room_tbl[automap_room_no].z + Player_work.position.z) >> 9;
         for (i = 0; i < 9; i++)
         {
             x = px + dx.v[i];
             z = pz + dz.v[i];
             if ((uint32)x < width && (uint32)z < height)
             {
-                map = (uint8 *)D_8009882C + ((sint32)(width * z + x) >> 3);
+                map = (uint8 *)automap_visited_ptr + ((sint32)(width * z + x) >> 3);
                 *map &= ~(0x80 >> (x & 7));
             }
         }
@@ -1010,26 +1013,26 @@ void automap_draw(void)
     sint32 room_x;
     sint32 room_z;
 
-    if (*((sint8 *)&Game_work + 0x59) == 0 && (D_80098004 & 2))
+    if (*((sint8 *)&Game_work + 0x59) == 0 && (Automap_flag & 2))
     {
-        if (D_8009801C == 0)
+        if (gauge_slide_on == 0)
         {
-            D_80098014 = 8;
-            D_80098018 = 0x60;
+            automap_x = 8;
+            automap_y = 0x60;
         }
-        room_x     = Automap_room_tbl[D_80098794].x;
-        room_z     = Automap_room_tbl[D_80098794].z;
-        pos.x      = D_80098014;
-        cell.x     = ((Player_work.position.x - room_x) >> 9) - 5;
-        cell.y     = ((Player_work.position.z - room_z) >> 9) - 5;
-        size.x     = 0xB;
-        pos.y      = D_80098018;
-        size.y     = 0xB;
-        rect.w     = 0x36;
-        rect.h     = 0x36;
-        rect.x     = pos.x + 6;
-        D_80098034 = 6;
-        rect.y     = pos.y - 0x3C;
+        room_x            = Automap_room_tbl[automap_room_no].x;
+        room_z            = Automap_room_tbl[automap_room_no].z;
+        pos.x             = automap_x;
+        cell.x            = ((Player_work.position.x - room_x) >> 9) - 5;
+        cell.y            = ((Player_work.position.z - room_z) >> 9) - 5;
+        size.x            = 0xB;
+        pos.y             = automap_y;
+        size.y            = 0xB;
+        rect.w            = 0x36;
+        rect.h            = 0x36;
+        rect.x            = pos.x + 6;
+        automap_cell_size = 6;
+        rect.y            = pos.y - 0x3C;
         automap_map_draw(&pos, &size, &cell, &rect);
         automap_window_draw(&rect);
     }
@@ -1054,7 +1057,7 @@ void Automap_screen_update(void)
     uint32 mw;
     uint32 mh;
 
-    if (D_80098004 & 2)
+    if (Automap_flag & 2)
     {
         pad = Joy1.held;
         if (pad & 0x10)
@@ -1089,12 +1092,12 @@ void Automap_screen_update(void)
         {
             Automap_scroll_y = 0x20;
         }
-        scale      = 6;
-        w          = 0x140 / scale;
-        h          = 0xF0 / scale;
-        D_80098034 = scale;
-        size.x = mw = Automap_room_tbl[D_80098794].width;
-        size.y = mh = Automap_room_tbl[D_80098794].height;
+        scale             = 6;
+        w                 = 0x140 / scale;
+        h                 = 0xF0 / scale;
+        automap_cell_size = scale;
+        size.x = mw = Automap_room_tbl[automap_room_no].width;
+        size.y = mh = Automap_room_tbl[automap_room_no].height;
         cell.x      = 0;
         cell.y      = 0;
         rect.x      = 0;
@@ -1130,8 +1133,8 @@ void automap_map_draw(CODE5C_POINT *pos, CODE5C_POINT *size, CODE5C_POINT *cell,
     if ((sint16)rect->x + (sint16)rect->w >= 0)
     {
         arrow                = CODE5C_PRIM(POLY_G4);
-        width                = Automap_room_tbl[D_80098794].width;
-        height               = Automap_room_tbl[D_80098794].height;
+        width                = Automap_room_tbl[automap_room_no].width;
+        height               = Automap_room_tbl[automap_room_no].height;
         CODE5C_PRIM(POLY_G4) = arrow + 1;
         // The tags are stored through plain casts and the colour words through a word
         // view; the different alias classes give retail's load/store order.
@@ -1142,13 +1145,13 @@ void automap_map_draw(CODE5C_POINT *pos, CODE5C_POINT *size, CODE5C_POINT *cell,
         ((CODE5C_G4_WORDS *)arrow)->rgb3 = 0xFF;
         angle                            = -Player_work.rotation.y;
         x                                = pos->x +
-            (((Player_work.position.x - Automap_room_tbl[D_80098794].x) >> 9) - cell->x) *
-                D_80098034 +
-            ((uint32)D_80098034 >> 1);
+            (((Player_work.position.x - Automap_room_tbl[automap_room_no].x) >> 9) - cell->x) *
+                automap_cell_size +
+            ((uint32)automap_cell_size >> 1);
         y = pos->y -
-            (((Player_work.position.z - Automap_room_tbl[D_80098794].z) >> 9) - cell->y) *
-                D_80098034 -
-            ((uint32)D_80098034 >> 1);
+            (((Player_work.position.z - Automap_room_tbl[automap_room_no].z) >> 9) - cell->y) *
+                automap_cell_size -
+            ((uint32)automap_cell_size >> 1);
         arrow->x0 = ((rsin(angle - 0x40) * 6 + 0x800) >> 12) + x;
         arrow->y0 = ((rcos(angle - 0x40) * 6 + 0x800) >> 12) + y;
         arrow->x1 = ((rsin(angle + 0x40) * 6 + 0x800) >> 12) + x;
@@ -1160,7 +1163,7 @@ void automap_map_draw(CODE5C_POINT *pos, CODE5C_POINT *size, CODE5C_POINT *cell,
         addPrim(&Disp_env_ptr->tag78, arrow);
 
         area = CODE5C_PRIM(DR_AREA)++;
-        SetDrawArea(area, &D_80098050[CODE800133D8_DISPLAY_INDEX]);
+        SetDrawArea(area, &Automap_draw_area[CODE800133D8_DISPLAY_INDEX]);
         addPrim(&Disp_env_ptr->tag78, area);
 
         for (j = 0; j < size->y; j++)
@@ -1171,21 +1174,23 @@ void automap_map_draw(CODE5C_POINT *pos, CODE5C_POINT *size, CODE5C_POINT *cell,
                 {
                     cx = cell->x + i;
                     if (cx < width &&
-                        (sint8)(((uint8 *)D_8009882C)[(sint32)(width * (cell->y + j) + cx) >> 3]
+                        (sint8)(((uint8 *)
+                                  automap_visited_ptr)[(sint32)(width * (cell->y + j) + cx) >> 3]
                                 << (cx & 7)) >= 0)
                     {
                         p            = CODE5C_PRIM(CODE5C_FT4_WORDS)++;
                         *(uint32 *)p = 0x09000000;
                         p->rgb0      = 0x2EC0C0C0;
-                        left         = pos->x + i * D_80098034;
-                        right        = left + D_80098034;
-                        bottom       = pos->y - j * D_80098034;
-                        top          = bottom - D_80098034;
+                        left         = pos->x + i * automap_cell_size;
+                        right        = left + automap_cell_size;
+                        bottom       = pos->y - j * automap_cell_size;
+                        top          = bottom - automap_cell_size;
                         p->xy0       = (top << 16) | (left & 0xFFFF);
                         p->xy1       = (top << 16) | (right & 0xFFFF);
                         p->xy2       = (bottom << 16) | (left & 0xFFFF);
                         p->xy3       = (bottom << 16) | (right & 0xFFFF);
-                        switch (*((uint8 *)D_8009878C + (cell->y + j) * width + (cell->x + i)))
+                        switch (*((uint8 *)automap_cell_tbl + (cell->y + j) * width +
+                                  (cell->x + i)))
                         {
                             default:
                             case 0:
@@ -1385,9 +1390,9 @@ sint16 Pl_invisible_get(void)
 // Sub_screen_main runs.
 void Sub_screen_open(void)
 {
-    D_800A38F0 = 0;
-    D_800A38F8 = *((uint8 *)&Player_work + 0x450);
-    D_800A38F9 = *((uint8 *)&Player_work + 0x451);
-    D_800A38FA = *((uint8 *)&Player_work + 0x452);
-    D_800A38FB = Player_work.weapon_right_no;
+    Sub_screen_work        = 0;
+    D_800A38F8             = *((uint8 *)&Player_work + 0x450);
+    D_800A38F9             = *((uint8 *)&Player_work + 0x451);
+    D_800A38FA             = *((uint8 *)&Player_work + 0x452);
+    Sub_screen_weapon_save = Player_work.weapon_right_no;
 }

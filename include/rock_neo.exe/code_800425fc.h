@@ -71,14 +71,14 @@ typedef struct
     C800425FC_PART weapon_data[16];
 } C800425FC_ACT;
 
-extern uint8 D_80089A84[];
+extern uint8 Weapon_anim_tbl[];
 extern uint8 Game_work[];
 void Pl_move(C800425FC_ACT *ap, sint32 b, sint32 c, sint32 d);
 void Pl_special_recoil(C800425FC_ACT *ap);
 void Pl_special_lunge(C800425FC_ACT *ap);
-extern uint8 D_80089A85[];
-extern uint8 D_80089A86[];
-extern uint8 D_80089A87[];
+extern uint8 Weapon_anim_fire[]; // Weapon_anim_tbl + 1
+extern uint8 Weapon_anim_end[]; // Weapon_anim_tbl + 2
+extern uint8 Weapon_anim_repeat[]; // Weapon_anim_tbl + 3: 1 if it keeps firing
 
 // Defined with the player's work type elsewhere; declared without parameters here.
 void Pl_Char_Set();

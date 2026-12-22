@@ -30,7 +30,7 @@ void st1a_w50_26_main_variant_0(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x3C)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x3C)
             {
                 wp->routine_1++;
             }
@@ -43,7 +43,7 @@ void st1a_w50_26_main_variant_0(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 0xD && scene->value_10 == 0x14)
+            if (scene->u_8.b.sub_no == 0xD && scene->frame_10 == 0x14)
             {
                 wp->routine_1++;
             }
@@ -65,7 +65,7 @@ void st1a_w50_26_main_variant_1(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x3C)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x3C)
             {
                 wp->routine_1++;
             }
@@ -78,7 +78,7 @@ void st1a_w50_26_main_variant_1(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 0xD && scene->value_10 == 0x14)
+            if (scene->u_8.b.sub_no == 0xD && scene->frame_10 == 0x14)
             {
                 wp->routine_1++;
             }
@@ -100,13 +100,13 @@ void st1a_w50_26_main_variant_2(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 3)
+            if (scene->u_8.b.sub_no == 3)
             {
-                if (scene->value_10 >= 5 && scene->value_10 < 0x36)
+                if (scene->frame_10 >= 5 && scene->frame_10 < 0x36)
                 {
                     st1a_w50_26_variant_2_draw(wp, scene);
                 }
-                if (scene->value_10 == 0x3F)
+                if (scene->frame_10 == 0x3F)
                 {
                     wp->routine_1++;
                 }
@@ -129,7 +129,7 @@ void st1a_w50_26_main_variant_3(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xE)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0xE)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -143,7 +143,7 @@ void st1a_w50_26_main_variant_3(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -165,7 +165,7 @@ void st1a_w50_26_main_variant_4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xA)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0xA)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -179,7 +179,7 @@ void st1a_w50_26_main_variant_4(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -201,7 +201,7 @@ void st1a_w50_26_main_variant_5(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 5 && scene->value_10 == 8)
+            if (scene->u_8.b.sub_no == 5 && scene->frame_10 == 8)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -215,7 +215,7 @@ void st1a_w50_26_main_variant_5(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -237,7 +237,7 @@ void st1a_w50_26_main_variant_6(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0xC)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0xC)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -251,7 +251,7 @@ void st1a_w50_26_main_variant_6(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -273,7 +273,7 @@ void st1a_w50_26_main_variant_7(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 8)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 8)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -287,7 +287,7 @@ void st1a_w50_26_main_variant_7(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -309,7 +309,7 @@ void st1a_w50_26_main_variant_8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
     switch (wp->routine_1)
     {
         case 0:
-            if (scene->u_8.byte[1] == 4 && scene->value_10 == 8)
+            if (scene->u_8.b.sub_no == 4 && scene->frame_10 == 8)
             {
                 st1a_w48_1c_open(wp);
                 wp->routine_1++;
@@ -323,7 +323,7 @@ void st1a_w50_26_main_variant_8(ST1A_50 *wp, STAGE_SCENE_WORK *scene, STCOM_SVEC
             }
             break;
         case 2:
-            if (scene->u_8.byte[1] == 6 && scene->value_10 == 0x1E)
+            if (scene->u_8.b.sub_no == 6 && scene->frame_10 == 0x1E)
             {
                 wp->routine_1++;
             }
@@ -368,7 +368,7 @@ void st1a_w50_26_variant_2_draw(ST1A_50 *wp, STAGE_SCENE_WORK *scene)
     STCOM23_PACKET *packet;
 
     pos    = &wp->pos_38;
-    step   = (uint8)(scene->value_10 - 5);
+    step   = (uint8)(scene->frame_10 - 5);
     packet = Billboard_alloc();
     if (step < 0x10)
     {
@@ -402,7 +402,7 @@ void st1a_w48_1c_open(ST1A_50 *wp)
         fx->flags_0   = 1;
         fx->kind_2    = 0x1C;
         fx->variant_3 = 0;
-        fx->value_C   = wp->value_1;
+        fx->value_C   = wp->work_id_1;
         fx->value_D   = wp->variant_3;
     }
 }

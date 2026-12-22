@@ -17,18 +17,18 @@ void st0e_em3e_init(ST0E_ACTOR *wp)
     wp->rotation.y   = (rand() & 0x1F) << 7;
     wp->rotation.z   = 0;
     wp->velocity.v.x = wp->velocity.v.y = wp->velocity.v.z = 0;
-    wp->value_4C = wp->value_4E = wp->value_50 = 0;
+    wp->acc_x_4C = wp->acc_y_4E = wp->acc_z_50 = 0;
     Model_work_init(wp, NULL);
     Search_Player_Init(&wp->ctl, 9, -0x60);
-    wp->data_78          = st0e_em3e_box;
-    wp->value_6E = wp->value_B0 = Em_param_tbl[wp->kind_2]->life_8 * 16;
-    wp->position.y       = -0x200;
-    wp->value_74         = 1;
-    wp->ctl.value_10     = 0;
-    wp->ctl.hit_14       = 0;
-    wp->ctl.hit.flags_0      = 0;
-    wp->ctl.hit.value_4      = 0;
-    wp->ctl.hit.value_8      = 0;
+    wp->box_78          = st0e_em3e_box;
+    wp->life_6E = wp->life_max_B0 = Em_param_tbl[wp->kind_2]->life_8 * 16;
+    wp->position.y   = -0x200;
+    wp->air_flag_74  = 1;
+    wp->ctl.found_10 = 0;
+    wp->ctl.hit_14   = 0;
+    wp->ctl.hit.flags_0 = 0;
+    wp->ctl.hit.value_4 = 0;
+    wp->ctl.hit.power_8 = 0;
     wp->position_fixed.y = -0x2000000;
     EM_Char_Set(wp, 3, 0);
     wp->routine_0 = 1;
@@ -51,14 +51,14 @@ void st0e_em3e_main(ST0E_ACTOR *wp)
     ctl                     = &wp->ctl;
     wp->scale.v.pad         = 0x4210;
     wp->anim_prev_AD        = wp->anim_AC;
-    if (wp->value_80 >= 2500 * 2500 && !(wp->flags_6 & 0x80))
+    if (wp->dist_80 >= 2500 * 2500 && !(wp->flags_6 & 0x80))
     {
         wp->routine_0 = 2;
         wp->routine_1 = 0;
         return;
     }
     st0e_em3e_damage(wp);
-    ctl->value_10 = Search_Player(ctl, wp);
+    ctl->found_10 = Search_Player(ctl, wp);
     st0e_em3e_action_tbl[wp->routine_1](wp);
     if (wp->routine_0 != 2)
     {
@@ -71,7 +71,7 @@ void st0e_em3e_main(ST0E_ACTOR *wp)
             EM_Char_Move(wp);
         }
         st0e_em3e_wall_check(wp);
-        if (wp->value_6E != 0)
+        if (wp->life_6E != 0)
         {
             st0e_em3e_atari_set(wp);
         }
@@ -86,7 +86,7 @@ void st0e_em3e_damage(ST0E_ACTOR *wp)
 {
     uint32 hit;
     sint32 damage;
-    if (wp->value_6E != 0)
+    if (wp->life_6E != 0)
     {
         hit = wp->ctl.hit.flags_0;
         if (hit & 0x38000000)
@@ -94,17 +94,17 @@ void st0e_em3e_damage(ST0E_ACTOR *wp)
             damage = hit & 0xFFFFFF;
             if (damage != 0)
             {
-                wp->value_6E -= damage;
+                wp->life_6E -= damage;
                 Sound_call2(0xA0, &wp->position);
                 wp->scale.v.pad = 0x7FFF;
-                if (wp->value_6E <= 0)
+                if (wp->life_6E <= 0)
                 {
                     wp->anim_AC      = 4;
                     wp->velocity.v.y = -0x280;
-                    wp->value_6E     = 0;
+                    wp->life_6E      = 0;
                     wp->velocity.v.x = 0;
-                    wp->value_4E     = 0x40;
-                    wp->value_74     = 1;
+                    wp->acc_y_4E     = 0x40;
+                    wp->air_flag_74  = 1;
                     wp->routine_1    = 4;
                     wp->routine_2    = 0;
                 }
@@ -120,7 +120,7 @@ void st0e_em3e_wall_check(ST0E_ACTOR *wp)
     {
         wp->ctl.hit_14 |= 1;
     }
-    if (wp->value_74 == 0)
+    if (wp->air_flag_74 == 0)
     {
         wp->ctl.hit_14 |= 2;
     }
@@ -130,8 +130,8 @@ void st0e_em3e_atari_set(ST0E_ACTOR *wp)
 {
     wp->ctl.hit.flags_0 = 0;
     wp->ctl.pos_18  = wp->position;
-    Set_Atari(&wp->ctl.pos_18, 0x40, 0, 0x8000, wp->value_1, &wp->ctl.hit,
-                  wp->ctl.hit.value_8 | 0x4000000, 0, 0);
+    Set_Atari(&wp->ctl.pos_18, 0x40, 0, 0x8000, wp->work_id_1, &wp->ctl.hit,
+                  wp->ctl.hit.power_8 | 0x4000000, 0, 0);
 }
 
 void st0e_em3e_action_3_start(ST0E_ACTOR *wp)
@@ -139,14 +139,14 @@ void st0e_em3e_action_3_start(ST0E_ACTOR *wp)
     ST0E_ACTOR_CTL *ctl;
 
     ctl = &wp->ctl;
-    if (wp->ctl.value_10 != 0)
+    if (wp->ctl.found_10 != 0)
     {
         if (wp->routine_1 == 1)
         {
             wp->anim_AC      = 1;
             wp->velocity.v.x = 0x180;
             wp->velocity.v.y = -0xF0;
-            wp->value_4E     = 0;
+            wp->acc_y_4E     = 0;
             Sound_call2(0x158, &wp->position);
             wp->routine_2 = 0;
         }
@@ -154,8 +154,8 @@ void st0e_em3e_action_3_start(ST0E_ACTOR *wp)
         {
             wp->velocity.v.x    = 0x180;
             wp->velocity.v.y    = 0;
-            wp->value_4E        = 0;
-            wp->ctl.hit.value_8 = Em_param_tbl[wp->kind_2]->value_A;
+            wp->acc_y_4E        = 0;
+            wp->ctl.hit.power_8 = Em_param_tbl[wp->kind_2]->power_A;
             wp->routine_2       = 1;
         }
         ctl->hit.timer_10 = 0x3C;
@@ -165,10 +165,10 @@ void st0e_em3e_action_3_start(ST0E_ACTOR *wp)
 
 void st0e_em3e_action_0(STAGE_OBJ *wp)
 {
-    Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, wp->value_44.words.integer,
-                  (sint16)wp->value_48.words.fraction);
+    Obj_pos_set(wp, (sint16)wp->vel_xy_44.words.fraction, wp->vel_xy_44.words.integer,
+                  (sint16)wp->vel_z_48.words.fraction);
     st0e_em3e_top_limit(wp);
-    if (wp->value_A7 != 0)
+    if (wp->step_ctl_A7 != 0)
     {
         st0e_em3e_action_1_start(wp);
     }
@@ -192,8 +192,8 @@ void st0e_em3e_action_1(ST0E_ACTOR *wp)
 
 void st0e_em3e_action_2(STAGE_OBJ *wp)
 {
-    Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, wp->value_44.words.integer,
-                  (sint16)wp->value_48.words.fraction);
+    Obj_pos_set(wp, (sint16)wp->vel_xy_44.words.fraction, wp->vel_xy_44.words.integer,
+                  (sint16)wp->vel_z_48.words.fraction);
     st0e_em3e_bottom_limit(wp);
     if (wp->routine_2 == 0)
     {
@@ -203,20 +203,21 @@ void st0e_em3e_action_2(STAGE_OBJ *wp)
     st0e_em3e_action_2_next(wp);
 }
 
-// Until value_A7 (landed) is set, falls at 0xF0 while value_A4 is 9; then stops and goes on.
+// Falls at 0xF0 from frame 9 until the animation reaches a control step (step_ctl_A7, landed);
+// then stops and goes on.
 void st0e_em3e_fall_step(ST0E_ACTOR *wp)
 {
-    if (wp->value_A7 != 0)
+    if (wp->step_ctl_A7 != 0)
     {
         wp->anim_AC = 2;
         if (wp->routine_1 == 3)
         {
-            wp->ctl.hit.value_8 = Em_param_tbl[wp->kind_2]->value_A;
+            wp->ctl.hit.power_8 = Em_param_tbl[wp->kind_2]->power_A;
         }
         wp->velocity.v.y = 0;
         wp->routine_2++;
     }
-    else if (wp->value_A4 == 9)
+    else if (wp->frame_A4 == 9)
     {
         wp->velocity.v.y = 0xF0;
     }
@@ -243,8 +244,8 @@ void st0e_em3e_action_3(STAGE_OBJ *wp)
     wp->rotation.y = (wp->rotation.y +
                       Muku(&wp->position, &Player_work.position, wp->rotation.y, 0x60)) &
                      0xFFF;
-    Obj_pos_set(wp, (sint16)wp->value_44.words.fraction, wp->value_44.words.integer,
-                  (sint16)wp->value_48.words.fraction);
+    Obj_pos_set(wp, (sint16)wp->vel_xy_44.words.fraction, wp->vel_xy_44.words.integer,
+                  (sint16)wp->vel_z_48.words.fraction);
     st0e_em3e_bottom_limit(wp);
     if (wp->routine_2 == 0)
     {
@@ -273,7 +274,7 @@ void st0e_em3e_action_3_end(ST0E_ACTOR *wp)
     }
     if (done)
     {
-        wp->ctl.hit.value_8 = 0;
+        wp->ctl.hit.power_8 = 0;
         st0e_em3e_action_0_start(wp);
     }
 }
@@ -304,7 +305,7 @@ void st0e_em3e_action_4(ST0E_ACTOR *wp)
     else
     {
         Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, wp->velocity.v.z);
-        wp->velocity.v.y += wp->value_4E;
+        wp->velocity.v.y += wp->acc_y_4E;
     }
 }
 
@@ -313,7 +314,7 @@ void st0e_em3e_action_0_start(ST0E_ACTOR *wp)
     wp->anim_AC      = 3;
     wp->velocity.v.x = 0x100;
     wp->velocity.v.y = -0xF0;
-    wp->value_4E     = 0;
+    wp->acc_y_4E     = 0;
     wp->ctl.hit.value_C  = st0e_em3e_speed_tbl[rand() & 3];
     wp->routine_1    = 0;
     wp->routine_2    = 0;
@@ -332,7 +333,7 @@ void st0e_em3e_action_2_start(ST0E_ACTOR *wp)
     wp->anim_AC      = 1;
     wp->velocity.v.y = -0xF0;
     wp->ctl.hit.timer_10 = 0x3C;
-    wp->value_4E     = 0;
+    wp->acc_y_4E     = 0;
     wp->routine_1    = 2;
     wp->routine_2    = 0;
     wp->velocity.v.x = wp->ctl.hit.value_C;
@@ -342,9 +343,9 @@ void st0e_em3e_top_limit(STAGE_OBJ *wp)
 {
     if (wp->position.y < -0x32C)
     {
-        wp->position.y             = -0x32C;
-        wp->position_fixed.v.y     = -0x032C0000;
-        wp->value_44.words.integer = 0;
+        wp->position.y              = -0x32C;
+        wp->position_fixed.v.y      = -0x032C0000;
+        wp->vel_xy_44.words.integer = 0;
     }
 }
 
@@ -352,9 +353,9 @@ void st0e_em3e_bottom_limit(STAGE_OBJ *wp)
 {
     if (wp->position.y >= -0x1FF)
     {
-        wp->position.y             = -0x200;
-        wp->position_fixed.v.y     = -0x02000000;
-        wp->value_44.words.integer = 0;
+        wp->position.y              = -0x200;
+        wp->position_fixed.v.y      = -0x02000000;
+        wp->vel_xy_44.words.integer = 0;
     }
 }
 
@@ -390,7 +391,7 @@ void st0e_pickup_move(ST0E_PROP *wp)
     {
         wp->position.y -= 0x20;
         wp->position_fixed.y = wp->position.y << 16;
-        Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, &wp->ctl.hit_8, 0x4880000, 0,
+        Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->work_id_1, &wp->ctl.hit_8, 0x4880000, 0,
                       0x80);
         wp->position.y += 0x20;
         wp->position_fixed.y = wp->position.y << 16;
@@ -409,7 +410,7 @@ void st0e_pickup_init(ST0E_PROP *wp)
     wp->velocity.words[1] = 0;
     wp->spin_64.w         = 0;
     wp->value_70          = 0;
-    wp->value_74          = 0;
+    wp->air_word_74       = 0;
     wp->rotation.v.x      = 0x400;
     wp->rotation.v.z      = 0;
     wp->flags_0 |= 6;
@@ -423,7 +424,7 @@ void st0e_pickup_init(ST0E_PROP *wp)
     scale.y = 0x200;
     scale.z = 0x200;
     ScaleMatrix(m, &scale);
-    wp->data_78               = st0e_pickup_box;
+    wp->box_78                = st0e_pickup_box;
     wp->value_6E              = 0x400;
     wp->value_10              = 0;
     wp->routine_0             = 1;

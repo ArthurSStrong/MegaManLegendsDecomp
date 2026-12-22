@@ -198,13 +198,13 @@ void Cd_init(void)
     {
     }
 
-    D_80059BCA = 0; // stored twice in the original; both needed for the match
-    D_80059C00 = 0;
-    Cd_status  = 0;
-    D_80059C74 = 7;
-    Cd_mode    = 0;
-    D_80059C48 = 0;
-    D_80059BCA = 0; // stored twice in the original; both needed for the match
+    Cd_muted      = 0; // stored twice in the original; both needed for the match
+    Cd_ring_write = 0;
+    Cd_status     = 0;
+    Cd_xa_state   = 7;
+    Cd_mode       = 0;
+    D_80059C48    = 0;
+    Cd_muted      = 0; // stored twice in the original; both needed for the match
 
     Cd_controlb_retry(CdlSetmode, &Cd_mode, Cd_result);
 
@@ -220,9 +220,9 @@ void Cd_init(void)
 
     Cd_wait          = 0;
     Cd_movie_playing = 0;
-    D_80059C24       = 0;
+    Cd_head_state    = 0;
     Cd_cmd_routine   = 0;
-    D_80059BC9       = 0;
+    Cd_play_mode     = 0;
 }
 
 void cd_cmd_nop(void)
@@ -314,7 +314,7 @@ void cd_cmd_play_movie(void)
             DecDCTReset(1);
             timeout = 0;
             Movie_start(Cd_cmd_exec_ptr->args.arg1);
-            D_80059BC9       = 3;
+            Cd_play_mode     = 3;
             Cd_movie_playing = 1;
             Movie_buf_idx    = 0;
             Vsync_wait       = VSYNC_60FPS;
@@ -458,7 +458,7 @@ void Cd_cmd_dequeue(void)
     }
 
     p[1].type      = 0;
-    D_80059C24     = 0;
+    Cd_head_state  = 0;
     Cd_cmd_routine = 0;
     Cd_cmd_write_ptr--;
 }
@@ -519,7 +519,7 @@ void Movie_start(sint32 file)
 
     Movie_buf_ready[0] = Movie_buf_ready[1] = Movie_buf_ready[2] = Movie_buf_ready[3] = 0;
 
-    D_80059C74        = 7;
+    Cd_xa_state       = 7;
     Cd_error_flags    = 0;
     Cd_sync_done      = 0;
     Movie_sector_wait = 0;
@@ -858,7 +858,7 @@ void intro_launch_game(void)
             loading_sprt[0].v0 = loading_sprt[1].v0 = 0;
 
             SetDrawMode(&loading_dr_mode[0], 0, 0, getTPage(0, 0, 640, 256), NULL);
-            SetDrawMode(&D_80059B4C, 0, 0, getTPage(0, 0, 640, 256), NULL);
+            SetDrawMode(&loading_dr_mode_1, 0, 0, getTPage(0, 0, 640, 256), NULL);
 
             Intro_routine_1++;
             break;

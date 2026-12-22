@@ -25,19 +25,19 @@ void st0e_em35_01_init(ST0E_ACTOR *wp)
     wp->scale.words[1] = 0x200;
     life               = Em_param_tbl[wp->kind_2]->life_8;
     wp->routine_0      = 1;
-    wp->value_6E       = life;
+    wp->life_6E        = life;
     wp->scale.v.pad    = 0x4210;
-    wp->value_74       = 1;
-    wp->data_78        = st0e_em35_01_box;
-    wp->value_B0       = life;
-    wp->value_B2       = life;
+    wp->air_flag_74    = 1;
+    wp->box_78         = st0e_em35_01_box;
+    wp->life_max_B0    = life;
+    wp->life_prev_B2   = life;
     wp->data_10        = st0e_em35_01_box;
     wp->anim_AC        = 0;
     EM_Char_Set(wp, 0, 0);
     wp->velocity.v.y = 0;
     wp->velocity.v.x = 0;
     wp->velocity.v.z = 0;
-    wp->value_4E     = 0x30;
+    wp->acc_y_4E     = 0x30;
     st0e_em35_01_main(wp);
 }
 
@@ -80,14 +80,14 @@ void st0e_em35_01_main(ST0E_ACTOR *wp)
         if (wp->routine_1 == 0)
         {
             Obj_pos_set(wp, wp->velocity.v.x, wp->velocity.v.y, 0);
-            wp->velocity.v.y += wp->value_4E;
+            wp->velocity.v.y += wp->acc_y_4E;
             Scr_collision_check(wp);
             ground = Scr_height_check(wp);
             if (ground - wp->position_prev.y < 0x10)
             {
                 wp->position.y       = ground;
                 wp->position_fixed.y = ground << 16;
-                wp->value_74         = 0;
+                wp->air_flag_74      = 0;
                 wp->routine_1        = 1;
                 Sound_call2(0x187, &wp->position);
             }
@@ -99,9 +99,9 @@ void st0e_em35_01_main(ST0E_ACTOR *wp)
         }
     }
     EM_Char_Move(wp);
-    wp->data_78 = st0e_em35_01_box2;
+    wp->box_78 = st0e_em35_01_box2;
     Scr_event_check(wp);
-    wp->data_78 = st0e_em35_01_box;
+    wp->box_78 = st0e_em35_01_box;
     Solid_set(wp, 1, 0, 0);
     if (wp->routine_1 != 0)
     {

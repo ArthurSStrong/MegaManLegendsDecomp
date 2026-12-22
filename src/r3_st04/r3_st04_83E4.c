@@ -8,7 +8,7 @@ void st04_shl2c_move(ST04_ROCK *wp)
     st04_shl2c_tbl[wp->routine_0](wp);
     wp->hit_BC[0] = 0;
     wp->pos_AC    = wp->position;
-    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->value_1, wp->hit_BC, 0x4000000, 0, 0x80);
+    Set_Atari(&wp->position, 0x20, 0, 0x8000, wp->work_id_1, wp->hit_BC, 0x4000000, 0, 0x80);
     Model_Shadow_Trans(wp, 0x14, 0x200, 0);
 }
 
@@ -47,9 +47,9 @@ void st04_shl2c_init(ST04_ROCK *wp)
     wp->color_B4            = 0x808080;
     wp->position_fixed_prev = wp->position_fixed;
     wp->position_prev       = wp->position;
-    wp->data_78             = st04_shl2c_box;
+    wp->box_78              = st04_shl2c_box;
     Scr_collision_check(wp);
-    wp->value_74 = 0;
+    wp->air_flag_74 = 0;
     wp->routine_0++;
 }
 
@@ -65,14 +65,14 @@ void st04_shl2c_main(ST04_ROCK *wp)
     st04_shl2c_velocity_apply(wp);
     if (wp->routine_2 != 0)
     {
-        wp->value_74   = 1;
-        wp->rotation.x = (wp->rotation.x + wp->spin_64) & 0xFFF;
-        wp->rotation.y = (wp->rotation.y + wp->spin_66) & 0xFFF;
-        wp->rotation.z = 0;
+        wp->air_flag_74 = 1;
+        wp->rotation.x  = (wp->rotation.x + wp->spin_64) & 0xFFF;
+        wp->rotation.y  = (wp->rotation.y + wp->spin_66) & 0xFFF;
+        wp->rotation.z  = 0;
     }
     else
     {
-        wp->value_74 = 0;
+        wp->air_flag_74 = 0;
     }
     RotMatrixYXZ(&wp->rotation, &wp->matrix.m);
     scale.x = scale.y = scale.z = 0x200;

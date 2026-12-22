@@ -7,7 +7,7 @@ void Sound_call2(sint16 id, void *args);
 #endif
 
 // Small data reached through $gp
-sint32 D_800986D0;
+sint32 item_drop_color_frame;
 
 void Effect_debris_init(CODE456_WORK *wp)
 {
@@ -15,7 +15,7 @@ void Effect_debris_init(CODE456_WORK *wp)
     {
         wp->routine_0 |= 2;
     }
-    Model_work_init(wp, &wp->flag_3);
+    Model_work_init(wp, &wp->variant_3);
     wp->routine_8++;
     Sound_call2(0x9B, &wp->snd_38.args);
     debris_tumble(wp);
@@ -31,13 +31,13 @@ void Effect_debris_move(CODE456_WORK *wp)
     old = wp->snd_38.pos;
     wp->mtx_18.tr.h.tx_lo += wp->mtx_18.tr.h.ty_hi;
     wp->snd_38.half[0] += wp->mtx_18.tr.h.tx_lo;
-    wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-    wp->snd_38.half[1] += wp->mtx_18.tr.h.value_2e;
+    wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+    wp->snd_38.half[1] += wp->mtx_18.tr.h.vy_2e;
     wp->mtx_18.tr.h.ty_lo += wp->mtx_18.tr.h.tz_hi;
     wp->snd_38.half[2] += wp->mtx_18.tr.h.ty_lo;
     cur = wp->snd_38.pos;
     debris_tumble(wp);
-    hit = Scr_move_check(&cur, &old, 1, &D_8008A310[wp->value_a]);
+    hit = Scr_move_check(&cur, &old, 1, &Debris_hit_box_tbl[wp->size_a]);
     if (hit)
     {
         wp->snd_38.pos.x = cur.x;
@@ -46,21 +46,21 @@ void Effect_debris_move(CODE456_WORK *wp)
         if (hit & 0x1000)
         {
             wp->snd_38.half[3] = (sint16)wp->snd_38.half[3] >> 1;
-            if ((wp->mtx_18.tr.h.value_2e >> 1) < 2)
+            if ((wp->mtx_18.tr.h.vy_2e >> 1) < 2)
             {
                 wp->timer_b = 1;
                 wp->routine_8++;
-                wp->mtx_18.tr.h.value_2e = 0;
-                wp->mtx_18.m[2][1]       = 0;
-                wp->mtx_18.m[2][0]       = 0;
-                wp->mtx_18.m[1][2]       = 0;
-                wp->mtx_18.m[1][0]       = 0;
-                wp->mtx_18.m[0][2]       = 0;
-                wp->mtx_18.m[0][1]       = 0;
+                wp->mtx_18.tr.h.vy_2e = 0;
+                wp->mtx_18.m[2][1]    = 0;
+                wp->mtx_18.m[2][0]    = 0;
+                wp->mtx_18.m[1][2]    = 0;
+                wp->mtx_18.m[1][0]    = 0;
+                wp->mtx_18.m[0][2]    = 0;
+                wp->mtx_18.m[0][1]    = 0;
                 wp->mtx_18.m[0][0] = wp->mtx_18.m[1][1] = wp->mtx_18.m[2][2] = wp->snd_38.half[3];
                 RotMatrixY(wp->rot_c, &wp->mtx_18);
             }
-            wp->mtx_18.tr.h.value_2e >>= 1;
+            wp->mtx_18.tr.h.vy_2e >>= 1;
         }
         Scr_vec_reflect(&wp->mtx_18.tr.h.tx_lo, hit);
     }
@@ -90,8 +90,8 @@ void Effect_debris_end(CODE456_WORK *wp)
 
 void Effect_debris_touch(CODE456_WORK *wp)
 {
-    wp->mtx_18.tr.h.value_2e = -0x28;
-    wp->mtx_18.tr.h.value_34 = 5;
+    wp->mtx_18.tr.h.vy_2e    = -0x28;
+    wp->mtx_18.tr.h.acc_y_34 = 5;
     wp->routine_8++;
 }
 
@@ -106,10 +106,10 @@ void Effect_debris_shrink(CODE456_WORK *wp)
     wp->mtx_18.m[0][0] = wp->mtx_18.m[2][2] = (sint16)wp->snd_38.half[3] >> 1;
     wp->mtx_18.m[1][1]                      = wp->snd_38.half[3];
     RotMatrixY(0x180, &wp->mtx_18);
-    wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-    wp->snd_38.half[1] += wp->mtx_18.tr.h.value_2e;
-    wp->snd_38.half[3] -= D_80097E64[wp->value_a] >> 3;
-    if (wp->mtx_18.tr.h.value_2e >= 0)
+    wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+    wp->snd_38.half[1] += wp->mtx_18.tr.h.vy_2e;
+    wp->snd_38.half[3] -= Debris_scale_tbl[wp->size_a] >> 3;
+    if (wp->mtx_18.tr.h.vy_2e >= 0)
     {
         wp->routine_8++;
     }
@@ -141,7 +141,7 @@ void debris_tumble(CODE456_WORK *wp)
 
 void debris_touch_check(CODE456_WORK *wp)
 {
-    uint32 r = D_80097E70[wp->value_a];
+    uint32 r = Debris_touch_tbl[wp->size_a];
 
     if (Player_work.position.x - wp->snd_38.pos.x + r + 0x32 <= r * 2 + 0x64 &&
         Player_work.position.z - wp->snd_38.pos.z + r + 0x32 <= r * 2 + 0x64 &&
@@ -183,7 +183,7 @@ void debris_spawn(PL_SHORT_VECTOR *pos, uint32 num, uint32 weights, uint32 kind)
     {
         kind = 5;
     }
-    step  = D_80097E7A[count];
+    step  = Debris_angle_step_tbl[count];
     angle = rand() & 0xFFF;
     for (i = 0; i < count; i++, angle += step)
     {
@@ -193,49 +193,49 @@ void debris_spawn(PL_SHORT_VECTOR *pos, uint32 num, uint32 weights, uint32 kind)
             continue;
         }
         wp->routine_0 = 5;
-        wp->flag_3    = 0;
+        wp->variant_3 = 0;
         wp->index_2   = 0x86;
         pick          = rand() & 0xFF;
         sum           = weights >> 24;
         if (pick < sum)
         {
-            wp->model_44  = D_8009A5A0;
+            wp->model_44  = Debris_model_0;
             wp->routine_9 = 0;
         }
         else if (pick < (sum += (weights >> 16) & 0xFF))
         {
-            wp->model_44  = D_8009A5D0;
+            wp->model_44  = Debris_model_1;
             wp->routine_9 = 1;
         }
         else if (pick < (sum += (weights >> 8) & 0xFF))
         {
-            wp->model_44  = D_8009A600;
+            wp->model_44  = Debris_model_2;
             wp->routine_9 = 2;
         }
         else if (pick < (sum += weights & 0xFF))
         {
-            wp->model_44  = D_8009A630;
+            wp->model_44  = Debris_model_3;
             wp->routine_9 = 3;
         }
         else
         {
-            wp->flag_3    = 1;
-            wp->model_44  = D_8009A660;
+            wp->variant_3 = 1;
+            wp->model_44  = Debris_model_4;
             wp->routine_9 = 4;
         }
         wp->snd_38.pos           = *pos;
         r                        = rand();
-        size                     = D_8008A2B0[kind][r & 0xF];
-        wp->value_a              = size;
-        wp->snd_38.half[3]       = D_80097E64[size];
+        size                     = Debris_size_tbl[kind][r & 0xF];
+        wp->size_a               = size;
+        wp->snd_38.half[3]       = Debris_scale_tbl[size];
         wp->rot_c                = r & 0xFFF;
         wp->rot_e                = r >> 4;
-        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (D_80097E9C[size] + (r & 3))) >> 12;
-        wp->mtx_18.tr.h.value_2e = D_80097EA8[size] + (r & 3);
-        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (D_80097E9C[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (Debris_speed_tbl[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.vy_2e    = Debris_rise_tbl[size] + (r & 3);
+        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (Debris_speed_tbl[size] + (r & 3))) >> 12;
         wp->mtx_18.tr.h.ty_hi    = 0;
         wp->mtx_18.tr.h.tz_hi    = 0;
-        wp->mtx_18.tr.h.value_34 = 5;
+        wp->mtx_18.tr.h.acc_y_34 = 5;
         switch (rand() & 3)
         {
             case 0:
@@ -256,7 +256,7 @@ void debris_spawn(PL_SHORT_VECTOR *pos, uint32 num, uint32 weights, uint32 kind)
 
 // The table entry is selected and never used; only the switch's copy of the
 // result (move v1,v0) survives in retail.
-void func_80045FE4(CODE456_WORK *wp)
+void effect_param_select(CODE456_WORK *wp)
 {
     CODE456_ENTRY *ent;
 
@@ -279,7 +279,7 @@ void func_80045FE4(CODE456_WORK *wp)
 
 // The table entry is selected and never used; only the switch's copy of the
 // result (move v1,v0) survives in retail.
-void func_80046008(CODE456_WORK *wp)
+void effect_param_select2(CODE456_WORK *wp)
 {
     CODE456_ENTRY *ent;
 
@@ -309,21 +309,21 @@ void Item_drop_move(CODE456_WORK *wp)
     uint32 xy1;
     uint32 *p;
 
-    if (D_800986D0 != CODE456_FRAME)
+    if (item_drop_color_frame != CODE456_FRAME)
     {
         item_drop_color_set();
     }
     Item_drop_tbl[wp->routine_8](wp);
-    if (wp->flag_3 != 0 && (wp->routine_0 & 2) && wp->routine_8 < 5)
+    if (wp->variant_3 != 0 && (wp->routine_0 & 2) && wp->routine_8 < 5)
     {
         if (++wp->routine_9 >= 4)
         {
             wp->routine_9 = 0;
         }
-        uv0  = D_80097EC0[wp->routine_9][0];
-        uv1  = D_80097EC0[wp->routine_9][1];
-        uv2  = D_80097EC0[wp->routine_9][2];
-        uv3  = D_80097EC0[wp->routine_9][3];
+        uv0  = Item_drop_glint_uv_tbl[wp->routine_9][0];
+        uv1  = Item_drop_glint_uv_tbl[wp->routine_9][1];
+        uv2  = Item_drop_glint_uv_tbl[wp->routine_9][2];
+        uv3  = Item_drop_glint_uv_tbl[wp->routine_9][3];
         p    = Billboard_alloc();
         p[1] = 0x2C808080;
         p[2] = wp->snd_38.word[0];
@@ -333,7 +333,7 @@ void Item_drop_move(CODE456_WORK *wp)
         p[7] = uv2;
         p[9] = uv3;
         p[4] = xy1;
-        p[6] = D_80097EE8[wp->value_a];
+        p[6] = Item_drop_glint_size_tbl[wp->size_a];
         p[8] = 0;
     }
 }
@@ -341,10 +341,10 @@ void Item_drop_move(CODE456_WORK *wp)
 void Item_drop_init(CODE456_WORK *wp)
 {
     wp->routine_0 |= 2;
-    Model_work_init(wp, &wp->flag_3);
+    Model_work_init(wp, &wp->variant_3);
     wp->routine_8++;
     Sound_call2(0x9B, &wp->snd_38.args);
-    if (wp->flag_3)
+    if (wp->variant_3)
     {
         item_drop_tumble(wp);
     }
@@ -365,12 +365,12 @@ void Item_drop_fall(CODE456_WORK *wp)
     old = wp->snd_38.pos;
     wp->mtx_18.tr.h.tx_lo += wp->mtx_18.tr.h.ty_hi;
     wp->snd_38.half[0] += wp->mtx_18.tr.h.tx_lo;
-    wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-    wp->snd_38.half[1] += wp->mtx_18.tr.h.value_2e;
+    wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+    wp->snd_38.half[1] += wp->mtx_18.tr.h.vy_2e;
     wp->mtx_18.tr.h.ty_lo += wp->mtx_18.tr.h.tz_hi;
     wp->snd_38.half[2] += wp->mtx_18.tr.h.ty_lo;
     cur = wp->snd_38.pos;
-    if (wp->flag_3)
+    if (wp->variant_3)
     {
         item_drop_tumble(wp);
     }
@@ -378,7 +378,7 @@ void Item_drop_fall(CODE456_WORK *wp)
     {
         item_drop_spin(wp);
     }
-    hit = Scr_move_check(&cur, &old, 1, &D_8008A618[wp->flag_3][wp->value_a]);
+    hit = Scr_move_check(&cur, &old, 1, &Item_drop_hit_box_tbl[wp->variant_3][wp->size_a]);
     if (hit)
     {
         wp->snd_38.pos.x = cur.x;
@@ -386,21 +386,21 @@ void Item_drop_fall(CODE456_WORK *wp)
         wp->snd_38.pos.z = cur.z;
         if ((hit & 0x1000) || --wp->timer_b == 0)
         {
-            if ((wp->mtx_18.tr.h.value_2e >> 1) < 2)
+            if ((wp->mtx_18.tr.h.vy_2e >> 1) < 2)
             {
                 wp->timer_b = 150;
                 wp->routine_8++;
-                wp->mtx_18.tr.h.value_2e = 0;
-                wp->mtx_18.m[2][1]       = 0;
-                wp->mtx_18.m[2][0]       = 0;
-                wp->mtx_18.m[1][2]       = 0;
-                wp->mtx_18.m[1][0]       = 0;
-                wp->mtx_18.m[0][2]       = 0;
-                wp->mtx_18.m[0][1]       = 0;
+                wp->mtx_18.tr.h.vy_2e = 0;
+                wp->mtx_18.m[2][1]    = 0;
+                wp->mtx_18.m[2][0]    = 0;
+                wp->mtx_18.m[1][2]    = 0;
+                wp->mtx_18.m[1][0]    = 0;
+                wp->mtx_18.m[0][2]    = 0;
+                wp->mtx_18.m[0][1]    = 0;
                 wp->mtx_18.m[0][0] = wp->mtx_18.m[1][1] = wp->mtx_18.m[2][2] = wp->snd_38.half[3];
                 RotMatrixY(wp->rot_c, &wp->mtx_18);
             }
-            wp->mtx_18.tr.h.value_2e >>= 1;
+            wp->mtx_18.tr.h.vy_2e >>= 1;
         }
         Scr_vec_reflect(&wp->mtx_18.tr.h.tx_lo, hit);
     }
@@ -421,20 +421,20 @@ void Item_drop_wait(CODE456_WORK *wp)
         wp->routine_8++;
         wp->timer_b = (rand() & 7) + 30;
     }
-    r = Scr_height_calc(&wp->snd_38, &D_8008A618[wp->flag_3][wp->value_a], wp->mtx_18.tr.h.value_2e,
-                        0xFFFF);
-    lim = D_8008A618[wp->flag_3][wp->value_a].h[5];
+    r = Scr_height_calc(&wp->snd_38, &Item_drop_hit_box_tbl[wp->variant_3][wp->size_a],
+                        wp->mtx_18.tr.h.vy_2e, 0xFFFF);
+    lim = Item_drop_hit_box_tbl[wp->variant_3][wp->size_a].h[5];
     lim++;
     diff = r - lim;
     old  = wp->snd_38.pos;
     if (diff > wp->snd_38.pos.y)
     {
-        wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-        wp->snd_38.pos.y += wp->mtx_18.tr.h.value_2e;
+        wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+        wp->snd_38.pos.y += wp->mtx_18.tr.h.vy_2e;
     }
-    Scr_move_check(&wp->snd_38, &old, 1, &D_8008A618[wp->flag_3][wp->value_a]);
+    Scr_move_check(&wp->snd_38, &old, 1, &Item_drop_hit_box_tbl[wp->variant_3][wp->size_a]);
     item_drop_get(wp);
-    if (wp->flag_3 == 0)
+    if (wp->variant_3 == 0)
     {
         item_drop_spin(wp);
     }
@@ -453,20 +453,20 @@ void Item_drop_blink(CODE456_WORK *wp)
     {
         wp->routine_8++;
     }
-    r = Scr_height_calc(&wp->snd_38, &D_8008A618[wp->flag_3][wp->value_a], wp->mtx_18.tr.h.value_2e,
-                        0xFFFF);
-    lim = D_8008A618[wp->flag_3][wp->value_a].h[5];
+    r = Scr_height_calc(&wp->snd_38, &Item_drop_hit_box_tbl[wp->variant_3][wp->size_a],
+                        wp->mtx_18.tr.h.vy_2e, 0xFFFF);
+    lim = Item_drop_hit_box_tbl[wp->variant_3][wp->size_a].h[5];
     lim++;
     diff = r - lim;
     old  = wp->snd_38.pos;
     if (diff > wp->snd_38.pos.y)
     {
-        wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-        wp->snd_38.pos.y += wp->mtx_18.tr.h.value_2e;
+        wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+        wp->snd_38.pos.y += wp->mtx_18.tr.h.vy_2e;
     }
-    Scr_move_check(&wp->snd_38, &old, 1, &D_8008A618[wp->flag_3][wp->value_a]);
+    Scr_move_check(&wp->snd_38, &old, 1, &Item_drop_hit_box_tbl[wp->variant_3][wp->size_a]);
     item_drop_get(wp);
-    if (wp->flag_3 == 0)
+    if (wp->variant_3 == 0)
     {
         item_drop_spin(wp);
     }
@@ -479,8 +479,8 @@ void Item_drop_end(CODE456_WORK *wp)
 
 void Item_drop_take(CODE456_WORK *wp)
 {
-    wp->mtx_18.tr.h.value_2e = -0x28;
-    wp->mtx_18.tr.h.value_34 = 5;
+    wp->mtx_18.tr.h.vy_2e    = -0x28;
+    wp->mtx_18.tr.h.acc_y_34 = 5;
     wp->routine_8++;
 }
 
@@ -495,10 +495,10 @@ void Item_drop_shrink(CODE456_WORK *wp)
     wp->mtx_18.m[0][0] = wp->mtx_18.m[2][2] = (sint16)wp->snd_38.half[3] >> 1;
     wp->mtx_18.m[1][1]                      = wp->snd_38.half[3];
     RotMatrixY(0x180, &wp->mtx_18);
-    wp->mtx_18.tr.h.value_2e += wp->mtx_18.tr.h.value_34;
-    wp->snd_38.half[1] += wp->mtx_18.tr.h.value_2e;
-    wp->snd_38.half[3] -= D_80097EE0[wp->value_a] >> 3;
-    if (wp->mtx_18.tr.h.value_2e >= 0)
+    wp->mtx_18.tr.h.vy_2e += wp->mtx_18.tr.h.acc_y_34;
+    wp->snd_38.half[1] += wp->mtx_18.tr.h.vy_2e;
+    wp->snd_38.half[3] -= Item_drop_scale_tbl[wp->size_a] >> 3;
+    if (wp->mtx_18.tr.h.vy_2e >= 0)
     {
         wp->routine_8++;
     }
@@ -506,7 +506,7 @@ void Item_drop_shrink(CODE456_WORK *wp)
 
 void Item_drop_collect(CODE456_WORK *wp)
 {
-    Sound_call2(wp->flag_3 ? 0x9E : 0x9D, &wp->snd_38.args);
+    Sound_call2(wp->variant_3 ? 0x9E : 0x9D, &wp->snd_38.args);
     Close_EFFECT_WORK(wp);
 }
 
@@ -545,22 +545,22 @@ void item_drop_spin(CODE456_WORK *wp)
 void item_drop_get(CODE456_WORK *wp)
 {
     uint32 r;
-    uint8 idx = wp->value_a;
+    uint8 idx = wp->size_a;
 
-    r = D_80097EEC[wp->flag_3][idx];
+    r = Item_drop_touch_tbl[wp->variant_3][idx];
 
     if (Player_work.position.x - wp->snd_38.pos.x + r + 0x32 <= r * 2 + 0x64 &&
         Player_work.position.z - wp->snd_38.pos.z + r + 0x32 <= r * 2 + 0x64 &&
         Player_work.position.y - wp->snd_38.pos.y + r <= r * 2 + 0x96)
     {
         wp->routine_8 = 5;
-        if (wp->flag_3 == 0)
+        if (wp->variant_3 == 0)
         {
-            Money_add(Item_zenny_tbl[Game_work.option_5b][idx], 0, 0);
+            Money_add(Item_zenny_tbl[Game_work.difficulty][idx], 0, 0);
         }
         else
         {
-            Pl_life_add(Item_life_tbl[Game_work.option_5b][idx], 0);
+            Pl_life_add(Item_life_tbl[Game_work.difficulty][idx], 0);
         }
     }
 }
@@ -591,7 +591,7 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
     {
         count = arg & 0xFF;
     }
-    step  = D_80097EFA[count];
+    step  = Item_drop_angle_step_tbl[count];
     angle = rand() & 0xFFF;
     for (i = 0; i < count; i++, angle += step)
     {
@@ -601,7 +601,7 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
             continue;
         }
         wp->routine_0 = 0x15;
-        wp->flag_3    = 0;
+        wp->variant_3 = 0;
         wp->index_2   = 0x87;
         rand();
         wp->routine_9  = 0;
@@ -614,15 +614,15 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
             Close_EFFECT_WORK(wp);
             continue;
         }
-        wp->model_44             = D_8009A6C0[size];
-        wp->value_a              = size;
-        wp->snd_38.half[3]       = D_80097EE0[size];
+        wp->model_44             = Item_drop_color[size];
+        wp->size_a               = size;
+        wp->snd_38.half[3]       = Item_drop_scale_tbl[size];
         wp->rot_c                = r & 0xFFF;
         wp->rot_e                = r >> 4;
-        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (D_80097F1C[size] + (r & 3))) >> 12;
-        wp->mtx_18.tr.h.value_2e = D_80097F24[size] + (r & 3);
-        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (D_80097F1C[size] + (r & 3))) >> 12;
-        wp->mtx_18.tr.h.value_34 = 5;
+        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (Item_drop_speed_tbl[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.vy_2e    = Item_drop_rise_tbl[size] + (r & 3);
+        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (Item_drop_speed_tbl[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.acc_y_34 = 5;
         wp->mtx_18.tr.h.ty_hi    = 0;
         wp->mtx_18.tr.h.tz_hi    = 0;
         wp->color_40             = 0x2808080;
@@ -639,7 +639,7 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
     {
         count = 16;
     }
-    step  = D_80097EFA[count];
+    step  = Item_drop_angle_step_tbl[count];
     angle = (angle + 0x800) & 0xFFF;
     for (i = 0; i < count; i++, angle += step)
     {
@@ -649,10 +649,10 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
             continue;
         }
         wp->routine_0 = 0x19;
-        wp->flag_3    = 1;
+        wp->variant_3 = 1;
         wp->index_2   = 0x87;
         rand();
-        wp->model_44   = D_8009A710;
+        wp->model_44   = Item_drop_energy_color;
         wp->routine_9  = 0;
         wp->snd_38.pos = *pos;
         r              = rand();
@@ -662,16 +662,16 @@ void item_drop_set(PL_SHORT_VECTOR *pos, uint32 arg)
             Close_EFFECT_WORK(wp);
             continue;
         }
-        wp->value_a              = size;
-        wp->snd_38.half[3]       = D_80097EE0[size];
+        wp->size_a               = size;
+        wp->snd_38.half[3]       = Item_drop_scale_tbl[size];
         wp->rot_c                = r & 0xFFF;
         wp->rot_e                = r >> 4;
-        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (D_80097F1C[size] + (r & 3))) >> 12;
-        wp->mtx_18.tr.h.value_2e = D_80097F24[size] + (r & 3);
-        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (D_80097F1C[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.tx_lo    = (rcos(angle) * (Item_drop_speed_tbl[size] + (r & 3))) >> 12;
+        wp->mtx_18.tr.h.vy_2e    = Item_drop_rise_tbl[size] + (r & 3);
+        wp->mtx_18.tr.h.ty_lo    = (rsin(angle) * (Item_drop_speed_tbl[size] + (r & 3))) >> 12;
         wp->mtx_18.tr.h.ty_hi    = 0;
         wp->mtx_18.tr.h.tz_hi    = 0;
-        wp->mtx_18.tr.h.value_34 = 5;
+        wp->mtx_18.tr.h.acc_y_34 = 5;
         wp->color_40             = 0x2202020;
     }
 }
@@ -682,39 +682,39 @@ void item_drop_color_set(void)
     uint32 i;
     uint32 *dst;
 
-    dst        = D_8009A6C0[0];
-    frame      = CODE456_FRAME;
-    D_800986D0 = frame;
-    dst[0]     = D_8008A378[0][frame & 0x1F];
-    dst[1]     = D_8008A378[0][(frame + 10) & 0x1F];
-    dst[2]     = D_8008A378[0][(frame + 20) & 0x1F];
-    dst[3]     = D_8008A378[0][(frame + 30) & 0x1F];
-    dst[4]     = D_8008A378[0][(frame + 40) & 0x1F];
+    dst                   = Item_drop_color[0];
+    frame                 = CODE456_FRAME;
+    item_drop_color_frame = frame;
+    dst[0]                = Item_drop_color_tbl[0][frame & 0x1F];
+    dst[1]                = Item_drop_color_tbl[0][(frame + 10) & 0x1F];
+    dst[2]                = Item_drop_color_tbl[0][(frame + 20) & 0x1F];
+    dst[3]                = Item_drop_color_tbl[0][(frame + 30) & 0x1F];
+    dst[4]                = Item_drop_color_tbl[0][(frame + 40) & 0x1F];
     dst += 5;
-    dst[0] = D_8008A378[1][frame & 0x1F];
-    dst[1] = D_8008A378[1][(frame + 10) & 0x1F];
-    dst[2] = D_8008A378[1][(frame + 20) & 0x1F];
-    dst[3] = D_8008A378[1][(frame + 30) & 0x1F];
-    dst[4] = D_8008A378[1][(frame + 40) & 0x1F];
+    dst[0] = Item_drop_color_tbl[1][frame & 0x1F];
+    dst[1] = Item_drop_color_tbl[1][(frame + 10) & 0x1F];
+    dst[2] = Item_drop_color_tbl[1][(frame + 20) & 0x1F];
+    dst[3] = Item_drop_color_tbl[1][(frame + 30) & 0x1F];
+    dst[4] = Item_drop_color_tbl[1][(frame + 40) & 0x1F];
     dst += 5;
-    dst[0] = D_8008A378[2][frame & 0x1F];
-    dst[1] = D_8008A378[2][(frame + 10) & 0x1F];
-    dst[2] = D_8008A378[2][(frame + 20) & 0x1F];
-    dst[3] = D_8008A378[2][(frame + 30) & 0x1F];
-    dst[4] = D_8008A378[2][(frame + 40) & 0x1F];
+    dst[0] = Item_drop_color_tbl[2][frame & 0x1F];
+    dst[1] = Item_drop_color_tbl[2][(frame + 10) & 0x1F];
+    dst[2] = Item_drop_color_tbl[2][(frame + 20) & 0x1F];
+    dst[3] = Item_drop_color_tbl[2][(frame + 30) & 0x1F];
+    dst[4] = Item_drop_color_tbl[2][(frame + 40) & 0x1F];
     dst += 5;
-    dst[0] = D_8008A378[3][frame & 0x1F];
-    dst[1] = D_8008A378[3][(frame + 10) & 0x1F];
-    dst[2] = D_8008A378[3][(frame + 20) & 0x1F];
-    dst[3] = D_8008A378[3][(frame + 30) & 0x1F];
-    dst[4] = D_8008A378[3][(frame + 40) & 0x1F];
-    dst    = D_8009A710[0];
+    dst[0] = Item_drop_color_tbl[3][frame & 0x1F];
+    dst[1] = Item_drop_color_tbl[3][(frame + 10) & 0x1F];
+    dst[2] = Item_drop_color_tbl[3][(frame + 20) & 0x1F];
+    dst[3] = Item_drop_color_tbl[3][(frame + 30) & 0x1F];
+    dst[4] = Item_drop_color_tbl[3][(frame + 40) & 0x1F];
+    dst    = Item_drop_energy_color[0];
     for (i = 0; i < 6; i++)
     {
-        dst[0] = D_8008A578[i];
-        dst[1] = D_8008A578[i];
-        dst[2] = D_8008A578[i];
-        dst[3] = D_8008A578[i];
+        dst[0] = Item_drop_energy_color_tbl[i];
+        dst[1] = Item_drop_energy_color_tbl[i];
+        dst[2] = Item_drop_energy_color_tbl[i];
+        dst[3] = Item_drop_energy_color_tbl[i];
         dst += 4;
     }
 }
@@ -776,7 +776,7 @@ void Effect_explosion2_init(CODE456_BOX *wp)
     sint32 arg;
     sint16 *size;
 
-    if (wp->flag_3 == 0xFF)
+    if (wp->variant_3 == 0xFF)
     {
         wp->routine_0 = 3;
         wp->m18.w[0]  = 0x2C808080;
@@ -787,10 +787,10 @@ void Effect_explosion2_init(CODE456_BOX *wp)
         debris_spawn(&wp->snd_38.pos, 3, 0x40404040, 1);
         return;
     }
-    if (wp->flag_3 == 0xFE)
+    if (wp->variant_3 == 0xFE)
     {
-        wp->sound_c = 0;
-        wp->flag_3  = 0xC2;
+        wp->sound_c   = 0;
+        wp->variant_3 = 0xC2;
     }
     else
     {
@@ -798,7 +798,7 @@ void Effect_explosion2_init(CODE456_BOX *wp)
     }
     wp->routine_0 |= 2;
     size = wp->size_44;
-    switch (wp->flag_3 & 0xF)
+    switch (wp->variant_3 & 0xF)
     {
         case 0:
         case 3:
@@ -833,7 +833,7 @@ void Effect_explosion2_init(CODE456_BOX *wp)
             wp->color_40 = 0x2808080;
             break;
     }
-    wp->value_a        = 0;
+    wp->step_a         = 0;
     wp->snd_38.half[3] = 0;
     wp->m18.w[0]       = 0x1000;
     wp->m18.w[1]       = 0;
@@ -846,12 +846,12 @@ void Effect_explosion2_init(CODE456_BOX *wp)
     wp->m18.h[8]       = 0;
     wp->m18.h[4]       = 0;
     wp->m18.h[0]       = 0;
-    if (wp->flag_3 & 0x80)
+    if (wp->variant_3 & 0x80)
     {
         arg = 0;
         Model_work_init(wp, (uint8 *)&arg);
     }
-    else if (wp->flag_3 & 0x20)
+    else if (wp->variant_3 & 0x20)
     {
         arg = 2;
         Model_work_init(wp, (uint8 *)&arg);
@@ -861,7 +861,7 @@ void Effect_explosion2_init(CODE456_BOX *wp)
         {
             child->routine_0  = 5;
             child->index_2    = 0x80;
-            child->flag_3     = 5;
+            child->variant_3  = 5;
             child->snd_38.pos = wp->snd_38.pos;
         }
         child = (CODE456_BOX *)Open_EFFECT_WORK();
@@ -869,13 +869,13 @@ void Effect_explosion2_init(CODE456_BOX *wp)
         {
             child->routine_0  = 5;
             child->index_2    = 0x80;
-            child->flag_3     = 6;
+            child->variant_3  = 6;
             child->snd_38.pos = wp->snd_38.pos;
         }
     }
     else
     {
-        switch (wp->flag_3 & 0xF)
+        switch (wp->variant_3 & 0xF)
         {
             case 4:
                 arg = 4;
@@ -915,20 +915,20 @@ void Effect_explosion2_init(CODE456_BOX *wp)
 void Effect_explosion2_move(CODE456_WORK *wp)
 {
     Effect_explosion2_size_tbl[wp->routine_9](wp);
-    if (wp->flag_3 & 0x40)
+    if (wp->variant_3 & 0x40)
     {
-        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xA000, wp->id_1, D_800986D8,
-                  0x10000008, 0, 0x80);
+        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xA000, wp->id_1,
+                  effect_explosion2_hit, 0x10000008, 0, 0x80);
     }
-    else if (wp->flag_3 == 6)
+    else if (wp->variant_3 == 6)
     {
-        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xC000, wp->id_1, D_800986D8,
-                  0x30000000, 0, 0x80);
+        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xC000, wp->id_1,
+                  effect_explosion2_hit, 0x30000000, 0, 0x80);
     }
     else
     {
-        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xC000, wp->id_1, D_800986D8,
-                  0x10000008, 0, 0x80);
+        Set_Atari(&wp->snd_38, (sint16)wp->snd_38.half[3] / 2, 0, 0xC000, wp->id_1,
+                  effect_explosion2_hit, 0x10000008, 0, 0x80);
     }
 }
 
@@ -938,7 +938,7 @@ void Effect_explosion2_size(CODE456_BOX *wp)
     sint32 c;
 
     v = wp->size_44;
-    switch (wp->flag_3 & 0xF)
+    switch (wp->variant_3 & 0xF)
     {
         case 0:
         case 3:
@@ -994,10 +994,10 @@ void Effect_explosion2_size(CODE456_BOX *wp)
             }
             if ((sint16)wp->snd_38.half[3] >= 0x10F)
             {
-                wp->value_a += 14;
-                if (wp->value_a <= 0x80)
+                wp->step_a += 14;
+                if (wp->step_a <= 0x80)
                 {
-                    c = 0x80 - wp->value_a;
+                    c = 0x80 - wp->step_a;
                 }
                 else
                 {
@@ -1042,14 +1042,14 @@ void Effect_explosion2_size(CODE456_BOX *wp)
             wp->snd_38.half[3] += v[0];
             if (v[0] < 0x82)
             {
-                wp->value_a++;
+                wp->step_a++;
             }
-            if (wp->value_a >= 8)
+            if (wp->step_a >= 8)
             {
-                wp->value_a = 8;
+                wp->step_a = 8;
                 wp->routine_8++;
             }
-            c            = (8 - wp->value_a) * 16;
+            c            = (8 - wp->step_a) * 16;
             wp->color_40 = (c | 0x2000000 | (c << 8)) | (c << 16);
             break;
         case 6:
@@ -1057,10 +1057,10 @@ void Effect_explosion2_size(CODE456_BOX *wp)
             wp->snd_38.half[3] += v[0];
             if ((sint16)wp->snd_38.half[3] > 0x800)
             {
-                wp->value_a += 10;
-                if (wp->value_a <= 0x80)
+                wp->step_a += 10;
+                if (wp->step_a <= 0x80)
                 {
-                    c = 0x80 - wp->value_a;
+                    c = 0x80 - wp->step_a;
                 }
                 else
                 {
@@ -1091,11 +1091,11 @@ void Effect_explosion2_size(CODE456_BOX *wp)
     RotMatrixY(++wp->timer_b << 7, &wp->m18.mtx);
 }
 
-void func_80047BC8(void)
+void Effect_explosion2_size_nop_1(void)
 {
 }
 
-void func_80047BD0(void)
+void Effect_explosion2_size_nop_2(void)
 {
 }
 
@@ -1121,11 +1121,11 @@ void Effect_explosion2_burst(CODE456_ANIM *wp)
 void explosion2_burst_start(CODE456_ANIM *wp)
 {
     wp->step_9   = 0;
-    wp->timer_a  = D_8008A6C8[0].timer_5;
-    wp->word_14  = D_8008A6C8[0].word;
-    wp->value_22 = D_8008A6C8[0].value_6;
-    wp->value_23 = D_8008A6C8[0].value_7;
-    wp->value_24 = D_8008A6C8[0].value_4;
+    wp->timer_a  = Explosion2_burst_tbl[0].timer_5;
+    wp->word_14  = Explosion2_burst_tbl[0].word;
+    wp->u_22     = Explosion2_burst_tbl[0].u_6;
+    wp->v_23     = Explosion2_burst_tbl[0].v_7;
+    wp->value_24 = Explosion2_burst_tbl[0].value_4;
 }
 
 void explosion2_burst_step(CODE456_ANIM *wp)
@@ -1136,16 +1136,16 @@ void explosion2_burst_step(CODE456_ANIM *wp)
     {
         wp->step_9++;
         step = wp->step_9;
-        if ((wp->timer_a = D_8008A6C8[step].timer_5) == 0)
+        if ((wp->timer_a = Explosion2_burst_tbl[step].timer_5) == 0)
         {
             Close_EFFECT_WORK(wp);
         }
         else
         {
-            wp->word_14  = D_8008A6C8[step].word;
-            wp->value_22 = D_8008A6C8[step].value_6;
-            wp->value_23 = D_8008A6C8[step].value_7;
-            wp->value_24 = D_8008A6C8[step].value_4;
+            wp->word_14  = Explosion2_burst_tbl[step].word;
+            wp->u_22     = Explosion2_burst_tbl[step].u_6;
+            wp->v_23     = Explosion2_burst_tbl[step].v_7;
+            wp->value_24 = Explosion2_burst_tbl[step].value_4;
         }
     }
 }
@@ -1168,7 +1168,7 @@ void Effect_dash_spark_init(CODE456_SPARK *wp)
         for (i = 0; i < 8; i++)
         {
             d->index[i] = i;
-            if (wp->flag_3)
+            if (wp->variant_3)
             {
                 d->angle[i] = ((uint16)pl->rotation.y + 0x80 + (rand() & 0xFF)) & 0xFFF;
             }
@@ -1201,7 +1201,7 @@ void Effect_dash_spark_draw(CODE456_SPARK *wp)
     {
         return;
     }
-    if (wp->flag_3)
+    if (wp->variant_3)
     {
         wp->x = PL_TABLE_VEC(&Player_work, 11)->x;
         wp->y = PL_TABLE_VEC(&Player_work, 11)->y;
@@ -1224,7 +1224,7 @@ void Effect_dash_spark_draw(CODE456_SPARK *wp)
         {
             d->index[i] = 0;
         }
-        if (wp->flag_3)
+        if (wp->variant_3)
         {
             d->angle[i] = ((uint16)Player_work.rotation.y + 0x80 + (rand() & 0xFF)) & 0xFFF;
         }
@@ -1277,7 +1277,7 @@ uint8 dash_spark_check(void *vp)
 
     if (Player_work.routine_1 == 3)
     {
-        if (wp->flag_3)
+        if (wp->variant_3)
         {
             pad = Player_work.pad_cur;
             if (!(pad & Player_work.key_turn_r))
@@ -1322,17 +1322,17 @@ void Effect_wall_spark_init(CODE456_ANIM *wp)
     wp->word_18  = 0x2EC06060;
     wp->index_d  = 0;
     wp->routine_0 |= 0x22;
-    if (wp->flag_3)
+    if (wp->variant_3)
     {
-        wp->value_e  = D_8008A74C[0].v;
-        wp->value_22 = D_8008A748[wp->index_d].v;
-        wp->value_23 = D_8008A74A[wp->index_d].v;
+        wp->timer_e = Wall_spark_big_time_tbl[0].v;
+        wp->u_22    = Wall_spark_big_u_tbl[wp->index_d].v;
+        wp->v_23    = Wall_spark_big_v_tbl[wp->index_d].v;
     }
     else
     {
-        wp->value_e  = D_8008A734[0].v;
-        wp->value_22 = D_8008A730[wp->index_d].v;
-        wp->value_23 = D_8008A732[wp->index_d].v;
+        wp->timer_e = Wall_spark_time_tbl[0].v;
+        wp->u_22    = Wall_spark_u_tbl[wp->index_d].v;
+        wp->v_23    = Wall_spark_v_tbl[wp->index_d].v;
     }
     wp->routine_8 = 1;
     wp->timer_b   = 0;
@@ -1340,25 +1340,25 @@ void Effect_wall_spark_init(CODE456_ANIM *wp)
 
 void Effect_wall_spark_move(CODE456_ANIM *wp)
 {
-    if (--wp->value_e == 0)
+    if (--wp->timer_e == 0)
     {
-        if (wp->flag_3)
+        if (wp->variant_3)
         {
             wp->value_24 += 8;
             wp->index_d++;
-            wp->value_e  = D_8008A74C[wp->index_d].v;
-            wp->value_22 = D_8008A748[wp->index_d].v;
-            wp->value_23 = D_8008A74A[wp->index_d].v;
+            wp->timer_e = Wall_spark_big_time_tbl[wp->index_d].v;
+            wp->u_22    = Wall_spark_big_u_tbl[wp->index_d].v;
+            wp->v_23    = Wall_spark_big_v_tbl[wp->index_d].v;
         }
         else
         {
             wp->index_d++;
-            wp->value_e  = D_8008A734[wp->index_d].v;
-            wp->value_22 = D_8008A730[wp->index_d].v;
-            wp->value_23 = D_8008A732[wp->index_d].v;
+            wp->timer_e = Wall_spark_time_tbl[wp->index_d].v;
+            wp->u_22    = Wall_spark_u_tbl[wp->index_d].v;
+            wp->v_23    = Wall_spark_v_tbl[wp->index_d].v;
         }
     }
-    if ((uint8)wp->value_e == 0x80)
+    if ((uint8)wp->timer_e == 0x80)
     {
         wp->routine_8 = 2;
     }

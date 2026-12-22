@@ -12,9 +12,9 @@
 THREAD_FUNC Thread_change_entry;
 sint32 Thread_change_flag;
 sint32 Debug_break;
-long D_800988D8;
+long Exception_event;
 uint8 Disp_env_hold;
-volatile sint32 D_80098A90;
+volatile sint32 draw_sync_left;
 
 void main(void)
 {
@@ -31,8 +31,8 @@ void main(void)
             VSYNC_IDLE();
         }
         Vsync_count = 0;
-        D_800D9BCC = D_800D9BD0 = VSync(1);
-        D_80098A90              = DrawSync(1);
+        Time_frame_start = Time_frame_start2 = VSync(1);
+        draw_sync_left              = DrawSync(1);
         DrawSync(0);
         ResetGraph(1);
         if (Disp_env_hold == 0)
@@ -41,7 +41,7 @@ void main(void)
             PutDrawEnv(&CURRENT_DISP_ENV->draw);
         }
         Clut_buf_copy_dirty();
-        if (D_80098810 == 0)
+        if (Disp_ot_skip == 0)
         {
             DrawOTag(&CURRENT_DISP_ENV->ot[OT_LEN - 1]);
         }
@@ -51,9 +51,9 @@ void main(void)
         SCRATCH_PRIM_PTR = Ot_buf[SCRATCH_BUFFER_INDEX];
         ClearOTagR(CURRENT_DISP_ENV->ot, OT_LEN);
         ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
-        ClearOTagR(D_8009BF88[SCRATCH_BUFFER_INDEX], 0x200);
-        ClearOTagR(D_8009AE48[SCRATCH_BUFFER_INDEX], 0x200);
-        SCRATCH_SCREEN_WORD = D_800806EC[D_80098864][SCRATCH_BUFFER_INDEX];
+        ClearOTagR(Pl_body_ot[SCRATCH_BUFFER_INDEX], 0x200);
+        ClearOTagR(Pl_body_ot2[SCRATCH_BUFFER_INDEX], 0x200);
+        SCRATCH_SCREEN_WORD = Prim_buf_tbl[Prim_buf_mode][SCRATCH_BUFFER_INDEX];
         thread_exec();
         Sound_update();
         Cd_cmd_exec();
@@ -85,7 +85,7 @@ void System_init(void)
     func_8007B138(0x180);
     Mem_clear(&Joy1, (uint8 *)&Joy1 + 0x4C8);
     Mem_clear(&Joy2, (uint8 *)&Joy2 + 0x4C8);
-    Mem_clear(D_800C0FC0, D_800C0FC0 + 0x4C8);
+    Mem_clear(Joy3, Joy3 + 0x4C8);
     InitPAD(&Joy1.status, 8, &Joy2.status, 8);
     *(uint32 *)Joy1.unk34 = 0x4001;
     *(uint32 *)Joy2.unk34 = 0x4001;
@@ -100,8 +100,8 @@ void System_init(void)
     SCRATCH_BUFFER_INDEX = 0;
     SCRATCH_VSYNC_WAIT   = 2;
     VSyncCallback(Vsync_handler);
-    D_80098824 = 0;
-    D_80098864 = 0;
+    Draw_stop     = 0;
+    Prim_buf_mode = 0;
     for (angle = 0; angle < 0x1000; angle += 0x40)
     {
         Cos_tbl[angle >> 6] = rcos(angle);
@@ -222,14 +222,15 @@ void debug_break_toggle(void)
 
 // Exception handler: a register and memory viewer that never returns.
 // The exception code is written out at each use: loop.c then hoists its shift and mask out of
-// the outer loop, and those two extra moves lower its threshold enough that the D_800979A4
+// the outer loop, and those two extra moves lower its threshold enough that the Exception_fmt_word
 // address of the last five calls stays inside the loop (in s0) as in retail.
 long exception_viewer(void)
 {
     char *names[16] = {
-        D_8009787C, D_80097880, D_80097884, D_8009788C, D_80097894, D_8009789C,
-        D_800978A4, D_800978A8, D_800978AC, D_800978B0, D_800978B4, D_800978B8,
-        D_800978BC, D_800978C0, D_800978C4, D_800978C8,
+        Exception_name_int,  Exception_name_mod,  Exception_name_tlbl, Exception_name_tlbs,
+        Exception_name_adel, Exception_name_ades, Exception_name_ibe,  Exception_name_dbe,
+        Exception_name_sys,  Exception_name_bp,   Exception_name_ri,   Exception_name_cpu,
+        Exception_name_ov,   Exception_name_1,    Exception_name_2,    Exception_name_3,
     };
     uint32 bank[2];
     TCB tcb;
@@ -261,7 +262,7 @@ long exception_viewer(void)
     Disp_env[1].draw.isbg   = 1;
     Disp_env[1].draw.dtd    = 0;
     Disp_env[1].draw.dfe    = 1;
-    D_80098824              = 0;
+    Draw_stop               = 0;
     page                    = 0;
     func_80020A40();
     while (1)
@@ -278,9 +279,10 @@ long exception_viewer(void)
         ClearOTagR((u_long *)Ot_buf[SCRATCH_BUFFER_INDEX], 0x1000);
         SCRATCH_SCREEN_WORD = (SCRATCH_BUFFER_INDEX << 17) + 0x801B8000;
         Print_draw();
-        D_800987D4 = 0;
-        Print(DEBUG_TEXT_POS(D_80080858[0].x, D_80080858[0].y, D_80080858[0].color),
-              D_80080858[0].text, names[(cause >> 2) & 0xF]);
+        Print_page = 0;
+        Print(DEBUG_TEXT_POS(Exception_msg_tbl[0].x, Exception_msg_tbl[0].y,
+                             Exception_msg_tbl[0].color),
+              Exception_msg_tbl[0].text, names[(cause >> 2) & 0xF]);
         if (Joy2.pressed & 1)
         {
             page = (page + 1) & 3;
@@ -298,24 +300,27 @@ long exception_viewer(void)
                 {
                     case 0x1C00:
                         Print(
-                            DEBUG_TEXT_POS(D_80080858[1].x, D_80080858[1].y, D_80080858[1].color),
-                            D_80080858[1].text);
+                            DEBUG_TEXT_POS(Exception_msg_tbl[1].x, Exception_msg_tbl[1].y,
+                                           Exception_msg_tbl[1].color),
+                            Exception_msg_tbl[1].text);
                         break;
                     case 0x1800:
                         Print(
-                            DEBUG_TEXT_POS(D_80080858[2].x, D_80080858[2].y, D_80080858[2].color),
-                            D_80080858[2].text);
+                            DEBUG_TEXT_POS(Exception_msg_tbl[2].x, Exception_msg_tbl[2].y,
+                                           Exception_msg_tbl[2].color),
+                            Exception_msg_tbl[2].text);
                         break;
                     default:
-                        Print(DEBUG_TEXT_POS(2, 3, 0), D_800979A4, brk);
+                        Print(DEBUG_TEXT_POS(2, 3, 0), Exception_fmt_word, brk);
                         break;
                 }
             }
-            Print(DEBUG_TEXT_POS(22, 2, 0), D_800979A4, epc);
+            Print(DEBUG_TEXT_POS(22, 2, 0), Exception_fmt_word, epc);
             for (i = 0; i < 37; i++)
             {
-                Print(DEBUG_TEXT_POS(D_80080730[i].x, D_80080730[i].y, D_80080730[i].color),
-                      D_80080730[i].text);
+                Print(DEBUG_TEXT_POS(Exception_text_tbl[i].x, Exception_text_tbl[i].y,
+                                     Exception_text_tbl[i].color),
+                      Exception_text_tbl[i].text);
             }
             for (i = 0, brk = 0; i < 32; i++)
             {
@@ -323,14 +328,14 @@ long exception_viewer(void)
                 {
                     brk = 1;
                 }
-                Print(DEBUG_TEXT_POS(brk * 20 + 7, i - brk * 20 + 4, 0), D_800979A4,
+                Print(DEBUG_TEXT_POS(brk * 20 + 7, i - brk * 20 + 4, 0), Exception_fmt_word,
                       tcb.reg[i]);
             }
-            Print(DEBUG_TEXT_POS(27, 16, 0), D_800979A4, tcb.reg[TCB_R_EPC]);
-            Print(DEBUG_TEXT_POS(27, 17, 0), D_800979A4, tcb.reg[TCB_R_MDHI]);
-            Print(DEBUG_TEXT_POS(27, 18, 0), D_800979A4, tcb.reg[TCB_R_MDLO]);
-            Print(DEBUG_TEXT_POS(27, 19, 0), D_800979A4, tcb.reg[TCB_R_SR]);
-            Print(DEBUG_TEXT_POS(27, 20, 0), D_800979A4, tcb.reg[TCB_R_CAUSE]);
+            Print(DEBUG_TEXT_POS(27, 16, 0), Exception_fmt_word, tcb.reg[TCB_R_EPC]);
+            Print(DEBUG_TEXT_POS(27, 17, 0), Exception_fmt_word, tcb.reg[TCB_R_MDHI]);
+            Print(DEBUG_TEXT_POS(27, 18, 0), Exception_fmt_word, tcb.reg[TCB_R_MDLO]);
+            Print(DEBUG_TEXT_POS(27, 19, 0), Exception_fmt_word, tcb.reg[TCB_R_SR]);
+            Print(DEBUG_TEXT_POS(27, 20, 0), Exception_fmt_word, tcb.reg[TCB_R_CAUSE]);
         }
         else
         {
@@ -343,8 +348,8 @@ long exception_viewer(void)
 void exception_init(void)
 {
     func_8007FF70();
-    D_800988D8 = OpenEvent(SYSTEM_EVENT_CLASS, EvSpTRAP, EvMdINTR, exception_viewer);
-    EnableEvent(D_800988D8);
+    Exception_event = OpenEvent(SYSTEM_EVENT_CLASS, EvSpTRAP, EvMdINTR, exception_viewer);
+    EnableEvent(Exception_event);
     func_8007FF80();
 }
 
@@ -413,7 +418,7 @@ void debug_mem_dump(DEBUG_MEMORY_ROW *rows, uint32 mode)
     uint32 i;
     DEBUG_MEMORY_ROW *row;
 
-    D_800987D4 = 0;
+    Print_page = 0;
     switch (mode)
     {
         case 0:
@@ -421,7 +426,7 @@ void debug_mem_dump(DEBUG_MEMORY_ROW *rows, uint32 mode)
             {
                 row = &rows[i];
                 Print((DEBUG_MEMORY_BASE + i * DEBUG_MEMORY_SLOT_STEP) | DEBUG_MEMORY_FLAGS,
-                      D_800979AC, row, row->words[0], row->words[1]);
+                      Exception_fmt_row_words, row, row->words[0], row->words[1]);
             }
             break;
         case 1:
@@ -429,7 +434,7 @@ void debug_mem_dump(DEBUG_MEMORY_ROW *rows, uint32 mode)
             {
                 row = &rows[i];
                 Print((DEBUG_MEMORY_BASE + i * DEBUG_MEMORY_SLOT_STEP) | DEBUG_MEMORY_FLAGS,
-                      D_800979BC, row, row->halves[0], row->halves[1], row->halves[2],
+                      Exception_fmt_row_halves, row, row->halves[0], row->halves[1], row->halves[2],
                       row->halves[3]);
             }
             break;
@@ -438,7 +443,7 @@ void debug_mem_dump(DEBUG_MEMORY_ROW *rows, uint32 mode)
             {
                 row = &rows[i];
                 Print((DEBUG_MEMORY_BASE + i * DEBUG_MEMORY_SLOT_STEP) | DEBUG_MEMORY_FLAGS,
-                      D_80010040, row, row->bytes[0], row->bytes[1], row->bytes[2],
+                      Exception_fmt_row_bytes, row, row->bytes[0], row->bytes[1], row->bytes[2],
                       row->bytes[3], row->bytes[4], row->bytes[5], row->bytes[6],
                       row->bytes[7]);
             }
@@ -469,7 +474,7 @@ void thread_init(void)
     vec = THREAD_VECTOR_TABLE;
     for (i = 0; i < THREAD_VECTOR_COUNT; i++)
     {
-        *vec++ = D_80080870[i];
+        *vec++ = Thread_vec_tbl[i];
     }
     Thread_current = THREAD_WORK_TABLE;
 }
@@ -647,32 +652,32 @@ void Main_init(sint8 *state)
     for (i = 0; i < 2; i++)
     {
         // Naming the table twice lets loop.c hoist its address and walk one tile pointer.
-        setlen(&D_80098A28[i], 3);
-        setcode(&D_80098A28[i], 0x62);
-        tile    = &D_80098A28[i];
+        setlen(&Fade_tile[i], 3);
+        setcode(&Fade_tile[i], 0x62);
+        tile    = &Fade_tile[i];
         tile->w = 320;
         tile->x = 0;
         tile->y = 0;
         tile->h = 240;
-        SetDrawMode(&D_80098A10[i], 0, 0, GetTPage(2, 2, 0, 0), NULL);
+        SetDrawMode(&Fade_tile_mode[i], 0, 0, GetTPage(2, 2, 0, 0), NULL);
     }
     Game_logo_init();
     Moji_init();
     Card_screen_init();
     Cd_read_comb(0x1D);
-    Game_work.option_5b  = 1;
-    *(uint8 *)0x1F800074 = 0;
-    Game_work.value10    = 0;
-    Game_work.value14    = 0;
-    Game_work.flags_18   = 0;
-    Game_work.flags_1a   = 0;
-    Game_work.flags_54   = 0;
-    Game_work.flags_55   = 0;
-    Game_work.flags_58   = 0;
-    Game_work.flags_59   = 0;
-    Game_work.value70[0] = -1;
-    Game_work.value70[1] = -1;
-    Game_work.value70[2] = -1;
-    Game_work.value70[3] = -1;
+    Game_work.difficulty    = 1;
+    *(uint8 *)0x1F800074    = 0;
+    Game_work.value10       = 0;
+    Game_work.value14       = 0;
+    Game_work.flags_18      = 0;
+    Game_work.flags_1a      = 0;
+    Game_work.key_type      = 0;
+    Game_work.flags_55      = 0;
+    Game_work.flags_58      = 0;
+    Game_work.flags_59      = 0;
+    Game_work.parts_file[0] = -1;
+    Game_work.parts_file[1] = -1;
+    Game_work.parts_file[2] = -1;
+    Game_work.parts_file[3] = -1;
     (*state)++;
 }

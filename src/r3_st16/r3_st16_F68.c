@@ -68,7 +68,7 @@ void st16_em0a_31_move(STAGE_WORK *wp)
             Model_work_init(wp, NULL);
             wp->scale.words[0] = 0x2000200;
             wp->scale.words[1] = 0x200;
-            wp->value_78       = 0;
+            wp->box_78         = 0;
             wp->value_10       = 0;
             wp->scale.v.pad    = 0x4210;
             wp->routine_0++;
@@ -122,14 +122,14 @@ void st16_w5a4_06_31_move(STAGE_OBJ *wp)
     if (wp->routine_0 == 0)
     {
         Model_work_init(wp, NULL);
-        wp->scale.words[0] = 0x2000200;
-        wp->scale.words[1] = 0x200;
-        wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
-        wp->anim_AC        = 0;
-        wp->anim_prev_AD   = 0xFF;
-        face->value_2      = 0;
-        face->timer_0      = 0;
+        wp->scale.words[0]  = 0x2000200;
+        wp->scale.words[1]  = 0x200;
+        wp->scale.v.pad     = 0x4210;
+        wp->box_78          = 0;
+        wp->anim_AC         = 0;
+        wp->anim_prev_AD    = 0xFF;
+        face->start_frame_2 = 0;
+        face->timer_0       = 0;
         st16_face_eyes_set_14a4(wp, face, 0);
         st16_face_mouth_set_14cc(wp, face, 0);
         wp->routine_0++;
@@ -233,7 +233,7 @@ void st16_em27_31_init(STAGE_OBJ *wp)
     wp->rotation.z     = 0;
     wp->rotation.x     = 0;
     wp->rotation.y     = 0;
-    wp->value_78       = 0;
+    wp->box_78         = 0;
     wp->flags_0 |= 3;
     wp->routine_0++;
     st16_em27_31_main(wp);
@@ -338,7 +338,7 @@ void st16_em0a_32_pose_2(STAGE_OBJ *wp)
                 st16_em0a_32_flame_0            = st16_jet_flame_open(wp, 0x14A, 0xA, 0x244, 2);
                 st16_em0a_32_flame_1            = st16_jet_flame_open(wp, -0x14A, 0xA, 0x244, 2);
                 wp->routine_2++;
-                if (STAGE_GAME_VALUE_52 != 7 || Sce_flag_test(0x21) == 0)
+                if (STAGE_GAME_SCE_NO != 7 || Sce_flag_test(0x21) == 0)
                 {
                     Fade_start(0xB);
                 }
@@ -392,7 +392,7 @@ void st16_em0a_32_move(STAGE_OBJ *wp)
         wp->rotation.z     = 0;
         wp->rotation.x     = 0;
         wp->rotation.y     = 0;
-        wp->value_78       = 0;
+        wp->box_78         = 0;
         wp->value_10       = 0;
         wp->scale.v.pad    = 0x4210;
         wp->flags_0 |= 2;
@@ -448,14 +448,14 @@ void st16_w5a4_06_32_move(STAGE_OBJ *wp)
     if (wp->routine_0 == 0)
     {
         Model_work_init(wp, NULL);
-        wp->scale.words[0] = 0x2000200;
-        wp->scale.words[1] = 0x200;
-        wp->scale.v.pad    = 0x4210;
-        wp->value_78       = 0;
-        wp->anim_AC        = 0;
-        wp->anim_prev_AD   = 0xFF;
-        face->value_2      = 0;
-        face->timer_0      = 0;
+        wp->scale.words[0]  = 0x2000200;
+        wp->scale.words[1]  = 0x200;
+        wp->scale.v.pad     = 0x4210;
+        wp->box_78          = 0;
+        wp->anim_AC         = 0;
+        wp->anim_prev_AD    = 0xFF;
+        face->start_frame_2 = 0;
+        face->timer_0       = 0;
         st16_face_eyes_set_1f34(wp, face, 0);
         st16_face_mouth_set_1f5c(wp, face, 0);
         wp->routine_0++;
@@ -573,7 +573,7 @@ void st16_em27_32_init(STAGE_OBJ *wp)
     wp->rotation.z     = 0;
     wp->rotation.x     = 0;
     wp->rotation.y     = 0;
-    wp->value_78       = 0;
+    wp->box_78         = 0;
     wp->flags_0 |= 3;
     wp->routine_0++;
     st16_em27_32_main(wp);
@@ -657,7 +657,7 @@ void st16_jet_flame_charge_init(STAGE_FX *wp)
 {
     wp->frame_E = 0;
     wp->flags_0 |= 2;
-    if (Game_work.value_50 == 0x16)
+    if (Game_work.stage_no == 0x16)
     {
         wp->mode_14 = 0x3CC80027;
     }
@@ -752,7 +752,7 @@ void st16_jet_flame_charge(STAGE_FX *wp)
 void st16_jet_flame_burn_init(STAGE_FX *wp)
 {
     wp->flags_0 |= 2;
-    if (Game_work.value_50 == 0x16)
+    if (Game_work.stage_no == 0x16)
     {
         wp->mode_14 = 0x3CC80027;
     }
@@ -865,7 +865,7 @@ void st16_jet_flame_blast_main(STAGE_FX *wp)
         ep->timer_D   = 1;
         ep->frame_E   = 0;
         ep->type_F    = 0;
-        if (Game_work.value_50 == 0x16)
+        if (Game_work.stage_no == 0x16)
         {
             ep->mode_14 = 0x3CC80027;
         }
@@ -891,7 +891,7 @@ void st16_jet_flame_blast_main(STAGE_FX *wp)
         ep->timer_D   = 1;
         ep->frame_E   = 1;
         ep->type_F    = 0;
-        if (Game_work.value_50 == 0x16)
+        if (Game_work.stage_no == 0x16)
         {
             ep->mode_14 = 0x3CC80027;
         }

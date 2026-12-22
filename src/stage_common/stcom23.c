@@ -142,7 +142,7 @@ void stcom23_move_main(STCOM23_WORK *wp)
     stcom23_fly_tbl[stcom23_param_tbl[wp->variant_3].type_1C](wp);
 }
 
-void stcom23_func_085C(STCOM23_WORK *wp)
+void stcom23_move_nop_2(STCOM23_WORK *wp)
 {
 }
 
@@ -157,7 +157,7 @@ void stcom23_launch1(STCOM23_WORK *wp)
     Sound_call2(0x141, &wp->position);
 }
 
-void stcom23_func_08B8(STCOM23_WORK *wp)
+void stcom23_fly_nop_0(STCOM23_WORK *wp)
 {
 }
 

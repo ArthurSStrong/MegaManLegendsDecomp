@@ -23,7 +23,7 @@ typedef struct
     sint16 timer_8;         // 350: until it may shoot again
     uint8 reserved0A[2];    // 352
     sint32 angle_C;         // 354: the direction it is knocked to
-    uint16 kind_10;         // 358: the body hit box's kind bits (the kind's value_B)
+    uint16 kind_10;         // 358: the body hit box's kind bits (the kind's power_B)
     uint16 damage_12;       // 35A: body damage taken since the last knock-back
     sint16 kind_14;         // 35C: the claw hit box's kind bits (the kind's value_C)
     sint16 damage_16;       // 35E: claw damage taken since the last knock-back
@@ -64,11 +64,11 @@ typedef struct
     sint8 jump_74;                          // 74: set while it leaps
     uint8 jump_prev_75;                     // 75
     uint8 reserved76[2];                    // 76
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[0x28];                 // 7C
     uint8 frame_A4;                         // A4: animation frame
     uint8 reservedA5[2];                    // A5
-    sint8 flags_A7;                         // A7: -1 when the animation ends
+    sint8 step_ctl_A7;                      // A7: -1 when the animation ends
     uint8 reservedA8[4];                    // A8
     uint8 anim_AC;                          // AC
     uint8 anim_prev_AD;                     // AD
@@ -105,13 +105,13 @@ typedef struct
     uint8 life_8;  // times 16
     uint8 limit_9; // body damage that knocks it back (ctl.damage_12)
     uint8 limit_A; // claw damage that knocks it back (ctl.damage_16)
-    uint8 value_B; // ctl.kind_10
-    uint8 value_C; // ctl.kind_14
+    uint8 power_B; // ctl.kind_10
+    uint8 power_C; // ctl.kind_14
 } STCOM24_KIND;
 
 typedef void (*STCOM24_FUNC)(STCOM24_WORK *wp);
 
-extern sint16 stcom24_box[];             // data_78
+extern sint16 stcom24_box[];             // box_78
 extern STCOM24_FUNC stcom24_move_tbl[];  // routine_0 handlers (stcom24_move)
 extern STCOM24_FUNC stcom24_shoot_tbl[]; // routine_1 handlers (stcom24_shoot)
 extern STCOM24_FUNC stcom24_guard_tbl[]; // routine_1 handlers (stcom24_guard)

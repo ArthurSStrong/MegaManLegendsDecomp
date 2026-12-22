@@ -19,10 +19,10 @@ void st09_eve_kind_0_init(ST09_EVENT *wp)
     }
     model = (ST09_MODEL *)((uint32)model & 0xFFFFFF);
     wp->u_8.routine_0++;
-    D_8011E9C8      = model->part_18[0];
-    D_8011E9CC      = model->part_18[1];
-    wp->color_1C[0] = model->part_18[0]->color_24;
-    wp->color_1C[1] = model->part_18[1]->color_24;
+    st09_eve_kind_0_part_0 = model->part_18[0];
+    st09_eve_kind_0_part_1 = model->part_18[1];
+    wp->color_1C[0]        = model->part_18[0]->color_24;
+    wp->color_1C[1]        = model->part_18[1]->color_24;
 }
 
 void st09_eve_kind_0_main(ST09_EVENT *wp)

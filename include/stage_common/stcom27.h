@@ -53,9 +53,9 @@ typedef struct
     sint8 jump_74;                          // 74: set while it is in the air
     sint8 jump_prev_75;                     // 75
     uint8 reserved76[2];                    // 76
-    void *data_78;                          // 78
+    void *box_78;                           // 78
     uint8 reserved7C[4];                    // 7C
-    uint32 value_80;                        // 80: distance to the player (squared?)
+    uint32 dist_80;                         // 80: distance to the player, squared
     uint8 reserved84[0x20];                 // 84
     uint8 frame_A4;                         // A4: animation frame
     uint8 reservedA5[7];                    // A5
@@ -76,14 +76,14 @@ typedef struct
     uint8 reserved00[8];
     uint8 life_8;  // times 16
     uint8 limit_9; // damage (times 16) that knocks it over
-    uint8 value_A; // ctl.kind_30 while it charges
-    uint8 value_B; // ctl.kind_30
+    uint8 power_A; // ctl.kind_30 while it charges
+    uint8 power_B; // ctl.kind_30
 } STCOM27_KIND;
 
 typedef void (*STCOM27_FUNC)(STCOM27_WORK *wp);
 
 extern STCOM27_FUNC stcom27_move_tbl[];   // by routine_0
-extern sint16 stcom27_box[];              // data_78
+extern sint16 stcom27_box[];              // box_78
 extern STCOM27_FUNC stcom27_state_tbl[];  // by routine_1
 extern STCOM27_FUNC stcom27_charge_tbl[]; // the charge, by routine_2
 

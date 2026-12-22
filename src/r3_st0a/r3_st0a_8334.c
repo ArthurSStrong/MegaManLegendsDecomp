@@ -30,10 +30,10 @@ ST0A_GRID_OBJ *st0a_smoke_open(STAGE_OBJ *owner, uint8 rows, STCOM_SVECTOR *orig
     wp->value_10        = 0;
     wp->grid.mode_0     = 3;
     wp->grid.mask_1     = 0x3F;
-    wp->grid.reserved02 = owner->value_1;
+    wp->grid.reserved02 = owner->work_id_1;
     wp->grid.rows_3     = rows;
     wp->grid.kind_B     = 0;
-    wp->grid.value_10   = 0x2E808080;
+    wp->grid.color_10   = 0x2E808080;
     wp->grid.frame_C    = 0;
     for (i = 0; i < rows; i++)
     {
@@ -77,26 +77,26 @@ ST0A_GRID_OBJ *st0a_smoke_open_variant(STAGE_OBJ *owner, sint8 variant, STCOM_SV
             grid->mode_0   = 0;
             grid->rows_3   = 3;
             grid->kind_B   = 1;
-            grid->value_10 = 0x2E808080;
+            grid->color_10 = 0x2E808080;
             break;
         case 1:
             grid->mode_0   = 1;
             grid->rows_3   = 6;
             grid->kind_B   = 1;
-            grid->value_10 = 0x2E404040;
+            grid->color_10 = 0x2E404040;
             break;
         case 3:
             grid->mode_0   = 4;
             grid->rows_3   = 6;
             grid->kind_B   = 2;
-            grid->value_10 = 0x2E404040;
+            grid->color_10 = 0x2E404040;
             break;
         default:
             Close_EM_WORK(wp);
             return NULL;
     }
     grid->mask_1     = 0x3F;
-    grid->reserved02 = owner->value_1;
+    grid->reserved02 = owner->work_id_1;
     grid->frame_C    = 0;
     for (i = 0; i < grid->rows_3; i++)
     {
@@ -311,7 +311,7 @@ void st0a_smoke_puff_update(ST0A_GRID6 *grid, uint8 row, uint8 col)
     st0a_smoke_puff_tbl[grid->mode_0](grid, cell);
     if ((grid->mask_1 >> row) & 1)
     {
-        st0a_smoke_draw_tbl[grid->kind_B](cell, grid->value_10);
+        st0a_smoke_draw_tbl[grid->kind_B](cell, grid->color_10);
     }
 }
 

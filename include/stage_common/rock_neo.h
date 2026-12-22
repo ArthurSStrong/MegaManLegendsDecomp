@@ -11,8 +11,8 @@
 // GCC's builtin abs: it keeps a stack temporary per use, where the macro reserves none.
 int abs(int x);
 
-// Game_work's stage (value_50) and room (value_51) read as one halfword: stage | room << 8.
-#define STCOM_STAGE_ROOM (*(uint16 *)&Game_work.value_50)
+// Game_work's stage (stage_no) and room (area_no) read as one halfword: stage | room << 8.
+#define STCOM_STAGE_ROOM (*(uint16 *)&Game_work.stage_no)
 
 // Player_work at its fixed address: GCC rebuilds a literal address at each access instead of
 // keeping it in a register.
@@ -42,41 +42,41 @@ typedef struct
 // ROCK_NEO's camera work at 0x800A3958 (its CAM_WORK, camera.h).
 typedef struct
 {
-    uint8 routine_0;           // 00
-    uint8 mode_1;              // 01
-    uint8 flag_2;              // 02
-    uint8 flag_3;              // 03
-    uint8 mode_4;              // 04: 1 follows the player, 3 the scene camera
-    uint8 flag_5;              // 05
-    uint8 flag_6;              // 06
-    uint8 flag_7;              // 07: the shake Swing_Camera sets
-    uint8 flag_8;              // 08
-    sint8 step_9;              // 09
-    sint8 angle_A;             // 0A
-    uint8 reserved0B;          // 0B
-    sint32 dist_0C;            // 0C
-    sint32 rot_10;             // 10
-    sint32 height_14;          // 14
-    sint32 value_18;           // 18
-    sint32 value_1C;           // 1C
-    sint32 value_20;           // 20
-    sint32 dist_24;            // 24
-    sint32 rot_28;             // 28
-    sint32 height_2C;          // 2C
-    sint32 value_30;           // 30
-    sint32 value_34;           // 34
-    sint32 value_38;           // 38
-    sint32 dist_3C;            // 3C
-    sint32 rot_40;             // 40
-    sint32 height_44;          // 44
-    STCOM_FIXED_VECTOR pos_48; // 48
-    STCOM_FIXED_VECTOR vec_58; // 58
-    STCOM_FIXED_VECTOR pos_68; // 68
-    STCOM_FIXED_VECTOR vec_78; // 78
-    STCOM_FIXED_VECTOR pos_88; // 88
-    STCOM_FIXED_VECTOR pos_98; // 98: the camera position
-    STCOM_FIXED_VECTOR vec_A8; // A8
-    uint8 reservedB8[0x2C];    // B8
+    uint8 routine_0;                // 00
+    uint8 mode_1;                   // 01
+    uint8 cur_weight_2;             // 02
+    uint8 weight_cut_3;             // 03
+    uint8 mode_4;                   // 04: 1 follows the player, 3 the scene camera
+    uint8 follow_mode_5;            // 05
+    uint8 behind_mode_6;            // 06
+    uint8 swing_7;                  // 07: the shake Swing_Camera sets
+    uint8 aim_mode_8;               // 08
+    sint8 blend_step_9;             // 09
+    sint8 blend_timer_A;            // 0A
+    uint8 reserved0B;               // 0B
+    sint32 dist_0C;                 // 0C
+    sint32 rot_10;                  // 10
+    sint32 height_14;               // 14
+    sint32 ofs_dist_18;             // 18
+    sint32 ofs_rot_1C;              // 1C
+    sint32 ofs_height_20;           // 20
+    sint32 dist_24;                 // 24
+    sint32 rot_28;                  // 28
+    sint32 height_2C;               // 2C
+    sint32 alt_dist_30;             // 30
+    sint32 alt_rot_34;              // 34
+    sint32 alt_height_38;           // 38
+    sint32 dist_3C;                 // 3C
+    sint32 rot_40;                  // 40
+    sint32 height_44;               // 44
+    STCOM_FIXED_VECTOR pos_48;      // 48
+    STCOM_FIXED_VECTOR ofs_pos_58;  // 58
+    STCOM_FIXED_VECTOR pos_68;      // 68
+    STCOM_FIXED_VECTOR alt_pos_78;  // 78
+    STCOM_FIXED_VECTOR pos_88;      // 88
+    STCOM_FIXED_VECTOR pos_98;      // 98: the camera position
+    STCOM_FIXED_VECTOR pos_prev_A8; // A8
+    uint8 reservedB8[0x2C];         // B8
 } STCOM_CAM_WORK;
 
 extern STCOM_CAM_WORK Camera_work;
@@ -104,15 +104,15 @@ typedef struct
 {
     sint8 mode_0;           // 00
     uint8 reserved01[0x4F]; // 01
-    sint8 value_50;         // 50: stage
-    sint8 value_51;         // 51: room
-    sint8 value_52;         // 52: the room's script set
+    sint8 stage_no;         // 50: stage
+    sint8 area_no;          // 51: room
+    sint8 sce_no;           // 52: the room's script set
     uint8 reserved53[0x25]; // 53
-    uint8 value_78;         // 78
-    uint8 value_79;         // 79
-    uint8 value_7A;         // 7A
+    uint8 warp_flag;        // 78
+    uint8 warp_stage_no;    // 79
+    uint8 warp_area_no;     // 7A
     uint8 reserved7B[6];    // 7B
-    uint8 value_81;         // 81
+    uint8 mode_request;     // 81
 } STCOM_GAME_WORK;
 
 // PsyQ's MATRIX.
@@ -135,10 +135,10 @@ typedef struct
     uint32 mode_0;          // 00
     STCOM_COLOR color_4;    // 04
     sint16 pos_8[3];        // 08: x, y, z
-    uint8 value_E;          // 0E
-    uint8 value_F;          // 0F
-    uint16 value_10;        // 10
-    sint16 value_12;        // 12
+    uint8 u_E;              // 0E
+    uint8 v_F;              // 0F
+    uint16 size_10;         // 10
+    sint16 rot_12;          // 12
     uint32 hit_14;          // 14: collision result bits (spawn speed until the first frame)
     sint32 value_18;        // 18
     uint8 reserved1C[8];    // 1C
@@ -173,7 +173,7 @@ typedef struct
     uint8 reserved01[7];               // 01
     uint8 routine_0;                   // 08
     uint8 routine_1;                   // 09
-    uint8 value_0a;                    // 0A
+    uint8 routine_2;                   // 0A
     uint8 reserved0B;                  // 0B
     sint32 value_C;                    // 0C
     uint8 reserved10[4];               // 10
@@ -182,26 +182,26 @@ typedef struct
     uint8 reserved2C[0x28];            // 2C
     STCOM_SVECTOR rotation;            // 54
     uint8 reserved5C[0x12];            // 5C
-    sint16 value_6E;                   // 6E: compared with half of value_B0 (life?)
+    sint16 life;                       // 6E
     uint8 reserved70;                  // 70
-    sint8 flags_71;                    // 71: sign bit tested
+    sint8 damage_dir;                  // 71: sign bit tested
     uint8 reserved72[4];               // 72
-    sint8 value_76;                    // 76: nonzero while holding something
+    sint8 ride_flag;                   // 76: nonzero while holding something
     uint8 reserved77[0x30];            // 77
-    sint8 flags_A7;                    // A7: sign bit tested
+    sint8 step_ctl;                    // A7: sign bit tested
     uint8 reservedA8[8];               // A8
-    sint16 value_B0;                   // B0
+    sint16 life_max;                   // B0
     uint8 reservedB2[0xB];             // B2
     uint8 flags_bd;                    // BD
     uint8 reservedBE[2];               // BE
-    void *value_C0;                    // C0: the work slot it holds
-    STCOM_SVECTOR value_C4;            // C4
+    void *ride_obj;                    // C0: the work slot it holds
+    STCOM_SVECTOR view_pos;            // C4
     uint8 reservedCC[0xB8];            // CC
     void *target_184;                  // 184: the work slot the player is talking to
     uint8 reserved188[0x262];          // 188
-    sint16 value_3EA;                  // 3EA: a height (stcom11 aims at it)
+    sint16 parts_posl_8_y;             // 3EA: a height (stcom11 aims at it)
     uint8 reserved3EC[0x5C];           // 3EC
-    uint8 value_448;                   // 448
+    uint8 demo_seq_no;                 // 448
     uint8 reserved449[0x33B];          // 449
 } STCOM_PL_WORK;
 

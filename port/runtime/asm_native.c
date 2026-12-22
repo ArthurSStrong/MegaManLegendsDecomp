@@ -6,16 +6,16 @@
 
 // Move the stack into the scratchpad (sp = 0x1F800400) and back. The native stack stays where
 // the host put it; the game only does this for speed.
-void func_800175D8(void)
+void Stack_scratch_set(void)
 {
 }
 
-void func_800175FC(void)
+void Stack_scratch_restore(void)
 {
 }
 
 // Copy `count` words.
-void func_80017684(void *src, void *dst, int32_t count)
+void Mem_copy_words(void *src, void *dst, int32_t count)
 {
     const uint32_t *s = src;
     uint32_t *d       = dst;
@@ -27,7 +27,7 @@ void func_80017684(void *src, void *dst, int32_t count)
 }
 
 // Copy `count` 16-byte blocks.
-void func_800176A4(void *src, void *dst, int32_t count)
+void Mem_copy_blocks16(void *src, void *dst, int32_t count)
 {
     const uint32_t *s = src;
     uint32_t *d       = dst;
@@ -44,7 +44,7 @@ void func_800176A4(void *src, void *dst, int32_t count)
 }
 
 // Copy `count` 32-byte blocks.
-void func_800176DC(void *src, void *dst, int32_t count)
+void Mem_copy_blocks(void *src, void *dst, int32_t count)
 {
     const uint32_t *s = src;
     uint32_t *d       = dst;
@@ -63,7 +63,7 @@ void func_800176DC(void *src, void *dst, int32_t count)
 
 // For each set bit of the mask word at 0x80098868, copy that 0x200-byte row of the 0x4000-byte
 // buffer at 0x800AD168 to the buffer 0x4000 bytes above it; then clear the mask.
-void func_80017734(void)
+void Clut_buf_copy_dirty(void)
 {
     uint32_t *mask = (uint32_t *)0x80098868;
     uint32_t bits  = *mask;
@@ -85,7 +85,7 @@ void func_80017734(void)
 }
 
 // Zero the words from start to end, both included.
-void func_800177CC(void *start, void *end)
+void Mem_clear(void *start, void *end)
 {
     uint32_t *p = start;
 
@@ -101,7 +101,7 @@ void func_800177CC(void *start, void *end)
 }
 
 // Clear in b every bit set in a, over 64 words.
-void func_8001782C(uint32_t a, uint32_t b)
+void Mem_mask_clear(uint32_t a, uint32_t b)
 {
     const uint32_t *s = (const uint32_t *)(uintptr_t)a;
     uint32_t *d       = (uint32_t *)(uintptr_t)b;

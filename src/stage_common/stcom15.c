@@ -33,8 +33,8 @@ void stcom15_move(STCOM15_WORK *wp)
     if ((wp->flags_0 & 1) && (ctl->flags_0 & 4))
     {
         ctl->pos_C = wp->joints_180[0];
-        Set_Atari(&ctl->pos_C, 0x50, 0, 0x8000, wp->value_1, &ctl->hit_14,
-                      ctl->value_8 | 0x4880000, 0x800000, 0);
+        Set_Atari(&ctl->pos_C, 0x50, 0, 0x8000, wp->work_id_1, &ctl->hit_14,
+                      ctl->power_8 | 0x4880000, 0x800000, 0);
     }
     ctl->hit_14 = 0;
 }
@@ -67,20 +67,20 @@ void stcom15_move_init(STCOM15_WORK *wp)
     {
         ctl->level_6 = 1;
     }
-    *(uint32 *)&ctl->value_8 = 0;
+    *(uint32 *)&ctl->power_8 = 0;
     ctl->hit_14              = 0;
     ctl->value_18            = 0;
     Search_Player_Init(ctl->track_24, Em_param_tbl[wp->kind_2][ctl->level_6].track_F, -0x60);
-    ctl->timer_34  = 0;
-    ctl->timer_36  = 0;
-    ctl->timer_38  = 4;
-    ctl->flag_3A   = wp->position.pad;
-    ctl->effect_40 = NULL;
-    ctl->turn_44   = 0;
-    ctl->hit_48    = 0;
+    ctl->timer_34    = 0;
+    ctl->timer_36    = 0;
+    ctl->timer_38    = 4;
+    ctl->sce_flag_3A = wp->position.pad;
+    ctl->effect_40   = NULL;
+    ctl->turn_44     = 0;
+    ctl->hit_48      = 0;
     life        = (Em_param_tbl[wp->kind_2][ctl->level_6].life_8 << 4) * ((wp->param_F & 0x7F) + 1);
     wp->data_10 = NULL;
-    wp->data_78 = stcom15_box;
+    wp->box_78  = stcom15_box;
     wp->life_prev_B2 = wp->life_max_B0 = wp->life_6E = life;
     if (wp->variant_3 & 0x40)
     {
@@ -205,7 +205,7 @@ void stcom15_wait(STCOM15_WORK *wp)
             }
             wp->anim_AC     = 0;
             wp->ctl.timer_4 = 30;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->variant_3 &= ~0x80;
             // fall through
         case 1:
@@ -218,13 +218,13 @@ void stcom15_wait(STCOM15_WORK *wp)
             wp->ctl.flags_0 |= 0x20;
             if (wp->variant_3 & 0x20)
             {
-                if (Sce_flag_test(wp->ctl.flag_3A))
+                if (Sce_flag_test(wp->ctl.sce_flag_3A))
                 {
                     wp->routine_1             = 3;
                     *(uint16 *)&wp->routine_2 = 0;
                 }
             }
-            else if (wp->value_80 <= 0x31FFFF || (wp->ctl.hit_14 & 0xFFFFFF))
+            else if (wp->dist_80 <= 0x31FFFF || (wp->ctl.hit_14 & 0xFFFFFF))
             {
                 wp->routine_1             = 3;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -246,8 +246,8 @@ void stcom15_turn(STCOM15_WORK *wp)
             wp->turn_66   = (uint32)STCOM_ABS(Muku(&wp->position, &Player_work.position,
                                                             wp->rotation.y, 0x800)) >>
                             3;
-            ctl->timer_4  = 8;
-            ctl->value_8  = 0;
+            ctl->timer_4 = 8;
+            ctl->power_8 = 0;
             // fall through
         case 1:
             if (--ctl->timer_4 < 0)
@@ -271,10 +271,10 @@ void stcom15_walk(STCOM15_WORK *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 1;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call2(0xB0, &wp->position);
             }
@@ -326,7 +326,7 @@ void stcom15_charge(STCOM15_WORK *wp)
     ctl = &wp->ctl;
     if (wp->ctl.hit_14 & 0x2000000)
     {
-        wp->ctl.value_8 = 0;
+        wp->ctl.power_8 = 0;
     }
     switch (wp->routine_2)
     {
@@ -335,7 +335,7 @@ void stcom15_charge(STCOM15_WORK *wp)
             wp->anim_AC   = 2;
             wp->turn_64   = 0;
             ctl->timer_4  = 5;
-            ctl->value_8  = Em_param_tbl[wp->kind_2][ctl->level_6].value_A;
+            ctl->power_8  = Em_param_tbl[wp->kind_2][ctl->level_6].power_A;
             // fall through
         case 1:
             if (--ctl->timer_4 >= 0)
@@ -374,7 +374,7 @@ void stcom15_charge(STCOM15_WORK *wp)
                 wp->routine_2 = 5;
                 wp->anim_AC++;
                 ctl->timer_4 = 10;
-                ctl->value_8 = 0;
+                ctl->power_8 = 0;
             }
             else
             {
@@ -432,7 +432,7 @@ void stcom15_shoot(STCOM15_WORK *wp)
             wp->routine_2 = 1;
             wp->anim_AC   = 21;
             ctl->timer_4  = 13;
-            ctl->value_8  = 0;
+            ctl->power_8  = 0;
             Sound_call2(0xB1, &wp->position);
             // fall through
         case 1:
@@ -494,7 +494,7 @@ void stcom15_shoot(STCOM15_WORK *wp)
         case 4:
             if (--ctl->timer_4 < 0)
             {
-                ctl->timer_34 = Em_param_tbl[wp->kind_2][ctl->level_6].value_C;
+                ctl->timer_34 = Em_param_tbl[wp->kind_2][ctl->level_6].wait_C;
                 ctl->flags_0 |= 1;
             }
             else
@@ -520,7 +520,7 @@ void stcom15_dying(STCOM15_WORK *wp)
     ctl = &wp->ctl;
     if (wp->ctl.hit_14 & 0x2000000)
     {
-        wp->ctl.value_8 = 0;
+        wp->ctl.power_8 = 0;
     }
     switch (wp->routine_2)
     {
@@ -532,17 +532,17 @@ void stcom15_dying(STCOM15_WORK *wp)
             wp->accel.y      = 0x10;
             wp->velocity.v.z = (-rcos(wp->rotation.y) * 0x20) >> 12;
             wp->ctl.timer_4  = 115;
-            wp->ctl.value_8  = Em_param_tbl[wp->kind_2][wp->ctl.level_6].value_A;
+            wp->ctl.power_8  = Em_param_tbl[wp->kind_2][wp->ctl.level_6].power_A;
             wp->ctl.flags_0 &= ~8;
             // fall through
         case 1:
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call2(0xB5, &wp->position);
             }
             if (--ctl->timer_4 < 0 || (ctl->hit_14 & 0x2000000))
             {
-                ctl->value_8  = 0;
+                ctl->power_8  = 0;
                 wp->routine_2 = 2;
                 ctl->timer_4  = 2;
             }
@@ -617,7 +617,7 @@ void stcom15_flinch(STCOM15_WORK *wp)
             wp->routine_2   = 1;
             wp->anim_AC     = 6;
             wp->ctl.timer_4 = 10;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
             if (--ctl->timer_4 < 0)
@@ -651,7 +651,7 @@ void stcom15_knock_back(STCOM15_WORK *wp)
             wp->anim_AC      = 7;
             wp->velocity.v.x = -16;
             wp->ctl.timer_4  = stcom15_back_hop_tbl[0];
-            wp->ctl.value_8  = 0;
+            wp->ctl.power_8  = 0;
             wp->ctl.flags_0 &= ~8;
             if (wp->life_6E <= 0)
             {
@@ -725,7 +725,7 @@ void stcom15_knock_fwd(STCOM15_WORK *wp)
         case 0:
             wp->routine_2   = 1;
             wp->anim_AC     = 12;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             wp->ctl.flags_0 &= ~8;
             if (wp->variant_3 & 0x40)
             {
@@ -733,7 +733,7 @@ void stcom15_knock_fwd(STCOM15_WORK *wp)
                 wp->ctl.steps_3C = stcom15_fall_hop_tbl;
                 wp->ctl.timer_4  = wp->ctl.steps_3C[0];
                 wp->ctl.rand_2   = 7;
-                wp->ctl.value_8  = Em_param_tbl[wp->kind_2][wp->ctl.level_6].value_B;
+                wp->ctl.power_8  = Em_param_tbl[wp->kind_2][wp->ctl.level_6].power_B;
             }
             else
             {
@@ -822,10 +822,10 @@ void stcom15_chase(STCOM15_WORK *wp)
             wp->routine_2   = 1;
             wp->anim_AC     = 1;
             wp->ctl.timer_4 = 90;
-            wp->ctl.value_8 = 0;
+            wp->ctl.power_8 = 0;
             // fall through
         case 1:
-            if (wp->value_80 > 0x480000 && (ctl->flags_0 & 0x10))
+            if (wp->dist_80 > 0x480000 && (ctl->flags_0 & 0x10))
             {
                 wp->routine_1             = 3;
                 *(uint16 *)&wp->routine_2 = 0;
@@ -836,7 +836,7 @@ void stcom15_chase(STCOM15_WORK *wp)
             wp->rotation.y = (wp->rotation.y + ctl->turn_44) & 0xFFF;
             Obj_pos_set(wp, 0x34, 0, 0);
             ctl->hit_48 = Scr_collision_check(wp);
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call2(0xB0, &wp->position);
             }
@@ -856,13 +856,13 @@ void stcom15_chase(STCOM15_WORK *wp)
                 *(uint16 *)&wp->routine_2 = 0;
                 wp->param_E               = 4;
             }
-            else if (ctl->timer_36 == 0 && wp->value_80 <= 0x11FFF)
+            else if (ctl->timer_36 == 0 && wp->dist_80 <= 0x11FFF)
             {
                 wp->routine_1             = 10;
                 *(uint16 *)&wp->routine_2 = 0;
                 ctl->flags_0 &= ~1;
             }
-            else if (ctl->timer_34 == 0 && wp->value_80 <= 0x11FFFF &&
+            else if (ctl->timer_34 == 0 && wp->dist_80 <= 0x11FFFF &&
                      STCOM_ABS(ctl->turn_44) < 16 && ((ctl->angle_46 + 0x400) & 0xFFF) < 0x800)
             {
                 wp->routine_1             = 4;
@@ -887,10 +887,10 @@ void stcom15_ram(STCOM15_WORK *wp)
             wp->routine_2   = 1;
             wp->anim_AC     = 4;
             wp->ctl.timer_4 = 45;
-            wp->ctl.value_8 = Em_param_tbl[wp->kind_2][wp->ctl.level_6].value_A;
+            wp->ctl.power_8 = Em_param_tbl[wp->kind_2][wp->ctl.level_6].power_A;
             // fall through
         case 1:
-            if (wp->value_A6 == 1)
+            if (wp->step_flag_A6 == 1)
             {
                 Sound_call2(0xB5, &wp->position);
             }

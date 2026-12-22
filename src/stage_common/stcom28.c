@@ -26,7 +26,7 @@ void stcom28_move_init(STCOM28_WORK *wp)
     wp->flags_0 |= 6;
     Model_work_init(wp, NULL);
     Search_Player_Init(wp->ctl.track_C, 9, -0x60);
-    wp->data_78       = stcom28_box;
+    wp->box_78        = stcom28_box;
     wp->jump_74       = 0;
     wp->ctl.counter_0 = 0;
     wp->ctl.sees_1C   = 0;
@@ -284,7 +284,7 @@ void stcom28_leap_init(STCOM28_WORK *wp)
     wp->jump_74 = 1;
     Obj_pos_set(wp, wp->velocity.x, wp->velocity.y, wp->velocity.z);
     wp->velocity.y += wp->accel.y;
-    wp->ctl.kind_3C = Shl_param_tbl[wp->kind_2]->value_A;
+    wp->ctl.kind_3C = Shl_param_tbl[wp->kind_2]->power_A;
     wp->routine_1   = 5;
     wp->routine_2   = 0;
 }
@@ -413,13 +413,13 @@ void stcom28_charge_run(STCOM28_WORK *wp)
         if (Angle_ck(&wp->position_fixed, wp->rotation.y, 0x400, &pl->position_fixed,
                      Player_work.rotation.y, 0x800) != 0)
         {
-            if (wp->value_80 <= 40000)
+            if (wp->dist_80 <= 40000)
             {
                 stcom28_leap_init(wp);
             }
             return;
         }
-        if (wp->value_80 < 250000)
+        if (wp->dist_80 < 250000)
         {
             return;
         }

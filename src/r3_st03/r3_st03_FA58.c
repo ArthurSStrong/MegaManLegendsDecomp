@@ -152,11 +152,11 @@ void st03_shl0c_init(ST03_PROP *wp)
     wp->rotation.x  = 0;
     wp->rotation.z  = 0;
     wp->speed_44.w  = 0;
-    wp->value_48    = 0;
+    wp->vel_z_48    = 0;
     Model_work_init(wp, &variant);
     wp->value_6E = 0x400;
     wp->hit_BC.h[0] = 0;
-    wp->data_78  = NULL;
+    wp->box_78  = NULL;
     switch (wp->variant_3)
     {
         case 0:
