@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom28.h"
 
-// Shared stage code, linked into 3 stages: r3_st09, r3_st0e and r3_st13. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom28"
+// Shared stage code, linked into 3 stages: r3_st09, r3_st0e and r3_st13. The names are the same in
+// every stage's registry.
 
 // A bobbing creature that roams, turns back at walls, charges at the player and leaps.
 void stcom28_move(STCOM28_WORK *wp)

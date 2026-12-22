@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom25.h"
 
-// Shared stage code, linked into 3 stages: r3_st05, r3_st06 and r3_st08. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom25"
+// Shared stage code, linked into 3 stages: r3_st05, r3_st06 and r3_st08. The names are the same in
+// every stage's registry.
 
 // Something that drives along a course of nodes, slowing for corners and turning round them.
 void stcom25_move(STCOM25_WORK *wp)

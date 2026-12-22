@@ -68,13 +68,6 @@ typedef void (*SOUND_FUNC)(sint32 arg);
 
 // Signed view of GAME_WORK.flags_53 (lb in the original)
 #define GAME_WORK_FLAG53 (*(sint8 *)((uint8 *)&Game_work + 0x53))
-typedef struct
-{
-    uint8 reserved00[0x1BA];
-    SOUND_ENTRY slots[5];
-} GAME_WORK_SOUND_VIEW;
-#define GAME_WORK_VIEW  ((GAME_WORK_SOUND_VIEW *)&Game_work)
-#define GAME_WORK_SLOTS ((SOUND_ENTRY *)((uint8 *)&Game_work + 0x1BA))
 extern SOUND_CALL Billboard_queue[];
 
 extern uint32 Sound_reverb_tbl[];

@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom26.h"
 
-// Shared stage code, linked into 3 stages: r3_st05, r3_st06 and r3_st08. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom26"
+// Shared stage code, linked into 3 stages: r3_st05, r3_st06 and r3_st08. The names are the same in
+// every stage's registry.
 
 // Spawns a room's drivers (stcom25) and keeps them from running into each other.
 void stcom26_move(STCOM26_WORK *wp)

@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom30.h"
 
-// Shared stage code, linked into 3 stages: r3_st0e, r3_st13 and r3_st14. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom30"
+// Shared stage code, linked into 3 stages: r3_st0e, r3_st13 and r3_st14. The names are the same in
+// every stage's registry.
 
 // Counts the switches turned on (one scene flag each) and sets a scene flag per count; spawns
 // the room's objects.

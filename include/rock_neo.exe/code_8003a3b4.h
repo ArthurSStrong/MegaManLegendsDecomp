@@ -51,6 +51,4 @@ void Light_stage_init(void);
 void Light_player_set(void);
 void light_face_calc(uint32 *prim);
 
-int abs(int x);
-
 #endif // CODE_8003A3B4_H

@@ -299,54 +299,6 @@ typedef struct
     uint8 reservedFD[0xF];             // FD
 } ST06_10C;
 
-typedef void (*ST06_10C_FUNC)(ST06_10C *wp);
-
-// A view of STAGE_FX with the fields r3_st06's own code uses named by offset (generated from the
-// accesses; the objects differ, so a field may mean different things in different routines).
-typedef struct
-{
-    uint8 flags_0;   // 00
-    uint8 work_id_1; // 01
-    uint8 kind_2;    // 02
-    uint8 variant_3; // 03
-    uint8 value_4;   // 04
-    uint8 value_5;   // 05
-    uint8 flags_6;   // 06
-    uint8 value_7;   // 07
-    uint8 routine_0; // 08
-    uint8 routine_1; // 09
-    uint8 routine_2; // 0A
-    uint8 routine_3; // 0B
-    sint8 value_C;   // 0C
-    sint8 timer_D;   // 0D
-    sint8 frame_E;   // 0E
-    sint8 type_F;    // 0F
-    sint32 value_10; // 10
-    uint32 mode_14;  // 14
-    uint32 color_18; // 18
-    sint16 x_1C;     // 1C
-    sint16 y_1E;     // 1E
-    sint16 z_20;     // 20
-    uint8 u_22;      // 22
-    uint8 v_23;      // 23
-    uint16 w_24;     // 24
-    uint16 h_26;     // 26
-    union
-    {
-        STAGE_FX *parent;  // the spawner
-        STAGE_OBJ *object; // the object it follows
-    } u_28;
-    STAGE_FIXED x_2C;     // 2C
-    STAGE_FIXED y_30;     // 30
-    STAGE_FIXED z_34;     // 34
-    STAGE_FIXED value_38; // 38
-    STAGE_FIXED value_3C; // 3C
-    sint32 value_40;      // 40
-    sint32 value_44;      // 44
-} ST06_FX;
-
-typedef void (*ST06_FX_FUNC)(ST06_FX *wp);
-
 void st06_em2e_state_1(STAGE_OBJ *wp);
 
 void st06_room1_script_2(STAGE_ROOM *wp);

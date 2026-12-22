@@ -1,11 +1,9 @@
 #include "common.h"
 #include "stage_common/stcom01.h"
 
-// Shared stage code, linked into 18 stages: r3_st03, r3_st04, r3_st05, r3_st06, r3_st08,
-// r3_st0a, r3_st0b, r3_st0c, r3_st0d, r3_st0f, r3_st10, r3_st11, r3_st12, r3_st13, r3_st19,
-// r3_st1a, r3_st1b and r3_st1c. Each stage compiles this file against its own copy of the
-// assembly (TARGET_ASM, set by tools/cc.sh); the names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom01"
+// Shared stage code, linked into 18 stages: r3_st03, r3_st04, r3_st05, r3_st06, r3_st08, r3_st0a,
+// r3_st0b, r3_st0c, r3_st0d, r3_st0f, r3_st10, r3_st11, r3_st12, r3_st13, r3_st19, r3_st1a, r3_st1b
+// and r3_st1c. The names are the same in every stage's registry.
 
 // A villager. Idle, it stands, paces, walks a loop or wanders (routine_1 0-3, from param_D bits
 // 0-2); examined, it turns to talk (routine_1 4-8, by kind) and then goes back to what it did.

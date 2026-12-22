@@ -44,13 +44,6 @@ typedef struct
 
 typedef struct
 {
-    sint16 x;
-    sint16 y;
-    sint16 z;
-} POS_VEC;
-
-typedef struct
-{
     sint16 m[3][3];
     sint16 pad;
     sint32 t[3];
@@ -73,11 +66,6 @@ typedef struct
     uint8 reservedA8[4];
     uint8 index_AC;
 } ENEMY_WORK;
-
-typedef struct
-{
-    sint16 x, y, z, w;
-} POS_VEC4;
 
 // Header words common to every pool slot, for the allocators that clear them.
 typedef struct
@@ -298,18 +286,6 @@ typedef struct
     uint32 word_b4;
     SPAWN_OWNER *owner_b8;
 } SPAWN_CHILD;
-
-// Player slot as the camera helper sees it (stride 0x5F4).
-typedef struct
-{
-    uint8 reserved00[0x14];
-    sint16 x_14, y_16, z_18;
-    uint8 reserved1A[0x56 - 0x1A];
-    uint16 rot_y_56;
-    uint8 reserved58[0x116 - 0x58];
-    uint16 rot_off_116;
-    uint8 reserved118[0x5F4 - 0x118];
-} PLAYER_ENT;
 
 // Mover record: position at +0x14, velocity halfwords at +0x44.
 typedef struct
@@ -928,12 +904,6 @@ typedef struct
     uint32 *tbl_8;
     uint32 word_c;
 } RES_ENTRY;
-
-typedef struct
-{
-    sint32 count;
-    RES_ENTRY entries[1];
-} RES_DIR;
 
 typedef struct
 {

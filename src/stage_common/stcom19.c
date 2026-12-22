@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom19.h"
 
-// Shared stage code, linked into 5 stages: r3_st09, r3_st0e, r3_st13, r3_st14 and r3_st1a. Each
-// stage compiles this file against its own copy of the assembly (TARGET_ASM, set by
-// tools/cc.sh); the names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom19"
+// Shared stage code, linked into 5 stages: r3_st09, r3_st0e, r3_st13, r3_st14 and r3_st1a. The
+// names are the same in every stage's registry.
 
 // The panels' spawner (value_3 0xFF) or a panel: runs its routine, then lights it while the
 // player stands on the far side of its edge.

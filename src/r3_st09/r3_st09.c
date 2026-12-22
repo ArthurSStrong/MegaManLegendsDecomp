@@ -1196,7 +1196,6 @@ void st09_gunner_fall(ST09_VIEW *wp)
     }
 }
 
-#define STAGE_ABS(x) ((x) < 0 ? -(x) : (x))
 void st09_gunner_back_off(ST09_VIEW *wp)
 {
     STAGE_ACTOR_EXT *ext;

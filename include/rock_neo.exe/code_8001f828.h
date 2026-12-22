@@ -9,7 +9,6 @@
 
 // Scratchpad work area
 #define C8001F828_SCR_C8(i)  (*(uint32 *)(0x1F8001C8 + (i) * 4))
-#define C8001F828_SCR_100(i) (*(uint32 *)(0x1F800100 + (i) * 4))
 
 // Display-list header: low byte is the parameter word count, bits 8..13 the 8-byte entry count * 2
 typedef struct
@@ -56,8 +55,6 @@ typedef struct
 
 #define C8001F828_SCR_28  (*(sint16 *)0x1F800028)
 #define C8001F828_SCR_2C  (*(sint16 *)0x1F80002C)
-#define C8001F828_SCR_140 (*(sint16 *)0x1F800140)
-#define C8001F828_SCR_144 (*(sint16 *)0x1F800144)
 #define C8001F828_SCR_1BC (*(sint32 *)0x1F8001BC)
 // Scratchpad block at 0x1F800100
 typedef struct
@@ -243,15 +240,9 @@ typedef struct
 
 #define C8001F828_TR_A       ((sint32 *)0x1F80001C)
 #define C8001F828_TR_B       ((sint32 *)0x1F800030)
-#define C8001F828_SCR_130(i) (*(sint32 *)(0x1F800130 + (i) * 4))
 
 extern uint32 Map_near_num;
 extern uint32 Map_near_list[]; // near tiles to draw: x, y, tile id
-typedef struct
-{
-    C8001F828_MODEL_HDR *hdr;
-    uint32 reserved;
-} C8001F828_MODEL_SLOT;
 // Model entry table at 0x80139F00 (D_80139F04 is the first entry's hdr). Reached through its
 // fixed address: the load expands as lui at / addu at,reg,at.
 typedef struct

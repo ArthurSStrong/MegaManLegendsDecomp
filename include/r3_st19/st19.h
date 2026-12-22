@@ -255,8 +255,6 @@ typedef struct
     uint8 reserved109[0x3];            // 109
 } ST19_10C;
 
-typedef void (*ST19_10C_FUNC)(ST19_10C *wp);
-
 // A view of STAGE_FX with the fields r3_st19's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).
 typedef struct
@@ -300,8 +298,6 @@ typedef struct
     sint16 value_44;      // 44
     sint16 value_46;      // 46
 } ST19_FX;
-
-typedef void (*ST19_FX_FUNC)(ST19_FX *wp);
 
 // An effect slot with sixteen two-byte trail entries at +0x28 (st19_w48_1b_variant_0_0).
 typedef struct
@@ -637,20 +633,6 @@ typedef struct
     STCOM_SVECTOR position; // 24
     uint8 reserved2C[8];    // 2C
 } ST19_SPRITE;
-
-typedef struct
-{
-    uint8 flags_0;          // 00: bit 0: done
-    uint8 value_1;          // 01
-    sint16 random_2;        // 02
-    sint16 value_4;         // 04
-    sint16 value_6;         // 06
-    uint8 reserved08[2];    // 08
-    sint16 value_A;         // 0A
-    sint16 value_C;         // 0C
-    sint8 value_E;          // 0E
-    uint8 reserved0F[0x2D]; // 0F
-} ST19_PART_D0;
 
 // A 0x10C-byte work slot with a sprite at +0x88 (STCOM06_WORK's layout) and its state at +0xD0.
 typedef struct

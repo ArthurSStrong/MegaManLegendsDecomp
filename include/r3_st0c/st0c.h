@@ -211,7 +211,6 @@ typedef struct
 // (generated from their accesses; the objects differ, so a field may mean different things).
 typedef struct ST0C_VIEW ST0C_VIEW;
 
-typedef void (*ST0C_VIEW_FUNC)(ST0C_VIEW *wp);
 struct ST0C_VIEW
 {
     sint8 flags_0;        // 0
@@ -496,9 +495,6 @@ void Homing_target_clear(sint32 bit);
 sint16 Camera_pitch_get(void);
 sint32 Player_weapon_dist_calc(void *player, sint32 arg);
 void st0c_shl02_init(ST0C_SHL *wp);
-
-// The player's second position (STAGE_PL_VIEW's fixed_428) read by its integer halves.
-#define ST0C_PL_FIXED_428 (*(STAGE_FIXED_VECTOR *)&STAGE_PL.fixed_428)
 
 extern sint16 Pl_demo_pad;
 void Sce_script_next(void);

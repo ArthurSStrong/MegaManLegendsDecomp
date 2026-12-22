@@ -25,10 +25,6 @@
 #define CODE486_SP_F4      (*(sint16 *)0x1F8000F4)
 #define CODE486_SP_F8      (*(sint16 *)0x1F8000F8)
 #define CODE486_SP_FC      (*(sint16 *)0x1F8000FC)
-#define CODE486_SP_OFS124  (*(uint16 *)0x1F800124)
-#define CODE486_SP_OFS126  (*(uint16 *)0x1F800126)
-#define CODE486_SP_OFS128  (*(uint16 *)0x1F800128)
-#define CODE486_SP_OFS12A  (*(uint16 *)0x1F80012A)
 #define CODE486_SP_F2      (*(uint16 *)0x1F8000F2)
 #define CODE486_SP_FA      (*(uint16 *)0x1F8000FA)
 #define CODE486_SP_102     (*(sint16 *)0x1F800102)
@@ -291,7 +287,6 @@ typedef sint32 (*CODE486_BOX_TEST_FUNC)(sint16 *box);
 #define CODE486_SP_PUSH   ((sint16 *)0x1F800100)
 #define CODE486_SP_D0     (*(sint16 *)0x1F8000D0)
 #define CODE486_SP_C8     (*(sint16 *)0x1F8000C8)
-#define CODE486_SP_OFSH   ((uint16 *)0x1F800124)
 // The same three offset words as plain scalars (GCC 2.7 lets a load through a struct
 // pointer move above these stores, unlike the CODE486_SP_OFS fields).
 #define CODE486_SP_OFS_A (*(sint32 *)0x1F800124)

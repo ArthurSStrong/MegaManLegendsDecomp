@@ -401,7 +401,6 @@ typedef struct
 // (generated from their accesses; the objects differ, so a field may mean different things).
 typedef struct ST13_VIEW ST13_VIEW;
 
-typedef void (*ST13_VIEW_FUNC)(ST13_VIEW *wp);
 struct ST13_VIEW
 {
     sint8 flags_0;        // 0
@@ -636,7 +635,6 @@ void st13_spark_move(STAGE_OBJ *wp);
 void st13_spark_run(STAGE_OBJ *wp);
 STAGE_OBJ *Obj_id_work(sint32 id);
 void st13_w50_2b_move(STAGE_OBJ *wp);
-void Em_work_color_dim(void *wp);
 void Search_Player_Init(void *track, uint8 arg1, uint32 arg2);
 sint32 Scr_ground_check(void *wp);
 sint32 Search_Player(void *track, void *wp);
@@ -651,7 +649,6 @@ void st13_spark_thrower_hit_set(ST13_STCOM27_WORK *wp);
 void st13_spark_thrower_ground_check(ST13_STCOM27_WORK *wp);
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
-void ApplyMatrix(STCOM_MATRIX *m, STCOM_SVECTOR *v, STCOM_FIXED_VECTOR *out);
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 sint32 Scr_height_check(void *wp);
 #ifdef __wasm32__

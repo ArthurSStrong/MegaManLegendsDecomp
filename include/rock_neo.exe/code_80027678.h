@@ -89,17 +89,7 @@ typedef struct
     uint8 *parts;
 } C80027678_MODEL;
 
-// Queue record at Shadow_queue (12 bytes, six halfwords) and its source record
-typedef struct
-{
-    uint16 f0;
-    sint16 f2;
-    uint16 f4;
-    uint16 f6;
-    uint16 f8;
-    sint16 fA;
-} C80027678_REC;
-
+// Source record of a Shadow_queue entry
 typedef struct
 {
     uint16 f0;
@@ -400,7 +390,6 @@ typedef struct
     uint16 pad2;
 } C80027678_FT4;
 
-#define C80027678_PRIM_NEXT (*(uint8 **)0x1F800070)
 #define C80027678_TRANS_V   ((uint8 *)0x1F800030)
 #define C80027678_OT        (*(uint32 **)0x1F80003C)
 #define C80027678_SHIFT     (*(uint8 *)0x1F800074)

@@ -1,11 +1,9 @@
 #include "common.h"
 #include "stage_common/stcom40.h"
 
-// Shared stage code, linked into 6 stages: r3_st04, r3_st05, r3_st08, r3_st0d, r3_st10 and
-// r3_st19. Each stage compiles this file against its own copy of the assembly (TARGET_ASM, set by
-// tools/cc.sh); the names are the same in every stage's registry. In r3_st05, r3_st08, r3_st10
-// and r3_st19 it follows stcom21 (the vending machine); r3_st04 and r3_st0d link it alone.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom40"
+// Shared stage code, linked into 6 stages: r3_st04, r3_st05, r3_st08, r3_st0d, r3_st10 and r3_st19.
+// The names are the same in every stage's registry. In r3_st05, r3_st08, r3_st10 and r3_st19 it
+// follows stcom21 (the vending machine); r3_st04 and r3_st0d link it alone.
 
 // The chest.
 void stcom40_chest(STCOM21_WORK *wp)

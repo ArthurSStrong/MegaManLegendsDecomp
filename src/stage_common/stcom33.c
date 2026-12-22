@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom33.h"
 
-// Shared stage code, linked into 4 stages: r3_st09, r3_st0e, r3_st11 and r3_st14. Each stage
-// compiles this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the
-// names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom33"
+// Shared stage code, linked into 4 stages: r3_st09, r3_st0e, r3_st11 and r3_st14. The names are the
+// same in every stage's registry.
 
 // Scrolls a texture in VRAM (running water) once a scene flag is set.
 void stcom33_move(STCOM33_WORK *wp)

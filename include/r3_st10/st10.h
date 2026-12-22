@@ -149,96 +149,6 @@ typedef struct
 // From r3_st0c (ST0C_PL_FUNC).
 typedef void (*ST10_PL_FUNC)(ST10_PL *wp);
 
-// A view of the work slots r3_st10's remaining routines take, with the fields named by offset
-// (generated from their accesses; the objects differ, so a field may mean different things).
-typedef struct ST10_VIEW ST10_VIEW;
-
-typedef void (*ST10_VIEW_FUNC)(ST10_VIEW *wp);
-struct ST10_VIEW
-{
-    sint8 flags_0;        // 0
-    uint8 value_1;        // 1
-    uint8 kind_2;         // 2
-    uint8 variant_3;      // 3
-    uint8 value_4;        // 4
-    uint8 reserved5[0x1]; // 5
-    uint8 value_6;        // 6
-    uint8 reserved7[0x1]; // 7
-    uint8 routine_0;      // 8
-    uint8 routine_1;      // 9
-    uint8 routine_2;      // A
-    uint8 routine_3;      // B
-    union
-    {
-        sint8 b[4];
-        sint32 w[1];
-    } u_C;                                  // C
-    sint32 value_10;                        // 10
-    STCOM_SVECTOR position;                 // 14
-    STCOM_FIXED_VECTOR position_fixed;      // 1C
-    STCOM_SVECTOR position_prev;            // 2C
-    STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    sint16 vel_x_44;                        // 44
-    sint16 vel_y_46;                        // 46
-    sint16 vel_z_48;                        // 48
-    uint8 reserved4A[0x2];                  // 4A
-    sint16 acc_x_4C;                        // 4C
-    sint16 acc_y_4E;                        // 4E
-    sint16 acc_z_50;                        // 50
-    uint8 reserved52[0x2];                  // 52
-    STCOM_SVECTOR rotation;                 // 54
-    STCOM_SVECTOR rotation_prev;            // 5C
-    sint16 value_64;                        // 64
-    uint16 value_66;                        // 66
-    uint8 reserved68[0x6];                  // 68
-    sint16 life_6E;                         // 6E
-    uint8 reserved70[0x8];                  // 70
-    sint32 box_78;                          // 78
-    sint16 value_7C;                        // 7C
-    uint8 reserved7E[0x26];                 // 7E
-    union
-    {
-        sint8 b[4];
-        sint32 w[1];
-    } u_A4;                 // A4
-    uint8 reservedA8[0x4];  // A8
-    STCOM_SVECTOR vec_AC;   // AC
-    sint32 value_B4;        // B4
-    uint8 reservedB8[0x4];  // B8
-    sint32 value_BC;        // BC
-    uint8 reservedC0[0x4];  // C0
-    sint32 value_C4;        // C4
-    sint32 value_C8;        // C8
-    uint8 reservedCC[0x8C]; // CC
-    sint32 value_158;       // 158
-    union
-    {
-        sint16 h[2];
-        sint32 w[1];
-    } u_15C;                  // 15C
-    uint8 reserved160[0x24];  // 160
-    sint32 value_184;         // 184
-    uint8 reserved188[0x1C0]; // 188
-    uint16 value_348;         // 348
-    uint16 value_34A;         // 34A
-    uint16 value_34C;         // 34C
-    uint8 reserved34E[0xDA];  // 34E
-    sint32 value_428;         // 428
-    sint32 value_42C;         // 42C
-    sint32 value_430;         // 430
-    uint8 reserved434[0x4];   // 434
-    sint16 value_438;         // 438
-    sint16 value_43A;         // 43A
-    sint16 value_43C;         // 43C
-    uint8 reserved43E[0x2];   // 43E
-    sint16 value_440;         // 440
-    sint16 value_442;         // 442
-    sint16 value_444;         // 444
-    uint8 reserved446[0x2];   // 446
-    uint8 value_448;          // 448
-    uint8 reserved449[0x15B]; // 449
-};
-
 // From r3_st0a (ST0A_SHOT_FIXED).
 // A 16.16 position whose halfword view reads the integer parts (shl/shl.h's SHL_FIXED).
 typedef union
@@ -317,7 +227,6 @@ typedef struct
     uint8 reserved44[4];    // 44
 } ST10_SHOT_FX;
 
-typedef void (*ST10_ACTOR_FUNC)(ST10_ACTOR *wp);
 // Scene_work's byte at +4.
 #define ST10_SCENE_BYTE_4 (*((uint8 *)&Scene_work + 4))
 

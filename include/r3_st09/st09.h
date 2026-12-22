@@ -210,7 +210,6 @@ struct ST09_STCOM36_OBJ
 // (generated from their accesses; the objects differ, so a field may mean different things).
 typedef struct ST09_VIEW ST09_VIEW;
 
-typedef void (*ST09_VIEW_FUNC)(ST09_VIEW *wp);
 struct ST09_VIEW
 {
     sint8 flags_0;        // 0

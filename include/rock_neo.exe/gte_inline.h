@@ -14,7 +14,6 @@
 // Move to/from coprocessor-2 registers
 #define GTE_CTC2(n, v) __asm__ volatile("ctc2 %0, $" #n : : "r"(v))
 #define GTE_MTC2(n, v) __asm__ volatile("mtc2 %0, $" #n : : "r"(v))
-#define GTE_CFC2(n, v) __asm__ volatile("cfc2 %0, $" #n : "=r"(v))
 #define GTE_MFC2(n, v) __asm__ volatile("mfc2 %0, $" #n : "=r"(v))
 #define GTE_NOP2() __asm__ volatile("nop; nop")
 // Matrix-vector multiply, rotation matrix * V0
@@ -51,16 +50,8 @@
                      : "r"(a), "r"(b), "r"(c), "r"(p)                                               \
                      : "memory")
 
-// Single-vertex perspective transform, normal clip of the current SXY FIFO (MAC0 stored at p)
+// Single-vertex perspective transform
 #define GTE_RTPS() __asm__ volatile("rtps")
-#define GTE_NCLIP_STORE(p) __asm__ volatile("nclip; swc2 $24, 0(%0)" : : "r"(p) : "memory")
-// Store the screen Z FIFO (data registers 16-19)
-#define GTE_STSZ0(p) __asm__ volatile("swc2 $16, 0(%0)" : : "r"(p) : "memory")
-#define GTE_STSZ1(p) __asm__ volatile("swc2 $17, 0(%0)" : : "r"(p) : "memory")
-#define GTE_STSZ2(p) __asm__ volatile("swc2 $18, 0(%0)" : : "r"(p) : "memory")
-#define GTE_STSZ3(p) __asm__ volatile("swc2 $19, 0(%0)" : : "r"(p) : "memory")
-// Depth-cue the colour word at p (RGB in data register 6), result RGB2 (data register 22) stored at p
-#define GTE_DPCS(p) __asm__ volatile("lwc2 $6, 0(%0); dpcs; swc2 $22, 0(%0)" : : "r"(p) : "memory")
 
 // Load a whole MATRIX (rotation words 0-4 at +0, translation words 5-7 at +0x14) from p into
 // control registers 0-7, going through $12-$14 as the original macro does

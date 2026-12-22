@@ -59,8 +59,6 @@ typedef struct
                 ".text # maspsx-keep\n");                                                          \
     }
 
-// The absolute value with the positive test first: GCC 2.7 reserves a stack temporary for it.
-#define ST17_ABS(x)    ((x) >= 0 ? (x) : -(x))
 #define ST17_MODEL_TBL ((ST17_MODEL *)0x800BBA90)
 
 extern uint8 Room_entry[]; // ROCK_NEO's room-entry request (ROOM_ENTRY)

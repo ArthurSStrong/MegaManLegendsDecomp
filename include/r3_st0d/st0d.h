@@ -249,7 +249,6 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST0D_ACTOR;
 
-typedef void (*ST0D_ACTOR_FUNC)(ST0D_ACTOR *wp);
 // The room-entry request Room_entry (Room_entry_mode..Room_entry_fade_out are reached through
 // their own symbols).
 typedef struct
@@ -473,107 +472,6 @@ typedef struct
     uint8 reserved35C[0x64];                // 35C
 } ST0D_VILLAGER;
 
-// A view of the work slots r3_st0d's remaining routines take, with the fields named by offset
-// (generated from their accesses; the objects differ, so a field may mean different things).
-typedef struct ST0D_VIEW ST0D_VIEW;
-
-typedef void (*ST0D_VIEW_FUNC)(ST0D_VIEW *wp);
-struct ST0D_VIEW
-{
-    sint8 flags_0;   // 0
-    uint8 value_1;   // 1
-    uint8 kind_2;    // 2
-    uint8 variant_3; // 3
-    uint8 value_4;   // 4
-    uint8 value_5;   // 5
-    uint8 value_6;   // 6
-    uint8 value_7;   // 7
-    uint8 routine_0; // 8
-    uint8 routine_1; // 9
-    uint8 routine_2; // A
-    uint8 routine_3; // B
-    union
-    {
-        sint8 b[4];
-        sint32 w[1];
-    } u_C;                                  // C
-    sint32 value_10;                        // 10
-    STCOM_SVECTOR position;                 // 14
-    STCOM_FIXED_VECTOR position_fixed;      // 1C
-    STCOM_SVECTOR position_prev;            // 2C
-    STCOM_FIXED_VECTOR position_fixed_prev; // 34
-    union
-    {
-        sint16 h[2];
-        sint32 w[1];
-    } u_44; // 44
-    union
-    {
-        sint16 h[2];
-        sint32 w[1];
-    } u_48;                      // 48
-    uint8 reserved4C[0x8];       // 4C
-    STCOM_SVECTOR rotation;      // 54
-    STCOM_SVECTOR rotation_prev; // 5C
-    union
-    {
-        sint16 h[2];
-        sint32 w[1];
-    } u_64;                 // 64
-    uint8 reserved68[0x6];  // 68
-    sint16 life_6E;         // 6E
-    sint32 value_70;        // 70
-    sint32 air_word_74;     // 74
-    sint32 box_78;          // 78
-    uint8 reserved7C[0x28]; // 7C
-    union
-    {
-        sint8 b[4];
-        sint32 w[1];
-    } u_A4;                  // A4
-    uint8 reservedA8[0x4];   // A8
-    STCOM_SVECTOR vec_AC;    // AC
-    sint32 value_B4;         // B4
-    uint8 reservedB8[0x4];   // B8
-    sint32 value_BC;         // BC
-    sint32 value_C0;         // C0
-    sint32 value_C4;         // C4
-    sint32 value_C8;         // C8
-    uint16 value_CC;         // CC
-    sint16 value_CE;         // CE
-    uint16 value_D0;         // D0
-    uint16 value_D2;         // D2
-    sint16 value_D4;         // D4
-    uint8 reservedD6[0x2];   // D6
-    sint32 value_D8;         // D8
-    uint8 reservedDC[0x67];  // DC
-    uint8 value_143;         // 143
-    uint8 reserved144[0x3];  // 144
-    uint8 value_147;         // 147
-    uint8 reserved148[0x10]; // 148
-    sint32 value_158;        // 158
-    union
-    {
-        sint16 h[2];
-        sint32 w[1];
-    } u_15C;                  // 15C
-    uint8 reserved160[0x20];  // 160
-    sint16 value_180;         // 180
-    sint16 value_182;         // 182
-    sint16 value_184;         // 184
-    uint8 reserved186[0x90];  // 186
-    sint16 value_216;         // 216
-    uint8 reserved218[0x6];   // 218
-    sint16 value_21E;         // 21E
-    uint8 reserved220[0x130]; // 220
-    sint32 value_350;         // 350
-    uint8 reserved354[0xC];   // 354
-    uint8 value_360;          // 360
-    uint8 reserved361[0x181]; // 361
-    sint16 value_4E2;         // 4E2
-    uint8 reserved4E4[0xC0];  // 4E4
-};
-
 extern STAGE_SLOT_FUNC *st0d_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st0d_w5a4_kind_tbl[];
 extern STAGE_SLOT_FUNC st0d_shl_kind_tbl[];
@@ -683,7 +581,6 @@ void st0d_face_eyes_set_3690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_mouth_set_36b8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_face_eyes_set_3c90(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st0d_em55_move(STAGE_OBJ *wp);
-void Close_WORK_50(void *wp);
 void st0d_wake_stern_move(STAGE_OBJ *wp);
 void st0d_wake_end(STAGE_OBJ *wp);
 void st0d_wake_bow_move(STAGE_OBJ *wp);

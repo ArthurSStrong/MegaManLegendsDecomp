@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom34.h"
 
-// Shared stage code, linked into 3 stages: r3_st0e, r3_st14 and r3_st1a. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom34"
+// Shared stage code, linked into 3 stages: r3_st0e, r3_st14 and r3_st1a. The names are the same in
+// every stage's registry.
 
 // Four sparks flying in toward a work slot, each starting over once it gets there.
 void stcom34_move(STCOM34_WORK *wp)

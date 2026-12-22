@@ -227,7 +227,6 @@ void Mem_copy_blocks(void *src, void *dst, sint32 count);
 void Draw_dist_far(void);
 void Draw_dist_mid(void);
 void Draw_dist_near(void);
-#define GAME_WORK_CLEAR_174 ((uint32 *)((uint8 *)&Game_work + 0x174))
 // Scene_work through its fixed address: GCC gives each access its own lui
 // (no shared base register), as the script-step helpers need.
 #define SCENE_WORK_FIXED (*(SCENE_WORK *)0x800C4C48)

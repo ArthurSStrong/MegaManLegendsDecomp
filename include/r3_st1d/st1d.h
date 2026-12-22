@@ -259,7 +259,6 @@ typedef struct
 
 typedef struct ST1D_VIEW ST1D_VIEW;
 
-typedef void (*ST1D_VIEW_FUNC)(ST1D_VIEW *wp);
 struct ST1D_VIEW
 {
     sint8 flags_0;                          // 0

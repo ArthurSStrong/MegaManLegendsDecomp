@@ -226,8 +226,6 @@ typedef struct
     uint8 value_10B;                   // 10B
 } ST00_10C;
 
-typedef void (*ST00_10C_FUNC)(ST00_10C *wp);
-
 // A view of STAGE_FX with the fields r3_st00's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).
 typedef struct
@@ -270,8 +268,6 @@ typedef struct
     sint32 value_40;      // 40
     sint32 value_44;      // 44
 } ST00_FX;
-
-typedef void (*ST00_FX_FUNC)(ST00_FX *wp);
 
 // The 12-byte slot table at 0x8015C008, loaded with the stage (ROCK_NEO's code_8003ac24 view).
 typedef struct
@@ -1108,8 +1104,6 @@ typedef struct
     ST00_ACTOR_CTL ctl;                     // 348
     uint8 reserved360[0x60];                // 360
 } ST00_ACTOR;
-
-typedef void (*ST00_ACTOR_FUNC)(ST00_ACTOR *wp);
 
 extern STAGE_OBJ_FUNC st00_w5a4_08_03_pose_tbl[];
 sint32 st00_stcom02_step_next(STCOM02_WORK *wp);

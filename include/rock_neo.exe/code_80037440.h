@@ -74,8 +74,6 @@ typedef struct
     sint16 z_3c;
 } CODE374_FX;
 
-#define CODE374_STATUS_PTR2(status) (*(sint32 **)((uint8 *)(status) + 2))
-
 sint32 Scr_line_check(PL_WORK *wp);
 sint32 Scr_collision_check(PL_WORK *wp);
 void map_obj_break(uint16 index);

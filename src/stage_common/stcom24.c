@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom24.h"
 
-// Shared stage code, linked into 3 stages: r3_st09, r3_st13 and r3_st1a. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom24"
+// Shared stage code, linked into 3 stages: r3_st09, r3_st13 and r3_st1a. The names are the same in
+// every stage's registry.
 
 // A creature that shoots at the player and guards: hits on its second box (claw_30) only push it
 // back, unless they pass limit_A and stagger it. Body hits past limit_9 knock it back. A nonzero

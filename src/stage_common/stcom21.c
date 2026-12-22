@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom21.h"
 
-// Shared stage code, linked into 4 stages: r3_st05, r3_st08, r3_st10 and r3_st19. Each stage
-// compiles this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the
-// names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom21"
+// Shared stage code, linked into 4 stages: r3_st05, r3_st08, r3_st10 and r3_st19. The names are the
+// same in every stage's registry.
 
 // A vending machine: 10 zenny buys a drink that refills life; a kick may give one free or
 // break it.

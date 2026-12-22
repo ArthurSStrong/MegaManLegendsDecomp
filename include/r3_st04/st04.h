@@ -188,7 +188,6 @@ extern uint8 st04_eve16_slot[];    // scene command (Sce_slot_open)
 
 extern uint8 Message_event_mes; // Message_event[5]
 extern sint8 st04_eve15_msg_event_tbl[];
-void Close_WORK_50(void *wp);
 
 sint32 st04_em13_02_talk_check(ST04_ACTOR *wp);
 
@@ -214,16 +213,12 @@ extern STAGE_ROOM_FUNC *st04_room_script_tbl[];
 void Sce_script_timer_clear(void);
 extern uint8 st04_event_09_camera_0[];
 extern STAGE_ROOM2_FUNC st04_event_09_script_0[];
-STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_eve16_main(ST04_EV *wp);
 
-STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_room_reset(void);
 
-STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_room_script(void);
 
-STCOM_MATRIX *RotMatrixZ(sint32 r, STCOM_MATRIX *m);
 void st04_event_09_step_0(STAGE_ROOM *wp);
 
 void st04_room_objs_open_b(STAGE_ROOM *wp);
@@ -384,11 +379,6 @@ sint32 st04_em13_02_pick_move(ST04_ACTOR *wp);
 
 sint32 st04_stcom04_talk_check(ST04_ACTOR *wp);
 sint32 st04_em09_02_msg_get(void);
-
-STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
-
-// STAGE_OBJ50's +0x48 word as a 16.16 height (a chest lid's), read by its integer half.
-#define ST04_OBJ50_Y(wp) (((STAGE_FIXED *)&(wp)->value_48)->words.integer)
 
 // Player_work as the villagers see it: where a scene puts the player (+0x428..+0x448).
 typedef struct

@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom35.h"
 
-// Shared stage code, linked into 5 stages: r3_st00, r3_st0b, r3_st0c, r3_st12 and r3_st19.
-// Each stage compiles this file against its own copy of the assembly (TARGET_ASM, set by
-// tools/cc.sh); the names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom35"
+// Shared stage code, linked into 5 stages: r3_st00, r3_st0b, r3_st0c, r3_st12 and r3_st19. The
+// names are the same in every stage's registry.
 
 // An emitter (value_D 0) that puts out a glowing puff (value_D 1) every 16 frames for 16 frames.
 void stcom35_move(STCOM_EFFECT *wp)

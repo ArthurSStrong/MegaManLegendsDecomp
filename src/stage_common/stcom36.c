@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom36.h"
 
-// Shared stage code, linked into 3 stages: r3_st03, r3_st04 and r3_st05. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom36"
+// Shared stage code, linked into 3 stages: r3_st03, r3_st04 and r3_st05. The names are the same in
+// every stage's registry.
 
 // A room routine: runs the camera script and the scene script.
 void stcom36_script_run(void)

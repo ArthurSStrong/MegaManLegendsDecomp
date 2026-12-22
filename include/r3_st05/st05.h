@@ -187,126 +187,6 @@ typedef struct
 
 typedef void (*ST05_OBJ_FUNC)(ST05_OBJ *wp);
 
-// A view of STAGE_10C with the fields r3_st05's own code uses named by offset (generated from the
-// accesses; the objects differ, so a field may mean different things in different routines).
-typedef struct
-{
-    uint8 flags_0;                     // 00
-    uint8 work_id_1;                   // 01
-    uint8 kind_2;                      // 02
-    uint8 variant_3;                   // 03
-    sint16 value_4;                    // 04
-    sint16 value_6;                    // 06
-    uint8 routine_0;                   // 08
-    uint8 routine_1;                   // 09
-    uint8 routine_2;                   // 0A
-    uint8 routine_3;                   // 0B
-    sint32 value_C;                    // 0C
-    sint32 value_10;                   // 10
-    STCOM_SVECTOR position;            // 14
-    STAGE_FIXED_VECTOR position_fixed; // 1C
-    sint32 value_2C;                   // 2C
-    sint32 value_30;                   // 30
-    sint32 value_34;                   // 34
-    sint32 value_38;                   // 38
-    sint32 value_3C;                   // 3C
-    sint32 value_40;                   // 40
-    sint32 vel_xy_44;                  // 44
-    sint32 vel_z_48;                   // 48
-    sint32 acc_xy_4C;                  // 4C
-    uint16 acc_z_50;                   // 50
-    sint16 value_52;                   // 52
-    uint8 reserved54[0x2];             // 54
-    sint16 value_56;                   // 56
-    sint32 value_58;                   // 58
-    sint16 value_5C;                   // 5C
-    sint16 value_5E;                   // 5E
-    sint16 value_60;                   // 60
-    uint8 reserved62[0x2];             // 62
-    sint32 value_64;                   // 64
-    uint8 reserved68[0x6];             // 68
-    sint16 value_6E;                   // 6E
-    sint32 value_70;                   // 70
-    sint32 air_word_74;                // 74
-    sint32 box_78;                     // 78
-    sint16 value_7C;                   // 7C
-    uint8 reserved7E[0x2];             // 7E
-    sint32 dist_80;                    // 80
-    uint8 reserved84[0x4];             // 84
-    sint32 value_88;                   // 88
-    STAGE_MATRIX matrix_8C;            // 8C
-    STCOM_SVECTOR position_AC;         // AC
-    sint32 color_B4;                   // B4
-    sint32 value_B8;                   // B8
-    sint32 value_BC;                   // BC
-    sint32 value_C0;                   // C0
-    sint32 value_C4;                   // C4
-    sint32 value_C8;                   // C8
-    sint32 x_CC;                       // CC
-    sint32 y_D0;                       // D0
-    sint32 z_D4;                       // D4
-    uint8 reservedD8[0x4];             // D8
-    sint16 radius_DC;                  // DC
-    sint16 angle_DE;                   // DE
-    sint16 speed_E0;                   // E0
-    uint8 reservedE2[0x19];            // E2
-    uint8 value_FB;                    // FB
-    uint8 reservedFC[0x7];             // FC
-    uint8 value_103;                   // 103
-    uint8 reserved104[0x3];            // 104
-    uint8 value_107;                   // 107
-    uint8 value_108;                   // 108
-    uint8 reserved109[0x2];            // 109
-    uint8 value_10B;                   // 10B
-} ST05_10C;
-
-typedef void (*ST05_10C_FUNC)(ST05_10C *wp);
-
-// A view of STAGE_FX with the fields r3_st05's own code uses named by offset (generated from the
-// accesses; the objects differ, so a field may mean different things in different routines).
-typedef struct
-{
-    uint8 flags_0;   // 00
-    uint8 work_id_1; // 01
-    uint8 kind_2;    // 02
-    uint8 variant_3; // 03
-    sint16 value_4;  // 04
-    uint8 flags_6;   // 06
-    uint8 value_7;   // 07
-    uint8 routine_0; // 08
-    uint8 routine_1; // 09
-    uint8 routine_2; // 0A
-    uint8 routine_3; // 0B
-    sint8 value_C;   // 0C
-    sint8 timer_D;   // 0D
-    sint8 frame_E;   // 0E
-    sint8 type_F;    // 0F
-    sint32 value_10; // 10
-    uint32 mode_14;  // 14
-    uint32 color_18; // 18
-    sint16 x_1C;     // 1C
-    sint16 y_1E;     // 1E
-    sint16 z_20;     // 20
-    uint8 u_22;      // 22
-    uint8 v_23;      // 23
-    uint16 w_24;     // 24
-    uint16 h_26;     // 26
-    union
-    {
-        STAGE_FX *parent;  // the spawner
-        STAGE_OBJ *object; // the object it follows
-    } u_28;
-    STAGE_FIXED x_2C;     // 2C
-    STAGE_FIXED y_30;     // 30
-    STAGE_FIXED z_34;     // 34
-    STAGE_FIXED value_38; // 38
-    STAGE_FIXED value_3C; // 3C
-    sint32 value_40;      // 40
-    sint32 value_44;      // 44
-} ST05_FX;
-
-typedef void (*ST05_FX_FUNC)(ST05_FX *wp);
-
 // A draw block (at +0x88 of ST05_PROP): the model, its matrix and the position it is drawn at.
 typedef struct
 {
@@ -1551,10 +1431,6 @@ typedef struct
 } ST05_GLOW_EV;
 
 void st05_face_set(STAGE_FACE16 *face, sint32 index);
-
-// Scene_work's byte at +7 through its literal address (st05_w5a4_09_07_pose_3 reads and bumps it; a
-// symbol address would be kept in a register).
-#define ST05_SCENE_STEP (STAGE_SCENE_PTR->reserved00[7])
 
 // Per variant: an animation and a value (st05_em2a_pose_tbl; st05_em2a_scene_6, st05_em2a_place).
 typedef struct

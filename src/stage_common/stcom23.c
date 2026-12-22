@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom23.h"
 
-// Shared stage code, linked into 5 stages: r3_st06, r3_st0b, r3_st10, r3_st17 and r3_st19. Each
-// stage compiles this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh);
-// the names are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom23"
+// Shared stage code, linked into 5 stages: r3_st06, r3_st0b, r3_st10, r3_st17 and r3_st19. The
+// names are the same in every stage's registry.
 
 // A homing missile.
 void stcom23_move(STCOM23_WORK *wp)

@@ -365,8 +365,6 @@ typedef struct
     uint8 reserved35B[0x65];                // 35B
 } ST08_ACTOR;
 
-typedef void (*ST08_ACTOR_FUNC)(ST08_ACTOR *wp);
-
 // The scratchpad's copy of the rotation EM_World_Pos_Calc draws a model with.
 #define ST08_SP_ROT_X (*(sint16 *)0x1F800128)
 #define ST08_SP_ROT_Z (*(sint16 *)0x1F80012C)

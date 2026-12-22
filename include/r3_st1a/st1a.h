@@ -392,8 +392,6 @@ void Mem_clear(void *start, void *end);
 void st1a_w5a4_16_00_damage(ST1A_OBJ *wp);
 extern ST1A_OBJ_FUNC st1a_w5a4_16_00_action_tbl[];
 
-typedef void (*ST1A_10C_FUNC)(ST1A_10C *wp);
-
 // A view of STAGE_FX with the fields r3_st1a's own code uses named by offset (generated from the
 // accesses; the objects differ, so a field may mean different things in different routines).
 typedef struct
@@ -437,8 +435,6 @@ typedef struct
     sint32 value_40;      // 40
     STAGE_FX *owner_44;   // 44
 } ST1A_FX;
-
-typedef void (*ST1A_FX_FUNC)(ST1A_FX *wp);
 
 void eve19_main_dummy(STAGE_OBJ *wp);
 

@@ -1,10 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom32.h"
 
-// Shared stage code, linked into 3 stages: r3_st0c, r3_st10 and r3_st11. Each stage compiles
-// this file against its own copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names
-// are the same in every stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom32"
+// Shared stage code, linked into 3 stages: r3_st0c, r3_st10 and r3_st11. The names are the same in
+// every stage's registry.
 
 // An item lying about until the player picks it up.
 void stcom32_move(STCOM32_WORK *wp)

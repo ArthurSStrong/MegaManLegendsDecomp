@@ -80,7 +80,6 @@ extern char Exception_name_adel[], Exception_name_ades[], Exception_name_ibe[],
 extern char Exception_name_sys[], Exception_name_bp[], Exception_name_ri[], Exception_name_cpu[];
 extern char Exception_name_ov[], Exception_name_1[], Exception_name_2[], Exception_name_3[];
 
-void __main(void);
 void StopCallback(void);
 void Cd_init(void);
 void exception_init(void);

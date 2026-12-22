@@ -1,11 +1,8 @@
 #include "common.h"
 #include "stage_common/stcom07.h"
 
-// Shared stage code, linked into 10 stages: r3_st03, r3_st04, r3_st05, r3_st06, r3_st08,
-// r3_st10, r3_st11, r3_st12, r3_st19 and r3_st1b. Each stage compiles this file against its own
-// copy of the assembly (TARGET_ASM, set by tools/cc.sh); the names are the same in every
-// stage's registry.
-#define ASM_DIR TARGET_ASM "/stage_common/stcom07"
+// Shared stage code, linked into 10 stages: r3_st03, r3_st04, r3_st05, r3_st06, r3_st08, r3_st10,
+// r3_st11, r3_st12, r3_st19 and r3_st1b. The names are the same in every stage's registry.
 
 void stcom07_move(STCOM07_WORK *wp)
 {

@@ -106,7 +106,6 @@ typedef struct
     uint8 reserved388[0x38];                // 388
 } ST0E_ACTOR;
 
-typedef void (*ST0E_ACTOR_FUNC)(ST0E_ACTOR *wp);
 // Four bytes per model part from +0x100 (STAGE_PART), with the last byte signed.
 typedef struct
 {
@@ -531,7 +530,6 @@ struct ST0E_GLOW
 // (generated from their accesses; the objects differ, so a field may mean different things).
 typedef struct ST0E_VIEW ST0E_VIEW;
 
-typedef void (*ST0E_VIEW_FUNC)(ST0E_VIEW *wp);
 struct ST0E_VIEW
 {
     sint8 flags_0;        // 0

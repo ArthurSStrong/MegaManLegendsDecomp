@@ -313,52 +313,6 @@ struct ST0B_10C
 
 typedef void (*ST0B_10C_FUNC)(ST0B_10C *wp);
 
-// A view of STAGE_FX with the fields r3_st0b's own code uses named by offset (generated from the
-// accesses; the objects differ, so a field may mean different things in different routines).
-typedef struct
-{
-    uint8 flags_0;   // 00
-    uint8 work_id_1; // 01
-    uint8 kind_2;    // 02
-    uint8 variant_3; // 03
-    uint8 reserved4; // 04
-    uint8 value_5;   // 05
-    uint8 flags_6;   // 06
-    uint8 value_7;   // 07
-    uint8 routine_0; // 08
-    uint8 routine_1; // 09
-    uint8 routine_2; // 0A
-    uint8 routine_3; // 0B
-    sint8 value_C;   // 0C
-    sint8 timer_D;   // 0D
-    sint8 frame_E;   // 0E
-    sint8 type_F;    // 0F
-    sint32 value_10; // 10
-    uint32 mode_14;  // 14
-    uint32 color_18; // 18
-    sint16 x_1C;     // 1C
-    sint16 y_1E;     // 1E
-    sint16 z_20;     // 20
-    uint8 u_22;      // 22
-    uint8 v_23;      // 23
-    uint16 w_24;     // 24
-    uint16 h_26;     // 26
-    union
-    {
-        STAGE_FX *parent;  // the spawner
-        STAGE_OBJ *object; // the object it follows
-    } u_28;
-    STAGE_FIXED x_2C;     // 2C
-    STAGE_FIXED y_30;     // 30
-    STAGE_FIXED z_34;     // 34
-    STAGE_FIXED value_38; // 38
-    STAGE_FIXED value_3C; // 3C
-    sint32 value_40;      // 40
-    sint32 value_44;      // 44
-} ST0B_FX;
-
-typedef void (*ST0B_FX_FUNC)(ST0B_FX *wp);
-
 void Sce_script_next(void);
 void st0b_event_26_script_0_step_0(void);
 
@@ -742,20 +696,6 @@ typedef struct
     STCOM_SVECTOR position; // 24
     uint8 reserved2C[8];    // 2C
 } ST0B_SPRITE;
-
-typedef struct
-{
-    uint8 flags_0;          // 00: bit 0: done
-    uint8 value_1;          // 01
-    sint16 random_2;        // 02
-    sint16 value_4;         // 04
-    sint16 value_6;         // 06
-    uint8 reserved08[2];    // 08
-    sint16 value_A;         // 0A
-    sint16 value_C;         // 0C
-    sint8 value_E;          // 0E
-    uint8 reserved0F[0x2D]; // 0F
-} ST0B_PART_D0;
 
 // A 0x10C-byte work slot with a sprite at +0x88 (STCOM06_WORK's layout) and its state at +0xD0.
 typedef struct

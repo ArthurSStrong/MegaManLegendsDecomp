@@ -107,10 +107,6 @@ typedef struct
 #define C8002D9A0_COLOR   (*(uint32 *)0x1F8000E4)
 #define C8002D9A0_LOD_PTR (*(C8002D9A0_LOD **)0x1F8000E8)
 #define C8002D9A0_DEPTH   ((sint32 *)0x1F8000EC)
-#define C8002D9A0_SXY     ((uint32 *)0x1F800100)
-#define C8002D9A0_SZ      ((uint16 *)0x1F800300)
-#define C8002D9A0_PRIM    (*(uint32 **)0x1F800070)
-#define C8002D9A0_OT      (*(uint32 **)0x1F80003C)
 #define C8002D9A0_FAR_Z   (*(uint16 *)0x1F800006)
 // A scratchpad word reached at a byte offset from a base pointer
 #define C8002D9A0_REL(base, off, type) (*(type *)((uint8 *)(base) + (off)))

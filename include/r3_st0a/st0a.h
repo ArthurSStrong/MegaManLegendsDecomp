@@ -198,7 +198,6 @@ typedef void (*ST0A_GRID6_FUNC)(ST0A_GRID6 *grid, ST0A_CELL *cell);
 // (generated from their accesses; the objects differ, so a field may mean different things).
 typedef struct ST0A_VIEW ST0A_VIEW;
 
-typedef void (*ST0A_VIEW_FUNC)(ST0A_VIEW *wp);
 struct ST0A_VIEW
 {
     sint8 flags_0;        // 0
