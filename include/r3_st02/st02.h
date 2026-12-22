@@ -101,8 +101,6 @@ extern STAGE_MOUTH_CUE st02_w5a4_05_04_eyes_cues[];
 extern STAGE_MOUTH_CUE st02_w5a4_05_04_mouth_cues[];
 void st02_flag_event_init(void);
 void st02_entry_set(uint8 mode);
-void st02_flag_event_init(void);
-void st02_entry_set(uint8 mode);
 void st02_em0a_04_main(STAGE_OBJ *wp);
 void st02_w5a4_05_04_main(STAGE_OBJ *wp);
 void st02_w5a4_05_04_lips_cue(STAGE_OBJ *wp);

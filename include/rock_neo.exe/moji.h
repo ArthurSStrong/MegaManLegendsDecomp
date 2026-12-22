@@ -257,7 +257,6 @@ extern uint8 Moji_list_mes;
 extern uint8 Moji_name_char_tbl[];
 extern uint8 name_blink;
 extern uint8 name_blink_step;
-extern uint8 Moji_weapon;
 extern uint8 amount_blink;
 extern uint8 amount_blink_step;
 extern uint32 Moji_amount_input;

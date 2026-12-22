@@ -978,9 +978,6 @@ typedef struct
 } ST19_FOLLOWER;
 
 STAGE_OBJ *Obj_id_work(sint32 id);
-sint32 Scr_height_check(void *wp);
-uint8 st19_em63_in_rect(STCOM_SVECTOR a, STCOM_SVECTOR b, sint16 w, sint16 d);
-sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
 
 void st19_entry_set(sint32 index, uint8 arg1);
 

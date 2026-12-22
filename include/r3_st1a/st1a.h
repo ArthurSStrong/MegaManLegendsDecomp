@@ -2470,7 +2470,6 @@ void st1a_w48_1c_open(ST1A_50 *wp);
 // Called without arguments: it reads wp and the scene from a0/a1 as st1a_w50_26_main_variant_2
 // received them.
 void st1a_w50_26_variant_2_draw(ST1A_50 *wp, STAGE_SCENE_WORK *scene);
-void st1a_w48_1c_open(ST1A_50 *wp);
 
 void st1a_face_eyes_set_14b20(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st1a_face_mouth_set_14b48(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
@@ -2479,10 +2478,7 @@ void st1a_shl30_aim(ST1A_PIECES *wp);
 void st1a_shl30_atari_set(ST1A_PIECES *wp);
 void Sce_no_advance(void);
 
-void st1a_shl30_aim(ST1A_PIECES *wp);
-void st1a_shl30_atari_set(ST1A_PIECES *wp);
 sint32 st1a_shl30_wall_check(ST1A_PIECES *wp);
-void Sce_no_advance(void);
 
 // A 0x3C0-byte slot that sends 0x48-byte effects (kind 0x13) from the joint +0x188 of the slot
 typedef struct

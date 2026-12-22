@@ -235,8 +235,6 @@ void Map_obj_state_save(void);
 void Fade_start(sint32 arg);
 void Sound_fade_start(sint32 arg);
 void Sound_fade_wait(void);
-void Sound_seq_stop_all(void);
-void Sound_se_stop_all(void);
 void Sound_bgm_change_check(void);
 #ifdef __wasm32__
 sint32 Sce_stage_load(void);
@@ -266,12 +264,6 @@ void Sub_screen_basic_param_set(void);
 SUB_PRIM *Sub_screen_status_param_set_sub(SUB_PRIM *prim, sint32 x, sint32 value, sint32 flags);
 SUB_PRIM *Sub_screen_basic_param_set_sub(SUB_PRIM *prim, sint32 x, sint32 value, sint32 flags);
 void sub_screen_gauge_update(SUB_WORK *wp, sint32 arg);
-#ifdef __wasm32__
-// WebAssembly calls require the callee's fixed parameter signature.
-void Sound_call(sint16 id, uint32 arg1, uint32 arg2);
-#else
-void Sound_call(sint32 sound, ...);
-#endif
 void Sound_call2(sint16 id, void *args);
 void MojiTaskKill(void);
 sint32 MojiTaskExec(sint32 arg0, uint8 *script, sint32 arg2);

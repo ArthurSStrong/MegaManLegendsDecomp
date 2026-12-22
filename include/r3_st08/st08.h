@@ -143,10 +143,8 @@ extern uint8 st08_event_51_prize_ofs;
 extern ST08_PAIR st08_event_51_prize_tbl[];
 void st08_em08_move(STAGE_OBJ *wp);
 
-void Sce_flag_off(sint32 flag);
 void st08_shl21_move(STAGE_10C *wp);
 
-void Sce_flag_off(sint32 flag);
 void st08_room_reset(void);
 
 void Sce_camera_script_exec(void);
@@ -172,13 +170,10 @@ void st08_em13_02_move(STAGE_ACTOR *wp);
 void st08_em1b_01_move(STAGE_ACTOR *wp);
 
 extern ST08_FX_ARG_FUNC st08_shl26_tbl[];
-void Sce_flag_off(sint32 flag);
 STAGE_ACTOR *st08_em50_find(void);
 
-void Sce_flag_off(sint32 flag);
 void st08_event_51_prize_set(STAGE_ROOM *wp);
 
-void Sce_flag_off(sint32 flag);
 void st08_shl26_move(STAGE_FX *wp);
 
 extern uint8 st08_room_shade_tbl[][8]; // by st08_room_shade_idx[room]
