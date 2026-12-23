@@ -412,7 +412,7 @@ void st03_room0_script_2(STAGE_ROOM *wp)
     }
 }
 
-void st03_room_objs_open_13_and_25_10c8(STAGE_ROOM_WORK *wp)
+void st03_room_objs_open_13_and_25_script_2(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -422,7 +422,7 @@ void st03_room_objs_open_13_and_25_10c8(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st03_room_objs_open_15_1114(STAGE_ROOM *wp)
+void st03_room_objs_open_15_script_2(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -435,7 +435,7 @@ void st03_script_nop(void)
 {
 }
 
-void st03_room_objs_open_13_and_25_1160(STAGE_ROOM_WORK *wp)
+void st03_room_objs_open_13_and_25_script_3(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -445,7 +445,7 @@ void st03_room_objs_open_13_and_25_1160(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st03_room_objs_open_15_11ac(STAGE_ROOM *wp)
+void st03_room_objs_open_15_script_3(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -494,7 +494,7 @@ void st03_room_objs_open_13(STAGE_ROOM *wp)
     }
 }
 
-void st03_room_objs_open_15_1308(STAGE_ROOM *wp)
+void st03_room_objs_open_15_script_5(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -575,7 +575,7 @@ void st03_room_objs_open_21(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st03_room_objs_open_22_156c(STAGE_ROOM_WORK *wp)
+void st03_room_objs_open_22_script_9(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -584,7 +584,7 @@ void st03_room_objs_open_22_156c(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st03_room_objs_open_23_15b0(STAGE_ROOM *wp)
+void st03_room_objs_open_23_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -593,7 +593,7 @@ void st03_room_objs_open_23_15b0(STAGE_ROOM *wp)
     }
 }
 
-void st03_room_objs_open_24_15f4(STAGE_ROOM *wp)
+void st03_room_objs_open_24_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -602,7 +602,7 @@ void st03_room_objs_open_24_15f4(STAGE_ROOM *wp)
     }
 }
 
-void st03_room_objs_open_22_1638(STAGE_ROOM_WORK *wp)
+void st03_room_objs_open_22_script_10(STAGE_ROOM_WORK *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -611,7 +611,7 @@ void st03_room_objs_open_22_1638(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st03_room_objs_open_23_167c(STAGE_ROOM *wp)
+void st03_room_objs_open_23_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -620,7 +620,7 @@ void st03_room_objs_open_23_167c(STAGE_ROOM *wp)
     }
 }
 
-void st03_room_objs_open_24_16c0(STAGE_ROOM *wp)
+void st03_room_objs_open_24_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {

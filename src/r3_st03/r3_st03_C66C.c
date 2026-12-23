@@ -136,7 +136,7 @@ void st03_em24_01_action_1(ST03_ACTOR *wp)
     }
 }
 
-void st03_stcom37_talk_cab8(ST03_OBJ *wp)
+void st03_em24_01_stcom37_talk(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;
@@ -551,7 +551,7 @@ void st03_em25_01_action_1(ST03_ACTOR *wp)
     }
 }
 
-void st03_stcom37_talk_d730(ST03_OBJ *wp)
+void st03_em25_01_stcom37_talk(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;
@@ -834,7 +834,7 @@ void st03_em26_01_action_2(ST03_ACTOR *wp)
     }
 }
 
-void st03_stcom37_talk_e014(ST03_OBJ *wp)
+void st03_em26_01_stcom37_talk(ST03_OBJ *wp)
 {
     sint32 temp_v1;
     uint8 temp_a1;

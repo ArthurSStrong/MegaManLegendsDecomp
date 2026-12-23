@@ -290,7 +290,7 @@ void st12_event_script_step_5(STAGE_ROOM *wp)
 
 // Script step: hides two children, swaps four map models and requests entry 0.
 // Not referenced.
-void st12_script_step_0b60(STAGE_ROOM *wp)
+void st12_event_script_step_unused(STAGE_ROOM *wp)
 {
     uint32 i;
 
@@ -300,8 +300,8 @@ void st12_script_step_0b60(STAGE_ROOM *wp)
         wp->child_28->flags_0 = 0;
         for (i = 0; i < 4; i++)
         {
-            Map_obj_model_swap(Scr_map_cell_get(0, &st12_script_0b60_swap_cells[i]),
-                               st12_script_0b60_swap_models[i]);
+            Map_obj_model_swap(Scr_map_cell_get(0, &st12_event_script_unused_swap_cells[i]),
+                               st12_event_script_unused_swap_models[i]);
         }
         st12_entry_set(0);
     }

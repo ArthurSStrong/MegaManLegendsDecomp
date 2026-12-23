@@ -225,7 +225,7 @@ void st04_room_objs_open_b(STAGE_ROOM *wp);
 
 void st04_room_objs_open_18(STAGE_ROOM *wp);
 
-void st04_room_objs_open_c_9d0(STAGE_ROOM *wp);
+void st04_room_objs_open_c_script_0(STAGE_ROOM *wp);
 
 void st04_room_objs_open_2f(STAGE_ROOM *wp);
 
@@ -235,73 +235,73 @@ void st04_room_objs_open_d(STAGE_ROOM *wp);
 
 void st04_room_objs_open_20(STAGE_ROOM *wp);
 
-void st04_room_objs_open_c_b40(STAGE_ROOM *wp);
+void st04_room_objs_open_c_script_1(STAGE_ROOM *wp);
 
 void st04_room_objs_open_9(STAGE_ROOM *wp);
 
-void st04_room_objs_open_e_bc8(STAGE_ROOM *wp);
+void st04_room_objs_open_e_script_2(STAGE_ROOM *wp);
 
-void st04_room_objs_open_19_c0c(STAGE_ROOM *wp);
+void st04_room_objs_open_19_script_2(STAGE_ROOM *wp);
 
-void st04_room_objs_open_10_c50(STAGE_ROOM *wp);
+void st04_room_objs_open_10_script_2(STAGE_ROOM *wp);
 
-void st04_room_objs_open_13_c94(STAGE_ROOM *wp);
+void st04_room_objs_open_13_script_2(STAGE_ROOM *wp);
 
-void st04_room_objs_open_30_cd8(STAGE_ROOM *wp);
+void st04_room_objs_open_30_script_2(STAGE_ROOM *wp);
 
-void st04_room_objs_open_e_d68(STAGE_ROOM *wp);
+void st04_room_objs_open_e_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_19_dac(STAGE_ROOM *wp);
+void st04_room_objs_open_19_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_10_df0(STAGE_ROOM *wp);
+void st04_room_objs_open_10_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_13_e34(STAGE_ROOM *wp);
+void st04_room_objs_open_13_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_30_e78(STAGE_ROOM *wp);
+void st04_room_objs_open_30_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_a_ebc(STAGE_ROOM *wp);
+void st04_room_objs_open_a_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_1a_f4c(STAGE_ROOM *wp);
+void st04_room_objs_open_1a_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_11_f90(STAGE_ROOM *wp);
+void st04_room_objs_open_11_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_14_fd4(STAGE_ROOM *wp);
+void st04_room_objs_open_14_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_31_1018(STAGE_ROOM *wp);
+void st04_room_objs_open_31_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_a_105c(STAGE_ROOM *wp);
+void st04_room_objs_open_a_script_5(STAGE_ROOM *wp);
 
-void st04_room_objs_open_1a_10ec(STAGE_ROOM *wp);
+void st04_room_objs_open_1a_script_5(STAGE_ROOM *wp);
 
-void st04_room_objs_open_11_1130(STAGE_ROOM *wp);
+void st04_room_objs_open_11_script_5(STAGE_ROOM *wp);
 
-void st04_room_objs_open_14_1174(STAGE_ROOM *wp);
+void st04_room_objs_open_14_script_5(STAGE_ROOM *wp);
 
-void st04_room_objs_open_31_11b8(STAGE_ROOM *wp);
+void st04_room_objs_open_31_script_5(STAGE_ROOM *wp);
 
-void st04_room_objs_open_15_11fc(STAGE_ROOM *wp);
+void st04_room_objs_open_15_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_17_1240(STAGE_ROOM *wp);
+void st04_room_objs_open_17_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_1b_1284(STAGE_ROOM *wp);
+void st04_room_objs_open_1b_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_12_12c8(STAGE_ROOM *wp);
+void st04_room_objs_open_12_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_16_130c(STAGE_ROOM *wp);
+void st04_room_objs_open_16_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_32_1350(STAGE_ROOM *wp);
+void st04_room_objs_open_32_script_6(STAGE_ROOM *wp);
 
-void st04_room_objs_open_15_1394(STAGE_ROOM *wp);
+void st04_room_objs_open_15_script_7(STAGE_ROOM *wp);
 
-void st04_room_objs_open_17_13d8(STAGE_ROOM *wp);
+void st04_room_objs_open_17_script_7(STAGE_ROOM *wp);
 
-void st04_room_objs_open_1b_141c(STAGE_ROOM *wp);
+void st04_room_objs_open_1b_script_7(STAGE_ROOM *wp);
 
-void st04_room_objs_open_12_1460(STAGE_ROOM *wp);
+void st04_room_objs_open_12_script_7(STAGE_ROOM *wp);
 
-void st04_room_objs_open_16_14a4(STAGE_ROOM *wp);
+void st04_room_objs_open_16_script_7(STAGE_ROOM *wp);
 
-void st04_room_objs_open_32_14e8(STAGE_ROOM *wp);
+void st04_room_objs_open_32_script_7(STAGE_ROOM *wp);
 
 void st04_room_objs_open_23(STAGE_ROOM *wp);
 
@@ -339,9 +339,9 @@ void st04_room_objs_open_39(STAGE_ROOM *wp);
 
 void st04_room0_script_3(STAGE_ROOM *wp);
 
-void st04_room_objs_open_f_and_37_f00(STAGE_ROOM *wp);
+void st04_room_objs_open_f_and_37_script_4(STAGE_ROOM *wp);
 
-void st04_room_objs_open_f_and_37_10a0(STAGE_ROOM *wp);
+void st04_room_objs_open_f_and_37_script_5(STAGE_ROOM *wp);
 
 void st04_room0_script_8(STAGE_ROOM *wp);
 

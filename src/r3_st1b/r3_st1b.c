@@ -9,7 +9,7 @@ void st1b_nop(void)
 {
 }
 
-void st1b_event_step_call_22c(STAGE_ROOM_WORK *wp)
+void st1b_event_54_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {

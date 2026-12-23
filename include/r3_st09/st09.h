@@ -624,7 +624,7 @@ extern sint16 st09_puncher_route_slam_dust_offset_tbl[];
 extern STCOM_SVECTOR st09_puncher_arm_box[];
 extern STCOM_SVECTOR st09_eve02_pos_tbl[3];
 extern uint8 st09_stcom19_blink_color_tbl[];
-extern STAGE_SLOT_FUNC st09_stcom19_move_tbl_1e4c0[];
+extern STAGE_SLOT_FUNC st09_w50_01_stcom19_move_tbl[];
 extern STAGE_SLOT_FUNC st09_crate_action_tbl[];
 // The crate's Set_Atari arguments by variant_3 >> 4: the hit flags and the hit group (<< 13).
 extern sint32 st09_crate_atari_flags_tbl[];
@@ -634,7 +634,7 @@ extern sint32 st09_crate_scale_y;
 extern sint32 st09_crate_scale_z;
 extern STAGE_PANEL_ROOM st09_stcom19_spawn_tbl[];
 extern STAGE_PANEL_OFFSET st09_stcom19_spawn_offset_tbl[][2]; // by direction and variant
-extern STAGE_SLOT_FUNC st09_stcom19_move_tbl[];
+extern STAGE_SLOT_FUNC st09_w50_21_stcom19_move_tbl[];
 extern STCOM_SVECTOR st09_gunner_save_pos[1];
 extern STCOM_FIXED_VECTOR st09_gunner_save_fixed;
 extern uint8 st09_em04_wait_frame[];

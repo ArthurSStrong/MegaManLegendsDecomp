@@ -111,7 +111,7 @@ void st08_room1_script_1(STAGE_ROOM *wp)
     }
 }
 
-void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
+void st08_room2_entry_set(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
     Room_entry_mode     = 2;
     Room_entry_stage    = arg0;
@@ -141,17 +141,17 @@ void st08_room2_script(STAGE_ROOM *wp)
             {
                 if (Sce_flag_test(0x604))
                 {
-                    st08_entry_set_0724(8, 3, 0, 0, 0);
+                    st08_room2_entry_set(8, 3, 0, 0, 0);
                 }
                 else if (Sce_flag_test(0x605))
                 {
-                    st08_entry_set_0724(8, 4, 0, 0, 0);
+                    st08_room2_entry_set(8, 4, 0, 0, 0);
                 }
                 else if (Sce_flag_test(0x606))
                 {
                     Game_work.warp_flag = 0;
                     Sce_flag_on(0x200);
-                    st08_entry_set_0724(5, 0, 0x426, -1, 0x239F);
+                    st08_room2_entry_set(5, 0, 0x426, -1, 0x239F);
                 }
                 Sce_flag_off(0x604);
                 Sce_flag_off(0x605);
@@ -212,11 +212,11 @@ void st08_room4_script(STAGE_ROOM *wp)
     }
 }
 
-void st08_room_list_open_a48(STAGE_ROOM *wp)
+void st08_room5_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st08_room_list_a48);
+        Sce_slot_open_list(st08_room5_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -244,7 +244,7 @@ void st08_room0_script_2(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st08_room_list_open_b48(STAGE_ROOM *wp)
+void st08_room1_script_2(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -276,7 +276,7 @@ void st08_room0_script_3(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st08_room_list_open_c48(STAGE_ROOM *wp)
+void st08_room1_script_3(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -308,7 +308,7 @@ void st08_room0_script_4(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st08_room_list_open_d48(STAGE_ROOM *wp)
+void st08_room1_script_4(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -340,7 +340,7 @@ void st08_room0_script_5(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st08_room_list_open_e48(STAGE_ROOM *wp)
+void st08_room1_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
@@ -582,7 +582,7 @@ uint8 st08_rank_insert(ST08_RANK *tbl, uint32 score)
     return 3;
 }
 
-void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
+void st08_event_51_entry_set(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
 {
     Room_entry_mode     = 1;
     Room_entry_stage    = 8;
@@ -893,7 +893,7 @@ void st08_event_51_main(STAGE_ROOM *wp)
         case 13:
             if (!(Moji_flag & 0x8000000))
             {
-                st08_entry_set_159c(-0xBE, -0x41, 0x296, 0x800);
+                st08_event_51_entry_set(-0xBE, -0x41, 0x296, 0x800);
                 wp->routine_4 = 0xE;
             }
             break;

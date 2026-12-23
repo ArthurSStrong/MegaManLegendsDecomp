@@ -294,7 +294,7 @@ void st05_event_05_step_0(STAGE_ROOM *wp)
     wp->work_A   = 1;
 }
 
-void st05_event_step_call_13e0(STAGE_ROOM_WORK *wp)
+void st05_event_05_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -335,7 +335,7 @@ void st05_event_05_run(STAGE_ROOM *wp)
                 wp->routine_4++;
                 break;
             }
-            st05_event_step_call_13e0((STAGE_ROOM_WORK *)wp);
+            st05_event_05_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -453,7 +453,7 @@ void st05_event_06_run(STAGE_ROOM *wp)
                 wp->routine_5             = 0;
                 *(uint16 *)&wp->routine_6 = 0;
             }
-            st05_event_step_call_1be4((STAGE_ROOM_WORK *)wp);
+            st05_event_06_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -487,7 +487,7 @@ void st05_event_06_run(STAGE_ROOM *wp)
                 wp->routine_4             = 6;
                 *(uint16 *)&wp->routine_6 = 0;
             }
-            st05_event_step_call_1be4((STAGE_ROOM_WORK *)wp);
+            st05_event_06_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             if (st05_event_06_dark_on != 0)
             {
@@ -556,7 +556,7 @@ void st05_event_06_step_4(STAGE_ROOM *wp)
     st05_event_06_dark_on  = 0;
 }
 
-void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp)
+void st05_event_06_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -1764,9 +1764,9 @@ void st05_event_0e_step_1(STAGE_ROOM_WORK *wp)
             {
                 wp->routine_6++;
                 Camera_work.mode_4 = 1;
-                st05_obj_end_5f2c(3);
-                st05_obj_end_5f2c(4);
-                st05_obj_end_5f2c(5);
+                st05_event_0e_obj_end(3);
+                st05_event_0e_obj_end(4);
+                st05_event_0e_obj_end(5);
                 stcom36_objs_end();
                 pl->fixed_428.x = 0x3F80000;
                 pl->fixed_428.y = 0xFFFF0000;

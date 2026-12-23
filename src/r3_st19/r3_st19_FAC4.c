@@ -785,7 +785,7 @@ void st19_event_41_script_1_step_20(STAGE_ROOM *wp)
     {
         wp->child_2C->flags_0 &= ~2;
         wp->child_30->flags_0 &= ~2;
-        st19_entry_set(0, 0);
+        st19_event_41_entry_set(0, 0);
     }
     Sce_camera_work.off_A4 = st19_event_41_shake_tbl[STAGE_FRAME & 3] << 17;
 }
@@ -800,7 +800,7 @@ void st19_event_41_script_1_step_21(STAGE_ROOM *wp)
         case 0:
             STAGE_PL.demo_seq_no = 0x89;
             st19_pl_face_set(0x16);
-            st19_entry_set(1, 1);
+            st19_event_41_entry_set(1, 1);
             break;
         case 10:
             st19_pl_face_set(0x17);
@@ -850,7 +850,7 @@ void st19_event_41_script_1_step_23(STAGE_ROOM *wp)
             STAGE_PL.pos_438.z   = -0xD02;
             STAGE_PL.demo_seq_no = 1;
             STAGE_PL.fixed_428.z = STAGE_PL.pos_438.x << 16;
-            st19_entry_set(2, 0);
+            st19_event_41_entry_set(2, 0);
             break;
         case 0x50:
             STAGE_PL.demo_seq_no = 0x30;

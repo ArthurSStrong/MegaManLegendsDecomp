@@ -109,7 +109,7 @@ void st02_lens_flare_init(STAGE_OBJ *wp);
 void st02_uv_anim_open(STAGE_EV *wp);
 
 // Routines of this module (parameter types from their bodies and callers).
-void st02_script_step_0950(STAGE_ROOM *wp);
+void st02_event_script_step_unused_0(STAGE_ROOM *wp);
 void st02_em0a_04_pose_3_0(STAGE_OBJ *wp);
 void st02_event_script_step_17(STAGE_ROOM *wp);
 void st02_w5a4_05_04_pose_0_2(STAGE_OBJ *wp);
@@ -131,8 +131,8 @@ void st02_event_script_step_27(STAGE_ROOM *wp);
 void st02_w5a4_05_04_pose_9_2(STAGE_OBJ *wp);
 void st02_pose_7984_0(STAGE_OBJ *wp);
 void st02_em27_04_init(STAGE_OBJ *wp);
-void st02_actor_anim_15(STAGE_OBJ *wp);
-void st02_actor_anim_16(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_4(STAGE_OBJ *wp);
+void st02_w5a4_05_04_pose_5(STAGE_OBJ *wp);
 void st02_w5a4_06_04_pose_3_0(STAGE_OBJ *wp);
 void st02_w5a4_06_04_pose_3_1(STAGE_OBJ *wp);
 void st02_w5a4_06_04_pose_4_0(STAGE_OBJ *wp);
@@ -145,7 +145,7 @@ void st02_em0a_04_init(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_2(STAGE_OBJ *wp);
 void st02_em0a_04_pose_1(STAGE_OBJ *wp);
 void st02_w5a4_06_04_move(STAGE_OBJ *wp);
-void st02_script_step_10d4(STAGE_ROOM *wp);
+void st02_event_script_step_unused_1(STAGE_ROOM *wp);
 void st02_w5a4_06_04_init(STAGE_OBJ *wp);
 void st02_w5a4_07_04_pose_1(STAGE_OBJ *wp);
 void st02_w5a4_05_04_init(STAGE_OBJ *wp);

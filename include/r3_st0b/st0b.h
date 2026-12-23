@@ -317,7 +317,7 @@ void Sce_script_next(void);
 void st0b_event_26_script_0_step_0(void);
 
 void st0b_w5a4_0c_01_close(ST0B_OBJ *wp);
-void st0b_w5a4_0c_01_close_70b0(ST0B_OBJ *wp);
+void st0b_w5a4_0c_01_close_unused(ST0B_OBJ *wp);
 
 void st0b_w5a4_0c_01_action_4(STAGE_OBJ *wp);
 
@@ -423,7 +423,7 @@ void st0b_w50_15_variant_2_0(void);
 void st0b_w50_15_variant_2_1(STAGE_OBJ *wp);
 void st0b_w50_15_variant_2(STAGE_OBJ *wp);
 
-void st0b_entry_set_186e8(uint8 arg0);
+void st0b_event_27_entry_set(uint8 arg0);
 
 extern uint8 st0b_room_list;
 void st0b_room_list_open(STAGE_ROOM *wp);
@@ -448,7 +448,7 @@ void st0b_em2b_01_move(STAGE_OBJ *wp);
 
 void st0b_drop_rise(STAGE_OBJ *wp);
 
-void st0b_entry_set(uint8 arg0);
+void st0b_event_23_entry_set(uint8 arg0);
 
 void st0b_event_21_script_1_step_2(STAGE_ROOM *wp);
 
@@ -469,7 +469,7 @@ void st0b_w5a4_09_09_pose_2(STAGE_OBJ *wp);
 
 void st0b_w5a4_0b_06_pose_0(STAGE_OBJ *wp);
 
-void st0b_entry_set_1070(sint32 arg0, uint8 arg1);
+void st0b_event_21_entry_set(sint32 arg0, uint8 arg1);
 
 extern STAGE_SLOT_FUNC *st0b_em_kind_tbl[];
 extern STAGE_SLOT_FUNC *st0b_w5a4_kind_tbl[];
@@ -577,22 +577,22 @@ void st0b_smoke_column_move(STAGE_OBJ *wp);
 
 void st0b_event_27_pl_pose_1(ST0B_OBJ *wp);
 
-extern sint16 *st0b_face_2d90_eyes_tbl[];
-extern sint16 *st0b_face_2d90_mouth_tbl[];
-extern sint16 *st0b_face_33c8_eyes_tbl[];
-extern sint16 *st0b_face_33c8_mouth_tbl[];
-extern sint16 *st0b_face_3bc8_eyes_tbl[];
-extern sint16 *st0b_face_3bc8_mouth_tbl[];
-extern sint16 *st0b_face_4404_eyes_tbl[];
-extern sint16 *st0b_face_4404_mouth_tbl[];
+extern sint16 *st0b_w5a4_09_08_face_eyes_tbl[];
+extern sint16 *st0b_w5a4_09_08_face_mouth_tbl[];
+extern sint16 *st0b_w5a4_09_09_face_eyes_tbl[];
+extern sint16 *st0b_w5a4_09_09_face_mouth_tbl[];
+extern sint16 *st0b_w5a4_0b_05_face_eyes_tbl[];
+extern sint16 *st0b_w5a4_0b_05_face_mouth_tbl[];
+extern sint16 *st0b_w5a4_0b_06_face_eyes_tbl[];
+extern sint16 *st0b_w5a4_0b_06_face_mouth_tbl[];
 
-void st0b_face_set_2d90(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_w5a4_09_08_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void st0b_face_set_33c8(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_w5a4_09_09_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void st0b_face_set_3bc8(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_w5a4_0b_05_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
-void st0b_face_set_4404(void *wp, STAGE_FACE16 *face, sint32 index);
+void st0b_w5a4_0b_06_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
 
 void Close_WORK_5A4(void *wp);
 
@@ -606,7 +606,7 @@ sint32 Search_Player(void *track, void *wp);
 sint32 Search_Player_Ang(void *track, void *target, sint32 angle);
 void Sce_slot_open_list(uint8 *list);
 
-// PsyQ's TILE (a flat rectangle), as st0b_screen_tile_draw_1110 fills it.
+// PsyQ's TILE (a flat rectangle), as st0b_event_21_screen_tile_draw fills it.
 typedef struct
 {
     u_long tag;
@@ -739,21 +739,21 @@ typedef struct
     uint8 reserved104[8];                   // 104
 } ST0B_10C_B;
 
-void st0b_screen_tile_draw_1110(uint8 r, uint8 g, uint8 b, uint16 abr);
-void st0b_screen_tile_draw_1e90(uint8 r, uint8 g, uint8 b, uint16 abr);
+void st0b_event_21_screen_tile_draw(uint8 r, uint8 g, uint8 b, uint16 abr);
+void st0b_event_23_screen_tile_draw(uint8 r, uint8 g, uint8 b, uint16 abr);
 void Sce_camera_script_exec(void);
 void Sce_script_update(void);
 void st0b_event_26_step_2(STAGE_ROOM_WORK *wp);
 extern STAGE_OBJ_FUNC st0b_w5a4_09_08_pose_tbl[];
-void st0b_face_update_2dd8(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_w5a4_09_08_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_w5a4_09_08_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_w5a4_09_09_pose_tbl[];
-void st0b_face_update_3410(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_w5a4_09_09_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_w5a4_09_09_move(STAGE_OBJ *wp);
 extern STAGE_OBJ_FUNC st0b_w5a4_0b_05_pose_tbl[];
-void st0b_face_update_3c10(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_w5a4_0b_05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_w5a4_0b_05_move(STAGE_OBJ *wp);
-void st0b_face_update_444c(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st0b_w5a4_0b_06_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st0b_smoke_column_emit(ST0B_SPARK *wp);
 void st0b_smoke_rows_set(uint8 *wp, sint32 value);
 void st0b_smoke_puff_update(ST0B_GRID6 *grid, uint8 row, uint8 col);

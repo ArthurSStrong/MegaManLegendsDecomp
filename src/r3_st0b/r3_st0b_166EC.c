@@ -1152,7 +1152,7 @@ void st0b_w50_15_move(ST0B_WHEEL *wp)
     MulMatrix(&wp->matrix.m, &rot.m);
 }
 
-void st0b_entry_set_186e8(uint8 arg0)
+void st0b_event_27_entry_set(uint8 arg0)
 {
     Room_entry_mode     = -1;
     Room_entry_room     = arg0;
@@ -1239,14 +1239,14 @@ void st0b_event_script_step_0(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.stage_no == 0xB)
         {
-            st0b_entry_set_186e8(2);
+            st0b_event_27_entry_set(2);
             STAGE_PL.fixed_428.x = 0xFE000000;
             STAGE_PL.fixed_428.z = 0xFE000000;
             STAGE_PL.fixed_428.y = 0xFEFF0000;
         }
         else
         {
-            st0b_entry_set_186e8(0);
+            st0b_event_27_entry_set(0);
             STAGE_PL.fixed_428.x = 0xC000000;
             STAGE_PL.fixed_428.z = 0x14000000;
             STAGE_PL.fixed_428.y = 0xFFFF0000;
@@ -1269,11 +1269,11 @@ void st0b_event_script_step_1(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.stage_no == 0xB)
         {
-            st0b_entry_set_186e8(6);
+            st0b_event_27_entry_set(6);
         }
         else
         {
-            st0b_entry_set_186e8(1);
+            st0b_event_27_entry_set(1);
         }
         child          = wp->child_24;
         child->flags_0 = (uint8)child->flags_0 | 2;
@@ -1314,11 +1314,11 @@ void st0b_event_script_step_2(STAGE_ROOM *wp)
     {
         if (STAGE_GAME.stage_no == 0xB)
         {
-            st0b_entry_set_186e8(2);
+            st0b_event_27_entry_set(2);
         }
         else
         {
-            st0b_entry_set_186e8(0);
+            st0b_event_27_entry_set(0);
         }
         wp->child_24->flags_0 &= ~2;
         pl->routine_C = 3;
@@ -1345,11 +1345,11 @@ void st0b_event_script_step_3(STAGE_ROOM *wp)
         wp->child_2C->flags_0 = (uint8)wp->child_2C->flags_0 | 2;
         if (STAGE_GAME.stage_no == 0xB)
         {
-            st0b_entry_set_186e8(7);
+            st0b_event_27_entry_set(7);
         }
         else
         {
-            st0b_entry_set_186e8(2);
+            st0b_event_27_entry_set(2);
         }
         pl->fixed_428.x = 0;
         pl->fixed_428.z = 0;

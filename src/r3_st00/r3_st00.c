@@ -365,7 +365,7 @@ void st00_event_01_script_step_12(STAGE_ROOM *wp)
 }
 
 // Script step: on its first frame, sends child_30 to routine 3. Not referenced.
-void st00_script_step_0d04(STAGE_ROOM *wp)
+void st00_event_01_script_step_unused(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0)
     {
@@ -478,7 +478,7 @@ void st00_event_01_step_5(ST00_ROOM_FX *wp)
     wp->script_A4                         = st00_event_01_script;
 }
 
-void st00_event_step_call_102c(STAGE_ROOM_WORK *wp)
+void st00_event_01_step_call(STAGE_ROOM_WORK *wp)
 {
     if (st00_event_01_shake == 1)
     {
@@ -538,7 +538,7 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             wp->routine_4++;
             break;
         case 6:
-            st00_event_step_call_102c(wp);
+            st00_event_01_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (Fade_busy == 0 &&
@@ -554,7 +554,7 @@ void st00_event_01_run(STAGE_ROOM_WORK *wp)
             }
             break;
         case 7:
-            st00_event_step_call_102c(wp);
+            st00_event_01_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (Fade_busy == 0)
@@ -886,7 +886,7 @@ void st00_event_02_step_5(STAGE_ROOM *wp)
     wp->script_A4 = st00_event_02_script;
 }
 
-void st00_event_step_call_190c(STAGE_ROOM *wp)
+void st00_event_02_step_call(STAGE_ROOM *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -942,7 +942,7 @@ void st00_event_02_run(STAGE_ROOM *wp)
             }
             // fall through
         case 7:
-            st00_event_step_call_190c(wp);
+            st00_event_02_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 7 && Fade_busy == 0)
@@ -1125,7 +1125,7 @@ void st00_event_03_step_4(STAGE_ROOM *wp)
     wp->timer_C   = 0;
 }
 
-void st00_event_step_call_2018(STAGE_ROOM *wp)
+void st00_event_03_step_call(STAGE_ROOM *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -1176,7 +1176,7 @@ void st00_event_03_run(STAGE_ROOM *wp)
             }
             // fall through
         case 6:
-            st00_event_step_call_2018(wp);
+            st00_event_03_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 6 && Fade_busy == 0)

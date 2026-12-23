@@ -1,20 +1,20 @@
 #include "common.h"
 #include "st19.h"
 
-void st19_room_list_open_a38(STAGE_ROOM *wp)
+void st19_room3_script_6(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st19_room_list_a38);
+        Sce_slot_open_list(st19_room3_list_6);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st19_room_list_open_a84(STAGE_ROOM *wp)
+void st19_room2_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st19_room_list_a84);
+        Sce_slot_open_list(st19_room2_list_8);
         wp->routine_4 = 0xFF;
     }
 }
@@ -93,7 +93,7 @@ void st19_room2_script_9(STAGE_ROOM *wp)
         }
         else
         {
-            Sce_slot_open_list(st19_room_list_a84);
+            Sce_slot_open_list(st19_room2_list_8);
         }
         wp->routine_4 = 0xFF;
     }
@@ -123,20 +123,20 @@ void st19_room3_script_9(STAGE_ROOM *wp)
     }
 }
 
-void st19_room_list_open_ddc(STAGE_ROOM *wp)
+void st19_room2_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st19_room_list_ddc);
+        Sce_slot_open_list(st19_room2_list_10);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st19_room_list_open_e28(STAGE_ROOM *wp)
+void st19_room3_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st19_room_list_e28);
+        Sce_slot_open_list(st19_room3_list_10);
         wp->routine_4 = 0xFF;
     }
 }

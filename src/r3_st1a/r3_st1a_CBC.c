@@ -911,25 +911,27 @@ void st1a_event_43_flicker(void *wp, sint32 arg)
     }
 }
 
-void st1a_face_eyes_set_2438(sint32 index)
+void st1a_event_44_face_eyes_set(sint32 index)
 {
-    st1a_pl_face_2438.shape_0 = st1a_pl_face_2438.prev_1 = st1a_pl_face_2438.index_2 = 0;
-    st1a_pl_face_2438.eyes_8 = st1a_pl_eyes_tbl_2438[index];
+    st1a_event_44_pl_face.shape_0 = st1a_event_44_pl_face.prev_1 =
+        st1a_event_44_pl_face.index_2 = 0;
+    st1a_event_44_pl_face.eyes_8 = st1a_event_44_pl_eyes_tbl[index];
 }
 
-void st1a_face_mouth_set_2470(sint32 index)
+void st1a_event_44_face_mouth_set(sint32 index)
 {
-    st1a_pl_face_2438.shape_3 = st1a_pl_face_2438.prev_4 = st1a_pl_face_2438.index_5 = 0;
-    st1a_pl_face_2438.mouth_C = st1a_pl_mouth_tbl_2438[index];
+    st1a_event_44_pl_face.shape_3 = st1a_event_44_pl_face.prev_4 =
+        st1a_event_44_pl_face.index_5 = 0;
+    st1a_event_44_pl_face.mouth_C = st1a_event_44_pl_mouth_tbl[index];
 }
 
-void st1a_face_update_24a8(void)
+void st1a_event_44_face_update(void)
 {
     ST1A_PL_FACE *pl;
     ST1A_FACE2 *face;
 
     pl   = (ST1A_PL_FACE *)&Player_work;
-    face = &st1a_pl_face_2438;
+    face = &st1a_event_44_pl_face;
     if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
         if (face->eyes_8[face->index_2 + 1] == 0x7F)
@@ -958,7 +960,7 @@ void st1a_face_update_24a8(void)
     pl->mouth_169 = face->shape_3;
 }
 
-void st1a_entry_set(uint8 arg0)
+void st1a_event_44_entry_set(uint8 arg0)
 {
     Room_entry_mode     = -1;
     Room_entry_stage    = 0x1A;
@@ -1142,15 +1144,15 @@ void st1a_event_44_script_step_3(STAGE_ROOM *wp)
             pl->fixed_428.x = pl->pos_438.x << 16;
             pl->fixed_428.y = pl->pos_438.y << 16;
             pl->fixed_428.z = pl->pos_438.z << 16;
-            st1a_face_mouth_set_2470(0);
-            st1a_face_eyes_set_2438(0);
+            st1a_event_44_face_mouth_set(0);
+            st1a_event_44_face_eyes_set(0);
             break;
         case 0x50:
-            st1a_face_eyes_set_2438(3);
+            st1a_event_44_face_eyes_set(3);
             STAGE_PL.demo_seq_no = 0x85;
             break;
     }
-    st1a_face_update_24a8();
+    st1a_event_44_face_update();
 }
 
 void st1a_event_44_script_step_4(STAGE_ROOM *wp)
@@ -1159,17 +1161,17 @@ void st1a_event_44_script_step_4(STAGE_ROOM *wp)
     {
         case 0:
             wp->child_24->routine_1 = 0;
-            st1a_face_mouth_set_2470(1);
-            st1a_face_eyes_set_2438(1);
+            st1a_event_44_face_mouth_set(1);
+            st1a_event_44_face_eyes_set(1);
             break;
         case 0x3C:
             wp->child_24->routine_1++;
             break;
         case 0x64:
-            st1a_face_eyes_set_2438(4);
+            st1a_event_44_face_eyes_set(4);
             break;
     }
-    st1a_face_update_24a8();
+    st1a_event_44_face_update();
 }
 
 void st1a_event_44_script_step_5(STAGE_ROOM *wp)
@@ -1188,7 +1190,7 @@ void st1a_event_44_script_step_6(ST1A_ROOM_FX *wp)
 
     if (wp->frame_10 == 0)
     {
-        st1a_entry_set(0xE);
+        st1a_event_44_entry_set(0xE);
         Map_layer_tbl[0].flags_0  = 3;
         Map_layer_tbl[0].pos_C.y  = 0xE0;
         Map_layer_tbl[0].pos_C.x  = 0;
@@ -1311,7 +1313,7 @@ void st1a_event_44_script_step_11(STAGE_ROOM *wp)
     {
         Close_WORK_50(wp->child_28);
         Map_layer_tbl[2].flags_0 = 0;
-        st1a_entry_set(10);
+        st1a_event_44_entry_set(10);
     }
 }
 
@@ -1321,7 +1323,7 @@ void st1a_event_44_script_step_12(ST1A_ROOM *wp)
 
     if (wp->frame_10 == 0)
     {
-        st1a_entry_set(0xD);
+        st1a_event_44_entry_set(0xD);
         Map_layer_tbl[3].flags_0 = 3;
         Sce_slot_open(&st1a_event_44_slots_5[0]);
         Sce_slot_open(&st1a_event_44_slots_5[1]);
@@ -1358,7 +1360,7 @@ void st1a_event_44_script_step_14(STAGE_ROOM *wp)
             Close_EM_WORK(wp->child_34);
             Close_EM_WORK(wp->child_38);
             Close_EM_WORK(wp->child_3C);
-            st1a_entry_set(0xF);
+            st1a_event_44_entry_set(0xF);
             wp->child_24->flags_0 |= 2;
             wp->child_24->routine_1  = 0;
             wp->child_24->position.y = -0x15;
@@ -1391,22 +1393,22 @@ void st1a_event_44_script_step_15(STAGE_ROOM *wp)
     {
         case 0:
             pl->flags_0 |= 2;
-            st1a_face_mouth_set_2470(2);
-            st1a_face_eyes_set_2438(2);
+            st1a_event_44_face_mouth_set(2);
+            st1a_event_44_face_eyes_set(2);
             wp->child_24->routine_1 = 0;
             break;
         case 0x78:
-            st1a_face_eyes_set_2438(5);
+            st1a_event_44_face_eyes_set(5);
             break;
         case 0xF0:
-            st1a_face_mouth_set_2470(3);
+            st1a_event_44_face_mouth_set(3);
             break;
         case 0x127:
-            st1a_face_eyes_set_2438(5);
-            st1a_face_mouth_set_2470(2);
+            st1a_event_44_face_eyes_set(5);
+            st1a_event_44_face_mouth_set(2);
             break;
     }
-    st1a_face_update_24a8();
+    st1a_event_44_face_update();
 }
 
 void st1a_event_44_script_step_16(STAGE_ROOM *wp)
@@ -1441,7 +1443,7 @@ void st1a_event_44_step_0(STAGE_ROOM *wp)
             pl->flags_0 &= ~2;
             Obj_work_flag_change(0x17E, 0x80);
             Sce_camera_start(0, 0, 0);
-            st1a_entry_set(2);
+            st1a_event_44_entry_set(2);
             Sce_script_timer_clear();
             Sce_camera_work.cmd_C0 = st1a_event_44_camera;
             wp->script_A4          = st1a_event_44_script;
@@ -1606,25 +1608,27 @@ void st1a_event_44_run(STAGE_ROOM *wp)
     st1a_event_44_tbl[wp->routine_4](wp);
 }
 
-void st1a_face_eyes_set_39dc(sint32 index)
+void st1a_event_45_face_eyes_set(sint32 index)
 {
-    st1a_pl_face_39dc.shape_0 = st1a_pl_face_39dc.prev_1 = st1a_pl_face_39dc.index_2 = 0;
-    st1a_pl_face_39dc.eyes_8 = st1a_pl_eyes_tbl_39dc[index];
+    st1a_event_45_pl_face.shape_0 = st1a_event_45_pl_face.prev_1 =
+        st1a_event_45_pl_face.index_2 = 0;
+    st1a_event_45_pl_face.eyes_8 = st1a_event_45_pl_eyes_tbl[index];
 }
 
-void st1a_face_mouth_set_3a14(sint32 index)
+void st1a_event_45_face_mouth_set(sint32 index)
 {
-    st1a_pl_face_39dc.shape_3 = st1a_pl_face_39dc.prev_4 = st1a_pl_face_39dc.index_5 = 0;
-    st1a_pl_face_39dc.mouth_C = st1a_pl_mouth_tbl_39dc[index];
+    st1a_event_45_pl_face.shape_3 = st1a_event_45_pl_face.prev_4 =
+        st1a_event_45_pl_face.index_5 = 0;
+    st1a_event_45_pl_face.mouth_C = st1a_event_45_pl_mouth_tbl[index];
 }
 
-void st1a_face_update_3a4c(void)
+void st1a_event_45_face_update(void)
 {
     ST1A_PL_FACE *pl;
     ST1A_FACE2 *face;
 
     pl   = (ST1A_PL_FACE *)&Player_work;
-    face = &st1a_pl_face_39dc;
+    face = &st1a_event_45_pl_face;
     if (face->eyes_8[face->index_2 + 1] != 0x7E)
     {
         if (face->eyes_8[face->index_2 + 1] == 0x7F)
@@ -1653,7 +1657,7 @@ void st1a_face_update_3a4c(void)
     pl->mouth_169 = face->shape_3;
 }
 
-void st1a_entry_set_3b34(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
+void st1a_event_45_entry_set(uint8 arg0, sint16 arg1, sint16 arg2, sint16 arg3, uint16 arg4)
 {
     Room_entry_mode     = -1;
     Room_entry_stage    = 0x1A;
@@ -1790,8 +1794,8 @@ void st1a_event_45_script_1_step_1(ST1A_ROOM_FX *wp)
             STAGE_PL.air_flag    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_mouth_set_3a14(0);
-            st1a_face_eyes_set_39dc(0);
+            st1a_event_45_face_mouth_set(0);
+            st1a_event_45_face_eyes_set(0);
             pos.x     = 0x96;
             pos.y     = -0xC1;
             pos.z     = 0x5DC;
@@ -1813,14 +1817,14 @@ void st1a_event_45_script_1_step_1(ST1A_ROOM_FX *wp)
         case 2:
             if (Fade_busy == 0)
             {
-                st1a_face_eyes_set_39dc(4);
+                st1a_event_45_face_eyes_set(4);
                 wp->routine_5++;
                 st1a_event_45_skip &= ~0x80;
                 wp->routine_6++;
             }
             break;
     }
-    st1a_face_update_3a4c();
+    st1a_event_45_face_update();
     switch (wp->frame_10)
     {
         case 0x1E:
@@ -1856,21 +1860,21 @@ void st1a_event_45_script_1_step_2(STAGE_ROOM *wp)
             pl            = &Player_work;
             wp->routine_6 = 0;
             pl->flags_0 |= 1;
-            st1a_face_mouth_set_3a14(4);
-            st1a_face_eyes_set_39dc(1);
+            st1a_event_45_face_mouth_set(4);
+            st1a_event_45_face_eyes_set(1);
             break;
         case 15:
-            st1a_face_mouth_set_3a14(1);
+            st1a_event_45_face_mouth_set(1);
             break;
     }
-    st1a_face_update_3a4c();
+    st1a_event_45_face_update();
 }
 
 void st1a_event_45_script_1_step_3(ST1A_ROOM_FX *wp)
 {
     if (wp->frame_10 == 0)
     {
-        st1a_entry_set_3b34(2, 0, 0, 0, 0);
+        st1a_event_45_entry_set(2, 0, 0, 0, 0);
         Sce_slot_open(&st1a_event_45_slots_1);
     }
     else if (wp->frame_10 < 0x40)
@@ -1896,7 +1900,7 @@ void st1a_event_45_script_1_step_5(STAGE_ROOM *wp)
     obj = wp->child_24;
     if (wp->frame_10 == 0)
     {
-        st1a_entry_set_3b34(0xB, 0, 0, 0, 0);
+        st1a_event_45_entry_set(0xB, 0, 0, 0, 0);
         Player_work.flags_0 &= ~2;
         Sce_slot_open(st1a_event_45_slots_2);
         obj->position.y         = -0x64;
@@ -1920,7 +1924,7 @@ void st1a_event_45_script_1_step_6(STAGE_ROOM *wp)
             wp->child_28->flags_0 &= ~2;
             wp->child_24->flags_0 &= ~2;
             wp->child_24->vel_xy_44.half[1] = 0;
-            st1a_entry_set_3b34(2, 0, -0xC1, 0x780, 0x800);
+            st1a_event_45_entry_set(2, 0, -0xC1, 0x780, 0x800);
             STAGE_PL.routine_0   = 3;
             STAGE_PL.routine_1   = 1;
             STAGE_PL.pos_438.y   = -0xC1;
@@ -1937,8 +1941,8 @@ void st1a_event_45_script_1_step_6(STAGE_ROOM *wp)
             STAGE_PL.air_flag    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_mouth_set_3a14(2);
-            st1a_face_eyes_set_39dc(2);
+            st1a_event_45_face_mouth_set(2);
+            st1a_event_45_face_eyes_set(2);
             wp->routine_6++;
             break;
         case 1:
@@ -1957,11 +1961,11 @@ void st1a_event_45_script_1_step_6(STAGE_ROOM *wp)
         case 2:
             if (wp->frame_10 == 0x28)
             {
-                st1a_face_eyes_set_39dc(5);
+                st1a_event_45_face_eyes_set(5);
             }
             break;
     }
-    st1a_face_update_3a4c();
+    st1a_event_45_face_update();
 }
 
 void st1a_event_45_script_1_step_7(STAGE_ROOM *wp)
@@ -1973,7 +1977,7 @@ void st1a_event_45_script_1_step_7(STAGE_ROOM *wp)
     {
         case 0:
             wp->routine_6 = 0;
-            st1a_entry_set_3b34(0xB, 0, 0, 0, 0);
+            st1a_event_45_entry_set(0xB, 0, 0, 0, 0);
             Player_work.flags_0 &= ~2;
             wp->child_28->flags_0 |= 2;
             obj->position.y        = -0x12C;
@@ -2083,7 +2087,7 @@ void st1a_event_45_script_1_step_11(STAGE_ROOM *wp)
     {
         case 0:
             wp->child_24->flags_0 &= ~2;
-            st1a_entry_set_3b34(2, 0, -0xC1, 0x898, 0x800);
+            st1a_event_45_entry_set(2, 0, -0xC1, 0x898, 0x800);
             STAGE_PL.routine_0   = 3;
             STAGE_PL.routine_1   = 1;
             STAGE_PL.pos_438.y   = -0xC1;
@@ -2100,14 +2104,14 @@ void st1a_event_45_script_1_step_11(STAGE_ROOM *wp)
             STAGE_PL.air_flag    = 0;
             pl->flags_0 |= 3;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_mouth_set_3a14(3);
-            st1a_face_eyes_set_39dc(3);
+            st1a_event_45_face_mouth_set(3);
+            st1a_event_45_face_eyes_set(3);
             break;
         case 0x3C:
-            st1a_face_eyes_set_39dc(6);
+            st1a_event_45_face_eyes_set(6);
             break;
     }
-    st1a_face_update_3a4c();
+    st1a_event_45_face_update();
     st1a_event_45_darken(0x50);
 }
 
@@ -2119,7 +2123,7 @@ void st1a_event_45_script_1_step_12(STAGE_ROOM *wp)
     obj = wp->child_24;
     if (wp->frame_10 == 0)
     {
-        st1a_entry_set_3b34(0xB, 0, 0, 0, 0);
+        st1a_event_45_entry_set(0xB, 0, 0, 0, 0);
         obj->position.y        = -1;
         obj->position.z        = -0x15E;
         obj->u_C.b.byte_C      = 1;
@@ -2153,7 +2157,7 @@ void st1a_event_45_step_0(STAGE_ROOM *wp)
             pl->flags_0 &= ~2;
             Obj_work_flag_change(0x7E, 0x80);
             Sce_camera_start(0, 0, 0);
-            st1a_entry_set_3b34(0xF, 0, 0, 0, 0);
+            st1a_event_45_entry_set(0xF, 0, 0, 0, 0);
             Sce_camera_work.cmd_C0 = st1a_event_45_camera_0;
             wp->script_A4          = st1a_event_45_script_0;
             wp->timer_C            = 0;
@@ -2394,8 +2398,8 @@ void st1a_event_46_step_0(STAGE_ROOM *wp)
                 pl->demo_seq_no        = 0x30;
                 pl->weapon_right_no    = 0;
                 pl->flags_bd |= 0x10;
-                st1a_face_eyes_set_6fbc(0);
-                st1a_face_mouth_set_6ff4(0);
+                st1a_event_46_face_eyes_set(0);
+                st1a_event_46_face_mouth_set(0);
                 Sce_camera_script_exec();
                 Sce_script_update();
                 wp->routine_5++;
@@ -2403,7 +2407,7 @@ void st1a_event_46_step_0(STAGE_ROOM *wp)
             break;
         case 4:
             Fade_start(6);
-            st1a_face_update_702c();
+            st1a_event_46_face_update();
             Sce_camera_script_exec();
             Sce_script_update();
             wp->routine_4 = 1;
@@ -2447,7 +2451,7 @@ void st1a_event_46_step_1(STAGE_ROOM *wp)
     {
         wp->work_A |= 1;
     }
-    st1a_face_update_702c();
+    st1a_event_46_face_update();
     Sce_camera_script_exec();
     Sce_script_update();
 }
@@ -2503,7 +2507,7 @@ void st1a_event_46_script_step_0(STAGE_ROOM *wp)
         case 1:
             if (wp->frame_10 == 0x5A)
             {
-                st1a_face_eyes_set_6fbc(0xD);
+                st1a_event_46_face_eyes_set(0xD);
             }
             if (wp->frame_10 >= 0x78)
             {
@@ -2534,7 +2538,7 @@ void st1a_event_46_script_step_3(STAGE_ROOM *wp)
         wp->child_24->flags_0 &= mask;
         Sce_slot_open(&st1a_event_46_slots_1[0]);
         Map_layer_tbl[3].flags_0 = 3;
-        st1a_entry_set_6f38(0xD);
+        st1a_event_46_entry_set(0xD);
     }
     st1a_event_46_fade(3);
 }
@@ -2583,7 +2587,7 @@ void st1a_event_46_script_step_6(ST1A_ROOM *wp)
         }
         Map_layer_tbl[3].flags_0 = 0;
         Sce_slot_open(&st1a_event_46_slots_2[0]);
-        st1a_entry_set_6f38(0xC);
+        st1a_event_46_entry_set(0xC);
     }
 }
 
@@ -2600,7 +2604,7 @@ void st1a_event_46_script_step_7(STAGE_ROOM *wp)
         pl->flags_0 |= 2;
         child = wp->child_24;
         child->flags_0 |= 2;
-        st1a_entry_set_6f38(0xF);
+        st1a_event_46_entry_set(0xF);
     }
 }
 
@@ -2623,8 +2627,8 @@ void st1a_event_46_script_step_8(STAGE_ROOM *wp)
             STAGE_PL.rot_saved_y = 0x800;
             STAGE_PL.rot_saved_z = 0;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_eyes_set_6fbc(0);
-            st1a_face_mouth_set_6ff4(1);
+            st1a_event_46_face_eyes_set(0);
+            st1a_event_46_face_mouth_set(1);
             obj                     = wp->child_24;
             obj->position.y         = 8;
             obj->position.z         = 0x740;
@@ -2638,18 +2642,18 @@ void st1a_event_46_script_step_8(STAGE_ROOM *wp)
             break;
         case 10:
             STAGE_PL.demo_seq_no = 0x80;
-            st1a_face_eyes_set_6fbc(1);
-            st1a_face_mouth_set_6ff4(0xB);
+            st1a_event_46_face_eyes_set(1);
+            st1a_event_46_face_mouth_set(0xB);
             break;
         case 25:
-            st1a_face_mouth_set_6ff4(1);
+            st1a_event_46_face_mouth_set(1);
             break;
         case 30:
             STAGE_PL.demo_seq_no = 0x81;
-            st1a_face_mouth_set_6ff4(0xB);
+            st1a_event_46_face_mouth_set(0xB);
             break;
         case 60:
-            st1a_face_mouth_set_6ff4(1);
+            st1a_event_46_face_mouth_set(1);
             break;
     }
 }
@@ -2685,32 +2689,32 @@ void st1a_event_46_script_step_12(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            st1a_face_eyes_set_6fbc(0);
-            st1a_face_mouth_set_6ff4(0);
+            st1a_event_46_face_eyes_set(0);
+            st1a_event_46_face_mouth_set(0);
             STAGE_PL.demo_seq_no = 0x82;
             break;
         case 0x32:
             STAGE_PL.demo_seq_no = 0x83;
-            st1a_face_eyes_set_6fbc(0xE);
-            st1a_face_mouth_set_6ff4(0xC);
+            st1a_event_46_face_eyes_set(0xE);
+            st1a_event_46_face_mouth_set(0xC);
             break;
         case 0xBE:
         case 0x15E:
-            st1a_face_eyes_set_6fbc(0xF);
+            st1a_event_46_face_eyes_set(0xF);
             break;
         case 0x1F4:
             STAGE_PL.demo_seq_no = 0x84;
-            st1a_face_eyes_set_6fbc(3);
-            st1a_face_mouth_set_6ff4(0xD);
+            st1a_event_46_face_eyes_set(3);
+            st1a_event_46_face_mouth_set(0xD);
             break;
         case 0x1FE:
-            st1a_face_mouth_set_6ff4(3);
+            st1a_event_46_face_mouth_set(3);
             break;
         case 0x208:
-            st1a_face_mouth_set_6ff4(0xD);
+            st1a_event_46_face_mouth_set(0xD);
             break;
         case 0x21E:
-            st1a_face_mouth_set_6ff4(3);
+            st1a_event_46_face_mouth_set(3);
             break;
     }
 }
@@ -2721,13 +2725,13 @@ void st1a_event_46_script_step_13(STAGE_ROOM *wp)
     {
         case 0x32:
             Player_work.demo_seq_no = 0x85;
-            st1a_face_eyes_set_6fbc(0x16);
-            st1a_face_mouth_set_6ff4(0xE);
+            st1a_event_46_face_eyes_set(0x16);
+            st1a_event_46_face_mouth_set(0xE);
             break;
         case 0x78:
             Player_work.demo_seq_no = 0x86;
-            st1a_face_eyes_set_6fbc(0x17);
-            st1a_face_mouth_set_6ff4(0x14);
+            st1a_event_46_face_eyes_set(0x17);
+            st1a_event_46_face_mouth_set(0x14);
             break;
     }
 }
@@ -2754,7 +2758,7 @@ void st1a_event_46_script_step_15(STAGE_ROOM *wp)
         wp->child_54->flags_0 &= mask;
         wp->child_28->flags_0 |= 2;
         Map_layer_tbl[3].flags_0 = 3;
-        st1a_entry_set_6f38(0xD);
+        st1a_event_46_entry_set(0xD);
     }
     st1a_event_46_fade(3);
 }
@@ -2803,7 +2807,7 @@ void st1a_event_46_script_step_18(ST1A_ROOM *wp)
         }
         Map_layer_tbl[3].flags_0 = 0;
         wp->child[11]->flags_0 |= 2;
-        st1a_entry_set_6f38(0xC);
+        st1a_event_46_entry_set(0xC);
     }
 }
 
@@ -2843,7 +2847,7 @@ void st1a_event_46_script_step_20(ST1A_ROOM *wp)
         Cd_subcmd(0, 1, 0);
         wp->routine_6 = 0;
         wp->work_A |= 0x80;
-        st1a_entry_set_6f38(0xE);
+        st1a_event_46_entry_set(0xE);
     }
     else
     {
@@ -2907,20 +2911,20 @@ void st1a_event_46_script_step_21(STAGE_ROOM *wp)
             STAGE_PL.rot_saved_z     = 0;
             pl->flags_0 |= 2;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_eyes_set_6fbc(4);
-            st1a_face_mouth_set_6ff4(4);
+            st1a_event_46_face_eyes_set(4);
+            st1a_event_46_face_mouth_set(4);
             STAGE_PL.demo_seq_no = 0x87;
             Sce_slot_open(&st1a_event_46_slots_4);
-            st1a_entry_set_6f38(0xF);
+            st1a_event_46_entry_set(0xF);
             break;
         case 0x2D:
-            st1a_face_mouth_set_6ff4(0xF);
+            st1a_event_46_face_mouth_set(0xF);
             break;
         case 0x37:
-            st1a_face_mouth_set_6ff4(4);
+            st1a_event_46_face_mouth_set(4);
             break;
         case 0x78:
-            st1a_face_eyes_set_6fbc(0x10);
+            st1a_event_46_face_eyes_set(0x10);
             break;
     }
 }
@@ -2930,20 +2934,20 @@ void st1a_event_46_script_step_22(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            st1a_face_eyes_set_6fbc(4);
-            st1a_face_mouth_set_6ff4(4);
+            st1a_event_46_face_eyes_set(4);
+            st1a_event_46_face_mouth_set(4);
             break;
         case 0x1E:
-            st1a_face_eyes_set_6fbc(0x10);
+            st1a_event_46_face_eyes_set(0x10);
             break;
         case 0x2D:
-            st1a_face_mouth_set_6ff4(0xF);
+            st1a_event_46_face_mouth_set(0xF);
             break;
         case 0x46:
             STAGE_PL.demo_seq_no = 0x88;
             break;
         case 0x5F:
-            st1a_face_mouth_set_6ff4(4);
+            st1a_event_46_face_mouth_set(4);
             break;
     }
 }
@@ -2968,18 +2972,18 @@ void st1a_event_46_script_step_24(STAGE_ROOM *wp)
     {
         case 0:
             pl->flags_0 |= 2;
-            st1a_face_eyes_set_6fbc(4);
-            st1a_face_mouth_set_6ff4(4);
+            st1a_event_46_face_eyes_set(4);
+            st1a_event_46_face_mouth_set(4);
             break;
         case 0x78:
         case 0x136:
         case 0x1EA:
-            st1a_face_eyes_set_6fbc(0x10);
+            st1a_event_46_face_eyes_set(0x10);
             break;
         case 0x262:
             Player_work.demo_seq_no = 0x89;
-            st1a_face_eyes_set_6fbc(0x11);
-            st1a_face_mouth_set_6ff4(0x10);
+            st1a_event_46_face_eyes_set(0x11);
+            st1a_event_46_face_mouth_set(0x10);
             break;
     }
 }
@@ -2989,16 +2993,16 @@ void st1a_event_46_script_step_25(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 0:
-            st1a_face_eyes_set_6fbc(5);
-            st1a_face_mouth_set_6ff4(5);
+            st1a_event_46_face_eyes_set(5);
+            st1a_event_46_face_mouth_set(5);
             break;
         case 15:
             STAGE_PL.demo_seq_no = 0x8A;
-            st1a_face_eyes_set_6fbc(0x12);
+            st1a_event_46_face_eyes_set(0x12);
             break;
         case 20:
-            st1a_face_eyes_set_6fbc(0xC);
-            st1a_face_mouth_set_6ff4(6);
+            st1a_event_46_face_eyes_set(0xC);
+            st1a_event_46_face_mouth_set(6);
             break;
     }
 }
@@ -3018,7 +3022,7 @@ void st1a_event_46_script_step_27(STAGE_ROOM *wp)
         wp->child_24->flags_0 &= mask;
         Sce_slot_open(&st1a_event_46_slots_5[0]);
         Sce_slot_open(&st1a_event_46_slots_5[1]);
-        st1a_entry_set_6f38(0x10);
+        st1a_event_46_entry_set(0x10);
     }
 }
 
@@ -3046,8 +3050,8 @@ void st1a_event_46_script_step_28(STAGE_ROOM *wp)
             STAGE_PL.rot_saved_z = 0;
             pl->flags_0 |= 2;
             STAGE_PL.flags_bd |= 0x10;
-            st1a_face_eyes_set_6fbc(6);
-            st1a_face_mouth_set_6ff4(7);
+            st1a_event_46_face_eyes_set(6);
+            st1a_event_46_face_mouth_set(7);
             STAGE_PL.demo_seq_no    = 0x80;
             obj                     = wp->child_24;
             obj->position.x         = 0x80;
@@ -3060,39 +3064,39 @@ void st1a_event_46_script_step_28(STAGE_ROOM *wp)
             obj->rotation.x         = 0;
             obj->position_fixed.v.z = 0x5C0 << 16;
             obj->rotation.y         = 0x800;
-            st1a_entry_set_6f38(2);
+            st1a_event_46_entry_set(2);
             break;
         case 0x46:
         case 0xB4:
-            st1a_face_eyes_set_6fbc(0x13);
+            st1a_event_46_face_eyes_set(0x13);
             break;
         case 0xFA:
             STAGE_PL.demo_seq_no = 0x8B;
             break;
         case 0xFE:
-            st1a_face_eyes_set_6fbc(7);
+            st1a_event_46_face_eyes_set(7);
             break;
         case 0x104:
-            st1a_face_eyes_set_6fbc(8);
+            st1a_event_46_face_eyes_set(8);
             break;
         case 0x124:
-            st1a_face_mouth_set_6ff4(0x11);
+            st1a_event_46_face_mouth_set(0x11);
             break;
         case 0x13B:
-            st1a_face_mouth_set_6ff4(7);
+            st1a_event_46_face_mouth_set(7);
             break;
         case 0x14A:
-            st1a_face_eyes_set_6fbc(0x14);
-            st1a_face_mouth_set_6ff4(0x11);
+            st1a_event_46_face_eyes_set(0x14);
+            st1a_event_46_face_mouth_set(0x11);
             break;
         case 0x159:
-            st1a_face_mouth_set_6ff4(7);
+            st1a_event_46_face_mouth_set(7);
             break;
         case 0x168:
-            st1a_face_mouth_set_6ff4(0x11);
+            st1a_event_46_face_mouth_set(0x11);
             break;
         case 0x186:
-            st1a_face_mouth_set_6ff4(7);
+            st1a_event_46_face_mouth_set(7);
             break;
     }
 }
@@ -3108,7 +3112,7 @@ void st1a_event_46_script_step_29(ST1A_ROOM *wp)
         wp->child[0]->flags_0 &= mask;
         wp->child[1]->flags_0 |= 2;
         wp->child[2]->flags_0 |= 2;
-        st1a_entry_set_6f38(0x10);
+        st1a_event_46_entry_set(0x10);
     }
 }
 
@@ -3125,22 +3129,22 @@ void st1a_event_46_script_step_30(STAGE_ROOM *wp)
             wp->child_28 = NULL;
             wp->child_2C = NULL;
             pl->flags_0 |= 2;
-            st1a_face_eyes_set_6fbc(6);
-            st1a_face_mouth_set_6ff4(8);
+            st1a_event_46_face_eyes_set(6);
+            st1a_event_46_face_mouth_set(8);
             STAGE_PL.demo_seq_no = 0x80;
             wp->child_24->flags_0 |= 2;
-            st1a_entry_set_6f38(2);
+            st1a_event_46_entry_set(2);
             break;
         case 0x2D:
         case 0x4B:
-            st1a_face_mouth_set_6ff4(0x11);
+            st1a_event_46_face_mouth_set(0x11);
             break;
         case 0x3C:
         case 0x5F:
-            st1a_face_mouth_set_6ff4(8);
+            st1a_event_46_face_mouth_set(8);
             break;
         case 0x69:
-            st1a_face_eyes_set_6fbc(0x13);
+            st1a_event_46_face_eyes_set(0x13);
             break;
     }
 }
@@ -3150,8 +3154,8 @@ void st1a_event_46_script_step_31(STAGE_ROOM *wp)
     switch (wp->frame_10)
     {
         case 1:
-            st1a_face_eyes_set_6fbc(9);
-            st1a_face_mouth_set_6ff4(9);
+            st1a_event_46_face_eyes_set(9);
+            st1a_event_46_face_mouth_set(9);
             STAGE_PL.demo_seq_no = 0x80;
             break;
         case 0x14:
@@ -3209,28 +3213,28 @@ void st1a_event_46_script_step_33(STAGE_ROOM *wp)
             STAGE_PL.demo_seq_no = 0x8D;
             break;
         case 0x14:
-            st1a_face_eyes_set_6fbc(0x14);
-            st1a_face_mouth_set_6ff4(0x12);
+            st1a_event_46_face_eyes_set(0x14);
+            st1a_event_46_face_mouth_set(0x12);
             break;
         case 0x1E:
-            st1a_face_eyes_set_6fbc(0xA);
-            st1a_face_mouth_set_6ff4(0xA);
+            st1a_event_46_face_eyes_set(0xA);
+            st1a_event_46_face_mouth_set(0xA);
             break;
         case 0x3E:
             STAGE_PL.demo_seq_no = 0x8E;
             break;
         case 0x50:
-            st1a_face_eyes_set_6fbc(0x15);
+            st1a_event_46_face_eyes_set(0x15);
             break;
         case 0x8C:
-            st1a_face_eyes_set_6fbc(0x15);
-            st1a_face_mouth_set_6ff4(0x13);
+            st1a_event_46_face_eyes_set(0x15);
+            st1a_event_46_face_mouth_set(0x13);
             break;
         case 0x98:
-            st1a_face_mouth_set_6ff4(0xA);
+            st1a_event_46_face_mouth_set(0xA);
             break;
         case 0xA4:
-            st1a_face_eyes_set_6fbc(0xB);
+            st1a_event_46_face_eyes_set(0xB);
             STAGE_PL.demo_seq_no = 0x8F;
             break;
         case 0xA9:
@@ -3279,7 +3283,7 @@ void st1a_event_46_script_step_34(STAGE_ROOM *wp)
     obj->position_fixed.v.z = obj->position.z << 16;
 }
 
-void st1a_entry_set_6f38(sint32 index)
+void st1a_event_46_entry_set(sint32 index)
 {
     Room_entry_room     = index;
     Room_entry_mode     = -1;
@@ -3293,23 +3297,25 @@ void st1a_entry_set_6f38(sint32 index)
     Room_entry_rot      = STAGE_PL.rot_saved_y;
 }
 
-void st1a_face_eyes_set_6fbc(sint32 index)
+void st1a_event_46_face_eyes_set(sint32 index)
 {
-    st1a_pl_face_6fbc.shape_8 = st1a_pl_face_6fbc.prev_9 = st1a_pl_face_6fbc.index_A = 0;
-    st1a_pl_face_6fbc.eyes_0 = st1a_pl_eyes_tbl_6fbc[index];
+    st1a_event_46_pl_face.shape_8 = st1a_event_46_pl_face.prev_9 =
+        st1a_event_46_pl_face.index_A = 0;
+    st1a_event_46_pl_face.eyes_0 = st1a_event_46_pl_eyes_tbl[index];
 }
 
-void st1a_face_mouth_set_6ff4(sint32 index)
+void st1a_event_46_face_mouth_set(sint32 index)
 {
-    st1a_pl_face_6fbc.shape_B = st1a_pl_face_6fbc.prev_C = st1a_pl_face_6fbc.index_D = 0;
-    st1a_pl_face_6fbc.mouth_4 = st1a_pl_mouth_tbl_6fbc[index];
+    st1a_event_46_pl_face.shape_B = st1a_event_46_pl_face.prev_C =
+        st1a_event_46_pl_face.index_D = 0;
+    st1a_event_46_pl_face.mouth_4 = st1a_event_46_pl_mouth_tbl[index];
 }
 
-void st1a_face_update_702c(void)
+void st1a_event_46_face_update(void)
 {
     STAGE_FACE2 *face;
 
-    face = &st1a_pl_face_6fbc;
+    face = &st1a_event_46_pl_face;
     if (face->eyes_0[face->index_A + 1] != 0x7E)
     {
         if (face->eyes_0[face->index_A + 1] == 0x7F)

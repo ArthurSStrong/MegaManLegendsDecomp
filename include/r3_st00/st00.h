@@ -367,7 +367,7 @@ void st00_event_01_script_step_2(STAGE_ROOM *wp);
 
 void st00_event_01_script_step_4(STAGE_ROOM *wp);
 
-void st00_script_step_0d04(STAGE_ROOM *wp);
+void st00_event_01_script_step_unused(STAGE_ROOM *wp);
 
 void st00_event_01_script_step_15(STAGE_ROOM *wp);
 
@@ -606,11 +606,11 @@ void st00_w5a4_05_02_pose_8_1(STAGE_OBJ *wp);
 
 void st00_w5a4_05_02_pose_10_0(STAGE_OBJ *wp);
 
-void st00_actor_anim_0_ed88(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_0(STAGE_OBJ *wp);
 
-void st00_actor_anim_13(STAGE_OBJ *wp);
+void st00_w5a4_08_02_pose_3(STAGE_OBJ *wp);
 
-void st00_actor_anim_0_f260(STAGE_OBJ *wp);
+void st00_w5a4_08_03_pose_3(STAGE_OBJ *wp);
 
 extern STAGE_FX_FUNC st00_crate_tbl[];
 void st00_crate_move(STAGE_FX *wp);
@@ -1417,12 +1417,12 @@ void st00_w48_09_puff_open(STCOM_SVECTOR *pos, sint16 a1, sint16 a2, ST00_POINT_
                            uint8 variant);
 STCOM_MATRIX *RotMatrixX(sint32 r, STCOM_MATRIX *m);
 
-void st00_w48_03_open_3c98(STAGE_MATRIX_OBJ *wp);
+void st00_w50_03_variant_3_w48_03_open(STAGE_MATRIX_OBJ *wp);
 
 void st00_w48_04_open(STAGE_MATRIX_OBJ *wp);
 
-void st00_w48_03_open_3d64(STAGE_MATRIX_OBJ *wp);
-void st00_w48_03_open(STAGE_MATRIX_OBJ *wp);
+void st00_w50_03_variant_4_w48_03_open(STAGE_MATRIX_OBJ *wp);
+void st00_w50_03_variant_2_w48_03_open(STAGE_MATRIX_OBJ *wp);
 
 // The hit block at +0x2C of ST00_TARGET (over the matrix's translation).
 typedef struct

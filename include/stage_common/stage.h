@@ -470,7 +470,7 @@ typedef struct
 } STAGE_FACE16;
 
 // Two lip-sync script positions and their scripts (at a work slot's +0x4E0;
-// st17_lips_eyes_set_7478 and the like reset them).
+// st17_w5a4_06_03_lips_eyes_set and the like reset them).
 typedef struct
 {
     uint8 reserved00[4]; // 0

@@ -13,7 +13,7 @@ void Close_WORK_50(void *wp);
 void ApplyMatrix(void *matrix, void *vector, void *output);
 #endif
 
-void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_move(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;
@@ -26,7 +26,7 @@ void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
     STAGE_PANEL_MATRIX m;
     sint32 side;
 
-    st09_stcom19_move_tbl_1e4c0[wp->routine_0](wp);
+    st09_w50_01_stcom19_move_tbl[wp->routine_0](wp);
     if ((sint8)wp->value_D == 0xA)
     {
         wp->flags_0 &= ~2;
@@ -79,7 +79,7 @@ void st09_stcom19_move_18308(STAGE_PANEL_WORK *wp)
     wp->color_40 = 0x808080;
 }
 
-void st09_stcom19_move_init_1864c(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_move_init(STAGE_PANEL_WORK *wp)
 {
     wp->flags_0 |= 6;
     Model_work_init(wp, &wp->variant_3);
@@ -99,7 +99,7 @@ void st09_stcom19_move_init_1864c(STAGE_PANEL_WORK *wp)
 
 // Starts the panel turning when the player stands on it; panel 4 also draws a sprite.
 // The unused locals are retail's frame size (as in st00_stcom19_wait_open).
-void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_wait_open(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR_W pos;
     STCOM_MATRIX unused_m;
@@ -141,7 +141,7 @@ void st09_stcom19_wait_open_18704(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_open_18878(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_open(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -160,7 +160,7 @@ void st09_stcom19_open_18878(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_wait_close_1893c(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_wait_close(STAGE_PANEL_WORK *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -198,7 +198,7 @@ void st09_stcom19_wait_close_1893c(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_close_18a68(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_close(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -215,7 +215,7 @@ void st09_stcom19_close_18a68(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_cell_block_18b04(STAGE_PANEL_WORK *wp)
+void st09_w50_01_stcom19_cell_block(STAGE_PANEL_WORK *wp)
 {
     STAGE_CELLS[wp->cell_44].value = wp->matrix.words[5];
     wp->routine_0                  = 0;
@@ -393,7 +393,7 @@ sint32 st09_crate_damage(ST09_BOX *wp)
 void st09_stcom19_spawn(void);
 #endif
 
-void st09_stcom19_move(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_move(STAGE_PANEL_WORK *wp)
 {
     STCOM_SVECTOR sxy_player;
     STCOM_SVECTOR sxy_edge;
@@ -410,7 +410,7 @@ void st09_stcom19_move(STAGE_PANEL_WORK *wp)
         Close_WORK_50(wp);
         return;
     }
-    st09_stcom19_move_tbl[wp->routine_0](wp);
+    st09_w50_21_stcom19_move_tbl[wp->routine_0](wp);
     if (Sce_flag_test(0x7B0) == 0)
     {
         edge.x     = 0x100;
@@ -453,13 +453,13 @@ void st09_stcom19_move(STAGE_PANEL_WORK *wp)
     wp->color_40 = 0x808080;
 }
 
-void st09_stcom19_move_init(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_move_init(STAGE_PANEL_WORK *wp)
 {
     wp->flags_0 |= 2;
     wp->routine_0++;
 }
 
-void st09_stcom19_wait_open(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_wait_open(STAGE_PANEL_WORK *wp)
 {
     // Never used; they reserve retail's frame (stcom19_move's locals).
     STCOM_SVECTOR v;
@@ -475,7 +475,7 @@ void st09_stcom19_wait_open(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_open(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_open(STAGE_PANEL_WORK *wp)
 {
     wp->matrix.words[0]  = 0x1000;
     wp->matrix.words[2]  = 0x1000;
@@ -494,7 +494,7 @@ void st09_stcom19_open(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_wait_close(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_wait_close(STAGE_PANEL_WORK *wp)
 {
     if (Sce_flag_test(0x7B0))
     {
@@ -532,7 +532,7 @@ void st09_stcom19_wait_close(STAGE_PANEL_WORK *wp)
     }
 }
 
-void st09_stcom19_close(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_close(STAGE_PANEL_WORK *wp)
 {
     if (--wp->timer_B == 0)
     {
@@ -549,7 +549,7 @@ void st09_stcom19_close(STAGE_PANEL_WORK *wp)
     RotMatrixY(wp->dir_C << 10, &wp->matrix.m);
 }
 
-void st09_stcom19_cell_block(STAGE_PANEL_WORK *wp)
+void st09_w50_21_stcom19_cell_block(STAGE_PANEL_WORK *wp)
 {
     STAGE_CELLS[wp->cell_44].value = wp->matrix.words[5];
     wp->routine_0                  = 0;

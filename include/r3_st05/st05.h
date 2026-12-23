@@ -362,9 +362,9 @@ void st05_w50_32_main_2(ST05_RACE *wp);
 
 void st05_room_objs_open_7(STAGE_ROOM *wp);
 
-void st05_room_objs_open_b_7198(STAGE_ROOM *wp);
+void st05_room_objs_open_b_script_2(STAGE_ROOM *wp);
 
-void st05_room_objs_open_b_7258(STAGE_ROOM *wp);
+void st05_room_objs_open_b_script_3(STAGE_ROOM *wp);
 
 void st05_room_objs_open_c(STAGE_ROOM *wp);
 
@@ -372,9 +372,9 @@ void st05_room_objs_open_10(STAGE_ROOM *wp);
 
 void st05_room_objs_open_e(STAGE_ROOM *wp);
 
-void st05_room_objs_open_1a_76a4(STAGE_ROOM *wp);
+void st05_room_objs_open_1a_script_8(STAGE_ROOM *wp);
 
-void st05_room_objs_open_1a_77d8(STAGE_ROOM *wp);
+void st05_room_objs_open_1a_script_9(STAGE_ROOM *wp);
 
 void st05_room_objs_open_12(STAGE_ROOM *wp);
 
@@ -560,11 +560,11 @@ extern sint16 *st05_w5a4_09_06_mouth_script_tbl;
 extern sint16 *st05_w5a4_09_06_mouth_script_tbl_T[] __asm__("st05_w5a4_09_06_mouth_script_tbl");
 #endif
 extern uint8 st05_w5a4_09_07_anim_tbl[];
-extern uint8 st05_w48_0b_open_20268_dx_tbl[];
-extern uint8 st05_w48_0b_open_20268_dz_tbl[];
-extern uint8 st05_w48_0b_open_20348_dx_tbl[];
-extern uint8 st05_w48_0b_open_20348_dy_tbl[];
-extern uint8 st05_w48_0b_open_20348_dz_tbl[];
+extern uint8 st05_w5a4_09_07_w48_0b_open_rand_y_dx_tbl[];
+extern uint8 st05_w5a4_09_07_w48_0b_open_rand_y_dz_tbl[];
+extern uint8 st05_w5a4_09_07_w48_0b_open_tbl_y_dx_tbl[];
+extern uint8 st05_w5a4_09_07_w48_0b_open_tbl_y_dy_tbl[];
+extern uint8 st05_w5a4_09_07_w48_0b_open_tbl_y_dz_tbl[];
 extern uint8 st05_pickup_box[];
 extern uint8 st05_shl22_point_tbl[][2]; // points (x, z) in 256-unit steps
 extern uint8 st05_shl22_route_tbl[][4]; // [0]: a point of st05_shl22_point_tbl
@@ -874,7 +874,7 @@ sint32 st05_stcom04_talk_check(ST05_ACTOR *wp);
 extern uint32 stcom36_obj_bits;
 extern STAGE_SPAWNED *stcom36_E2_0000[];
 
-void st05_obj_end_5f2c(sint8 index);
+void st05_event_0e_obj_end(sint8 index);
 
 void st05_room0_script_3(STAGE_ROOM *wp);
 void st05_room0_script_7(STAGE_ROOM *wp);
@@ -1997,9 +1997,9 @@ typedef struct
     uint8 timer_16;    // 16
 } ST05_FACE;
 
-void st05_w48_0b_open_20268(ST05_OBJ *wp);
-void st05_w48_0b_open_20348(ST05_OBJ *wp);
-void st05_w48_0b_open_20434(ST05_OBJ *wp);
+void st05_w5a4_09_07_w48_0b_open_rand_y(ST05_OBJ *wp);
+void st05_w5a4_09_07_w48_0b_open_tbl_y(ST05_OBJ *wp);
+void st05_w5a4_09_07_w48_0b_open_one(ST05_OBJ *wp);
 
 #define ST05_PL (*(ST05_PL_VIEW *)&Player_work)
 
@@ -2345,10 +2345,10 @@ void Camera_blend_from_set(STCOM_FIXED_VECTOR *vec, sint32 dist, sint32 angle,
 void *Sce_slot_open_keep(STAGE_SCRIPT_ENTRY *entry); // ROCK_NEO.EXE: runs a room script command
 
 void st05_event_05_step_0(STAGE_ROOM *wp);
-void st05_event_step_call_13e0(STAGE_ROOM_WORK *wp);
+void st05_event_05_step_call(STAGE_ROOM_WORK *wp);
 void st05_event_06_step_0(STAGE_ROOM *wp);
 void st05_event_06_step_4(STAGE_ROOM *wp);
-void st05_event_step_call_1be4(STAGE_ROOM_WORK *wp);
+void st05_event_06_step_call(STAGE_ROOM_WORK *wp);
 void st05_event_06_step_6(STAGE_ROOM *wp);
 void st05_event_06_dark_draw(void);
 void st05_event_task_set(uint8 index, uint8 kind);

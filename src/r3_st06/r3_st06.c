@@ -725,7 +725,7 @@ void st06_event_0b_main(STAGE_ROOM *wp)
     }
 }
 
-void st06_stcom36_script_run_1a38(void)
+void st06_event_0b_stcom36_script_run(void)
 {
     Sce_camera_script_exec();
     Sce_script_update();
@@ -970,7 +970,7 @@ void st06_event_task_2(STAGE_REC_S *rec)
     }
 }
 
-void st06_stcom36_script_run_2124(void)
+void st06_event_0d_stcom36_script_run(void)
 {
     Sce_camera_script_exec();
     Sce_script_update();
@@ -1448,8 +1448,8 @@ void st06_event_10_step_6(STAGE_ROOM *wp)
     wp->flags_0 = 0;
 }
 
-// Steps of the script st06_script_38a4 (sound, XA and placement). Not referenced.
-void st06_script_38a4_step_0(STAGE_ROOM *wp)
+// Steps of st06_event_10_script[4] (sound, XA and placement).
+void st06_event_10_script_4_step_0(STAGE_ROOM *wp)
 {
     switch (wp->routine_6)
     {
@@ -1477,7 +1477,7 @@ void st06_script_38a4_step_0(STAGE_ROOM *wp)
     }
 }
 
-void st06_script_38a4_step_1(STAGE_ROOM *wp)
+void st06_event_10_script_4_step_1(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 2)
     {
@@ -1485,7 +1485,7 @@ void st06_script_38a4_step_1(STAGE_ROOM *wp)
     }
 }
 
-void st06_script_38a4_step_2(STAGE_ROOM *wp)
+void st06_event_10_script_4_step_2(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -1502,7 +1502,7 @@ void st06_script_38a4_step_2(STAGE_ROOM *wp)
     }
 }
 
-void st06_script_38a4_step_3(STAGE_ROOM *wp)
+void st06_event_10_script_4_step_3(STAGE_ROOM *wp)
 {
     STCOM_PL_WORK *pl;
     STAGE_OBJ *child;
@@ -1605,7 +1605,7 @@ void st06_event_11_step_0(STAGE_ROOM *wp)
     Obj_work_flag_change(0x56, 0x80);
 }
 
-void st06_event_step_call_33f8(STAGE_ROOM_WORK *wp)
+void st06_event_11_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -1666,7 +1666,7 @@ void st06_event_11_run(STAGE_ROOM *wp)
             }
             else
             {
-                st06_event_step_call_33f8((STAGE_ROOM_WORK *)wp);
+                st06_event_11_step_call((STAGE_ROOM_WORK *)wp);
                 Sce_camera_script_exec();
                 Sce_script_update();
             }
@@ -1795,7 +1795,7 @@ void st06_event_12_step_2(STAGE_ROOM *wp)
                 Draw_dist_far();
                 Camera_work.mode_4 = 1;
                 Camera_reset();
-                st06_entry_set(2);
+                st06_event_12_entry_set(2);
                 Room_entry_mode = 2;
                 wp->routine_5++;
                 break;
@@ -1825,7 +1825,7 @@ void st06_event_12_script_1_step_1(STAGE_ROOM *wp)
         Map_layer_tbl[0].flags_0 = 0;
         Close_EM_WORK(wp->child_24);
         Sce_slot_open(&st06_event_12_slots_1[0]);
-        st06_entry_set(3);
+        st06_event_12_entry_set(3);
     }
     if (wp->frame_10 == 1)
     {
@@ -2047,7 +2047,7 @@ void st06_event_12_script_1_step_12(STAGE_ROOM *wp)
     }
 }
 
-void st06_entry_set(uint8 arg0)
+void st06_event_12_entry_set(uint8 arg0)
 {
     Room_entry_mode     = -1;
     Room_entry_stage    = 6;
@@ -2674,7 +2674,7 @@ void st06_nop_54a0(void)
 {
 }
 
-void st06_event_13_script_0_step_10_54a8(STAGE_ROOM *wp)
+void st06_event_13_unused_step_10(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -2693,7 +2693,7 @@ void st06_event_13_script_0_step_10_54a8(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_11_5548(STAGE_ROOM *wp)
+void st06_event_13_unused_step_11(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     if (wp->frame_10 == 0x1F)
@@ -2710,7 +2710,7 @@ void st06_event_13_script_0_step_11_5548(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_12_55d0(STAGE_ROOM *wp)
+void st06_event_13_unused_step_12(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -2733,7 +2733,7 @@ void st06_event_13_script_0_step_12_55d0(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_13_5680(STAGE_ROOM *wp)
+void st06_event_13_unused_step_13(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
 
@@ -2755,7 +2755,7 @@ void st06_event_13_script_0_step_13_5680(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_14_5730(STAGE_ROOM *wp)
+void st06_event_13_unused_step_14(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     if (wp->frame_10 == 0x10)
@@ -2772,7 +2772,7 @@ void st06_event_13_script_0_step_14_5730(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_15_57b8(STAGE_ROOM *wp)
+void st06_event_13_unused_step_15(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     if (wp->frame_10 == 0x10)
@@ -2789,7 +2789,7 @@ void st06_event_13_script_0_step_15_57b8(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_16_5840(STAGE_ROOM *wp)
+void st06_event_13_unused_step_16(STAGE_ROOM *wp)
 {
     uint16 *spin;
 
@@ -2825,7 +2825,7 @@ void st06_event_13_script_0_step_16_5840(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_17_59a0(STAGE_ROOM *wp)
+void st06_event_13_unused_step_17(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
@@ -2846,7 +2846,7 @@ void st06_event_13_script_0_step_17_59a0(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_18_5a68(STAGE_ROOM *wp)
+void st06_event_13_unused_step_18(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     if (wp->frame_10 == 0x10)
@@ -2863,7 +2863,7 @@ void st06_event_13_script_0_step_18_5a68(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_19_5af0(STAGE_ROOM *wp)
+void st06_event_13_unused_step_19(STAGE_ROOM *wp)
 {
     if (wp->frame_10 == 0x10)
     {
@@ -2878,7 +2878,7 @@ void st06_event_13_script_0_step_19_5af0(STAGE_ROOM *wp)
     }
 }
 
-void st06_event_13_script_0_step_20_5b8c(STAGE_ROOM *wp)
+void st06_event_13_unused_step_20(STAGE_ROOM *wp)
 {
     STAGE_OBJ *child;
     if (wp->frame_10 == 0x10)
@@ -2927,7 +2927,7 @@ void st06_event_13_step_0(STAGE_ROOM *wp)
     Sce_flag_on(0x52C);
 }
 
-void st06_event_step_call_5ce0(STAGE_ROOM_WORK *wp)
+void st06_event_13_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -3002,7 +3002,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
                 Cd_subcmd(0, 1, 0);
                 wp->routine_4 = 0xC;
             }
-            st06_event_step_call_5ce0((STAGE_ROOM_WORK *)wp);
+            st06_event_13_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -3013,7 +3013,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
                 wp->routine_4++;
                 Room_entry_mode_A[0]++;
             }
-            st06_event_step_call_5ce0((STAGE_ROOM_WORK *)wp);
+            st06_event_13_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -3025,7 +3025,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
                 wp->routine_4++;
                 Sce_script_next();
             }
-            st06_event_step_call_5ce0((STAGE_ROOM_WORK *)wp);
+            st06_event_13_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -3040,7 +3040,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
                 wp->routine_4++;
                 Sce_script_next();
             }
-            st06_event_step_call_5ce0((STAGE_ROOM_WORK *)wp);
+            st06_event_13_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -3056,7 +3056,7 @@ void st06_event_13_run(STAGE_ROOM *wp)
                 Cd_subcmd(0, 1, 0);
                 wp->routine_4 = 0x10;
             }
-            st06_event_step_call_5ce0((STAGE_ROOM_WORK *)wp);
+            st06_event_13_step_call((STAGE_ROOM_WORK *)wp);
             Sce_camera_script_exec();
             Sce_script_update();
             break;
@@ -3321,7 +3321,7 @@ void st06_event_1a_step_0(STAGE_ROOM *wp)
     STAGE_PL.value_C      = 0;
 }
 
-void st06_event_step_call_687c(STAGE_ROOM_WORK *wp)
+void st06_event_1a_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -3356,7 +3356,7 @@ void st06_event_1a_run(STAGE_ROOM *wp)
             }
             // fall through
         case 4:
-            st06_event_step_call_687c((STAGE_ROOM_WORK *)wp);
+            st06_event_1a_step_call((STAGE_ROOM_WORK *)wp);
             st06_event_1a_pl_update((STAGE_PL_SCRIPT *)&Player_work);
             Sce_camera_script_exec();
             Sce_script_update();
@@ -3385,7 +3385,7 @@ void st06_event_1a_run(STAGE_ROOM *wp)
     }
 }
 
-void st06_entry_set_6a44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
+void st06_event_1b_entry_set(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3)
 {
     Room_entry_mode     = 1;
     Room_entry_stage    = 6;
@@ -3473,7 +3473,7 @@ void st06_event_1b_step_1(STAGE_ROOM *wp)
         case 3:
             if (!(Moji_flag & 0x08000000))
             {
-                st06_entry_set_6a44(0x200, -0x300, 0x9E1, 0);
+                st06_event_1b_entry_set(0x200, -0x300, 0x9E1, 0);
                 wp->routine_5++;
             }
             break;
@@ -3714,7 +3714,7 @@ void st06_event_1b_step_2(STAGE_ROOM *wp)
     switch (wp->routine_5)
     {
         case 0:
-            st06_entry_set_6a44(0x1A9, -0x301, 0x1940, 0x800);
+            st06_event_1b_entry_set(0x1A9, -0x301, 0x1940, 0x800);
             wp->routine_5++;
             break;
         case 1:
@@ -3874,7 +3874,7 @@ void st06_event_59_step_0(STAGE_ROOM *wp)
     st06_event_59_flag_mask(wp);
 }
 
-void st06_event_step_call_7b54(STAGE_ROOM_WORK *wp)
+void st06_event_59_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -3922,7 +3922,7 @@ void st06_event_59_run(STAGE_ROOM *wp)
             }
             else
             {
-                st06_event_step_call_7b54((STAGE_ROOM_WORK *)wp);
+                st06_event_59_step_call((STAGE_ROOM_WORK *)wp);
                 if (wp->routine_7 != 0)
                 {
                     Sce_camera_script_exec();
@@ -4080,7 +4080,7 @@ void st06_event_62_step_0(STAGE_ROOM *wp)
     Player_work.value_C   = 0;
 }
 
-void st06_event_step_call_8170(STAGE_ROOM_WORK *wp)
+void st06_event_62_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -4111,7 +4111,7 @@ void st06_event_62_run(STAGE_ROOM *wp)
             }
             // fall through
         case 2:
-            st06_event_step_call_8170((STAGE_ROOM_WORK *)wp);
+            st06_event_62_step_call((STAGE_ROOM_WORK *)wp);
             st06_event_62_pl_update((STAGE_PL_SCRIPT *)&Player_work);
             Sce_camera_script_exec();
             Sce_script_update();

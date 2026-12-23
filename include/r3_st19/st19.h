@@ -393,17 +393,17 @@ void st19_event_script_step_8(STAGE_ROOM *wp);
 
 void st19_event_script_step_11(STAGE_ROOM *wp);
 
-extern uint8 st19_room_list_a38[];
-void st19_room_list_open_a38(STAGE_ROOM *wp);
+extern uint8 st19_room3_list_6[];
+void st19_room3_script_6(STAGE_ROOM *wp);
 
-extern uint8 st19_room_list_a84[];
-void st19_room_list_open_a84(STAGE_ROOM *wp);
+extern uint8 st19_room2_list_8[];
+void st19_room2_script_8(STAGE_ROOM *wp);
 
-extern uint8 st19_room_list_ddc[];
-void st19_room_list_open_ddc(STAGE_ROOM *wp);
+extern uint8 st19_room2_list_10[];
+void st19_room2_script_10(STAGE_ROOM *wp);
 
-extern uint8 st19_room_list_e28[];
-void st19_room_list_open_e28(STAGE_ROOM *wp);
+extern uint8 st19_room3_list_10[];
+void st19_room3_script_10(STAGE_ROOM *wp);
 
 void st19_boss_map_hit(STCOM_PL_WORK *arg0);
 
@@ -440,7 +440,7 @@ void st19_smoke_column_move(STAGE_OBJ *wp);
 
 void st19_room1_script_9(STAGE_ROOM *wp);
 
-void st19_entry_set_11fe4(uint8 arg0);
+void st19_st07_entry_set(uint8 arg0);
 
 void st19_w5a4_09_42_action_0(STAGE_OBJ *wp);
 
@@ -509,12 +509,12 @@ extern STAGE_SLOT_FUNC st19_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st19_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st19_room_script_tbl[];
 
-extern sint8 *st19_face_eyes_tbl_14668[];
-extern sint8 *st19_face_mouth_tbl_14690[];
-// One script table for both the eyes and the mouth (st19_face_set_14fc4).
-extern sint16 *st19_face_14fc4_tbl[];
-extern sint8 *st19_face_mouth_tbl_16038[];
-extern sint8 *st19_face_eyes_tbl_16060[];
+extern sint8 *st19_w5a4_09_42_face_eyes_tbl[];
+extern sint8 *st19_w5a4_09_42_face_mouth_tbl[];
+// One script table for both the eyes and the mouth (st19_w5a4_0b_07_face_set).
+extern sint16 *st19_w5a4_0b_07_face_tbl[];
+extern sint8 *st19_w5a4_0b_42_face_mouth_tbl[];
+extern sint8 *st19_w5a4_0b_42_face_eyes_tbl[];
 
 extern STAGE_FACE8 st19_pl_face;
 extern sint8 *st19_pl_eyes_tbl[];
@@ -547,10 +547,10 @@ void st19_boss_wreck_slide(ST19_OBJ *wp);
 
 void st19_twin_gun_wreck_fall(ST19_OBJ *wp);
 
-extern sint16 *st19_face_139e4_eyes_tbl[];
-extern sint16 *st19_face_139e4_mouth_tbl[];
-void st19_face_set_139e4(void *wp, STAGE_FACE16 *face, sint32 index);
-void st19_face_set_14fc4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
+extern sint16 *st19_w5a4_09_0c_face_eyes_tbl[];
+extern sint16 *st19_w5a4_09_0c_face_mouth_tbl[];
+void st19_w5a4_09_0c_face_set(void *wp, STAGE_FACE16 *face, sint32 index);
+void st19_w5a4_0b_07_face_set(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
 extern uint8 st19_w48_1b_prop_line_tbl[][2];
 
@@ -595,9 +595,9 @@ extern STAGE_ROOM2_FUNC st19_event_script[];
 extern STAGE_SCRIPT_ENTRY st19_event_slot_tbl[];
 
 extern STAGE_OBJ_FUNC st19_w5a4_09_0c_pose_tbl[];
-void st19_face_update_13a2c(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st19_w5a4_09_0c_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 extern STAGE_OBJ_FUNC st19_w5a4_0b_07_pose_tbl[];
-void st19_face_update_15008(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st19_w5a4_0b_07_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 
 void Sound_call(sint32 id, sint32 a1, sint32 a2);
 
@@ -981,7 +981,7 @@ typedef struct
 
 STAGE_OBJ *Obj_id_work(sint32 id);
 
-void st19_entry_set(sint32 index, uint8 arg1);
+void st19_event_41_entry_set(sint32 index, uint8 arg1);
 
 // ROCK_NEO's room-entry request Room_entry from +8 (0x800C3560; the same fields as ROOM_ENTRY's)
 // through its literal address: GCC then keeps the stores in order with the loads from the stack
@@ -1639,11 +1639,11 @@ sint32 Muku_elevation(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sin
 sint32 Angle_ck(STCOM_FIXED_VECTOR *pos, sint32 rot, sint32 range, STCOM_FIXED_VECTOR *target,
                 sint32 target_rot, sint32 target_range);
 
-void st19_face_eyes_set_14668(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_w5a4_09_42_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_mouth_set_14690(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_w5a4_09_42_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_update_146b8(STAGE_OBJ *wp, STAGE_FACE *face);
+void st19_w5a4_09_42_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
 
 extern ST19_OBJ_FUNC st19_twin_gun_aim_tbl[]; // by aim_349
 
@@ -1666,10 +1666,10 @@ extern ST19_TURRET_FUNC st19_boss_gun_tbl[]; // by ctl.count_7D
 
 extern uint16 st19_em63_sound_tbl[][2]; // sound scripts: (id, frames) pairs
 
-void st19_face_mouth_set_16038(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_w5a4_0b_42_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_eyes_set_16060(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st19_w5a4_0b_42_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 
-void st19_face_update_16088(STAGE_OBJ *wp, STAGE_FACE *face);
+void st19_w5a4_0b_42_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
 
 #endif

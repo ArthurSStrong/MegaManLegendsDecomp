@@ -1507,7 +1507,7 @@ sint32 st0a_w5a4_01_01_parts_damage(ST0A_EM *wp)
 }
 
 // Not referenced.
-void st0a_w5a4_01_01_close_f0d4(STAGE_OBJ *wp)
+void st0a_w5a4_01_01_close_unused(STAGE_OBJ *wp)
 {
     st0a_w5a4_01_01_close(wp);
 }

@@ -69,25 +69,25 @@ void st0f_slot_tbl_set(void);
 
 sint32 st0f_room2_first_script(void);
 
-extern uint8 st0f_room_list_35c[];
-extern uint8 st0f_room_list_460[];
-extern uint8 st0f_room_list_534[];
+extern uint8 st0f_room2_list_0[];
+extern uint8 st0f_room2_list_1[];
+extern uint8 st0f_room2_list_2[];
 extern uint8 st0f_room0_script_0_list[];
 extern uint8 st0f_room3_script_0_list[];
 extern uint8 st0f_room3_list_2[];
 extern uint8 st0f_room3_list_4[];
 extern uint8 st0f_room3_list_6[];
 extern uint8 st0f_room0_script_1_list[];
-extern uint8 st0f_room_list_73c[];
-extern uint8 st0f_room_list_93c[];
+extern uint8 st0f_room2_list_4[];
+extern uint8 st0f_room2_list_6[];
 extern uint8 st0f_room0_list_2[];
 extern uint8 st0f_room0_list_6[];
 extern uint8 st0f_room0_script_8_list[];
 extern uint8 st0f_room0_script_9_list[];
 extern uint8 st0f_room0_script_10_list[];
-extern uint8 st0f_room_list_b34[];
-extern uint8 st0f_room_list_c30[];
-extern uint8 st0f_room_list_d2c[];
+extern uint8 st0f_room2_list_8[];
+extern uint8 st0f_room2_list_9[];
+extern uint8 st0f_room2_list_10[];
 extern uint8 st0f_room3_script_8_list[];
 extern uint8 st0f_room3_script_9_list[];
 extern uint8 st0f_room3_script_10_list[];
@@ -98,27 +98,27 @@ extern uint8 st0f_room1_slots_0[];
 extern uint8 st0f_em26_02_box[];
 
 void Sce_slot_open_list(uint8 *);
-void st0f_room_list_open_35c(STAGE_ROOM *wp);
+void st0f_room2_script_0(STAGE_ROOM *wp);
 
-void st0f_room_list_open_460(STAGE_ROOM *wp);
+void st0f_room2_script_1(STAGE_ROOM *wp);
 
-void st0f_room_list_open_534(STAGE_ROOM *wp);
+void st0f_room2_script_2(STAGE_ROOM *wp);
 
-void st0f_room_list_open_638(STAGE_ROOM *wp);
+void st0f_room2_script_3(STAGE_ROOM *wp);
 
-void st0f_room_list_open_73c(STAGE_ROOM *wp);
+void st0f_room2_script_4(STAGE_ROOM *wp);
 
-void st0f_room_list_open_840(STAGE_ROOM *wp);
+void st0f_room2_script_5(STAGE_ROOM *wp);
 
-void st0f_room_list_open_93c(STAGE_ROOM *wp);
+void st0f_room2_script_6(STAGE_ROOM *wp);
 
-void st0f_room_list_open_a38(STAGE_ROOM *wp);
+void st0f_room2_script_7(STAGE_ROOM *wp);
 
-void st0f_room_list_open_b34(STAGE_ROOM *wp);
+void st0f_room2_script_8(STAGE_ROOM *wp);
 
-void st0f_room_list_open_c30(STAGE_ROOM *wp);
+void st0f_room2_script_9(STAGE_ROOM *wp);
 
-void st0f_room_list_open_d2c(STAGE_ROOM *wp);
+void st0f_room2_script_10(STAGE_ROOM *wp);
 
 void st0f_room0_script_0(STAGE_ROOM_WORK *wp);
 void st0f_room3_script_0(STAGE_ROOM_WORK *wp);
@@ -161,17 +161,17 @@ uint8 st0f_st06_building_check(void);
 uint8 st0f_st05_building_check(void);
 void st0f_room_reset(void);
 sint32 st0f_em13_03_msg_get(void);
-sint32 st0f_stcom04_talk_check_4490(ST0F_OBJ *wp);
+sint32 st0f_em26_02_stcom04_talk_check(ST0F_OBJ *wp);
 void st0f_em26_02_common_init(ST0F_OBJ *wp);
 void st0f_em13_03_model_init(ST0F_OBJ *wp);
 void st0f_em13_03_move(ST0F_OBJ *wp);
 void st0f_em26_02_move(ST0F_OBJ *wp);
 
 extern uint8 st0f_room1_slots_1[];
-extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_3cd8; // position for Camera_move_set_pause
-extern STCOM_FIXED_VECTOR st0f_stcom04_cam_target_4490; // position for Camera_move_set_pause
+extern STCOM_FIXED_VECTOR st0f_em13_03_stcom04_cam_target; // position for Camera_move_set_pause
+extern STCOM_FIXED_VECTOR st0f_em26_02_stcom04_cam_target; // position for Camera_move_set_pause
 sint16 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp);
+sint32 st0f_em13_03_stcom04_talk_check(ST0F_OBJ *wp);
 
 sint32 st0f_em26_02_msg_get(void);
 sint16 Muku_angle(sint32 goal, sint32 rot, sint32 speed);

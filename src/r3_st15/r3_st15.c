@@ -515,7 +515,7 @@ void st15_w5a4_09_init(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void st15_actor_anim_1_1064(STAGE_WORK *wp)
+void st15_w5a4_09_pose_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -524,7 +524,7 @@ void st15_actor_anim_1_1064(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_2_10b0(STAGE_WORK *wp)
+void st15_w5a4_09_pose_1(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -533,7 +533,7 @@ void st15_actor_anim_2_10b0(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_3(STAGE_WORK *wp)
+void st15_w5a4_09_pose_2(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -647,7 +647,7 @@ void st15_w5a4_0b_init(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void st15_actor_anim_1_15a0(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -656,7 +656,7 @@ void st15_actor_anim_1_15a0(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_2_15ec(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_1(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -684,7 +684,7 @@ void st15_w5a4_0b_pose_2(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_4(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_3(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -693,7 +693,7 @@ void st15_actor_anim_4(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_5(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_4(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -702,7 +702,7 @@ void st15_actor_anim_5(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_6(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_5(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -711,7 +711,7 @@ void st15_actor_anim_6(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_7(STAGE_WORK *wp)
+void st15_w5a4_0b_pose_6(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -785,7 +785,7 @@ void st15_em00_init(STAGE_WORK *wp)
     wp->routine_0++;
 }
 
-void st15_actor_anim_10(STAGE_WORK *wp)
+void st15_em00_pose_0(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {
@@ -794,7 +794,7 @@ void st15_actor_anim_10(STAGE_WORK *wp)
     }
 }
 
-void st15_actor_anim_0(STAGE_WORK *wp)
+void st15_em00_pose_1(STAGE_WORK *wp)
 {
     if (wp->routine_2 == 0)
     {

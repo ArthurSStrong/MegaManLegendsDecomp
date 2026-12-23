@@ -325,13 +325,13 @@ void st06_w5a4_0d_01_close(STAGE_OBJ *wp);
 extern STAGE_REC st06_event_task_tbl[];
 void st06_event_task_stop(uint8 index);
 
-void st06_stcom36_script_run_1a38(void);
+void st06_event_0b_stcom36_script_run(void);
 
 void st06_shl16_close(STAGE_OBJ *wp);
 
-void st06_stcom36_script_run_2124(void);
+void st06_event_0d_stcom36_script_run(void);
 
-void st06_script_38a4_step_1(STAGE_ROOM *wp);
+void st06_event_10_script_4_step_1(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_9(STAGE_ROOM *wp);
 
@@ -456,7 +456,7 @@ void st06_em2d_variant_0(STAGE_OBJ *wp);
 
 void st06_room5_script_0(STAGE_ROOM *wp);
 
-void st06_entry_set(uint8 arg0);
+void st06_event_12_entry_set(uint8 arg0);
 
 void st06_em05_05_talk(STAGE_OBJ *wp);
 
@@ -466,7 +466,7 @@ void st06_em25_04_talk(STAGE_OBJ *wp);
 
 void st06_em26_04_talk(STAGE_OBJ *wp);
 
-void st06_entry_set_6a44(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
+void st06_event_1b_entry_set(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void st06_event_10_step_3(STAGE_ROOM *wp);
 
@@ -491,15 +491,15 @@ void st06_event_13_script_0_step_20(STAGE_ROOM *wp);
 
 void st06_event_13_script_1_step_5(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_11_5548(STAGE_ROOM *wp);
+void st06_event_13_unused_step_11(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_14_5730(STAGE_ROOM *wp);
+void st06_event_13_unused_step_14(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_15_57b8(STAGE_ROOM *wp);
+void st06_event_13_unused_step_15(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_18_5a68(STAGE_ROOM *wp);
+void st06_event_13_unused_step_18(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_20_5b8c(STAGE_ROOM *wp);
+void st06_event_13_unused_step_20(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_2(STAGE_ROOM *wp);
 
@@ -511,11 +511,11 @@ void st06_event_59_step_4(STAGE_ROOM *wp);
 
 void st06_event_13_script_0_step_12(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_12_55d0(STAGE_ROOM *wp);
+void st06_event_13_unused_step_12(STAGE_ROOM *wp);
 
 void st06_event_13_script_0_step_17(STAGE_ROOM *wp);
 
-void st06_event_13_script_0_step_17_59a0(STAGE_ROOM *wp);
+void st06_event_13_unused_step_17(STAGE_ROOM *wp);
 
 void st06_event_12_script_1_step_7(STAGE_ROOM *wp);
 
@@ -928,11 +928,11 @@ void st06_em14_00_move(ST06_ACTOR *wp);
 void st06_em14_01_walk(STAGE_OBJ *wp);
 
 sint32 Muku(STCOM_SVECTOR *pos, STCOM_SVECTOR *target, sint32 rot, sint32 speed);
-extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_12a60;
-sint32 st06_stcom04_talk_check_12a60(ST06_ACTOR *wp);
+extern STCOM_FIXED_VECTOR st06_em25_02_stcom04_cam_target;
+sint32 st06_em25_02_stcom04_talk_check(ST06_ACTOR *wp);
 
-extern STCOM_FIXED_VECTOR st06_stcom04_cam_target_d8a4;
-sint32 st06_stcom04_talk_check_d8a4(ST06_ACTOR *wp);
+extern STCOM_FIXED_VECTOR st06_em14_00_stcom04_cam_target;
+sint32 st06_em14_00_stcom04_talk_check(ST06_ACTOR *wp);
 
 void st06_em26_04_talk_check(ST06_ACTOR *wp);
 void st06_em05_05_talk_check(ST06_ACTOR *wp);
@@ -995,10 +995,10 @@ typedef struct
 
 extern ST06_KIND **Em_param_tbl;
 
-void st06_event_13_script_0_step_19_5af0(STAGE_ROOM *wp);
+void st06_event_13_unused_step_19(STAGE_ROOM *wp);
 
 void st06_room4_script_1(STAGE_ROOM *wp);
-void st06_event_13_script_0_step_10_54a8(STAGE_ROOM *wp);
+void st06_event_13_unused_step_10(STAGE_ROOM *wp);
 
 void st06_em2a_01_init(ST06_ACTOR *wp);
 

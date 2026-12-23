@@ -782,7 +782,7 @@ void st1a_shl33_atari_set(ST1A_10C *wp)
 }
 
 // Same code as st1a_explosion_open. Not referenced.
-void st1a_explosion_open_2c5c(STAGE_OBJ *wp)
+void st1a_explosion_open_unused(STAGE_OBJ *wp)
 {
     STAGE_OBJ50 *ep;
 

@@ -26,11 +26,11 @@ void st1b_room6_script(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st1b_room_list_open_ee8(STAGE_ROOM *wp)
+void st1b_room7_script(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_ee8);
+        Sce_slot_open_list(st1b_room7_list);
         wp->routine_4 = 0xFF;
     }
 }
@@ -39,56 +39,56 @@ void st1b_script_nop_f34(void)
 {
 }
 
-void st1b_room_list_open_f3c(STAGE_ROOM *wp)
+void st1b_room0_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_f3c);
+        Sce_slot_open_list(st1b_room0_list_8);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_f88(STAGE_ROOM *wp)
+void st1b_room1_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_f88);
+        Sce_slot_open_list(st1b_room1_list_8);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_fd4(STAGE_ROOM *wp)
+void st1b_room2_script_8(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_fd4);
+        Sce_slot_open_list(st1b_room2_list_8);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_1020(STAGE_ROOM *wp)
+void st1b_room0_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_1020);
+        Sce_slot_open_list(st1b_room0_list_9);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_106c(STAGE_ROOM *wp)
+void st1b_room1_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_106c);
+        Sce_slot_open_list(st1b_room1_list_9);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_10b8(STAGE_ROOM *wp)
+void st1b_room2_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_10b8);
+        Sce_slot_open_list(st1b_room2_list_9);
         wp->routine_4 = 0xFF;
     }
 }
@@ -101,38 +101,38 @@ void st1b_room5_script_9(STAGE_ROOM *wp)
     }
 }
 
-void st1b_room_list_open_1120(STAGE_ROOM *wp)
+void st1b_room7_script_9(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_ee8);
+        Sce_slot_open_list(st1b_room7_list);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_116c(STAGE_ROOM *wp)
+void st1b_room0_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_116c);
+        Sce_slot_open_list(st1b_room0_list_10);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_11b8(STAGE_ROOM *wp)
+void st1b_room1_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_11b8);
+        Sce_slot_open_list(st1b_room1_list_10);
         wp->routine_4 = 0xFF;
     }
 }
 
-void st1b_room_list_open_1204(STAGE_ROOM *wp)
+void st1b_room2_script_10(STAGE_ROOM *wp)
 {
     if (wp->routine_4 == 0)
     {
-        Sce_slot_open_list(st1b_room_list_1204);
+        Sce_slot_open_list(st1b_room2_list_10);
         wp->routine_4 = 0xFF;
     }
 }
@@ -570,7 +570,7 @@ void st1b_event_init(STAGE_ROOM_WORK *wp)
     }
 }
 
-void st1b_event_step_call_1c70(STAGE_ROOM_WORK *wp)
+void st1b_event_48_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -622,7 +622,7 @@ void st1b_event_48_run(STAGE_ROOM *wp)
             }
             // fall through
         case 5:
-            st1b_event_step_call_1c70(wp);
+            st1b_event_48_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 5 && Fade_busy == 0)
@@ -798,7 +798,7 @@ void st1b_event_49_step_4(STAGE_ROOM *wp)
     }
 }
 
-void st1b_event_step_call_2294(STAGE_ROOM_WORK *wp)
+void st1b_event_49_step_call(STAGE_ROOM_WORK *wp)
 {
     if (wp->cut_no_8 != 0xFF)
     {
@@ -849,7 +849,7 @@ void st1b_event_49_run(STAGE_ROOM *wp)
             }
             // fall through
         case 6:
-            st1b_event_step_call_2294(wp);
+            st1b_event_49_step_call(wp);
             Sce_camera_script_exec();
             Sce_script_update();
             if (wp->routine_4 == 6 && Fade_busy == 0)

@@ -87,7 +87,7 @@ void st08_w50_1f_move(STAGE_FX *wp)
 }
 
 // Same code as st08_pl_pos_set. Puts the player at (x, y, z) facing `angle`.
-void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle)
+void st08_w50_33_pl_pos_set(sint16 x, sint16 y, sint16 z, sint16 angle)
 {
     ST08_PL->routine_0   = 3;
     ST08_PL->routine_1   = 1;
@@ -223,7 +223,7 @@ void st08_w50_33_init(STAGE_OBJ *wp)
             {
                 st08_w50_33_drops_open(wp);
                 Sound_fade_start(0x10);
-                st08_pl_pos_set_100c0(0, -1, 0x300, 0);
+                st08_w50_33_pl_pos_set(0, -1, 0x300, 0);
                 wp->routine_1++;
                 return;
             }
@@ -388,7 +388,7 @@ void st08_w50_33_main(STAGE_OBJ50 *wp)
             break;
         case 8:
             st08_w50_33_drops_open((STAGE_OBJ *)wp);
-            st08_pl_pos_set_100c0(0, -1, 0x300, 0);
+            st08_w50_33_pl_pos_set(0, -1, 0x300, 0);
             Fade_start(1);
             wp->routine_1++;
             break;

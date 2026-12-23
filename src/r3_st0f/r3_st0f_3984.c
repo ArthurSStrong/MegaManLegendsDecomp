@@ -36,7 +36,7 @@ void st0f_em13_03_main(ST0F_OBJ *wp)
             wp->routine_1++;
             break;
         case 1:
-            if (st0f_stcom04_talk_check_3cd8(wp))
+            if (st0f_em13_03_stcom04_talk_check(wp))
             {
                 wp->routine_1++;
             }
@@ -101,7 +101,7 @@ void st0f_em13_03_model_init(ST0F_OBJ *wp)
     wp->routine_2 = 0;
 }
 
-sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
+sint32 st0f_em13_03_stcom04_talk_check(ST0F_OBJ *wp)
 {
     STCOM_PL_WORK *pl;
 
@@ -113,10 +113,10 @@ sint32 st0f_stcom04_talk_check_3cd8(ST0F_OBJ *wp)
         pl->target_184 = NULL;
         pl->flags_0 &= ~2;
         pl->flags_bd |= 0x40;
-        st0f_stcom04_cam_target_3cd8.x = wp->joint_180.x;
-        st0f_stcom04_cam_target_3cd8.y = wp->joint_180.y - 0x20;
-        st0f_stcom04_cam_target_3cd8.z = wp->joint_180.z;
-        Camera_move_set_pause(&st0f_stcom04_cam_target_3cd8, 0x100,
+        st0f_em13_03_stcom04_cam_target.x = wp->joint_180.x;
+        st0f_em13_03_stcom04_cam_target.y = wp->joint_180.y - 0x20;
+        st0f_em13_03_stcom04_cam_target.z = wp->joint_180.z;
+        Camera_move_set_pause(&st0f_em13_03_stcom04_cam_target, 0x100,
                               Calc_degree2(&pl->position, &wp->position) + 0x800,
                               Camera_work.height_14);
         return 1;

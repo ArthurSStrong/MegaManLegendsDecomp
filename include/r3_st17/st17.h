@@ -20,18 +20,18 @@ extern STAGE_SLOT_FUNC st17_w48_kind_tbl[];
 extern STAGE_SLOT_FUNC st17_eve_kind_tbl[];
 extern STAGE_SLOT_FUNC st17_w50_kind_tbl[];
 extern STAGE_ROOM2_FUNC *st17_room_script_tbl[];
-extern sint8 *st17_face_eyes_tbl_6e94[];
-extern sint8 *st17_face_mouth_tbl_6ebc[];
-extern sint8 *st17_face_eyes_tbl_72e0[];
-extern sint8 *st17_face_mouth_tbl_7308[];
-extern sint8 *st17_face_eyes_tbl_7ea8[];
-extern sint8 *st17_face_mouth_tbl_7ed0[];
-extern sint8 *st17_face_eyes_tbl_832c[];
-extern sint8 *st17_face_mouth_tbl_8354[];
-extern sint8 *st17_face_eyes_tbl_919c[];
-extern sint8 *st17_face_mouth_tbl_91c4[];
-extern sint8 *st17_face_eyes_tbl_971c[];
-extern sint8 *st17_face_mouth_tbl_9744[];
+extern sint8 *st17_w5a4_06_01_face_eyes_tbl[];
+extern sint8 *st17_w5a4_06_01_face_mouth_tbl[];
+extern sint8 *st17_w5a4_06_02_face_eyes_tbl[];
+extern sint8 *st17_w5a4_06_02_face_mouth_tbl[];
+extern sint8 *st17_w5a4_09_01_face_eyes_tbl[];
+extern sint8 *st17_w5a4_09_01_face_mouth_tbl[];
+extern sint8 *st17_w5a4_09_02_face_eyes_tbl[];
+extern sint8 *st17_w5a4_09_02_face_mouth_tbl[];
+extern sint8 *st17_w5a4_0b_01_face_eyes_tbl[];
+extern sint8 *st17_w5a4_0b_01_face_mouth_tbl[];
+extern sint8 *st17_w5a4_0b_02_face_eyes_tbl[];
+extern sint8 *st17_w5a4_0b_02_face_mouth_tbl[];
 extern STAGE_OBJ_FUNC st17_w5a4_0f_00_tbl[];
 extern STAGE_OBJ_FUNC st17_homing_shot_tbl[];
 extern STAGE_OBJ_FUNC st17_burst_flash_tbl[];
@@ -72,10 +72,10 @@ extern STAGE_SCRIPT_ENTRY st17_event_35_slot[];
 extern STAGE_SCRIPT_ENTRY st17_event_36_slot_9[];
 extern STAGE_SCRIPT_ENTRY st17_event_36_slot_8[];
 void Close_WORK_5A4(void *wp); // frees a 0x5A4-byte work slot
-void st17_entry_set_17a40(sint32 unused, uint8 mode);
+void st17_event_34_entry_set(sint32 unused, uint8 mode);
 void st17_layer_pos_set(sint8 index, sint8 model);
-void st17_entry_set_1896c(void *camera, uint8 mode);
-void st17_entry_set_19838(void *camera, uint8 mode);
+void st17_event_35_entry_set(void *camera, uint8 mode);
+void st17_event_36_entry_set(void *camera, uint8 mode);
 
 // Routines of this module (parameter types from their bodies and callers).
 void st17_w5a4_0f_00_end(STAGE_OBJ *wp);
@@ -119,8 +119,8 @@ void st17_event_35_script_1_step_7(STAGE_ROOM *wp);
 void st17_burst_ball_fade(STAGE_FX *wp);
 void st17_w5a4_0b_01_init(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
 void st17_w5a4_0b_01_main(STAGE_OBJ *wp, STAGE_SCENE_WORK *scene, STAGE_FACE *face);
-void st17_face_eyes_set_919c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_91c4(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_0b_01_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_0b_01_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0b_04_pose_2(STAGE_OBJ *wp);
 void st17_event_36_script_1_step_3(STAGE_ROOM *wp);
 void st17_w5a4_0f_00_action_2_start(STAGE_OBJ *wp);
@@ -151,14 +151,14 @@ void st17_em4f_pose_0(STAGE_OBJ *wp);
 void st17_w5a4_06_05_pose_1(STAGE_OBJ *wp);
 void st17_w5a4_0a_00_move(STAGE_OBJ *wp);
 void st17_w5a4_0b_04_pose_0(STAGE_OBJ *wp);
-void st17_face_update_6ee4(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_7330(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_7ef8(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_837c(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_91ec(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_976c(STAGE_OBJ *wp, STAGE_FACE *face);
-void st17_face_update_7aec(STAGE_OBJ *wp, STAGE_FACE16 *face);
-void st17_face_update_a3a8(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st17_w5a4_06_01_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_06_02_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_09_01_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_09_02_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_0b_01_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_0b_02_face_update(STAGE_OBJ *wp, STAGE_FACE *face);
+void st17_w5a4_06_05_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
+void st17_w5a4_0b_04_face_update(STAGE_OBJ *wp, STAGE_FACE16 *face);
 void st17_event_37_step_0(STAGE_ROOM *wp);
 void st17_em00_09_pose_0(STAGE_OBJ *wp);
 void st17_em0a_06_move(STAGE_OBJ *wp);
@@ -213,7 +213,7 @@ void st17_w5a4_12_03_pose_4(STAGE_OBJ *wp);
 
 void st17_event_35_script_1_step_12(STAGE_ROOM *wp);
 
-void st17_entry_set(uint8 value);
+void st17_event_37_entry_set(uint8 value);
 
 extern uint8 st17_boss_part_fx_0_uv_tbl[]; // sprite u, v pairs
 extern uint8 st17_boss_part_fx_0_uv_tbl_v[];
@@ -225,7 +225,7 @@ extern sint8 st17_w5a4_0f_00_bob_tbl[];
 void st17_w5a4_0f_00_spread_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_action_2_4(STAGE_OBJ *wp);
 
-// A talking face's two lip-sync scripts (ST07_FACE's layout; st17_face_18b44).
+// A talking face's two lip-sync scripts (ST07_FACE's layout; st17_event_35_face).
 typedef struct
 {
     sint8 *eyes_0;  // 0: shape, then a byte 0x7E (hold) or 0x7F (loop)
@@ -238,7 +238,7 @@ typedef struct
     sint8 index_D;  // D
 } ST17_FACE;
 
-// The same with the script positions first (st17_pl_face, st17_face_198bc).
+// The same with the script positions first (st17_pl_face, st17_event_37_face).
 typedef struct
 {
     sint8 shape_0;       // 0
@@ -261,14 +261,14 @@ typedef struct
 } ST17_PL_FACE;
 
 extern ST17_FACE2 st17_pl_face;
-extern ST17_FACE st17_face_18b44;
-extern ST17_FACE2 st17_face_198bc;
+extern ST17_FACE st17_event_35_face;
+extern ST17_FACE2 st17_event_37_face;
 extern sint8 *st17_pl_face_eyes_tbl[];
 extern sint8 *st17_pl_face_mouth_tbl[];
-extern sint8 *st17_face_eyes_tbl_18b44[];
-extern sint8 *st17_face_mouth_tbl_18b7c[];
-extern sint8 *st17_face_eyes_tbl_198bc[];
-extern sint8 *st17_face_mouth_tbl_198f4[];
+extern sint8 *st17_event_35_face_eyes_tbl[];
+extern sint8 *st17_event_35_face_mouth_tbl[];
+extern sint8 *st17_event_37_face_eyes_tbl[];
+extern sint8 *st17_event_37_face_mouth_tbl[];
 
 void st17_eve0a_close(STAGE_OBJ *wp);
 
@@ -316,16 +316,16 @@ extern STAGE_OBJ_FUNC st17_em4f_pose_tbl[];
 extern STAGE_OBJ_FUNC st17_uv_anim_tbl[];
 void st17_uv_anim_move(STAGE_OBJ *wp);
 
-void st17_lips_update_74b8(STAGE_OBJ *wp, STAGE_LIPS *lips);
-void st17_lips_update_8504(STAGE_OBJ *wp, STAGE_LIPS *lips);
-void st17_lips_update_98f4(STAGE_OBJ *wp, STAGE_LIPS *lips);
+void st17_w5a4_06_03_lips_update(STAGE_OBJ *wp, STAGE_LIPS *lips);
+void st17_w5a4_09_03_lips_update(STAGE_OBJ *wp, STAGE_LIPS *lips);
+void st17_w5a4_0b_03_lips_update(STAGE_OBJ *wp, STAGE_LIPS *lips);
 
-extern sint8 *st17_lips_eyes_tbl_7478[];
-extern sint8 *st17_lips_mouth_tbl_7498[];
-extern sint8 *st17_lips_eyes_tbl_84c4[];
-extern sint8 *st17_lips_mouth_tbl_84e4[];
-extern sint8 *st17_lips_eyes_tbl_98b4[];
-extern sint8 *st17_lips_mouth_tbl_98d4[];
+extern sint8 *st17_w5a4_06_03_lips_eyes_tbl[];
+extern sint8 *st17_w5a4_06_03_lips_mouth_tbl[];
+extern sint8 *st17_w5a4_09_03_lips_eyes_tbl[];
+extern sint8 *st17_w5a4_09_03_lips_mouth_tbl[];
+extern sint8 *st17_w5a4_0b_03_lips_eyes_tbl[];
+extern sint8 *st17_w5a4_0b_03_lips_mouth_tbl[];
 
 // Routines run on a work slot and its part at +0x88.
 typedef void (*ST17_PART_FUNC)(STAGE_OBJ *wp, void *part);
@@ -333,8 +333,8 @@ typedef void (*ST17_PART_FUNC)(STAGE_OBJ *wp, void *part);
 extern ST17_PART_FUNC st17_smoke_variant_tbl[];
 extern ST17_PART_FUNC st17_w5a4_03_variant_tbl[];
 
-extern sint16 *st17_face_a364_tbl[];
-void st17_face_set_a364(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
+extern sint16 *st17_w5a4_0b_04_face_tbl[];
+void st17_w5a4_0b_04_face_set(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 
 extern STAGE_OBJ_FUNC st17_w5a4_06_05_pose_tbl[];
 
@@ -504,9 +504,9 @@ extern uint8 st17_boss_shot_u_tbl[]; // sprite u, v pairs
 extern uint8 st17_boss_shot_v_tbl[];
 extern uint8 st17_boss_shot_chase_u_tbl[]; // sprite u, v pairs
 extern uint8 st17_boss_shot_chase_v_tbl[];
-extern sint16 *st17_face_7aa4_eyes_tbl[];
-extern sint16 *st17_face_7aa4_mouth_tbl[];
-void st17_face_set_7aa4(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
+extern sint16 *st17_w5a4_06_05_face_eyes_tbl[];
+extern sint16 *st17_w5a4_06_05_face_mouth_tbl[];
+void st17_w5a4_06_05_face_set(STAGE_OBJ *wp, STAGE_FACE16 *face, sint32 index);
 void st17_screen_glow_draw(uint8 level);
 // The smoke column and its puffs (variant_3 0 and 1): the emitter (st17_smoke_column_open)
 // sheds a grey puff every few frames (st17_smoke_column_emit); a puff grows and fades while it
@@ -651,10 +651,10 @@ extern STAGE_OBJ_FUNC st17_w5a4_0f_00_action_tbl[]; // by routine_1 (st17_w5a4_0
 void st17_w5a4_0f_00_damage(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_atari_set(STAGE_OBJ *wp);
 void st17_event_35_fade(STAGE_ROOM *wp);
-void st17_face_eyes_set_18b44(sint32 index);
-void st17_face_mouth_set_18b7c(sint32 index);
-void st17_face_update_18bb4(ST17_PL_FACE *pl);
-void st17_face_set_17aa4(sint32 index);
+void st17_event_35_face_eyes_set(sint32 index);
+void st17_event_35_face_mouth_set(sint32 index);
+void st17_event_35_face_update(ST17_PL_FACE *pl);
+void st17_event_34_face_set(sint32 index);
 void st17_pl_face_update(ST17_PL_FACE *pl);
 void st17_homing_shot_charge_draw(ST17_10C *wp);
 // st17_homing_shot_charge_draw's 24 spiral sparks: each one flies for 16 frames from its start,
@@ -1335,16 +1335,16 @@ void st17_homing_shot_fly(ST17_10C_B *wp);
 void st17_homing_shot_init(ST17_10C_B *wp);
 
 // Called before their definitions.
-void st17_face_eyes_set_6e94(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_6ebc(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_72e0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_7308(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_7ea8(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_7ed0(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_832c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_8354(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_eyes_set_971c(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
-void st17_face_mouth_set_9744(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_06_01_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_06_01_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_06_02_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_06_02_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_09_01_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_09_01_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_09_02_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_09_02_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_0b_02_face_eyes_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
+void st17_w5a4_0b_02_face_mouth_set(STAGE_OBJ *wp, STAGE_FACE *face, sint32 index);
 void st17_w5a4_0f_00_side_fire(STAGE_OBJ *wp);
 void st17_w5a4_0f_00_shell_fire(STAGE_OBJ *wp);
 extern uint8 st17_event_37_camera_1[];

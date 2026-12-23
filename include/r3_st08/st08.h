@@ -88,9 +88,9 @@ void st08_w50_39_move(STAGE_OBJ *wp);
 
 sint32 st08_room0_first_script(STAGE_ROOM *wp);
 
-void st08_entry_set_0724(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
+void st08_room2_entry_set(uint8 arg0, uint8 arg1, sint16 arg2, sint16 arg3, uint16 arg4);
 
-void st08_entry_set_159c(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
+void st08_event_51_entry_set(sint16 arg0, sint16 arg1, sint16 arg2, sint16 arg3);
 
 void Sce_script_next(void);
 void st08_event_55_script_step_2(STAGE_ROOM *wp);
@@ -104,7 +104,7 @@ extern uint8 st08_room_fog_tbl[][0x28]; // by room (Fog_room_set)
 extern uint8 st08_room_list[];
 extern uint8 st08_room0_list[];
 extern uint8 st08_room0_script_6_list[];
-extern uint8 st08_room_list_a48[];
+extern uint8 st08_room5_list[];
 extern uint8 st08_room0_script_8_list[];
 extern uint8 st08_room0_script_9_list[];
 extern uint8 st08_room0_script_10_list[];
@@ -118,15 +118,15 @@ extern uint8 st08_shl26_box_tbl[][0xC];
 extern uint8 st08_w50_39_model[];
 
 void Sce_slot_open_list(uint8 *);
-void st08_room_list_open_b48(STAGE_ROOM *wp);
+void st08_room1_script_2(STAGE_ROOM *wp);
 
-void st08_room_list_open_a48(STAGE_ROOM *wp);
+void st08_room5_script(STAGE_ROOM *wp);
 
-void st08_room_list_open_c48(STAGE_ROOM *wp);
+void st08_room1_script_3(STAGE_ROOM *wp);
 
-void st08_room_list_open_d48(STAGE_ROOM *wp);
+void st08_room1_script_4(STAGE_ROOM *wp);
 
-void st08_room_list_open_e48(STAGE_ROOM *wp);
+void st08_room1_script(STAGE_ROOM *wp);
 
 extern STAGE_ACTOR Em_work_tbl[]; // ROCK_NEO's 0x3C0-byte slots
 sint32 Obj_id_work(sint32 arg);
@@ -379,7 +379,7 @@ typedef struct
 
 extern ST08_SLOT10C Shl_work_tbl[];
 extern ST08_PAIR st08_w50_33_prize_tbl[]; // by Game_work +0x150
-void st08_pl_pos_set_100c0(sint16 x, sint16 y, sint16 z, sint16 angle);
+void st08_w50_33_pl_pos_set(sint16 x, sint16 y, sint16 z, sint16 angle);
 uint8 st08_rank_insert_low(ST08_RANK *tbl, uint32 score);
 void st08_prize_set(STAGE_OBJ50 *wp);
 uint8 st08_w50_33_end_check(STAGE_OBJ50 *wp);

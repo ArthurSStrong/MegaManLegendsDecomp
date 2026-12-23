@@ -116,9 +116,9 @@ extern STAGE_FX_FUNC st07_smoke_emitter_tbl[];
 extern STAGE_FX_FUNC st07_smoke_puff_tbl[];
 extern sint8 *st07_w5a4_0b_0a_eyes_tbl[]; // read by st07_w5a4_0b_0a_face_start
 extern sint8 *st07_w5a4_0b_0a_mouth_tbl[];
-void st07_entry_set_0cd4(uint8 mode);
-void st07_entry_set_0d38(uint8 mode);
-void st07_entry_set_1678(uint8 mode);
+void st07_event_0a_entry_set(uint8 mode);
+void st07_event_16_entry_set(uint8 mode);
+void st07_event_24_entry_set(uint8 mode);
 void st07_w5a4_0b_0a_face_start(STAGE_OBJ *wp, ST07_FACE *face, sint32 index);
 void st07_w5a4_0b_0a_face_update(STAGE_OBJ *wp, ST07_FACE *face);
 STAGE_FX *st07_smoke_open(STCOM_SVECTOR *pos);
